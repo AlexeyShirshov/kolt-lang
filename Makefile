@@ -34,7 +34,7 @@ KOTC_SRC   := $(shell find toolchain/koltc/src -type f 2>/dev/null) toolchain/ko
 STDLIB_SRC := $(shell find libraries/stdlib -name '*.kt' 2>/dev/null)
 # bir-common/TypeNode.cs is <Compile Link/>-shared into bir2cir/ilemit/dll2klib, so it is a source
 # prerequisite of every C# tool — include it for incrementality.
-tool_src    = $(shell find toolchain/$(1) toolchain/bir-common -name '*.cs' -o -name '*.csproj' 2>/dev/null | grep -vE '/(obj|bin)/')
+tool_src    = $(shell find src/compiler/$(1) src/compiler/ir/bir-common -name '*.cs' -o -name '*.csproj' 2>/dev/null | grep -vE '/(obj|bin)/')
 
 # ==================================================================================================
 # Aggregate targets
@@ -58,7 +58,7 @@ $(KOTC): $(KOTC_SRC)
 	./gradlew -q :koltc:installDist
 	@touch "$@"
 
-# One rule per .NET tool: build/<t>-bin/<t>.dll from toolchain/<t>/** (plus a phony alias `make <t>`;
+# One rule per .NET tool: build/<t>-bin/<t>.dll from src/compiler/<t>/** (plus a phony alias `make <t>`;
 # these show up in `make help` via the static line there, not per-target ## comments).
 # Git/SourceLink metadata can change without a source mtime changing. Let MSBuild check its full inputs
 # before any dependent stdlib fingerprint is taken; standalone pack performs the same incremental builds.
@@ -68,12 +68,12 @@ force-dotnet-build:
 define TOOL_RULE
 $(1): build/$(1)-bin/$(1).dll
 build/$(1)-bin/$(1).dll: force-dotnet-build $$(call tool_src,$(1))
-	dotnet build toolchain/$(1) -c Release -o build/$(1)-bin -v q --nologo
+	dotnet build src/compiler/$(1) -c Release -o build/$(1)-bin -v q --nologo
 endef
 $(foreach t,$(TOOLS),$(eval $(call TOOL_RULE,$(t))))
 
-build/msbuild-bin/Kolt.Build.dll: force-dotnet-build $(call tool_src,msbuild) toolchain/ilemit/SdkAssemblyOptions.cs toolchain/ilemit/AssemblyVersions.cs
-	dotnet build toolchain/msbuild -c Release -o build/msbuild-bin -v q --nologo
+build/msbuild-bin/Kolt.Build.dll: force-dotnet-build $(call tool_src,msbuild) src/compiler/ilemit/SdkAssemblyOptions.cs src/compiler/ilemit/AssemblyVersions.cs
+	dotnet build src/compiler/msbuild -c Release -o build/msbuild-bin -v q --nologo
 
 # ---- stdlib (klib + ref + rt); see CLAUDE.md "Building the CLR stdlib" -----------------------------
 # Always consult the complete content fingerprints, including tool inputs absent from Make's source lists.

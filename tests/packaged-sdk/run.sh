@@ -206,7 +206,7 @@ gen_refcheck_src() {
     <PackageReference Include="MessagePack" Version="[3.1.12]" />
 EOF
 	for source in "${REFCHECK_CODEC_SOURCES[@]}"; do
-		printf '    <Compile Include="../../../toolchain/bir-common/%s" />\n' "$source" >> "$1/refcheck.csproj"
+		printf '    <Compile Include="../../../src/compiler/ir/bir-common/%s" />\n' "$source" >> "$1/refcheck.csproj"
 	done
 	printf '  </ItemGroup>\n</Project>\n' >> "$1/refcheck.csproj"
 	cat > "$1/Program.cs" <<'EOF'
@@ -335,7 +335,7 @@ REFCHECK_STAGE="$REFCHECK.stage"
 rm -rf "$REFCHECK_STAGE"; mkdir -p "$REFCHECK_STAGE/src"
 gen_refcheck_src "$REFCHECK_STAGE/src"
 REFCHECK_HASH="$(
-	cd "$ROOT/toolchain/bir-common" &&
+	cd "$ROOT/src/compiler/ir/bir-common" &&
 	cat "$REFCHECK_STAGE/src/refcheck.csproj" "$REFCHECK_STAGE/src/Program.cs" "${REFCHECK_CODEC_SOURCES[@]}" | sha256sum | cut -d' ' -f1
 )"
 have_refcheck() { [[ -f "$REFCHECK/bin/refcheck.dll" && "$(cat "$REFCHECK/.srchash" 2>/dev/null)" == "$REFCHECK_HASH" ]]; }

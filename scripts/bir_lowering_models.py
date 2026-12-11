@@ -997,5 +997,5 @@ def outputs(root, definitions):
         prop = member(field)
         model += [f"            {prop} = source.{prop},"]
     model += ["        };", "    }", "}", ""]
-    return {root / "toolchain/bir2cir/IR/Generated/BirGraph.Model.Generated.cs": "\n".join(model),
-            root / "toolchain/bir2cir/IR/Generated/BirGraph.Json.Generated.cs": "\n".join(codec)}
+    return {root / "src/compiler/bir2cir/IR/Generated/BirGraph.Model.Generated.cs": "\n".join(model),
+            root / "src/compiler/bir2cir/IR/Generated/BirGraph.Json.Generated.cs": "\n".join(codec)}

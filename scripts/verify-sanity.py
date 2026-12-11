@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # CIR IR-SANITY validator — the OFFLINE mirror of the in-process bir-common IrSanity gate
-# (toolchain/bir-common/IrSanity.cs, run by BOTH bir2cir and ilemit). Where verify-schema.py checks
+# (src/compiler/ir/bir-common/IrSanity.cs, run by BOTH bir2cir and ilemit). Where verify-schema.py checks
 # document SHAPE (canonical kinds, enums, types-are-nodes), THIS checks MEANING — the same semantic
 # invariants the codegen relies on — over a json file or corpus, build-free, for CI/dev.
 #
@@ -9,7 +9,7 @@
 # vars that bir2cir materializes as `var` statements during splice, so the local-resolution check would
 # legitimately (falsely) trip. tests/ir/run-sanity.sh globs CIR only for this reason.
 #
-# Keep IN SYNC with toolchain/bir-common/IrSanity.cs (the C# is normative; this is the corpus net).
+# Keep IN SYNC with src/compiler/ir/bir-common/IrSanity.cs (the C# is normative; this is the corpus net).
 # DELIBERATELY CONSERVATIVE: every check is calibrated to NEVER false-positive on a valid input (the
 # categorized compiler-test corpus + the 250-file stdlib rt build). Call/new args-vs-argTypes arity is intentionally NOT checked:
 # callers may legitimately omit trailing default args.

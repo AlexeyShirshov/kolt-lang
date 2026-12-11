@@ -24,16 +24,16 @@ MSBuild (Kolt.Sdk / eng/KotlinClr.targets) drives koltc/bir2cir/ilemit and dll2k
 | Stage | Path | Owns | Must not own |
 |---|---|---|---|
 | `koltc` | `toolchain/koltc/src/main/kotlin/koltc/{Main,pipeline,frontend,backend,bir}` | Kotlin PSI/FIR/IR → BIR in Kotlin vocabulary; frontend facts (identities, annotations carry-through, source spans) | CLR member/type/call-shape decisions |
-| `bir2cir` | `toolchain/bir2cir/{Binding,Lowering,Metadata,IR,Pipeline}`, `Program.cs` | Kotlin→CLR physical representation: type substitution, exact member binding, closures/coroutines/collections lowering, CIR production; modes `app|metadata|runtime` (`--build-stdlib=metadata|runtime`) | Frontend symbol resolution |
-| `ilemit` | `toolchain/ilemit` (`Emitter.Resolve.cs`, `Emitter.Assembly.cs`) | CIR → CIL one-to-one via `System.Reflection.Emit` (`PersistedAssemblyBuilder`); exact compile-reference resolution, no runtime fallback | Overload selection, Kotlin semantics, stdlib ABI inference |
-| `dll2klib` | `toolchain/dll2klib/Program.cs`, shared readers in `toolchain/ref-common` | One CLR assembly → metadata-only KLIB (signatures, generic constraints, Kotlin carrier metadata survive; bodies are not the contract) | Physical lowering of bodies |
-| Shared models | `toolchain/bir-common` (BIR/CIR types, carrier codecs, `CompilerCarrierCatalog.cs`), `toolchain/cir-common` | Serialized vocabularies + `Kolt.Runtime.CompilerServices` carrier *names* | Stage policy |
+| `bir2cir` | `src/compiler/bir2cir/{Binding,Lowering,Metadata,IR,Pipeline}`, `Program.cs` | Kotlin→CLR physical representation: type substitution, exact member binding, closures/coroutines/collections lowering, CIR production; modes `app|metadata|runtime` (`--build-stdlib=metadata|runtime`) | Frontend symbol resolution |
+| `ilemit` | `src/compiler/ilemit` (`Emitter.Resolve.cs`, `Emitter.Assembly.cs`) | CIR → CIL one-to-one via `System.Reflection.Emit` (`PersistedAssemblyBuilder`); exact compile-reference resolution, no runtime fallback | Overload selection, Kotlin semantics, stdlib ABI inference |
+| `dll2klib` | `src/compiler/dll2klib/Program.cs`, shared readers in `src/compiler/ir/ref-common` | One CLR assembly → metadata-only KLIB (signatures, generic constraints, Kotlin carrier metadata survive; bodies are not the contract) | Physical lowering of bodies |
+| Shared models | `src/compiler/ir/bir-common` (BIR/CIR types, carrier codecs, `CompilerCarrierCatalog.cs`), `src/compiler/ir/cir-common` | Serialized vocabularies + `Kolt.Runtime.CompilerServices` carrier *names* | Stage policy |
 | Stdlib | three artifacts from `libraries/stdlib/{common,clr,frontend,src,unsigned}` via `scripts/build-stdlib-{klib,ref,rt}.sh` + `scripts/lib.sh` `need_*` | Frontend KLIB (kotc `-classpath`), `Kolt.Private.Stdlib.dll` (compile-time `@Clr*` binding metadata for bir2cir), `Kolt.Stdlib.dll` (shipping bodies) | — |
-| MSBuild/packaging | `packaging/Kolt.Sdk`, `packaging/Kolt.Toolchain/build/Kolt.Toolchain.targets`, `toolchain/msbuild` (`Kolt.Build.dll` tasks) | Reference-set resolution, `dll2klib` response files, koltc argfiles, bir2cir/ilemit invocation, reference-assembly production | Language semantics |
+| MSBuild/packaging | `packaging/Kolt.Sdk`, `packaging/Kolt.Toolchain/build/Kolt.Toolchain.targets`, `src/compiler/msbuild` (`Kolt.Build.dll` tasks) | Reference-set resolution, `dll2klib` response files, koltc argfiles, bir2cir/ilemit invocation, reference-assembly production | Language semantics |
 
 Model generation: BIR/CIR types are generated from `docs/bir-cir.schema.json`
 by `scripts/generate-ir-model.py` (outputs in `toolchain/koltc/.../bir` and
-`toolchain/bir-common`); source-metadata models from
+`src/compiler/ir/bir-common`); source-metadata models from
 `docs/kotlin-typealias.schema.json`. Any new cross-stage fact (e.g. an
 allocation/effect annotation) must enter through the schema, not as a side
 channel — the schema/sanity gates enforce this.
@@ -121,7 +121,7 @@ Facts cross assemblies through two channels, both precedented:
 2. **CLR carrier attributes** emitted into assemblies under
    `Kolt.Runtime.CompilerServices` (`KotlinTypeMetadataAttribute`,
    `KotlinDeclarationIdentityAttribute`, `KotlinMemberMetadataAttribute`,
-   `KotlinSlotMetadataAttribute` — codecs in `toolchain/bir-common`,
+   `KotlinSlotMetadataAttribute` — codecs in `src/compiler/ir/bir-common`,
    catalogued in `CompilerCarrierCatalog.cs`), read back by
    `bir2cir/Metadata/ReferenceMetadataReader.cs` and round-tripped by
    `dll2klib` when they are compiler-produced.
@@ -185,7 +185,7 @@ What exists today that an ownership design can build on:
 - **`Span<T>`/`StackBuffer<T>` precedent.** Scoped, non-escaping stack
   memory already exists as compiler vocabulary: declarations in
   `libraries/stdlib/clr/kotlin/clr/CompilerIntrinsics.kt:48-63`, BIR typing
-  in `toolchain/bir2cir/IR/BirNodeType.cs:63-64`, well-known roles in
+  in `src/compiler/bir2cir/IR/BirNodeType.cs:63-64`, well-known roles in
   `ClrMemberResolution.WellKnown.cs:44`. The non-escape rule is currently a
   *documented UB boundary* (AGENTS.md "User-Program Undefined Behavior"),
   not a checked guarantee. It is the closest existing model for

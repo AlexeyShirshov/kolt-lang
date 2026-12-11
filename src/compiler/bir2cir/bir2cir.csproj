@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Shipped tool identity is the Kolt release identity, not the Microsoft.NET.Sdk default 1.0.0. -->
-  <Import Project="../../packaging/Kolt.Versions.props" />
+  <Import Project="../../../packaging/Kolt.Versions.props" />
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -9,82 +9,82 @@
     <AssemblyName>bir2cir</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../ref-common/ManagedReferenceCatalog.cs" Link="ManagedReferenceCatalog.cs" />
-    <Compile Include="../ref-common/ExactReferenceTypeName.cs" Link="ExactReferenceTypeName.cs" />
-    <Compile Include="../ref-common/ResponseFileArguments.cs" Link="ResponseFileArguments.cs" />
+    <Compile Include="../ir/ref-common/ManagedReferenceCatalog.cs" Link="ManagedReferenceCatalog.cs" />
+    <Compile Include="../ir/ref-common/ExactReferenceTypeName.cs" Link="ExactReferenceTypeName.cs" />
+    <Compile Include="../ir/ref-common/ResponseFileArguments.cs" Link="ResponseFileArguments.cs" />
     <!-- Shared single-source Type read/write helper of the BIR/CIR freeze (#37). Linked (not a project ref)
          so all three C# tools compile the SAME contract with no build-order dependency. -->
-    <Compile Include="../bir-common/TypeNode.cs" Link="TypeNode.cs" />
-    <Compile Include="../bir-common/BirLiteral.cs" Link="BirLiteral.cs" />
-    <Compile Include="../bir-common/BirLiteral.Json.cs" Link="BirLiteral.Json.cs" />
-    <Compile Include="../bir-common/BirLiteral.MessagePack.Generated.cs" Link="BirLiteral.MessagePack.Generated.cs" />
-    <Compile Include="../bir-common/BirFloatingLiteral.Generated.cs" Link="BirFloatingLiteral.Generated.cs" />
-    <Compile Include="../bir-common/TypeNode.Model.Generated.cs" Link="TypeNode.Model.Generated.cs" />
-    <Compile Include="../bir-common/TypeNode.Json.Generated.cs" Link="TypeNode.Json.Generated.cs" />
-    <Compile Include="../bir-common/TypeNode.MessagePack.Generated.cs" Link="TypeNode.MessagePack.Generated.cs" />
-    <Compile Include="../bir-common/TypeNodeCarrier.cs" Link="TypeNodeCarrier.cs" />
-    <Compile Include="../bir-common/NativeIteratorProtocol.cs" Link="NativeIteratorProtocol.cs" />
-    <Compile Include="../bir-common/TypeNodeCarrierSelfTest.cs" Link="TypeNodeCarrierSelfTest.cs" />
-    <Compile Include="../bir-common/TypeParameterDeclaration.Model.Generated.cs" Link="TypeParameterDeclaration.Model.Generated.cs" />
-    <Compile Include="../bir-common/TypeParameterDeclaration.Dom.Generated.cs" Link="TypeParameterDeclaration.Dom.Generated.cs" />
-    <Compile Include="../bir-common/SourceMetadata.Model.Generated.cs" Link="SourceMetadata.Model.Generated.cs" />
-    <Compile Include="../bir-common/NativeAnnotationValues.cs" Link="NativeAnnotationValues.cs" />
-    <Compile Include="../bir-common/NativePseudoAnnotation.cs" Link="NativePseudoAnnotation.cs" />
-    <Compile Include="../bir-common/SourceMetadata.Json.Generated.cs" Link="SourceMetadata.Json.Generated.cs" />
-    <Compile Include="../bir-common/SourceMetadata.MessagePack.Generated.cs" Link="SourceMetadata.MessagePack.Generated.cs" />
-    <Compile Include="../bir-common/BirCarrier.MessagePack.cs" Link="BirCarrier.MessagePack.cs" />
-    <Compile Include="../bir-common/DeclarationIdentityMetadata.cs" Link="DeclarationIdentityMetadata.cs" />
-    <Compile Include="../bir-common/SlotMetadata.cs" Link="SlotMetadata.cs" />
-    <Compile Include="../bir-common/TypeMetadata.cs" Link="TypeMetadata.cs" />
-    <Compile Include="../bir-common/CompilerCarrierCatalog.cs" Link="CompilerCarrierCatalog.cs" />
-    <Compile Include="../bir-common/MemberMetadata.cs" Link="MemberMetadata.cs" />
-    <Compile Include="../bir-common/MemberInvocationMetadata.cs" Link="MemberInvocationMetadata.cs" />
-    <Compile Include="../bir-common/IrMessagePack.cs" Link="IrMessagePack.cs" />
-    <Compile Include="../cir-common/Attribute.Model.Generated.cs" Link="Attribute.Model.Generated.cs" />
-    <Compile Include="../cir-common/AttributeJson.cs" Link="AttributeJson.cs" />
-    <Compile Include="../cir-common/AttributeSelfTest.cs" Link="AttributeSelfTest.cs" />
-    <Compile Include="../cir-common/Declaration.Model.Generated.cs" Link="Declaration.Model.Generated.cs" />
-    <Compile Include="../cir-common/Executable.Model.Generated.cs" Link="Executable.Model.Generated.cs" />
-    <Compile Include="../cir-common/Executable.cs" Link="Executable.cs" />
-    <Compile Include="../cir-common/ExecutableSelfTest.cs" Link="ExecutableSelfTest.cs" />
-    <Compile Include="../cir-common/Declaration.cs" Link="Declaration.cs" />
-    <Compile Include="../cir-common/DeclarationJson.cs" Link="DeclarationJson.cs" />
-    <Compile Include="../cir-common/MessagePack.Generated.cs" Link="CirMessagePack.Generated.cs" />
-    <Compile Include="../cir-common/CirFileCodec.cs" Link="CirFileCodec.cs" />
-    <Compile Include="../cir-common/MessagePackSelfTest.cs" Link="MessagePackSelfTest.cs" />
-    <Compile Include="../cir-common/DeclarationSelfTest.cs" Link="DeclarationSelfTest.cs" />
-    <Compile Include="../cir-common/OptionalField.cs" Link="OptionalField.cs" />
-    <Compile Include="../cir-common/IrSanity.Cir.cs" Link="IrSanity.Cir.cs" />
-    <Compile Include="../bir-common/FunctionPointerVocabulary.cs" Link="FunctionPointerVocabulary.cs" />
-    <Compile Include="../ref-common/RawSignatureTypeProvider.cs" Link="RawSignatureTypeProvider.cs" />
-    <Compile Include="../bir-common/NativeSignatureReader.cs" Link="NativeSignatureReader.cs" />
-    <Compile Include="../bir-common/NullableRepresentationFrame.cs" Link="NullableRepresentationFrame.cs" />
+    <Compile Include="../ir/bir-common/TypeNode.cs" Link="TypeNode.cs" />
+    <Compile Include="../ir/bir-common/BirLiteral.cs" Link="BirLiteral.cs" />
+    <Compile Include="../ir/bir-common/BirLiteral.Json.cs" Link="BirLiteral.Json.cs" />
+    <Compile Include="../ir/bir-common/BirLiteral.MessagePack.Generated.cs" Link="BirLiteral.MessagePack.Generated.cs" />
+    <Compile Include="../ir/bir-common/BirFloatingLiteral.Generated.cs" Link="BirFloatingLiteral.Generated.cs" />
+    <Compile Include="../ir/bir-common/TypeNode.Model.Generated.cs" Link="TypeNode.Model.Generated.cs" />
+    <Compile Include="../ir/bir-common/TypeNode.Json.Generated.cs" Link="TypeNode.Json.Generated.cs" />
+    <Compile Include="../ir/bir-common/TypeNode.MessagePack.Generated.cs" Link="TypeNode.MessagePack.Generated.cs" />
+    <Compile Include="../ir/bir-common/TypeNodeCarrier.cs" Link="TypeNodeCarrier.cs" />
+    <Compile Include="../ir/bir-common/NativeIteratorProtocol.cs" Link="NativeIteratorProtocol.cs" />
+    <Compile Include="../ir/bir-common/TypeNodeCarrierSelfTest.cs" Link="TypeNodeCarrierSelfTest.cs" />
+    <Compile Include="../ir/bir-common/TypeParameterDeclaration.Model.Generated.cs" Link="TypeParameterDeclaration.Model.Generated.cs" />
+    <Compile Include="../ir/bir-common/TypeParameterDeclaration.Dom.Generated.cs" Link="TypeParameterDeclaration.Dom.Generated.cs" />
+    <Compile Include="../ir/bir-common/SourceMetadata.Model.Generated.cs" Link="SourceMetadata.Model.Generated.cs" />
+    <Compile Include="../ir/bir-common/NativeAnnotationValues.cs" Link="NativeAnnotationValues.cs" />
+    <Compile Include="../ir/bir-common/NativePseudoAnnotation.cs" Link="NativePseudoAnnotation.cs" />
+    <Compile Include="../ir/bir-common/SourceMetadata.Json.Generated.cs" Link="SourceMetadata.Json.Generated.cs" />
+    <Compile Include="../ir/bir-common/SourceMetadata.MessagePack.Generated.cs" Link="SourceMetadata.MessagePack.Generated.cs" />
+    <Compile Include="../ir/bir-common/BirCarrier.MessagePack.cs" Link="BirCarrier.MessagePack.cs" />
+    <Compile Include="../ir/bir-common/DeclarationIdentityMetadata.cs" Link="DeclarationIdentityMetadata.cs" />
+    <Compile Include="../ir/bir-common/SlotMetadata.cs" Link="SlotMetadata.cs" />
+    <Compile Include="../ir/bir-common/TypeMetadata.cs" Link="TypeMetadata.cs" />
+    <Compile Include="../ir/bir-common/CompilerCarrierCatalog.cs" Link="CompilerCarrierCatalog.cs" />
+    <Compile Include="../ir/bir-common/MemberMetadata.cs" Link="MemberMetadata.cs" />
+    <Compile Include="../ir/bir-common/MemberInvocationMetadata.cs" Link="MemberInvocationMetadata.cs" />
+    <Compile Include="../ir/bir-common/IrMessagePack.cs" Link="IrMessagePack.cs" />
+    <Compile Include="../ir/cir-common/Attribute.Model.Generated.cs" Link="Attribute.Model.Generated.cs" />
+    <Compile Include="../ir/cir-common/AttributeJson.cs" Link="AttributeJson.cs" />
+    <Compile Include="../ir/cir-common/AttributeSelfTest.cs" Link="AttributeSelfTest.cs" />
+    <Compile Include="../ir/cir-common/Declaration.Model.Generated.cs" Link="Declaration.Model.Generated.cs" />
+    <Compile Include="../ir/cir-common/Executable.Model.Generated.cs" Link="Executable.Model.Generated.cs" />
+    <Compile Include="../ir/cir-common/Executable.cs" Link="Executable.cs" />
+    <Compile Include="../ir/cir-common/ExecutableSelfTest.cs" Link="ExecutableSelfTest.cs" />
+    <Compile Include="../ir/cir-common/Declaration.cs" Link="Declaration.cs" />
+    <Compile Include="../ir/cir-common/DeclarationJson.cs" Link="DeclarationJson.cs" />
+    <Compile Include="../ir/cir-common/MessagePack.Generated.cs" Link="CirMessagePack.Generated.cs" />
+    <Compile Include="../ir/cir-common/CirFileCodec.cs" Link="CirFileCodec.cs" />
+    <Compile Include="../ir/cir-common/MessagePackSelfTest.cs" Link="MessagePackSelfTest.cs" />
+    <Compile Include="../ir/cir-common/DeclarationSelfTest.cs" Link="DeclarationSelfTest.cs" />
+    <Compile Include="../ir/cir-common/OptionalField.cs" Link="OptionalField.cs" />
+    <Compile Include="../ir/cir-common/IrSanity.Cir.cs" Link="IrSanity.Cir.cs" />
+    <Compile Include="../ir/bir-common/FunctionPointerVocabulary.cs" Link="FunctionPointerVocabulary.cs" />
+    <Compile Include="../ir/ref-common/RawSignatureTypeProvider.cs" Link="RawSignatureTypeProvider.cs" />
+    <Compile Include="../ir/bir-common/NativeSignatureReader.cs" Link="NativeSignatureReader.cs" />
+    <Compile Include="../ir/bir-common/NullableRepresentationFrame.cs" Link="NullableRepresentationFrame.cs" />
     <!-- Shared #370 scalar member reference: the ONE fully resolved external-member identity bir2cir authors and
          ilemit looks up exactly. Linked for the same reason as TypeNode — one compiled contract, no build order. -->
-    <Compile Include="../bir-common/MemberRefNode.cs" Link="MemberRefNode.cs" />
+    <Compile Include="../ir/bir-common/MemberRefNode.cs" Link="MemberRefNode.cs" />
     <!-- Shared JSON depth bound for BIR/CIR read/write (#147: default MaxDepth 64 crashes on deeply-nested lambdas). -->
-    <Compile Include="../bir-common/BirJson.cs" Link="BirJson.cs" />
-    <Compile Include="../bir-common/LiteralText.cs" Link="LiteralText.cs" />
+    <Compile Include="../ir/bir-common/BirJson.cs" Link="BirJson.cs" />
+    <Compile Include="../ir/bir-common/LiteralText.cs" Link="LiteralText.cs" />
     <!-- Shared layer-agnostic IR SANITY invariants (#84 P4 / #112 P4). Run by BOTH bir2cir (on its CIR output) and
          ilemit (at the head of EmitAssembly); scripts/verify-sanity.py mirrors them offline. -->
-    <Compile Include="../bir-common/IrSanity.cs" Link="IrSanity.cs" />
+    <Compile Include="../ir/bir-common/IrSanity.cs" Link="IrSanity.cs" />
     <!-- Shared mutable/read-only collection face relation: bir2cir STATES the read-only sibling in `interfaces`,
          the IrSanity gate above REFUSES a document that omits one. One table so the two cannot drift. -->
-    <Compile Include="../bir-common/CollectionViewFaces.cs" Link="CollectionViewFaces.cs" />
+    <Compile Include="../ir/bir-common/CollectionViewFaces.cs" Link="CollectionViewFaces.cs" />
     <!-- Shared "may this type be an instance field?" oracle + the diagnostics its three minting sites share
          (suspend SM spills, suspend-lambda captures, closure captures). bir2cir is the only tool that mints
          heap storage for a Kotlin value, so it is the only linker. -->
-    <Compile Include="../bir-common/FieldLegality.cs" Link="FieldLegality.cs" />
+    <Compile Include="../ir/bir-common/FieldLegality.cs" Link="FieldLegality.cs" />
     <!-- Q1 (re-readable) and Q2 (droppable) of the four value questions — the two whose answers are pure facts
          about the node vocabulary. The file heads the roster of all four and where the other two live. -->
-    <Compile Include="../bir-common/ValueStability.cs" Link="ValueStability.cs" />
+    <Compile Include="../ir/bir-common/ValueStability.cs" Link="ValueStability.cs" />
     <!-- Raw ECMA metadata validation shared with dll2klib. Reflection does not expose every legal
          CustomAttribute parent (InterfaceImpl/GenericParamConstraint), so trust-boundary checks cannot use MLC. -->
     <Compile Include="../dll2klib/MetadataAttributes.cs" Link="MetadataAttributes.cs" />
     <Compile Include="../dll2klib/NullableFrameMetadata.cs" Link="NullableFrameMetadata.cs" />
     <!-- Shared node-local "what type does this expression node produce?" derivation — the suspend lowering's
          operand plans and the call-evaluation plan's address pins both mint locals and need one answer. -->
-    <Compile Include="../bir-common/NodeType.cs" Link="NodeType.cs" />
+    <Compile Include="../ir/bir-common/NodeType.cs" Link="NodeType.cs" />
   </ItemGroup>
   <ItemGroup>
     <!-- Read the metadata-only reference stdlib (throw-stub bodies, kotlin.* signatures) WITHOUT a runtime load:

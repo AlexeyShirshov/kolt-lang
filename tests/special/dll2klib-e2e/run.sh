@@ -35,7 +35,7 @@ need_stdlib_ref
 need_stdlib_rt
 need_dotnet_reference_sets
 
-dotnet build "$ROOT/toolchain/dll2klib/dll2klib.csproj" -c Release -o "$OUT/tools" -v:q --nologo
+dotnet build "$ROOT/src/compiler/dll2klib/dll2klib.csproj" -c Release -o "$OUT/tools" -v:q --nologo
 dotnet run --project "$ROOT/tests/special/dll2klib-e2e/signature-identity/Probe.csproj" -c Release \
 	-- "$OUT/tools/dll2klib.dll" "$OUT/conversion-shapes"
 dotnet build "$ROOT/tests/roundtrip/metadata-inspector/CompanionMetadataInspector.csproj" \

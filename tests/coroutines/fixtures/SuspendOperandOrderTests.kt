@@ -1,5 +1,5 @@
 // OPERAND ORDER ACROSS A SUSPENSION — the acceptance battery for bir2cir's stage-0 operand plan
-// (toolchain/bir2cir/SuspendOperandPlan.cs). Every shape here is a program the frontend accepts and Kotlin gives
+// (src/compiler/bir2cir/SuspendOperandPlan.cs). Every shape here is a program the frontend accepts and Kotlin gives
 // one unambiguous meaning; each one was wrong (or refused) until an operand carrying a suspension became a plan
 // binding materialised ahead of the node that consumes it.
 //

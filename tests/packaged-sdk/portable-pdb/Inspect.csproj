@@ -3,7 +3,7 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
-    <KoltSharedIrDirectory Condition="'$(KoltSharedIrDirectory)' == ''">$(MSBuildThisFileDirectory)../../../toolchain/bir-common</KoltSharedIrDirectory>
+    <KoltSharedIrDirectory Condition="'$(KoltSharedIrDirectory)' == ''">$(MSBuildThisFileDirectory)../../../src/compiler/ir/bir-common</KoltSharedIrDirectory>
     <KoltDll2KlibDirectory Condition="'$(KoltDll2KlibDirectory)' == ''">$(MSBuildThisFileDirectory)../../../build/dll2klib-bin</KoltDll2KlibDirectory>
   </PropertyGroup>
   <ItemGroup>
