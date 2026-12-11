@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="380" viewBox="0 0 800 380" role="img" aria-labelledby="title desc">
+  <title id="title">Resource obligations</title>
+  <desc id="desc">Illustrative transaction protocol — success and error paths</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#728398"/></marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#218775"/></marker>
+    <marker id="err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#bd514d"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="30" y="35" text-anchor="start" font-size="22" font-weight="700" fill="#17283b">Resource obligations</text>
+    <text x="30" y="58" text-anchor="start" font-size="13" font-weight="400" fill="#4e6074">Illustrative transaction protocol — success and error paths</text>
+    <rect x="270" y="86" width="260" height="58" rx="10" fill="#eef8f6" stroke="#218775" stroke-width="1.5"/>
+    <text x="400" y="109.5" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">Active transaction</text>
+    <text x="400" y="130.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Owned resource</text>
+    <rect x="30" y="184" width="220" height="58" rx="10" fill="#f1f5fa" stroke="#95a6b9" stroke-width="1.5"/>
+    <text x="140" y="207.5" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">Commit</text>
+    <text x="140" y="228.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Successful operation</text>
+    <rect x="290" y="184" width="220" height="58" rx="10" fill="#f1f5fa" stroke="#95a6b9" stroke-width="1.5"/>
+    <text x="400" y="207.5" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">Rollback / recovery</text>
+    <text x="400" y="228.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Error path</text>
+    <rect x="550" y="184" width="220" height="58" rx="10" fill="#fff3f2" stroke="#bd514d" stroke-width="1.5"/>
+    <text x="660" y="207.5" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">Unresolved obligation</text>
+    <text x="660" y="228.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Reject unsafe exit</text>
+    <path d="M330 144 V162 H140 V178" fill="none" stroke="#728398" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M400 144 V178" fill="none" stroke="#728398" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M470 144 V162 H660 V178" fill="none" stroke="#bd514d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#err)"/>
+    <rect x="150" y="280" width="380" height="62" rx="10" fill="#eef8f6" stroke="#218775" stroke-width="1.5"/>
+    <text x="340" y="305.5" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">Finalize and release</text>
+    <text x="340" y="326.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Discharge resource obligation</text>
+    <path d="M140 242 V260 H260 V274" fill="none" stroke="#218775" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+    <path d="M400 242 V274" fill="none" stroke="#218775" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+    <rect x="550" y="280" width="220" height="62" rx="10" fill="#fff3f2" stroke="#bd514d" stroke-width="1.5"/>
+    <text x="660" y="305.5" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">Use consumed resource</text>
+    <text x="660" y="326.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Reject</text>
+    <path d="M530 311 H544" fill="none" stroke="#bd514d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#err)"/>
+    <text x="400" y="362" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Commit, rollback and cleanup failure semantics must be specified by the adapter.</text>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="380" viewBox="0 0 800 380" role="img" aria-labelledby="title desc">
+  <title id="title">Transitive allocation checking</title>
+  <desc id="desc">Candidate noalloc contract — a local inspection alone is insufficient</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#728398"/></marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#218775"/></marker>
+    <marker id="err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#bd514d"/></marker>
+  </defs>
+  <rect width="800" height="380" rx="14" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="30" y="35" text-anchor="start" font-size="22" font-weight="700" fill="#17283b">Transitive allocation checking</text>
+    <text x="30" y="58" text-anchor="start" font-size="13" font-weight="400" fill="#4e6074">Candidate noalloc contract — a local inspection alone is insufficient</text>
+    <rect x="30" y="88" width="340" height="60" rx="10" fill="#f1f5fa" stroke="#95a6b9" stroke-width="1.5"/>
+    <text x="200" y="112.5" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">Direct operations</text>
+    <text x="200" y="133.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Allocations, boxing, closures</text>
+    <rect x="430" y="88" width="340" height="60" rx="10" fill="#f1f5fa" stroke="#95a6b9" stroke-width="1.5"/>
+    <text x="600" y="112.5" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">Reachable calls</text>
+    <text x="600" y="133.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Generics, dispatch, external effects</text>
+    <rect x="245" y="184" width="310" height="62" rx="10" fill="#eef8f6" stroke="#218775" stroke-width="1.5"/>
+    <text x="400" y="209.5" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">Combine effects</text>
+    <text x="400" y="230.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">All paths within contract scope</text>
+    <path d="M200 148 V166 H330 V178" fill="none" stroke="#728398" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M600 148 V166 H470 V178" fill="none" stroke="#728398" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="30" y="286" width="340" height="56" rx="10" fill="#eef8f6" stroke="#218775" stroke-width="1.5"/>
+    <text x="200" y="308.5" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">Accept checked contract</text>
+    <text x="200" y="329.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">All effects proven allocation-free</text>
+    <rect x="430" y="286" width="340" height="56" rx="10" fill="#fff3f2" stroke="#bd514d" stroke-width="1.5"/>
+    <text x="600" y="308.5" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">Reject or narrow contract</text>
+    <text x="600" y="329.5" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Allocation detected or effect unknown</text>
+    <path d="M330 246 V266 H200 V280" fill="none" stroke="#218775" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+    <path d="M470 246 V266 H600 V280" fill="none" stroke="#bd514d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#err)"/>
+    <text x="400" y="362" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">No managed allocation in one function does not imply zero GC pauses in the process.</text>
+  </g>
+</svg>
