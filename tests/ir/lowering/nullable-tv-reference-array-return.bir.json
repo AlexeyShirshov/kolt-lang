@@ -36,7 +36,7 @@
             "k": "callStatic",
             "owner": null,
             "method": "copyOf",
-            "declarationId": "kolt-declaration-v1:979f101ad90c44af378f8168bd1ad9874bb9866361d12739f641e901d98b631e",
+            "declarationId": "kolt-declaration-v1:f8cab54447c96e14f2edc1cacdd50331fec3d4eb24933381492dbb46e0464e10",
             "sig": [
               { "t": "array", "elem": { "t": "tv", "scope": "method", "i": 0 } },
               { "t": "fqn", "name": "kotlin.Int" }
@@ -67,7 +67,7 @@
             "k": "callStatic",
             "owner": null,
             "method": "copyOf",
-            "declarationId": "kolt-declaration-v1:979f101ad90c44af378f8168bd1ad9874bb9866361d12739f641e901d98b631e",
+            "declarationId": "kolt-declaration-v1:f8cab54447c96e14f2edc1cacdd50331fec3d4eb24933381492dbb46e0464e10",
             "sig": [
               { "t": "array", "elem": { "t": "tv", "scope": "method", "i": 0 } },
               { "t": "fqn", "name": "kotlin.Int" }

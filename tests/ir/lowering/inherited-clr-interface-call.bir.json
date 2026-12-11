@@ -74,7 +74,7 @@
                 "member": "close",
                 "kind": "method",
                 "arity": 0,
-                "declarationId": "kolt-declaration-v1:177bf7989c107eae7e39affc012946f407dbf45f52c07fc69affd52711c0d9b5"
+                "declarationId": "kolt-declaration-v1:44b46ef371a330a047d737fd9211048b63d9dbe30bb2a6df8fc803419ffb0c72"
               }
             ]
           }
@@ -232,7 +232,7 @@
                 "member": "clear",
                 "kind": "method",
                 "arity": 0,
-                "declarationId": "kolt-declaration-v1:fffbbfa33caf0a7a05d280edb486dfd973ad2ba4d9a9557be8104b6dce07dbdf"
+                "declarationId": "kolt-declaration-v1:797ea749b02ca229ee588427b2676728ce9e9ae4f5e2c42cfd533af23dd0d812"
               }
             ]
           }
