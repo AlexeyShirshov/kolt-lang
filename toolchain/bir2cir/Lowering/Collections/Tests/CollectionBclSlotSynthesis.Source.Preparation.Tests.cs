@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CollectionBclSlotSynthesis
 {
@@ -23,7 +23,7 @@ static partial class CollectionBclSlotSynthesis
         // A later file owns the base. Source closure must still substitute its
         // full captured+own frame rather than only the current own parameters.
         var first = new BirFileDeclaration { Types = new IBirTypeDeclaration[] { child } };
-        var slot = new BirFunctionDeclaration { Name = "dotktContains", DeclarationSourceName = "dotktContains",
+        var slot = new BirFunctionDeclaration { Name = "koltContains", DeclarationSourceName = "koltContains",
             Params = new[] { new BirParameter { Name = "element", Type = new TypeNode.Fqn("System.Object") } },
             Ret = new TypeNode.Fqn("System.Boolean") };
         var slots = new BirInterfaceDefinition { Kind = "interface", Name = KotlinCollectionSlotSynthesis.CollectionDefaultSlots,
@@ -31,8 +31,8 @@ static partial class CollectionBclSlotSynthesis
         var second = new BirFileDeclaration { Types = new IBirTypeDeclaration[] { baseType, slots } };
         var refs = ReferenceMetadataIndex.Build(new[] { typeof(object).Assembly.Location });
         RecordContracts(new[] { first, second }, refs);
-        var baseContract = baseType.DotktKotlinMutableCollectionContract.Value;
-        var childContract = child.DotktKotlinMutableCollectionContract.Value;
+        var baseContract = baseType.KoltKotlinMutableCollectionContract.Value;
+        var childContract = child.KoltKotlinMutableCollectionContract.Value;
         Check(baseContract.Types.Count == 1 && baseContract.Types[0] is TypeNode.Fqn { Args: [TypeNode.Tv { Scope: "type", I: 1 }] }
             && childContract.Types.Count == 1 && childContract.Types[0] is TypeNode.Fqn { Args: [TypeNode.Fqn {
                 Name: "kotlin.coroutines.Continuation", Args: [TypeNode.Tv { Scope: "type", I: 0 }] }] },
@@ -45,7 +45,7 @@ static partial class CollectionBclSlotSynthesis
         var frozen = childContract.FrozenText;
         ContinuationErasure.Apply(first, refs); ContinuationErasure.Apply(second, refs);
         Check(((TypeNode.Fqn)((TypeNode.Fqn)child.Base.Value).Args[1]).Args[0] is TypeNode.Fqn { Name: "kotlin.Any" }
-            && ReferenceEquals(child.DotktKotlinMutableCollectionContract.Value, childContract) && childContract.FrozenText == frozen
+            && ReferenceEquals(child.KoltKotlinMutableCollectionContract.Value, childContract) && childContract.FrozenText == frozen
             && ((TypeNode.Fqn)((TypeNode.Fqn)childContract.Types[0]).Args[0]).Args[0] is TypeNode.Tv { I: 0 },
             "Continuation changed an immutable operational source contract");
         var aliases = new Dictionary<string, string>(StringComparer.Ordinal) { [mutable] = ICollection };
@@ -65,7 +65,7 @@ static partial class CollectionBclSlotSynthesis
                 publications++;
             });
         var methods = baseType.Methods.Value;
-        Check(publications == 1 && !baseType.DotktKotlinMutableCollectionContract.IsPresent && !child.DotktKotlinMutableCollectionContract.IsPresent
+        Check(publications == 1 && !baseType.KoltKotlinMutableCollectionContract.IsPresent && !child.KoltKotlinMutableCollectionContract.IsPresent
             && methods.Select(method => method.Name.Value).Order().SequenceEqual(new[] { "Contains", "CopyTo", "get_IsReadOnly" }.Order())
             && child.Methods.Value.Length == 0,
             "typed consumer did not consume frozen contracts or duplicated inherited native slots");

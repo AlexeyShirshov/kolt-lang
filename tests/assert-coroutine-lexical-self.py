@@ -60,7 +60,7 @@ command = ["dotnet", str(verifiers[-1]), str(assembly.resolve()), "-r", str(Path
 result = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 log.write_text(result.stdout)
 for method in verified_methods:
-    assert f"Verifying [DotKt.Stdlib]{method}\n" in result.stdout, f"actual runtime method not verified: {method}"
+    assert f"Verifying [Kolt.Stdlib]{method}\n" in result.stdout, f"actual runtime method not verified: {method}"
 assert result.returncode == 0, f"stdlib lexical-self methods fail strict ILVerify: {log}, exit{result.returncode}"
 assert not re.search(r"^\[(?:IL|MD)\]: Error", result.stdout, re.MULTILINE)
 assert f"All Classes and Methods in {assembly.resolve()} Verified." in result.stdout, "incomplete verification"

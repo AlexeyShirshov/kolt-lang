@@ -24,7 +24,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json.Nodes;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public static class NodeType
 {
@@ -104,12 +104,12 @@ public static class NodeType
     /// PRECEDENCE of the three result-type stamps — `sty`, then `ret`, then `dynRet` — stated ONCE, here, for every
     /// reader in the toolchain (#199; spec §2.7 *One deriver, two layers*):
     ///
-    ///   `sty` is the FRONTEND's INSTANTIATED static type, stamped per CALL SITE at kotc's `expr()` chokepoint, so
+    ///   `sty` is the FRONTEND's INSTANTIATED static type, stamped per CALL SITE at koltc's `expr()` chokepoint, so
     ///   where it exists it is the precise answer to "what does THIS node produce".
     ///   `ret` is emitted only when the callee or its owner is GENERIC (`retHintStr`) — that is, exactly where it may
     ///   name the UNinstantiated DECLARED type (`T`, not `kotlin.Int`). Reading it first typed every generic-owner
     ///   call by its declaration instead of by its use.
-    ///   `dynRet` (the @Clr dynamic-dispatch return) is last: on a kotc-emitted `callInstance` it is a copy of the
+    ///   `dynRet` (the @Clr dynamic-dispatch return) is last: on a koltc-emitted `callInstance` it is a copy of the
     ///   same instantiated type as `sty`, and a bir2cir synthesizer that stamps only `dynRet` means it.
     ///
     /// This rests on one INVARIANT, which is a contract on every pass and not on this file: A PASS THAT CHANGES A
@@ -137,7 +137,7 @@ public static class NodeType
             case "cond":
             {
                 // An expression-level ternary (`if`-expr / elvis / when-expr): its unified branch type when the
-                // producer stamped one — and kotc's `!!`, elvis and safe-call desugars stamp NONE — else a BRANCH's.
+                // producer stamped one — and koltc's `!!`, elvis and safe-call desugars stamp NONE — else a BRANCH's.
                 // A branch that never yields a value (`x!!`'s `throw`, an elvis `return`) says nothing about the type
                 // of the value the OTHER branch produces, so it may not answer while the other one can: the value of
                 // `{ var __nn = x; __nn != null ? __nn : throw }` is an `x`, not a `Nothing`.
@@ -162,7 +162,7 @@ public static class NodeType
             case "byrefOf":
                 return AddressOf(recurse(o["inner"]));
             case "arrayGet":
-                // A bir2cir-authored read carries `elem`; kotc's does NOT (BirEmitterCalls emits the faithful
+                // A bir2cir-authored read carries `elem`; koltc's does NOT (BirEmitterCalls emits the faithful
                 // `{array,index}` intrinsic and leaves the element to be derived), so fall back to the ARRAY's own
                 // type — which is where the element genuinely lives.
                 return TypeJson.Read(o["elem"]) ?? ElementOf(recurse(o["array"]), primArrayElem);
@@ -186,7 +186,7 @@ public static class NodeType
                 // expression has no value" apart from "I could not work out what its value is", and the two want
                 // opposite responses: the first is ordinary code to emit in place, the second a dropped type to
                 // report. `break`/`continue` in expression position arrive as a `valueBlock` whose result is one
-                // of these (kotc's `breakContinueExpr`), so the block arm below answers `Nothing` for them too.
+                // of these (koltc's `breakContinueExpr`), so the block arm below answers `Nothing` for them too.
                 return NothingTn;
             case "arrayLen": case "enumOrdinal":
                 return IntTn;
@@ -215,8 +215,8 @@ public static class NodeType
                     ? new TypeNode.Fqn("System.Span", new[] { sse }) : null;
             case "stackAlloc":
                 // A raw `localloc` pointer, which this backend spells with the marker FQN its own `var` declarations
-                // use (kotc BirEmitterInline).
-                return new TypeNode.Fqn("dotkt$stackptr");
+                // use (koltc BirEmitterInline).
+                return new TypeNode.Fqn("kolt$stackptr");
             case "newClosure": case "newDelegate": case "newSam": case "newSuspendLambda":
             case "newBoundDelegate": case "newBoundClrDelegate": case "newClrStaticDelegate":
                 // The FUNCTION type when the producer knew one; else the synthesized class the node constructs,
@@ -250,7 +250,7 @@ public static class NodeType
     /// <summary>
     /// The type a `valueBlock` produces: its `result`, derived with the block's OWN `var` declarations in scope. The
     /// block IS their declaration site, so reading them keeps this node-local — and it is the only way the `!!`,
-    /// elvis and safe-call desugars can be typed at all, since kotc stamps neither the block, nor the `cond` it
+    /// elvis and safe-call desugars can be typed at all, since koltc stamps neither the block, nor the `cond` it
     /// results in, nor the `local` read of the temp the block declares: `{ var __nn = e; __nn != null ? __nn : throw }`
     /// is typed only by `__nn`'s own declaration, one level below the result. A node the block does not declare falls
     /// back to the caller's FULL deriver, so an index-only kind (a call carrying no `sty`) still resolves there.

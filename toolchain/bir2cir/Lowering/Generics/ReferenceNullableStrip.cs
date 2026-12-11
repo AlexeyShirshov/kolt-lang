@@ -1,6 +1,6 @@
 using System;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // COMPREHENSIVE reference-nullable strip (#37/#48). ilemit's MapType asserts that a `{t:nullable}` node it maps has a
 // VALUE inner (a reference `Nullable<referenceType>` is not a real CLR type — a reference is nullable in IL regardless).

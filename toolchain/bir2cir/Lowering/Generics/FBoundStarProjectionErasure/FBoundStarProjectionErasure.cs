@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // CLR generics are reified and invariant, so a Kotlin star projection cannot be represented by substituting Any
 // (`G<*>` -> `G<object>`): a `G<Concrete>` value is not a `G<object>`. Give each used local generic a
@@ -14,7 +14,7 @@ using DotKt.Cir;
 //
 // BIR faithfully carries `{t:"star"}`. This pass synthesizes the CLR-facing interface, attaches it to the generic
 // declaration, and uses it for ordinary generic reference values and erased runtime classifier tests/casts. Reference and
-// runtime builds both run it, so downstream compilations recognize the view from trusted DotKt metadata. BIR from an
+// runtime builds both run it, so downstream compilations recognize the view from trusted Kolt metadata. BIR from an
 // older toolchain is unsupported: `G<Any>` is always the concrete Kotlin type and is never guessed back into `G<*>`.
 static partial class FBoundStarProjectionErasure
 {
@@ -979,7 +979,7 @@ static partial class FBoundStarProjectionErasure
         // A foreign/reified construction containing an owner slot is not covariantly substitutable in general:
         // List<T> is not List<object>, T[] is not object[] for value T, and Func<T,R> has variance of its own.
         // The existential slot therefore carries the whole value as object; the forwarding bridge casts that object
-        // back to the exact closed declaration type before calling the real member. DotKt-authored generic results
+        // back to the exact closed declaration type before calling the real member. Kolt-authored generic results
         // were handled by the two nominal existential cases above and retain their identity-preserving view.
         TypeNode.Fqn { Args: { } args } when args.Any(ContainsOwnerTv)
             => new TypeNode.Fqn("kotlin.Any"),

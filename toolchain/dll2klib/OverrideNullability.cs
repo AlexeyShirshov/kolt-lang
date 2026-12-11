@@ -3,8 +3,8 @@ using System.Collections.Immutable;
 using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
-using DotKt.Klib.Metadata;
-using KType = DotKt.Klib.Metadata.Type;
+using Kolt.Klib.Metadata;
+using KType = Kolt.Klib.Metadata.Type;
 
 internal sealed partial class AssemblyScanner
 {
@@ -111,7 +111,7 @@ internal sealed partial class AssemblyScanner
         void Apply(int i, MethodDefinitionHandle decl)
         {
             var parent = bases[i];
-            if (!visited.Add((i, decl)) || parent.Decoder.Attributes.IsDotKtAssembly) return;
+            if (!visited.Add((i, decl)) || parent.Decoder.Attributes.IsKoltAssembly) return;
             var declaration = parent.Reader.GetMethodDefinition(decl);
             var ctx = InheritedContext(parent.Reader, decl, declaration);
             var surface = declaration.DecodeProjectedSignature(parent.Decoder, ctx);

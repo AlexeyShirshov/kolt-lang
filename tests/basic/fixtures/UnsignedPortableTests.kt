@@ -4,7 +4,7 @@ import System.Type
 
 // Native aliases can bypass Kotlin helper bodies. Exercise the real current stdlib methods by exact CLR signature too.
 private fun unsignedPortableHelper(name: String, vararg args: Any?): Any? {
-    val owner = Type.GetType("kotlin.UnsignedKt, DotKt.Stdlib")!!
+    val owner = Type.GetType("kotlin.UnsignedKt, Kolt.Stdlib")!!
     val types = Array<Type>(args.size) { (args[it] as System.Object).GetType() }
     val flags = BindingFlags.Public or BindingFlags.NonPublic or BindingFlags.Static
     return owner.GetMethod(name, flags, null, types, null)!!.Invoke(null, Array<Any?>(args.size) { args[it] })

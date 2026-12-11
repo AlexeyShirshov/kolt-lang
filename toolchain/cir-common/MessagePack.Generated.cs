@@ -4,9 +4,9 @@
 using System;
 using System.Buffers;
 using System.Collections.Generic;
-using DotKt.Bir;
+using Kolt.Bir;
 using MessagePack;
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 public static class CirMessagePack
 {

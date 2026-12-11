@@ -9,7 +9,7 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Toolchain;
+using Kolt.Toolchain;
 
 static class IlEmit
 {
@@ -119,8 +119,8 @@ static class IlEmit
                     throw new InvalidOperationException("Portable PDB must have a distinct output path.");
             }
             using var target = new TargetReferenceUniverse(compileRefs, runtimeRefs, targetRid, ridGraphPath);
-            var files = new List<DotKt.Cir.CirFileDeclaration>();
-            foreach (var path in bir) files.Add(DotKt.Cir.CirFileCodec.Read(path));
+            var files = new List<Kolt.Cir.CirFileDeclaration>();
+            foreach (var path in bir) files.Add(Kolt.Cir.CirFileCodec.Read(path));
             var assemblyOptions = assemblyOptionsPath == null ? null : SdkAssemblyOptions.Read(assemblyOptionsPath);
             var versions = assemblyOptions?.Versions();
             var nativeResources = assemblyOptions == null ? null : SdkNativeResources.Create(assemblyOptions);
@@ -151,10 +151,10 @@ static class IlEmit
     // Emitting them as separate files made the 2nd `DefineType` collide, silently dropping one file's methods (the
     // platform's inline primitive overloads `maxOf(int,int)` etc.). Merge same-file-class inputs into ONE so every
     // overload lands in the single emitted type. (Inline funcs are normal callable methods on CLR; metadata is stripped.)
-    static List<DotKt.Cir.CirFileDeclaration> MergeByFileClass(List<DotKt.Cir.CirFileDeclaration> files)
+    static List<Kolt.Cir.CirFileDeclaration> MergeByFileClass(List<Kolt.Cir.CirFileDeclaration> files)
     {
         var indices = new Dictionary<string, int>(StringComparer.Ordinal);
-        var result = new List<DotKt.Cir.CirFileDeclaration>();
+        var result = new List<Kolt.Cir.CirFileDeclaration>();
         foreach (var file in files)
         {
             if (file.FileClass.Length > 0 && indices.TryGetValue(file.FileClass, out var index))
@@ -176,9 +176,9 @@ static class IlEmit
         return result;
     }
 
-    static DotKt.Cir.OptionalField<T[]> Append<T>(DotKt.Cir.OptionalField<T[]> first, DotKt.Cir.OptionalField<T[]> next)
+    static Kolt.Cir.OptionalField<T[]> Append<T>(Kolt.Cir.OptionalField<T[]> first, Kolt.Cir.OptionalField<T[]> next)
         => !next.HasValue || next.Value.Length == 0 ? first
-            : DotKt.Cir.OptionalField<T[]>.Of(first.HasValue ? [.. first.Value, .. next.Value] : next.Value);
+            : Kolt.Cir.OptionalField<T[]>.Of(first.HasValue ? [.. first.Value, .. next.Value] : next.Value);
 }
 
 
@@ -233,7 +233,7 @@ sealed partial class Emitter
         (_ctxPos != null ? _ctxPos + ": " : "")
         + (_ctxType ?? "?") + "." + (_ctxMethod ?? "?") + (_ctxNode != null ? " [" + _ctxNode + "]" : "");
 
-    static string PosOf(DotKt.Cir.CirSourcePosition position)
+    static string PosOf(Kolt.Cir.CirSourcePosition position)
         => position == null ? null : Path.GetFileName(position.F)
             + (position.L.HasValue && position.L.Value >= 0 ? ":" + position.L.Value : "");
 
@@ -242,7 +242,7 @@ sealed partial class Emitter
     readonly Dictionary<string, int> _args = new();
     readonly Dictionary<string, Type> _argTypes = new();
     readonly Dictionary<string, LocalBuilder> _locals = new();
-    readonly record struct LocalMethodDefinition(TypeInfo Owner, DotKt.Cir.CirMethod Declaration, MethodBuilder Builder);
+    readonly record struct LocalMethodDefinition(TypeInfo Owner, Kolt.Cir.CirMethod Declaration, MethodBuilder Builder);
     readonly Dictionary<int, LocalMethodDefinition> _localMethodDefinitions = new();
     readonly record struct LocalFieldDefinition(TypeInfo Owner, FieldBuilder Builder);
     readonly Dictionary<int, LocalFieldDefinition> _localFieldDefinitions = new();

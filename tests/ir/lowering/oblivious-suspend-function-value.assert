@@ -2,4 +2,4 @@
 +startSuspendUninterceptedOrReturn
 +typedReceiver
 +lexicalReceiver
--invoke$dotkt_suspend
+-invoke$kolt_suspend

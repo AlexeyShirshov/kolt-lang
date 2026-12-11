@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 if (args[0] == "--cir-corpus")
 {

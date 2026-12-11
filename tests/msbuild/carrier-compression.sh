@@ -15,7 +15,7 @@ for project in producer consumer; do
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType Condition="'$project' == 'consumer'">Exe</OutputType>
-    <DotKtCirFormat>json</DotKtCirFormat>
+    <KoltCirFormat>json</KoltCirFormat>
     <ProduceReferenceAssembly Condition="'$project' == 'producer'">true</ProduceReferenceAssembly>
   </PropertyGroup>
 EOF
@@ -100,14 +100,14 @@ for configuration,implementation in (('Debug',debug),('Release',release)):
     assert identity(reference)==identity(implementation), 'reference body stripping changed carrier payloads'
     assert [r['codec'] for r in reference]==[r['codec'] for r in implementation], 'reference body stripping changed codecs'
 for configuration in ('Debug','Release'):
-    response=(p/'producer/obj'/configuration/'net10.0/dotkt-bir2cir.rsp').read_text().splitlines()
+    response=(p/'producer/obj'/configuration/'net10.0/kolt-bir2cir.rsp').read_text().splitlines()
     assert response[response.index('--configuration')+1]==configuration, 'target configuration was not forwarded'
 print('PASS actual DLL codecs, raw DEFLATE, small fallback, identical logical BIR and target configuration')
 PY
 # The CIR directory is an overridable shared intermediate. Reusing it across
 # configurations must not reuse a transport selected for the previous producer.
 for configuration in Release Debug Release; do
-	dotnet build "$producer" -c "$configuration" -p:DotKtIntermediateCirPath="$work/shared-cir" \
+	dotnet build "$producer" -c "$configuration" -p:KoltIntermediateCirPath="$work/shared-cir" \
 		-v q --nologo > "$work/shared-$configuration.log" 2>&1
 	dotnet "$work/inspector/Inspector.dll" "$work/producer/bin/$configuration/net10.0/producer.dll" > "$work/shared.json"
 	python3 - "$work/shared.json" "$configuration" <<'PY'

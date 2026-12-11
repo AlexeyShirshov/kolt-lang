@@ -1,7 +1,7 @@
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClrMemberResolution
 {
@@ -109,25 +109,25 @@ static partial class ClrMemberResolution
             var callback = new BirNewDelegate { FuncType = new TypeNode.Fn(false, text, new TypeNode[] { integer }) };
             var originalArguments = new IBirExpression[] { local, callback };
             StampNativeDelegateArgumentTargets(localTypes, references, originalArguments, new TypeNode[] { integer, text }, convert, Array.Empty<TypeNode>());
-            Need(callback.DotktDelegateSlot.Value is TypeNode.Fqn { Name: "System.Converter`2", Args: [var input, var output] }
+            Need(callback.KoltDelegateSlot.Value is TypeNode.Fqn { Name: "System.Converter`2", Args: [var input, var output] }
                 && input == integer && output == text && ReferenceEquals(originalArguments[1], callback),
                 "selected generic method's delegate slot lost exact method substitution");
-            callback.DotktDelegateSlot = default;
+            callback.KoltDelegateSlot = default;
             StampNativeDelegateArgumentTargets(localTypes, references, originalArguments, new TypeNode[] { integer }, convert, Array.Empty<TypeNode>());
             StampNativeDelegateArgumentTargets(localTypes, references, originalArguments, new TypeNode[] { integer, null }, convert, Array.Empty<TypeNode>());
-            Need(!callback.DotktDelegateSlot.IsPresent, "incomplete callee method frame stamped a caller slot");
+            Need(!callback.KoltDelegateSlot.IsPresent, "incomplete callee method frame stamped a caller slot");
             var list = ResolveOwnerType(Type("System.Collections.Generic.List", integer), refs: references);
             var forEach = list.GetMethods(BindingFlags.Public | BindingFlags.Instance)
                 .Single(method => method.Name == "ForEach" && method.GetParameters().Length == 1);
             StampNativeDelegateArgumentTargets(localTypes, references, new IBirExpression[] { callback }, Array.Empty<TypeNode>(), forEach, new TypeNode[] { integer });
-            Need(callback.DotktDelegateSlot.Value is TypeNode.Fqn { Name: "System.Action`1", Args: [var actionInput] }
+            Need(callback.KoltDelegateSlot.Value is TypeNode.Fqn { Name: "System.Action`1", Args: [var actionInput] }
                 && actionInput == integer, "owner frame did not replace the prior selected delegate slot");
             var thread = ResolveOwnerType(Type("System.Threading.Thread"), refs: references);
             var threadConstructor = thread.GetConstructors().Single(constructor => constructor.GetParameters() is [var parameter]
                 && parameter.ParameterType.FullName == "System.Threading.ThreadStart");
             var start = new BirNewDelegate { FuncType = new TypeNode.Fn(false, Type("void"), Array.Empty<TypeNode>()) };
             StampNativeDelegateArgumentTargets(localTypes, references, new IBirExpression[] { start }, Array.Empty<TypeNode>(), threadConstructor, Array.Empty<TypeNode>());
-            Need(start.DotktDelegateSlot.Value is TypeNode.Fqn { Name: "System.Threading.ThreadStart" },
+            Need(start.KoltDelegateSlot.Value is TypeNode.Fqn { Name: "System.Threading.ThreadStart" },
                 "constructor MethodBase did not supply the exact native delegate slot");
             var readMethod = ResolveOwnerType(Type("System.Runtime.InteropServices.MemoryMarshal"), refs: references).GetMethods(BindingFlags.Public | BindingFlags.Static)
                 .Single(method => method.Name == "Read" && method.IsGenericMethodDefinition && method.GetParameters().Length == 1);

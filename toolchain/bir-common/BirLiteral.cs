@@ -3,7 +3,7 @@ using System;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 // Semantic scalar values. No choice of CLR storage or opcode belongs here.
 public abstract partial record BirLiteral

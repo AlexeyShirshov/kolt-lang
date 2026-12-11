@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Current declaration inventory after representation placement and ownership
 // preparation. Unlike SourceModuleIndex this includes newly materialized owners

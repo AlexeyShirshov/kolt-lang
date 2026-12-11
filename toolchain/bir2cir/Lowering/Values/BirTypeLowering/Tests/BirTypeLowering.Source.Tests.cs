@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class BirTypeLowering
 {
@@ -47,7 +47,7 @@ static partial class BirTypeLowering
             Params = new[] { parameter, nullParameter }, ClrInterfaceImpls = new[] { descriptor },
             MethodTypeParameterBoundsPre = frozen, Body = new IBirStatement[] {
                 new BirExpressionStatement { Expr = literal }, attempt }, _physicalDeclarationSignature = true };
-        var valueReturn = new BirFunctionDeclaration { Name = "value", Ret = unit, DotktValueReturn = true };
+        var valueReturn = new BirFunctionDeclaration { Name = "value", Ret = unit, KoltValueReturn = true };
         var ordinaryReturn = new BirFunctionDeclaration { Name = "void", Ret = unit };
         var nothing = new BirFunctionDeclaration { Name = "never", Ret = Named("kotlin.Nothing") };
         var falseNothing = new BirFunctionDeclaration { Name = "false", Ret = unit, RetNothing = false };
@@ -69,7 +69,7 @@ static partial class BirTypeLowering
             && !ReferenceEquals(((TypeNode.Fn)parameter.SuspendFnType.Value).Params, saved.Params),
             "original suspend metadata birth/order or independent type copying changed");
         Require(!parameter.SuspendFnTypePre.IsPresent && !method.RetSuspendFnTypePre.IsPresent
-            && !valueReturn.DotktValueReturn.IsPresent && valueReturn.Ret.Value == unit
+            && !valueReturn.KoltValueReturn.IsPresent && valueReturn.Ret.Value == unit
             && ordinaryReturn.Ret.Value == Named("void") && nothing.RetNothing.Value
             && falseNothing.RetNothing.HasValue && !falseNothing.RetNothing.Value
             && !ordinaryReturn.RetNothing.IsPresent && nullParameter.Type.IsNull && nullParameter.SuspendFnType.IsNull,
@@ -149,7 +149,7 @@ static partial class BirTypeLowering
             (_, _, _) => { });
         var type = new TypeNode.Fqn("Probe");
         Read(new BirAttribute { Attr = type, ArgTypes = new TypeNode[] { type } });
-        Read(new BirMethodImpl { Owner = type, Params = new TypeNode[] { type }, Ret = type, DotktValueReturn = true });
+        Read(new BirMethodImpl { Owner = type, Params = new TypeNode[] { type }, Ret = type, KoltValueReturn = true });
         Read(new BirGenericStatic { TypeArgs = new[] { type } });
         Read(new BirNewArray { Elem = type });
         Read(new BirNewDelegate { FuncType = type });

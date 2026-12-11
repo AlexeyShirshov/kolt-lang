@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // An authored ID names a local static declaration only when the edge has not
 // selected an external operand or been scoped to a different producer.

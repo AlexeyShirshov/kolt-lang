@@ -37,11 +37,11 @@ dotnet build "$ROOT/tests/target-universe/TargetUniverseProbe.ktproj" \
 
 # Configuration validation must fail before invoking the compiler, even on an incremental build.
 if invalid_out="$(dotnet msbuild "$ROOT/tests/target-universe/TargetUniverseProbe.ktproj" \
-    -t:DotKtComputeCompileOptions -p:Configuration=Release -p:DotKtBirFormat=invalid \
+    -t:KoltComputeCompileOptions -p:Configuration=Release -p:KoltBirFormat=invalid \
     -p:BaseIntermediateOutputPath="$OUT/obj/" -p:BaseOutputPath="$OUT/bin/" 2>&1)"; then
     die "SDK accepted an unknown BIR format"
 fi
-grep -qF 'DotKtBirFormat must be json or msgpack.' <<<"$invalid_out" \
+grep -qF 'KoltBirFormat must be json or msgpack.' <<<"$invalid_out" \
     || die "invalid BIR format did not produce its configuration diagnostic"
 
 probe_dir="$OUT/bin/Release/net10.0"
@@ -66,8 +66,8 @@ for format in json msgpack; do
     else inputs=("$OUT"/msgpack-cir/*.cir.msgpack); fi
     dotnet "$ILEMIT_DLL" "$OUT/codec-$format" CodecProbe \
         --compile-refs "$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_RT_DLL")" \
-        --runtime-refs "$STDLIB_RT_DLL" --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" \
-        --assembly-options "$OUT/obj/Release/net10.0/dotkt-resolved-emit-options.json" \
+        --runtime-refs "$STDLIB_RT_DLL" --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" \
+        --assembly-options "$OUT/obj/Release/net10.0/kolt-resolved-emit-options.json" \
         "${inputs[@]}"
     cp "$STDLIB_RT_DLL" "$OUT/codec-$format/"
     write_runtimeconfig "$OUT/codec-$format" CodecProbe
@@ -81,7 +81,7 @@ echo "CIR JSON/MessagePack: identical deterministic assembly and runtime result"
 bir_stamp="$(stat -c '%y' "$OUT/obj/Release/net10.0/bir/.stamp")"
 for format in MsgPack json; do
     dotnet build "$ROOT/tests/target-universe/TargetUniverseProbe.ktproj" \
-        -c Release --no-restore -v:q --nologo -p:Deterministic=true -p:DotKtCirFormat="$format" \
+        -c Release --no-restore -v:q --nologo -p:Deterministic=true -p:KoltCirFormat="$format" \
         -p:BaseIntermediateOutputPath="$OUT/obj/" -p:BaseOutputPath="$OUT/bin/" >/dev/null
     [[ -f "$OUT/obj/Release/net10.0/cir/.stamp.${format,,}.Release" ]] || die "CIR format stamp was not refreshed"
     [[ "$(stat -c '%y' "$OUT/obj/Release/net10.0/bir/.stamp")" == "$bir_stamp" ]] || die "CIR codec change recompiled Kotlin"
@@ -93,7 +93,7 @@ done
 for format in MsgPack json; do
     prior_bir_stamp="$(stat -c '%y' "$OUT/obj/Release/net10.0/bir/.stamp")"
     dotnet build "$ROOT/tests/target-universe/TargetUniverseProbe.ktproj" \
-        -c Release --no-restore -v:q --nologo -p:Deterministic=true -p:DotKtBirFormat="$format" -p:DotKtCirFormat="$format" \
+        -c Release --no-restore -v:q --nologo -p:Deterministic=true -p:KoltBirFormat="$format" -p:KoltCirFormat="$format" \
         -p:BaseIntermediateOutputPath="$OUT/obj/" -p:BaseOutputPath="$OUT/bin/" >/dev/null
     [[ "$(stat -c '%y' "$OUT/obj/Release/net10.0/bir/.stamp")" != "$prior_bir_stamp" ]] || die "BIR codec change did not recompile Kotlin"
     [[ -f "$OUT/obj/Release/net10.0/bir/TargetUniverseProbe.bir.${format,,}" ]] || die "SDK did not select the BIR writer"
@@ -105,7 +105,7 @@ for format in MsgPack json; do
         stable_bir_stamp="$(stat -c '%y' "$OUT/obj/Release/net10.0/bir/.stamp")"
         stable_cir_stamp="$(stat -c '%y' "$OUT/obj/Release/net10.0/cir/.stamp.msgpack.Release")"
         dotnet build "$ROOT/tests/target-universe/TargetUniverseProbe.ktproj" \
-            -c Release --no-restore -v:q --nologo -p:Deterministic=true -p:DotKtBirFormat=msgpack -p:DotKtCirFormat=msgpack \
+            -c Release --no-restore -v:q --nologo -p:Deterministic=true -p:KoltBirFormat=msgpack -p:KoltCirFormat=msgpack \
             -p:BaseIntermediateOutputPath="$OUT/obj/" -p:BaseOutputPath="$OUT/bin/" >/dev/null
         [[ "$(stat -c '%y' "$OUT/obj/Release/net10.0/bir/.stamp")" == "$stable_bir_stamp" ]] || die "Unchanged binary BIR recompiled Kotlin"
         [[ "$(stat -c '%y' "$OUT/obj/Release/net10.0/cir/.stamp.msgpack.Release")" == "$stable_cir_stamp" ]] || die "Unchanged binary CIR reran lowering"
@@ -199,7 +199,7 @@ dotnet "$BIR2CIR_DLL" "$OUT/signatures/import-cir" \
 dotnet "$ILEMIT_DLL" "$OUT/signatures" OrderedImportsConsumer \
     --compile-refs "$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_RT_DLL" "$OUT/signatures/ref/SignatureEmission.dll")" \
     --runtime-refs "$(refset_join "$STDLIB_RT_DLL" "$OUT/signatures/SignatureEmission.dll")" \
-    --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" "$OUT/signatures/import-cir/"*.cir.json
+    --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" "$OUT/signatures/import-cir/"*.cir.json
 cp "$STDLIB_RT_DLL" "$OUT/signatures/"
 write_runtimeconfig "$OUT/signatures" OrderedImportsConsumer
 dotnet "$OUT/signatures/OrderedImportsConsumer.dll"

@@ -1,6 +1,6 @@
 #nullable enable
 using System.Reflection.Metadata;
-using DotKt.Bir;
+using Kolt.Bir;
 
 internal static class NullableFrameMetadata
 {

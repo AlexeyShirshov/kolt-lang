@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Read-only Kotlin collections inhabit invariant CLR storage without acquiring
 // Kotlin mutability or losing identity. Default interface methods keep reads on
 // the original read-only face and reject mutation.
 static partial class ReadOnlyCollectionStorageSynthesis
 {
-    internal const string CarrierName = "DotKt.Runtime.CompilerServices.dotkt$ReadOnlyCollectionStorage";
-    const string ListCarrierName = "DotKt.Runtime.CompilerServices.dotkt$ReadOnlyListStorage";
+    internal const string CarrierName = "Kolt.Runtime.CompilerServices.kolt$ReadOnlyCollectionStorage";
+    const string ListCarrierName = "Kolt.Runtime.CompilerServices.kolt$ReadOnlyListStorage";
     static readonly TypeNode Element = new TypeNode.Tv("type", 0);
     static readonly TypeNode Void = new TypeNode.Fqn("void");
     static readonly TypeNode Bool = new TypeNode.Fqn("System.Boolean");

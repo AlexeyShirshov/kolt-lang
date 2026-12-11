@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Reflection.Emit;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 sealed partial class ReferenceMetadataIndex
 {
@@ -22,7 +22,7 @@ sealed partial class ReferenceMetadataIndex
         const TypeAttributes face = TypeAttributes.Public | TypeAttributes.Interface | TypeAttributes.Abstract;
         const MethodAttributes getter = MethodAttributes.Virtual | MethodAttributes.NewSlot | MethodAttributes.HideBySig
             | MethodAttributes.SpecialName;
-        var directory = Directory.CreateTempSubdirectory("dotkt-default-accessor-");
+        var directory = Directory.CreateTempSubdirectory("kolt-default-accessor-");
         try
         {
             var left = Payload(leftScope);
@@ -189,7 +189,7 @@ sealed partial class ReferenceMetadataIndex
                     var bridge = KotlinOverrideSlotBridge.BuildBridgeSource(source, selection, [argumentType],
                         selection.Method.Ret.Value, "accessor-forwarder", _ => false, index, physicalImplementation: true);
                     if (((BirReturn)bridge.Body.Value.Single()).Value.Value is not BirCallInstance call
-                        || !call.DotktDeclarationIdentityBound.OrDefault() || !call.MemberRef.HasValue
+                        || !call.KoltDeclarationIdentityBound.OrDefault() || !call.MemberRef.HasValue
                         || call.MemberRef.Value.Assembly.Value != rootScope || call.MemberRef.Value.ParameterTypes.Value is not [var parameter]
                         || parameter != argumentType)
                         throw new InvalidOperationException("Native default accessor bridge lost its exact callable reference");

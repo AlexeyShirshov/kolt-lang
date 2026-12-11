@@ -4,8 +4,8 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
 // Method/ctor body emission: control-flow prescan, arg/return coercion, array elem access, addr-of.
 sealed partial class Emitter
@@ -128,7 +128,7 @@ sealed partial class Emitter
         // instead of crashing emit. Pure emitter-internal consistency: skipping can never drop a body a working slot
         // needed, since ANY abstract MethodBuilder reaching GetILGenerator crashes regardless. WARN when the skip is
         // UNEXPECTED (the def looked concrete — a body present, or the abstract flag absent) so the producing-layer
-        // defect stays VISIBLE: the root cause is upstream (a bir2cir/kotc pass writing a body onto an abstract slot)
+        // defect stays VISIBLE: the root cause is upstream (a bir2cir/koltc pass writing a body onto an abstract slot)
         // and re-checks once R1/#90 lands. (Replaced the prior `m.abstract`-flag re-derivation, which the SAM defeated.)
         if (mb.IsAbstract)
         {
@@ -136,7 +136,7 @@ sealed partial class Emitter
             var flagAbstract = m.Abstract.OrDefault();
             if (hasBody || !flagAbstract)
                 Console.Error.WriteLine($"ilemit: WARNING: abstract-slot body invariant — '{ti.TB?.Name}.{mname}' is declared "
-                    + $"abstract but its CIR def {(hasBody ? "carries a body" : "lacks the abstract flag")}; skipping body emission because of an upstream bir2cir/kotc defect.");
+                    + $"abstract but its CIR def {(hasBody ? "carries a body" : "lacks the abstract flag")}; skipping body emission because of an upstream bir2cir/koltc defect.");
             return;
         }
         var il = mb.GetILGenerator();
@@ -383,7 +383,7 @@ sealed partial class Emitter
         if (!ret.IsPresent) return fallback;
         var declared = MapType(ret.Value);
         // A generic method `<T> f(): T` instantiated with T = kotlin.Unit genuinely PUSHES a kotlin.Unit value, yet a
-        // Unit/statement-context call site carries retType="void" (kotc lowers Unit results to void). Trusting that
+        // Unit/statement-context call site carries retType="void" (koltc lowers Unit results to void). Trusting that
         // "void" would skip the caller's pop, stranding the kotlin.Unit on the stack (ilverify ReturnVoid — e.g. a
         // discarded `blockOn { …Unit… }`). When the RESOLVED method's actual return (`fallback`, computed by
         // ApplyTypeArgs from the reified type args) is a real non-void type, keep it so the caller pops/uses it. A

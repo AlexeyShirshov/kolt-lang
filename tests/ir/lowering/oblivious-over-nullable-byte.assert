@@ -3,9 +3,9 @@
 # The nullable arm forwarded only `nullableHere`, which re-decided the precedence by omission and wrote 2.
 #
 # This document is the witness rather than a fixture in the NUnit suites because no Kotlin source in the corpus
-# reaches the shape. The FRONTEND cannot emit it at all — kotc's one oblivious producer wraps `birType(t.makeNotNull())`
+# reaches the shape. The FRONTEND cannot emit it at all — koltc's one oblivious producer wraps `birType(t.makeNotNull())`
 # (BirEmitterTypes) and `birType` builds a `{t:nullable}` only for a MARKED-nullable type — but a bir2cir PASS can:
-# `Oblivious(Tv)` is an ordinary kotc shape, and the wrapper-preserving owner-tv substituters (SupertypeGraph and the
+# `Oblivious(Tv)` is an ordinary koltc shape, and the wrapper-preserving owner-tv substituters (SupertypeGraph and the
 # interface/covariant-return bridges) put the instantiation's argument under it, so a Kotlin type implementing an
 # un-annotated .NET generic member at `String?` builds one on paper. What was MEASURED is narrower and is all that is
 # claimed: zero occurrences of an oblivious-over-nullable node across the stdlib build and all five NUnit suites.

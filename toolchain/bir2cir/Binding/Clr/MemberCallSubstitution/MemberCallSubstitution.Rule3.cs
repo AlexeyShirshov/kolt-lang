@@ -1,5 +1,5 @@
 using System.Reflection;
-using DotKt.Bir;
+using Kolt.Bir;
 
 static partial class MemberCallSubstitution
 {

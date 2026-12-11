@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Formal IL verification for the categorized NUnit suites — run ONCE over each DotKt-emitted test
+# Formal IL verification for the categorized NUnit suites — run ONCE over each Kolt-emitted test
 # assembly (not per-case). ilverify checks only the target assembly's own methods; the -r sets are resolution
 # scopes only (the shared framework + the assembly's own output dir, which already holds NUnit/stdlib/producer).
 # Whole-assembly verification replaces the former per-case, per-dll shell invocations.
@@ -47,8 +47,8 @@ declare -A ALLOWED_UNMANAGED_POINTER=()
 # must all match. Generated-name drift is deliberately caught by --audit-baseline.
 declare -A ILVERIFY_SPAN_RETURN=(
 	['NominalFunctionDelegateTests::heapView(int32[])']='forwarded heap-array Span'
-	['NominalFunctionDelegateTests::dotkt:lambda:62([S.P.CoreLib]System.Span`1<int32>)']='input Span identity callback'
-	['NominalFunctionDelegateTests+dotkt$NominalFunctionDelegateTestsKt$Closure183::invoke()']='heap-array Span callback'
+	['NominalFunctionDelegateTests::kolt:lambda:62([S.P.CoreLib]System.Span`1<int32>)']='input Span identity callback'
+	['NominalFunctionDelegateTests+kolt$NominalFunctionDelegateTestsKt$Closure183::invoke()']='heap-array Span callback'
 )
 
 ILV="$(find "$HOME/.dotnet" -name 'ILVerify.dll' 2>/dev/null | head -1)"

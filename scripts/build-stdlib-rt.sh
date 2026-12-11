@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Build the stdlib RUNTIME assembly (DotKt.Stdlib.dll — the ref/runtime split's impl side). Same sources
+# Build the stdlib RUNTIME assembly (Kolt.Stdlib.dll — the ref/runtime split's impl side). Same sources
 # as build-stdlib-ref.sh, but in SUBSTITUTE mode (bir2cir/ilemit `--build-stdlib=runtime`): the @Clr bindings
 # are ACTIVE, so @Clr-bound TYPES resolve to the BCL and are NOT emitted (no clash with the ref's pure-Kotlin
 # shapes) while the stdlib FUNCTIONS (listOf/map/filter/asList) are emitted with substituted signatures.
 # bir2cir reads the REFERENCE assembly (build-stdlib-ref.sh — must exist first) for the @ClrTypeAlias/
-# @ClrIntrinsic call-substitution labels. Inputs: libraries/stdlib sources + kotc + bir2cir/ilemit dlls +
+# @ClrIntrinsic call-substitution labels. Inputs: libraries/stdlib sources + koltc + bir2cir/ilemit dlls +
 # the ref dll. Outputs: build/clr-stdlib-rt/{bir,cir,dll} + *.err logs.
 # See docs/architecture.md.
 source "$(dirname "$0")/lib.sh"
@@ -12,7 +12,7 @@ source "$(dirname "$0")/lib.sh"
 usage() {
 	cat <<EOF
 usage: $SCRIPT_NAME [--emit]
-  --emit       also run bir2cir + ilemit to produce DotKt.Stdlib.dll
+  --emit       also run bir2cir + ilemit to produce Kolt.Stdlib.dll
                (default: frontend + BIR only, for fast triage)
   -h, --help   this help
 Exits nonzero if any compiler stage fails or its required output is missing.
@@ -37,13 +37,13 @@ stdlib_fragment_args
 stdlib_reference_args
 FLAGS=(-no-stdlib -Xallow-kotlin-package -Xexpect-actual-classes -Xstdlib-compilation -Xcontext-parameters -Xreturn-value-checker=check -XXLanguage:+UnnamedLocalVariables -Xcommon-sources="$STDLIB_COMMON_CSV" $STDLIB_OPTIN)
 
-info "SUBSTITUTE-mode kotc: ${#STDLIB_COMMON[@]}+${#STDLIB_SRC[@]}+${#STDLIB_UNSIGNED[@]}+${#STDLIB_CLR[@]} stdlib files -> BIR (@Clr ACTIVE)"
-run_stdlib_stage "$OUT/kotc.err" "$KOTC" \
+info "SUBSTITUTE-mode koltc: ${#STDLIB_COMMON[@]}+${#STDLIB_SRC[@]}+${#STDLIB_UNSIGNED[@]}+${#STDLIB_CLR[@]} stdlib files -> BIR (@Clr ACTIVE)"
+run_stdlib_stage "$OUT/koltc.err" "$KOTC" \
 	"${STDLIB_COMMON[@]}" "${STDLIB_SRC[@]}" "${STDLIB_UNSIGNED[@]}" "${STDLIB_CLR[@]}" \
 	"${FLAGS[@]}" "${STDLIB_FRAGMENT_ARGS[@]}" "${STDLIB_REFERENCE_ARGS[@]}" -d "$BIR"
 bir_count="$(ls "$BIR"/*.bir.json 2>/dev/null | wc -l)"
 echo "BIR files: $bir_count"
-(( bir_count > 0 )) || die "frontend produced no BIR (see $OUT/kotc.err)"
+(( bir_count > 0 )) || die "frontend produced no BIR (see $OUT/koltc.err)"
 
 if (( do_emit )); then
 	need_tool bir2cir; need_tool ilemit
@@ -55,10 +55,10 @@ if (( do_emit )); then
 	compile_refs="$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_REF_DLL")"
 	run_stdlib_stage "$OUT/bir2cir.err" dotnet "$BIR2CIR_DLL" "$CIR" --compile-refs "$compile_refs" --build-stdlib=runtime --configuration "$(stdlib_build_configuration)" \
 		"$BIR"/*.bir.json | tail -1
-	info "ilemit (substitute) -> DotKt.Stdlib.dll"
-	run_stdlib_stage "$OUT/ilemit.err" dotnet "$ILEMIT_DLL" "$DLL" DotKt.Stdlib --compile-refs "$FRAMEWORK_COMPILE_REFS" --runtime-refs "" --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" --build-stdlib=runtime "$CIR"/*.cir.json | tail -2
+	info "ilemit (substitute) -> Kolt.Stdlib.dll"
+	run_stdlib_stage "$OUT/ilemit.err" dotnet "$ILEMIT_DLL" "$DLL" Kolt.Stdlib --compile-refs "$FRAMEWORK_COMPILE_REFS" --runtime-refs "" --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" --build-stdlib=runtime "$CIR"/*.cir.json | tail -2
 	# Diagnostic filtering is informational; process status above determines stage success.
 	grep -vE '^\s+at ' "$OUT/ilemit.err" | grep -iE 'exception|error|unresolved|no matching|not found|cannot' | head -3 || true
-	[[ -f "$DLL/DotKt.Stdlib.dll" ]] || die "DotKt.Stdlib.dll was not emitted (see $OUT/ilemit.err)"
-	info "*** DotKt.Stdlib.dll emitted ***"
+	[[ -f "$DLL/Kolt.Stdlib.dll" ]] || die "Kolt.Stdlib.dll was not emitted (see $OUT/ilemit.err)"
+	info "*** Kolt.Stdlib.dll emitted ***"
 fi

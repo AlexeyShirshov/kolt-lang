@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class StringCharSequenceBridge
 {
@@ -407,7 +407,7 @@ static partial class StringCharSequenceBridge
     static BirNewClosure SourceBuildDelegateReturnAdapter(IBirExpression value, TypeNode.Fn source, TypeNode.Fn target)
     {
         _fired = true;
-        var name = "dotkt$StringCharSequenceDelegateAdapter$" + System.Threading.Interlocked.Increment(ref _delegateAdapterCounter);
+        var name = "kolt$StringCharSequenceDelegateAdapter$" + System.Threading.Interlocked.Increment(ref _delegateAdapterCounter);
         var variables = new List<TypeNode.Tv>();
         CollectTvs(source, variables); CollectTvs(target, variables);
         var parameters = target.DelegateParams.Select((type, index) => new BirLambdaParameter {

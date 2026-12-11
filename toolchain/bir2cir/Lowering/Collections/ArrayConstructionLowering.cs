@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Array representation facts shared by source construction and later physical
 // consumers. Primitive names and reference-array element identity are resolved

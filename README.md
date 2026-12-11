@@ -16,7 +16,7 @@ Kolt aims to combine:
 - **Static memory and resource safety** — ownership, borrowing, lifetime and resource-obligation checks in the safe subset.
 - **Predictable allocation behavior** — eliminate unnecessary allocations and copies, make costly operations visible, and support statically checked allocation constraints.
 - **Native-class performance** — target performance comparable to Rust and C++ on equivalent workloads, with reproducible measurements rather than promises.
-- **.NET execution** — reuse the DotKt compiler pipeline and the CLR; investigate NativeAOT and carefully controlled .NET interoperability.
+- **.NET execution** — reuse the Kolt compiler pipeline and the CLR; investigate NativeAOT and carefully controlled .NET interoperability.
 
 Deterministic memory management is a means to these goals, not an end in itself. Reducing managed allocations and GC overhead is valuable even while a CLR process still has a collector. A genuinely GC-free execution profile is a separate long-term research objective.
 
@@ -35,6 +35,7 @@ The upstream baseline is [`tmyt/dotkt@8789727b89241c08a08bbf16b073495f686dcb1c`]
 | [Roadmap](docs/kolt/roadmap.md) | Planned milestones and deliverables |
 | [Architecture decisions](docs/kolt/adr/README.md) | Accepted decisions, proposals and open questions |
 | [Baseline build and CI](docs/kolt/baseline-build.md) | Pinned toolchain, build/test commands, CI lanes and the disabled-release guard |
+| [Naming and compatibility](docs/kolt/naming.md) | Kolt public names, the `.kolt` extension, retained upstream names and publication separation |
 | [Inherited DotKt README](README.dotkt.md) | Original upstream overview and build instructions |
 | [Compiler documentation](docs/README.md) | Existing architecture, semantics and implementation contracts |
 
@@ -44,7 +45,7 @@ Follow development in [GitHub Issues](https://github.com/AlexeyShirshov/kolt-lan
 
 The inherited compiler lowers Kotlin IR through BIR and CIR to CIL, targeting .NET rather than the JVM. Its compiler frontend may still require a JDK; compiled applications run on .NET.
 
-For the current upstream build and validation commands, see the [inherited DotKt README](README.dotkt.md). The inherited SDK project example uses `Sdk="DotKt.Sdk/0.9.37"`. This is the current DotKt package identity, not a published Kolt SDK; it is retained here for the existing packaging version check. Kolt packaging and CI separation are tracked in [#1](https://github.com/AlexeyShirshov/kolt-lang/issues/1) and [#3](https://github.com/AlexeyShirshov/kolt-lang/issues/3). Do not use the inherited release workflow to publish Kolt artifacts.
+For the current upstream build and validation commands, see the [inherited DotKt README](README.dotkt.md). The SDK project example uses `Sdk="Kolt.Sdk/0.1.0"` — this repository's own renamed package identity (#1), retained for the existing packaging version check. The packages are not published to any public feed yet: build them from source with `make pack` (local feed in `build/nuget-feed`), and release publishing stays disabled (#3).
 
 ## License and attribution
 

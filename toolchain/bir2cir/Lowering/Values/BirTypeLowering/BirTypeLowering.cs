@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Shared scalar CLR representation policy. The owning graph projection in the
 // Source partial applies this same engine through generated physical slot roles.
@@ -23,7 +23,7 @@ static partial class BirTypeLowering
 {
     // A synthesized declaration/MethodImpl may fill a value-returning generic CLR slot even when its closed
     // Kotlin type is Unit. This representation fact is consumed here, never serialized into final CIR.
-    internal const string ValueReturnKey = "dotktValueReturn";
+    internal const string ValueReturnKey = "koltValueReturn";
     // Kotlin's generic Enum<E> admits both CLR enums and singleton classes, so its value view is System.Object. Passes that
     // synthesize ABI for physically reified generic owners must consult this rule instead of treating the BIR arity
     // as proof that a CLR generic TypeDef exists.
@@ -56,7 +56,7 @@ static partial class BirTypeLowering
             is TypeNode.Fqn { Args: not null };
     }
 
-    // The `Span<T>` identity pair, in ONE place: kotc emits the faithful `kotlin.clr.Span` intrinsic name and this
+    // The `Span<T>` identity pair, in ONE place: koltc emits the faithful `kotlin.clr.Span` intrinsic name and this
     // pass owns the BCL substitution below. Passes that run BEFORE the lowering and must reason about the CLR type
     // (ReferenceMetadataIndex.IsByRefLikeFqn — `System.Span<T>` is a `ref struct`) canonicalize through these two
     // constants rather than restating either spelling.
@@ -136,7 +136,7 @@ static partial class BirTypeLowering
     // The bare kotlin.* tokens and their CLR-codegen lowering. Consulted only in the non-reference
     // (substitute/app) build; the reference build keeps every kotlin.* token verbatim.
     //
-    // kotc emits ONLY the type's FQN identity (kotlin.String / kotlin.Any / kotlin.UInt / ...), never a CLR
+    // koltc emits ONLY the type's FQN identity (kotlin.String / kotlin.Any / kotlin.UInt / ...), never a CLR
     // resolution marker — so EVERY @Clr-bound foundational type lowers HERE, uniformly, exactly like the signed/
     // bool/char primitives: kotlin.String -> string, kotlin.Any -> object, and the unsigned set (note
     // kotlin.UByte is an UNSIGNED byte = System.Byte, token "byte", NOT the signed "sbyte"). The whole set is
@@ -178,9 +178,9 @@ static partial class BirTypeLowering
         ["kotlin.UShort"] = "ushort",
     };
 
-    // A specialized primitive array FQN -> its element FQN. kotc emits the faithful `kotlin.IntArray` /
+    // A specialized primitive array FQN -> its element FQN. koltc emits the faithful `kotlin.IntArray` /
     // `kotlin.UIntArray` identity (like signed IntArray, #76 unified the unsigned set to the same faithful shape —
-    // no value-class decomposition in kotc); bir2cir DECOMPOSES it to `Array(elem)` here (the representation
+    // no value-class decomposition in koltc); bir2cir DECOMPOSES it to `Array(elem)` here (the representation
     // decision) in EVERY build — the element then lowers to the CLR primitive (app/rt: Int->System.Int32,
     // UByte->System.Byte) or stays kotlin.* (ref) like any other type-arg. ArrayConstructionLowering uses the SAME
     // map to derive the sized ctor + the array intrinsics' element.
@@ -253,7 +253,7 @@ static partial class BirTypeLowering
             return new TypeNode.Fqn("System.Object");
         // A leaf: a @ClrTypeAlias type — a foundational primitive (kotlin.Int -> System.Int32) or a non-primitive
         // BCL (StringBuilder/Regex/IComparable/…) -> the BCL FQN. Otherwise the name stands: user / stdlib /
-        // in-assembly names are unchanged, trusted external DotKt identities become their physical metadata names.
+        // in-assembly names are unchanged, trusted external Kolt identities become their physical metadata names.
         if (loweredArgs == null) return new TypeNode.Fqn(bcl ?? PhysicalName(kotlinFqn, physicalNames, localTypes));
         if (bcl == null) return new TypeNode.Fqn(PhysicalName(kotlinFqn, physicalNames, localTypes), loweredArgs);
         // Companions belong to the Kotlin declaration/implementation frame, not the aliased CLR TypeDef.
@@ -286,7 +286,7 @@ static partial class BirTypeLowering
     /// </remarks>
     internal static bool IsLoweredFunctionType(string clrFqn) =>
         clrFqn is "System.Func" or "System.Action"
-            or "DotKt.Runtime.CompilerServices.KFunc" or "DotKt.Runtime.CompilerServices.KAction";
+            or "Kolt.Runtime.CompilerServices.KFunc" or "Kolt.Runtime.CompilerServices.KAction";
 
     // The method-slot rule, readable by the member-reference serializer.
     //
@@ -347,7 +347,7 @@ static partial class BirTypeLowering
     };
 
     // === STRUCTURED TypeNode lowering (#37 m1) =================================================
-    // Every kotc type field is a structured `{t:…}` Type node (DotKt.Bir.TypeNode) and flows through
+    // Every koltc type field is a structured `{t:…}` Type node (Kolt.Bir.TypeNode) and flows through
     // LowerType(TypeNode). Output vocabulary is likewise structured:
     //   primitive -> Fqn("System.Int32"/…) (its @ClrTypeAlias BCL form, #55; ilemit's opcode switches normalize it back),
     //   Unit-in-return / const|try Unit value -> Fqn("void"), a suspend fn VALUE slot -> Fqn("object"),
@@ -399,7 +399,7 @@ static partial class BirTypeLowering
                 if (reference || representation.Alias == null)
                     return new TypeNode.Fqn(representation.MetadataName, arguments) {
                         Assembly = reference ? context.References.LinkAssemblyName(origin)
-                            : DotKt.Toolchain.ManagedReferenceCatalog.PhysicalAssemblyName(origin),
+                            : Kolt.Toolchain.ManagedReferenceCatalog.PhysicalAssemblyName(origin),
                     };
                 return context.References.BindAliasTarget(
                     PhysicalHead(selected.Name, representation.Alias, arguments, selectedFrame: representation.Frame),
@@ -426,9 +426,9 @@ static partial class BirTypeLowering
                         return new TypeNode.Ptr(pointee);
                     }
                     // `kotlin.clr.Span<T>` -> the real `System.Span<T>` in EVERY build (ref included). A synthetic interop
-                    // marker with NO ref.dll @ClrTypeAlias definition; kotc emits the FAITHFUL `kotlin.clr.Span` identity
-                    // and bir2cir OWNS the BCL substitution (M11 — the last naked `System.*` name left in kotc). Placed
-                    // before the context.RefBuild passthrough so the ref build substitutes it too, matching the former kotc birType
+                    // marker with NO ref.dll @ClrTypeAlias definition; koltc emits the FAITHFUL `kotlin.clr.Span` identity
+                    // and bir2cir OWNS the BCL substitution (M11 — the last naked `System.*` name left in koltc). Placed
+                    // before the context.RefBuild passthrough so the ref build substitutes it too, matching the former koltc birType
                     // (which emitted `System.Span` unconditionally); the element lowers like any generic type-arg.
                     if (f.Name == SpanIntrinsicFqn && f.Args != null)
                         return new TypeNode.Fqn(SpanClrFqn, f.Args.Select(a => LowerType(a, context, force, typeArg: true)).ToArray());
@@ -500,7 +500,7 @@ static partial class BirTypeLowering
                 // (`ThreadLocal<Int>.Value`, a `[MaybeNull]` value getter) becomes bare `int32` — reads `0` when unset,
                 // and the `== null` branch is statically false. A reference inner (`String!`) becomes a bare NRT-oblivious
                 // ref (its `?`-vs-not is a benign NullableFlags byte). ilemit has NO oblivious case, so the wrapper MUST
-                // NOT survive here (kotc emits Oblivious for `@kotlin.internal.ir.FlexibleNullability` — see bir-cir-spec §1).
+                // NOT survive here (koltc emits Oblivious for `@kotlin.internal.ir.FlexibleNullability` — see bir-cir-spec §1).
                 return LowerType(ob.Of, context, force, typeArg);
             default:
                 return t;
@@ -659,7 +659,7 @@ static partial class BirTypeLowering
         _ => type,
     };
 
-    // The widest Kotlin function arity that has a CLR delegate. `System.Func`/`Action` carry 0..16; the DotKt stdlib
+    // The widest Kotlin function arity that has a CLR delegate. `System.Func`/`Action` carry 0..16; the Kolt stdlib
     // defines `KAction`17..22` / `KFunc`18..23` for 17..22 (#220). The cap is not a property of the frontend — it
     // resolves `kotlin.FunctionN` for arbitrary N, because its builtin provider synthesizes the class on demand — it
     // is a property of the REPRESENTATION: a delegate must be a real type in a real assembly, and an unbounded family
@@ -695,14 +695,14 @@ static partial class BirTypeLowering
         if (arity > CanonicalDelegateMaxArity)
             throw new InvalidOperationException(
                 $"bir2cir: {file ?? "<unknown>"}: a function type of {arity} parameters has no CLR delegate. System.Func/Action "
-                + $"carry arities 0..{MaxBclDelegateArity} and the DotKt stdlib defines KFunc/KAction for "
+                + $"carry arities 0..{MaxBclDelegateArity} and the Kolt stdlib defines KFunc/KAction for "
                 + $"{CanonicalDelegateMinArity}..{CanonicalDelegateMaxArity}; the family cannot go further because each arity "
                 + "is a distinct pre-baked type in the stdlib and Kotlin's function types are unbounded. A receiver "
                 + "counts toward the arity. Group the parameters into a class, or pass them as a collection.");
         bool returnsVoid = ret is TypeNode.Fqn { Args: null, Name: "void" or "System.Void" };
         string clr = family ?? (returnsVoid
-            ? arity <= MaxBclDelegateArity ? "System.Action" : "DotKt.Runtime.CompilerServices.KAction"
-            : arity <= MaxBclDelegateArity ? "System.Func" : "DotKt.Runtime.CompilerServices.KFunc");
+            ? arity <= MaxBclDelegateArity ? "System.Action" : "Kolt.Runtime.CompilerServices.KAction"
+            : arity <= MaxBclDelegateArity ? "System.Func" : "Kolt.Runtime.CompilerServices.KFunc");
         return new TypeNode.Fn(false, ret, ps, recv, clr);
     }
 
@@ -735,7 +735,7 @@ static partial class BirTypeLowering
         if (lowered.Clr == null) return null;
         var args = DelegateTypeArguments(lowered);
         var name = args.Length == 0 ? lowered.Clr : lowered.Clr + "`" + args.Length;
-        var wide = lowered.Clr is "DotKt.Runtime.CompilerServices.KAction" or "DotKt.Runtime.CompilerServices.KFunc";
+        var wide = lowered.Clr is "Kolt.Runtime.CompilerServices.KAction" or "Kolt.Runtime.CompilerServices.KFunc";
         var applied = args.Length == 0 ? null : args;
         var owner = new TypeNode.Fqn(name, applied);
         if (wide && references.LocalCanonicalDelegate(owner) != null) return owner;
@@ -749,9 +749,9 @@ static partial class BirTypeLowering
     internal static TypeNode.Fqn SelectedDelegateCarrier(TypeNode result, TypeNode[] parameters,
         ReferenceMetadataIndex references) => SelectedDelegateCarrier(PhysicalDelegate(result, parameters), references);
 
-    // A type declaration is an attribute class iff kotc flagged it `"annotation":true` (the pure-Kotlin "this is an
+    // A type declaration is an attribute class iff koltc flagged it `"annotation":true` (the pure-Kotlin "this is an
     // annotation" fact) — bir2cir DERIVES the `: System.Attribute` base from that flag (annotation-base-lowering-to-
-    // bir2cir, USER 2026-07-02; kotc no longer names the CLR base). Also true once the base has already been derived
+    // bir2cir, USER 2026-07-02; koltc no longer names the CLR base). Also true once the base has already been derived
     // (an already-`System.Attribute`-based class, e.g. a .NET attribute surfaced with a real base). Its ctor params /
     // fields / property accessors must carry concrete CLR types so the attribute is emittable — hence the force path.
     // Structured declaration modifier (spec §2.1): `decl.mods.<key> == true` (absent object/key = false).

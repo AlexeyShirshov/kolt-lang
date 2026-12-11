@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 static class InlinePayloadSelection
 {

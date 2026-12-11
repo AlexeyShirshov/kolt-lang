@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CollectionHelperBinding
 {
@@ -105,8 +105,8 @@ static partial class CollectionHelperBinding
         // Provenance follows only the value-producing spine, never an arbitrary
         // argument containing a projected collection inside an unrelated call.
         internal static bool ProducesProjectedCollection(BirGraphValue node) => node switch {
-            BirCast value when value.DotktProjectedCollection.OrDefault() => true,
-            BirCallStatic value when value.DotktProjectedCollection.OrDefault() => true,
+            BirCast value when value.KoltProjectedCollection.OrDefault() => true,
+            BirCallStatic value when value.KoltProjectedCollection.OrDefault() => true,
             BirValueBlock value => ProducesProjectedCollection(value.Result.OrDefault() as BirGraphValue),
             BirConditional value => ProducesProjectedCollection(value.Then.OrDefault() as BirGraphValue)
                 || ProducesProjectedCollection(value.Else.OrDefault() as BirGraphValue),

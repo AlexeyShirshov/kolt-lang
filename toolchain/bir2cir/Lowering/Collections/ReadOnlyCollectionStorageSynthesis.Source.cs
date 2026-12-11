@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ReadOnlyCollectionStorageSynthesis
 {
@@ -48,7 +48,7 @@ static partial class ReadOnlyCollectionStorageSynthesis
     static BirParameter SourceParameter(string name, TypeNode type) => new() { Name = name, Type = SourceType(type) };
     static BirFunctionDeclaration SourceMethod(ReferenceMetadataIndex refs, TypeNode.Fqn face, string slot,
         TypeNode result, BirParameter[] parameters, IBirStatement[] body) => new() {
-        Name = "dotkt$storage$" + slot, Static = false, Virtual = true,
+        Name = "kolt$storage$" + slot, Static = false, Virtual = true,
         Abstract = false, Override = false, Vis = "private", Generated = true, ClrInterfaceSlotBridge = true,
         Params = parameters, Ret = SourceType(result), Body = body,
         ClrInterfaceImpls = new[] { ClrMemberResolution.CompilerCoreInterfaceSlot(refs, face, slot,

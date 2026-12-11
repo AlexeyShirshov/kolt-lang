@@ -1,7 +1,7 @@
 using System.IO;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class MemberCallSubstitution
 {
@@ -241,10 +241,10 @@ static partial class MemberCallSubstitution
     internal static IBirExpression CompilerMetadataIntrinsicValue(string intrinsic, ReferenceMetadataIndex refs)
     {
         var definitions = intrinsic switch {
-            "dotkt.collectionMapStorageTypes" => refs.KotlinMapStorageDefinitions(),
-            "dotkt.equalityStorage.List" => refs.KotlinEqualityStorageDefinitions("List"),
-            "dotkt.equalityStorage.Set" => refs.KotlinEqualityStorageDefinitions("Set"),
-            "dotkt.equalityStorage.Map" => refs.KotlinEqualityStorageDefinitions("Map"),
+            "kolt.collectionMapStorageTypes" => refs.KotlinMapStorageDefinitions(),
+            "kolt.equalityStorage.List" => refs.KotlinEqualityStorageDefinitions("List"),
+            "kolt.equalityStorage.Set" => refs.KotlinEqualityStorageDefinitions("Set"),
+            "kolt.equalityStorage.Map" => refs.KotlinEqualityStorageDefinitions("Map"),
             _ => null,
         };
         return definitions == null ? null : new BirNewArray { Elem = new TypeNode.Fqn("System.Type"),

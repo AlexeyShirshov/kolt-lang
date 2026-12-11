@@ -29,7 +29,7 @@ def declarations(owner):
 
 for method in declarations(document):
     for attribute in method.get("attrs", []):
-        if attribute["attr"].get("name") != "DotKt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute":
+        if attribute["attr"].get("name") != "Kolt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute":
             continue
         arguments = attribute["args"]
         assert arguments[0]["value"] == "bir-msgpack/1"
@@ -85,7 +85,7 @@ def objects(node):
 
 # The ordered mixed-witness case is a declaration roundtrip: its call-side
 # coverage is independent of the published parameter and annotation layout.
-cold_names = {name + "$dotkt_suspend": name for name in expected if name != "orderedWitnessCheck"}
+cold_names = {name + "$kolt_suspend": name for name in expected if name != "orderedWitnessCheck"}
 called = set()
 for call in objects(consumer):
     if call.get("k") not in ("callStatic", "callInstance"):
@@ -110,6 +110,6 @@ for call in objects(consumer):
                 {"t": "fqn", "name": "System.Object"},
             ],
         }
-    assert target["parameterTypes"][-1] == {"t": "fqn", "name": "kotlin.coroutines.Continuation$star", "assembly": "DotKt.Stdlib"}
+    assert target["parameterTypes"][-1] == {"t": "fqn", "name": "kotlin.coroutines.Continuation$star", "assembly": "Kolt.Stdlib"}
 assert called == set(cold_names.values()), (called, "Cross-DLL cold calls must actually be exercised")
 print("Suspend Task bridges retain source reified indices and hidden witness metadata")

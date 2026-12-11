@@ -1,7 +1,7 @@
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CollectionBclSlotSynthesis
 {
@@ -22,11 +22,11 @@ static partial class CollectionBclSlotSynthesis
         foreach (var definition in definitions.Values)
         {
             var (file, owner) = declarations[definition.Name];
-            var contracts = owner is BirClassDefinition cls && cls.DotktKotlinMutableCollectionContract.HasValue
-                ? cls.DotktKotlinMutableCollectionContract.Value.Types.Select(physicalType)
+            var contracts = owner is BirClassDefinition cls && cls.KoltKotlinMutableCollectionContract.HasValue
+                ? cls.KoltKotlinMutableCollectionContract.Value.Types.Select(physicalType)
                     .OfType<TypeNode.Fqn>().Select(CollectionFace).OfType<TypeNode.Fqn>().ToList()
                 : new List<TypeNode.Fqn>();
-            if (owner is BirClassDefinition contractOwner) contractOwner.DotktKotlinMutableCollectionContract = default;
+            if (owner is BirClassDefinition contractOwner) contractOwner.KoltKotlinMutableCollectionContract = default;
             if (definition.Kind != "class" || contracts.Count == 0 || !owner.Interfaces.HasValue) continue;
             var owned = contracts.Select(FaceKey).ToHashSet();
             foreach (var list in contracts.Where(contract => contract.Name == IList))
@@ -67,7 +67,7 @@ static partial class CollectionBclSlotSynthesis
                 // Keep it and state an exact private MethodImpl without a duplicate MethodDef.
                 if (methods.Any(method => method.Name.OrDefault() == name))
                 {
-                    var fresh = "dotkt$native$" + name;
+                    var fresh = "kolt$native$" + name;
                     while (methods.Any(method => method.Name.OrDefault() == fresh)) fresh += "$";
                     slot.Name = fresh; slot.Vis = "private"; slot.ClrFinal = true;
                     slot.ClrInterfaceImpls = new[] { new BirMethodImpl {
@@ -89,12 +89,12 @@ static partial class CollectionBclSlotSynthesis
             }
             if (collectionElement != null)
             {
-                AddQuery("Contains", collectionElement, "System.Boolean", ICollection, KotlinCollectionSlotSynthesis.CollectionDefaultSlots, "dotktContains");
+                AddQuery("Contains", collectionElement, "System.Boolean", ICollection, KotlinCollectionSlotSynthesis.CollectionDefaultSlots, "koltContains");
                 AddSlot(ConstBoolGetterSource("get_IsReadOnly"), ICollection, collectionElement);
                 AddSlot(CopyToSource(refs, collectionElement), ICollection, collectionElement);
             }
             if (listElement != null)
-                AddQuery("IndexOf", listElement, "System.Int32", IList, KotlinCollectionSlotSynthesis.ListDefaultSlots, "dotktIndexOf");
+                AddQuery("IndexOf", listElement, "System.Int32", IList, KotlinCollectionSlotSynthesis.ListDefaultSlots, "koltIndexOf");
             owner.Methods = methods.ToArray();
             if (appended.Count != 0) publishMethods(file, owner, appended);
         }

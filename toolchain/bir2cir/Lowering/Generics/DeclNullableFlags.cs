@@ -1,6 +1,6 @@
 using System;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // DECL-position NRT-byte collection (#37/#48 nullability fold). Runs on the SEMANTIC BIR (kotlin.* type tokens, the
 // `{t:nullable}` reference wrappers still present) — AFTER the object-erasure passes but BEFORE BirTypeLowering strips

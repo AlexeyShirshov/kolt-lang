@@ -1,9 +1,9 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
-using A = DotKt.Cir.AttributeArgument;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
+using A = Kolt.Cir.AttributeArgument;
 
 // Physical metadata literal policy, shared by typed attribute/default/field and
 // executable scalar projection. Declaration ownership lives in TypedCirProjection.

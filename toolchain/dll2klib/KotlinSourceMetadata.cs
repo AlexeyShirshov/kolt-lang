@@ -1,10 +1,10 @@
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using Google.Protobuf.Collections;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
-using KType = DotKt.Klib.Metadata.Type;
-using KValue = DotKt.Klib.Metadata.Annotation.Types.Argument.Types.Value;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
+using KType = Kolt.Klib.Metadata.Type;
+using KValue = Kolt.Klib.Metadata.Annotation.Types.Argument.Types.Value;
 
 // Source declaration facts, not CLR signature decoding or executable generic frames.
 internal sealed class KotlinSourceMetadata

@@ -7,14 +7,14 @@ using System.Reflection.Emit;
 using System.Runtime.Loader;
 using System.Text.RegularExpressions;
 
-if (args.Length != 3 || args[0] is not ("--native" or "--dotkt"))
+if (args.Length != 3 || args[0] is not ("--native" or "--kolt"))
     throw new ArgumentException(
-        "usage: StaticExtensionInspector (--native|--dotkt) <producer.dll> <consumer.dll>");
+        "usage: StaticExtensionInspector (--native|--kolt) <producer.dll> <consumer.dll>");
 
-var dotKt = args[0] == "--dotkt";
+var kolt = args[0] == "--kolt";
 var producerPath = Path.GetFullPath(args[1]);
 var consumerPath = Path.GetFullPath(args[2]);
-if (dotKt)
+if (kolt)
 {
     var dependencyDirectory = Path.GetDirectoryName(consumerPath)!;
     AssemblyLoadContext.Default.Resolving += (context, name) =>
@@ -33,7 +33,7 @@ var markerPattern = new Regex("^<M>\\$[0-9A-F]{32}$", RegexOptions.CultureInvari
 var oneByteOpCodes = BuildOpCodes(twoByte: false);
 var twoByteOpCodes = BuildOpCodes(twoByte: true);
 
-if (!dotKt) VerifyNativeProducer();
+if (!kolt) VerifyNativeProducer();
 var alphaContainer = producer.GetType("CSharp14StaticExtensions.AlphaExtensions", throwOnError: true)!;
 
 var producerCalls = ReadCallTargets(consumer)
@@ -57,8 +57,8 @@ Require(producerCalls.Count(m => m.DeclaringType == alphaContainer && m.Name == 
 Require(producerCalls.All(m => m.DeclaringType is { IsNested: false }),
     "consumer IL calls a signature-only extension grouping member");
 
-Console.WriteLine(dotKt
-    ? "DotKt static extension call targets OK"
+Console.WriteLine(kolt
+    ? "Kolt static extension call targets OK"
     : "C# 14 static extension ABI metadata and call targets OK");
 return;
 

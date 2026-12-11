@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class MemberCallSubstitution
 {
@@ -24,7 +24,7 @@ static partial class MemberCallSubstitution
     static IReadOnlyDictionary<LocalPropertyAccessorKey, IReadOnlyList<LocalPropertyAccessor>> _localPropertyAccessors
         = new Dictionary<LocalPropertyAccessorKey, IReadOnlyList<LocalPropertyAccessor>>();
     static IReadOnlySet<string> _localPropertyOwners = new HashSet<string>(StringComparer.Ordinal);
-    // #76: the four unsigned specialized array value classes -> their SIGNED backing-array element FQN. kotc emits
+    // #76: the four unsigned specialized array value classes -> their SIGNED backing-array element FQN. koltc emits
     // `kotlin.U*Array` as a faithful array identity (like signed IntArray) and STOPS emitting/decomposing the value
     // class; bir2cir OWNS both the native representation (via PrimArrayElem -> the UNSIGNED native array byte[]/uint[]/
     // ...) AND the value-class `.storage` erasure. The backing field `storage` is declared as the SIGNED array
@@ -207,16 +207,16 @@ static partial class MemberCallSubstitution
             $"bir2cir: unrouted Kotlin member '{ownerFqn}.{member}' — the CLR interface its @ClrTypeAlias names "
             + $"declares no '{member}', so the member has no physical slot. A Kotlin member in that position must be "
             + "routed to a physical implementation (for the collection interfaces, a kotlin.collections."
-            + "ClrCollectionDefaults dispatcher plus the DotKt.Runtime.CompilerServices Kotlin slot interface that "
+            + "ClrCollectionDefaults dispatcher plus the Kolt.Runtime.CompilerServices Kotlin slot interface that "
             + "makes an override reachable). Add the routing or the missing helper; do not let it fall through to a "
             + "member nothing can link.");
     }
 
     // A Kotlin source spelling as opposed to an already-bound CLR member name: lowercase-camelCase, and not one of
-    // the compiler's own `dotkt`-marked synthetics (whose owner is always already resolved).
+    // the compiler's own `kolt`-marked synthetics (whose owner is always already resolved).
     static bool IsKotlinSpelledMember(string member) =>
         !string.IsNullOrEmpty(member) && char.IsLower(member[0])
-        && !member.StartsWith("dotkt", StringComparison.Ordinal);
+        && !member.StartsWith("kolt", StringComparison.Ordinal);
 
     // Kotlin collection-interface member -> the rt ClrCollectionDefaults static (recv-first, generic over elem).
     // iterator() and listIterator() are handled separately (different owner / default index).

@@ -1,1 +1,1 @@
-{ "msbuild-sdks": { "DotKt.Sdk": "SDK_VERSION" } }
+{ "msbuild-sdks": { "Kolt.Sdk": "SDK_VERSION" } }

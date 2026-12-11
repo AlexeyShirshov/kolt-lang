@@ -1,7 +1,7 @@
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
-// Shared bridge between the BIR/CIR JSON tree (System.Text.Json.Nodes) and the structured DotKt.Bir.TypeNode model.
+// Shared bridge between the BIR/CIR JSON tree (System.Text.Json.Nodes) and the structured Kolt.Bir.TypeNode model.
 // Every satellite lowering pass that inspects/rewrites a type slot uses these — it reads the Type node NATIVELY
 // (pattern-matching Fqn/Tv/Fn/Nullable/Array/ByRef).
 static class TypeJson

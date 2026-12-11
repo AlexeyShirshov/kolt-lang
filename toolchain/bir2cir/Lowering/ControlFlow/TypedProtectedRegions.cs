@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Physical control-flow ownership over owning typed occurrences. Regions are
 // statement-array identities, not labels inferred by ilemit or field-name walks.

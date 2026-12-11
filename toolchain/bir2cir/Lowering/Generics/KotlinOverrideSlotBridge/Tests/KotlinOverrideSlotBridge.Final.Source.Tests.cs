@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class KotlinOverrideSlotBridge
 {
@@ -273,14 +273,14 @@ static partial class KotlinOverrideSlotBridge
             var taskResult=new TypeNode.Fqn("System.Threading.Tasks.Task",new TypeNode[] { obj });
             var continuation=new TypeNode.Fqn("kotlin.coroutines.Continuation",new TypeNode[] { obj });
             var task=Method("NativeRun","source-run",taskResult,obj);
-            var cold=Method("NativeRun$dotkt_suspend","source-run|cold",obj,obj,continuation);
+            var cold=Method("NativeRun$kolt_suspend","source-run|cold",obj,obj,continuation);
             task.KotlinSourceMember="run"; cold.KotlinSourceMember="run";
             task.Abstract=true; cold.Abstract=true; task.Body=default; cold.Body=default;
             task.SuspendSourceParams=new TypeNode[] { obj }; cold.SuspendSourceParams=new TypeNode[] { obj };
             task.SuspendSourceRet=obj; cold.SuspendSourceRet=obj;
             var contract=new BirInterfaceDefinition { Kind="interface", Name="Run", Methods=new[] { task,cold } };
             var taskBody=Method("run","body-run",taskResult,obj);
-            var coldBody=Method("run$dotkt_suspend","body-run|cold",obj,obj,continuation);
+            var coldBody=Method("run$kolt_suspend","body-run|cold",obj,obj,continuation);
             taskBody.KotlinSourceMember="run"; coldBody.KotlinSourceMember="run";
             taskBody.SuspendSourceParams=new TypeNode[] { obj }; coldBody.SuspendSourceParams=new TypeNode[] { obj };
             taskBody.SuspendSourceRet=obj; coldBody.SuspendSourceRet=obj;
@@ -299,7 +299,7 @@ static partial class KotlinOverrideSlotBridge
             Require(ReferenceEquals(owner.Methods.Value[0],taskBody) && ReferenceEquals(owner.Methods.Value[1],coldBody),
                 "Task/cold source membership reordered");
             Require(taskBody.ClrInterfaceImpls.Value.Single().Member.Value=="NativeRun"
-                && coldBody.ClrInterfaceImpls.Value.Single().Member.Value=="NativeRun$dotkt_suspend",
+                && coldBody.ClrInterfaceImpls.Value.Single().Member.Value=="NativeRun$kolt_suspend",
                 "Task/cold projections did not retain separate final physical obligations");
         }
 
@@ -316,8 +316,8 @@ static partial class KotlinOverrideSlotBridge
             var owner=new BirClassDefinition { Kind="class",Name="LocalConsumer",Methods=new[] { implementation },
                 Interfaces=new TypeNode[] { new TypeNode.Fqn("LocalSurface") } };
             var file=new BirFileDeclaration { Types=new IBirTypeDeclaration[] { contract,owner } };
-            var metadata=new ReferenceDotKtMetadata();
-            metadata.DotKtOwners.Add("LocalSurface");
+            var metadata=new ReferenceKoltMetadata();
+            metadata.KoltOwners.Add("LocalSurface");
             metadata.MemberBindings.Add(new("LocalSurface","ReadForeign",0,null,true,false,ParamTypeNodes:[],
                 ReturnTypeNode:obj,SourcePropertyName:"value",AccessorKind:"get",AssociatedPropertyName:"value"));
             using var namesakes=ReferenceMetadataIndex.DefaultDemandTestIndex(metadata);

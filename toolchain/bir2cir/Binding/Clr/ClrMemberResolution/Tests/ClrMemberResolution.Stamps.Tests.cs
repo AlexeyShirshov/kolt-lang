@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClrMemberResolution
 {
@@ -32,13 +32,13 @@ static partial class ClrMemberResolution
             }
             throw new InvalidOperationException("A resolved foreign declaration lost its required authored return stamp");
         }
-        var local = new BirCallStatic { Method = "local", DotktDeclarationIdentityBound = false, MemberRef = Reference() };
+        var local = new BirCallStatic { Method = "local", KoltDeclarationIdentityBound = false, MemberRef = Reference() };
         var nullParameterStamp = new BirFieldGet { Name = "local", ResolvedMemberParams = OptionalField<TypeNode[]>.Null };
         var localEvent = new BirEventAdd();
         var resolvedEvent = new BirEventRemove { MemberRef = Reference(), ResolvedMemberReturn = unit };
         var complete = new BirNativeStatic { Method = "external", Type = new TypeNode.Fqn("DeclaredOwner"), MemberRef = Reference(), ResolvedMemberReturn = unit };
         CheckStamped(Root(local, nullParameterStamp, localEvent, resolvedEvent, complete), "stamp.kt");
-        if (local.DotktDeclarationIdentityBound.IsPresent || !ReferenceEquals(complete.ResolvedMemberReturn.Value, unit))
+        if (local.KoltDeclarationIdentityBound.IsPresent || !ReferenceEquals(complete.ResolvedMemberReturn.Value, unit))
             throw new InvalidOperationException("Stamp validation changed an authored return or retained a consumed identity-binding marker");
         Reject(new BirNativeStatic { Method = "external", MemberRef = Reference() }, "clrStatic");
         Reject(new BirFieldGet { Name = "external", ResolvedMemberParams = Array.Empty<TypeNode>(), MemberRef = Reference() }, "field");
@@ -64,7 +64,7 @@ static partial class ClrMemberResolution
             throw new InvalidOperationException("Foreign return consumption changed the selected member reference");
 
         SourceTypeVector Signature() => SourceTypeVector.ReadFrozenText("""[{"t":"tv","scope":"method","i":0}]""");
-        var constrained = new BirConstrainedCall { _foreignDeclarationSignature = Signature(), DotktDeclarationIdentityBound = true };
+        var constrained = new BirConstrainedCall { _foreignDeclarationSignature = Signature(), KoltDeclarationIdentityBound = true };
         var generic = new BirGenericInstance { _foreignDeclarationSignature = Signature(), ResolvedMemberReturn = unit };
         var instance = new BirNativeInstance { _foreignDeclarationSignature = Signature(), ResolvedMemberReturn = unit };
         var nativeStatic = new BirNativeStatic { _foreignDeclarationSignature = Signature(), ResolvedMemberReturn = unit };
@@ -76,7 +76,7 @@ static partial class ClrMemberResolution
         if (constrained._foreignDeclarationSignature.IsPresent || generic._foreignDeclarationSignature.IsPresent
             || instance._foreignDeclarationSignature.IsPresent || nativeStatic._foreignDeclarationSignature.IsPresent
             || getter._foreignDeclarationSignature.IsPresent || setter._foreignDeclarationSignature.IsPresent
-            || constrained.DotktDeclarationIdentityBound.IsPresent || getter.ResolvedMemberReturn.Value != unit)
+            || constrained.KoltDeclarationIdentityBound.IsPresent || getter.ResolvedMemberReturn.Value != unit)
             throw new InvalidOperationException("Foreign boundary cleanup retained a current transient fact or changed an authored declaration stamp");
         Console.WriteLine("[foreign declaration stamps] self-test OK (authored presence, local/reference event, exact diagnostics, current fact cleanup)");
     }

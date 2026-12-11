@@ -11,9 +11,9 @@ definitions = schema["$defs"]
 expected = {}
 for reference in definitions["type"]["oneOf"]:
     definition = definitions[reference["$ref"].removeprefix("#/$defs/")]
-    if definition["x-dotkt-model"].get("kotlin", True):
+    if definition["x-kolt-model"].get("kotlin", True):
         expected[definition["properties"]["t"]["const"]] = {
-            name for name, field in definition["properties"].items() if field.get("x-dotkt-kotlin", True)
+            name for name, field in definition["properties"].items() if field.get("x-kolt-kotlin", True)
         }
 expected["SourceClassifier"] = set(definitions["sourceClassifier"]["properties"])
 seen = {}
@@ -36,7 +36,7 @@ def walk(value):
             walk(child)
 
 
-xml_path = root / "toolchain/kotc/build/test-results/test/TEST-kotc.bir.TypeNodeTest.xml"
+xml_path = root / "toolchain/koltc/build/test-results/test/TEST-koltc.bir.TypeNodeTest.xml"
 report = ElementTree.parse(xml_path).getroot()
 if int(report.attrib["tests"]) == 0 or any(int(report.attrib[key]) for key in ("skipped", "failures", "errors")):
     raise SystemExit("Kotlin type model tests did not complete successfully")

@@ -2,8 +2,8 @@
 //
 // A Kotlin class implementing `Iterable`/`Collection`/`List` lowers onto a BCL enumerable interface, which obliges
 // `IEnumerator<E> GetEnumerator()` — but the class only has Kotlin's `iterator(): Iterator<E>`. bir2cir authors both
-// halves as ordinary CIR: a compiler-owned `dotkt$EnumeratorOverKotlinIterator<T>` adapter, plus `GetEnumerator()`
-// and the private non-generic `dotkt$NonGenericGetEnumerator()` with their exact MethodImpl descriptors.
+// halves as ordinary CIR: a compiler-owned `kolt$EnumeratorOverKotlinIterator<T>` adapter, plus `GetEnumerator()`
+// and the private non-generic `kolt$NonGenericGetEnumerator()` with their exact MethodImpl descriptors.
 //
 // Both CLR faces are asserted separately, because they are two distinct slots that a single Kotlin declaration can
 // never fill on its own:

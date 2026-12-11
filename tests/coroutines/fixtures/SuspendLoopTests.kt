@@ -2,12 +2,12 @@
 // desugars the loop (forArray + inline forEach-over-Iterable + counted ranges) to flat CFG so the loop temps/element
 // cross the resume as SM fields; + break/continue crossing the resume. All top-level suspend declarations use the
 // descriptive `suspendLoop`/`SuspendLoop` stem so their simple names are UNIQUE across this assembly (bir2cir's
-// cold-core suspend lowering keys top-level suspend funs by simple name). Driven by the shared `dotkt.support.blockOn` harness;
+// cold-core suspend lowering keys top-level suspend funs by simple name). Driven by the shared `kolt.support.blockOn` harness;
 // the former `main` + golden -> one @TestAttribute method (values 1:1).
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import System.Threading.Tasks.Task
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 suspend fun suspendLoopAwaitDouble(x: Int): Int {
     Task.Delay(1).await()          // genuine suspension inside the loop body

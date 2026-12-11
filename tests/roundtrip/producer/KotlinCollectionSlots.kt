@@ -1,7 +1,7 @@
 // #400 cross-module half: a Kotlin implementer of MutableCollection defined in a SEPARATE assembly.
 //
 // Its Kotlin-only members (removeAll/retainAll/addAll) have no slot on the BCL `ICollection<E>` face, so bir2cir
-// gives this class the compiler-owned `DotKt.Runtime.CompilerServices.KotlinMutableCollectionSlots` interface plus an
+// gives this class the compiler-owned `Kolt.Runtime.CompilerServices.KotlinMutableCollectionSlots` interface plus an
 // exact MethodImpl per member. That physical fact must survive into this assembly's metadata and be honoured by a
 // CONSUMER compiled against the projected reference KLIB: the consumer emits only a call to the stdlib dispatcher,
 // which tests for the interface at run time and reaches the override declared here.

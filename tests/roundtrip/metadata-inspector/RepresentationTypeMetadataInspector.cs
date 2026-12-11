@@ -2,8 +2,8 @@ using System.IO.Compression;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
 
 internal static class RepresentationTypeMetadataInspector
 {
@@ -22,7 +22,7 @@ internal static class RepresentationTypeMetadataInspector
             // The test names the physical declaration being checked; production import uses its exact TypeDef,
             // never this implementation spelling, to recover the trusted association.
             var declaration = metadata.TypeDefinitions.Select(metadata.GetTypeDefinition).Single(type =>
-                TypeName(metadata, type) == "dotkt$CharSequence");
+                TypeName(metadata, type) == "kolt$CharSequence");
             var attributes = declaration.GetCustomAttributes().Select(metadata.GetCustomAttribute).Where(attribute =>
                 AttributeName(metadata, attribute) == Association).ToArray();
             Require(attributes.Length == 1, path + ": representation declaration lost its unique association");
@@ -58,7 +58,7 @@ internal static class RepresentationTypeMetadataInspector
                 else
                     Require(name == "subSequence" && count == 2
                         && signature.ReadSignatureTypeCode() == SignatureTypeCode.TypeHandle
-                        && Name(metadata, signature.ReadTypeHandle()) == "dotkt$CharSequence"
+                        && Name(metadata, signature.ReadTypeHandle()) == "kolt$CharSequence"
                         && Primitive(metadata, ref signature, referenceSignature, "kotlin.Int", SignatureTypeCode.Int32)
                         && Primitive(metadata, ref signature, referenceSignature, "kotlin.Int", SignatureTypeCode.Int32), "subsequence signature changed");
                 Require(signature.RemainingBytes == 0, "unexpected physical slot signature tail");
@@ -75,7 +75,7 @@ internal static class RepresentationTypeMetadataInspector
                 var signature = metadata.GetBlobReader(method.Signature);
                 Require(!signature.ReadSignatureHeader().IsGeneric && signature.ReadCompressedInteger() == 1,
                     "ordinary method acquired a generic physical signature");
-                var expected = name == "echoRepresentation" ? "dotkt$CharSequence" : "System.Version";
+                var expected = name == "echoRepresentation" ? "kolt$CharSequence" : "System.Version";
                 for (var slot = 0; slot < 2; slot++)
                 {
                     Require(signature.ReadSignatureTypeCode() == SignatureTypeCode.TypeHandle,
@@ -146,14 +146,14 @@ internal static class RepresentationTypeMetadataInspector
             .Select(entry => { using var input = entry.Open(); return PackageFragment.Parser.ParseFrom(input); })
             .Single(fragment => QualifiedName(fragment, fragment.Package.PackageFqName) == Package);
         Function Function(string name) => fragment.Package.Function.Single(function => fragment.Strings.String[function.Name] == name);
-        bool IsSource(DotKt.Klib.Metadata.Type type) => type.HasClassName && QualifiedName(fragment, type.ClassName) == Source;
+        bool IsSource(Kolt.Klib.Metadata.Type type) => type.HasClassName && QualifiedName(fragment, type.ClassName) == Source;
         var authored = fragment.Class.Single(type => QualifiedName(fragment, type.FqName) == Package + ".RepresentationText");
         Require(authored.Supertype.Count(IsSource) == 1 && !authored.Supertype.Any(type => type.HasClassName
-            && QualifiedName(fragment, type.ClassName).Contains("dotkt$", StringComparison.Ordinal)),
+            && QualifiedName(fragment, type.ClassName).Contains("kolt$", StringComparison.Ordinal)),
             "authored Kotlin class retained a physical synthetic supertype");
         var sourceEdge = authored.Supertype.Single(IsSource).ClassName;
         Require(fragment.ClassifierAuthority.Chunk(2).Any(pair => pair is [var id, var producer] && id == sourceEdge
-            && fragment.Strings.String[producer] == "DotKt.Stdlib"), "source supertype lost its stdlib authority");
+            && fragment.Strings.String[producer] == "Kolt.Stdlib"), "source supertype lost its stdlib authority");
         foreach (var name in new[] { "representationAt", "echoRepresentation", "nullableRepresentation" })
             Require(IsSource(Function(name).ValueParameter[0].Type), "ordinary source parameter was not restored: " + name);
         Require(IsSource(Function("echoRepresentation").ReturnType)
@@ -176,12 +176,12 @@ internal static class RepresentationTypeMetadataInspector
         var boxed = Function("boxedRepresentation").ValueParameter[0].Type;
         Require(boxed.HasClassName && QualifiedName(fragment, boxed.ClassName) == Package + ".RepresentationBox"
             && boxed.Argument.Count == 1 && boxed.Argument[0].Projection ==
-                DotKt.Klib.Metadata.Type.Types.Argument.Types.Projection.Star, "existential source association changed");
+                Kolt.Klib.Metadata.Type.Types.Argument.Types.Projection.Star, "existential source association changed");
         var native = Function("nativeRepresentation");
         Require(new[] { native.ValueParameter[0].Type, native.ReturnType }.All(type => type.HasClassName
             && QualifiedName(fragment, type.ClassName) == "System.Version"), "unannotated nominal classifier changed");
         var scalarSlots = fragment.Class.Single(type => QualifiedName(fragment, type.FqName) == Package + ".ScalarTypeSlots");
-        void Scalar(DotKt.Klib.Metadata.Type type, string classifier, bool nullable) =>
+        void Scalar(Kolt.Klib.Metadata.Type type, string classifier, bool nullable) =>
             Require(type.HasClassName && QualifiedName(fragment, type.ClassName) == classifier &&
                 type.Nullable == nullable && !type.HasFlexibleTypeCapabilitiesId, "incorrect projected scalar: " + classifier);
         foreach (var parameter in scalarSlots.Constructor.Single().ValueParameter)
@@ -201,7 +201,7 @@ internal static class RepresentationTypeMetadataInspector
 
         var nodes = Objects(JsonNode.Parse(File.ReadAllText(birPath))).ToArray();
         Require(!nodes.Any(node => node["t"]?.GetValue<string>() == "fqn"
-            && node["name"]?.GetValue<string>() == "dotkt$CharSequence"),
+            && node["name"]?.GetValue<string>() == "kolt$CharSequence"),
             "consumer BIR leaked the physical representation classifier");
         var calls = nodes.Where(node => node["k"]?.GetValue<string>() == "callStatic"
             && node["ownerType"]?["name"]?.GetValue<string>() == Package + ".RepresentationTypesKt").ToArray();
@@ -240,7 +240,7 @@ internal static class RepresentationTypeMetadataInspector
     {
         Require(handle.Kind == HandleKind.TypeReference, "canonical representation was emitted as a local TypeDef");
         var type = metadata.GetTypeReference((TypeReferenceHandle)handle);
-        Require(Name(metadata, handle) == "dotkt$CharSequence" && type.ResolutionScope.Kind == HandleKind.AssemblyReference,
+        Require(Name(metadata, handle) == "kolt$CharSequence" && type.ResolutionScope.Kind == HandleKind.AssemblyReference,
             "canonical representation has no direct runtime AssemblyRef");
         var assembly = metadata.GetAssemblyReference((AssemblyReferenceHandle)type.ResolutionScope);
         var key = (assembly.Flags & System.Reflection.AssemblyFlags.PublicKey) != 0

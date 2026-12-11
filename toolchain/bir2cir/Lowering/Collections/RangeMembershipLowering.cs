@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Primitive membership evaluates lo, hi, subject once in Kotlin order. Only
 // common Q1 re-readable values may move/duplicate; other values use the existing

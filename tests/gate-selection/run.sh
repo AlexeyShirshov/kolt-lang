@@ -23,21 +23,21 @@ assert_suites() { # <fixture-name> <changed-path> <expected suites>
 
 # Mechanical release/version bumps and package layout changes must exercise the nupkgs that consumers restore.
 assert_suites version-bump global.json "$FULL_SUITES packagedsdk"
-assert_suites package-version packaging/DotKt.Versions.props "$FULL_SUITES packagedsdk"
-assert_suites nested-package-input packaging/DotKt.Sdk/Sdk/Sdk.targets "$FULL_SUITES packagedsdk"
+assert_suites package-version packaging/Kolt.Versions.props "$FULL_SUITES packagedsdk"
+assert_suites nested-package-input packaging/Kolt.Sdk/Sdk/Sdk.targets "$FULL_SUITES packagedsdk"
 assert_suites package-assembly scripts/pack-nuget.sh "$FULL_SUITES packagedsdk"
 
 # Documentation consumed or guarded by package assembly needs the package gate, but not compiler FULL.
 assert_suites readme-version-guard README.md packagedsdk
 assert_suites getting-started-version-guard docs/user/getting-started.md packagedsdk
-assert_suites packaged-readme packaging/DotKt.README.md packagedsdk
+assert_suites packaged-readme packaging/Kolt.README.md packagedsdk
 assert_suites packaged-notices THIRD-PARTY-NOTICES.md packagedsdk
 
 # Conservative fallback remains the compiler FULL set; it must not silently become the release gate.
 assert_suites unrelated-broad-change build-logic/unknown.input "$FULL_SUITES"
 # Shared/upstream compiler inputs must retain the packaged consumer selected by direct backend edits.
-for path in toolchain/bir-common/TypeNode.cs toolchain/kotc/build.gradle.kts toolchain/dll2klib/Program.cs \
-	libraries/stdlib/common/src/generated/_Arrays.kt toolchain/bir-common toolchain/kotc toolchain/dll2klib libraries/stdlib; do
+for path in toolchain/bir-common/TypeNode.cs toolchain/koltc/build.gradle.kts toolchain/dll2klib/Program.cs \
+	libraries/stdlib/common/src/generated/_Arrays.kt toolchain/bir-common toolchain/koltc toolchain/dll2klib libraries/stdlib; do
 	assert_suites compiler-input-consumers "$path" "$FULL_SUITES packagedsdk"
 	plan="$(bash "$ROOT/scripts/gate.sh" --dry-run "$path")"
 	grep -qx 'clean stdlib rebuild: YES' <<<"$plan" || die "$path must rebuild the baked stdlib"
@@ -131,7 +131,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/scripts" "$work/packaging" "$work/docs"
 cp "$ROOT/scripts/gate.sh" "$ROOT/scripts/lib.sh" "$work/scripts/"
-cp "$ROOT/packaging/DotKt.Versions.props" "$work/packaging/moved.props"
+cp "$ROOT/packaging/Kolt.Versions.props" "$work/packaging/moved.props"
 git -C "$work" init -q -b main
 git -C "$work" add .
 git -C "$work" -c user.name=gate-selection -c user.email=gate-selection.invalid \

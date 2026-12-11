@@ -262,7 +262,7 @@ fun safeCallTailNlr(value: Int?): Int {
 // ---- #23 : SAME-MODULE inline member-extension whose body reads BOTH receivers (dispatch + extension) ---------
 // `Int.scaledBy` is a member-extension of `Scaler` (dispatch = the Scaler instance, reads `factor`) on an `Int`
 // (extension = `this`, rides `__self`). The body reads the extension receiver (`this`) AND the enclosing dispatch
-// `this@Scaler.factor` (a `{k:this}` field read). Co-binding both receivers is #23; before the fix kotc failed loud
+// `this@Scaler.factor` (a `{k:this}` field read). Co-binding both receivers is #23; before the fix koltc failed loud
 // (bodyReferencesDispatch) so no valid callInline was emitted.
 class Scaler(val factor: Int) {
     inline fun Int.scaledBy(op: (Int) -> Int): Int = op(this) * factor   // (op applied to the Int) * the Scaler's factor

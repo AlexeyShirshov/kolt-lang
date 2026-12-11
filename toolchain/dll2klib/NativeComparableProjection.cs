@@ -2,9 +2,9 @@ using System.Collections.Immutable;
 using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
-using KType = DotKt.Klib.Metadata.Type;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
+using KType = Kolt.Klib.Metadata.Type;
 
 internal sealed partial class AssemblyScanner
 {
@@ -14,7 +14,7 @@ internal sealed partial class AssemblyScanner
     void AddNativeComparableViews(TypeDefinitionHandle owner, TypeDefinition definition,
         Class result, NameTable names, SignatureDecoder signatures, GenericContext context)
     {
-        if (_attrs.IsDotKtAssembly || (definition.Attributes & TypeAttributes.Interface) != 0) return;
+        if (_attrs.IsKoltAssembly || (definition.Attributes & TypeAttributes.Interface) != 0) return;
         var visited = new HashSet<string>(StringComparer.Ordinal);
         var selected = new HashSet<string>(StringComparer.Ordinal);
         Visit(new ResolvedTypeDefinition(_md, owner, _definitionPath), signatures, context, [], null);
@@ -40,7 +40,7 @@ internal sealed partial class AssemblyScanner
                 // inserting the inherited owner's argument trees.
                 var decodedEdge = decoder.DecodeEntity(edge, frame, platform: false);
                 if (decoder.IsCompilerOwnedSlotCarrier(decodedEdge)) continue;
-                var nativeEdge = !decoder.Attributes.IsDotKtAssembly;
+                var nativeEdge = !decoder.Attributes.IsKoltAssembly;
                 var declaredEdge = ProjectInheritedType(reader, slot, decodedEdge, current.Handle, decoder,
                     preserveDecodedNullable: nativeEdge);
                 var rawShapes = new Dictionary<KType, KType>(ReferenceEqualityComparer.Instance);

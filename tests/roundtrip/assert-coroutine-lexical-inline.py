@@ -33,7 +33,7 @@ temps = [node for node in walk(consumer) if node.get("k") == "var"
          and node.get("name", "").endswith("$this") and node.get("type") == carrier]
 assert len(temps) == 4, "missing actual spliced receiver temporaries"
 aliases = [node for node in walk(consumer) if node.get("k") == "var"
-           and "$dotkt$local" in node.get("name", "") and node.get("type") == carrier]
+           and "$kolt$local" in node.get("name", "") and node.get("type") == carrier]
 assert len(aliases) == 2, "spliced alias locations did not retain their operational carrier"
 captures = [field for declaration in consumer["types"] for field in declaration.get("fields", [])
             if field.get("name") == "__outer" and field.get("type") == carrier]

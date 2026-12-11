@@ -2,17 +2,17 @@
 # NUnit gate driver for the Basic, Interop, Coroutines, and Roundtrip suites.
 # See docs/design-nunit-test-harness.md.
 #
-# It drives the test projects against the LOCALLY-BUILT DotKt SDK (build/nuget-feed via tests/nuget.config,
+# It drives the test projects against the LOCALLY-BUILT Kolt SDK (build/nuget-feed via tests/nuget.config,
 # design D4) and enforces the audit's machine-readable governance:
 #
-#   TASK 1 (local SDK): resolves DotKt.Sdk from the local feed, not a published nuget — so the suite tests the
+#   TASK 1 (local SDK): resolves Kolt.Sdk from the local feed, not a published nuget — so the suite tests the
 #     compiler in THIS working tree. Requires `make pack` (build/nuget-feed) first.
 #   TASK 2 (verdict = dotnet test $? + exact discovery + ilverify): the gate reddens iff a project fails to
 #     build, `dotnet test` returns non-zero, the TRX discovery count differs from the reviewed baseline, or ILVerify
 #     finds an issue. Exact counts make test additions and removals visible in the same review as their rationale;
 #     they also catch VSTest exiting zero after matching an empty or stale test assembly.
 #
-# Order: recreate DotKt.* in the isolated cache -> restore and clean every project graph -> independent consumer
+# Order: recreate Kolt.* in the isolated cache -> restore and clean every project graph -> independent consumer
 # builds with shared producers reused -> dotnet test --no-build -> ilverify. The clean cohort is mandatory after
 # same-version SDK repacks; no prior-cohort compiler outputs may survive. Green (exit 0) iff
 # every project builds, discovers at least one test, every `dotnet test` exits 0, and ILVerify is clean
@@ -30,8 +30,8 @@ CONFIGURATION="Debug"
 METADATA_INSPECTOR_PROJECT="$ROOT/tests/roundtrip/metadata-inspector/CompanionMetadataInspector.csproj"
 export PYTHONPATH="$ROOT/tests/roundtrip${PYTHONPATH:+:$PYTHONPATH}"
 export METADATA_INSPECTOR_DLL="$ROOT/tests/roundtrip/metadata-inspector/bin/$CONFIGURATION/net10.0/CompanionMetadataInspector.dll"
-STDLIB_REF_DLL="$ROOT/build/clr-stdlib/dll/DotKt.Private.Stdlib.dll"
-STDLIB_RT_DLL="$ROOT/build/clr-stdlib-rt/dll/DotKt.Stdlib.dll"
+STDLIB_REF_DLL="$ROOT/build/clr-stdlib/dll/Kolt.Private.Stdlib.dll"
+STDLIB_RT_DLL="$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll"
 
 # --- the suite projects to build / test / ilverify. Verdict is per-project `dotnet test` $? + exact discovery
 #     count + ilverify (see TASK 2). ---------------------------------------------------------------------------
@@ -39,9 +39,9 @@ PROJECTS=(
 	"tests/basic"
 	# Coroutine / suspend lane (docs/design-nunit-test-harness.md §4 "coroutine (+ the one shared harness)"): its
 	# OWN suite project (subject-split: basic · interop · coroutines · roundtrip) for the cold-core state-machine
-	# family. tests/support/coroutines provides the shared dotkt.support.blockOn drive imported by the fixtures.
+	# family. tests/support/coroutines provides the shared kolt.support.blockOn drive imported by the fixtures.
 	"tests/coroutines"
-	# ProjectReference round-trip lane (docs/design-nunit-test-harness.md §3; playbook §3): a producer DotKt library
+	# ProjectReference round-trip lane (docs/design-nunit-test-harness.md §3; playbook §3): a producer Kolt library
 	# is consumed via <ProjectReference> as its BUILT dll (dll2klib re-import, NOT source) by this NUnit consumer.
 	"tests/roundtrip/consumer"
 	# A local CharSequence implementation retains polymorphic receivers assembly-wide. Keep this independent
@@ -51,7 +51,7 @@ PROJECTS=(
 	# at compile time. This also supersedes the former reflection-only reverse-interop case.
 	"tests/roundtrip/bidirectional/consumer"
 	# C#-PRODUCER interop lane: the CLR-interop cases
-	# that shipped a `runtime.cs` (a separately-compiled C# assembly the DotKt code references — cross-module BY
+	# that shipped a `runtime.cs` (a separately-compiled C# assembly the Kolt code references — cross-module BY
 	# CONSTRUCTION) become a PLAIN C# producer csproj (tests/interop/producer) <ProjectReference>'d by this NUnit
 	# consumer, which imports the built C# dll through its generated reference KLIB (`import <Ns>.<Type>`).
 	"tests/interop/consumer"
@@ -59,7 +59,7 @@ PROJECTS=(
 
 # Keep consumers that share ProjectReference outputs on the same runner. The
 # post-build IR/IL gate consumes both groups; a normal local run still checks all.
-shard="${DOTKT_NUNIT_SHARD:-all}"
+shard="${KOLT_NUNIT_SHARD:-all}"
 case "$shard" in
 	all) ;;
 	core|roundtrip)
@@ -95,32 +95,32 @@ for proj in "${PROJECTS[@]}"; do
 	fi
 done
 
-# Extra DotKt-emitted assemblies (beyond the .ktproj-named one) to ALSO run ilverify over, per consumer project.
-# Space-separated list per project. The round-trip consumer copies its referenced DotKt producer DLLs into
+# Extra Kolt-emitted assemblies (beyond the .ktproj-named one) to ALSO run ilverify over, per consumer project.
+# Space-separated list per project. The round-trip consumer copies its referenced Kolt producer DLLs into
 # its bin; verify each producer as well as the consumer (§5 order).
 declare -A EXTRA_EMIT=(
-	["tests/coroutines"]="DotKt.Tests.CoroutineSupport.dll"
+	["tests/coroutines"]="Kolt.Tests.CoroutineSupport.dll"
 	["tests/roundtrip/consumer"]="RoundtripProducer.dll RoundtripProducerMpp.dll RoundtripDefaultPropertySlot.dll UpstreamStdlibProducer.dll RoundtripCompanionExtensions.dll"
 	["tests/roundtrip/charsequence-polymorphic-consumer"]="UpstreamStdlibProducer.dll"
 	["tests/roundtrip/bidirectional/consumer"]="BidirectionalKotlin.dll"
-	["tests/interop/consumer"]="DotKt.Tests.EventSupport.dll"
-	# The C#-producer dll is csc-emitted (not ilemit), so it needs no DotKt ilverify of its own; ilverify over the
+	["tests/interop/consumer"]="Kolt.Tests.EventSupport.dll"
+	# The C#-producer dll is csc-emitted (not ilemit), so it needs no Kolt ilverify of its own; ilverify over the
 	# CONSUMER assembly (the .ktproj-named dll) is what proves the emitted interop IL is clean. Its EXTRA_EMIT entry
 	# verifies only the Kotlin event-value support DLL, not the plain C# producer.
 )
 
 # Read the packed SDK version from the single source of truth so a version bump needs no edit here.
-VER_PREFIX="$(grep -oE '<DotKtVersionPrefix>[^<]+' "$ROOT/packaging/DotKt.Versions.props" | sed 's/.*>//')"
-VER_SUFFIX="$(grep -oE '<DotKtVersionSuffix>[^<]*' "$ROOT/packaging/DotKt.Versions.props" | sed 's/.*>//')"
+VER_PREFIX="$(grep -oE '<KoltVersionPrefix>[^<]+' "$ROOT/packaging/Kolt.Versions.props" | sed 's/.*>//')"
+VER_SUFFIX="$(grep -oE '<KoltVersionSuffix>[^<]*' "$ROOT/packaging/Kolt.Versions.props" | sed 's/.*>//')"
 VER="$VER_PREFIX${VER_SUFFIX:+-$VER_SUFFIX}"
 
 [[ -d "$FEED" ]] || { echo "run-nunit-tests: local feed $FEED missing — run 'make pack' first"; exit 1; }
-ls "$FEED"/DotKt.Sdk.*.nupkg >/dev/null 2>&1 || { echo "run-nunit-tests: no DotKt.Sdk nupkg in $FEED — run 'make pack'"; exit 1; }
+ls "$FEED"/Kolt.Sdk.*.nupkg >/dev/null 2>&1 || { echo "run-nunit-tests: no Kolt.Sdk nupkg in $FEED — run 'make pack'"; exit 1; }
 echo "run-nunit-tests: local SDK version $VER  (feed: $FEED)"
 
 # Build the shared metadata inspector once. Individual artifact checks execute this exact binary so they neither
 # repeat MSBuild/restore work nor depend on the order in which the NUnit projects happen to run.
-if [[ "${DOTKT_VERIFY_PREBUILT_TOOLS:-0}" == 1 ]]; then
+if [[ "${KOLT_VERIFY_PREBUILT_TOOLS:-0}" == 1 ]]; then
 	export METADATA_INSPECTOR_DLL="$ROOT/build/nunit-metadata-inspector/CompanionMetadataInspector.dll"
 	[[ -s "$METADATA_INSPECTOR_DLL" ]] || { echo 'Missing prebuilt NUnit metadata inspector' >&2; exit 1; }
 elif ! dotnet build "$METADATA_INSPECTOR_PROJECT" -c "$CONFIGURATION" --no-incremental -v:q --nologo \
@@ -133,10 +133,10 @@ fi
 # Consumer verification does not inspect the bodies of referenced stdlib methods.
 if [[ "$shard" != roundtrip ]]; then
 	python3 "$ROOT/tests/assert-charsequence-stdlib-il.py" \
-		"$ROOT/build/clr-stdlib-rt/dll/DotKt.Stdlib.dll" \
+		"$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll" \
 		"$ROOT/build/nunit-charsequence-stdlib-il.log"
 	python3 "$ROOT/tests/assert-coroutine-lexical-self.py" \
-		"$ROOT/build/clr-stdlib-rt/dll/DotKt.Stdlib.dll" \
+		"$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll" \
 		"$ROOT/build/clr-stdlib-rt/cir" "$ROOT/build/clr-stdlib/cir" \
 		"$ROOT/build/nunit-coroutine-lexical-self-il.log"
 	python3 "$ROOT/tests/assert-uuid-entropy.py" \
@@ -249,7 +249,7 @@ for proj in "${PROJECTS[@]}"; do
 			tail -25 "$ROOT/build/nunit-$name.qualified-rich-enum-owners.log"; rc=1
 		fi
 		if dotnet "$METADATA_INSPECTOR_DLL" --unsigned-array-identities "$STDLIB_REF_DLL" \
-			"$ROOT/build/clr-stdlib-rt/dll/DotKt.Stdlib.dll" \
+			"$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll" \
 			"$dir/obj/$CONFIGURATION/net10.0/bir/ArrayIteratorCarrierTests.bir.json" \
 			"$dir/obj/$CONFIGURATION/net10.0/bir/UnsignedArrayMemberTests.bir.json" \
 			>"$ROOT/build/nunit-$name.unsigned-array-identities.log" 2>&1; then
@@ -556,8 +556,8 @@ for proj in "${PROJECTS[@]}"; do
 			tail -25 "$ROOT/build/nunit-$name.function-roles.log"; rc=1
 		fi
 		if ! python3 "$ROOT/tests/roundtrip/assert-fragment-constant.py" \
-			"$ROOT/toolchain/kotc/build/install/kotc/bin/kotc" \
-			"$ROOT/build/clr-stdlib-frontend-klib/kotlin-stdlib-clr-frontend.klib" "$producer_klib" \
+			"$ROOT/toolchain/koltc/build/install/koltc/bin/koltc" \
+			"$ROOT/build/clr-stdlib-frontend-klib/kolt-stdlib-clr-frontend.klib" "$producer_klib" \
 			>"$ROOT/build/nunit-$name.fragment-constant.log" 2>&1; then
 			echo "  FRAGMENT CONSTANT FAIL"; tail -25 "$ROOT/build/nunit-$name.fragment-constant.log"; rc=1
 		fi
@@ -849,7 +849,7 @@ for proj in "${PROJECTS[@]}"; do
 			(
 				# Keep the producer's v1 AssemblyRef, but consume a resolved v2
 				# of the same native attribute library.
-				sed -E '/\/RoundtripPropertySlot\.dll\r?$/d' "$annotation_obj/dotkt-reference-klibs.rsp" \
+				sed -E '/\/RoundtripPropertySlot\.dll\r?$/d' "$annotation_obj/kolt-reference-klibs.rsp" \
 					>"$annotation_obj/annotation-reference-probe.rsp"
 				printf '\n%s\n' "$annotation_native_v2/RoundtripPropertySlot.dll" "$annotation_ref" \
 					>>"$annotation_obj/annotation-reference-probe.rsp"
@@ -860,7 +860,7 @@ for proj in "${PROJECTS[@]}"; do
 				"$annotation_ref" "$producer_klib" "$annotation_klib" \
 				>>"$annotation_log" 2>&1 && ( \
 					out="$dir/obj/$CONFIGURATION/net10.0"; \
-					{ cat "$out/dotkt-reference-klibs.rsp"; printf '\n%s\n' "$consumer_dll"; } >"$out/linked-reference-annotations.rsp"; \
+					{ cat "$out/kolt-reference-klibs.rsp"; printf '\n%s\n' "$consumer_dll"; } >"$out/linked-reference-annotations.rsp"; \
 					dotnet "$ROOT/build/dll2klib-bin/dll2klib.dll" --out "$out/linked-reference-annotations" @"$out/linked-reference-annotations.rsp" && \
 					dotnet "$METADATA_INSPECTOR_DLL" --linked-reference-annotations "$consumer_dll" \
 						"$out/linked-reference-annotations/RoundtripConsumer.Tests.klib" && \
@@ -1095,7 +1095,7 @@ for proj in "${PROJECTS[@]}"; do
 		# The project reference already built the native producer. The standalone
 		# C# oracle owns native metadata/runtime checks and its C# consumer build.
 		if dotnet run --project "$ROOT/tests/special/csharp14-static-extensions/inspector/StaticExtensionInspector.csproj" \
-				-- --dotkt "$csharp14_producer" "$interop_dll" \
+				-- --kolt "$csharp14_producer" "$interop_dll" \
 			>"$ROOT/build/nunit-$name.csharp14.log" 2>&1; then
 			echo "  C# 14 static extension KLIB projection + implementation call targets OK"
 		else
@@ -1112,7 +1112,7 @@ for proj in "${PROJECTS[@]}"; do
 		fi
 	fi
 	if [[ "$proj" == "tests/basic" ]]; then
-		basic_dll="$dir/bin/$CONFIGURATION/net10.0/DotKt.Tests.Basic.dll"
+		basic_dll="$dir/bin/$CONFIGURATION/net10.0/Kolt.Tests.Basic.dll"
 		if dotnet "$METADATA_INSPECTOR_DLL" \
     --volatile-consumer "$basic_dll" 'GenericVolatileBox`2' \
 			"get_value" "set_value" \
@@ -1123,7 +1123,7 @@ for proj in "${PROJECTS[@]}"; do
 			tail -25 "$ROOT/build/nunit-$name.volatile-generic.log"; rc=1
 		fi
 	fi
-	# The emitted assembly is named after the .ktproj (e.g. DotKt.Tests.Basic.ktproj -> DotKt.Tests.Basic.dll).
+	# The emitted assembly is named after the .ktproj (e.g. Kolt.Tests.Basic.ktproj -> Kolt.Tests.Basic.dll).
 	if [[ "$proj" == "tests/roundtrip/consumer" ]]; then
 		python3 "$ROOT/tests/assert-protected-family-cir.py" producer "$ROOT/tests/roundtrip/producer/obj/$CONFIGURATION/net10.0/cir" || rc=1
 		python3 "$ROOT/tests/assert-protected-family-cir.py" consumer "$dir/obj/$CONFIGURATION/net10.0/cir" || rc=1
@@ -1137,7 +1137,7 @@ for proj in "${PROJECTS[@]}"; do
 	# developer's focused build must never make ILVerify inspect yesterday's DLL while tests execute today's Debug DLL.
 	emitted="$(find "$dir/bin/$CONFIGURATION" -name "$asm" 2>/dev/null | head -1)"
 	# Verify the same runtime whose bodies the suite actually executes, not only an unused build-tree copy.
-	runtime_copy="$(dirname "$emitted")/DotKt.Stdlib.dll"
+	runtime_copy="$(dirname "$emitted")/Kolt.Stdlib.dll"
 	if [[ ! -f "$runtime_copy" ]] || ! cmp -s "$STDLIB_RT_DLL" "$runtime_copy"; then
 		echo "  RUNTIME PROVENANCE FAIL — $runtime_copy differs from the verified stdlib"; rc=1; continue
 	fi

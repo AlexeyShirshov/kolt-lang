@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // ENUM inherited-member binding (C2 boxed-primitive dual-representation).
 //
@@ -9,14 +9,14 @@ using DotKt.Cir;
 // them from `System.Enum`/`System.ValueType`/`System.Object`. Two receiver shapes reach a `System.Enum` member here and
 // both would otherwise dead-end at a method the concrete enum type does not declare:
 //
-//  (1) CONCRETE receiver (`E.A.toString()`, `#90`): kotc emits `callInstance ownerType=E method=toString anySlot:true`
+//  (1) CONCRETE receiver (`E.A.toString()`, `#90`): koltc emits `callInstance ownerType=E method=toString anySlot:true`
 //      (the static receiver type is the concrete enum). ObjectSlotRename renames `toString`->`ToString` but keeps
 //      owner `E` — so ilemit's `FindMethod("E","ToString")` fails ("method E.ToString not found"). Rebind to an
 //      `objMethod` (box the value-type receiver, then the `System.Object` virtual slot) — `System.Enum` overrides
 //      `ToString`/`Equals`/`GetHashCode`, so virtual dispatch yields the correct result. Concrete `.name`/`.ordinal`
 //      reads arrive as semantic enum operations; bir2cir resolves those against declaration-owned storage.
 //
-//  (2) GENERIC receiver (`e: T`, `T : Enum<T>`): kotc names the semantic base `kotlin.Enum<T>`, which does not
+//  (2) GENERIC receiver (`e: T`, `T : Enum<T>`): koltc names the semantic base `kotlin.Enum<T>`, which does not
 //      name a concrete CLR receiver or a MethodDef. A semantic Any.toString call uses the CLR Object virtual
 //      slot, regardless of whether its receiver is a native enum or a rich enum with an authored override.
 //
@@ -24,9 +24,9 @@ using DotKt.Cir;
 // `kotlin.Enum` owner and to locally-declared value-type enum owners, so no other call is affected.
 static partial class EnumMemberBinding
 {
-    const string RuntimeOwner = "DotKt.Runtime.CompilerServices.EnumRuntimeKt";
+    const string RuntimeOwner = "Kolt.Runtime.CompilerServices.EnumRuntimeKt";
     // Collect the local BASIC (value-type) enum type names — a `kind:"enum"` decl — across ALL input files. The set
-    // MUST span the whole compilation, not one .bir.json: kotc emits one file per source, but a call site
+    // MUST span the whole compilation, not one .bir.json: koltc emits one file per source, but a call site
     // (`E.A.toString()`) may live in a DIFFERENT file from the `enum class E` declaration, while ilemit's emitted-type
     // table is assembly-wide (a same-assembly cross-file `E.ToString` still dead-ends). A RICH enum is `kind:"class"` +
     // `enumRich:true` (a singleton-field reference class that DOES synthesize its own toString) — deliberately excluded.

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class DeclarationSignatureIdentity
 {
@@ -13,12 +13,12 @@ static partial class DeclarationSignatureIdentity
             var method=new BirFunctionDeclaration { DeclarationId="selected-native" };
             var descriptor=new BirMethodImpl { Owner=new TypeNode.Fqn("System.Object"),Member="ToString",Arity=0,
                 Params=Array.Empty<TypeNode>(),Ret=new TypeNode.Fqn("System.String"),
-                TypeParams=OptionalField<BirTypeParameter[]>.Null,DotktValueReturn=false };
+                TypeParams=OptionalField<BirTypeParameter[]>.Null,KoltValueReturn=false };
             RecordSelectedPhysicalSlot(method,descriptor,false);
             RecordSelectedPhysicalSlot(method,descriptor,false);
             var snapshot=PhysicalSlots["selected-native"].Single();
             if (!snapshot.Descriptor.StructurallyEquals(descriptor) || ReferenceEquals(snapshot.Descriptor,descriptor)
-                || !snapshot.Descriptor.TypeParams.IsNull || !snapshot.Descriptor.DotktValueReturn.IsPresent)
+                || !snapshot.Descriptor.TypeParams.IsNull || !snapshot.Descriptor.KoltValueReturn.IsPresent)
                 throw new InvalidOperationException("Selected physical slot leaf lost presence, independence or shared dedup");
             descriptor.Member="mutated";
             if (snapshot.Descriptor.Member.Value!="ToString") throw new InvalidOperationException("Physical slot snapshot retained mutable declaration facts");

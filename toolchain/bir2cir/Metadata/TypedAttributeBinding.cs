@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Applied attributes are owning graph occurrences regardless of their carrier
 // (assembly, return, declaration, or parameter). Saved executable payloads are
@@ -19,8 +19,8 @@ static partial class TypedAttributeBinding
                 when references.TrySelectStdlibType(classifier) != null ||
                     (classifier.Assembly == null && references.OwnsStdlibRuntimeDeclaration("kotlin.reflect.KClass") &&
                      (classifier.KotlinAssembly == null ||
-                      DotKt.Toolchain.ManagedReferenceCatalog.PhysicalAssemblyName(classifier.KotlinAssembly) ==
-                          DotKt.Toolchain.ManagedReferenceCatalog.StdlibAssemblyName(metadataBuild: false))) =>
+                      Kolt.Toolchain.ManagedReferenceCatalog.PhysicalAssemblyName(classifier.KotlinAssembly) ==
+                          Kolt.Toolchain.ManagedReferenceCatalog.StdlibAssemblyName(metadataBuild: false))) =>
                 new TypeNode.Fqn("System.Type"),
             _ => null,
         };

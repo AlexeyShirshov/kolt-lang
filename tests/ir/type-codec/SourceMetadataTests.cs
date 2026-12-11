@@ -1,8 +1,8 @@
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
 internal static class SourceMetadataTests
 {
@@ -32,7 +32,7 @@ internal static class SourceMetadataTests
                 ["types"] = new JsonArray(), ["refTypes"] = new JsonArray(),
                 ["typeAliases"] = new JsonArray(expected.DeepClone()),
             };
-            var probe = Directory.CreateTempSubdirectory("dotkt-source-metadata-");
+            var probe = Directory.CreateTempSubdirectory("kolt-source-metadata-");
             var inputPath = Path.Combine(probe.FullName, "SourceMetadataProbe.bir.json");
             AttributeApplication carrier;
             try
@@ -45,7 +45,7 @@ internal static class SourceMetadataTests
                     .Select(CirFileCodec.Read).Where(file => file.AssemblyAttrs.HasValue)
                     .SelectMany(file => file.AssemblyAttrs.Value)
                     .Single(attribute => attribute.Attr is TypeNode.Fqn {
-                        Name: "DotKt.Runtime.CompilerServices.KotlinTypeAliasAttribute",
+                        Name: "Kolt.Runtime.CompilerServices.KotlinTypeAliasAttribute",
                     });
             }
             finally { probe.Delete(recursive: true); }

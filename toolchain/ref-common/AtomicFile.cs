@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace DotKt.Toolchain;
+namespace Kolt.Toolchain;
 
 /// <summary>
 /// Atomic file writes for the toolchain's assembly emitters (#52). An in-place truncate-then-write (FileMode.Create)

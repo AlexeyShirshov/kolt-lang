@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ExactMutableViewDispatch
 {
@@ -8,7 +8,7 @@ static partial class ExactMutableViewDispatch
     {
         rewritten = null;
         if (call.Method.OrDefault() != "projectedViewCountErased"
-            || call.Owner.OrDefault() is not TypeNode.Fqn { Name: "DotKt.Runtime.CompilerServices.StarProjectionRuntimeKt" }
+            || call.Owner.OrDefault() is not TypeNode.Fqn { Name: "Kolt.Runtime.CompilerServices.StarProjectionRuntimeKt" }
             || call.Args.OrDefault() is not { Length: 3 } arguments
             || arguments[1] is not BirClassReference { Type.Value: TypeNode.Fqn view }
             || arguments[2] is not BirConstant { Value.Value: BirLiteral.IntegerLiteral literal }

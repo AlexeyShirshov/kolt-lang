@@ -4,10 +4,10 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
+using Kolt.Toolchain;
 
 // #395 — frontend-selected Kotlin callable identity -> one physical CLR MethodDef.
 //
@@ -301,8 +301,8 @@ static partial class DeclarationIdentityBinding
         if (!returnsVoid) args.Add(fn.Ret);
         var type = family switch
         {
-            "System.Action" or "DotKt.Runtime.CompilerServices.KAction" when returnsVoid => family,
-            "System.Func" or "DotKt.Runtime.CompilerServices.KFunc" when !returnsVoid => family,
+            "System.Action" or "Kolt.Runtime.CompilerServices.KAction" when returnsVoid => family,
+            "System.Func" or "Kolt.Runtime.CompilerServices.KFunc" when !returnsVoid => family,
             _ => throw new InvalidOperationException(
                 $"bir2cir: declaration identity physical signature has invalid delegate family '{family}'"),
         };

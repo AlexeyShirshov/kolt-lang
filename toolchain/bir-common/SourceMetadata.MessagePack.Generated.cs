@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Generic;
 using MessagePack;
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public static class SourceMetadataMessagePack
 {

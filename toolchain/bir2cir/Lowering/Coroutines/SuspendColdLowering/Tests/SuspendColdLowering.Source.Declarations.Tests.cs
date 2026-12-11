@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class SuspendColdLowering
 {
@@ -74,8 +74,8 @@ static partial class SuspendColdLowering
             && ReferenceEquals(context.NamedEntries[1].Method, sibling), "physical signature equality collapsed actual declarations");
         ApplyNamedSource(context);
         var methods = owner.Methods.Value;
-        Require(methods.Length == 4 && methods[0].Name.Value == "selectedVisit$dotkt_suspend"
-            && methods[1].Name.Value == "visit" && methods[2].Name.Value == "secondVisit$dotkt_suspend"
+        Require(methods.Length == 4 && methods[0].Name.Value == "selectedVisit$kolt_suspend"
+            && methods[1].Name.Value == "visit" && methods[2].Name.Value == "secondVisit$kolt_suspend"
             && methods[3].Name.Value == "visit", "cold/Task output or source-vector order changed");
         Require(transitions.Retired.Count == 3 && ReferenceEquals(transitions.Retired[0], source)
             && transitions.Published.Count == 6 && ReferenceEquals(file.Types.Value[0], owner),
@@ -88,7 +88,7 @@ static partial class SuspendColdLowering
             && cold.Overrides.Value[0].PhysicalDeclarationId.Value == "selected-base|cold"
             && !task.Overrides.Value[0].PhysicalDeclarationId.IsPresent, "semantic/physical declaration IDs crossed");
         Require(cold.Params.Value.Length == 2 && task.Params.Value.Length == 1
-            && cold.Params.Value[1].Name.Value == "dotkt$sm$completion"
+            && cold.Params.Value[1].Name.Value == "kolt$sm$completion"
             && !ReferenceEquals(cold.Params.Value[0], source.Params.Value[0])
             && !ReferenceEquals(cold.Params.Value[0], task.Params.Value[0]), "independent parameter births/completion order changed");
         Require(cold.Abstract.Value && cold.Virtual.Value && !cold.Static.Value
@@ -99,7 +99,7 @@ static partial class SuspendColdLowering
             && !ReferenceEquals(cold.SuspendSourceParams.Value, task.SuspendSourceParams.Value)
             && task.NullableGenericRet.Value == sourceReturn && task.Ret.Value is TypeNode.Fqn { Name: TaskBclFqn },
             "saved source frame or selected Task result changed");
-        Require(cold.ClrInterfaceImpls.Value[0].Member.Value == "visit$dotkt_suspend"
+        Require(cold.ClrInterfaceImpls.Value[0].Member.Value == "visit$kolt_suspend"
             && cold.ClrInterfaceImpls.Value[0].Params.Value.Length == 2
             && task.ClrInterfaceImpls.Value[0].Ret.Value is TypeNode.Fqn { Name: TaskBclFqn, Args.Length: 1 }
             && !cold.ClrBaseImpls.IsPresent && !task.ClrBaseImpls.IsPresent,

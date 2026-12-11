@@ -11,11 +11,11 @@ __pycache__/
 # IDE
 /.idea/
 *.iml
-/toolchain/kotc/build
+/toolchain/koltc/build
 
-# DotKt packaging (generated)
-packaging/DotKt.Toolchain/tools/
-packaging/DotKt.Stdlib/lib/
+# Kolt packaging (generated)
+packaging/Kolt.Toolchain/tools/
+packaging/Kolt.Stdlib/lib/
 packaging/**/obj/
 packaging/**/bin/
 build/nuget-feed/
@@ -26,12 +26,12 @@ build/nuget-feed/
 /upstream/
 /scratchpad/
 
-# DotKt per-project build outputs (custom names not covered by bin/obj)
+# Kolt per-project build outputs (custom names not covered by bin/obj)
 **/kotlin-cs/
 **/kotlin-bir/
 **/kotlin-facades/
-# dotkt.sh / dotkt-keep.sh default output dir (compiled DLLs + runtimeconfig.json) — build artifacts, not source
-dotkt-out/
+# kolt.sh / kolt-keep.sh default output dir (compiled DLLs + runtimeconfig.json) — build artifacts, not source
+kolt-out/
 .claude/worktrees/
 
 # editor swap/temp files

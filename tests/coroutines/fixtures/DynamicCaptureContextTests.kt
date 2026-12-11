@@ -35,7 +35,7 @@ import kotlin.coroutines.Continuation
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.coroutines.startCoroutine
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 val dynamicCaptureLog = mutableListOf<String>()
 

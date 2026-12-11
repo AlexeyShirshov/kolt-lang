@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Kolt.Sdk</id>
+    <version>$version$</version>
+    <authors>Kolt</authors>
+    <license type="expression">Apache-2.0</license>
+    <readme>Kolt.README.md</readme>
+    <projectUrl>https://github.com/AlexeyShirshov/kolt-lang</projectUrl>
+    <description>Kolt MSBuild SDK: build Kotlin (.kt) projects to .NET assemblies. Pulls in Kolt.Toolchain (compiler, build-only) and Kolt.Stdlib (the runtime stdlib).</description>
+    <tags>kotlin clr dotnet msbuild sdk kotlin-$kotlinVersion$</tags>
+    <repository type="git" url="https://github.com/AlexeyShirshov/kolt-lang.git" commit="$repoCommit$" />
+    <packageTypes><packageType name="MSBuildSdk" /></packageTypes>
+  </metadata>
+  <files>
+    <file src="../Kolt.README.md" target="" />
+    <file src="Sdk/**" target="Sdk" />
+    <file src="../Kolt.Toolchain/buildShared/Kolt.Language.targets" target="Sdk/Kolt.Language.targets" />
+  </files>
+</package>

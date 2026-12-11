@@ -16,6 +16,6 @@
     <Reference Include="$(VerifiedInput)/RoundtripProducer.dll" />
     <Reference Include="$(VerifiedInput)/BidirectionalProducer.dll" />
     <Reference Include="$(VerifiedInput)/RoundtripPropertySlot.dll" />
-    <Reference Include="$(VerifiedInput)/DotKt.Stdlib.dll" />
+    <Reference Include="$(VerifiedInput)/Kolt.Stdlib.dll" />
   </ItemGroup>
 </Project>

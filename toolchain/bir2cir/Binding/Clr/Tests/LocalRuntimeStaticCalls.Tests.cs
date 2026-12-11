@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class LocalRuntimeStaticCalls
 {
@@ -40,14 +40,14 @@ static partial class LocalRuntimeStaticCalls
         var restored = ExecutableBirCodec.ReadInline(ExecutableBirCodec.Codec, ExecutableBirCodec.EncodeInline(ExecutableBirCodec.Codec, outgoing));
         if (deferred.RuntimeStaticSlot == null || deferred.MemberRef.IsPresent ||
             ((BirReturn)restored.Body.Value.Single()).Value.Value is not BirCallStatic {
-                MemberRef.Value.Assembly.Value: "DotKt.Stdlib", LocalMethodDefinitionSlot.IsPresent: false })
+                MemberRef.Value.Assembly.Value: "Kolt.Stdlib", LocalMethodDefinitionSlot.IsPresent: false })
             throw new InvalidOperationException("Published runtime use lost its exact authority or changed the live payload");
 
         caller.Body = new[] { new BirExpressionStatement { Expr = deferred } };
         using var app = ReferenceMetadataIndex.Build([]);
         app.SetLocalEmittedTypes(new HashSet<string> { "Runtime" });
         RuntimeMethodDefinitions.BindLocalSlots([namesake, host], app);
-        if (deferred.MemberRef.OrDefault()?.Assembly.OrDefault() != "DotKt.Stdlib" || deferred.LocalMethodDefinition != null)
+        if (deferred.MemberRef.OrDefault()?.Assembly.OrDefault() != "Kolt.Stdlib" || deferred.LocalMethodDefinition != null)
             throw new InvalidOperationException("An application file class took ownership of a compiler runtime declaration");
 
         var outcome = new TypeNode.Fqn("Runtime.Outcome");
@@ -63,8 +63,8 @@ static partial class LocalRuntimeStaticCalls
         caller.Body = new[] { new BirExpressionStatement { Expr = localScoped } };
         RuntimeMethodDefinitions.BindLocalSlots([host]);
         if (!ReferenceEquals(consume.LocalMethodDefinition, localScoped.LocalMethodDefinition) ||
-            externalScoped.MemberRef.Value.ReturnType.Value != (outcome with { Assembly = "DotKt.Stdlib" }) ||
-            externalScoped.MemberRef.Value.ParameterTypes.Value[0] != new TypeNode.Array(outcome with { Assembly = "DotKt.Stdlib" }) ||
+            externalScoped.MemberRef.Value.ReturnType.Value != (outcome with { Assembly = "Kolt.Stdlib" }) ||
+            externalScoped.MemberRef.Value.ParameterTypes.Value[0] != new TypeNode.Array(outcome with { Assembly = "Kolt.Stdlib" }) ||
             externalScoped.MemberRef.Value.ParameterTypes.Value[1] != supplied)
             throw new InvalidOperationException("A runtime-owned signature leaf did not bind relative to its declaration");
 

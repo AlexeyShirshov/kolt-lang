@@ -1,1 +1,1 @@
-error DOTKTPINVOKE001: P/Invoke 'unsupportedStringByRef' string parameter 'value' requires an explicit CharSet or MarshalAs encoding
+error KOLTPINVOKE001: P/Invoke 'unsupportedStringByRef' string parameter 'value' requires an explicit CharSet or MarshalAs encoding

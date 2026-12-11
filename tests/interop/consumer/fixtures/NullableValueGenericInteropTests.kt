@@ -151,12 +151,12 @@ class NullableValueGenericInteropTests {
         assertEquals("kt-o", o.Take(NetList<Any?>()))   // kt-o   through the List<object> slot the sibling declares
     }
 
-    // The body whose ERASED IMAGE coincides with a foreign crossing slot while it fills a DotKt one. It compiles,
+    // The body whose ERASED IMAGE coincides with a foreign crossing slot while it fills a Kolt one. It compiles,
     // the type LOADS, and the call dispatches through the Kotlin interface's slot — the foreign `Take(List<int?>)`
     // keeps its own .NET body and was never this type's to fill.
     @TestAttribute
     fun aBodyRecordedForAnotherSlotIsNotTheForeignSlotsImplementation() {
         val k: KotlinBoolListSink = KotlinValueImageSibling()
-        assertEquals("kt-bool", k.Take(NetList<Boolean?>()))   // kt-bool   through the DotKt interface's own slot
+        assertEquals("kt-bool", k.Take(NetList<Boolean?>()))   // kt-bool   through the Kolt interface's own slot
     }
 }

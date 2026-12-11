@@ -1,6 +1,6 @@
 // AUTO-PROPERTY BACKING-FIELD RENAME (#228). An ACCESSOR-ROUTED Kotlin property becomes a REAL CLR property (dedicated
-// accessor methods plus explicit links in a `properties` record) and the storage that backs it. kotc names that
-// storage with the KOTLIN identity — the property's own name — because kotc emits Kotlin facts and decides no CLR
+// accessor methods plus explicit links in a `properties` record) and the storage that backs it. koltc names that
+// storage with the KOTLIN identity — the property's own name — because koltc emits Kotlin facts and decides no CLR
 // member name. The resulting CLR type
 // therefore carried a property `Value` AND a field `Value`: two same-named members, which reflection-driven libraries
 // cannot resolve (Newtonsoft's member grouping keys on the name and drops the pair, so `SerializeObject` silently
@@ -19,7 +19,7 @@
 // receiver-bearing Property row does not own that field. The exact accessor descriptors already allocated by bir2cir
 // distinguish those shapes without parsing either member's physical name. This covers bir2cir's synthesized adapters too
 // (StringCharSequenceBridge's
-// `dotkt$StringCharSequence` declares both a `value` field and a `value` property, and had the same clash).
+// `kolt$StringCharSequence` declares both a `value` field and a `value` property, and had the same clash).
 // (DeclarationRename, which runs earlier, rewrites a property record's `get`/`set` but never its `name`, so the
 // pairing key is stable.)
 //

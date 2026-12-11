@@ -1,6 +1,6 @@
 using System.Text;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 static class BirGraphNameFieldsTests
 {
@@ -47,7 +47,7 @@ static class BirGraphNameFieldsTests
 
         var absent = new BirLocal();
         absent.VisitNameFields(_ => throw new InvalidOperationException("Absent name was visited"));
-        var explicitNull = new BirLocal { Name = DotKt.Cir.OptionalField<string>.Null };
+        var explicitNull = new BirLocal { Name = Kolt.Cir.OptionalField<string>.Null };
         explicitNull.VisitNameFields(_ => throw new InvalidOperationException("Null name was visited"));
         var strings = new List<string>();
         root.Visit(node => node.VisitStringFields(strings.Add));

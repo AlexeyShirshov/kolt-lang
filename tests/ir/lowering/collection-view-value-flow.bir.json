@@ -429,11 +429,11 @@
           "k": "exprStmt",
           "expr": {
             "k": "staticFieldSet",
-            "ownerType": { "t": "fqn", "name": "CollectionViewAccessorOwner", "assembly": "DotKt.Tests.ExactIntrinsicOverloads" },
+            "ownerType": { "t": "fqn", "name": "CollectionViewAccessorOwner", "assembly": "Kolt.Tests.ExactIntrinsicOverloads" },
             "name": "readonlyField",
             "fieldRef": {
               "kind": "field",
-              "assembly": "DotKt.Tests.ExactIntrinsicOverloads",
+              "assembly": "Kolt.Tests.ExactIntrinsicOverloads",
               "declaringType": { "t": "fqn", "name": "CollectionViewAccessorOwner" },
               "name": "readonlyField",
               "genericArity": 0,
@@ -461,7 +461,7 @@
           "k": "exprStmt",
           "expr": {
             "k": "staticField",
-            "ownerType": { "t": "fqn", "name": "CollectionViewAccessorOwner", "assembly": "DotKt.Tests.ExactIntrinsicOverloads" },
+            "ownerType": { "t": "fqn", "name": "CollectionViewAccessorOwner", "assembly": "Kolt.Tests.ExactIntrinsicOverloads" },
             "name": "readonlyField",
             "ret": {
               "t": "fqn",
@@ -470,7 +470,7 @@
             },
             "fieldRef": {
               "kind": "field",
-              "assembly": "DotKt.Tests.ExactIntrinsicOverloads",
+              "assembly": "Kolt.Tests.ExactIntrinsicOverloads",
               "declaringType": { "t": "fqn", "name": "CollectionViewAccessorOwner" },
               "name": "readonlyField",
               "genericArity": 0,
@@ -750,7 +750,7 @@
             },
             "memberRef": {
               "kind": "propertyAccessor",
-              "assembly": "DotKt.Tests.ExactIntrinsicOverloads",
+              "assembly": "Kolt.Tests.ExactIntrinsicOverloads",
               "declaringType": { "t": "fqn", "name": "CollectionViewAccessorOwner" },
               "name": "get_mutableItems",
               "genericArity": 0,
@@ -782,7 +782,7 @@
             },
             "memberRef": {
               "kind": "propertyAccessor",
-              "assembly": "DotKt.Tests.ExactIntrinsicOverloads",
+              "assembly": "Kolt.Tests.ExactIntrinsicOverloads",
               "declaringType": { "t": "fqn", "name": "CollectionViewAccessorOwner" },
               "name": "get_readonlyItems",
               "genericArity": 0,

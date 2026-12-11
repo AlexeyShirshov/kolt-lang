@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // NOTHING-VALUE TERMINATION (#197): an expression the frontend typed `kotlin.Nothing` produces NO value — control
 // leaves it and never comes back. `throw`/`return` in expression position say so in their own node kind, and ilemit
@@ -126,7 +126,7 @@ static partial class NothingValueTermination
     {
         if (StmtListKeys.Contains(key) || RecordListKeys.Contains(key)) return false;
         if (kind == "exprStmt" && key == "expr") return false;
-        // `forIn.fallback` is a `block` of statements (kotc's non-array iteration path), not a value.
+        // `forIn.fallback` is a `block` of statements (koltc's non-array iteration path), not a value.
         if (kind == "forIn" && key == "fallback") return false;
         // The schema (docs/bir-cir.schema.json) admits a `{k:"if", cond, then, else}` STATEMENT whose branches are
         // statements. Today's producers emit the `branches` chain instead, so this arm is a schema guard, not a
@@ -179,11 +179,11 @@ static partial class NothingValueTermination
     ///
     /// The frontend's own STAMP (`sty`/`ret`/`dynRet`), never a derivation. `NodeType.Of` also DERIVES a type from a
     /// node's kind and operands, and there it answers best-effort: a `cond` whose one arm it cannot type reports the
-    /// OTHER arm's, so kotc's `!!` desugar — `{ var __nn = x; __nn != null ? __nn : throw }`, whose `then` is an
+    /// OTHER arm's, so koltc's `!!` desugar — `{ var __nn = x; __nn != null ? __nn : throw }`, whose `then` is an
     /// unstamped local read — derives as `Nothing` while its value is plainly an `x`. Terminating on that deletes a
     /// live value. A stamp is a fact; a derivation is an inference, and only the fact may authorize this rewrite.
     ///
-    /// Nothing is lost by refusing the derivation, because a COMPOSITE carries no stamp to refuse: kotc puts a
+    /// Nothing is lost by refusing the derivation, because a COMPOSITE carries no stamp to refuse: koltc puts a
     /// conditional's unified result type in `type`, not `sty`, and a `valueBlock` is usually left untyped entirely.
     /// So a `when` whose every arm is `Nothing`, or a block whose LAST expression is, is reached ARM BY ARM — the
     /// walk is post-order, each stamped arm is terminated where it stands, and the composite then has no arm that
@@ -203,7 +203,7 @@ static partial class NothingValueTermination
             ? new BirThrowExpression { Value = OptionalField<IBirExpression>.Of(value) } : value;
 
     // IDEMPOTENCE: does control already leave this expression, so that terminating it would only nest one `throw`
-    // inside another? Every kind here is a terminator in its own right — kotc's expression-position `throw`/`return`
+    // inside another? Every kind here is a terminator in its own right — koltc's expression-position `throw`/`return`
     // and the `break`/`continue` wrappers, which the frontend may stamp `kotlin.Nothing` exactly as it stamps a call.
     static bool Terminates(string kind) => kind switch
     {

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class KotlinHashStorageLowering
 {
@@ -23,7 +23,7 @@ static partial class KotlinHashStorageLowering
         Need(!allocation.KotlinHashStorageSignature.IsPresent, "comparer request was not consumed");
         Need(allocation.Args.Value.Length == 2 && allocation.ArgTypes.Value.Length == 2
             && allocation.Args.Value[1] is BirCallStatic {
-                Owner.Value: TypeNode.Fqn { Name: "DotKt.Runtime.CompilerServices.KotlinHashComparerKt" },
+                Owner.Value: TypeNode.Fqn { Name: "Kolt.Runtime.CompilerServices.KotlinHashComparerKt" },
                 Method.Value: "kotlinHashComparer", Sig.Value.Length: 0, Args.Value.Length: 0 } comparer
             && TypeNodeDataEquality.Equal(comparer.TypeArgs.Value[0], key)
             && TypeNodeDataEquality.Equal(comparer.Ret.Value, allocation.ArgTypes.Value[1]),

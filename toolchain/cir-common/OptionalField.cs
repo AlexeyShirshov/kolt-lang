@@ -3,7 +3,7 @@ using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 // A declaration field's presence is data: absent, explicit null, and a value are distinct.
 [JsonConverter(typeof(OptionalFieldConverterFactory))]

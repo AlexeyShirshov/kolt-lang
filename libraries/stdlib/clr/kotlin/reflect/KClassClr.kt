@@ -3,23 +3,23 @@
 package kotlin.reflect
 
 @kotlin.clr.ClrTypeAlias("System.Object")
-@kotlin.clr.ClrCaptureMarker("DotKt.Runtime.CompilerServices.KClassConstruction")
+@kotlin.clr.ClrCaptureMarker("Kolt.Runtime.CompilerServices.KClassConstruction")
 @kotlin.clr.ClrValueRepresentation(
-    "DotKt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassMatches",
-    "DotKt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassClassifier",
-    "DotKt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassComponentMatches",
-    "DotKt.Runtime.CompilerServices.KClassSlots",
+    "Kolt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassMatches",
+    "Kolt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassClassifier",
+    "Kolt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassComponentMatches",
+    "Kolt.Runtime.CompilerServices.KClassSlots",
     "",
 )
 public actual interface KClass<T : Any> : KDeclarationContainer, KAnnotatedElement, KClassifier {
-    @kotlin.clr.ClrValueMember("DotKt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassSimpleName", "DotKt.Runtime.CompilerServices.KClassSlots.dotktSimpleName")
+    @kotlin.clr.ClrValueMember("Kolt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassSimpleName", "Kolt.Runtime.CompilerServices.KClassSlots.koltSimpleName")
     public actual val simpleName: String?
 
-    @kotlin.clr.ClrValueMember("DotKt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassQualifiedName", "DotKt.Runtime.CompilerServices.KClassSlots.dotktQualifiedName")
+    @kotlin.clr.ClrValueMember("Kolt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassQualifiedName", "Kolt.Runtime.CompilerServices.KClassSlots.koltQualifiedName")
     public actual val qualifiedName: String?
 
     @SinceKotlin("1.1")
-    @kotlin.clr.ClrValueMember("DotKt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassIsInstance", "DotKt.Runtime.CompilerServices.KClassSlots.dotktIsInstance")
+    @kotlin.clr.ClrValueMember("Kolt.Runtime.CompilerServices.ReflectionRuntimeKt.kClassIsInstance", "Kolt.Runtime.CompilerServices.KClassSlots.koltIsInstance")
     public actual fun isInstance(value: Any?): Boolean
 
     actual override fun equals(other: Any?): Boolean

@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // A read of the facts a resolver actually authored, not a second resolution
 // policy. In particular, a member reference does not supply a missing stamp.

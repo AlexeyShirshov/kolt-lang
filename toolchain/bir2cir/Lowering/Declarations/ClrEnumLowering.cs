@@ -1,14 +1,14 @@
 using System.Globalization;
 using System.Numerics;
 using System.Diagnostics.CodeAnalysis;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed record BasicEnumEntry(string Name, int Ordinal, string PhysicalValue);
 sealed record BasicEnumMetadata(string Underlying, IReadOnlyList<BasicEnumEntry> Entries);
 
-// BASIC ENUM DECLARATION LOWERING. kotc has already selected and source-validated the exact Kotlin contract:
+// BASIC ENUM DECLARATION LOWERING. koltc has already selected and source-validated the exact Kotlin contract:
 // BIR carries ordered Kotlin enum declarations; @ClrEnum additionally supplies an underlying type and constants. This is the
 // Kotlin-to-CLR boundary: validate that producer fact defensively, select the legal CLR underlying type, author the
 // physical literal values, and retain the ordered map for operations and trusted round-trip metadata.

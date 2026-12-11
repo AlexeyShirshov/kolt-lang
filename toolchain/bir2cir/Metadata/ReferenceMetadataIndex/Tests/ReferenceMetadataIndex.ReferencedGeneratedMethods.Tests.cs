@@ -1,14 +1,14 @@
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.Loader;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 sealed partial class ReferenceMetadataIndex
 {
     static void ScopedGeneratedMethodLookupSelfTest()
     {
-        var directory = Directory.CreateTempSubdirectory("dotkt-generated-lookup-");
+        var directory = Directory.CreateTempSubdirectory("kolt-generated-lookup-");
         var context = new AssemblyLoadContext("generated-lookup-test", isCollectible: true);
         const string argumentName = "GeneratedLookup.Argument";
         const string targetName = "GeneratedLookup.Target";
@@ -147,8 +147,8 @@ sealed partial class ReferenceMetadataIndex
                     throw new InvalidOperationException("A later pass replaced the selected generated MethodDef reference");
             }
 
-            var compile = Emit("DotKt.Private.Stdlib", module => module.DefineType("GeneratedLookup.SourceOnly").CreateType());
-            const string shippedScope = "DotKt.Stdlib", shippedType = "GeneratedLookup.LinkOnly";
+            var compile = Emit("Kolt.Private.Stdlib", module => module.DefineType("GeneratedLookup.SourceOnly").CreateType());
+            const string shippedScope = "Kolt.Stdlib", shippedType = "GeneratedLookup.LinkOnly";
             var shipped = Emit(shippedScope, module => module.DefineType(shippedType).CreateType());
             using var twins = Build([typeof(object).Assembly.Location, compile, shipped]);
             var linkedArgument = new TypeNode.Fqn(shippedType) { Assembly = shippedScope };

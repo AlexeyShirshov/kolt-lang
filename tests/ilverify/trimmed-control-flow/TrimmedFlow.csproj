@@ -6,6 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="TargetUniverseProbe" HintPath="$(ProbeDirectory)/TargetUniverseProbe.dll" />
-    <Reference Include="DotKt.Stdlib" HintPath="$(ProbeDirectory)/DotKt.Stdlib.dll" />
+    <Reference Include="Kolt.Stdlib" HintPath="$(ProbeDirectory)/Kolt.Stdlib.dll" />
   </ItemGroup>
 </Project>

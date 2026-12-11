@@ -5,9 +5,9 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Toolchain;
 
 // One binding-owned policy for both demand analysis and type materialization. Compiler-owned generic
 // applications use their declared frame; readonly aliases retain the same face in ordinary and nested slots.
@@ -123,7 +123,7 @@ sealed partial class GenericRepresentationPolicy
         if (physical == null && _references?.TryResolveClrOwner(new TypeNode.Fqn(name), out var target, out _) == true)
             physical = target;
         var nativeSlots = UsesLocalNativeSlots(name) || physical != null;
-        return new(!nativeSlots && (localOwner || _references?.HasDotKtOwner(name) == true), nativeSlots,
+        return new(!nativeSlots && (localOwner || _references?.HasKoltOwner(name) == true), nativeSlots,
             localOwner, null, physical);
     }
 

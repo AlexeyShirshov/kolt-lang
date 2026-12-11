@@ -1,5 +1,5 @@
 // ktproj-genov (#25): a GENERIC top-level function consumed CROSS-MODULE among a same-name overload set that mixes
-// non-generic siblings + a defaulted-param generic sibling — the reduced kotlinx-atomicfu `atomic` shape. kotc emits
+// non-generic siblings + a defaulted-param generic sibling — the reduced kotlinx-atomicfu `atomic` shape. koltc emits
 // the generic call as `callStatic typeArgs=[…] shapeTypes=[tv method 0]` WITHOUT a resolved `sig`/`ret`; bir2cir must
 // stamp the resolved signature (from the matched overload's declared shape, typeArgs substituted) so ilemit binds
 // `atomic<String?>(null)` to the ARITY-1 `atomic(T)` — NOT the arity-2 defaulted sibling (which would pass the

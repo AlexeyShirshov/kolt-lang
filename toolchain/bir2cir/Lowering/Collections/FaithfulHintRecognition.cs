@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Select the CLR representation of Kotlin rendering and floating-point ordering.
-// kotc supplies ordinary Kotlin operations, not helper names or representation
+// koltc supplies ordinary Kotlin operations, not helper names or representation
 // hints. The owning source reader recovers lexical operand types before
 // member/factory/type substitution consumes them. Equality is normalized at
 // representation entry by KotlinEqualityLowering; primitive EQEQ remains owned

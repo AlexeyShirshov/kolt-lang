@@ -3,10 +3,10 @@
 // the descriptive `nestedGenericSuspend`/`NestedGenericSuspend` stem so their simple names are UNIQUE across this assembly — a shared type name
 // (`Sink`/`Source`) or inline-fn name with the sibling flow case (il-inlsuspendflow) collides in bir2cir's suspend
 // member cold-entry naming (keyed by owner-type simple name) at runtime (EntryPointNotFound). Driven by the shared
-// `dotkt.support.blockOn` harness; the former `main` + golden -> one @TestAttribute method (values 1:1).
+// `kolt.support.blockOn` harness; the former `main` + golden -> one @TestAttribute method (values 1:1).
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 interface NestedGenericSuspendSink<T> { suspend fun emit(value: T) }
 interface NestedGenericSuspendSource<T> { suspend fun drain(s: NestedGenericSuspendSink<T>) }

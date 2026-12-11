@@ -22,7 +22,7 @@ public actual inline fun <reified T> Array<out T>?.orEmpty(): Array<out T> = thi
  */
 public actual inline fun <reified T> Collection<T>.toTypedArray(): Array<T> {
     // Unlike arrayOfNulls<T>, this keeps non-nullable CLR value components native.
-    val result = dotktNewTypedArray<T>(size)
+    val result = koltNewTypedArray<T>(size)
     var index = 0
     for (element in this) result[index++] = element
     return result
@@ -39,6 +39,6 @@ private fun Any.arrClrCreateArrayLike(length: Int): Any = TODO("clr binding shou
 
 internal actual fun <T> arrayOfNulls(reference: Array<T>, size: Int): Array<T> {
     val result = (reference as Any).arrClrGetType().arrClrCreateArrayLike(size) as Array<T>
-    DotKt.Runtime.CompilerServices.prepareKotlinArrayCopy(result)
+    Kolt.Runtime.CompilerServices.prepareKotlinArrayCopy(result)
     return result
 }

@@ -10,7 +10,7 @@ mkdir "$task_kt" "$task_cs"
 cp "$task_fixture/fixtures/nuget.config" "$task_work/nuget.config"
 dotnet nuget add source "$task_feed" --name local --configfile "$task_work/nuget.config" > "$task_work/nuget-source.log"
 sed "s/SDK_VERSION/$task_version/g" "$task_fixture/fixtures/global.json" > "$task_work/global.json"
-sed 's/SDK_PLACEHOLDER/DotKt.Sdk/' "$task_fixture/fixtures/App.proj" > "$task_kt/App.ktproj"
+sed 's/SDK_PLACEHOLDER/Kolt.Sdk/' "$task_fixture/fixtures/App.proj" > "$task_kt/App.ktproj"
 sed 's/SDK_PLACEHOLDER/Microsoft.NET.Sdk/' "$task_fixture/fixtures/App.proj" > "$task_cs/Control.csproj"
 cp "$task_fixture/fixtures/Program.kt" "$task_kt/Program.kt"
 cp "$task_fixture/fixtures/Program.cs" "$task_cs/Program.cs"
@@ -19,7 +19,7 @@ dotnet build "$task_fixture/PolicyInspector.csproj" -v:q --nologo -o "$task_work
     -p:MSBuildProjectExtensionsPath="$task_work/inspector-obj/" > "$task_work/inspector.log" 2>&1
 task_inspector="$task_work/inspector/PolicyInspector.dll"
 build() { local task_project=$1 task_stage=$2; shift 2; dotnet build "$task_project" -m:1 -v:q --nologo "$@" > "$task_work/$task_stage.log" 2>&1; }
-state() { stat -c '%y' "$task_kt/bin/$1/net10.0/DebugPolicy.dll" "$task_kt/obj/$1/net10.0/dotkt-ilemit.stamp"; }
+state() { stat -c '%y' "$task_kt/bin/$1/net10.0/DebugPolicy.dll" "$task_kt/obj/$1/net10.0/kolt-ilemit.stamp"; }
 frontend() { stat -c '%y' "$task_kt/obj/$1/net10.0/bir/.stamp" "$task_kt/obj/$1/net10.0/cir/.stamp"; }
 pair() {
     local task_stage=$1 task_configuration=$2 task_disabled=$3; shift 3

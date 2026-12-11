@@ -47,7 +47,7 @@ calibrates the host, so a host that stopped calling the checker cannot make the 
   recognizing the retired single-`arg` dialect.
 - The §2.7 **nesting rule** (`plan_scope`) — `reject-dangling-bindref`, `reject-forward-bindref`,
   `reject-nested-plan-unknown-id`, `accept-nested-plans`.
-- The **CIR-only vocabulary that must not appear in kotc BIR** — `reject-cir-only-signature-carrier` (a
+- The **CIR-only vocabulary that must not appear in koltc BIR** — `reject-cir-only-signature-carrier` (a
   pointer type), `reject-cir-only-array-rank` (a multi-dimensional array rank) and `reject-memberref-in-bir`
   (a resolved #370 member identity). Kotlin source cannot spell any of the three, so one in BIR means the
   frontend projection started deciding physical CLR shape — the layer inversion, not a typo.
@@ -84,7 +84,7 @@ calibrates the host, so a host that stopped calling the checker cannot make the 
   `IList<String>` and nothing else, which is the CIR of a type whose Kotlin read-only view has no CLR face to land
   on, so a caller passing it into a `List<String>` slot would fail at an `InvalidCastException` far from here.
   `accept-readonly-collection-view` is the same type with both faces stated, plus a map face (BCL
-  `IDictionary<K,V>` has no read-only twin in the lattice DotKt uses) that must stay untouched. Neither half has a
+  `IDictionary<K,V>` has no read-only twin in the lattice Kolt uses) that must stay untouched. Neither half has a
   natural witness: bir2cir states the sibling on every type that owes one, so the refusal never occurs in the
   corpus, and a check that had stopped checking would leave the acceptance green.
 - The **suspend-modifier-consumed** invariant (check 9) — `reject-suspend-declaration-in-cir` carries

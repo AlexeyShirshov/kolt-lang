@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
 // CLR variance is a property of the complete physical declaration, not just its method returns.
 // RoundtripMetadata compares the source variance to the flags selected here and retains only differences.

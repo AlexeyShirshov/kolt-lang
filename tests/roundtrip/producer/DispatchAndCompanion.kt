@@ -109,7 +109,7 @@ class GenericSecretHost<T> private constructor(val value: T) {
 class StarProjectedCompanionHost<T>(val value: T) {
     fun tag(): Int = 7
 
-    companion object dotkt_star {
+    companion object kolt_star {
         fun marker(): Int = 104
     }
 }

@@ -1,5 +1,5 @@
 // #203 regression — callable references to same-owner overloads must retain the resolved parameter signature through
-// kotc -> bir2cir -> ilemit. calleeOwner distinguishes packages, but these pairs deliberately share one file class or
+// koltc -> bir2cir -> ilemit. calleeOwner distinguishes packages, but these pairs deliberately share one file class or
 // one declaring class, so a name-only ldftn would bind both delegates to whichever overload was registered first.
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals

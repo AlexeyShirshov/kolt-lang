@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 
 static partial class ClrMemberResolution
 {

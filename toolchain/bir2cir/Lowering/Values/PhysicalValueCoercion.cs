@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Shared physical TypeNode conversion, native-storage eligibility and frame-closing policy.
 // Final value-flow rewriting is owned by TypedPhysicalValueCoercion.

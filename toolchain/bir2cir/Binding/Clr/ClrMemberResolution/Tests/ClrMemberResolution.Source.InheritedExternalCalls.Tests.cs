@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClrMemberResolution
 {
@@ -118,7 +118,7 @@ static partial class ClrMemberResolution
                 new TypeNode.Fqn("System.Action`1", new TypeNode[] { text }));
             forEach.Args = new IBirExpression[] { action };
             Resolve(File(forEach, ListOwner()));
-            Require(forEach.MemberRef.HasValue && action.DotktDelegateSlot.Value is TypeNode.Fqn { Name: "System.Action`1", Args: [var input] } && input == text
+            Require(forEach.MemberRef.HasValue && action.KoltDelegateSlot.Value is TypeNode.Fqn { Name: "System.Action`1", Args: [var input] } && input == text
                 && ReferenceEquals(forEach.Args.Value[0], action), "selected delegate target lost its closed owner or actual operand");
             var converter = Call(new TypeNode.Fqn("LocalList", new TypeNode[] { text }), "ConvertAll",
                 new TypeNode.Fqn("System.Collections.Generic.List`1", new TypeNode[] { logical }),

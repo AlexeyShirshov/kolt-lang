@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // A lexical !i and !!i never refer to the same binder. Keep the producer's
 // ordering: each appended formal is evidence for a particular ordinary slot.

@@ -1,18 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Toolchain;
 
 sealed partial class ReferenceMetadataIndex
 {
     static void SelfTestPhysicalTypeNameSnapshots()
     {
-        var firstMetadata = new ReferenceDotKtMetadata();
+        var firstMetadata = new ReferenceKoltMetadata();
         firstMetadata.PhysicalTypeBySemanticName["Published.Collision"] = "Physical.Collision`1";
         firstMetadata.PhysicalTypeBySemanticName["Published.Outer.Inner"] = "Physical.Outer`1+Inner`1";
         firstMetadata.PhysicalTypeBySemanticName["Published.Other"] = "Physical.Other";
-        var secondMetadata = new ReferenceDotKtMetadata();
+        var secondMetadata = new ReferenceKoltMetadata();
         secondMetadata.PhysicalTypeBySemanticName["Published.Last"] = "Physical.Last`2";
         secondMetadata.PhysicalTypeBySemanticName["published.collision"] = "Physical.LowerCase";
         ReferenceMetadataIndex NewIndex() => new(new List<ReferenceAssembly> {
@@ -63,13 +63,13 @@ sealed partial class ReferenceMetadataIndex
         // A Kotlin classifier can legally have the arity-free name of a physical framework enum.
         var enumType = typeof(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes);
         var contract = enumType.Assembly.GetName().Name;
-        var namesake = new ReferenceDotKtMetadata();
+        var namesake = new ReferenceKoltMetadata();
         namesake.PhysicalTypeBySemanticName[enumType.FullName] = enumType.FullName + "`1";
         using var scoped = new ReferenceMetadataIndex([new("kotlin.dll", "kotlin", "1", namesake)],
             ManagedReferenceCatalog.Create([enumType.Assembly.Location], "bir2cir"));
-        var arg = new DotKt.Bir.TypeNode.Fqn(enumType.FullName);
-        var attr = new DotKt.Cir.AttributeApplication(
-            new DotKt.Bir.TypeNode.Fqn(typeof(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembersAttribute).FullName),
+        var arg = new Kolt.Bir.TypeNode.Fqn(enumType.FullName);
+        var attr = new Kolt.Cir.AttributeApplication(
+            new Kolt.Bir.TypeNode.Fqn(typeof(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembersAttribute).FullName),
             [arg], [], AttrExternal: true, AttrAssembly: contract);
         var bound = ClrMemberResolution.BindFrameworkAttribute(attr, scoped);
         var expected = arg with { Assembly = contract };
@@ -81,12 +81,12 @@ sealed partial class ReferenceMetadataIndex
         const string semantic = "Published.Frame";
         const string firstExact = "Physical.Outer`1+Frame`1";
         const string secondExact = "Physical.Frame`2";
-        var first = new ReferenceDotKtMetadata();
+        var first = new ReferenceKoltMetadata();
         first.PhysicalTypeBySemanticName[semantic] = firstExact;
         first.NullableFrames[firstExact] = new(1, [0], physicalOrder: [1, 0]);
         first.AliasesByTypeDef[firstExact] = new("System.Collections.Generic.List");
         first.Aliases[semantic] = "System.Collections.Generic.IList";
-        var second = new ReferenceDotKtMetadata();
+        var second = new ReferenceKoltMetadata();
         second.PhysicalTypeBySemanticName[semantic] = secondExact;
         var argument = new TypeNode.Fqn("System.String");
         var application = new TypeNode.Fqn(semantic, [new TypeNode.Fqn("System.Object"), argument]);

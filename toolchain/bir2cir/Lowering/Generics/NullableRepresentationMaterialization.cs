@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Declaration demand and physical shaping use the same scalar frame rules.
 static partial class NullableRepresentationMaterialization

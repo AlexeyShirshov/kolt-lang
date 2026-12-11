@@ -21,7 +21,7 @@ types = {item["name"]: item for item in root["types"]}
 expected = {"GenericSuperChild", "GenericSuperPairChild", "GenericSuperPausedChild"}
 seen = set()
 for call in objects(root):
-    if call.get("k") != "callInstance" or not call.get("method", "").startswith("dotkt$super$"):
+    if call.get("k") != "callInstance" or not call.get("method", "").startswith("kolt$super$"):
         continue
     owner = call["ownerType"]
     if owner.get("name") not in expected:

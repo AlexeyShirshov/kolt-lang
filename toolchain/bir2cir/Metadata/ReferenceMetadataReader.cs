@@ -8,10 +8,10 @@ using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
+using Kolt.Toolchain;
 
 // Reads fixed reference metadata into scan-owned facts; no query index or source graph is available.
 static class ReferenceMetadataReader
@@ -88,9 +88,9 @@ static class ReferenceMetadataReader
 
     const string KotlinInlineAttr = CompilerCarrierCatalog.Inline;
     const string KotlinConstructorAdapterAttr = CompilerCarrierCatalog.ConstructorAdapter;
-    const string DotKtAssemblyMarkerAttr = "System.Reflection.AssemblyMetadataAttribute";
-    internal const string DotKtAssemblyMarkerKey = "DotKt.Compiler";
-    internal const string DotKtAssemblyMarkerValue = "metadata-v1";
+    const string KoltAssemblyMarkerAttr = "System.Reflection.AssemblyMetadataAttribute";
+    internal const string KoltAssemblyMarkerKey = "Kolt.Compiler";
+    internal const string KoltAssemblyMarkerValue = "metadata-v1";
     const string CompilerGeneratedAttr = "System.Runtime.CompilerServices.CompilerGeneratedAttribute";
 
     // ---- Call-substitution lookups (consumed by MemberCallSubstitution) ----
@@ -166,7 +166,7 @@ static class ReferenceMetadataReader
             "kotlin.UShort" or "System.UInt16" or "ushort" => new TypeKey(TypeKeyKind.UInt16),
             "kotlin.UInt" or "System.UInt32" or "uint" => new TypeKey(TypeKeyKind.UInt32),
             "kotlin.ULong" or "System.UInt64" or "ulong" => new TypeKey(TypeKeyKind.UInt64),
-            // Primitive-array class spellings (kotc lowers to a structured array node, but the ref.dll may reflect the kotlin.IntArray
+            // Primitive-array class spellings (koltc lowers to a structured array node, but the ref.dll may reflect the kotlin.IntArray
             // class) -> the same array key so a top-level `sort(IntArray)`@ClrIntrinsic matches by signature.
             "kotlin.IntArray" => new TypeKey(TypeKeyKind.Array, Element: new(TypeKeyKind.Int32)),
             "kotlin.LongArray" => new TypeKey(TypeKeyKind.Array, Element: new(TypeKeyKind.Int64)),
@@ -229,10 +229,10 @@ static class ReferenceMetadataReader
     // Populate the substitution index (Aliases / TypeKinds / HelperTypes / MemberBindings) from the ref.dll using a
     // MetadataLoadContext so the metadata-only assembly reads cleanly. Per-type try/catch: one malformed type is
     // skipped, never aborting the whole scan (the failure mode that left Assembly.LoadFrom's index empty).
-    internal static ReferenceDotKtMetadata Read(string reference, MetadataLoadContext mlc,
+    internal static ReferenceKoltMetadata Read(string reference, MetadataLoadContext mlc,
         NativeSignatureReader signatures, bool metadataBuild, Func<ParameterInfo, TypeNode> signatureSlot)
     {
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         try
         {
             var moduleFacts = ReadDeclarationMetadata(reference, out var moduleVersion);
@@ -249,26 +249,26 @@ static class ReferenceMetadataReader
 
             // Assembly provenance comes from the assembly marker, even if no file facade exists.
             // Each Kotlin ABI owner still has to publish its own trusted declaration marker.
-            var dotKtAuthored = IsDotKtEmittedAssembly(asm);
-            var kotlinAbiOwners = dotKtAuthored ? types.Where(OwnsKotlinAbi).ToHashSet() : [];
-            var implementationTypes = dotKtAuthored ? types.Where(type =>
+            var koltAuthored = IsKoltEmittedAssembly(asm);
+            var kotlinAbiOwners = koltAuthored ? types.Where(OwnsKotlinAbi).ToHashSet() : [];
+            var implementationTypes = koltAuthored ? types.Where(type =>
                 TypeFacts(type)?.Role == KotlinTypeRole.Implementation).ToHashSet() : [];
             // Compiler-generated implementation TypeDefs remain on the
             // compiler ABI path, but do not give them a source declaration
             // mapping. The current compilation may create its own TypeDef
             // from an inline payload with the same private identity.
             foreach (var kotlinOwner in kotlinAbiOwners.Concat(implementationTypes))
-                metadata.DotKtOwners.Add(StripGenericArity(DottedFqn(kotlinOwner.FullName ?? kotlinOwner.Name)));
+                metadata.KoltOwners.Add(StripGenericArity(DottedFqn(kotlinOwner.FullName ?? kotlinOwner.Name)));
 
             var companionSourcePaths = new Dictionary<Type, string>();
-            var companionRepresentations = dotKtAuthored
+            var companionRepresentations = koltAuthored
                 ? ProjectCompanionAssociations(types, metadata.SingletonCompanionCarrierBySemanticOwner,
                     metadata.CompanionCarrierByPhysicalOwner,
                     metadata.CompanionPhysicalOwnerBySemanticType,
                     metadata.CompanionSemanticOwnerByCarrier, companionSourcePaths)
                 : new Dictionary<Type, bool>();
             var semanticOwnerByStaticCarrier = new Dictionary<string, string>(StringComparer.Ordinal);
-            if (dotKtAuthored)
+            if (koltAuthored)
                 foreach (var carrierType in types)
                     if (TypeFacts(carrierType)?.Statics is { } statics)
                         semanticOwnerByStaticCarrier.Add(StripGenericArity(DottedFqn(carrierType.FullName ?? carrierType.Name)),
@@ -283,7 +283,7 @@ static class ReferenceMetadataReader
                     : StaticNestedSourceName(type.DeclaringType) + "." + StripGenericArity(type.Name);
             }
 
-            if (dotKtAuthored)
+            if (koltAuthored)
             {
                 var bySemanticName = types.Where(type => !semanticOwnerByStaticCarrier.ContainsKey(
                         StripGenericArity(DottedFqn(type.FullName ?? type.Name))))
@@ -326,11 +326,11 @@ static class ReferenceMetadataReader
             {
                 try
                 {
-                    // Index by the REAL Kotlin FQN (kotc emits "kotlin.String" etc. as the type name) so a BIR
+                    // Index by the REAL Kotlin FQN (koltc emits "kotlin.String" etc. as the type name) so a BIR
                     // member-call owner token matches. A CLR-bound owner carries @ClrTypeAlias (the type-identity
                     // binding) or, for any not-yet-renamed bound class, a class-level @ClrIntrinsic.
                     var ownerFqn = StripGenericArity(type.FullName ?? type.Name);
-                    var valueRepresentation = dotKtAuthored ? type.GetCustomAttributesData().SingleOrDefault(attribute =>
+                    var valueRepresentation = koltAuthored ? type.GetCustomAttributesData().SingleOrDefault(attribute =>
                         attribute.AttributeType.FullName == ValueRepresentationLowering.TypeAttribute) : null;
                     var representationSource = valueRepresentation == null ? ownerFqn
                         : (string)valueRepresentation.ConstructorArguments[4].Value;
@@ -347,7 +347,7 @@ static class ReferenceMetadataReader
                             SourceTypeDef: representationSource == ownerFqn ? exactPhysicalOwner : null));
                     // A dedicated carrier describes operational dispatch, not a Kotlin supertype or value view.
                     // Its slot vector explicitly maps the interface's physical frame into the source owner frame.
-                    if (dotKtAuthored && TypeFacts(type)?.ManagedReference is { } referenceContract)
+                    if (koltAuthored && TypeFacts(type)?.ManagedReference is { } referenceContract)
                     {
                         var semantic = StripGenericArity(DottedFqn(referenceContract.Owner));
                         if (!metadata.ManagedReferenceContracts.TryGetValue(semantic, out var contracts))
@@ -365,7 +365,7 @@ static class ReferenceMetadataReader
                     AddExactPhysicalTypeName(metadata.ExactPhysicalTypeByDottedName,
                         OwnerIdentity(ownerFqn, type.IsGenericType ? type.GetGenericArguments().Length : 0),
                         exactPhysicalOwner);
-                    if (dotKtAuthored && type.IsInterface && !type.IsGenericType
+                    if (koltAuthored && type.IsInterface && !type.IsGenericType
                         && HasAttribute(type.GetCustomAttributesData(), CompilerGeneratedAttr)
                         && TypeFacts(type)?.Representation is TypeNode.Fqn
                         {
@@ -404,19 +404,19 @@ static class ReferenceMetadataReader
                         var physicalName = ExactPhysicalMetadataName(type);
                         // KLIB classifiers use dotted nesting, while a reconstructed external classifier can
                         // legitimately re-enter BIR with the CLR `+` separator. Both spellings name the same
-                        // trusted DotKt declaration; keep the exact arity-bearing metadata identity as the value.
+                        // trusted Kolt declaration; keep the exact arity-bearing metadata identity as the value.
                         metadata.PhysicalTypeBySemanticName[ownerFqn] = physicalName;
                         metadata.PhysicalTypeBySemanticName[DottedFqn(ownerFqn)] = physicalName;
                         var sourceName = StaticNestedSourceName(type);
                         if (sourceName != StripGenericArity(DottedFqn(ownerFqn)))
                         {
                             metadata.PhysicalTypeBySemanticName[sourceName] = physicalName;
-                            metadata.DotKtOwners.Add(sourceName);
+                            metadata.KoltOwners.Add(sourceName);
                             AddExactPhysicalTypeName(metadata.ExactPhysicalTypeByDottedName,
                                 OwnerIdentity(sourceName, type.GetGenericArguments().Length), physicalName);
                         }
                     }
-                    if (dotKtAuthored && TypeFacts(type)?.InnerCaptured is int capturedCount)
+                    if (koltAuthored && TypeFacts(type)?.InnerCaptured is int capturedCount)
                     {
                         var innerName = StripGenericArity(DottedFqn(ownerFqn));
                         metadata.InnerCapturedCount[innerName] = capturedCount;
@@ -424,7 +424,7 @@ static class ReferenceMetadataReader
                             metadata.InnerSemanticOwner[innerName] = StripGenericArity(DottedFqn(
                                 declaringType.FullName ?? declaringType.Name));
                     }
-                    if (dotKtAuthored && BasicEnumFacts(type) != null && !type.IsEnum)
+                    if (koltAuthored && BasicEnumFacts(type) != null && !type.IsEnum)
                         throw new InvalidDataException("[KotlinBasicEnum] must annotate a CLR enum declaration");
                     if (companionRepresentations.TryGetValue(type, out var companionIsStatic))
                         metadata.CompanionStaticByPhysicalOwner.Add(
@@ -442,7 +442,7 @@ static class ReferenceMetadataReader
                         metadata.ByRefLikeOwners.Add(typeDeclarationIdentity);
                         metadata.ByRefLikePhysicalOwners.Add(exactPhysicalOwner);
                     }
-                    var sourceFacts = dotKtAuthored ? TypeFacts(type)?.Hierarchy : null;
+                    var sourceFacts = koltAuthored ? TypeFacts(type)?.Hierarchy : null;
                     var semanticTypeShape = new ReferenceTypeShape(
                         type.IsGenericType ? type.GetGenericArguments().Length : 0,
                         TypeKind(type),
@@ -482,7 +482,7 @@ static class ReferenceMetadataReader
                         metadata.TypeParamDeclarationsByTypeDef.Add(exactPhysicalOwner, declarations);
                         metadata.TypeParamDeclarations[ownerFqn] = declarations;
                         metadata.TypeParamDeclarations[DottedFqn(ownerFqn)] = declarations;
-                        if (dotKtAuthored && !HasAttribute(type.GetCustomAttributesData(), CompilerGeneratedAttr))
+                        if (koltAuthored && !HasAttribute(type.GetCustomAttributesData(), CompilerGeneratedAttr))
                             metadata.TypeParamDeclarations[StaticNestedSourceName(type)] = declarations;
                         // The struct-ness ORACLE for a TYPE VARIABLE (#37/#48): record each type-param's CLR constraint
                         // class from GenericParameterAttributes so a `T?` on a struct-constrained param stays Nullable<T>.
@@ -503,12 +503,12 @@ static class ReferenceMetadataReader
                         metadata.AliasKinds[representationSource] = TypeKind(type);
                         metadata.AliasKinds[DottedFqn(representationSource)] = TypeKind(type);
                     }
-                    if (ownerFqn.StartsWith("dotkt$ClrH_", StringComparison.Ordinal)) metadata.HelperTypes.Add(ownerFqn);
-                    var typeFacts = dotKtAuthored ? TypeFacts(type) : null;
+                    if (ownerFqn.StartsWith("kolt$ClrH_", StringComparison.Ordinal)) metadata.HelperTypes.Add(ownerFqn);
+                    var typeFacts = koltAuthored ? TypeFacts(type) : null;
                     var isFileClass = typeFacts?.Role == KotlinTypeRole.FileFacade;
-                    if (dotKtAuthored)
+                    if (koltAuthored)
                         IndexCompanionExtensionMembers(type, ownerFqn, isFileClass, metadata);
-                    IndexCSharp14StaticExtensionMembers(type, ownerFqn, metadata, dotKtAuthored);
+                    IndexCSharp14StaticExtensionMembers(type, ownerFqn, metadata, koltAuthored);
 
                     // A source value class's single instance backing field is the erased value.
                     // Record that property's getter and the field's CLR conversion
@@ -544,7 +544,7 @@ static class ReferenceMetadataReader
                         if (!propertyAccessors.TryAdd(accessor.MetadataToken, association))
                             propertyAccessors[accessor.MetadataToken] = null;
                     }
-                    var defaultMember = new Lazy<string>(() => dotKtAuthored ? null : MetadataDeclaredMembers.DefaultMemberName(type));
+                    var defaultMember = new Lazy<string>(() => koltAuthored ? null : MetadataDeclaredMembers.DefaultMemberName(type));
                     foreach (var property in MetadataDeclaredMembers.Properties(type))
                     {
                         var isOperator = property.GetIndexParameters().Length > 0 &&
@@ -556,7 +556,7 @@ static class ReferenceMetadataReader
                     foreach (var method in MetadataDeclaredMembers.Methods(type))
                     {
                         propertyAccessors.TryGetValue(method.MetadataToken, out var owningProperty);
-                        var member = dotKtAuthored ? MemberFacts(method) : null;
+                        var member = koltAuthored ? MemberFacts(method) : null;
                         var carriedProperty = member?.Accessor;
                         var sourceMethod = member?.Origin;
                         var sourceMethodName = !HasAttribute(method.GetCustomAttributesData(), CompilerGeneratedAttr)
@@ -571,14 +571,14 @@ static class ReferenceMetadataReader
                         // Declaration identity is also required for a non-public target embedded in a public default
                         // argument/inline carrier. The consumer must retarget the generated UnsafeAccessor to the
                         // producer's allocated MethodDef without resolving again from its erased signature.
-                        var declarationIdentity = dotKtAuthored
+                        var declarationIdentity = koltAuthored
                             ? KotlinDeclarationIdentityPayload(method)
                             : null;
                         var intrinsic = ClrIntrinsicOf(method.GetCustomAttributesData());
                         var prop = ClrPropertyOf(method.GetCustomAttributesData());
                         var byrefPositions = ByrefPositionsOf(method);
                         var nativeSignature = signatures.Method(method);
-                        var valueMember = dotKtAuthored ? method.GetCustomAttributesData().SingleOrDefault(attribute =>
+                        var valueMember = koltAuthored ? method.GetCustomAttributesData().SingleOrDefault(attribute =>
                             attribute.AttributeType.FullName == ValueRepresentationLowering.MemberAttribute) : null;
                         var countRange = CountRangeOf(method);
                         var arrayFactoryKind = isFileClass && method.IsStatic
@@ -607,7 +607,7 @@ static class ReferenceMetadataReader
                                 ?? throw new InvalidDataException(
                                     $"trusted suspend MethodDef '{method.DeclaringType?.FullName}.{method.Name}' has no logical-result carrier")
                             : null;
-                        if (suspend && Environment.GetEnvironmentVariable("DOTKT_BIR2CIR_DEBUG_SUSPEND") == "1")
+                        if (suspend && Environment.GetEnvironmentVariable("KOLT_BIR2CIR_DEBUG_SUSPEND") == "1")
                             Console.Error.WriteLine($"bir2cir: ref-scan suspend member {ownerFqn}.{method.Name}/{method.GetParameters().Length} (Suspend=true)");
                         metadata.MemberBindings.Add(new MemberBinding(
                             indexedOwnerFqn,
@@ -626,13 +626,13 @@ static class ReferenceMetadataReader
                             method.GetGenericArguments().Length,
                             method.GetParameters().Select((p, i) => nativeSignature?.Parameters[i] ?? DeclarationTypeNode(p.ParameterType)).ToArray(),
                             method.IsVirtual,
-                            dotKtAuthored ? SlotFacts(method.ReturnParameter)?.Exact : null,
+                            koltAuthored ? SlotFacts(method.ReturnParameter)?.Exact : null,
                             suspendReturn,
-                            // #86 D1 — the positional pre-erasure carrier, per slot. Only a DotKt-authored assembly can
+                            // #86 D1 — the positional pre-erasure carrier, per slot. Only a Kolt-authored assembly can
                             // carry it, and only the erasure records it, so a slot without one is simply absent here and
                             // the consumer falls back to the physical declaration (which IS `Erase(decl)` by construction).
-                            dotKtAuthored ? SlotFacts(method.ReturnParameter)?.Erased : null,
-                            dotKtAuthored
+                            koltAuthored ? SlotFacts(method.ReturnParameter)?.Erased : null,
+                            koltAuthored
                                 ? method.GetParameters().Select(p => SlotFacts(p)?.Erased).ToArray()
                                 : null,
                             nativeSignature?.Return ?? DeclarationTypeNode(method.ReturnType),
@@ -645,7 +645,7 @@ static class ReferenceMetadataReader
                             carriedProperty?.Association,
                             carriedProperty?.SourceAssociation,
                             sourceMethodName,
-                            method.GetGenericArguments().Select(gp => GenericParamDeclaration(gp, native: !dotKtAuthored)).ToArray(),
+                            method.GetGenericArguments().Select(gp => GenericParamDeclaration(gp, native: !koltAuthored)).ToArray(),
                             declarationIdentity?.Id,
                             declarationIdentity?.Name,
                             exactPhysicalOwner,
@@ -657,7 +657,7 @@ static class ReferenceMetadataReader
                             countRange?.End ?? -1,
                             declarationIdentity?.SemanticReifiedTypeParameterIndices,
                             declarationIdentity?.NullableWitnessTypeParameterIndices,
-                            dotKtAuthored
+                            koltAuthored
                                 ? method.GetParameters().Select(p => {
                                     var slot = SlotFacts(p);
                                     return slot?.SuspendFunction ?? slot?.Exact ?? DeclarationTypeNode(p.ParameterType);
@@ -666,9 +666,9 @@ static class ReferenceMetadataReader
                             innerConstructorFactory?.Inner,
                             innerConstructorFactory?.Declaration,
                             innerConstructorFactory?.TypeArguments,
-                            SemanticMethodTypeParameters(method, dotKtAuthored, declarationIdentity?.NullableFrame), declarationIdentity?.NullableFrame)
+                            SemanticMethodTypeParameters(method, koltAuthored, declarationIdentity?.NullableFrame), declarationIdentity?.NullableFrame)
                         {
-                            PublishedPhysicalId = dotKtAuthored && DeclarationIdentityRecord(method) is { PhysicalOnly: true } published
+                            PublishedPhysicalId = koltAuthored && DeclarationIdentityRecord(method) is { PhysicalOnly: true } published
                                 ? published.Id : null,
                             SourceMethodDeclaration = sourceMethod?.SourceDeclaration,
                             DeclaringReference = DeclaringReference.Of(method.DeclaringType),
@@ -684,7 +684,7 @@ static class ReferenceMetadataReader
                             PhysicalVisibility = method.IsPublic ? "public"
                                 : method.IsFamily || method.IsFamilyOrAssembly ? "protected"
                                 : method.IsAssembly ? "internal" : "private",
-                            ParameterNullableFlags = dotKtAuthored
+                            ParameterNullableFlags = koltAuthored
                                 ? method.GetParameters().Select((parameter, i) => ReferenceParameterNullableFlags(parameter,
                                     nativeSignature?.Parameters[i] ?? DeclarationTypeNode(parameter.ParameterType))).ToArray() : null,
                         });
@@ -707,7 +707,7 @@ static class ReferenceMetadataReader
                     }
                     foreach (var ctor in MetadataDeclaredMembers.Constructors(type).Where(constructor => !constructor.IsStatic))
                     {
-                        var constructorIdentity = dotKtAuthored ? KotlinDeclarationIdentityPayload(ctor)?.Id : null;
+                        var constructorIdentity = koltAuthored ? KotlinDeclarationIdentityPayload(ctor)?.Id : null;
                         if (kotlinAbiOwners.Contains(type))
                         {
                             // Constructor signatures imported from Kotlin retain source vocabulary even when the
@@ -765,18 +765,18 @@ static class ReferenceMetadataReader
         if (!pe.HasMetadata) return ModuleMetadata.Empty;
         var reader = pe.GetMetadataReader();
         var attrs = new MetadataAttributes(reader);
-        if (!attrs.IsDotKtAssembly) return ModuleMetadata.Empty;
+        if (!attrs.IsKoltAssembly) return ModuleMetadata.Empty;
         moduleVersion = reader.GetGuid(reader.GetModuleDefinition().Mvid);
         return ReadModuleFacts(attrs, reader.TypeDefinitions);
     }
 
-    static void IndexMethodImplMetadata(string reference, ReferenceDotKtMetadata metadata)
+    static void IndexMethodImplMetadata(string reference, ReferenceKoltMetadata metadata)
     {
         using var stream = File.OpenRead(reference);
         using var pe = new PEReader(stream, PEStreamOptions.PrefetchMetadata);
         if (!pe.HasMetadata) return;
         var reader = pe.GetMetadataReader();
-        if (!new MetadataAttributes(reader).IsDotKtAssembly) return;
+        if (!new MetadataAttributes(reader).IsKoltAssembly) return;
         var assembly = reader.GetString(reader.GetAssemblyDefinition().Name);
         var moduleVersion = reader.GetGuid(reader.GetModuleDefinition().Mvid);
         foreach (var typeHandle in reader.TypeDefinitions)
@@ -839,7 +839,7 @@ static class ReferenceMetadataReader
     {
         return owner.GetConstructors(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
             .Where(ClrMemberResolution.IsPublicOrProtected).ToDictionary(constructor =>
-                DotKt.Toolchain.RawSignatureTypeProvider<object>.ConstructorKey(reader,
+                Kolt.Toolchain.RawSignatureTypeProvider<object>.ConstructorKey(reader,
                     (MethodDefinitionHandle)MetadataTokens.Handle(constructor.MetadataToken)), StringComparer.Ordinal);
     }
 
@@ -870,22 +870,22 @@ static class ReferenceMetadataReader
         return true;
     }
 
-    sealed record AssemblyProvenance(bool DotKtEmitted);
+    sealed record AssemblyProvenance(bool KoltEmitted);
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Assembly, AssemblyProvenance> assemblyProvenance = new();
 
-    internal static bool IsDotKtEmittedAssembly(Assembly asm) => asm != null
-        && assemblyProvenance.GetValue(asm, assembly => new AssemblyProvenance(ReadDotKtEmittedAssembly(assembly))).DotKtEmitted;
+    internal static bool IsKoltEmittedAssembly(Assembly asm) => asm != null
+        && assemblyProvenance.GetValue(asm, assembly => new AssemblyProvenance(ReadKoltEmittedAssembly(assembly))).KoltEmitted;
 
-    static bool ReadDotKtEmittedAssembly(Assembly asm)
+    static bool ReadKoltEmittedAssembly(Assembly asm)
     {
         try
         {
             return asm.GetCustomAttributesData().Any(c =>
-                c.AttributeType.FullName == DotKtAssemblyMarkerAttr
+                c.AttributeType.FullName == KoltAssemblyMarkerAttr
                 && MetadataAttributes.IsAssemblyMarkerScope(c.AttributeType.Assembly.GetName())
                 && c.ConstructorArguments.Count == 2
-                && c.ConstructorArguments[0].Value as string == DotKtAssemblyMarkerKey
-                && c.ConstructorArguments[1].Value as string == DotKtAssemblyMarkerValue);
+                && c.ConstructorArguments[0].Value as string == KoltAssemblyMarkerKey
+                && c.ConstructorArguments[1].Value as string == KoltAssemblyMarkerValue);
         }
         catch
         {
@@ -950,7 +950,7 @@ static class ReferenceMetadataReader
     internal static SourceClassifier LinkedAnnotationClassifier(Type token)
     {
         var assembly = token.Assembly;
-        if (!IsDotKtEmittedAssembly(assembly) ||
+        if (!IsKoltEmittedAssembly(assembly) ||
             TypeFacts(token)?.Role != KotlinTypeRole.Implementation)
             return null;
         var links = token.GetCustomAttributesData().Where(attribute =>
@@ -1084,7 +1084,7 @@ static class ReferenceMetadataReader
     // lookup can arrive via a resolved declaration outside that scan.
     static ModuleMetadata ReadModuleFacts(Module module)
     {
-        if (!IsDotKtEmittedAssembly(module.Assembly)) return ModuleMetadata.Empty;
+        if (!IsKoltEmittedAssembly(module.Assembly)) return ModuleMetadata.Empty;
         using var stream = File.OpenRead(module.FullyQualifiedName);
         using var pe = new PEReader(stream, PEStreamOptions.PrefetchMetadata);
         var md = pe.GetMetadataReader();
@@ -1154,7 +1154,7 @@ static class ReferenceMetadataReader
         return nativeNames ? plan : plan with { PrimaryParameters = Frame(true) };
     }
 
-    static BirTypeParameter[] SemanticMethodTypeParameters(MethodInfo method, bool dotKtAuthored,
+    static BirTypeParameter[] SemanticMethodTypeParameters(MethodInfo method, bool koltAuthored,
         NullableRepresentationFrame frame)
     {
         var physicalParameters = method.GetGenericArguments();
@@ -1163,7 +1163,7 @@ static class ReferenceMetadataReader
             : Enumerable.Range(0, frame.SourceArity)
                 .Select(source => physicalParameters[frame.SourcePosition(source)]))
             .Select(GenericParamSourceDeclaration).ToArray();
-        if (!dotKtAuthored || MemberFacts(method)?.Bounds is not { } bounds) return parameters;
+        if (!koltAuthored || MemberFacts(method)?.Bounds is not { } bounds) return parameters;
         foreach (var (index, constraints) in bounds)
             parameters[index].Constraints = constraints.Select(BirGraphValue.CopyType).ToArray();
         return parameters;
@@ -1182,7 +1182,7 @@ static class ReferenceMetadataReader
     }
 
     static void IndexCompanionExtensionMembers(
-        Type type, string ownerFqn, bool isFileClass, ReferenceDotKtMetadata metadata)
+        Type type, string ownerFqn, bool isFileClass, ReferenceKoltMetadata metadata)
     {
         foreach (var method in type.GetMethods(
             BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance |
@@ -1214,8 +1214,8 @@ static class ReferenceMetadataReader
     static void IndexCSharp14StaticExtensionMembers(
         Type container,
         string ownerFqn,
-        ReferenceDotKtMetadata metadata,
-        bool dotKtAuthored)
+        ReferenceKoltMetadata metadata,
+        bool koltAuthored)
     {
         const string extensionAttribute = "System.Runtime.CompilerServices.ExtensionAttribute";
         const string markerAttribute = "System.Runtime.CompilerServices.ExtensionMarkerAttribute";
@@ -1301,13 +1301,13 @@ static class ReferenceMetadataReader
                 if (!getter.IsStatic) continue;
                 var getterImplementation = CSharp14Implementation(container, group, getter, blockParameters.Length);
                 getterImplementation = CSharp14KotlinImplementation(
-                    container, group, getter, getterImplementation, dotKtAuthored);
+                    container, group, getter, getterImplementation, koltAuthored);
                 AddCompanionExtensionMember(metadata, ownerFqn, receiverJson, "get", property.Name, getterImplementation.Name);
                 if (property.SetMethod is { } setter)
                 {
                     var setterImplementation = CSharp14Implementation(container, group, setter, blockParameters.Length);
                     setterImplementation = CSharp14KotlinImplementation(
-                        container, group, setter, setterImplementation, dotKtAuthored);
+                        container, group, setter, setterImplementation, koltAuthored);
                     AddCompanionExtensionMember(metadata, ownerFqn, receiverJson, "set", property.Name, setterImplementation.Name);
                 }
             }
@@ -1323,7 +1323,7 @@ static class ReferenceMetadataReader
                 if (!declaration.IsStatic) continue;
                 var implementation = CSharp14Implementation(container, group, declaration, blockParameters.Length);
                 implementation = CSharp14KotlinImplementation(
-                    container, group, declaration, implementation, dotKtAuthored);
+                    container, group, declaration, implementation, koltAuthored);
                 AddCompanionExtensionMember(metadata, ownerFqn, receiverJson, "function", declaration.Name, implementation.Name);
             }
         }
@@ -1373,12 +1373,12 @@ static class ReferenceMetadataReader
         Type group,
         MethodInfo declaration,
         MethodInfo wrapper,
-        bool dotKtAuthored)
+        bool koltAuthored)
     {
-        // The extension core link is an internal DotKt edge, not part of the standard C# 14 graph. A foreign assembly may
+        // The extension core link is an internal Kolt edge, not part of the standard C# 14 graph. A foreign assembly may
         // legally define a same-named attribute; without the assembly marker it has no authority to redirect Kotlin
         // calls away from the standard implementation. Keep this trust boundary aligned with dll2klib's raw reader.
-        if (!dotKtAuthored) return wrapper;
+        if (!koltAuthored) return wrapper;
         var coreName = MemberFacts(wrapper)?.ExtensionCore;
         if (coreName == null) return wrapper;
         var matches = container.GetMethods(
@@ -1566,7 +1566,7 @@ static class ReferenceMetadataReader
 
 
     static void AddCompanionExtensionMember(
-        ReferenceDotKtMetadata metadata,
+        ReferenceKoltMetadata metadata,
         string owner,
         string receiverJson,
         string kind,
@@ -1716,7 +1716,7 @@ static class ReferenceMetadataReader
 
     // The complete default-value map for an already selected declaration. KotlinDefault wins because it carries the
     // Kotlin expression (including reads of earlier parameters/receivers); otherwise use the ECMA-335 constant directly.
-    // This is deliberately a reference-DLL scan. Neither dll2klib nor kotc materializes a default value.
+    // This is deliberately a reference-DLL scan. Neither dll2klib nor koltc materializes a default value.
     internal static Dictionary<int, IBirExpression> CallableDefaultsOf(MethodBase method, Func<string, Type> coreType)
     {
         var map = KotlinDefaultsOf(method);
@@ -1981,7 +1981,7 @@ static class ReferenceMetadataReader
         new(ps.Select(p => ParamKey(p.ParameterType, relaxed)));
 
     /// A signature key with every nominal position that cannot be folded collapsed to [TypeKeyKind.Reference]. The two sides of a
-    /// @KotlinDefault lookup describe the same parameter in DIFFERENT spaces — a call site carries kotc's pre-lowering
+    /// @KotlinDefault lookup describe the same parameter in DIFFERENT spaces — a call site carries koltc's pre-lowering
     /// Kotlin type (`kotlin.collections.List`), a reference assembly its lowered CLR form
     /// (`System.Collections.Generic.IReadOnlyList`) — so only a structurally folded kind is comparable, and
     /// anything else has to collapse. That still separates an overload differing in a folded position
@@ -1993,7 +1993,7 @@ static class ReferenceMetadataReader
         TypeKeyKind.Float32 or TypeKeyKind.Float64 or TypeKeyKind.Boolean or TypeKeyKind.Char or
         TypeKeyKind.UInt8 or TypeKeyKind.UInt16 or TypeKeyKind.UInt32 or TypeKeyKind.UInt64;
 
-    static void AddKotlinDefaults(ReferenceDotKtMetadata metadata, string declarationId,
+    static void AddKotlinDefaults(ReferenceKoltMetadata metadata, string declarationId,
         Dictionary<int, IBirExpression> defaults)
     {
         if (!metadata.KotlinDefaultsByDeclarationId.TryAdd(declarationId, defaults))
@@ -2022,10 +2022,10 @@ static class ReferenceMetadataReader
     };
 
 
-    // A STRUCTURED TypeNode from a reflected ref.dll type — the pure-Kotlin identity kotc would have emitted (the ref
+    // A STRUCTURED TypeNode from a reflected ref.dll type — the pure-Kotlin identity koltc would have emitted (the ref
     // surface's types ARE named kotlin.* — kotlin.collections.List<kotlin.String>, kotlin.Int, …). Used to carry a
     // top-level fn / member RETURN type so bir2cir StaticType (#59) can recover a `callStatic`/`callInstance` whose
-    // node lacks a `ret` (a non-generic call — kotc emits `ret` only for a generic call). Covers the shapes StaticType
+    // node lacks a `ret` (a non-generic call — koltc emits `ret` only for a generic call). Covers the shapes StaticType
     // needs (Fqn+args for collection detect, nullable, array, primitive, tv); a delegate/func return is left null.
     internal static TypeNode TypeNodeOf(Type type)
     {
@@ -2085,7 +2085,7 @@ static class ReferenceMetadataReader
             if (code != SignatureTypeCode.TypeHandle) throw new InvalidDataException("Expected nominal metadata owner");
             head = blob.ReadTypeHandle();
         }
-        return DotKt.Toolchain.RawSignatureTypeProvider<object>.NominalLeaf(reader, head);
+        return Kolt.Toolchain.RawSignatureTypeProvider<object>.NominalLeaf(reader, head);
     }
 
     internal static TypeNode DeclarationTypeNode(Type type, bool nominalDelegates) =>
@@ -2172,10 +2172,10 @@ static class ReferenceMetadataReader
             if (def.Name == "Action" || def.Name.StartsWith("Action`", StringComparison.Ordinal)) return "System.Action";
             if (def.Name.StartsWith("Func`", StringComparison.Ordinal)) return "System.Func";
         }
-        if (def.Namespace == "DotKt.Runtime.CompilerServices")
+        if (def.Namespace == "Kolt.Runtime.CompilerServices")
         {
-            if (def.Name.StartsWith("KAction`", StringComparison.Ordinal)) return "DotKt.Runtime.CompilerServices.KAction";
-            if (def.Name.StartsWith("KFunc`", StringComparison.Ordinal)) return "DotKt.Runtime.CompilerServices.KFunc";
+            if (def.Name.StartsWith("KAction`", StringComparison.Ordinal)) return "Kolt.Runtime.CompilerServices.KAction";
+            if (def.Name.StartsWith("KFunc`", StringComparison.Ordinal)) return "Kolt.Runtime.CompilerServices.KFunc";
         }
         return null;
     }
@@ -2301,8 +2301,8 @@ static class ReferenceMetadataReader
     }
 
     // The nested-type separator normalizer: a reflected FullName uses `+` between an enclosing type and its nested type
-    // (`kotlin.coroutines.CoroutineContext+Key`), while kotc/bir2cir speak dots everywhere. Converge onto dots so a
-    // bound-index lookup keyed by kotc's `kotlin.coroutines.CoroutineContext.Key` matches.
+    // (`kotlin.coroutines.CoroutineContext+Key`), while koltc/bir2cir speak dots everywhere. Converge onto dots so a
+    // bound-index lookup keyed by koltc's `kotlin.coroutines.CoroutineContext.Key` matches.
     internal static string DottedFqn(string value) => value.Replace('+', '.');
 
     internal static BirTypeParameter GenericParamSourceDeclaration(Type gp) => GenericParamDeclaration(gp, native: false);

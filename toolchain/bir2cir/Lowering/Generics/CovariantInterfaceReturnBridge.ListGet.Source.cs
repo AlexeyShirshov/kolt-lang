@@ -1,11 +1,11 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CovariantInterfaceReturnBridge
 {
-    const string ListGetContract = "DotKt.Runtime.CompilerServices.KotlinListGetSource";
-    const string ListGetMatches = "dotktListUsesSourceGet", ListGetValue = "dotktListGetValue";
+    const string ListGetContract = "Kolt.Runtime.CompilerServices.KotlinListGetSource";
+    const string ListGetMatches = "koltListUsesSourceGet", ListGetValue = "koltListGetValue";
     static readonly TypeNode ListGetObject = new TypeNode.Fqn("System.Object"),
         ListGetInt = new TypeNode.Fqn("System.Int32"), ListGetBool = new TypeNode.Fqn("System.Boolean");
     sealed record SourceListGetter(BirFunctionDeclaration Target);
@@ -104,7 +104,7 @@ static partial class CovariantInterfaceReturnBridge
                     baseTarget.Method, MemberRefNode.Kinds.Method, baseTarget.Method.DeclaringType, baseTarget.Owner.Args)),
                 Args = new IBirExpression[] { new BirLocal { Name = "face" } },
             } : new BirConstant { Type = matchesResult, Value = new BirLiteral.BooleanLiteral(false) };
-            var matches = Method(Fresh("dotkt$listUsesSourceGet", owner.Methods.Select(m => m.Name.OrDefault())),
+            var matches = Method(Fresh("kolt$listUsesSourceGet", owner.Methods.Select(m => m.Name.OrDefault())),
                 "face", matchesInput, matchesResult, new IBirStatement[] { new BirReturn { Value = E(baseCall) } });
             if (!metadataBuild)
                 completions.Add(() => {
@@ -119,7 +119,7 @@ static partial class CovariantInterfaceReturnBridge
                         || descriptor.Params.OrEmpty().Length != 1 || !descriptor.Ret.HasValue
                         || ReferenceMetadataReader.StripGenericArity(face.Name) is not
                             ("System.Collections.Generic.IReadOnlyList" or "System.Collections.Generic.IList")) continue;
-                    var field = Fresh("dotkt$listGetMatch", owner.Declaration.Fields.OrEmpty().Select(f => f.Name.OrDefault()));
+                    var field = Fresh("kolt$listGetMatch", owner.Declaration.Fields.OrEmpty().Select(f => f.Name.OrDefault()));
                     var cache = new BirFieldDeclaration {
                         Name = field, Type = ListGetInt, Vis = "private", Static = false,
                     };
@@ -171,7 +171,7 @@ static partial class CovariantInterfaceReturnBridge
                 Ret = implementation.Ret, DynRet = implementation.Ret,
                 Args = new IBirExpression[] { new BirLocal { Name = "index" } },
             };
-            var get = Method(Fresh("dotkt$listGetValue", owner.Methods.Select(m => m.Name.OrDefault())),
+            var get = Method(Fresh("kolt$listGetValue", owner.Methods.Select(m => m.Name.OrDefault())),
                 "index", getInput, getResult, new IBirStatement[] { new BirReturn { Value = E(value) } });
             if (!owner.Declaration.Interfaces.OrEmpty().OfType<TypeNode.Fqn>().Any(type => refs.SameCarrierDefinition(contract, type)))
                 owner.Declaration.Interfaces = owner.Declaration.Interfaces.OrEmpty().Append(contract).ToArray();

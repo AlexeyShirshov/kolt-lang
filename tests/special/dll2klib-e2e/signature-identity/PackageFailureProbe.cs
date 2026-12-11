@@ -9,7 +9,7 @@ internal static class PackageFailureProbe
 {
     public static void Run(Assembly tool)
     {
-        var root = Path.Combine(Path.GetTempPath(), "dotkt-package-failures-" + Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(Path.GetTempPath(), "kolt-package-failures-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
         try
         {
@@ -106,7 +106,7 @@ internal static class PackageFailureProbe
         if (result.GetAwaiter().GetResult() != 0) throw new Exception("interface property fixture failed projection");
         using var library = ZipFile.OpenRead(Path.Combine(output, "PropertyDeltaProjection.klib"));
         using var bytes = library.GetEntry("default/linkdata/package_Fixture/0_Fixture.knm")!.Open();
-        var parser = tool.GetType("DotKt.Klib.Metadata.PackageFragment", true)!.GetProperty("Parser")!.GetValue(null)!;
+        var parser = tool.GetType("Kolt.Klib.Metadata.PackageFragment", true)!.GetProperty("Parser")!.GetValue(null)!;
         var fragment = parser.GetType().GetMethod("ParseFrom", [typeof(Stream)])!.Invoke(parser, [bytes])!;
         static object Get(object value, string field) => value.GetType().GetProperty(field)!.GetValue(value)!;
         static object[] Items(object value, string field) => ((IEnumerable)Get(value, field)).Cast<object>().ToArray();
@@ -125,9 +125,9 @@ internal static class PackageFailureProbe
         var assembly = new PersistedAssemblyBuilder(new AssemblyName(name), typeof(object).Assembly);
         assembly.SetCustomAttribute(new CustomAttributeBuilder(
             typeof(AssemblyMetadataAttribute).GetConstructor([typeof(string), typeof(string)])!,
-            ["DotKt.Compiler", "metadata-v1"]));
+            ["Kolt.Compiler", "metadata-v1"]));
         var module = assembly.DefineDynamicModule(name);
-        var carrier = module.DefineType("DotKt.Runtime.CompilerServices.KotlinMemberMetadataAttribute",
+        var carrier = module.DefineType("Kolt.Runtime.CompilerServices.KotlinMemberMetadataAttribute",
             TypeAttributes.NotPublic | TypeAttributes.Sealed, typeof(Attribute));
         carrier.SetCustomAttribute(new CustomAttributeBuilder(
             typeof(CompilerGeneratedAttribute).GetConstructor(Type.EmptyTypes)!, []));
@@ -142,7 +142,7 @@ internal static class PackageFailureProbe
         return (assembly, module, constructor);
     }
 
-    private static string Codec(Assembly tool) => (string)tool.GetType("DotKt.Bir.BirCarrier", true)!
+    private static string Codec(Assembly tool) => (string)tool.GetType("Kolt.Bir.BirCarrier", true)!
         .GetField("MessagePackV1")!.GetRawConstantValue()!;
 
     private static CustomAttributeBuilder Accessor(ConstructorBuilder constructor, string codec, JsonObject accessor) =>

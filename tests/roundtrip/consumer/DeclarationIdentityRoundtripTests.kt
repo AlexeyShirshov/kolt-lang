@@ -18,7 +18,7 @@ import roundtrip.identity.RoundtripCompanionExtensionIdentity
 import roundtrip.identity.erasedCompanionCallable
 import roundtrip.identity.erasedSuspendCompanionCallable
 import roundtrip.identity.FacadeIdentityKt
-import roundtrip.identity.FacadeIdentityKt_DotKtFile_
+import roundtrip.identity.FacadeIdentityKt_KoltFile_
 import roundtrip.identity.crossFileFacadeIdentity
 import roundtrip.identity.facadeIdentityDefault
 import roundtrip.identity.facadeIdentityInline
@@ -28,7 +28,7 @@ class DeclarationIdentityRoundtripTests {
     @TestAttribute
     fun classifierAndFileFacadeRetainSeparateIdentities() {
         assertEquals("scope", FacadeIdentityKt("scope").stored()())
-        assertEquals(99, FacadeIdentityKt_DotKtFile_.facadeIdentitySeed)
+        assertEquals(99, FacadeIdentityKt_KoltFile_.facadeIdentitySeed)
         assertEquals(19, facadeIdentitySeed)
         assertEquals(19, (::facadeIdentitySeed).get())
         assertEquals(20, crossFileFacadeIdentity())

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class SuspendColdLowering
 {
@@ -75,7 +75,7 @@ static partial class SuspendColdLowering
         var output = new SourceFunGen(module, new SourceFunctionInput.Named(file, owner, caller, "", [])).Build();
         var calls = new List<BirCallInstance>();
         ((BirGraphValue)output.Types.Single()).Visit(node => { if (node is BirCallInstance call) calls.Add(call); });
-        var cold = calls.Single(call => call.Method.OrDefault() == "work$dotkt_suspend");
+        var cold = calls.Single(call => call.Method.OrDefault() == "work$kolt_suspend");
         Require(cold.DeclarationId.Value == "selected-work|cold" && cold.Super.Value && !cold.Virtual.Value
             && cold.ClrOwnerResolved.Value && cold._exactExistentialBridgeOwnerCall.Value,
             "selected declaration/nonvirtual exact bridge dispatch was not carried to its cold call");
@@ -133,7 +133,7 @@ static partial class SuspendColdLowering
         machine = (BirClassDefinition)output.Types.Single();
         BirCallStatic configuredCold = null;
         machine.Visit(node => {
-            if (node is BirCallStatic call && call.Method.OrDefault() == "captureContext$dotkt_suspend") configuredCold = call;
+            if (node is BirCallStatic call && call.Method.OrDefault() == "captureContext$kolt_suspend") configuredCold = call;
         });
         Require(configuredCold != null && callSignatures.Read(configuredCold) is [var completion]
             && TypeNodeDataEquality.Equal(completion, localCarrier),

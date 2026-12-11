@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class MemberCallSubstitution
 {
@@ -257,7 +257,7 @@ static partial class MemberCallSubstitution
             Require(TransformCall(localProperty, refs, context) == null && localProperty.Method.Value == "size" && localProperty.Prop.Value == "get",
                 "the owning local property must remain selected without predicting its final allocated name");
 
-            var projected = new BirCast { Type = new TypeNode.Fqn("kotlin.collections.List"), DotktProjectedCollection = true };
+            var projected = new BirCast { Type = new TypeNode.Fqn("kotlin.collections.List"), KoltProjectedCollection = true };
             var nestedArgument = new BirCallStatic { Args = new IBirExpression[] { (BirCast)projected.DeepClone() } };
             var enclosing = new BirFunctionDeclaration { Params = Array.Empty<BirParameter>(), Body = new IBirStatement[] {
                 new BirVariable { Name = "projected", Type = new TypeNode.Fqn("kotlin.collections.List"), Init = projected },
@@ -327,7 +327,7 @@ sealed partial class ReferenceMetadataIndex
             };
         }
         var producer = authored.Assembly.GetName().Name;
-        var metadata = index._assembliesByName[producer].DotKt;
+        var metadata = index._assembliesByName[producer].Kolt;
         var collectionType = nominalCollection.FullName;
         metadata.PhysicalTypeBySemanticName["Probe.Collection"] = collectionType;
         metadata.PhysicalTypeKinds[collectionType] = "interface";

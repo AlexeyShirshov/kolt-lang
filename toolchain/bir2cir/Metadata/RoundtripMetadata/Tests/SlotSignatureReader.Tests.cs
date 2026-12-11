@@ -4,7 +4,7 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Runtime.CompilerServices;
-using DotKt.Bir;
+using Kolt.Bir;
 using MessagePack;
 
 static class SlotSignatureReaderTests
@@ -45,7 +45,7 @@ static class SlotSignatureReaderTests
     {
         var assembly = new PersistedAssemblyBuilder(new AssemblyName("SlotOwners"), typeof(object).Assembly);
         assembly.SetCustomAttribute(new(typeof(AssemblyMetadataAttribute).GetConstructor([typeof(string), typeof(string)])!,
-            [ReferenceMetadataReader.DotKtAssemblyMarkerKey, ReferenceMetadataReader.DotKtAssemblyMarkerValue]));
+            [ReferenceMetadataReader.KoltAssemblyMarkerKey, ReferenceMetadataReader.KoltAssemblyMarkerValue]));
         var module = assembly.DefineDynamicModule("SlotOwners.dll");
         var slot = Carrier(SlotMetadataCodec.AttributeName);
         var identity = Carrier(DeclarationIdentityCodec.AttributeName);

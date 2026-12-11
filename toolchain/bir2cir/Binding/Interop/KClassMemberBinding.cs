@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Fold names while their Kotlin identities are still available; never drop evaluation of a receiver.
 // Dynamic and reified literals instead resolve against the runtime declaration's classifier metadata.
@@ -74,7 +74,7 @@ static class KClassMemberBinding
                 operand = literal;
             } else return node;
             var type = new TypeNode.Fqn("System.Type");
-            return LocalRuntimeStaticCalls.Call("DotKt.Runtime.CompilerServices.ReflectionRuntimeKt",
+            return LocalRuntimeStaticCalls.Call("Kolt.Runtime.CompilerServices.ReflectionRuntimeKt",
                 "runtimeKClass", type, [type], null, operand);
         }
         Walk(root);

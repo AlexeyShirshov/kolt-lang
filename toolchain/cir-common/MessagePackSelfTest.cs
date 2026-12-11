@@ -2,10 +2,10 @@
 using System;
 using System.Buffers;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 using MessagePack;
 
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 public static class MessagePackSelfTest
 {

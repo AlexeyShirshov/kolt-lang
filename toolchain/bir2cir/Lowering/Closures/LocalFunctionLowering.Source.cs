@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // A lexical declaration ID selects one static CLR MethodDef on the explicit
 // Kotlin source owner (or facade for an erased alias). Move the actual record;
@@ -45,7 +45,7 @@ static partial class LocalFunctionLowering
             var declaration = local.Decl.Value;
             var owner = TargetOwner(semanticOwner, out var physicalOwner);
             var sourceName = declaration.SourceName.OrDefault() ?? "local";
-            var name = $"dotkt$local{counter++}_{sourceName}";
+            var name = $"kolt$local{counter++}_{sourceName}";
             declaration.SourceName = default;
             declaration.Name = name;
             declaration.Generated = true;

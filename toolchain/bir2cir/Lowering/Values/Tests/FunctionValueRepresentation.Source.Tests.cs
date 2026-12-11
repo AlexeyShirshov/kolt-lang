@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class FunctionValueRepresentation
 {
@@ -37,7 +37,7 @@ static partial class FunctionValueRepresentation
                 Args = Array.Empty<IBirExpression>() } },
         };
         var construction = new BirNewClosure { ClosureType = new TypeNode.Fqn("Closure"), Method = "invoke",
-            FuncType = ordinary, DotktDelegateSlot = new TypeNode.Fqn("Callback"),
+            FuncType = ordinary, KoltDelegateSlot = new TypeNode.Fqn("Callback"),
             Captures = new IBirExpression[] { new BirLocal { Name = "capture", Sty = ordinary } },
         };
         var method = new BirFunctionDeclaration { Name = "method", Params = new[] { parameter }, Ret = ordinary,
@@ -99,11 +99,11 @@ static partial class FunctionValueRepresentation
         if (!absent.Sig.IsNull || absent.FunctionCallSignature.IsPresent)
             throw new InvalidOperationException("Function signature capture changed absent/null vector facts");
         foreach (var declared in new BirGraphValue[] {
-            new BirNewClosure { FuncType = ordinary, DotktDelegateSlot = new TypeNode.Fqn("Callback") },
-            new BirNewDelegate { FuncType = ordinary, DotktDelegateSlot = new TypeNode.Fqn("Callback") },
-            new BirNewBoundDelegate { FuncType = ordinary, DotktDelegateSlot = new TypeNode.Fqn("Callback") },
-            new BirBoundClrDelegate { FuncType = ordinary, DotktDelegateSlot = new TypeNode.Fqn("Callback") },
-            new BirClrStaticDelegate { FuncType = ordinary, DotktDelegateSlot = new TypeNode.Fqn("Callback") },
+            new BirNewClosure { FuncType = ordinary, KoltDelegateSlot = new TypeNode.Fqn("Callback") },
+            new BirNewDelegate { FuncType = ordinary, KoltDelegateSlot = new TypeNode.Fqn("Callback") },
+            new BirNewBoundDelegate { FuncType = ordinary, KoltDelegateSlot = new TypeNode.Fqn("Callback") },
+            new BirBoundClrDelegate { FuncType = ordinary, KoltDelegateSlot = new TypeNode.Fqn("Callback") },
+            new BirClrStaticDelegate { FuncType = ordinary, KoltDelegateSlot = new TypeNode.Fqn("Callback") },
         })
         {
             var declaredExpected = declared.DeepClone();

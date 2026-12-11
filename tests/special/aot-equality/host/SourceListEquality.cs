@@ -25,7 +25,7 @@ static class SourceListEquality
             throw new Exception("Skeletal LHS must read the ambiguous nonskeletal Kotlin RHS contract");
         var collectionOnly = new NativeCollectionMixed();
         if (EqualityKt.opaqueEquals(numbers, collectionOnly)
-            || (object)collectionOnly is DotKt.Runtime.CompilerServices.KotlinListReadSlots)
+            || (object)collectionOnly is Kolt.Runtime.CompilerServices.KotlinListReadSlots)
             throw new Exception("A native list with only a Kotlin collection contract is not a source list");
         foreach (var count in new[] { 1, 2 })
         {

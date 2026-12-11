@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class FBoundStarProjectionErasure
 {
@@ -151,7 +151,7 @@ static partial class FBoundStarProjectionErasure
             var replacement = LowerProjectedConstructionSource(construction, state);
             ((BirExpressionStatement)caller.Body.Value[0]).Expr = OptionalField<IBirExpression>.Of((IBirExpression)replacement);
             var invocation = replacement is BirCast cast ? (BirCallStatic)cast.E.Value : (BirCallStatic)replacement;
-            Require(invocation.Owner.Value == new TypeNode.Fqn("DotKt.Runtime.CompilerServices.StarProjectionRuntimeKt")
+            Require(invocation.Owner.Value == new TypeNode.Fqn("Kolt.Runtime.CompilerServices.StarProjectionRuntimeKt")
                 && invocation.Method.Value == "starProjectionConstruct" && invocation.Args.Value.Length == 3
                 && invocation.Args.Value[0] is BirConstructorDefinition { ConstructorDeclarationId.Value: "holder-constructor" }
                 && invocation.Args.Value[1] is BirNewArray {

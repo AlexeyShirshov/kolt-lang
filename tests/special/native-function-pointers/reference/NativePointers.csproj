@@ -6,6 +6,6 @@
     <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DotKt.Stdlib"><HintPath>../../../../build/clr-stdlib-rt/dll/DotKt.Stdlib.dll</HintPath></Reference>
+    <Reference Include="Kolt.Stdlib"><HintPath>../../../../build/clr-stdlib-rt/dll/Kolt.Stdlib.dll</HintPath></Reference>
   </ItemGroup>
 </Project>

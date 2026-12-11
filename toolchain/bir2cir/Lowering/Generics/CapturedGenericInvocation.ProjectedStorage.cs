@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using System.Reflection;
 
 static partial class CapturedGenericInvocation
@@ -153,7 +153,7 @@ static partial class CapturedGenericInvocation
                 site.Forward(owner, frame.Length, signature, ret, false);
             var number = lexicalMethods.Count;
             string lexicalName;
-            do lexicalName = "dotkt$projectedCall$" + number++;
+            do lexicalName = "kolt$projectedCall$" + number++;
             while (lexical.Methods.OrEmpty().Concat(lexicalMethods).Any(m => m.Name.OrDefault() == lexicalName));
             var method = Method(lexicalName, frame, signature, ret, Body(forward, unit, false), !site.Instance, typed ? "internal" : "private");
             lexicalMethods.Add(method);

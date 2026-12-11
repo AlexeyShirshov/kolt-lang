@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Source declaration variables and Kotlin inner applications use distinct orders. The intermediate
 // application retains own-first groups, including their companions, until TypeOwnershipLowering.
@@ -48,7 +48,7 @@ sealed class InnerApplicationFrames
 
     public Dictionary<string, NullableRepresentationFrame> Project(
         IReadOnlyDictionary<string, NullableRepresentationFrame> declarations, bool retainPhysicalOrder = false,
-        string selectedOwner = null, ReferenceDotKtMetadata selectedReference = null)
+        string selectedOwner = null, ReferenceKoltMetadata selectedReference = null)
     {
         var orders = new Dictionary<string, (int[] Sources, int[] Physical)>(StringComparer.Ordinal);
         var visiting = new HashSet<string>(StringComparer.Ordinal);

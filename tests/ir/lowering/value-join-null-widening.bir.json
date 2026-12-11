@@ -24,7 +24,7 @@
             "stmts": [
               {
                 "k": "var",
-                "name": "dotkt$tryval0",
+                "name": "kolt$tryval0",
                 "type": {
                   "t": "fqn",
                   "name": "kotlin.Int"
@@ -40,7 +40,7 @@
                 "body": [
                   {
                     "k": "setLocal",
-                    "name": "dotkt$tryval0",
+                    "name": "kolt$tryval0",
                     "value": {
                       "k": "const",
                       "type": {
@@ -80,7 +80,7 @@
             ],
             "result": {
               "k": "local",
-              "name": "dotkt$tryval0"
+              "name": "kolt$tryval0"
             }
           }
         }
@@ -191,7 +191,7 @@
             "stmts": [
               {
                 "k": "var",
-                "name": "dotkt$tryval1",
+                "name": "kolt$tryval1",
                 "type": {
                   "t": "fqn",
                   "name": "kotlin.Int"
@@ -206,7 +206,7 @@
                 "body": [
                   {
                     "k": "setLocal",
-                    "name": "dotkt$tryval1",
+                    "name": "kolt$tryval1",
                     "value": {
                       "k": "const",
                       "type": {
@@ -227,7 +227,7 @@
                     "body": [
                       {
                         "k": "setLocal",
-                        "name": "dotkt$tryval1",
+                        "name": "kolt$tryval1",
                         "value": {
                           "k": "const",
                           "type": {
@@ -244,7 +244,7 @@
             ],
             "result": {
               "k": "local",
-              "name": "dotkt$tryval1"
+              "name": "kolt$tryval1"
             }
           }
         }
@@ -270,7 +270,7 @@
             "stmts": [
               {
                 "k": "var",
-                "name": "dotkt$tryval2",
+                "name": "kolt$tryval2",
                 "type": {
                   "t": "fqn",
                   "name": "kotlin.String"
@@ -286,7 +286,7 @@
                 "body": [
                   {
                     "k": "setLocal",
-                    "name": "dotkt$tryval2",
+                    "name": "kolt$tryval2",
                     "value": {
                       "k": "const",
                       "type": {
@@ -326,7 +326,7 @@
             ],
             "result": {
               "k": "local",
-              "name": "dotkt$tryval2"
+              "name": "kolt$tryval2"
             }
           }
         }

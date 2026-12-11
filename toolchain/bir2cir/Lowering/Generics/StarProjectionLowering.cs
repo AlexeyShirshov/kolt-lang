@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using static KotlinRuntimeTypeWitness;
 
 // Classifier tests and existential collection operations preserve the original
@@ -127,7 +127,7 @@ static partial class StarProjectionLowering
                     cast.Type = new TypeNode.Fqn(castPhysical);
                     // Preserve semantic provenance after the raw facade loses
                     // its element closure; the later member context consumes it.
-                    cast.DotktProjectedCollection = true;
+                    cast.KoltProjectedCollection = true;
                 }
                 if (operation.Operand.HasValue && IsIdentityCollection(operation.Type.OrDefault(), refs, out var kind, out var nullable))
                 {
@@ -166,7 +166,7 @@ static partial class StarProjectionLowering
         if (kind != "isInst" && HasConcreteTypeArguments(target))
             return kind == "cast" ? new BirCast { Type = BirGraphValue.CopyType(target), E = call }
                 : new BirInstanceOrNull { Type = BirGraphValue.CopyType(target), E = call };
-        if (kind != "isInst") call.DotktProjectedCollection = true;
+        if (kind != "isInst") call.KoltProjectedCollection = true;
         return call;
     }
 

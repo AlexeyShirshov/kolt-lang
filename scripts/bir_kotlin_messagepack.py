@@ -5,9 +5,9 @@ from bir_lowering_models import base, is_nullable, refkey, source_records
 
 def outputs(root, definitions):
     shapes = {key: shape for key, shape in definitions.items() if isinstance(shape, dict)
-              and shape.get("x-dotkt-model", {}).get("domain") in {"birCore", "birCoreValues"}}
+              and shape.get("x-kolt-model", {}).get("domain") in {"birCore", "birCoreValues"}}
     lines = ["// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
-             "package kotc.bir", "", "import org.msgpack.core.MessagePacker", "",
+             "package koltc.bir", "", "import org.msgpack.core.MessagePacker", "",
              "internal object BirMessagePack {", "    private const val maxDepth = 1024",
              "    private fun checkDepth(depth: Int) { require(depth < maxDepth) { \"BIR nesting exceeds $maxDepth\" } }", "",
              "    fun write(value: BirValue, packer: MessagePacker, depth: Int = 0) {",
@@ -17,7 +17,7 @@ def outputs(root, definitions):
              *[f"            is {name} -> SourceMetadataMessagePack.write(value, packer, depth)" for name in source_records.values()],
              "            is TypeParameterDeclaration -> writeTypeParameterDeclaration(value, packer, depth)"]
     for shape in shapes.values():
-        name = shape["x-dotkt-model"]["name"]
+        name = shape["x-kolt-model"]["name"]
         lines += [f"            is {name} -> write{name}(value, packer, depth)"]
     lines += ["        }", "    }", ""]
 
@@ -25,7 +25,7 @@ def outputs(root, definitions):
         if is_nullable(field):
             return [indent + f"if ({value} == null) packer.packNil()", indent + "else {",
                     *write(base(field), value, depth, indent + "    ", nesting), indent + "}"]
-        if field.get("x-dotkt-kotlin-json-type"):
+        if field.get("x-kolt-kotlin-json-type"):
             return [indent + f"MessagePackText.write(packer, {value}.toJson())"]
         key = refkey(field)
         if key:
@@ -34,7 +34,7 @@ def outputs(root, definitions):
             elif key == "literalValue": target = f"writeLiteral({value}, packer, {depth})"
             elif key == "sourceClassifier": target = f"writeTypeSourceClassifier({value}, packer, {depth})"
             elif key == "typeParam": target = f"writeTypeParameterDeclaration({value}, packer, {depth})"
-            elif key in shapes: target = f"write{shapes[key]['x-dotkt-model']['name']}({value}, packer, {depth})"
+            elif key in shapes: target = f"write{shapes[key]['x-kolt-model']['name']}({value}, packer, {depth})"
             else: target = f"write({value}, packer, {depth})"
             return [indent + target]
         if field.get("type") == "array":
@@ -50,12 +50,12 @@ def outputs(root, definitions):
 
     def record(shape, name, kotlin_type, tag=None):
         required = set(shape.get("required", []))
-        fields = [(key, field) for key, field in shape["properties"].items() if key != tag and field.get("x-dotkt-kotlin", True)]
+        fields = [(key, field) for key, field in shape["properties"].items() if key != tag and field.get("x-kolt-kotlin", True)]
         wire_required = [(key, field) for key, field in fields if key in required]
         optional = [(key, field) for key, field in fields if key not in required]
         size = str(len(wire_required) + (tag is not None))
         for key, field in optional:
-            prop = "value." + field.get("x-dotkt-kotlin-name", key)
+            prop = "value." + field.get("x-kolt-kotlin-name", key)
             missing = f"{prop} == BirField.Absent" if is_nullable(field) else f"{prop} == null"
             size += f" + (if ({missing}) 0 else 1)"
         lines.extend([f"    private fun write{name}(value: {kotlin_type}, packer: MessagePacker, depth: Int) {{",
@@ -63,7 +63,7 @@ def outputs(root, definitions):
         if tag:
             lines.extend([f"        packer.packString({json.dumps(tag)})", f"        packer.packString({json.dumps(shape['properties'][tag]['const'])})"])
         for key, field in fields:
-            prop = "value." + field.get("x-dotkt-kotlin-name", key)
+            prop = "value." + field.get("x-kolt-kotlin-name", key)
             key_line = f"packer.packString({json.dumps(key)})"
             if key in required and "const" in field:
                 lines.extend(["        " + key_line, *write(field, json.dumps(field["const"]))])
@@ -80,18 +80,18 @@ def outputs(root, definitions):
         lines.extend(["    }", ""])
 
     for shape in shapes.values():
-        info = shape["x-dotkt-model"]
+        info = shape["x-kolt-model"]
         record(shape, info["name"], info["name"], "k" if info["domain"] == "birCore" else None)
     record(definitions["typeParam"], "TypeParameterDeclaration", "TypeParameterDeclaration")
     type_shapes = [definitions[item["$ref"].removeprefix("#/$defs/")] for item in definitions["type"]["oneOf"]
-                   if definitions[item["$ref"].removeprefix("#/$defs/")]["x-dotkt-model"].get("kotlin", True)]
+                   if definitions[item["$ref"].removeprefix("#/$defs/")]["x-kolt-model"].get("kotlin", True)]
     lines.extend(["    private fun writeType(value: TypeNode, packer: MessagePacker, depth: Int) {", "        when (value) {"])
     for shape in type_shapes:
-        name = shape["x-dotkt-model"]["name"]
+        name = shape["x-kolt-model"]["name"]
         lines.append(f"            is TypeNode.{name} -> writeType{name}(value, packer, depth)")
     lines.extend(["        }", "    }", ""])
     for shape in type_shapes:
-        name = shape["x-dotkt-model"]["name"]
+        name = shape["x-kolt-model"]["name"]
         record(shape, "Type" + name, "TypeNode." + name, "t")
     record(definitions["sourceClassifier"], "TypeSourceClassifier", "TypeNode.SourceClassifier")
     lines.extend(["    private fun writeLiteral(value: BirLiteral, packer: MessagePacker, depth: Int) {",
@@ -100,12 +100,12 @@ def outputs(root, definitions):
                   "            is BirLiteral.IntegerLiteral -> packer.packLong(value.value)",
                   "            is BirLiteral.TextLiteral -> MessagePackText.write(packer, value.value)"])
     for shape in definitions.values():
-        if not isinstance(shape, dict) or shape.get("x-dotkt-model", {}).get("domain") != "birFloatingLiteral": continue
-        name = shape["x-dotkt-model"]["name"]
+        if not isinstance(shape, dict) or shape.get("x-kolt-model", {}).get("domain") != "birFloatingLiteral": continue
+        name = shape["x-kolt-model"]["name"]
         tag = json.dumps(shape["properties"]["encoding"]["const"])
-        method = "packInt" if shape["properties"]["bits"]["x-dotkt-csharp-type"] == "int" else "packLong"
+        method = "packInt" if shape["properties"]["bits"]["x-kolt-csharp-type"] == "int" else "packLong"
         lines.extend([f"            is {name} -> {{", "                checkDepth(depth)", "                packer.packMapHeader(2)",
                       f'                packer.packString("encoding").packString({tag})',
                       f'                packer.packString("bits").{method}(value.bits)', "            }"])
     lines.extend(["        }", "    }", "}", ""])
-    return {root / "toolchain/kotc/src/main/kotlin/kotc/bir/BirMessagePack.Generated.kt": "\n".join(lines)}
+    return {root / "toolchain/koltc/src/main/kotlin/koltc/bir/BirMessagePack.Generated.kt": "\n".join(lines)}

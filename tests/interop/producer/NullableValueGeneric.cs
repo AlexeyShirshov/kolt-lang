@@ -115,7 +115,7 @@ namespace NvGen
 
     // A CONCRETE crossing slot with no sibling at all — and the case that says the erasure's record must be READ and
     // not merely counted. `List<int?>` and `List<bool?>` image to the same `List<object>`, and BOTH record their
-    // pre-erasure Kotlin type, so a Kotlin body filling a DotKt supertype's `Take(List<Boolean?>)` carries a record
+    // pre-erasure Kotlin type, so a Kotlin body filling a Kolt supertype's `Take(List<Boolean?>)` carries a record
     // exactly as the crossing's own override would. Presence answered for this slot and refused that program; only
     // the recorded type tells the two apart. Nothing obliges a deriving type to fill this one — it has its own body.
     public class ValueImageBase

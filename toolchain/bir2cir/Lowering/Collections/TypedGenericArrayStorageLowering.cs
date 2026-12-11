@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // The late physical array operations consume System.Array storage already chosen
 // by representation lowering. Earlier array construction/type-check owners are
@@ -41,7 +41,7 @@ static class TypedGenericArrayStorageLowering
         string result, string[] parameters, params IBirExpression[] arguments) =>
         RuntimeCall(refs, "System.Array", method, receiver, result, parameters, arguments);
 
-    internal const string RuntimeOwner = "DotKt.Runtime.CompilerServices.ProjectedArrayStorageKt";
+    internal const string RuntimeOwner = "Kolt.Runtime.CompilerServices.ProjectedArrayStorageKt";
     internal static BirCallStatic Runtime(string method, TypeNode result, TypeNode[] signature, params IBirExpression[] operands)
         => LocalRuntimeStaticCalls.Call(RuntimeOwner, method, result, signature, null, operands);
 

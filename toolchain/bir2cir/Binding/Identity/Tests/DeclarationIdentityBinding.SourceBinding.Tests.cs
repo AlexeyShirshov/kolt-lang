@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class DeclarationIdentityBinding
 {
@@ -10,7 +10,7 @@ static partial class DeclarationIdentityBinding
         { if (!value) throw new InvalidOperationException("Selected reference binding: " + message); }
         var integer = new TypeNode.Fqn("kotlin.Int");
         var text = new TypeNode.Fqn("kotlin.String");
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         var producer = new DeclaringReference("ProducerLibrary", "PhysicalProducer", Guid.Empty);
         var namesake = producer with { AssemblyName = "OtherProducerLibrary" };
         metadata.MemberBindings.Add(new MemberBinding("Producer", "physicalRead", 1, null, false, true,

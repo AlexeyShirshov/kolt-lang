@@ -1,0 +1,501 @@
+<!-- Kolt build pipeline (kt -> BIR -> CIL) — the SINGLE source of truth, shipped WITH the toolchain that it
+     drives. NuGet auto-imports this (build/<PackageId>.targets) for any project referencing Kolt.Toolchain,
+     so the Kolt.Sdk just references the toolchain and the pipeline comes along. The in-repo dev entry
+     (eng/KotlinClr.targets) imports it explicitly. The packaged SDK companion under buildMultiTargeting handles
+     cross-targeting outer builds. Tool paths come from Kolt.Toolchain.props ($(Kolt*)). -->
+<Project>
+  <UsingTask TaskName="Kolt.Build.WriteCompilerPluginArguments" AssemblyFile="$(KoltBuildTasks)" Runtime="NET"
+             Condition="'$(MSBuildRuntimeType)' == 'Core'" />
+  <UsingTask TaskName="Kolt.Build.WriteCompilerPluginArguments" AssemblyFile="$(KoltBuildTasks)" Runtime="NET"
+             TaskFactory="TaskHostFactory" Condition="'$(MSBuildRuntimeType)' == 'Full'" />
+  <UsingTask TaskName="Kolt.Build.WriteAssemblyOptions" AssemblyFile="$(KoltBuildTasks)" Runtime="NET"
+             Condition="'$(MSBuildRuntimeType)' == 'Core'" />
+  <UsingTask TaskName="Kolt.Build.WriteAssemblyOptions" AssemblyFile="$(KoltBuildTasks)" Runtime="NET"
+             TaskFactory="TaskHostFactory" Condition="'$(MSBuildRuntimeType)' == 'Full'" />
+  <UsingTask TaskName="Kolt.Build.WriteNativeResources" AssemblyFile="$(KoltBuildTasks)" Runtime="NET"
+             Condition="'$(MSBuildRuntimeType)' == 'Core'" />
+  <UsingTask TaskName="Kolt.Build.WriteNativeResources" AssemblyFile="$(KoltBuildTasks)" Runtime="NET"
+             TaskFactory="TaskHostFactory" Condition="'$(MSBuildRuntimeType)' == 'Full'" />
+  <PropertyGroup>
+    <!-- Incremental stamps for the back-half (#134). The BIR/CIR dirs are glob OUTPUTS (a variable file set), so
+         each back-half target keys its Inputs/Outputs off a stable .stamp instead of the dir glob: KotlinCompile's
+         $(KoltIntermediateBirPath)/.stamp bumps ONLY on a real recompile, so the whole chain (bir2cir -> ilemit)
+         cascades exactly when the frontend produced new BIR and no-ops otherwise. -->
+    <KoltDll2KlibJobs Condition="'$(KoltDll2KlibJobs)' == ''">$([System.Environment]::ProcessorCount)</KoltDll2KlibJobs>
+    <KoltCirFormat Condition="'$(KoltCirFormat)' == ''">json</KoltCirFormat>
+    <KoltBirFormat Condition="'$(KoltBirFormat)' == ''">json</KoltBirFormat>
+    <!-- CLR targeting packs exceed the upstream CLI's 64-entry ZIP cache. Keep project builds bounded but avoid
+         reopening the usual reference universe on every metadata query; zero disables caching. -->
+    <KoltKlibZipFileAccessorCacheLimit Condition="'$(KoltKlibZipFileAccessorCacheLimit)' == ''">256</KoltKlibZipFileAccessorCacheLimit>
+    <!-- Non-file compile options (raw koltc flags, KLIB cache limit and MPP config) hashed into a manifest so a change to an OPTION
+         (not a source) still flips a timestamp and retriggers the incremental KotlinCompile (#50). -->
+    <!-- Preserve Kolt's output default. Explicitly disabling copying must not change emit-time binding. -->
+    <CopyLocalLockFileAssemblies Condition="'$(CopyLocalLockFileAssemblies)' == ''">true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <!-- The in-repo developer entry imports this file before Microsoft.NET.Sdk's final targets assign
+       $(IntermediateOutputPath). Expanding it in the top-level PropertyGroup would therefore freeze these values as
+       project-root-relative `bir`/`cir`/`klib`. Initialize them in the target graph, after the SDK has established
+       the configuration/TFM/RID-specific path. The guards keep the properties valid extension points without
+       retaining the old BaseIntermediateOutputPath-rooted aliases. -->
+  <Target Name="KoltInitializeIntermediatePaths">
+    <PropertyGroup>
+      <KoltIntermediateBirPath
+          Condition="'$(KoltIntermediateBirPath)' == ''">$(IntermediateOutputPath)bir</KoltIntermediateBirPath>
+      <KoltIntermediateCirPath
+          Condition="'$(KoltIntermediateCirPath)' == ''">$(IntermediateOutputPath)cir</KoltIntermediateCirPath>
+      <KoltReferenceKlibPath
+          Condition="'$(KoltReferenceKlibPath)' == ''">$(IntermediateOutputPath)klib</KoltReferenceKlibPath>
+      <KoltReferenceKlibResponseFile
+          Condition="'$(KoltReferenceKlibResponseFile)' == ''">$(IntermediateOutputPath)kolt-reference-klibs.rsp</KoltReferenceKlibResponseFile>
+      <KoltCompilerResponseFile
+          Condition="'$(KoltCompilerResponseFile)' == ''">$(IntermediateOutputPath)kolt-koltc.rsp</KoltCompilerResponseFile>
+      <KoltBir2CirResponseFile
+          Condition="'$(KoltBir2CirResponseFile)' == ''">$(IntermediateOutputPath)kolt-bir2cir.rsp</KoltBir2CirResponseFile>
+      <KoltIlEmitResponseFile
+          Condition="'$(KoltIlEmitResponseFile)' == ''">$(IntermediateOutputPath)kolt-ilemit.rsp</KoltIlEmitResponseFile>
+      <KoltCompileOptionsManifest
+          Condition="'$(KoltCompileOptionsManifest)' == ''">$(IntermediateOutputPath)kolt-compile-options.txt</KoltCompileOptionsManifest>
+      <KoltEmitOptionsManifest
+          Condition="'$(KoltEmitOptionsManifest)' == ''">$(IntermediateOutputPath)kolt-emit-options.txt</KoltEmitOptionsManifest>
+      <_KoltIlEmitStamp>$(IntermediateOutputPath)kolt-ilemit.stamp</_KoltIlEmitStamp>
+      <_KoltResolvedEmitOptions>$(IntermediateOutputPath)kolt-resolved-emit-options.json</_KoltResolvedEmitOptions>
+      <_KoltNativeResources>$(IntermediateOutputPath)kolt-native.res</_KoltNativeResources>
+    </PropertyGroup>
+    <ItemGroup>
+      <FileWrites Include="$(_KoltIlEmitStamp);$(KoltEmitOptionsManifest);$(_KoltResolvedEmitOptions);$(_KoltNativeResources)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- With copying disabled the SDK still computes the selected package assets, but classifies them as
+       "other runtime" during conflict resolution. That category does not use its CopyLocal tie-breaker.
+       Ask the same SDK task for the emit-time winners without modifying the build's real copy list. -->
+  <Target Name="KoltResolveUncopiedRuntimeAssets" BeforeTargets="_HandlePackageFileConflicts"
+          Condition="'$(CopyLocalLockFileAssemblies)' == 'false' and '@(_ResolvedCopyLocalBuildAssets)' != ''">
+    <ItemGroup>
+      <_KoltOriginalCopyPaths Include="@(ReferenceCopyLocalPaths)" />
+      <_KoltEmitCopyCandidates Include="@(ReferenceCopyLocalPaths);@(_ResolvedCopyLocalBuildAssets)" />
+      <_KoltOtherRuntimeItems Include="@(RuntimeCopyLocalItems);@(NativeCopyLocalItems);@(ResourceCopyLocalItems);@(RuntimeTargetsCopyLocalItems)"
+                              Exclude="@(_KoltEmitCopyCandidates)" />
+    </ItemGroup>
+    <ResolvePackageFileConflicts References="@(Reference)" ReferenceCopyLocalPaths="@(_KoltEmitCopyCandidates)"
+        OtherRuntimeItems="@(_KoltOtherRuntimeItems)" PlatformManifests="@(PackageConflictPlatformManifests)"
+        TargetFrameworkDirectories="$(TargetFrameworkDirectory)" PackageOverrides="@(PackageConflictOverrides)"
+        PreferredPackages="$(PackageConflictPreferredPackages)">
+      <Output TaskParameter="ReferenceCopyLocalPathsWithoutConflicts" ItemName="_KoltEmitCopyWinners" />
+    </ResolvePackageFileConflicts>
+  </Target>
+
+  <!-- MSBuild/RAR owns selection and conflict resolution; the Kolt tools consume these
+       exact files and never reconstruct the graph by scanning neighbouring directories.  The runtime set is
+       narrowed only to DLL-shaped assets to avoid passing pdb/json files; managed-vs-native is decided from the PE
+       CLI header by the shared tool-side reference catalog. -->
+  <Target Name="KoltResolveReferenceSets" DependsOnTargets="KoltInitializeIntermediatePaths;ResolveReferences">
+    <ItemGroup>
+      <!-- A declaration key is read from the selected reference PE. Bind against that
+           same PE even when the implementation uses a different type-forwarding scope. -->
+      <_KoltCompileReference Include="@(ReferencePathWithRefAssemblies)" />
+      <_KoltCompileReference Include="@(ReferencePath)" Condition="'@(ReferencePathWithRefAssemblies)' == ''" />
+      <_KoltRuntimeReference Include="@(_KoltEmitCopyWinners)" Condition="'%(Extension)' == '.dll'" />
+      <_KoltRuntimeReference Include="@(ReferenceCopyLocalPaths)" Exclude="@(_KoltOriginalCopyPaths);@(_KoltRuntimeReference)"
+                              Condition="'%(Extension)' == '.dll'" />
+      <_KoltKlibReference Include="@(_KoltCompileReference)"
+                           Condition="'%(Extension)' == '.dll' and '%(Filename)' != 'Kolt.Private.Stdlib' and '%(Filename)' != 'Kolt.Stdlib'">
+        <KlibPath>$(KoltReferenceKlibPath)/%(Filename).klib</KlibPath>
+      </_KoltKlibReference>
+      <!-- The stdlib twins are never projected (the frontend KLIB is authoritative), but dll2klib still needs their
+           CLR TypeDefs in its resolved universe to decode any delegate TypeRef by assembly identity and Invoke shape. -->
+      <_KoltDelegateCatalogReference Include="@(_KoltCompileReference)"
+                                      Condition="'%(Extension)' == '.dll' and ('%(Filename)' == 'Kolt.Private.Stdlib' or '%(Filename)' == 'Kolt.Stdlib')" />
+      <_KoltFrontendMetadataInput Include="@(_KoltKlibReference->'%(KlibPath)')" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_KoltCompileReferences>@(_KoltCompileReference->'%(FullPath)', ';')</_KoltCompileReferences>
+      <_KoltRuntimeReferences>@(_KoltRuntimeReference->'%(FullPath)', ';')</_KoltRuntimeReferences>
+      <!-- KoltGenerateReferenceKlibs is a partially incremental target: inside its body MSBuild narrows
+           @(_KoltKlibReference) to only the stale input/output pairs. dll2klib still needs the COMPLETE resolved
+           universe to derive one consistent arity/delegate catalog for both stale and cached KLIBs. Capture it in
+           properties here, before target batching narrows the item list. -->
+      <_KoltAllKlibReferences>@(_KoltKlibReference->'%(FullPath)', ';');@(_KoltDelegateCatalogReference->'%(FullPath)', ';')</_KoltAllKlibReferences>
+      <_KoltAllKlibReferenceCount>@(_KoltKlibReference->Count())</_KoltAllKlibReferenceCount>
+    </PropertyGroup>
+  </Target>
+
+  <!-- Materialize the COMPLETE resolved reference universe before the partially-incremental generation target.
+       The rsp is also an Input there: adding or removing a reference changes its timestamp, including the removal
+       case which an Inputs/Outputs item transform cannot observe once the removed item has left the current set. -->
+  <Target Name="KoltWriteReferenceKlibRsp"
+          DependsOnTargets="KoltResolveReferenceSets">
+    <MakeDir Directories="$(KoltReferenceKlibPath)" />
+    <WriteLinesToFile File="$(KoltReferenceKlibResponseFile)"
+                      Lines="$(_KoltAllKlibReferences)"
+                      Overwrite="true"
+                      WriteOnlyWhenDifferent="true" />
+    <!-- The executable timestamp detects replacement in place, not a switch to another older tool.
+         Invalidate by identity, not timestamp order: dll2klib may leave every KLIB untouched. -->
+    <PropertyGroup Condition="'@(_KoltKlibReference)' != ''">
+      <_KoltGeneratorReceipt>$(KoltReferenceKlibPath)/.generator-path</_KoltGeneratorReceipt>
+      <_KoltSelectedGenerator>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(KoltDll2Klib)'))</_KoltSelectedGenerator>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(_KoltGeneratorReceipt)' != ''">
+      <_KoltProjectionGenerator Include="$(_KoltSelectedGenerator)" Receipt="$(_KoltGeneratorReceipt)" />
+    </ItemGroup>
+    <ReadLinesFromFile File="$(_KoltGeneratorReceipt)" Condition="Exists('$(_KoltGeneratorReceipt)')">
+      <Output TaskParameter="Lines" PropertyName="_KoltAppliedGenerator" />
+    </ReadLinesFromFile>
+    <Delete Files="$(_KoltGeneratorReceipt)" Condition="Exists('$(_KoltGeneratorReceipt)') and !$([System.String]::Equals('$(_KoltSelectedGenerator)', '$(_KoltAppliedGenerator)'))" />
+  </Target>
+
+  <!-- The in-process launcher keeps one project-local packed KLIB per DLL and schedules independent stale references
+       concurrently. Its persisted MVID/direct-TypeRef graph selects changed roots and their reverse dependents so this
+       aggregate MSBuild target does not regenerate the whole set. No shared machine-wide cache participates. -->
+  <Target Name="KoltGenerateReferenceKlibs"
+          DependsOnTargets="KoltWriteReferenceKlibRsp"
+          Inputs="@(_KoltKlibReference);@(_KoltDelegateCatalogReference);@(_KoltProjectionGenerator);$(KoltReferenceKlibResponseFile)"
+          Outputs="@(_KoltKlibReference->'%(KlibPath)');@(_KoltProjectionGenerator->'%(Receipt)')">
+    <Message Importance="high" Text="Kolt: projecting $(_KoltAllKlibReferenceCount) reference assembly/assemblies -> KLIB (jobs=$(KoltDll2KlibJobs))" />
+    <Exec Command="dotnet &quot;$(KoltDll2Klib)&quot; --out &quot;$(KoltReferenceKlibPath)&quot; --jobs &quot;$(KoltDll2KlibJobs)&quot; @&quot;$(KoltReferenceKlibResponseFile)&quot;" />
+    <WriteLinesToFile File="$(_KoltGeneratorReceipt)" Lines="$(_KoltSelectedGenerator)" Overwrite="true" />
+  </Target>
+
+  <!-- Public extension contract for analysis/editor integrations in a single-TFM/inner build. The companion
+       buildMultiTargeting target dispatches this same target to every inner build and aggregates its returned items.
+       Each item is a generated reference KLIB, not a synthetic "complete frontend input set": the embedded frontend
+       stdlib remains available separately as $(KoltStdlib). These are outputs, not an input-injection surface. -->
+  <Target Name="KoltResolveKlibReferences"
+          DependsOnTargets="KoltGenerateReferenceKlibs"
+          Returns="@(KoltResolvedKlibReference)">
+    <ItemGroup>
+      <KoltResolvedKlibReference Remove="@(KoltResolvedKlibReference)" />
+      <_KoltResolvedKlibReferenceRelative Remove="@(_KoltResolvedKlibReferenceRelative)" />
+      <_KoltResolvedKlibReferenceRelative Include="@(_KoltKlibReference->'%(KlibPath)')">
+        <SourceAssembly>%(_KoltKlibReference.FullPath)</SourceAssembly>
+        <TargetFramework>$(TargetFramework)</TargetFramework>
+        <RuntimeIdentifier>$(RuntimeIdentifier)</RuntimeIdentifier>
+      </_KoltResolvedKlibReferenceRelative>
+    </ItemGroup>
+    <!-- Public identities must not depend on the invoking process's working directory. This task preserves the
+         source/TFM/RID metadata attached above while canonicalizing each generated KLIB path. -->
+    <ConvertToAbsolutePath Paths="@(_KoltResolvedKlibReferenceRelative)">
+      <Output TaskParameter="AbsolutePaths" ItemName="KoltResolvedKlibReference" />
+    </ConvertToAbsolutePath>
+  </Target>
+
+  <!-- MPP (#119): opt-in multiplatform (common `expect` + CLR `actual`) for an ordinary user project.
+       When <KoltMultiplatform>true</KoltMultiplatform>, sources under a `common/` directory are the
+       common (expect-carrying, platform-agnostic) fragment — matching both the greeter experiment's
+       layout and Kotlin's commonMain convention — and everything else is the CLR platform (actual)
+       fragment. A project may instead list common sources explicitly via <KoltCommon Include="..."/>;
+       that takes precedence over the convention glob. When KoltCommon ends up empty the compile is a
+       plain single-fragment build — byte-identical to a non-MPP project (the flags below are never added).
+       PACKAGING FOLLOW-UP: the design (task #119) calls for a distinct `Kolt.Sdk.Mpp` SDK that imports
+       the base SDK and layers this on (composition, like Microsoft.NET.Sdk.Web). This property-gated slice
+       lives in the shared pipeline so it is inert for every existing project; standing up the separate SDK
+       package is the productization follow-up. -->
+  <ItemGroup Condition="'$(KoltMultiplatform)' == 'true' and '@(KoltCommon)' == ''">
+    <KoltCommon Include="common/**/*.kt;common/**/*.kolt" />
+  </ItemGroup>
+
+  <!-- KLIB as an incremental input (#50): current toolchains ship the frontend stdlib as one packed KLIB, so its path
+       is the input. Retain the manifest path for an unpacked development KLIB too: MSBuild's Inputs timestamp check
+       treats a directory path as missing and would otherwise force KotlinCompile to rebuild every time. -->
+  <ItemGroup>
+    <_KoltStdlibInput Include="$(KoltStdlib)/default/manifest" Condition="Exists('$(KoltStdlib)/default/manifest')" />
+    <_KoltStdlibInput Include="$(KoltStdlib)" Condition="!Exists('$(KoltStdlib)/default/manifest') and Exists('$(KoltStdlib)')" />
+  </ItemGroup>
+
+  <!-- Materialize compile options plus the resolved source/reference sets into $(KoltCompileOptionsManifest)
+       BEFORE KotlinCompile's incremental check so the manifest is a valid Input there (#50, #338). MSBuild's
+       ordinary item Inputs notice an added or changed file, but a removed item is no longer an input at all;
+       recording every per-inner-build set makes a source/reference deletion change the manifest without
+       invalidating any other TFM. This target deliberately runs for an empty source set too, so deleting the final
+       .kt clears stale BIR and emits an empty assembly. WriteOnlyWhenDifferent preserves true no-op builds. -->
+  <Target Name="KoltComputeCompileOptions"
+          DependsOnTargets="KoltInitializeIntermediatePaths;KoltResolveReferenceSets">
+    <PropertyGroup>
+      <_KoltBirFormat>$(KoltBirFormat.ToLowerInvariant())</_KoltBirFormat>
+    </PropertyGroup>
+    <Error Condition="'$(_KoltBirFormat)' != 'json' and '$(_KoltBirFormat)' != 'msgpack'"
+           Text="KoltBirFormat must be json or msgpack." />
+    <!-- MPP (#119): when common sources are present, mark them with -Xcommon-sources and enable the common→platform
+         module split (-Xmulti-platform) + cross-module expect/actual (-Xexpect-actual-classes) — the exact
+         invocation the MPP NUnit producer exercises. All sources still pass POSITIONALLY (in @(KotlinCompile));
+         -Xcommon-sources only tags which of them are common. Empty KoltCommon => empty flags => unchanged compile. -->
+    <PropertyGroup Condition="'@(KoltCommon)' != ''">
+      <_KoltCommonSourcePaths>@(KoltCommon->'%(FullPath)', ',')</_KoltCommonSourcePaths>
+      <_KoltEscapedCommonSourcePaths>$(_KoltCommonSourcePaths.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedCommonSourcePaths>
+      <KoltMppFlags>-Xmulti-platform -Xexpect-actual-classes -Xcommon-sources=&quot;$(_KoltEscapedCommonSourcePaths)&quot;</KoltMppFlags>
+    </PropertyGroup>
+    <PropertyGroup Condition="'@(KoltCompilerPlugin)' != '' or '@(KoltCompilerPluginOption)' != ''">
+      <_KoltPluginArguments>&quot;-Xkolt-plugin-arguments=$(IntermediateOutputPath)kolt-plugins.rsp&quot;</_KoltPluginArguments>
+    </PropertyGroup>
+    <WriteCompilerPluginArguments Condition="'$(_KoltPluginArguments)' != ''"
+                                  OutputFile="$(IntermediateOutputPath)kolt-plugins.rsp"
+                                  Plugins="@(KoltCompilerPlugin)" Options="@(KoltCompilerPluginOption)">
+      <Output TaskParameter="Fingerprint" PropertyName="_KoltPluginFingerprint" />
+    </WriteCompilerPluginArguments>
+    <WriteLinesToFile File="$(KoltCompileOptionsManifest)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="koltc=$(KoltKotcOptions);declaration-module=$(TargetName);bir-format=$(_KoltBirFormat);klib-zip-cache=$(KoltKlibZipFileAccessorCacheLimit);mpp=$(KoltMppFlags);plugins=$(_KoltPluginFingerprint);@(KoltCommon->'common=%(FullPath)');@(KotlinCompile->'source=%(FullPath)');@(_KoltCompileReference->'compile-ref=%(FullPath)');@(_KoltRuntimeReference->'runtime-ref=%(FullPath)')" />
+  </Target>
+
+  <!-- Compile every .kt to BIR from the frontend stdlib plus the complete MSBuild-resolved reference-KLIB set.
+       Incremental inputs (#50): besides the .kt sources, a recompile must also retrigger when the COMPILER changes
+       ($(KoltCompilerFingerprint) mtime = version proxy), the frontend KLIB changes ($(KoltStdlib)), any reference KLIB or
+       resolved reference DLL changes (@(_KoltCompileReference)/
+       @(_KoltRuntimeReference)), or the per-TFM source set / a non-file compile OPTION changes
+       ($(KoltCompileOptionsManifest)). KoltResolveReferenceSets
+       is a direct dependency so the @(_Kolt*Reference) items exist when these Inputs are evaluated. -->
+  <Target Name="KotlinCompile" BeforeTargets="CoreCompile"
+          DependsOnTargets="KoltGenerateReferenceKlibs;KoltResolveReferenceSets;KoltComputeCompileOptions"
+          Inputs="@(KotlinCompile);$(KoltCompiler);$(KoltCompilerFingerprint);@(_KoltStdlibInput);@(_KoltFrontendMetadataInput);$(KoltCompileOptionsManifest);@(_KoltCompileReference);@(_KoltRuntimeReference)"
+          Outputs="$(KoltIntermediateBirPath)/.stamp">
+    <!-- Deletion-safety (#50): the BIR is globbed from $(KoltIntermediateBirPath), which was never cleaned, so a deleted/renamed .kt
+         left a stale *.bir.json behind → the deleted class/function survived into the emitted DLL. Wiping the dir on
+         every (already-deemed-necessary) recompile guarantees a fresh BIR set with no orphan artifact. This body only
+         runs when the Inputs/Outputs check above deems a rebuild needed; the .stamp is recreated only after success. -->
+    <RemoveDir Directories="$(KoltIntermediateBirPath)" />
+    <MakeDir Directories="$(KoltIntermediateBirPath)" />
+    <Message Importance="high" Text="Kolt: compiling @(KotlinCompile->Count()) .kt file(s) -> BIR" />
+    <!-- Keep the process command line short on Windows. cmd.exe limits a batch invocation to 8191 characters, while
+         the complete frontend KLIB classpath alone routinely exceeds that for net10.0. koltc already implements the
+         standard Kotlin @argfile syntax, so put the generated compile arguments there and leave only the explicitly
+         user-authored $(KoltKotcOptions) on the command line. -no-stdlib was a launcher compatibility spelling that
+         koltc discarded before parsing; the explicit frontend classpath makes it unnecessary here. Paths are quoted
+         for whitespace and escaped according to Kotlin's argfile parser: inside quotes both backslashes and double
+         quotes must be escaped with a backslash. $(KoltKotcOptions) remains verbatim because it is an intentional raw
+         command-line extension point. -->
+    <PropertyGroup>
+      <_KoltKlibPathSeparator>$([System.IO.Path]::PathSeparator)</_KoltKlibPathSeparator>
+      <_KoltFrontendClasspath>$(KoltStdlib)$(_KoltKlibPathSeparator)@(_KoltKlibReference->'%(KlibPath)', '$(_KoltKlibPathSeparator)')</_KoltFrontendClasspath>
+      <_KoltEscapedFrontendClasspath>$(_KoltFrontendClasspath.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedFrontendClasspath>
+      <_KoltEscapedBirOutputPath>$(KoltIntermediateBirPath.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedBirOutputPath>
+    </PropertyGroup>
+    <ItemGroup>
+      <_KoltKotcResponseArgument Remove="@(_KoltKotcResponseArgument)" />
+      <_KoltEscapedKotlinCompile Remove="@(_KoltEscapedKotlinCompile)" />
+      <_KoltEscapedKotlinCompile Include="@(KotlinCompile->'%(FullPath)'->Replace('\', '\\')->Replace('&quot;', '\&quot;'))" />
+      <_KoltKotcResponseArgument Include="_classpath_option"><Value>-classpath</Value></_KoltKotcResponseArgument>
+      <_KoltKotcResponseArgument Include="_classpath_value"><Value>&quot;$(_KoltEscapedFrontendClasspath)&quot;</Value></_KoltKotcResponseArgument>
+      <_KoltKotcResponseArgument Include="_output_option"><Value>-d</Value></_KoltKotcResponseArgument>
+      <_KoltKotcResponseArgument Include="_output_value"><Value>&quot;$(_KoltEscapedBirOutputPath)&quot;</Value></_KoltKotcResponseArgument>
+      <_KoltKotcResponseArgument Include="_klib_zip_cache"><Value>-Xklib-zip-file-accessor-cache-limit=$(KoltKlibZipFileAccessorCacheLimit)</Value></_KoltKotcResponseArgument>
+      <_KoltKotcResponseArgument Include="_bir_format_option"><Value>-P</Value></_KoltKotcResponseArgument>
+      <_KoltKotcResponseArgument Include="_bir_format_value"><Value>plugin:kolt:bir-format=$(_KoltBirFormat)</Value></_KoltKotcResponseArgument>
+      <!-- Keep the manifest and compiler on the same MPP argument source. This is intentionally one argfile line:
+           koltc tokenizes its three arguments, while the quoted common-source value remains one token. -->
+      <_KoltKotcResponseArgument Include="_mpp_flags" Condition="'$(KoltMppFlags)' != ''"><Value>$(KoltMppFlags)</Value></_KoltKotcResponseArgument>
+    </ItemGroup>
+    <!-- Transform each source directly: metadata batching can reuse the first path's
+         spelling for case-only siblings on a case-sensitive filesystem. -->
+    <WriteLinesToFile File="$(KoltCompilerResponseFile)"
+                      Lines="@(_KoltEscapedKotlinCompile->'&quot;%(Identity)&quot;');@(_KoltKotcResponseArgument->'%(Value)')"
+                      Overwrite="true" />
+    <ItemGroup>
+      <_KoltKotcEnvironment Include="JAVA_HOME=$([MSBuild]::Escape($(KoltJavaHome)))" Condition="'$(KoltJavaHome)' != ''" />
+      <_KoltKotcEnvironment Include="KOLT_DECLARATION_MODULE=$([MSBuild]::Escape($(TargetName)))" />
+    </ItemGroup>
+    <Exec Condition="'@(KotlinCompile)' != ''" EnvironmentVariables="@(_KoltKotcEnvironment)"
+          Command="&quot;$(KoltCompiler)&quot; @&quot;$(KoltCompilerResponseFile)&quot; $(_KoltPluginArguments) $(KoltKotcOptions)" />
+    <Touch Files="$(KoltIntermediateBirPath)/.stamp" AlwaysCreate="true" />
+  </Target>
+
+  <Target Name="KoltComputeBir2CirModeStamp" DependsOnTargets="KoltInitializeIntermediatePaths">
+    <PropertyGroup>
+      <_KoltCirFormat>$(KoltCirFormat.ToLowerInvariant())</_KoltCirFormat>
+      <_KoltCarrierConfiguration Condition="'$(Configuration)' != 'Release'">Debug</_KoltCarrierConfiguration>
+      <_KoltCarrierConfiguration Condition="'$(Configuration)' == 'Release'">Release</_KoltCarrierConfiguration>
+    </PropertyGroup>
+    <Error Condition="'$(_KoltCirFormat)' != 'json' and '$(_KoltCirFormat)' != 'msgpack'"
+           Text="KoltCirFormat must be json or msgpack." />
+    <PropertyGroup>
+      <!-- A normal build followed by PublishAot/PublishTrimmed must not reuse a lowering that never requested the
+           foreign-star reflection warning. Give reflection-restricted lowering its own incremental output stamp;
+           both modes still touch the ordinary stamp consumed by the downstream emitter. -->
+      <_KoltReflectionRestrictedArg Condition="'$(PublishAot)' == 'true' or '$(PublishTrimmed)' == 'true'">--reflection-restricted</_KoltReflectionRestrictedArg>
+      <_KoltBir2CirModeStamp>$(KoltIntermediateCirPath)/.stamp</_KoltBir2CirModeStamp>
+      <_KoltBir2CirModeStamp Condition="'$(_KoltReflectionRestrictedArg)' != ''">$(KoltIntermediateCirPath)/.stamp.reflection-restricted</_KoltBir2CirModeStamp>
+      <_KoltBir2CirModeStamp>$(_KoltBir2CirModeStamp).$(_KoltCirFormat)</_KoltBir2CirModeStamp>
+      <_KoltBir2CirModeStamp>$(_KoltBir2CirModeStamp).$(_KoltCarrierConfiguration)</_KoltBir2CirModeStamp>
+    </PropertyGroup>
+  </Target>
+
+  <!-- Incremental (#134): re-lower ONLY when the frontend recompiled
+       ($(KoltIntermediateBirPath)/.stamp bumps) or the bir2cir tool itself changed (version proxy). A reference-set
+       change already retriggers KotlinCompile (its Inputs include the resolved refs) and thus the .stamp, so the
+       cascade covers it. Keyed off the .stamp — not the selected BIR glob — because target-body items don't exist when
+       MSBuild evaluates the Inputs, and the .stamp is the compile's single stable up-to-date marker.
+       Reflection-restricted mode has a distinct output stamp so changing publish mode cannot suppress KOLTSTAR001
+       through an ordinary-build cache hit. -->
+  <Target Name="KoltBir2Cir" BeforeTargets="KoltIlEmit"
+          DependsOnTargets="KotlinCompile;KoltResolveReferenceSets;KoltComputeBir2CirModeStamp"
+          Inputs="$(KoltIntermediateBirPath)/.stamp;$(KoltBir2Cir)" Outputs="$(_KoltBir2CirModeStamp)">
+    <ItemGroup>
+      <_KoltBir Include="$(KoltIntermediateBirPath)/*.bir.$(_KoltBirFormat)" />
+      <!-- Inputs only.  The exact compile-reference universe was materialized by KoltResolveReferenceSets. -->
+    </ItemGroup>
+    <RemoveDir Directories="$(KoltIntermediateCirPath)" />
+    <MakeDir Directories="$(KoltIntermediateCirPath)" />
+    <Message Importance="high" Text="Kolt: lowering BIR -> CIR" />
+    <PropertyGroup>
+      <_KoltEscapedCirOutputPath>$(KoltIntermediateCirPath.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedCirOutputPath>
+      <_KoltEscapedCompileReferences>$(_KoltCompileReferences.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedCompileReferences>
+    </PropertyGroup>
+    <ItemGroup>
+      <_KoltBir2CirResponseArgument Remove="@(_KoltBir2CirResponseArgument)" />
+      <_KoltEscapedBir Remove="@(_KoltEscapedBir)" />
+      <_KoltEscapedBir Include="@(_KoltBir->'%(FullPath)'->Replace('\', '\\')->Replace('&quot;', '\&quot;'))" />
+      <_KoltBir2CirResponseArgument Include="_output"><Value>&quot;$(_KoltEscapedCirOutputPath)&quot;</Value></_KoltBir2CirResponseArgument>
+      <_KoltBir2CirResponseArgument Include="_format"><Value>--cir-format=$(_KoltCirFormat)</Value></_KoltBir2CirResponseArgument>
+      <_KoltBir2CirResponseArgument Include="_configuration_option"><Value>--configuration</Value></_KoltBir2CirResponseArgument>
+      <_KoltBir2CirResponseArgument Include="_configuration"><Value>$(_KoltCarrierConfiguration)</Value></_KoltBir2CirResponseArgument>
+      <_KoltBir2CirResponseArgument Include="_compile_refs_option"><Value>--compile-refs</Value></_KoltBir2CirResponseArgument>
+      <_KoltBir2CirResponseArgument Include="_compile_refs"><Value>&quot;$(_KoltEscapedCompileReferences)&quot;</Value></_KoltBir2CirResponseArgument>
+      <_KoltBir2CirResponseArgument Include="_reflection_restricted" Condition="'$(_KoltReflectionRestrictedArg)' != ''"><Value>$(_KoltReflectionRestrictedArg)</Value></_KoltBir2CirResponseArgument>
+      <_KoltBir2CirResponseArgument Include="@(_KoltEscapedBir)"><Value>&quot;%(Identity)&quot;</Value></_KoltBir2CirResponseArgument>
+    </ItemGroup>
+    <WriteLinesToFile File="$(KoltBir2CirResponseFile)"
+                      Lines="@(_KoltBir2CirResponseArgument->'%(Value)')"
+                      Overwrite="true" />
+    <Exec Condition="'@(_KoltBir)' != ''"
+          Command="dotnet &quot;$(KoltBir2Cir)&quot; @&quot;$(KoltBir2CirResponseFile)&quot;" />
+    <Touch Files="$(KoltIntermediateCirPath)/.stamp;$(_KoltBir2CirModeStamp)" AlwaysCreate="true" />
+  </Target>
+
+  <!-- GetAssemblyAttributes owns SDK defaults, source revision composition and per-attribute opt-outs. Consume its
+       item values directly, not generated C# source. GenerateAssemblyInfo=false also suppresses explicit items. -->
+  <Target Name="KoltGetAssemblyAttributes" DependsOnTargets="GetAssemblyAttributes"
+          Condition="'$(GenerateAssemblyInfo)' == 'true'" />
+
+  <Target Name="KoltComputeEmitOptions" BeforeTargets="CoreCompile"
+          DependsOnTargets="KoltInitializeIntermediatePaths;SetWin32ManifestProperties;KoltGetAssemblyAttributes">
+    <PropertyGroup>
+      <_KoltResolvedOptimize>$(Optimize)</_KoltResolvedOptimize>
+      <_KoltResolvedOptimize Condition="'$(_KoltResolvedOptimize)' == ''">false</_KoltResolvedOptimize>
+      <_KoltJitDebugging>true</_KoltJitDebugging>
+      <_KoltJitDebugging Condition="$(_KoltResolvedOptimize)">false</_KoltJitDebugging>
+      <_KoltDeterministic>false</_KoltDeterministic>
+      <_KoltDeterministic Condition="'$(Deterministic)' != ''">$(Deterministic)</_KoltDeterministic>
+      <_KoltNoWin32Manifest>false</_KoltNoWin32Manifest>
+      <_KoltNoWin32Manifest Condition="'$(NoWin32Manifest)' != ''">$(NoWin32Manifest)</_KoltNoWin32Manifest>
+      <_KoltSelectedManifest>$(Win32Manifest)</_KoltSelectedManifest>
+    </PropertyGroup>
+    <ItemGroup>
+      <_KoltNativeResourceInput Remove="@(_KoltNativeResourceInput)" />
+      <_KoltNativeResourceInput Include="$(_KoltSelectedManifest);$(Win32Resource);$(ApplicationIcon)" />
+      <_KoltIntermediateRefAssembly Remove="@(_KoltIntermediateRefAssembly)" />
+      <_KoltIntermediateRefAssembly Include="@(IntermediateRefAssembly)" Condition="'$(ProduceReferenceAssembly)' == 'true'" />
+      <_KoltPortablePdb Remove="@(_KoltPortablePdb)" />
+      <_KoltPortablePdb Include="@(_DebugSymbolsIntermediatePath)" Condition="'$(_DebugSymbolsProduced)' == 'true'" />
+      <_KoltAssemblyAttribute Remove="@(_KoltAssemblyAttribute)" />
+      <_KoltAssemblyAttribute Include="@(AssemblyAttribute)" Condition="'$(GenerateAssemblyInfo)' == 'true'" />
+    </ItemGroup>
+    <Kolt.Build.WriteAssemblyOptions OutputFile="$(KoltEmitOptionsManifest)" OutputFileName="$(TargetName)$(TargetExt)"
+        OutputType="$(OutputType)" Deterministic="$(_KoltDeterministic)" JitDebugging="$(_KoltJitDebugging)"
+        ReferenceAssembly="@(_KoltIntermediateRefAssembly->'%(FullPath)')"
+        PortablePdb="@(_KoltPortablePdb->'%(FullPath)')"
+        NoWin32Manifest="$(_KoltNoWin32Manifest)" Win32Manifest="$(_KoltSelectedManifest)"
+        Win32Resource="$(Win32Resource)" ApplicationIcon="$(ApplicationIcon)" Attributes="@(_KoltAssemblyAttribute)" />
+  </Target>
+
+  <!-- Both images and the optional PDB are inputs to the completion check: a missing or newer artifact invalidates the stamp.
+       Comparing them only with the stamp, written after emission and its hook, avoids treating the earlier
+       implementation write as stale relative to the later reference write. -->
+  <Target Name="KoltIlEmit" AfterTargets="CoreCompile" DependsOnTargets="KoltBir2Cir;KoltResolveReferenceSets;KoltComputeEmitOptions"
+          Inputs="$(KoltIntermediateCirPath)/.stamp;$(KoltIlEmit);$(KoltBuildTasks);@(_KoltCompileReference);@(_KoltRuntimeReference);$(IntermediateOutputPath)$(TargetName)$(TargetExt);@(_KoltIntermediateRefAssembly);@(_KoltPortablePdb);$(KoltEmitOptionsManifest);@(_KoltNativeResourceInput)"
+          Outputs="$(_KoltIlEmitStamp)">
+    <Error Condition="'$(ProduceReferenceAssembly)' == 'true' and '@(_KoltIntermediateRefAssembly->Count())' != '1'"
+           Text="Kolt: reference assembly emission requires one SDK IntermediateRefAssembly path." />
+    <Error Condition="'$(_DebugSymbolsProduced)' == 'true' and '@(_KoltPortablePdb->Count())' != '1'"
+           Text="Kolt: Portable PDB emission requires one SDK intermediate symbol path." />
+    <ItemGroup>
+      <_KoltCir Include="$(KoltIntermediateCirPath)/*.cir.$(_KoltCirFormat)" />
+      <!-- The [Kotlin*] round-trip metadata attributes bir2cir supplies and ilemit stamps so this library round-trips (is consumable AS
+           KOTLIN by another .ktproj — the file-facade role restores a facade's statics as top-level functions,
+           [KotlinMemberMetadata] restores infix/operator/suspend, etc.) use per-assembly Kolt-owned carrier definitions.
+           NRT System.Runtime.CompilerServices.Nullable* constructors resolve from
+           the target BCL rather than being embedded. So no
+           Kolt.Runtime reference is needed (that pre-stdlib runtime DLL is retired). -->
+    </ItemGroup>
+    <Message Importance="high" Text="Kolt: emitting CIL from CIR -> $(TargetName)$(TargetExt)" />
+    <Kolt.Build.WriteNativeResources InputFile="$(KoltEmitOptionsManifest)" OutputFile="$(_KoltResolvedEmitOptions)"
+                                     ResourceFile="$(_KoltNativeResources)" />
+    <!-- #51: pass the TARGET RID + the SDK's RID fallback graph so ilemit selects the runtimes/<rid>/lib asset the
+         TARGET runtime would load (not the build HOST's) when a copy-local package ships multiple RID builds. RAR
+         gives ilemit ALL RID assets of a RID-impl package; the tool must pick per the target RID. $(RuntimeIdentifier)
+         is empty for a framework-dependent (no-RID) build → ilemit defaults to the host RID (correct). Both properties
+         are set by Microsoft.NET.Sdk before this AfterTargets=CoreCompile target runs; $(RuntimeIdentifierGraphPath)
+         names the SDK's portable graph (or, under UseRidGraph, the full one — same schema). -->
+    <PropertyGroup>
+      <_KoltIlEmitOutputPath>$(IntermediateOutputPath.TrimEnd('/').TrimEnd('\'))</_KoltIlEmitOutputPath>
+      <_KoltEscapedIlEmitOutputPath>$(_KoltIlEmitOutputPath.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedIlEmitOutputPath>
+      <_KoltReferenceAssemblyPath>@(_KoltIntermediateRefAssembly->'%(FullPath)')</_KoltReferenceAssemblyPath>
+      <_KoltEscapedReferenceAssemblyPath>$(_KoltReferenceAssemblyPath.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedReferenceAssemblyPath>
+      <_KoltPortablePdbPath>@(_KoltPortablePdb->'%(FullPath)')</_KoltPortablePdbPath>
+      <_KoltEscapedPortablePdbPath>$(_KoltPortablePdbPath.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedPortablePdbPath>
+      <_KoltEscapedAssemblyOptions>$([System.IO.Path]::GetFullPath('$(_KoltResolvedEmitOptions)').Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedAssemblyOptions>
+      <_KoltEscapedTargetName>$(TargetName.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedTargetName>
+      <_KoltEscapedCompileReferences>$(_KoltCompileReferences.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedCompileReferences>
+      <_KoltEscapedRuntimeReferences>$(_KoltRuntimeReferences.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedRuntimeReferences>
+      <_KoltEscapedTargetFrameworkMoniker>$(TargetFrameworkMoniker.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedTargetFrameworkMoniker>
+      <_KoltTargetPlatformAttributeValue
+          Condition="'$(GenerateTargetPlatformAttribute)' == 'true' and '$(TargetPlatformIdentifier)' != '' and '$(TargetPlatformVersion)' != ''">$(TargetPlatformIdentifier)$(TargetPlatformVersion)</_KoltTargetPlatformAttributeValue>
+      <_KoltSupportedOSPlatformAttributeValue
+          Condition="'$(GenerateSupportedOSPlatformAttribute)' == 'true' and '$(TargetPlatformIdentifier)' != '' and '$(SupportedOSPlatformVersion)' != '' and '$(SupportedOSPlatformVersion)' != '0.0'">$(TargetPlatformIdentifier)$(SupportedOSPlatformVersion)</_KoltSupportedOSPlatformAttributeValue>
+      <_KoltSupportedOSPlatformAttributeValue
+          Condition="'$(GenerateSupportedOSPlatformAttribute)' == 'true' and '$(TargetPlatformIdentifier)' != '' and '$(SupportedOSPlatformVersion)' == '0.0'">$(TargetPlatformIdentifier)</_KoltSupportedOSPlatformAttributeValue>
+      <_KoltEscapedTargetPlatformAttributeValue>$(_KoltTargetPlatformAttributeValue.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedTargetPlatformAttributeValue>
+      <_KoltEscapedSupportedOSPlatformAttributeValue>$(_KoltSupportedOSPlatformAttributeValue.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedSupportedOSPlatformAttributeValue>
+      <_KoltEscapedRuntimeIdentifier>$(RuntimeIdentifier.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedRuntimeIdentifier>
+      <_KoltEscapedRuntimeIdentifierGraphPath>$(RuntimeIdentifierGraphPath.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_KoltEscapedRuntimeIdentifierGraphPath>
+    </PropertyGroup>
+    <ItemGroup>
+      <_KoltIlEmitResponseArgument Remove="@(_KoltIlEmitResponseArgument)" />
+      <_KoltIlEmitOutput Remove="@(_KoltIlEmitOutput)" />
+      <_KoltEscapedCir Remove="@(_KoltEscapedCir)" />
+      <_KoltEscapedCir Include="@(_KoltCir->'%(FullPath)'->Replace('\', '\\')->Replace('&quot;', '\&quot;'))" />
+      <_KoltIlEmitResponseArgument Include="_output"><Value>&quot;$(_KoltEscapedIlEmitOutputPath)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_assembly"><Value>&quot;$(_KoltEscapedTargetName)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_reference_assembly_option" Condition="'$(_KoltReferenceAssemblyPath)' != ''"><Value>--reference-assembly</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_reference_assembly" Condition="'$(_KoltReferenceAssemblyPath)' != ''"><Value>&quot;$(_KoltEscapedReferenceAssemblyPath)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_portable_pdb_option" Condition="'$(_KoltPortablePdbPath)' != ''"><Value>--portable-pdb</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_portable_pdb" Condition="'$(_KoltPortablePdbPath)' != ''"><Value>&quot;$(_KoltEscapedPortablePdbPath)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_assembly_options_option"><Value>--assembly-options</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_assembly_options"><Value>&quot;$(_KoltEscapedAssemblyOptions)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_jit_debugging_option"><Value>--jit-debugging</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_jit_debugging"><Value>$(_KoltJitDebugging)</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_compile_refs_option"><Value>--compile-refs</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_compile_refs"><Value>&quot;$(_KoltEscapedCompileReferences)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_runtime_refs_option"><Value>--runtime-refs</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_runtime_refs"><Value>&quot;$(_KoltEscapedRuntimeReferences)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_tfm_option"><Value>--target-framework-moniker</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_tfm"><Value>&quot;$(_KoltEscapedTargetFrameworkMoniker)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_target_platform_option" Condition="'$(_KoltTargetPlatformAttributeValue)' != ''"><Value>--target-platform</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_target_platform" Condition="'$(_KoltTargetPlatformAttributeValue)' != ''"><Value>&quot;$(_KoltEscapedTargetPlatformAttributeValue)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_supported_os_platform_option" Condition="'$(_KoltSupportedOSPlatformAttributeValue)' != ''"><Value>--supported-os-platform</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_supported_os_platform" Condition="'$(_KoltSupportedOSPlatformAttributeValue)' != ''"><Value>&quot;$(_KoltEscapedSupportedOSPlatformAttributeValue)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_rid_option"><Value>--target-rid</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_rid"><Value>&quot;$(_KoltEscapedRuntimeIdentifier)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_rid_graph_option"><Value>--rid-graph-path</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="_rid_graph"><Value>&quot;$(_KoltEscapedRuntimeIdentifierGraphPath)&quot;</Value></_KoltIlEmitResponseArgument>
+      <_KoltIlEmitResponseArgument Include="@(_KoltEscapedCir)"><Value>&quot;%(Identity)&quot;</Value></_KoltIlEmitResponseArgument>
+    </ItemGroup>
+    <WriteLinesToFile File="$(KoltIlEmitResponseFile)"
+                      Lines="@(_KoltIlEmitResponseArgument->'%(Value)')"
+                      Overwrite="true" />
+    <Exec Command="dotnet &quot;$(KoltIlEmit)&quot; @&quot;$(KoltIlEmitResponseFile)&quot;"
+          ConsoleToMSBuild="true" IgnoreExitCode="true">
+      <Output TaskParameter="ExitCode" PropertyName="_KoltIlEmitExitCode" />
+      <Output TaskParameter="ConsoleOutput" ItemName="_KoltIlEmitOutput" />
+    </Exec>
+    <Error Condition="'$(_KoltIlEmitExitCode)' != '0'"
+           Text="ilemit failed (exit $(_KoltIlEmitExitCode)): @(_KoltIlEmitOutput, '%0A')" />
+    <CallTarget Targets="$(TargetsTriggeredByCompilation)" Condition="'$(TargetsTriggeredByCompilation)' != ''" />
+    <Touch Files="$(_KoltIlEmitStamp)" AlwaysCreate="true" />
+  </Target>
+
+  <!-- `dotnet clean`: wipe project-local compiler state and generated reference KLIBs before CoreClean. -->
+  <Target Name="KoltClean" BeforeTargets="CoreClean" DependsOnTargets="KoltInitializeIntermediatePaths">
+    <RemoveDir Directories="$(KoltIntermediateBirPath);$(KoltIntermediateCirPath);$(KoltReferenceKlibPath)" />
+    <Delete Files="$(KoltReferenceKlibResponseFile);$(KoltCompilerResponseFile);$(IntermediateOutputPath)kolt-plugins.rsp;$(KoltBir2CirResponseFile);$(KoltIlEmitResponseFile);$(KoltCompileOptionsManifest);$(KoltEmitOptionsManifest);$(_KoltIlEmitStamp);$(_KoltResolvedEmitOptions);$(_KoltNativeResources)" />
+  </Target>
+</Project>

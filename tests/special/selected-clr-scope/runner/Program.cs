@@ -18,7 +18,7 @@ using (var pe = new PEReader(File.OpenRead(args[0])))
         "Mode", "Authored`2", "Payload", "KotlinPeer`1", "KotlinPeer$star", "ScopeSelector$selection`1",
         "SuspendReceiver", "ForeignSuspendReceiver", "RestrictedReceiver", "SelectedSingleton",
         "Authored$companion$Companion"]);
-    var expectedRangeScopes = new HashSet<string>(["DotKt.Stdlib", "ScopePublic"]);
+    var expectedRangeScopes = new HashSet<string>(["Kolt.Stdlib", "ScopePublic"]);
     var expectedFuncScopes = new HashSet<string>(["System.Runtime", "ScopePublic"]);
     var runtimeContracts = new HashSet<string>(["KotlinFunctionSource", "KotlinCallbackEntry",
         "KotlinListClassifier", "KotlinListGetSource", "KotlinListReadSlots",
@@ -30,11 +30,11 @@ using (var pe = new PEReader(File.OpenRead(args[0])))
         var type = metadata.GetTypeReference(handle);
         var ns = metadata.GetString(type.Namespace);
         var typeName = metadata.GetString(type.Name);
-        if (ns == "DotKt.Runtime.CompilerServices"
+        if (ns == "Kolt.Runtime.CompilerServices"
             && (runtimeContracts.Contains(typeName) || typeName == "FunctionDelegate"))
         {
             if (type.ResolutionScope.Kind != HandleKind.AssemblyReference ||
-                metadata.GetString(metadata.GetAssemblyReference((AssemblyReferenceHandle)type.ResolutionScope).Name) != "DotKt.Stdlib")
+                metadata.GetString(metadata.GetAssemblyReference((AssemblyReferenceHandle)type.ResolutionScope).Name) != "Kolt.Stdlib")
                 throw new InvalidOperationException($"Wrong runtime contract scope for {typeName}");
             expectedRuntimeContracts.Remove(typeName);
         }
@@ -43,7 +43,7 @@ using (var pe = new PEReader(File.OpenRead(args[0])))
             && (type.ResolutionScope.Kind != HandleKind.AssemblyReference ||
                 metadata.GetString(metadata.GetAssemblyReference((AssemblyReferenceHandle)type.ResolutionScope).Name) != "System.Runtime"))
             throw new InvalidOperationException($"Wrong framework type scope for {ns}.{typeName}");
-        if ((ns, typeName) is ("System", "Func`2") or ("DotKt.Runtime.CompilerServices", "KFunc`18"))
+        if ((ns, typeName) is ("System", "Func`2") or ("Kolt.Runtime.CompilerServices", "KFunc`18"))
         {
             if (type.ResolutionScope.Kind != HandleKind.AssemblyReference)
                 throw new InvalidOperationException("A delegate TypeRef must name its declaring assembly");
@@ -53,7 +53,7 @@ using (var pe = new PEReader(File.OpenRead(args[0])))
                 if (!expectedFuncScopes.Remove(scope))
                     throw new InvalidOperationException($"Unexpected Func`2 declaration scope: {scope}");
             }
-            else if (scope == "DotKt.Stdlib" && !wideDelegateSeen)
+            else if (scope == "Kolt.Stdlib" && !wideDelegateSeen)
                 wideDelegateSeen = true;
             else
                 throw new InvalidOperationException($"Unexpected KFunc`18 declaration scope: {scope}");
@@ -92,9 +92,9 @@ using (var pe = new PEReader(File.OpenRead(args[0])))
         throw new InvalidOperationException($"Missing runtime contract TypeRefs: {string.Join(", ", expectedRuntimeContracts)}");
 
     var expectedCollectionSlots = new HashSet<(string Owner, string Member)>([
-        ("KotlinFunctionSource", "dotktCreateFunctionView"),
-        ("KotlinListGetSource", "dotktListGetValue"), ("KotlinListGetSource", "dotktListUsesSourceGet"),
-        ("KotlinListReadSlots", "dotktSourceSize")]);
+        ("KotlinFunctionSource", "koltCreateFunctionView"),
+        ("KotlinListGetSource", "koltListGetValue"), ("KotlinListGetSource", "koltListUsesSourceGet"),
+        ("KotlinListReadSlots", "koltSourceSize")]);
     foreach (var definition in metadata.TypeDefinitions.Select(metadata.GetTypeDefinition))
     foreach (var handle in definition.GetMethodImplementations())
     {
@@ -105,7 +105,7 @@ using (var pe = new PEReader(File.OpenRead(args[0])))
         if (declaration.Parent.Kind != HandleKind.TypeReference)
             continue;
         var owner = metadata.GetTypeReference((TypeReferenceHandle)declaration.Parent);
-        if (metadata.GetString(owner.Namespace) == "DotKt.Runtime.CompilerServices")
+        if (metadata.GetString(owner.Namespace) == "Kolt.Runtime.CompilerServices")
             expectedCollectionSlots.Remove((metadata.GetString(owner.Name), metadata.GetString(declaration.Name)));
     }
     if (expectedCollectionSlots.Count != 0)

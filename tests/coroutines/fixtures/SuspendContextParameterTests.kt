@@ -5,11 +5,11 @@
 // verify. The genuinely-suspending case additionally pins the context value ACROSS a suspension point (it is
 // spilled into the SM like any other parameter, not re-read from a scope that no longer exists).
 //
-// Driven by the shared `dotkt.support.blockOn` harness; top-level names use the `suspendContextParameter` stem.
+// Driven by the shared `kolt.support.blockOn` harness; top-level names use the `suspendContextParameter` stem.
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import System.Threading.Tasks.Task
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 class SuspendContextParameterScale(val factor: Int)
 

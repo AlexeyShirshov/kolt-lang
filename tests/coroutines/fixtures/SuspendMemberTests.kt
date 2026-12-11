@@ -1,7 +1,7 @@
 // Cold-core suspend MEMBER battery (feature fixture): instance members, super/interface-inherited members, generic-class
 // instance members, a @RestrictsSuspension user scope, and a genuinely-suspending `suspend fun main` drain. Each old
 // `main` + stdout golden becomes one @TestAttribute method; the cold cases are driven by the shared
-// `dotkt.support.blockOn` harness (corestrict drives its own receiver-form startCoroutine, no blockOn needed).
+// `kolt.support.blockOn` harness (corestrict drives its own receiver-form startCoroutine, no blockOn needed).
 //
 // Coverage preserved (old case -> method):
 //   il-coldinst    -> coldInst_instanceAndCrossFileSuspendCalls  (P3 wave-2a: $this field, member/cross-file calls)
@@ -21,7 +21,7 @@ import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.coroutines.RestrictsSuspension
 import kotlin.coroutines.startCoroutine
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // ---- il-coldinst: instance suspend members + member/cross-file suspend calls ---------------------------------
 class SuspendMemberInstanceCounter(var n: Int) {

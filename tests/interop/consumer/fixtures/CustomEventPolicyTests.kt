@@ -4,13 +4,13 @@ import NUnit.Framework.Legacy.ClassicAssert.IsTrue as assertTrue
 import System.ComponentModel.INotifyPropertyChanged
 import System.ComponentModel.PropertyChangedEventArgs
 import CustomEvents.PolicyEvidence
-import dotkt.support.events.CustomNotifyingSource
-import dotkt.support.events.CustomGenericSource
-import dotkt.support.events.CustomResultSource
-import dotkt.support.events.CustomCompanionSource
-import dotkt.support.events.ConcreteFunctionSource
-import dotkt.support.events.NullablePayloadSource
-import dotkt.support.events.WeakPolicySource
+import kolt.support.events.CustomNotifyingSource
+import kolt.support.events.CustomGenericSource
+import kolt.support.events.CustomResultSource
+import kolt.support.events.CustomCompanionSource
+import kolt.support.events.ConcreteFunctionSource
+import kolt.support.events.NullablePayloadSource
+import kolt.support.events.WeakPolicySource
 
 class CustomEventPolicyTests {
     @TestAttribute

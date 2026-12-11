@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using DeclarationBinding = CurrentDeclarationBindings.DeclarationBinding;
 
 static partial class FBoundStarProjectionErasure
@@ -48,7 +48,7 @@ static partial class FBoundStarProjectionErasure
         }
 
         bool ExactNative(TypeNode.Fqn bound) => !IsReferenceRoot(bound, references) && !ContainsUseSiteProjection(bound)
-            && (bound.DeclarationAssembly != null || !definitions.ContainsKey(bound.Name) && !references.HasDotKtOwner(bound.Name))
+            && (bound.DeclarationAssembly != null || !definitions.ContainsKey(bound.Name) && !references.HasKoltOwner(bound.Name))
             && references.ResolveForeignProjectionType(bound) != null;
 
         bool ExactPhysicalProof(TypeNode.Fqn bound) => !IsReferenceRoot(bound, references, physicalTypes: true) && !ContainsUseSiteProjection(bound)

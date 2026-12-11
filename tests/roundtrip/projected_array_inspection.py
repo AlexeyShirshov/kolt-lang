@@ -11,7 +11,7 @@ def storage_accesses(method, objects):
             slots[n["name"]] = slots.get(init["name"])
     for n in nodes:
         ref = n.get("memberRef", {})
-        if ref.get("declaringType", {}).get("name") != "DotKt.Runtime.CompilerServices.ProjectedArrayStorageKt":
+        if ref.get("declaringType", {}).get("name") != "Kolt.Runtime.CompilerServices.ProjectedArrayStorageKt":
             continue
         op = ref.get("name")
         if op not in ("readProjectedArray", "writeProjectedArray"):

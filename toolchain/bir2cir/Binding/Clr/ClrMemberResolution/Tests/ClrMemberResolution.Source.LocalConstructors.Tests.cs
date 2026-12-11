@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClrMemberResolution
 {
@@ -136,7 +136,7 @@ static partial class ClrMemberResolution
                 && view.ArgTypes.Value.Single() == mutable && ReferenceEquals(outer.Args.Value[0], inner)
                 && inner.LocalCtorIndex.Value == 0 && outer.LocalCtorIndex.Value == 0,
                 "postorder construction binding or actual view operand MOVE changed");
-            Need(callback.DotktDelegateSlot.Value == action && ReferenceEquals(callbackConstruction.Args.Value[0], callback),
+            Need(callback.KoltDelegateSlot.Value == action && ReferenceEquals(callbackConstruction.Args.Value[0], callback),
                 "selected constructor's physical delegate parameter was not stamped on the actual argument");
             Need(ReferenceEquals(first.Types.Value, types) && ReferenceEquals(box.Ctors.Value, constructors)
                 && ReferenceEquals(first.Methods.Value, methods) && ReferenceEquals(method.Body.Value, body)
@@ -183,7 +183,7 @@ static partial class ClrMemberResolution
             Need(FailureIntrinsicLowering.Rewrite(new BirCallStatic {
                 Owner = new TypeNode.Fqn("kotlin.internal.ir"), Method = "noWhenBranchMatchedException",
             }, references) is BirThrowExpression { Value.Value: BirNew {
-                Type.Value: TypeNode.Fqn { KotlinAssembly: "DotKt.Stdlib" }, ConstructorDeclarationId.IsPresent: false,
+                Type.Value: TypeNode.Fqn { KotlinAssembly: "Kolt.Stdlib" }, ConstructorDeclarationId.IsPresent: false,
             } }, "application failure did not retain the stdlib's authority");
             Console.WriteLine("[source local constructors] exact IDs, ordinals, frames, presence, owned views and delegate slots: OK");
         }

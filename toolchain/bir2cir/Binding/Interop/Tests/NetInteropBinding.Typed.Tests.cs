@@ -1,9 +1,9 @@
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class NetInteropBinding
 {
@@ -23,7 +23,7 @@ static partial class NetInteropBinding
         var vector = ReferenceMetadataIndex.ClrDefinitionType(vectorType);
         using var vectorPe = new PEReader(File.OpenRead(vectorType.Assembly.Location));
         var component = vectorType.GetField(nameof(System.Numerics.Vector3.X))!;
-        var fieldKey = DotKt.Toolchain.RawSignatureTypeProvider<object>.FieldKey(vectorPe.GetMetadataReader(),
+        var fieldKey = Kolt.Toolchain.RawSignatureTypeProvider<object>.FieldKey(vectorPe.GetMetadataReader(),
             (FieldDefinitionHandle)MetadataTokens.EntityHandle(component.MetadataToken));
         var floating = new TypeNode.Fqn("System.Single");
         var decimalType = new TypeNode.Fqn("System.Decimal");
@@ -39,7 +39,7 @@ static partial class NetInteropBinding
         var operatorArgument = Local("right");
         using var decimalPe = new PEReader(File.OpenRead(typeof(decimal).Assembly.Location));
         var addition = typeof(decimal).GetMethod("op_Addition", new[] { typeof(decimal), typeof(decimal) });
-        var operatorKey = DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(decimalPe.GetMetadataReader(),
+        var operatorKey = Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(decimalPe.GetMetadataReader(),
             (MethodDefinitionHandle)MetadataTokens.EntityHandle(addition.MetadataToken));
         var assigned = new BirConstant { Type = floating, Value = new BirLiteral.RealLiteral(1.0) };
         var opaqueCall = new BirCallStatic { OwnerType = new TypeNode.Fqn("System.Math"), Method = "Abs",
@@ -56,7 +56,7 @@ static partial class NetInteropBinding
         var eventStamp = new TypeNode.Oblivious(eventHandle);
         using var consolePe = new PEReader(File.OpenRead(typeof(Console).Assembly.Location));
         var consoleEvent = typeof(Console).GetEvent("CancelKeyPress");
-        string EventKey(System.Reflection.MethodInfo accessor) => DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(
+        string EventKey(System.Reflection.MethodInfo accessor) => Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(
             consolePe.GetMetadataReader(), (MethodDefinitionHandle)MetadataTokens.EntityHandle(accessor.MetadataToken));
         var nativeEvent = new BirNativeEventBinding {
             AddKey = EventKey(consoleEvent.GetAddMethod()), RemoveKey = EventKey(consoleEvent.GetRemoveMethod()),
@@ -72,7 +72,7 @@ static partial class NetInteropBinding
         var getter = typeof(System.Collections.ObjectModel.KeyedCollection<,>)
             .GetProperty("Dictionary", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetMethod!;
         using var getterPe = new PEReader(File.OpenRead(getter.Module.Assembly.Location));
-        var getterKey = DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(getterPe.GetMetadataReader(),
+        var getterKey = Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(getterPe.GetMetadataReader(),
             (MethodDefinitionHandle)MetadataTokens.EntityHandle(getter.MetadataToken));
         var protectedProperty = new BirCallInstance { OwnerType = protectedOwner, Method = "Dictionary", Prop = "get",
             MemberVisibility = "protected", NativeMethodKey = getterKey, Recv = Local("keys"), Args = Array.Empty<IBirExpression>() };

@@ -63,7 +63,7 @@ private open class ReadOnlyListStorage<E>(elements: System.Collections.Generic.I
 
 private class BuiltList<E>(private val elements: ArrayList<E>) :
     ReadOnlyListStorage<E>(elements as Any as NativeListStorage<E>),
-    DotKt.Runtime.CompilerServices.KotlinListClassifier, RandomAccess {
+    Kolt.Runtime.CompilerServices.KotlinListClassifier, RandomAccess {
     override fun equals(other: Any?): Boolean = elements == other
     override fun hashCode(): Int = elements.hashCode()
     override fun toString(): String = elements.toString()

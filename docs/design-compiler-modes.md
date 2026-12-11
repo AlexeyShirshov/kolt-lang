@@ -8,21 +8,21 @@ defined in [architecture.md](architecture.md).
 `dll2klib` has one semantic mode: it reads an MSBuild-resolved CLR reference
 assembly and emits one metadata-only KLIB. The KLIB contains declarations and
 Kotlin-facing metadata, never implementation bodies. Every projected reference
-is loaded by `kotc` through the ordinary KLIB classpath.
+is loaded by `koltc` through the ordinary KLIB classpath.
 
 ## Frontend
 
-`kotc` always projects Kotlin semantics to the same BIR vocabulary. It has three
+`koltc` always projects Kotlin semantics to the same BIR vocabulary. It has three
 frontend build paths:
 
 | Invocation | Frontend inputs | Output |
 | --- | --- | --- |
 | application or library | source, stdlib frontend KLIB, reference KLIBs | BIR |
 | stdlib implementation | common and CLR stdlib source | BIR |
-| `DOTKT_BUILD_KLIB=1` | common and CLR stdlib source | stdlib frontend KLIB |
+| `KOLT_BUILD_KLIB=1` | common and CLR stdlib source | stdlib frontend KLIB |
 
 The last path is an artifact-production path, not a CLR representation mode.
-`kotc` does not choose CLR owners, member names, call shapes, primitive
+`koltc` does not choose CLR owners, member names, call shapes, primitive
 representations, or standard-library bindings.
 
 ## BIR to CIR
@@ -31,7 +31,7 @@ representations, or standard-library bindings.
 
 | Property | metadata (`--build-stdlib=metadata`) | runtime (`--build-stdlib=runtime`) | application/library (default) |
 | --- | --- | --- | --- |
-| Artifact | `DotKt.Private.Stdlib.dll` | `DotKt.Stdlib.dll` | user assembly |
+| Artifact | `Kolt.Private.Stdlib.dll` | `Kolt.Stdlib.dll` | user assembly |
 | Bodies | replaced with metadata-only throw stubs | retained | retained |
 | Kotlin-to-CLR substitution | disabled for the reference surface | enabled | enabled |
 | Round-trip metadata | emitted | stripped | emitted |
@@ -50,7 +50,7 @@ mechanisms and must not reach `ilemit` as unresolved binding instructions.
 
 #### Development wrapper references
 
-`scripts/dotkt.sh --no-stdlib` disables automatic backend stdlib DLL references;
+`scripts/kolt.sh --no-stdlib` disables automatic backend stdlib DLL references;
 it is a manual-reference mode, not another representation mode or a promise of
 dependency-free compilation. The frontend still uses the stdlib frontend KLIB.
 Even `fun answer(): Int = 42` needs binding metadata to map `kotlin.Int` to
@@ -62,9 +62,9 @@ After `make toolchain stdlib`, the same authoritative bindings can be supplied
 explicitly from the repository root, using both twins from one coherent build:
 
 ```sh
-bash scripts/dotkt.sh --no-stdlib \
-  --ref build/clr-stdlib/dll/DotKt.Private.Stdlib.dll \
-  --ref build/clr-stdlib-rt/dll/DotKt.Stdlib.dll \
+bash scripts/kolt.sh --no-stdlib \
+  --ref build/clr-stdlib/dll/Kolt.Private.Stdlib.dll \
+  --ref build/clr-stdlib-rt/dll/Kolt.Stdlib.dll \
   -o Bare -d build/bare-example path/to/Bare.kt
 ```
 
@@ -94,7 +94,7 @@ cannot expose `ClrRef<T>` directly. `bir2cir` consumes both forms and selects
 the CLR managed-pointer representation.
 
 A user-defined non-suspend Kotlin function may likewise declare a `ClrRef<T>`
-parameter. kotc carries it as the BIR managed-reference vocabulary and lowers
+parameter. koltc carries it as the BIR managed-reference vocabulary and lowers
 `.value` to explicit managed-reference load/store nodes; bir2cir resolves the
 referent representation, and ilemit emits the resulting `T&` signature and
 operations one-to-one. Managed-reference storage and capture remain invalid.

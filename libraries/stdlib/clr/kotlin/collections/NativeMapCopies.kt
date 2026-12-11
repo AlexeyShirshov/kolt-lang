@@ -9,7 +9,7 @@ package kotlin.collections
  * Existing native generic limitations still apply: `Int?` values use object storage, not CLR `Nullable<Int32>`.
  */
 public fun <K : Any, V> Map<out K?, V>.toClrDictionary(): System.Collections.Generic.Dictionary<K, V> {
-    val comparer = (DotKt.Runtime.CompilerServices.kotlinHashComparer<K>() as Any) as System.Collections.Generic.IEqualityComparer<K>
+    val comparer = (Kolt.Runtime.CompilerServices.kotlinHashComparer<K>() as Any) as System.Collections.Generic.IEqualityComparer<K>
     val copy = System.Collections.Generic.Dictionary<K, V>(size, comparer)
     for ((key, value) in this) {
         require(key != null) { "A CLR Dictionary cannot contain a null key" }
@@ -24,7 +24,7 @@ public fun <K : Any, V> Map<out K?, V>.toClrDictionary(): System.Collections.Gen
  * Existing native generic limitations still apply: `Int?` values use object storage, not CLR `Nullable<Int32>`.
  */
 public fun <K : Any, V> Map<out K?, V>.toClrOrderedDictionary(): System.Collections.Generic.OrderedDictionary<K, V> {
-    val comparer = (DotKt.Runtime.CompilerServices.kotlinHashComparer<K>() as Any) as System.Collections.Generic.IEqualityComparer<K>
+    val comparer = (Kolt.Runtime.CompilerServices.kotlinHashComparer<K>() as Any) as System.Collections.Generic.IEqualityComparer<K>
     val copy = System.Collections.Generic.OrderedDictionary<K, V>(size, comparer)
     for ((key, value) in this) {
         require(key != null) { "A CLR OrderedDictionary cannot contain a null key" }

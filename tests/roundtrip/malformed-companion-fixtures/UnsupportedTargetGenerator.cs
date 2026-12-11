@@ -28,7 +28,7 @@ var firstField = MetadataTokens.FieldDefinitionHandle(1);
 var firstMethod = MetadataTokens.MethodDefinitionHandle(1);
 md.AddTypeDefinition(TypeAttributes.NotPublic, default, S("<Module>"), default, firstField, firstMethod);
 var fileAttr = md.AddTypeDefinition(TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.BeforeFieldInit,
-    S("DotKt.Runtime.CompilerServices"), S(dangling ? "KotlinBasicEnumAttribute" : "KotlinTypeMetadataAttribute"),
+    S("Kolt.Runtime.CompilerServices"), S(dangling ? "KotlinBasicEnumAttribute" : "KotlinTypeMetadataAttribute"),
     attributeType, firstField, firstMethod);
 var payloadSignature = dangling ? Sig(0x20, 0, 1) : Sig(0x20, 0x02, 0x01, 0x0e, 0x1d, 0x05);
 EntityHandle carrierCtor = default;
@@ -43,7 +43,7 @@ if (variant != "missing")
 if (!staticCarrier)
 {
     var companionAttr = md.AddTypeDefinition(TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.BeforeFieldInit,
-        S("DotKt.Runtime.CompilerServices"), S("KotlinMemberMetadataAttribute"), attributeType,
+        S("Kolt.Runtime.CompilerServices"), S("KotlinMemberMetadataAttribute"), attributeType,
         firstField, MetadataTokens.MethodDefinitionHandle(2));
     carrierCtor = md.AddMethodDefinition(MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName,
         MethodImplAttributes.Runtime, S(".ctor"), payloadSignature, 0,
@@ -56,10 +56,10 @@ else if (variant is not ("static" or "missing-site"))
     EntityHandle referenceOwner = variant switch
     {
         "type-def" or "missing" or "wrong-signature" => fileAttr,
-        "module-ref" => md.AddTypeReference(module, S("DotKt.Runtime.CompilerServices"), S("KotlinTypeMetadataAttribute")),
+        "module-ref" => md.AddTypeReference(module, S("Kolt.Runtime.CompilerServices"), S("KotlinTypeMetadataAttribute")),
         "missing-module" => md.AddTypeReference(MetadataTokens.EntityHandle(TableIndex.Module, 2),
-            S("DotKt.Runtime.CompilerServices"), S("KotlinBasicEnumAttribute")),
-        "foreign-ref" => md.AddTypeReference(runtime, S("DotKt.Runtime.CompilerServices"), S("KotlinTypeMetadataAttribute")),
+            S("Kolt.Runtime.CompilerServices"), S("KotlinBasicEnumAttribute")),
+        "foreign-ref" => md.AddTypeReference(runtime, S("Kolt.Runtime.CompilerServices"), S("KotlinTypeMetadataAttribute")),
         _ => throw new ArgumentException("unknown carrier constructor case"),
     };
     carrierCtor = md.AddMemberReference(referenceOwner, S(".ctor"), payloadSignature);
@@ -72,7 +72,7 @@ var implementation = md.AddTypeDefinition(TypeAttributes.Public | TypeAttributes
 var interfaceImpl = md.AddInterfaceImplementation(implementation, iface);
 
 md.AddCustomAttribute(MetadataTokens.EntityHandle(TableIndex.Assembly, 1), assemblyMetadataCtor,
-    Attr(blob => { SerString(blob, "DotKt.Compiler"); SerString(blob, "metadata-v1"); }));
+    Attr(blob => { SerString(blob, "Kolt.Compiler"); SerString(blob, "metadata-v1"); }));
 md.AddCustomAttribute(fileAttr, noArgCtor, Attr(_ => { }));
 EntityHandle site = variant switch
 {

@@ -5,7 +5,7 @@ using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Toolchain;
+using Kolt.Toolchain;
 
 static class ResolverProbe
 {
@@ -13,7 +13,7 @@ static class ResolverProbe
 
     public static void Run()
     {
-        var directory = Directory.CreateTempSubdirectory("dotkt-resolver-");
+        var directory = Directory.CreateTempSubdirectory("kolt-resolver-");
         try
         {
             string Emit(string name, Action<MetadataBuilder> declarations, bool module = false)
@@ -199,8 +199,8 @@ static class ResolverProbe
         var merge = emitter.GetType("IlEmit", throwOnError: true)!
             .GetMethod("MergeByFileClass", BindingFlags.Static | BindingFlags.NonPublic)!;
         // Use the actual production declaration type/codec from ilemit, not a second linked model assembly.
-        var codec = emitter.GetType("DotKt.Cir.DeclarationJson", throwOnError: true)!;
-        var declaration = emitter.GetType("DotKt.Cir.CirFileDeclaration", throwOnError: true)!;
+        var codec = emitter.GetType("Kolt.Cir.DeclarationJson", throwOnError: true)!;
+        var declaration = emitter.GetType("Kolt.Cir.CirFileDeclaration", throwOnError: true)!;
         object Read(string json) => codec.GetMethod("Read")!.Invoke(null, [System.Text.Encoding.UTF8.GetBytes(json)])!;
         JsonNode Inspect(object value) => JsonNode.Parse((string)codec.GetMethod("Write")!.Invoke(null, [value, false])!)!;
         object Root(string file, string name, bool main = false) => Read($$$"""

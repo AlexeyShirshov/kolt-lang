@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // The flattened NullableAttribute (NRT) byte walk, shared across the decl-position NRT collection (params / method
 // returns / fields / properties). The CLR-facing suspend Task return uses the same traversal with an explicit
-// convention: Unit reference positions occupy bytes, whereas ordinary declarations and their DotKt reader
-// skip them (docs/dotkt-semantics.md §9). DotKt reads the bridge's logical suspend result instead.
+// convention: Unit reference positions occupy bytes, whereas ordinary declarations and their Kolt reader
+// skip them (docs/kolt-semantics.md §9). Kolt reads the bridge's logical suspend result instead.
 // A reference type's
 // `?` no longer rides a decl-level scalar flag nor a `System.Nullable<>` wrapper — it is stripped to the bare type by
 // BirTypeLowering, and its nullability is carried HERE as a `NullableAttribute` byte array (RoundtripMetadata folds it
@@ -74,10 +74,10 @@ static class NullableFlags
             case TypeNode.Nullable n:
                 return Walk(n.Of, nullableHere: true, flags, isValue, convention, annotationArguments, obliviousHere);
             case TypeNode.Oblivious o:
-                // NRT-oblivious position (NullableAttribute = 0). kotc emits it for every FLEXIBLE/platform type —
+                // NRT-oblivious position (NullableAttribute = 0). koltc emits it for every FLEXIBLE/platform type —
                 // `{t:oblivious}` wrapping the NOT-NULL core (BirEmitterTypes) — so the FRONTEND cannot hand over an
                 // `Oblivious(Nullable(..))`: `birType` builds a `{t:nullable}` only for a MARKED-nullable type, and the
-                // oblivious arm wraps `birType(t.makeNotNull())`. A PASS here can: `Oblivious(Tv)` is an ordinary kotc
+                // oblivious arm wraps `birType(t.makeNotNull())`. A PASS here can: `Oblivious(Tv)` is an ordinary koltc
                 // shape (a .NET generic's un-annotated member), and the owner-tv substituters that preserve this
                 // wrapper (SupertypeGraph, InheritedClassInterfaceBridge, CovariantInterfaceReturnBridge, …) put the
                 // instantiation's argument under it — a nullable one for a Kotlin type implementing such a member at
@@ -89,8 +89,8 @@ static class NullableFlags
                 // `kotlin.Unit` holds NO byte and takes no annotation, wherever it stands. It is the type ECMA `void`
                 // projects to, and the reader answers `void` and `Unit` with one rule (dll2klib seeds `kotlin.Unit`
                 // into its value-name set), so writing a byte here would put every later byte in the slot one position
-                // off — `Pair<Unit, String?>` re-imported as `Pair<Unit!, String>`. It is a DotKt deviation from what
-                // csc would flatten for the `Unit` CLASS, and it is stated as one in docs/dotkt-semantics.md § 9.
+                // off — `Pair<Unit, String?>` re-imported as `Pair<Unit!, String>`. It is a Kolt deviation from what
+                // csc would flatten for the `Unit` CLASS, and it is stated as one in docs/kolt-semantics.md § 9.
                 if (f.Name == "kotlin.Unit" && convention == Convention.KotlinDeclaration) return false;
                 // Physical head selection may discard semantic arguments. Ask the representation owner before
                 // reserving their byte positions; retain their original annotation wrappers when they survive.

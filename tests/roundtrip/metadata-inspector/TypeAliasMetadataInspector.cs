@@ -3,14 +3,14 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
 
 // Boundary assertions complement execution: mutually compatible producer/consumer mistakes must not hide a
 // malformed saved PE, missing declaration information, or an accidentally materialized CLR alias class.
 internal static class TypeAliasMetadataInspector
 {
-    const string Carrier = "DotKt.Runtime.CompilerServices.KotlinTypeAliasAttribute";
+    const string Carrier = "Kolt.Runtime.CompilerServices.KotlinTypeAliasAttribute";
 
     public static void Verify(string dllPath, string klibPath, string? consumerPath = null)
     {
@@ -29,7 +29,7 @@ internal static class TypeAliasMetadataInspector
                 .ToArray();
             using (var manifest = new StreamReader(archive.GetEntry("default/manifest")!.Open()))
             {
-                if (manifest.ReadToEnd().Split('\n').Contains("dotkt_string_table_codec=utf16le-base64-indexed"))
+                if (manifest.ReadToEnd().Split('\n').Contains("kolt_string_table_codec=utf16le-base64-indexed"))
                     foreach (var fragment in fragments)
                     {
                         var indexes = fragment.Strings.String[^1];
@@ -79,7 +79,7 @@ internal static class TypeAliasMetadataInspector
                     QualifiedName(regular, annotation.Id) == "roundtrip.aliases.AliasParameterMark"),
                     "alias parameter annotation was lost");
                 Require(Alias("AnyValues").ExpandedType.Argument.Single().Projection ==
-                    DotKt.Klib.Metadata.Type.Types.Argument.Types.Projection.Star, "star projection changed");
+                    Kolt.Klib.Metadata.Type.Types.Argument.Types.Projection.Star, "star projection changed");
                 Require(Alias("Suspended").ExpandedType.Flags == 1, "suspend function type flag was lost");
                 Require(Alias("Callback").ExpandedType.TypeAnnotation.Any(annotation =>
                     QualifiedName(regular, annotation.Id) == "kotlin.ExtensionFunctionType"), "extension receiver metadata was lost");

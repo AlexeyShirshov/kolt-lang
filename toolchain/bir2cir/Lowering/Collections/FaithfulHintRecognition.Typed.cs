@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class FaithfulHints
 {
@@ -21,7 +21,7 @@ static partial class FaithfulHints
         var any = new TypeNode.Nullable(new TypeNode.Fqn("kotlin.Any"));
         var familyType = new TypeNode.Fqn("kotlin.Int");
         return bindRuntimeHelper(new BirCallStatic {
-            Owner = new TypeNode.Fqn("DotKt.Runtime.CompilerServices.ValueDescriptionRuntimeKt"), Method = "kotlinValueDescription",
+            Owner = new TypeNode.Fqn("Kolt.Runtime.CompilerServices.ValueDescriptionRuntimeKt"), Method = "kotlinValueDescription",
             Sig = new TypeNode[] { any, any, familyType }, Ret = new TypeNode.Fqn("kotlin.String"),
             Args = new IBirExpression[] { operand, preference, new BirConstant {
                 Type = familyType,

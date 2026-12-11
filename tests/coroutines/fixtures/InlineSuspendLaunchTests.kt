@@ -5,7 +5,7 @@
 // `main` + golden -> one @TestAttribute method (values 1:1).
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 suspend fun inlineSuspendLaunchAdd(a: Int, b: Int): Int = a + b
 

@@ -15,7 +15,7 @@ cat > "$ws/nuget.config" <<EOF
 </configuration>
 EOF
 cat > "$app/Probe.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$version">
+<Project Sdk="Kolt.Sdk/$version">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType>
     <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
@@ -33,7 +33,7 @@ project="$app/Probe.ktproj"
 build() {
     local stage="$1"; shift
     logged "$stage" dotnet build "$project" -c Debug --nologo \
-        -p:CscToolExe=dotkt-csc-must-not-run -p:UseSharedCompilation=false "$@"
+        -p:CscToolExe=kolt-csc-must-not-run -p:UseSharedCompilation=false "$@"
 }
 inspect() { dotnet "$ws/inspector/Inspect.dll" "$@"; }
 obj="$app/obj/Debug/net10.0"; bin="$app/bin/Debug/net10.0"
@@ -44,15 +44,15 @@ verify_symbols() {
     inspect "$obj/ref/Probe.dll" "${1:---deterministic}"
     [[ "$(dotnet "$impl")" == 42 ]]
 }
-emit_state() { stat -c '%y' "$obj/Probe.dll" "$obj/Probe.pdb" "$obj/dotkt-ilemit.stamp"; }
+emit_state() { stat -c '%y' "$obj/Probe.dll" "$obj/Probe.pdb" "$obj/kolt-ilemit.stamp"; }
 frontend_state() { stat -c '%y' "$obj/bir/.stamp" "$obj/cir/.stamp"; }
-emitter="$ws/packages/dotkt.toolchain/$version/tools/ilemit/ilemit.dll"
-reemit() { (cd "$app" && dotnet "$emitter" "@$obj/dotkt-ilemit.rsp" "$@"); }
+emitter="$ws/packages/kolt.toolchain/$version/tools/ilemit/ilemit.dll"
+reemit() { (cd "$app" && dotnet "$emitter" "@$obj/kolt-ilemit.rsp" "$@"); }
 repeat_emission() {
     local stage="$1" stable="$2" policy="--deterministic"
     [[ "$stable" == true ]] || policy="--non-deterministic"
     local reference
-    reference=$(sed -n '/^--reference-assembly$/{n;s/^"//;s/"$//;p;}' "$obj/dotkt-ilemit.rsp")
+    reference=$(sed -n '/^--reference-assembly$/{n;s/^"//;s/"$//;p;}' "$obj/kolt-ilemit.rsp")
     [[ -f "$reference" ]]
     cp "$obj/Probe.dll" "$ws/$stage-before.dll"
     cp "$reference" "$ws/$stage-before-ref.dll"
@@ -82,8 +82,8 @@ repeat_emission() {
 
 build portable
 logged inspect dotnet build "$ws/inspect/Inspect.csproj" --nologo -o "$ws/inspector" \
-    -p:DotKtSharedIrDirectory="$fixture/../../../toolchain/bir-common" \
-    -p:DotKtDll2KlibDirectory="$ws/packages/dotkt.toolchain/$version/tools/dll2klib"
+    -p:KoltSharedIrDirectory="$fixture/../../../toolchain/bir-common" \
+    -p:KoltDll2KlibDirectory="$ws/packages/kolt.toolchain/$version/tools/dll2klib"
 verify_symbols
 frontend="$(frontend_state)"; before="$(emit_state)"
 build no-op

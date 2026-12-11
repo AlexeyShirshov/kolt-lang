@@ -19,7 +19,7 @@ def payloads(method, name):
     return [metadata_attribute(attribute, method)
             for attribute in method.get("attrs", [])
             if attribute.get("attr", {}).get("name")
-            == "DotKt.Runtime.CompilerServices." + name + "Attribute"]
+            == "Kolt.Runtime.CompilerServices." + name + "Attribute"]
 
 
 with open(sys.argv[1], encoding="utf-8") as stream:

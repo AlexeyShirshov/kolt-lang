@@ -1,15 +1,15 @@
 if (NativeMethodsKt.add(20, 22) != 42)
-    throw new InvalidOperationException("C# could not invoke the DotKt-declared primitive P/Invoke method");
+    throw new InvalidOperationException("C# could not invoke the Kolt-declared primitive P/Invoke method");
 var value = 9;
 NativeMethodsKt.increment(ref value);
 if (value != 10)
-    throw new InvalidOperationException("C# could not invoke the DotKt-declared byref P/Invoke method");
+    throw new InvalidOperationException("C# could not invoke the Kolt-declared byref P/Invoke method");
 if (NativeMethodsKt.observedLastError(2345) != 2345)
-    throw new InvalidOperationException("C# did not observe the native last-error value through the DotKt declaration");
+    throw new InvalidOperationException("C# did not observe the native last-error value through the Kolt declaration");
 if (NativeMethodsKt.echoIntPtr(new IntPtr(123)) != new IntPtr(123))
-    throw new InvalidOperationException("C# could not invoke the DotKt-declared IntPtr P/Invoke method");
+    throw new InvalidOperationException("C# could not invoke the Kolt-declared IntPtr P/Invoke method");
 if (NativeMethodsKt.echoUIntPtr(new UIntPtr(456)) != new UIntPtr(456))
-    throw new InvalidOperationException("C# could not invoke the DotKt-declared UIntPtr P/Invoke method");
+    throw new InvalidOperationException("C# could not invoke the Kolt-declared UIntPtr P/Invoke method");
 if (NativeMethodsKt.returnUtf16(1) != "日😀" || NativeMethodsKt.returnUtf16(0) != null)
     throw new InvalidOperationException("C# string return/null marshalling changed");
 string? text = "日😀";
@@ -38,4 +38,4 @@ if (NativeMethodsKt.fillUtf8(buffer, buffer.Capacity + 1) != 7 || buffer.ToStrin
     throw new InvalidOperationException("C# explicit UTF8 buffer override changed");
 if (System.Runtime.InteropServices.Marshal.PtrToStringUni(NativeMethodsKt.borrowedUtf16()) != "日😀")
     throw new InvalidOperationException("C# explicit borrowed pointer adapter changed");
-Console.WriteLine("C# consumes DotKt P/Invoke: OK");
+Console.WriteLine("C# consumes Kolt P/Invoke: OK");

@@ -3,7 +3,7 @@
 // this same DLL exercise BCL collection signatures that the old namespace-only detector incorrectly reverse-mapped.
 using System;
 
-namespace DotKt.Runtime.CompilerServices {
+namespace Kolt.Runtime.CompilerServices {
     [AttributeUsage(AttributeTargets.Class)]
     public sealed class KotlinTypeMetadataAttribute(string codec, byte[] content) : Attribute
     {

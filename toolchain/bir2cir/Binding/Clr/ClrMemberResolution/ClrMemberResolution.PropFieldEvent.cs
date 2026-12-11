@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // W1-S3 (#46 / #121) — the RESOLVED-CLR-IR carry extended to the remaining un-carried member axes: PROPERTY accessors
 // (clrPropGet/clrPropSet), FIELDS (an external private-backing-field property read as a `field`/`setFieldExpr`), and
@@ -267,11 +267,11 @@ static partial class ClrMemberResolution
         var signature = reference.ParameterTypes.Select(type => SupertypeGraph.SubstOwnerTvs(
             SignatureValueTypes.Of(type), declaring.Args ?? Array.Empty<TypeNode>())).ToArray();
         if (isStatic) return new BirCallStatic { OwnerType = declaring, Method = reference.Name,
-            MemberRef = BirMemberReference.FromPhysical(reference), DotktDeclarationIdentityBound = true, Sig = signature,
+            MemberRef = BirMemberReference.FromPhysical(reference), KoltDeclarationIdentityBound = true, Sig = signature,
             Args = new[] { handler }, Virtual = plan.Virtual,
             Ret = new TypeNode.Fqn("void"), Sty = new TypeNode.Fqn("void"), MemberVisibility = plan.Visibility };
         return new BirCallInstance { OwnerType = declaring, Method = reference.Name,
-            MemberRef = BirMemberReference.FromPhysical(reference), DotktDeclarationIdentityBound = true, Sig = signature,
+            MemberRef = BirMemberReference.FromPhysical(reference), KoltDeclarationIdentityBound = true, Sig = signature,
             Recv = OptionalField<IBirExpression>.Of(receiver), Args = new[] { handler },
             Virtual = plan.Virtual, Ret = new TypeNode.Fqn("void"), Sty = new TypeNode.Fqn("void"), MemberVisibility = plan.Visibility };
     }

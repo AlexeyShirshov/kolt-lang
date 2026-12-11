@@ -5,7 +5,7 @@ C#, F#, and reflection consumers bind through that row. A separate backing field
 is implementation storage rather than the public property. For a normal backed property, bir2cir
 chooses the compiler-generated `<Name>k__BackingField` name; a distinct name avoids collisions
 in reflection-driven libraries. The accessor names need not follow the C# `get_Name` and
-`set_Name` spelling. See [the property contract](dotkt-semantics.md#5h-an-auto-propertys-backing-field-is-a-compiler-generated-namek__backingfield-228).
+`set_Name` spelling. See [the property contract](kolt-semantics.md#5h-an-auto-propertys-backing-field-is-a-compiler-generated-namek__backingfield-228).
 
 ## Fields and initialization
 
@@ -25,7 +25,7 @@ in reflection-driven libraries. The accessor names need not follow the C# `get_N
 
 ## Ownership and checks
 
-`kotc` carries the selected Kotlin property and backing-field facts in BIR.
+`koltc` carries the selected Kotlin property and backing-field facts in BIR.
 `bir2cir` resolves storage, accessor and owner identities and chooses the physical CLR shape.
 `ilemit` encodes the resolved fields, methods and property associations from CIR.
 

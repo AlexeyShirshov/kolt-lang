@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class SuspendColdLowering
 {
@@ -229,7 +229,7 @@ static partial class SuspendColdLowering
                         }
                         else
                         {
-                            descriptor.Member = (descriptor.Member.OrDefault() ?? _name) + "$dotkt_suspend";
+                            descriptor.Member = (descriptor.Member.OrDefault() ?? _name) + "$kolt_suspend";
                             descriptor.Params = descriptor.Params.OrEmpty().Append(ContAny()).ToArray();
                             descriptor.Ret = AnyTn;
                         }
@@ -245,11 +245,11 @@ static partial class SuspendColdLowering
                     else if (descriptor.Ret.HasValue)
                     {
                         var result = descriptor.Ret.Value;
-                        descriptor.Ret = IsUnitTn(result) && !descriptor.DotktValueReturn.OrDefault()
+                        descriptor.Ret = IsUnitTn(result) && !descriptor.KoltValueReturn.OrDefault()
                             ? new TypeNode.Fqn(_taskBcl)
                             : new TypeNode.Fqn(_taskBcl, new[] { BirTypeLowering.AsReadonlyResultSlot(result) });
                     }
-                    descriptor.DotktValueReturn = default;
+                    descriptor.KoltValueReturn = default;
                 }
                 return descriptors;
 

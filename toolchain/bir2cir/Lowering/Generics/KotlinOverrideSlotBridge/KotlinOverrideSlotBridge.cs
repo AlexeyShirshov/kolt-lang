@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using Def = SupertypeGraph.Def;
 
 // ERASURE PROPAGATES FROM THE OVERRIDDEN SLOT, NOT FROM SYNTAX (#86 D3).
@@ -44,7 +44,7 @@ using Def = SupertypeGraph.Def;
 // direction, and a difference under a constructed generic is not expressible at all.
 //
 // A BASE DECLARED IN A REFERENCED ASSEMBLY IS READ, NOT SKIPPED. The supertype graph of the current compilation
-// answers a same-module base; a base declared elsewhere — a referenced DotKt library, and the STDLIB, which is where
+// answers a same-module base; a base declared elsewhere — a referenced Kolt library, and the STDLIB, which is where
 // `kotlin.Comparable` lives — is answered by the same D1 carrier reader every other referenced-declaration
 // derivation uses (`ReferenceMetadataIndex.TryNullableGenericSlot`: the producing assembly's
 // `[KotlinNullableGeneric]` carrier where the erasure recorded one, its physical signature otherwise).

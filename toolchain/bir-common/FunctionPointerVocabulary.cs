@@ -1,7 +1,7 @@
 // Kotlin-visible, compile-time interop vocabulary. These names are not CLR TypeDefs.
 // Generic arguments carry every type dependency, so ordinary Kotlin substitution also
 // substitutes variables nested in a native signature. No serialized type-name template.
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public static class FunctionPointerVocabulary
 {

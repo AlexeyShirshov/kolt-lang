@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 static partial class MemberCallSubstitution
 {
@@ -33,8 +33,8 @@ static partial class MemberCallSubstitution
         node.VisitChildSlots(slot => slot.Replace(RewriteSource(slot.Value, refs, childContext, localIntrinsics)));
         // Declaration-wide capture already consumed value-spine provenance.
         // Only the chosen physical helper, not this transient marker, continues.
-        if (node is BirCast cast) cast.DotktProjectedCollection = default;
-        if (node is BirCallStatic call) call.DotktProjectedCollection = default;
+        if (node is BirCast cast) cast.KoltProjectedCollection = default;
+        if (node is BirCallStatic call) call.KoltProjectedCollection = default;
         return node switch {
             BirNew value => TransformNew(value, refs) as BirGraphValue ?? value,
             BirSpreadConcat value => (BirGraphValue)TransformSpread(value),

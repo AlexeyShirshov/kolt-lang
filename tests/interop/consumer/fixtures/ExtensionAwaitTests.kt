@@ -1,7 +1,7 @@
 import ExtensionAwaitable.Operation
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
-import dotkt.support.blockOn
+import kolt.support.blockOn
 import ExtensionAwaitable.await
 
 private suspend fun awaitExtensionOperation(value: Int, synchronous: Boolean): Int =

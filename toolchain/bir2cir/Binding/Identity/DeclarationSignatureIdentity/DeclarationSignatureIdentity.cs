@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Kotlin overloads can have identical CLR value signatures while
 // their nominal parameter types or generic parameter bounds remain distinct.
@@ -200,7 +200,7 @@ static partial class DeclarationSignatureIdentity
         // the same private type name. Every member of one collision family shares it.
         var digest = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
             MarkerOwner + "|" + meaning + ":" + arguments.Length)));
-        var name = "DotKt.Runtime.CompilerServices.$Signature$" + digest;
+        var name = "Kolt.Runtime.CompilerServices.$Signature$" + digest;
         if (!Markers.ContainsKey(name))
             Markers[name] = new BirClassDefinition {
                 Kind = "class", Name = name, Vis = "private", Generated = true,

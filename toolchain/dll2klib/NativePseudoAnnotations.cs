@@ -2,8 +2,8 @@ using System.Globalization;
 using System.Reflection;
 using System.Reflection.Metadata;
 using System.Runtime.InteropServices;
-using DotKt.Bir;
-using Kind = DotKt.Bir.NativePseudoAnnotation.Kind;
+using Kolt.Bir;
+using Kind = Kolt.Bir.NativePseudoAnnotation.Kind;
 
 internal sealed partial class AssemblyScanner
 {

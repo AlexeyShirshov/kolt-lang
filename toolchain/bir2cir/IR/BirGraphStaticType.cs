@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Source-surface policy over the shared owning node-local deriver. Only lexical
 // locals and the surface representation of arrays belong to this reader.

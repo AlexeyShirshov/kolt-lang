@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class PropertyReferenceFunctionLowering
 {
@@ -46,7 +46,7 @@ static partial class PropertyReferenceFunctionLowering
         {
             var plan = PlanAdapter(authoredIface, target);
             string name;
-            do name = $"dotkt${scope}$PropertyFunctionAdapter{nextAdapter++}";
+            do name = $"kolt${scope}$PropertyFunctionAdapter{nextAdapter++}";
             while (typeNames.Contains(name));
             typeNames.Add(name);
             var self = new TypeNode.Fqn(name);

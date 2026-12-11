@@ -4,22 +4,22 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <DotKtBir2CirPath Condition="'$(DotKtBir2CirPath)' == ''">$(MSBuildThisFileDirectory)../../../build/bir2cir-bin/bir2cir.dll</DotKtBir2CirPath>
-    <DotKtDll2KlibDirectory Condition="'$(DotKtDll2KlibDirectory)' == ''">$(MSBuildThisFileDirectory)../../../build/dll2klib-bin</DotKtDll2KlibDirectory>
+    <KoltBir2CirPath Condition="'$(KoltBir2CirPath)' == ''">$(MSBuildThisFileDirectory)../../../build/bir2cir-bin/bir2cir.dll</KoltBir2CirPath>
+    <KoltDll2KlibDirectory Condition="'$(KoltDll2KlibDirectory)' == ''">$(MSBuildThisFileDirectory)../../../build/dll2klib-bin</KoltDll2KlibDirectory>
   </PropertyGroup>
   <ItemGroup>
     <!-- Exercise the production codec, not another compiled or reimplemented test copy. -->
     <Reference Include="bir2cir">
-      <HintPath>$(DotKtBir2CirPath)</HintPath>
+      <HintPath>$(KoltBir2CirPath)</HintPath>
     </Reference>
     <Reference Include="dll2klib" Aliases="projection">
-      <HintPath>$(DotKtDll2KlibDirectory)/dll2klib.dll</HintPath>
+      <HintPath>$(KoltDll2KlibDirectory)/dll2klib.dll</HintPath>
     </Reference>
     <Reference Include="Google.Protobuf">
-      <HintPath>$(DotKtDll2KlibDirectory)/Google.Protobuf.dll</HintPath>
+      <HintPath>$(KoltDll2KlibDirectory)/Google.Protobuf.dll</HintPath>
     </Reference>
     <Reference Include="MessagePack">
-      <HintPath>$(DotKtDll2KlibDirectory)/MessagePack.dll</HintPath>
+      <HintPath>$(KoltDll2KlibDirectory)/MessagePack.dll</HintPath>
     </Reference>
   </ItemGroup>
 </Project>

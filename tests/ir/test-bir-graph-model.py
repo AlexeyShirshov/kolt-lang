@@ -43,12 +43,12 @@ class PhaseCompositionTests(unittest.TestCase):
         self.assertRegex(record("BirCallStatic"), r"MemberSignature = .*BirOwnershipRole.MemberDescriptor")
         self.assertRegex(record("BirFieldDeclaration"), r"KotlinType = .*BirOwnershipRole.FrozenFact")
         self.assertIn("child(BirOwnershipRole.SyntheticDeclaration, (BirGraphValue)SynthClass.Value)", record("BirNewSam"))
-        original = self.definitions["birCallStatic"]["properties"]["sig"]["x-dotkt-ownership-role"]
-        self.definitions["birCallStatic"]["properties"]["sig"]["x-dotkt-ownership-role"] = "UnknownOwnershipRole"
+        original = self.definitions["birCallStatic"]["properties"]["sig"]["x-kolt-ownership-role"]
+        self.definitions["birCallStatic"]["properties"]["sig"]["x-kolt-ownership-role"] = "UnknownOwnershipRole"
         with self.assertRaisesRegex(ValueError, "Unknown ownership traversal role"):
             outputs(ROOT, self.definitions)
-        self.definitions["birCallStatic"]["properties"]["sig"]["x-dotkt-ownership-role"] = original
-        self.definitions["birCallStatic"]["properties"]["sig"]["x-dotkt-frame-role"] = "UnknownFrameRole"
+        self.definitions["birCallStatic"]["properties"]["sig"]["x-kolt-ownership-role"] = original
+        self.definitions["birCallStatic"]["properties"]["sig"]["x-kolt-frame-role"] = "UnknownFrameRole"
         with self.assertRaisesRegex(ValueError, "Unknown generic-frame role"):
             outputs(ROOT, self.definitions)
 
@@ -74,19 +74,19 @@ class PhaseCompositionTests(unittest.TestCase):
         self.assertIn('CurrentTransportFact = Field<int>(fields, "currentTransportFact"', frontier)
 
     def test_consumed_node_fact_requires_a_type(self):
-        self.definitions["cirNewClrNode"]["x-dotkt-model"]["sourceConsumed"].append("untypedCurrentFact")
+        self.definitions["cirNewClrNode"]["x-kolt-model"]["sourceConsumed"].append("untypedCurrentFact")
         with self.assertRaisesRegex(ValueError, "Untyped consumed phase fields"):
             outputs(ROOT, self.definitions)
 
     def test_instance_to_static_move_requires_explicit_field_consumption(self):
-        fields = self.definitions["birCallInstance"]["x-dotkt-model"]["loweringProperties"]
+        fields = self.definitions["birCallInstance"]["x-kolt-model"]["loweringProperties"]
         fields["unclassifiedInstanceFact"] = {"type": "boolean"}
         with self.assertRaisesRegex(ValueError,
                 "Unclassified instance/static call field omission: unclassifiedInstanceFact"):
             outputs(ROOT, self.definitions)
 
         # A field present on both owning records is moved, not implicitly lost.
-        self.definitions["birCallStatic"]["x-dotkt-model"]["loweringProperties"][
+        self.definitions["birCallStatic"]["x-kolt-model"]["loweringProperties"][
             "unclassifiedInstanceFact"] = {"type": "boolean"}
         model = next(content for path, content in outputs(ROOT, self.definitions).items()
                      if path.name == "BirGraph.Model.Generated.cs")
@@ -107,14 +107,14 @@ class PhaseCompositionTests(unittest.TestCase):
             outputs(ROOT, self.definitions)
 
     def test_final_projection_requires_explicit_consumption_of_lowering_facts(self):
-        self.definitions["birCallInstance"]["x-dotkt-model"]["loweringProperties"]["currentPhaseFact"] = {"type": "integer"}
+        self.definitions["birCallInstance"]["x-kolt-model"]["loweringProperties"]["currentPhaseFact"] = {"type": "integer"}
 
         def projection():
             return "\n".join(cir_projection_outputs(ROOT, self.definitions, generator.model_type,
                 generator.non_null_field, generator.allows_null).values())
 
         self.assertIn("value.CurrentPhaseFact.IsPresent", projection())
-        self.definitions["cirCallInstanceNode"]["x-dotkt-model"]["sourceConsumed"].append("currentPhaseFact")
+        self.definitions["cirCallInstanceNode"]["x-kolt-model"]["sourceConsumed"].append("currentPhaseFact")
         self.assertNotIn("value.CurrentPhaseFact.IsPresent", projection())
         self.definitions["cirFile"]["properties"]["currentPhysicalFact"] = {"type": "integer"}
         self.definitions["birFileDeclaration"]["properties"]["currentPhysicalFact"] = {"type": "integer"}

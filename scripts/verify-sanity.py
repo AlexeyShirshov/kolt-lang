@@ -218,7 +218,7 @@ class Sanity:
         # meaning refs
         def reff(o, _dl=dl, _f=f):
             k = o.get("k")
-            # 6. SUSPENSION LOWERED — kotc's frontend `suspendCall` fact is consumed by bir2cir's cold lowering,
+            # 6. SUSPENSION LOWERED — koltc's frontend `suspendCall` fact is consumed by bir2cir's cold lowering,
             # which rebuilds the call out of fresh untagged nodes. A survivor means a suspension escaped it and
             # ilemit will emit an ordinary invocation with no resume point.
             if isinstance(k, str) and o.get("suspendCall") is True:

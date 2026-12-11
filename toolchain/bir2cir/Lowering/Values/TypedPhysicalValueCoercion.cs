@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using static PhysicalValueCoercion;
 
 // Final physical value edges over owning occurrences. Earlier DOM owners still
@@ -985,7 +985,7 @@ static partial class TypedPhysicalValueCoercion
     {
         if (member?.DeclaringType.OrDefault() is not TypeNode.Fqn owner || index.References is not { } refs) return false;
         var type = refs.ResolveRefTypeIn(owner.Name, member.Assembly.OrDefault());
-        return type != null && !ReferenceMetadataReader.IsDotKtEmittedAssembly(type.Assembly);
+        return type != null && !ReferenceMetadataReader.IsKoltEmittedAssembly(type.Assembly);
     }
 
     static bool ProjectedArrayOperand(TypeNode type) =>
@@ -1773,8 +1773,8 @@ static partial class TypedPhysicalValueCoercion
     internal static void SelfTest()
     {
         SelfTestCollectionCopy();
-        var pointerMetadata = new ReferenceDotKtMetadata();
-        pointerMetadata.DotKtOwners.Add("kotlin.collections.Collection");
+        var pointerMetadata = new ReferenceKoltMetadata();
+        pointerMetadata.KoltOwners.Add("kotlin.collections.Collection");
         var pointerIndex = new Index(Array.Empty<BirFileDeclaration>(), () => null) {
             References = ReferenceMetadataIndex.DefaultDemandTestIndex(pointerMetadata),
         };

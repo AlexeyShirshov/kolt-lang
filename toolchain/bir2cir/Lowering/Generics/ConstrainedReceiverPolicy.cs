@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Each phase supplies its own constraint frame; only decisions about its scalar entries are shared.
 static class ConstrainedReceiverPolicy

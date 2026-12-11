@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 sealed partial class ValueRepresentationLowering
 {
@@ -8,7 +8,7 @@ sealed partial class ValueRepresentationLowering
     internal IBirExpression ComponentPredicate(TypeNode type, IBirExpression actualType) =>
         ComponentClassifier(type) is { } target
             ? HelperValueOwned(target, new[] { actualType },
-                new TypeNode[] { new TypeNode.Fqn("DotKt.Runtime.CompilerServices.StarProjectionType") },
+                new TypeNode[] { new TypeNode.Fqn("Kolt.Runtime.CompilerServices.StarProjectionType") },
                 new TypeNode.Fqn("kotlin.Boolean"))
             : null;
 }

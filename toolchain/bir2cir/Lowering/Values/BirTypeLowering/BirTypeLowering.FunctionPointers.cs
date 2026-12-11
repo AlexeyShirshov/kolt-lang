@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 
 static partial class BirTypeLowering
 {
@@ -56,7 +56,7 @@ static partial class BirTypeLowering
             // Unit comes from the compiler's frontend stdlib, not dll2klib's
             // external-class annotation, so this intrinsic owns its scope.
             if (native is TypeNode.Fqn { Name: "kotlin.Unit", Args: null, DeclarationAssembly: null } unit)
-                native = unit with { Assembly = DotKt.Toolchain.ManagedReferenceCatalog.StdlibAssemblyName(context.RefBuild && !force) };
+                native = unit with { Assembly = Kolt.Toolchain.ManagedReferenceCatalog.StdlibAssemblyName(context.RefBuild && !force) };
             return true;
         }
         if (FunctionPointerVocabulary.ArrayRanks.TryGetValue(type.Name, out var rank))

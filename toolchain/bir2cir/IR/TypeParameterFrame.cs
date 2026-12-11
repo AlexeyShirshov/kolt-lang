@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // The CLR generic frame of a nested TypeDef is the captured enclosing prefix followed by the declaration's own
 // parameters. TypeOwnershipLowering separates those two representation facts so dll2klib can recover Kotlin's own

@@ -1,0 +1,27 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)../buildShared/Kolt.Toolchain.public.props" />
+  <!-- The compiler toolchain binaries, at package-internal paths (no repo dependency). The compiler is JVM-based,
+       so the launcher needs a Java runtime via KoltJavaHome, inherited JAVA_HOME, or PATH. -->
+  <PropertyGroup>
+    <!-- The Gradle `application` plugin installDist ships BOTH launchers side by side under koltc/bin/: the
+         extension-less UNIX shell script `koltc` and the Windows batch `koltc.bat`. Select by OS so cmd.exe never
+         has to lean on PATHEXT resolving a pathed extension-less command (fragile/shell-dependent — #135). $(OS) is
+         'Windows_NT' on Windows and 'Unix'/'OSX' elsewhere; the extension-less script is the non-Windows fallback. -->
+    <KoltCompiler Condition="'$(KoltCompiler)' == '' and '$(OS)' == 'Windows_NT'">$(KoltToolchainDir)koltc/bin/koltc.bat</KoltCompiler>
+    <KoltCompiler Condition="'$(KoltCompiler)' == ''">$(KoltToolchainDir)koltc/bin/koltc</KoltCompiler>
+    <!-- The launcher is stable across compiler rebuilds; the jar timestamp is the actual frontend tool fingerprint. -->
+    <KoltCompilerFingerprint Condition="'$(KoltCompilerFingerprint)' == ''">$(KoltToolchainDir)koltc/lib/koltc.jar</KoltCompilerFingerprint>
+    <KoltBir2Cir Condition="'$(KoltBir2Cir)' == ''">$(KoltToolchainDir)bir2cir/bir2cir.dll</KoltBir2Cir>
+    <KoltIlEmit Condition="'$(KoltIlEmit)' == ''">$(KoltToolchainDir)ilemit/ilemit.dll</KoltIlEmit>
+    <KoltBuildTasks Condition="'$(KoltBuildTasks)' == ''">$(KoltToolchainDir)msbuild/Kolt.Build.dll</KoltBuildTasks>
+    <LanguageTargets Condition="'$(LanguageTargets)' == ''">$(MSBuildThisFileDirectory)../buildShared/Kolt.Language.targets</LanguageTargets>
+    <KoltDll2Klib Condition="'$(KoltDll2Klib)' == ''">$(KoltToolchainDir)dll2klib/dll2klib.dll</KoltDll2Klib>
+    <!-- Worker-process concurrency for reference DLL -> KLIB projection. 0 means one worker per stale reference. -->
+    <KoltDll2KlibJobs Condition="'$(KoltDll2KlibJobs)' == ''">$([System.Environment]::ProcessorCount)</KoltDll2KlibJobs>
+    <!-- The @Clr-metadata REFERENCE stdlib (Kolt.Private.Stdlib.dll): COMPILE-TIME ONLY — bir2cir reads its
+         @ClrTypeAlias/@ClrIntrinsic labels to lower kotlin.* (never loaded at runtime, fully substituted away at
+         app-emit), so it ships WITH the compiler here. Kolt.Sdk's Sdk.props turns this into a non-copy <Reference>;
+         the RUNTIME stdlib (Kolt.Stdlib.dll) comes from the separate Kolt.Stdlib package instead. -->
+    <KoltStdlibRefAsm Condition="'$(KoltStdlibRefAsm)' == ''">$(KoltToolchainDir)stdlib/Kolt.Private.Stdlib.dll</KoltStdlibRefAsm>
+  </PropertyGroup>
+</Project>

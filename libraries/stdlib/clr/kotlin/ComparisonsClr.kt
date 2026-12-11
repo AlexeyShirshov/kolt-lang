@@ -4,11 +4,11 @@
 
 package kotlin.comparisons
 
-import DotKt.Runtime.CompilerServices.StarProjectionInvocationException
-import DotKt.Runtime.CompilerServices.StarProjectionType
-import DotKt.Runtime.CompilerServices.starProjectionHasView
-import DotKt.Runtime.CompilerServices.starProjectionRuntimeType
-import DotKt.Runtime.CompilerServices.starProjectionTypeAcceptsNull
+import Kolt.Runtime.CompilerServices.StarProjectionInvocationException
+import Kolt.Runtime.CompilerServices.StarProjectionType
+import Kolt.Runtime.CompilerServices.starProjectionHasView
+import Kolt.Runtime.CompilerServices.starProjectionRuntimeType
+import Kolt.Runtime.CompilerServices.starProjectionTypeAcceptsNull
 
 @kotlin.clr.ClrTypeAlias("System.IComparable")
 internal interface ClrRawComparable {

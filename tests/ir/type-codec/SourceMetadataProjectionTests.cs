@@ -2,9 +2,9 @@ extern alias projection;
 using System.Reflection;
 using System.Text;
 using Google.Protobuf;
-using P = projection::DotKt.Bir;
-using KType = projection::DotKt.Klib.Metadata.Type;
-using KValue = projection::DotKt.Klib.Metadata.Annotation.Types.Argument.Types.Value;
+using P = projection::Kolt.Bir;
+using KType = projection::Kolt.Klib.Metadata.Type;
+using KValue = projection::Kolt.Klib.Metadata.Annotation.Types.Argument.Types.Value;
 
 internal static class SourceMetadataProjectionTests
 {
@@ -26,14 +26,14 @@ internal static class SourceMetadataProjectionTests
         var names = Activator.CreateInstance(namesType, true)!;
         var value = SourceProjection.GetMethod("Value", BindingFlags.Static | BindingFlags.NonPublic)!;
         var projected = (KValue)value.Invoke(null, [source.Annotations.Single().Arguments.Single().Value, names])!;
-        var table = (projection::DotKt.Klib.Metadata.StringTable)namesType.GetProperty("Strings")!.GetValue(names)!;
-        var fragment = new projection::DotKt.Klib.Metadata.PackageFragment { Strings = table };
+        var table = (projection::Kolt.Klib.Metadata.StringTable)namesType.GetProperty("Strings")!.GetValue(names)!;
+        var fragment = new projection::Kolt.Klib.Metadata.PackageFragment { Strings = table };
         var fragmentType = tool.GetType("Fragment", true)!;
         var fragments = Array.CreateInstance(fragmentType, 1);
         fragments.SetValue(Activator.CreateInstance(fragmentType, ["sample", fragment]), 0);
         var encode = tool.GetType("KlibStringTables", true)!.GetMethod("EncodeIfNeeded", BindingFlags.Static | BindingFlags.NonPublic)!;
         if (!(bool)encode.Invoke(null, [fragments])!) throw new Exception("UTF-16 table codec was not selected");
-        var saved = projection::DotKt.Klib.Metadata.PackageFragment.Parser.ParseFrom(fragment.ToByteArray());
+        var saved = projection::Kolt.Klib.Metadata.PackageFragment.Parser.ParseFrom(fragment.ToByteArray());
         var units = Convert.FromBase64String(saved.Strings.String[projected.StringValue]);
         var actual = new string(Enumerable.Range(0, units.Length / 2)
             .Select(index => (char)(units[index * 2] | units[index * 2 + 1] << 8)).ToArray());

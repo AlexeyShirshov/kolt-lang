@@ -1,5 +1,5 @@
 using System.Reflection;
-using DotKt.Bir;
+using Kolt.Bir;
 using static ReferenceMetadataReader;
 
 sealed partial class ReferenceMetadataIndex

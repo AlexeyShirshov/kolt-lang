@@ -1,7 +1,7 @@
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ForeignStarProjectionBinding
 {
@@ -455,10 +455,10 @@ static partial class ForeignStarProjectionBinding
             ProducerRelative = reference ? null : true,
         },
         TypeNode.Fqn f when reference && f.Args == null => f.Name switch {
-            "System.Type" => new TypeNode.Fqn("DotKt.Runtime.CompilerServices.StarProjectionType"),
-            "System.Reflection.MethodInfo" => new TypeNode.Fqn("DotKt.Runtime.CompilerServices.StarProjectionMethod"),
-            "System.Reflection.FieldInfo" => new TypeNode.Fqn("DotKt.Runtime.CompilerServices.StarProjectionField"),
-            "System.Reflection.ConstructorInfo" => new TypeNode.Fqn("DotKt.Runtime.CompilerServices.StarProjectionConstructor"),
+            "System.Type" => new TypeNode.Fqn("Kolt.Runtime.CompilerServices.StarProjectionType"),
+            "System.Reflection.MethodInfo" => new TypeNode.Fqn("Kolt.Runtime.CompilerServices.StarProjectionMethod"),
+            "System.Reflection.FieldInfo" => new TypeNode.Fqn("Kolt.Runtime.CompilerServices.StarProjectionField"),
+            "System.Reflection.ConstructorInfo" => new TypeNode.Fqn("Kolt.Runtime.CompilerServices.StarProjectionConstructor"),
             "System.Int32" or "int" => Int,
             "System.Boolean" or "bool" => Bool,
             "System.Object" or "object" => Any,

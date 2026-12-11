@@ -1,5 +1,5 @@
 using System.Reflection;
-using DotKt.Bir;
+using Kolt.Bir;
 
 static partial class NetInteropBinding
 {
@@ -37,13 +37,13 @@ static partial class NetInteropBinding
         Type emitted = selected ?? (reflectedOwner.KotlinAssembly != null ? refs.ResolveSelectedType(reflectedOwner) : null);
         if (emitted == null && native == null && companionStatic != null)
             emitted = refs.ResolveRefType(reflectedOwner);
-        else if (emitted == null && native == null && refs.HasDotKtOwner(bare))
+        else if (emitted == null && native == null && refs.HasKoltOwner(bare))
             emitted = refs.ResolveRefType(reflectedOwner);
         if (companionCall && companionStatic == null && method != null
             && ReferenceMetadataIndex.KotlinRichEnumStaticApi(emitted ?? native, method, declarationArgs.Count) is { } enumMethod)
             return new(ownerType, enumMethod.DeclaringType, enumMethod.Name, true, NativeCallKind.Method, EnumApi: enumMethod);
         if (companionCall && companionStatic == null)
-            throw new InvalidOperationException($"DotKt companion call owner '{bare}' has no trusted companion carrier");
+            throw new InvalidOperationException($"Kolt companion call owner '{bare}' has no trusted companion carrier");
         if (companionStatic == false) return null;
         if (companionStatic != null)
         {
@@ -63,11 +63,11 @@ static partial class NetInteropBinding
             // operand of an already selected static CLR declaration.
             var exactStatic = companionStatic ?? staticCall;
             var exactKind = visibility is "private" or "protected" or "internal" ? NativeCallKind.Restricted
-                : !exactStatic && !DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyIsInstance(nativeMethodKey)
+                : !exactStatic && !Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyIsInstance(nativeMethodKey)
                     ? NativeCallKind.ReceiverAsArgument
                 : generic ? NativeCallKind.Generic : NativeCallKind.Method;
             return new(exactStatic ? CloseStaticOwner(ownerType, native) : ownerType, native,
-                DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyName(nativeMethodKey), exactStatic, exactKind,
+                Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyName(nativeMethodKey), exactStatic, exactKind,
                 ClearProperty: property != null);
         }
         if (!staticCall && method == "invoke" && refs.IsClrDelegate(owner)) method = "Invoke";
@@ -106,7 +106,7 @@ static partial class NetInteropBinding
     {
         if (owner is not TypeNode.Fqn named) throw new InvalidOperationException("companion event has no owner");
         if (!refs.TryCompanionIsStatic(named, out var isStatic))
-            throw new InvalidOperationException($"DotKt companion event owner '{named.Name}' has no trusted companion carrier");
+            throw new InvalidOperationException($"Kolt companion event owner '{named.Name}' has no trusted companion carrier");
         return isStatic;
     }
 

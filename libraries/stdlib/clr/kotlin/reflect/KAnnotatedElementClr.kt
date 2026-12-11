@@ -4,13 +4,13 @@ package kotlin.reflect
 
 @kotlin.clr.ClrTypeAlias("System.Object")
 @kotlin.clr.ClrValueRepresentation(
-    "DotKt.Runtime.CompilerServices.ReflectionRuntimeKt.annotatedElementMatches",
-    "DotKt.Runtime.CompilerServices.ReflectionRuntimeKt.annotatedElementClassifier",
-    "DotKt.Runtime.CompilerServices.ReflectionRuntimeKt.annotatedElementComponentMatches",
-    "DotKt.Runtime.CompilerServices.KAnnotatedElementSlots",
+    "Kolt.Runtime.CompilerServices.ReflectionRuntimeKt.annotatedElementMatches",
+    "Kolt.Runtime.CompilerServices.ReflectionRuntimeKt.annotatedElementClassifier",
+    "Kolt.Runtime.CompilerServices.ReflectionRuntimeKt.annotatedElementComponentMatches",
+    "Kolt.Runtime.CompilerServices.KAnnotatedElementSlots",
     "",
 )
 public interface KAnnotatedElement {
-    @kotlin.clr.ClrValueMember("DotKt.Runtime.CompilerServices.ReflectionRuntimeKt.annotatedElementAnnotations", "DotKt.Runtime.CompilerServices.KAnnotatedElementSlots.dotktAnnotations")
+    @kotlin.clr.ClrValueMember("Kolt.Runtime.CompilerServices.ReflectionRuntimeKt.annotatedElementAnnotations", "Kolt.Runtime.CompilerServices.KAnnotatedElementSlots.koltAnnotations")
     public val annotations: List<Annotation>
 }

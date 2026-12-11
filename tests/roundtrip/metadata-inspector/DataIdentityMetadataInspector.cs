@@ -1,8 +1,8 @@
 using System.IO.Compression;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
 
 static class DataIdentityMetadataInspector
 {

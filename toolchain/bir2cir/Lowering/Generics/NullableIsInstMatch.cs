@@ -1,12 +1,12 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // NULLABLE IS-TEST (`x is T?`) — null IS a member of a nullable type.
 //
 // Kotlin's `is` against a NULLABLE type operand accepts null: `null is String?`, `null is Int?` and `null is Any?`
 // are all `true`, and the frontend RELIES on it — the `else` branch of `when { x is CharSequence? -> … }` carries a
 // smart-cast to a NON-null `x`, so a call resolved there is the `kotlin.Any` MEMBER `toString()`/`hashCode()`, not the
-// null-safe `Any?.toString()` extension. kotc emits the faithful `isInst` with the type operand's `?` intact, but the
+// null-safe `Any?.toString()` extension. koltc emits the faithful `isInst` with the type operand's `?` intact, but the
 // CLR has no `isinst` that matches null (a null reference is an instance of nothing), so lowering the type alone
 // silently drops the `?` and the test goes FALSE for null. The frontend's smart-cast then dereferences a null (the
 // stdlib's `appendElement` -> `element.toString()` -> `callvirt Object::ToString()` NREs on a null join element).
@@ -17,7 +17,7 @@ using DotKt.Bir.Lowering;
 // evaluation shape), and a NON-nullable type operand is untouched.
 //
 // Runs in BIR-space BEFORE BirTypeLowering, which is where the Nullable wrapper on the type operand is erased
-// (every CLR reference is nullable, so the lowered type cannot carry the signal). `!is T?` needs nothing extra: kotc
+// (every CLR reference is nullable, so the lowered type cannot carry the signal). `!is T?` needs nothing extra: koltc
 // emits it as `unaryOp !` over this same `isInst`.
 // Run after inline expansion so spliced bodies' nullable tests are marked too.
 static partial class NullableIsInstMatch

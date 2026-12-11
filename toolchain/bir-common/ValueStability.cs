@@ -5,13 +5,13 @@
 // so they are deliberately kept apart, each named after the question it answers rather than after a shared
 // notion of "pure". What each question owns is its DEFINITION, not a single call site: one asker may need two
 // of them (CallEvalLowering asks Q2 and Q5), and Q1 has one definition realized twice, once per layer, because
-// kotc sees Kotlin IR and bir2cir sees only BIR kinds. What must never happen is the same question answered by
+// koltc sees Kotlin IR and bir2cir sees only BIR kinds. What must never happen is the same question answered by
 // two independent classifiers that can drift. Where each question lives:
 //
 //   Q1  RE-READABLE   — may this value be READ more than once, with other evaluation in between?
-//                       kotc `isStableValue` over Kotlin IR, recorded on every binding kotc emits (`stable`,
+//                       koltc `isStableValue` over Kotlin IR, recorded on every binding koltc emits (`stable`,
 //                       docs/bir-cir-spec.md §2.7); `IsReReadable` below for the bindings bir2cir itself fills.
-//   Q1ᴬ  stable ADDRESS — is the LOCATION, rather than the value, stable? kotc `isStableLocation`; IR-only.
+//   Q1ᴬ  stable ADDRESS — is the LOCATION, rather than the value, stable? koltc `isStableLocation`; IR-only.
 //   Q2  DROPPABLE     — is EVALUATING it unobservable, so a value nothing will read may be skipped?
 //                       `IsDroppable` below. Asked wherever a lowering is about to make a value UNREAD — by
 //                       CallEvalLowering of a plan binding with no reader, and by KClassMemberBinding of the
@@ -48,10 +48,10 @@
 // Q1 AND Q2 LIVE HERE. Both are pure facts about the shared node vocabulary, with no reference-metadata or
 // lowering context, so they sit in bir-common beside TypeNode/FieldLegality.
 //
-// Q1's home is kotc: it judges `stable` ONCE per binding it emits, from the Kotlin expression, and records the
+// Q1's home is koltc: it judges `stable` ONCE per binding it emits, from the Kotlin expression, and records the
 // answer on the binding — bir2cir consumes that answer and never re-derives it. `IsReReadable` covers the cases
-// bir2cir owns, where kotc had nothing to judge because bir2cir supplied the expression itself or synthesized the
-// read: a cross-module default materialized from a `KotlinDefaultAttribute` carrier (DefaultArgSplice — kotc
+// bir2cir owns, where koltc had nothing to judge because bir2cir supplied the expression itself or synthesized the
+// read: a cross-module default materialized from a `KotlinDefaultAttribute` carrier (DefaultArgSplice — koltc
 // reserved the binding with a placeholder and could not know what would fill it), and the operands a lowering
 // re-renders into more than one slot of the shape it builds (RangeMembershipLowering's bounds and membership
 // subject, StringCharSequenceBridge's nullable adapter wrap). Deliberately conservative — answering "no" costs
@@ -60,7 +60,7 @@
 #nullable enable
 using System.Text.Json.Nodes;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public static class ValueStability
 {
@@ -71,11 +71,11 @@ public static class ValueStability
     /// two reads).
     /// </summary>
     /// <remarks>
-    /// COARSER THAN kotc's answer, on purpose. kotc asks this over Kotlin IR, where it can see that a local is a
+    /// COARSER THAN koltc's answer, on purpose. koltc asks this over Kotlin IR, where it can see that a local is a
     /// `val` and not a captured ref-cell, and so accepts an immutable local/parameter read. BIR has one `local`
     /// kind for both `val` and `var`, so bir2cir cannot make that distinction and refuses the whole kind. The two
-    /// are not in competition: kotc's IR-precise answer is recorded on the binding and consumed as-is, and this
-    /// one is only reached where kotc had nothing to judge yet.
+    /// are not in competition: koltc's IR-precise answer is recorded on the binding and consumed as-is, and this
+    /// one is only reached where koltc had nothing to judge yet.
     /// </remarks>
     public static bool IsReReadable(JsonNode? n)
     {
@@ -97,7 +97,7 @@ public static class ValueStability
     /// local or binding read, a filled default, a class token.
     /// </summary>
     /// <remarks>
-    /// NARROW ON PURPOSE, and narrower than "looks like a pure load" (docs/dotkt-semantics.md §7a). A FIELD read
+    /// NARROW ON PURPOSE, and narrower than "looks like a pure load" (docs/kolt-semantics.md §7a). A FIELD read
     /// dereferences, so it throws on a null receiver — and a null receiver is reachable, a platform type carrying no
     /// null assertion (§9a). A STATIC FIELD read, and an ENUM VALUE read with it, runs the declaring type's
     /// initializer — which on this backend is where a Kotlin top-level property initializer and an `object`'s body

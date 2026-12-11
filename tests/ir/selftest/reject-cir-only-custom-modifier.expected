@@ -1,1 +1,1 @@
-type 'mod' is a CIR-only ECMA signature carrier and must not appear in kotc BIR
+type 'mod' is a CIR-only ECMA signature carrier and must not appear in koltc BIR

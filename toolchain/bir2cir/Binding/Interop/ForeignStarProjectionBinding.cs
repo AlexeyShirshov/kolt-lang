@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
-// A foreign CLR G<X> cannot implement a DotKt-synthesized existential after its assembly has already been emitted,
+// A foreign CLR G<X> cannot implement a Kolt-synthesized existential after its assembly has already been emitted,
 // and G<object> is a different reified invariant type. Keep a foreign G<*> value in an object slot and route only the
 // operations that need its erased classifier through the stdlib runtime. bir2cir resolves every member to an exact
 // declaring generic definition + exact member identity (metadata token, with a structural declaration key for a
@@ -13,7 +13,7 @@ using DotKt.Bir.Lowering;
 // performs no overload selection from runtime argument values or Kotlin-semantic inference.
 static partial class ForeignStarProjectionBinding
 {
-    const string RuntimeOwner = "DotKt.Runtime.CompilerServices.StarProjectionRuntimeKt";
+    const string RuntimeOwner = "Kolt.Runtime.CompilerServices.StarProjectionRuntimeKt";
     const string DeclarationSignatureKey = "_foreignDeclarationSignature";
 
     internal static void DropDeclarationSignatures(BirFileDeclaration root)
@@ -37,7 +37,7 @@ static partial class ForeignStarProjectionBinding
     static readonly TypeNode String = new TypeNode.Fqn("kotlin.String");
     static readonly TypeNode Type = new TypeNode.Fqn("System.Type");
     static readonly TypeNode TypeN = new TypeNode.Nullable(Type);
-    const string InvocationOutcome = "DotKt.Runtime.CompilerServices.StarProjectionInvocationOutcome";
+    const string InvocationOutcome = "Kolt.Runtime.CompilerServices.StarProjectionInvocationOutcome";
     static HashSet<string> _reservedNames = new(StringComparer.Ordinal);
     static Dictionary<string, TypeNode.Fqn> _closedViewHints = new(StringComparer.Ordinal);
     static Dictionary<string, TypeNode> _dependentLocalTypes = new(StringComparer.Ordinal);
@@ -97,7 +97,7 @@ static partial class ForeignStarProjectionBinding
     static string FreshDelegateAdapterName()
     {
         string name;
-        do name = "dotkt$ForeignProjectionDelegateAdapter$" + _nextDelegateAdapter++;
+        do name = "kolt$ForeignProjectionDelegateAdapter$" + _nextDelegateAdapter++;
         while (!_reservedNames.Add(name));
         return name;
     }
@@ -354,7 +354,7 @@ static partial class ForeignStarProjectionBinding
 
     // Substitute only a DIRECT readable owner slot. If a projected slot occurs inside another reified construction,
     // replacing it recursively with object would manufacture the same invalid CLR fiction this lowering exists to
-    // avoid (`Holder<T>` -> `Holder<object>`, `T[]` -> `object[]`, ...). A trusted DotKt existential can retain that
+    // avoid (`Holder<T>` -> `Holder<object>`, `T[]` -> `object[]`, ...). A trusted Kolt existential can retain that
     // nested classifier; every other dependent construction crosses the reflection boundary as one opaque object.
     static TypeNode ProjectResult(TypeNode type, TypeNode[] ownerArgs, ReferenceMetadataIndex refs,
         IReadOnlyList<TypeNode> methodArgs = null)
@@ -482,7 +482,7 @@ static partial class ForeignStarProjectionBinding
     static string FreshTemp()
     {
         string candidate;
-        do candidate = "dotkt$foreignStar$value$" + _nextTemp++;
+        do candidate = "kolt$foreignStar$value$" + _nextTemp++;
         while (!_reservedNames.Add(candidate));
         return candidate;
     }

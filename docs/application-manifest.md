@@ -3,7 +3,7 @@
 Use the standard SDK property to embed an application manifest:
 
 ```xml
-<Project Sdk="DotKt.Sdk">
+<Project Sdk="Kolt.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Exe</OutputType>
@@ -13,7 +13,7 @@ Use the standard SDK property to embed an application manifest:
 </Project>
 ```
 
-The path is project-relative (absolute paths and spaces also work). DotKt passes SDK-selected inputs
+The path is project-relative (absolute paths and spaces also work). Kolt passes SDK-selected inputs
 to Roslyn's public resource-generation API, including the resolved `Win32Manifest` bytes as `RT_MANIFEST`.
 No placeholder C# assembly is compiled. The final declarations and method bodies
 are emitted from CIR. The standard SDK apphost
@@ -35,7 +35,7 @@ With no selected manifest, executable projects (`Exe`/`WinExe`) receive the sele
 `asInvoker` manifest. Library projects do not receive a default application manifest. Set
 `<NoWin32Manifest>true</NoWin32Manifest>` to disable the default, for example when providing it in a later
 build step. Explicit manifest and resource options follow the underlying SDK/compiler's selection and
-conflict rules; DotKt does not overlay another manifest on that result. In particular, `asInvoker` is an
+conflict rules; Kolt does not overlay another manifest on that result. In particular, `asInvoker` is an
 execution-policy declaration, not an unconditional resource to add to every DLL.
 
 Native `VERSIONINFO` is also preserved, including SDK-selected file/product version and product/company
@@ -63,7 +63,7 @@ Switching or clearing native resource options refreshes the final PE without rec
 Direct `ilemit` callers have no implicit resources: the project driver supplies `--assembly-options <JSON>`
 when needed. Its values are physical build inputs, not Kotlin semantics or a previous application's metadata.
 The selected SDK's Roslyn owns VERSIONINFO, default manifests, icon conversion and RES parsing.
-DotKt adapts the SDK's parsed records to AsmResolver, which serializes the resource directory and
+Kolt adapts the SDK's parsed records to AsmResolver, which serializes the resource directory and
 its placement. .NET's `ManagedPEBuilder` writes the final Kotlin PE. There is no C# compilation
 output or temporary PE to replace it.
 

@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 static partial class MemberStrip
 {
@@ -37,7 +37,7 @@ static partial class MemberStrip
         var ifaceMethod = Method("dropInterface", "interface");
         var iface = new BirInterfaceDefinition { Name = "Interface", Kind = "interface", Methods = new[] { ifaceMethod } };
         var source = new BirFileDeclaration { FileClass = "Facade", Types = new IBirTypeDeclaration[] { siblingOwner, owner, iface } };
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         foreach (var (declaringOwner, stub) in new[] { ("Owner", prefix), ("Owner", captured), ("SiblingOwner", retiredSibling),
                 ("Owner", getter), ("Owner", obligation), ("Interface", ifaceMethod) })
             metadata.MemberBindings.Add(new MemberBinding(declaringOwner, stub.Name.Value, 0, "bound", false, true,

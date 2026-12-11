@@ -5,6 +5,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Suppression" HintPath="$(SuppressionProbeDir)/Suppression.dll" />
-    <Reference Include="DotKt.Stdlib" HintPath="$(SuppressionProbeDir)/DotKt.Stdlib.dll" />
+    <Reference Include="Kolt.Stdlib" HintPath="$(SuppressionProbeDir)/Kolt.Stdlib.dll" />
   </ItemGroup>
 </Project>

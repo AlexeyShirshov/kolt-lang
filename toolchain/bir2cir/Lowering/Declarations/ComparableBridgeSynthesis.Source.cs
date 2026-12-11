@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Kotlin Comparable<X> supplies only the generic CLR face. Erased consumers and Comparable<*> slots
 // also require System.IComparable, so non-reference builds add its CompareTo(Any) forwarding bridge

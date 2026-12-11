@@ -4,14 +4,14 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
 // Encoding of selected delegate members, including composite CLR TypeSpecs.
 sealed partial class Emitter
 {
     // The physical namespace of CIR-selected canonical delegate references.
-    const string CompilerServicesNs = "DotKt.Runtime.CompilerServices.";
+    const string CompilerServicesNs = "Kolt.Runtime.CompilerServices.";
 
     TypeBuilder _delegateInvokeAdapterTB;
 

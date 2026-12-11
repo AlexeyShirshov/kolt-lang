@@ -1,7 +1,7 @@
 #nullable enable
-using DotKt.Bir;
+using Kolt.Bir;
 
-namespace DotKt.Bir.Lowering;
+namespace Kolt.Bir.Lowering;
 
 // Unique per captured source binder row. A representation data structure
 // cannot derive an origin from a variable index, spelling or type equality.

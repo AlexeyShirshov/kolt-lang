@@ -13,7 +13,7 @@ static partial class ReifiedNullabilityWitnessLowering
     internal const string SemanticIndicesKey = "semanticReifiedIndices";
     internal const string WitnessIndicesKey = "nullableWitnessIndices";
     const string PendingWitnessesKey = "nullablePendingWitnesses";
-    const string Prefix = "dotkt$nullableWitness$";
+    const string Prefix = "kolt$nullableWitness$";
 
     // Early owning materialization and the late signature repair have the same
     // vector contract; neither may silently supply a missing Kotlin argument.

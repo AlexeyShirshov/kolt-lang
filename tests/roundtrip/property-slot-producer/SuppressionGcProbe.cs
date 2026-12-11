@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace DotKt.Tests.Suppression;
+namespace Kolt.Tests.Suppression;
 
 public static class SuppressionGcProbe
 {

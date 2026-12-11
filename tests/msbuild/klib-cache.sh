@@ -4,7 +4,7 @@ set -euo pipefail
 source "$(cd -- "$(dirname -- "$0")/../.." && pwd -P)/scripts/lib.sh"
 need_kotc
 need_fe_klib
-"$ROOT/gradlew" -q :kotc:test --tests kotc.pipeline.KlibZipCacheConfigurationTest
+"$ROOT/gradlew" -q :koltc:test --tests koltc.pipeline.KlibZipCacheConfigurationTest
 work="$(mktemp -d "$ROOT/build/klib-zip-cache.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 probe="$ROOT/tests/msbuild/klib-cache/Probe.kt"
@@ -38,7 +38,7 @@ for limit in -1 invalid; do
     fi
     if ! grep -Fiq 'cannot parse -Xklib-zip-file-accessor-cache-limit value:' "$work/bad-$limit.log" \
         || ! grep -Fq 'It must be an integer >= 0.' "$work/bad-$limit.log" \
-        || ! grep -Fq 'kotc finished: COMPILATION_ERROR' "$work/bad-$limit.log"; then
+        || ! grep -Fq 'koltc finished: COMPILATION_ERROR' "$work/bad-$limit.log"; then
         cat "$work/bad-$limit.log"
         echo "FAIL klib-zip-cache: expected upstream option diagnostic"
         exit 1

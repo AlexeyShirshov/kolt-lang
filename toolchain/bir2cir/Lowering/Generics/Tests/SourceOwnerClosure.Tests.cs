@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 static class SourceOwnerClosureTests
 {
@@ -15,9 +15,9 @@ static class SourceOwnerClosureTests
         TypeNode.Fqn Bound(TypeNode argument) => new("Owner", new[] { argument });
         BirCallInstance Call(IBirExpression receiver, TypeNode owner = null) => new() {
             OwnerType = owner ?? new TypeNode.Fqn("Owner"), Method = "read",
-            Recv = DotKt.Cir.OptionalField<IBirExpression>.Of(receiver), Args = Array.Empty<IBirExpression>(),
+            Recv = Kolt.Cir.OptionalField<IBirExpression>.Of(receiver), Args = Array.Empty<IBirExpression>(),
         };
-        BirReturn Return(IBirExpression value) => new() { Value = DotKt.Cir.OptionalField<IBirExpression>.Of(value) };
+        BirReturn Return(IBirExpression value) => new() { Value = Kolt.Cir.OptionalField<IBirExpression>.Of(value) };
         var captureCall = Call(new BirLocal { Name = "item" });
         var suspendedCall = Call(new BirLocal { Name = "item" });
         var lambda = new BirNewSuspendLambda {

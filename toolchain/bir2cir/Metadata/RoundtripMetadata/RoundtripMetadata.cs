@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
 // ROUNDTRIP-METADATA GENERATION (#71 S2). bir2cir GENERATES every Kotlin round-trip metadata attribute — as ordinary
 // CIR `attrs`/`retAttrs` entries {attr:fqn,args:[…]} + the embedded attribute-class DEFS — and ilemit only STAMPS them
@@ -19,7 +19,7 @@ using DotKt.Cir;
 // retNullableFlags/nullableFlags (DeclNullableFlags), retSuspendFnType/suspendFnType (BirTypeLowering's suspend-fn-type
 // erasure records the pre-erasure shape as this fact), readOnly, and the S1 `inlineBir` carrier string.
 //
-// The referenced DotKt.Runtime.CompilerServices.* carrier defs are emitted once per assembly in a synthetic CIR file.
+// The referenced Kolt.Runtime.CompilerServices.* carrier defs are emitted once per assembly in a synthetic CIR file.
 // The standard NullableAttribute/NullableContextAttribute types are target-BCL declarations and each
 // application is marked external; duplicating those TypeDefs in every output would create a second CLR authority.
 //
@@ -112,8 +112,8 @@ static partial class RoundtripMetadata
     // The embedded attribute-class defs, emitted ONCE as a dedicated synthetic CIR file. Each is `internal sealed :
     // System.Attribute` with the constructor signatures defined by the compiler-metadata carrier ABI. `final:true`
     // maps to TypeAttributes.Sealed; `generated:true` makes ilemit stamp the
-    // STANDARD [CompilerGenerated] trust marker. dll2klib accepts DotKt metadata only from carrier definitions bearing
-    // that marker in an explicitly marked DotKt assembly, so a C# lookalike with the same full name is inert. Ctor params carry
+    // STANDARD [CompilerGenerated] trust marker. dll2klib accepts Kolt metadata only from carrier definitions bearing
+    // that marker in an explicitly marked Kolt assembly, so a C# lookalike with the same full name is inert. Ctor params carry
     // NO name (a named ctor param would mint Param rows the embedded attrs never had); the empty body chains to
     // Attribute()'s protected ctor.
     // ---------------------------------------------------------------------------------------------------------------

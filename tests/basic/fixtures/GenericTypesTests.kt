@@ -23,7 +23,7 @@
 //
 // Top-level names are unique within this single battery assembly (one project = one namespace) and case-prefixed
 // (Gb/Gc/Gi/Gca/Glc/Gf/Og/Gfac/GenAtomic...) to avoid clashing with sibling batteries and stdlib names; the sole
-// exception is `annotation class ClrField`, which kotc recognizes by SHORT NAME to emit a raw field (so it must stay
+// exception is `annotation class ClrField`, which koltc recognizes by SHORT NAME to emit a raw field (so it must stay
 // literally `ClrField`).
 //
 // @file:OptIn — il-genextnew constructs kotlin.concurrent.atomics.AtomicReference (still an experimental API); the

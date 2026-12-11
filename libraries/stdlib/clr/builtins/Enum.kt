@@ -16,9 +16,9 @@ package kotlin
  */
 @kotlin.clr.ClrTypeAlias("System.Object")
 @kotlin.clr.ClrValueRepresentation(
-    "DotKt.Runtime.CompilerServices.EnumRuntimeKt.enumMatches",
-    "DotKt.Runtime.CompilerServices.EnumRuntimeKt.enumClassifier",
-    "DotKt.Runtime.CompilerServices.EnumRuntimeKt.enumComponentMatches",
+    "Kolt.Runtime.CompilerServices.EnumRuntimeKt.enumMatches",
+    "Kolt.Runtime.CompilerServices.EnumRuntimeKt.enumClassifier",
+    "Kolt.Runtime.CompilerServices.EnumRuntimeKt.enumComponentMatches",
     "",
     "",
 )
@@ -29,7 +29,7 @@ public actual abstract class Enum<E : Enum<E>> actual constructor(name: String, 
      * Returns the name of this enum constant, exactly as declared in its enum declaration.
      */
     @kotlin.internal.IntrinsicConstEvaluation
-    public actual final val name: String get() = DotKt.Runtime.CompilerServices.kotlinEnumName(this)
+    public actual final val name: String get() = Kolt.Runtime.CompilerServices.kotlinEnumName(this)
 
     /**
      * Returns the ordinal of this enumeration constant (its position in its enum declaration, where the initial constant
@@ -38,12 +38,12 @@ public actual abstract class Enum<E : Enum<E>> actual constructor(name: String, 
     public actual final val ordinal: Int get() = TODO("clr binding should be implemented")
 
     public actual override final fun compareTo(other: E): Int =
-        DotKt.Runtime.CompilerServices.kotlinEnumCompareTo(this, other)
+        Kolt.Runtime.CompilerServices.kotlinEnumCompareTo(this, other)
 
     public actual override final fun equals(other: Any?): Boolean =
-        DotKt.Runtime.CompilerServices.kotlinEnumEquals(this, other)
+        Kolt.Runtime.CompilerServices.kotlinEnumEquals(this, other)
 
-    public actual override final fun hashCode(): Int = DotKt.Runtime.CompilerServices.kotlinEnumHashCode(this)
+    public actual override final fun hashCode(): Int = Kolt.Runtime.CompilerServices.kotlinEnumHashCode(this)
 
-    public actual override fun toString(): String = DotKt.Runtime.CompilerServices.kotlinEnumName(this)
+    public actual override fun toString(): String = Kolt.Runtime.CompilerServices.kotlinEnumName(this)
 }

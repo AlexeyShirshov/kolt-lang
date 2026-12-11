@@ -1,12 +1,12 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Toolchain;
 
 sealed partial class ReferenceMetadataIndex
 {
     internal static ReferenceMetadataIndex SourceCaptureTestIndex()
     {
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         metadata.TypeParamDeclarations["external.Frame"] = new[] {
             new BirTypeParameter { Name = "O", Variance = "out" },
             new BirTypeParameter { Name = "NO", Variance = "out" },

@@ -1,8 +1,8 @@
 // Shared scalar suspend policy and the declaration-binding context-read leaf.
 // Owning named and lambda execution is implemented by SourceFunGen and its
 // compilation-scoped SuspendModuleContext; no DOM body engine lives here.
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 static partial class SuspendColdLowering
 {

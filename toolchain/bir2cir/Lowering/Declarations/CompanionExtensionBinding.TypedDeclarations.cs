@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CompanionExtensionBinding
 {
@@ -19,7 +19,7 @@ static partial class CompanionExtensionBinding
     }
 
     static BirTypeParameter[] PhysicalReceiverTypeParameters(BirTypeParameter[] source) => source.Select((parameter, index) => {
-        var copy = (BirTypeParameter)parameter.DeepClone(); copy.Name = "dotkt$receiver$" + index; copy.Variance = default; return copy;
+        var copy = (BirTypeParameter)parameter.DeepClone(); copy.Name = "kolt$receiver$" + index; copy.Variance = default; return copy;
     }).ToArray();
 
     static BirTypeParameter[] WrapperBlockTypeParameters(BirTypeParameter[] source, BirTypeParameter[] own)
@@ -27,7 +27,7 @@ static partial class CompanionExtensionBinding
         var names = own.Select(parameter => parameter.Name.Value).ToHashSet(StringComparer.Ordinal);
         return source.Select((parameter, index) => {
             var copy = (BirTypeParameter)parameter.DeepClone();
-            var name = "dotkt$receiver$" + index;
+            var name = "kolt$receiver$" + index;
             while (!names.Add(name)) name += "$";
             copy.Name = name; copy.Variance = default;
             if (copy.Constraints.HasValue) copy.Constraints = copy.Constraints.Value.Select(constraint => RemapWrapperType(constraint, 0)).ToArray();

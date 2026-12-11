@@ -1,6 +1,6 @@
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 sealed partial class ReferenceMetadataIndex
 {
@@ -16,18 +16,18 @@ sealed partial class ReferenceMetadataIndex
         return false;
     }
 
-    readonly Dictionary<string, ReferenceDotKtMetadata> _unscopedInnerFrameCatalogs = new(StringComparer.Ordinal);
+    readonly Dictionary<string, ReferenceKoltMetadata> _unscopedInnerFrameCatalogs = new(StringComparer.Ordinal);
 
-    internal ReferenceDotKtMetadata UnscopedInnerFrameCatalog(string name, NullableRepresentationFrame frame) =>
+    internal ReferenceKoltMetadata UnscopedInnerFrameCatalog(string name, NullableRepresentationFrame frame) =>
         _unscopedInnerFrameCatalogs.TryGetValue(name, out var catalog)
             && ReferenceEquals(frame, catalog.NullableFrames.GetValueOrDefault(name)) ? catalog : null;
 
-    ReferenceDotKtMetadata ScopedOwnerMetadata(string assembly)
+    ReferenceKoltMetadata ScopedOwnerMetadata(string assembly)
     {
-        if (_assembliesByName.TryGetValue(assembly, out var reference)) return reference.DotKt;
+        if (_assembliesByName.TryGetValue(assembly, out var reference)) return reference.Kolt;
         // The reference reader may have the compiler stdlib's reference twin.
         return _compileRefs.TryGet(new AssemblyName { Name = assembly }, out var selected)
-            && _assembliesByName.TryGetValue(selected.Identity.Name, out reference) ? reference.DotKt : null;
+            && _assembliesByName.TryGetValue(selected.Identity.Name, out reference) ? reference.Kolt : null;
     }
 
     internal readonly record struct SourceOwnerParameterFacts(IReadOnlyList<BirTypeParameter> Rows, NullableRepresentationFrame Frame);

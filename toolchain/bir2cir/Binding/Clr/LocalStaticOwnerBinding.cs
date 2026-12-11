@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 // Put a Kotlin static member call onto the CLR owner axis.
 //
-// kotc reports a static member call in Kotlin vocabulary: `callStatic` naming the DECLARING TYPE in `ownerType`, with
+// koltc reports a static member call in Kotlin vocabulary: `callStatic` naming the DECLARING TYPE in `ownerType`, with
 // no `owner` at all. That is the whole frontend fact — `class C { companion { fun f() } }` resolves `C.f()` to a member
 // of `C` that takes no receiver. Which CLR type physically hosts it is this layer's decision, and for a type declared
 // in THIS compilation the answer is "that same type": the emitted TypeDef is the owner, so the declaring identity moves

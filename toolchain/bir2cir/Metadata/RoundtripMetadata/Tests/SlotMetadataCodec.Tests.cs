@@ -1,7 +1,7 @@
 #nullable enable annotations
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using MessagePack;
 
 static class SlotMetadataCodecTests

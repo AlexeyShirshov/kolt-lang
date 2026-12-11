@@ -23,7 +23,7 @@
               "t": "fqn",
               "name": "SelftestKt"
             },
-            "method": "f$dotkt_suspend",
+            "method": "f$kolt_suspend",
             "localMethodDefinitionSlot": 0,
             "sig": [],
             "ret": {
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "name": "f$dotkt_suspend",
+      "name": "f$kolt_suspend",
       "static": true,
       "override": false,
       "virtual": false,

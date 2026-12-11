@@ -1,0 +1,28 @@
+<!-- Shared version for all Kolt packages (Sdk / Toolchain / Runtime / Templates).
+     The PACKAGE version carries the embedded Kotlin compiler version as SemVer build metadata: 0.9.1+kotlin-2.2.0.
+     CAVEAT: NuGet normalizes that away — index/search/registration/restore/the .nupkg FILENAME all show plain
+     `0.9.1`; the `+kotlin-2.2.0` survives only in the raw nuspec <version>, invisible to nearly all tooling. So we
+     ALSO carry it in the assembly InformationalVersion (visible via reflection / AssemblyInformationalVersion) and
+     a `kotlin-2.2.0` PackageTag (searchable) — those are the only surfaces where it actually shows. AssemblyVersion/
+     FileVersion take the numeric prefix (0.9.1.0).
+     (History: this was briefly dropped to plain `0.9.0` on a wrong diagnosis — see commit 8c088a4 — but the real
+     `dotnet new install` failure was the feed advertising its search service under an unrecognized @type, NOT the
+     build metadata. A controlled folder-feed A/B confirmed metadata installs fine, so it is restored here.) -->
+<Project>
+  <PropertyGroup>
+    <KoltVersionPrefix>0.1.0</KoltVersionPrefix>
+    <!-- SemVer pre-release tag (e.g. rc1 -> package version 0.9.6-rc1). EMPTY for a final release. Kept OUT of
+         KoltVersionPrefix so AssemblyVersion/FileVersion stay numeric (0.9.6.0 — a pre-release string is illegal there). -->
+    <KoltVersionSuffix></KoltVersionSuffix>
+    <KoltKotlinVersion>2.4.21</KoltKotlinVersion>
+    <!-- The SemVer CORE (prefix, plus -suffix when pre-release); the +kotlin build metadata is appended below. -->
+    <KoltVersionCore>$(KoltVersionPrefix)</KoltVersionCore>
+    <KoltVersionCore Condition="'$(KoltVersionSuffix)' != ''">$(KoltVersionPrefix)-$(KoltVersionSuffix)</KoltVersionCore>
+    <Version>$(KoltVersionCore)+kotlin-$(KoltKotlinVersion)</Version>
+    <InformationalVersion>$(KoltVersionCore)+kotlin-$(KoltKotlinVersion)</InformationalVersion>
+    <PackageTags>kotlin clr dotnet kotlin-$(KoltKotlinVersion)</PackageTags>
+    <AssemblyVersion>$(KoltVersionPrefix).0</AssemblyVersion>
+    <FileVersion>$(KoltVersionPrefix).0</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

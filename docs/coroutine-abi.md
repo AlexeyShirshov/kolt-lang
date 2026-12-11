@@ -24,16 +24,16 @@ The exception and cancellation rules below apply to both synchronous and resumed
 Kotlin-to-Kotlin suspend calls use a cold continuation-based entry point conceptually shaped as:
 
 ```text
-f$dotkt_suspend(args..., completion: Continuation<T>): Any?
+f$kolt_suspend(args..., completion: Continuation<T>): Any?
 ```
 
 It returns the result directly when it completes synchronously or `COROUTINE_SUSPENDED` when it will resume the supplied continuation later. Kotlin calls do not route through the public `Task<T>` wrapper.
 
-At a CLR export boundary, DotKt creates a root continuation backed by `TaskCompletionSource<T>` and connects the cold entry point to the public task. This preserves Kotlin coroutine composition internally while presenting a conventional .NET API.
+At a CLR export boundary, Kolt creates a root continuation backed by `TaskCompletionSource<T>` and connects the cold entry point to the public task. This preserves Kotlin coroutine composition internally while presenting a conventional .NET API.
 
 ## Awaiting .NET awaitables from Kotlin
 
-DotKt projects a metadata-only `suspend` `await()` into the reference KLIB for the .NET
+Kolt projects a metadata-only `suspend` `await()` into the reference KLIB for the .NET
 awaitable pattern. It supports a parameterless instance `GetAwaiter()` and a CLR
 extension `GetAwaiter(this X)` from a referenced assembly. The awaiter must expose
 `bool IsCompleted` and a parameterless `GetResult()`, and implement `INotifyCompletion`.

@@ -19,7 +19,7 @@ compile_refs="$(refset_join "$FRAMEWORK_COMPILE_REFS" "$runtime_refs")"
 dotnet "$BIR2CIR_DLL" "$work/cir" --compile-refs "$(refset_join "$compile_refs" "$STDLIB_REF_DLL")" \
     "$work/bir/PublishedOverrideFriend.bir.json"
 dotnet "$ILEMIT_DLL" "$work/dll" PublishedOverrideFriend --compile-refs "$compile_refs" \
-    --runtime-refs "$runtime_refs" --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" \
+    --runtime-refs "$runtime_refs" --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" \
     "$work/cir/"*.cir.json
 dotnet "$3" --referenced-override-accessibility "$work/dll/PublishedOverrideFriend.dll" \
     "$work/bir/PublishedOverrideFriend.bir.json" "$work/cir/PublishedOverrideFriend.cir.json"

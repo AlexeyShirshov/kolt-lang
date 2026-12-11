@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class EnumValueLowering
 {
@@ -142,7 +142,7 @@ static partial class EnumValueLowering
         var obj = new TypeNode.Fqn("System.Object");
         var semantic = new TypeNode.Fn(false, any, argument == null ? [any] : [any, new TypeNode.Fqn("kotlin.String")]);
         return new BirCast { Type = argument == null ? new TypeNode.Array(BirGraphValue.CopyType(variable)) : BirGraphValue.CopyType(variable),
-            E = LocalRuntimeStaticCalls.KotlinCall("DotKt.Runtime.CompilerServices.EnumRuntimeKt", method,
+            E = LocalRuntimeStaticCalls.KotlinCall("Kolt.Runtime.CompilerServices.EnumRuntimeKt", method,
                 semantic, obj, argument == null ? [obj] : [obj, new TypeNode.Fqn("System.String")],
                 argument == null ? [token] : [token, Copy(argument)]) };
     }

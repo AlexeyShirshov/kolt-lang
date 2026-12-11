@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static class LateinitInitializationLoweringTests
 {
@@ -25,7 +25,7 @@ static class LateinitInitializationLoweringTests
         var query = new BirLateinitIsInitialized { LateinitDeclarationId = "getter-id", OwnerType = owner, Recv = new BirThis() };
         var method = new BirFunctionDeclaration { Name = "use", Params = Array.Empty<BirParameter>(), Ret = new TypeNode.Fqn("kotlin.Boolean"),
             Body = new IBirStatement[] { set, new BirReturn { Value = query }, namesakeWrite } };
-        var collision = new BirFunctionDeclaration { Name = "dotkt<lateinitInitialized>0" };
+        var collision = new BirFunctionDeclaration { Name = "kolt<lateinitInitialized>0" };
         var type = new BirClassDefinition { Kind = "class", Name = "State", TypeParams = new[] { new BirTypeParameter { Name = "T" } },
             Fields = new[] { field }, Methods = new[] { getter, method, collision } };
         var root = new BirFileDeclaration { FileClass = "LateinitTests", Types = new IBirTypeDeclaration[] { type } };
@@ -41,7 +41,7 @@ static class LateinitInitializationLoweringTests
             || set.Value.Value is not BirCast { Type.Value: TypeNode.Fqn { Name: "object" }, E.Value: BirConstant { Value.Value: BirLiteral.IntegerLiteral { Value: 0 } } })
             throw new InvalidOperationException("Typed lateinit storage changed accessor types, default-value boxing, or receiver evaluation");
         var call = (BirCallInstance)((BirReturn)method.Body.Value[1]).Value.Value;
-        if (call.Method.Value != "dotkt<lateinitInitialized>1" || call.Virtual.Value || call.MemberVisibility.Value != "private"
+        if (call.Method.Value != "kolt<lateinitInitialized>1" || call.Virtual.Value || call.MemberVisibility.Value != "private"
             || call.OwnerType.Value is not TypeNode.Fqn { Args: { Length: 1 } } || type.Methods.Value.Length != 4
             || type.Methods.Value[3].Vis.Value != "private" || !type.Methods.Value[3].Generated.Value
             || call.LocalMethodDefinition == null || call.LocalMethodDefinition != type.Methods.Value[3].LocalMethodDefinition

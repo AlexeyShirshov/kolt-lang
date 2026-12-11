@@ -3,9 +3,9 @@
 #nullable enable
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Cir;
-using static DotKt.Bir.Lowering.BirGraphJson;
-namespace DotKt.Bir.Lowering;
+using Kolt.Cir;
+using static Kolt.Bir.Lowering.BirGraphJson;
+namespace Kolt.Bir.Lowering;
 
 internal sealed record EventPropertySourceFacts : BirGraphValue
 {
@@ -253,7 +253,7 @@ internal sealed record BirRoundtripDeclarationIdentity : BirGraphValue
         WriteOptional(writer, "declarationSemanticSignature", DeclarationSemanticSignature, (writer, value) => { SourceDeclarationSignature.Write(writer, value); });
         WriteOptional(writer, "semanticReifiedIndices", SemanticReifiedIndices, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { writer.WriteNumberValue(item0); } writer.WriteEndArray(); });
         WriteOptional(writer, "nullableWitnessIndices", NullableWitnessIndices, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { writer.WriteNumberValue(item0); } writer.WriteEndArray(); });
-        WriteOptional(writer, "nullableRepresentationFrame", NullableRepresentationFrame, (writer, value) => { DotKt.Bir.NullableRepresentationFrame.Write(writer, value); });
+        WriteOptional(writer, "nullableRepresentationFrame", NullableRepresentationFrame, (writer, value) => { Kolt.Bir.NullableRepresentationFrame.Write(writer, value); });
         WriteOptional(writer, "reflectedWitnessIndices", ReflectedWitnessIndices, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { writer.WriteNumberValue(item0); } writer.WriteEndArray(); });
         writer.WriteEndObject();
     }
@@ -267,7 +267,7 @@ internal sealed record BirRoundtripDeclarationIdentity : BirGraphValue
         if (DeclarationSemanticSignature.IsPresent) result["declarationSemanticSignature"] = DeclarationSemanticSignature.IsNull ? null : SourceDeclarationSignature.ToDom(DeclarationSemanticSignature.Value);
         if (SemanticReifiedIndices.IsPresent) result["semanticReifiedIndices"] = SemanticReifiedIndices.IsNull ? null : new JsonArray(SemanticReifiedIndices.Value.Select(item0 => (JsonNode?)(JsonValue.Create(item0))).ToArray());
         if (NullableWitnessIndices.IsPresent) result["nullableWitnessIndices"] = NullableWitnessIndices.IsNull ? null : new JsonArray(NullableWitnessIndices.Value.Select(item0 => (JsonNode?)(JsonValue.Create(item0))).ToArray());
-        if (NullableRepresentationFrame.IsPresent) result["nullableRepresentationFrame"] = NullableRepresentationFrame.IsNull ? null : DotKt.Bir.NullableRepresentationFrame.ToDom(NullableRepresentationFrame.Value);
+        if (NullableRepresentationFrame.IsPresent) result["nullableRepresentationFrame"] = NullableRepresentationFrame.IsNull ? null : Kolt.Bir.NullableRepresentationFrame.ToDom(NullableRepresentationFrame.Value);
         if (ReflectedWitnessIndices.IsPresent) result["reflectedWitnessIndices"] = ReflectedWitnessIndices.IsNull ? null : new JsonArray(ReflectedWitnessIndices.Value.Select(item0 => (JsonNode?)(JsonValue.Create(item0))).ToArray());
         projected?.Invoke(this, result);
         return result;
@@ -2918,7 +2918,7 @@ internal sealed record BirCast : BirGraphNode, IBirExpression, IBirAttributeValu
     public OptionalField<TypeNode> ErasedTypeOperand { get; set; }
     public OptionalField<IBirExpression> E { get; set; }
     public OptionalField<TypeNode> ExactNativeCollectionTarget { get; set; }
-    public OptionalField<bool> DotktProjectedCollection { get; set; }
+    public OptionalField<bool> KoltProjectedCollection { get; set; }
     public OptionalField<TypeNode> _erasedValueVariable { get; set; }
     public OptionalField<TypeNode> SuspendFnTypePre { get; set; }
     public OptionalField<bool> _physicalDeclarationSignature { get; set; }
@@ -3160,7 +3160,7 @@ internal sealed record BirCast : BirGraphNode, IBirExpression, IBirAttributeValu
             && EqualField(ErasedTypeOperand, value.ErasedTypeOperand, (left, right) => TypeNodeDataEquality.Equal(left, right))
             && EqualField(E, value.E, (left, right) => ((BirGraphValue)left).StructurallyEquals((BirGraphValue)right))
             && EqualField(ExactNativeCollectionTarget, value.ExactNativeCollectionTarget, (left, right) => TypeNodeDataEquality.Equal(left, right))
-            && EqualField(DotktProjectedCollection, value.DotktProjectedCollection, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
+            && EqualField(KoltProjectedCollection, value.KoltProjectedCollection, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(_erasedValueVariable, value._erasedValueVariable, (left, right) => TypeNodeDataEquality.Equal(left, right))
             && EqualField(SuspendFnTypePre, value.SuspendFnTypePre, (left, right) => TypeNodeDataEquality.Equal(left, right))
             && EqualField(_physicalDeclarationSignature, value._physicalDeclarationSignature, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
@@ -3179,7 +3179,7 @@ internal sealed record BirCast : BirGraphNode, IBirExpression, IBirAttributeValu
         WriteOptional(writer, "erasedTypeOperand", ErasedTypeOperand, (writer, value) => { TypeNode.WriteJson(writer, value); });
         WriteOptional(writer, "e", E, (writer, value) => { ((BirGraphValue)value).WriteJson(writer); });
         WriteOptional(writer, "exactNativeCollectionTarget", ExactNativeCollectionTarget, (writer, value) => { TypeNode.WriteJson(writer, value); });
-        WriteOptional(writer, "dotktProjectedCollection", DotktProjectedCollection, (writer, value) => { writer.WriteBooleanValue(value); });
+        WriteOptional(writer, "koltProjectedCollection", KoltProjectedCollection, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "_erasedValueVariable", _erasedValueVariable, (writer, value) => { TypeNode.WriteJson(writer, value); });
         WriteOptional(writer, "suspendFnTypePre", SuspendFnTypePre, (writer, value) => { writer.WriteStringValue(TypeNode.ToJson(value)); });
         WriteOptional(writer, "_physicalDeclarationSignature", _physicalDeclarationSignature, (writer, value) => { writer.WriteBooleanValue(value); });
@@ -3200,7 +3200,7 @@ internal sealed record BirCast : BirGraphNode, IBirExpression, IBirAttributeValu
         if (ErasedTypeOperand.IsPresent) result["erasedTypeOperand"] = ErasedTypeOperand.IsNull ? null : TypeNode.Write(ErasedTypeOperand.Value);
         if (E.IsPresent) result["e"] = E.IsNull ? null : ((BirGraphValue)E.Value).ToDom(projected);
         if (ExactNativeCollectionTarget.IsPresent) result["exactNativeCollectionTarget"] = ExactNativeCollectionTarget.IsNull ? null : TypeNode.Write(ExactNativeCollectionTarget.Value);
-        if (DotktProjectedCollection.IsPresent) result["dotktProjectedCollection"] = DotktProjectedCollection.IsNull ? null : JsonValue.Create(DotktProjectedCollection.Value);
+        if (KoltProjectedCollection.IsPresent) result["koltProjectedCollection"] = KoltProjectedCollection.IsNull ? null : JsonValue.Create(KoltProjectedCollection.Value);
         if (_erasedValueVariable.IsPresent) result["_erasedValueVariable"] = _erasedValueVariable.IsNull ? null : TypeNode.Write(_erasedValueVariable.Value);
         if (SuspendFnTypePre.IsPresent) result["suspendFnTypePre"] = SuspendFnTypePre.IsNull ? null : JsonValue.Create(TypeNode.ToJson(SuspendFnTypePre.Value));
         if (_physicalDeclarationSignature.IsPresent) result["_physicalDeclarationSignature"] = _physicalDeclarationSignature.IsNull ? null : JsonValue.Create(_physicalDeclarationSignature.Value);
@@ -7181,7 +7181,7 @@ internal sealed record BirCallStatic : BirGraphNode, IBirExpression, IBirAttribu
     public OptionalField<string> DeclarationId { get; set; }
     public OptionalField<string> DefaultDeclarationId { get; set; }
     public OptionalField<TypeNode> DefaultOwnerType { get; set; }
-    public OptionalField<bool> DotktFrontendDeclarationConsumed { get; set; }
+    public OptionalField<bool> KoltFrontendDeclarationConsumed { get; set; }
     public OptionalField<string> ClrFlagsOperation { get; set; }
     public OptionalField<bool> AnySlot { get; set; }
     public OptionalField<TypeNode> Sty { get; set; }
@@ -7199,13 +7199,13 @@ internal sealed record BirCallStatic : BirGraphNode, IBirExpression, IBirAttribu
     public OptionalField<bool> _innerFactoryArguments { get; set; }
     public OptionalField<bool> DeclarationReferencedIntrinsic { get; set; }
     public OptionalField<bool> DeclarationReferencedFactory { get; set; }
-    public OptionalField<bool> DotktProjectedCollection { get; set; }
+    public OptionalField<bool> KoltProjectedCollection { get; set; }
     public OptionalField<BirTypeParameter[]> _resolvedMethodTypeParams { get; set; }
-    public OptionalField<int> DotktKotlinSigId { get; set; }
+    public OptionalField<int> KoltKotlinSigId { get; set; }
     public OptionalField<int> ProjectedHelperReceiver { get; set; }
     public OptionalField<int> NullableWitnessCount { get; set; }
     public OptionalField<IBirExpression[]> NullablePendingWitnesses { get; set; }
-    public OptionalField<bool> DotktDeclarationIdentityBound { get; set; }
+    public OptionalField<bool> KoltDeclarationIdentityBound { get; set; }
     public OptionalField<string> PropertyName { get; set; }
     public OptionalField<string> PropertyAccessor { get; set; }
     public OptionalField<TypeNode[]> FunctionCallSignature { get; set; }
@@ -7821,7 +7821,7 @@ internal sealed record BirCallStatic : BirGraphNode, IBirExpression, IBirAttribu
             && EqualField(DeclarationId, value.DeclarationId, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
             && EqualField(DefaultDeclarationId, value.DefaultDeclarationId, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
             && EqualField(DefaultOwnerType, value.DefaultOwnerType, (left, right) => TypeNodeDataEquality.Equal(left, right))
-            && EqualField(DotktFrontendDeclarationConsumed, value.DotktFrontendDeclarationConsumed, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
+            && EqualField(KoltFrontendDeclarationConsumed, value.KoltFrontendDeclarationConsumed, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(ClrFlagsOperation, value.ClrFlagsOperation, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
             && EqualField(AnySlot, value.AnySlot, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(Sty, value.Sty, (left, right) => TypeNodeDataEquality.Equal(left, right))
@@ -7839,13 +7839,13 @@ internal sealed record BirCallStatic : BirGraphNode, IBirExpression, IBirAttribu
             && EqualField(_innerFactoryArguments, value._innerFactoryArguments, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(DeclarationReferencedIntrinsic, value.DeclarationReferencedIntrinsic, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(DeclarationReferencedFactory, value.DeclarationReferencedFactory, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
-            && EqualField(DotktProjectedCollection, value.DotktProjectedCollection, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
+            && EqualField(KoltProjectedCollection, value.KoltProjectedCollection, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(_resolvedMethodTypeParams, value._resolvedMethodTypeParams, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
-            && EqualField(DotktKotlinSigId, value.DotktKotlinSigId, (left, right) => EqualityComparer<int>.Default.Equals(left, right))
+            && EqualField(KoltKotlinSigId, value.KoltKotlinSigId, (left, right) => EqualityComparer<int>.Default.Equals(left, right))
             && EqualField(ProjectedHelperReceiver, value.ProjectedHelperReceiver, (left, right) => EqualityComparer<int>.Default.Equals(left, right))
             && EqualField(NullableWitnessCount, value.NullableWitnessCount, (left, right) => EqualityComparer<int>.Default.Equals(left, right))
             && EqualField(NullablePendingWitnesses, value.NullablePendingWitnesses, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
-            && EqualField(DotktDeclarationIdentityBound, value.DotktDeclarationIdentityBound, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
+            && EqualField(KoltDeclarationIdentityBound, value.KoltDeclarationIdentityBound, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(PropertyName, value.PropertyName, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
             && EqualField(PropertyAccessor, value.PropertyAccessor, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
             && EqualField(FunctionCallSignature, value.FunctionCallSignature, (left, right) => EqualItems(left, right, (left0, right0) => TypeNodeDataEquality.Equal(left0, right0)))
@@ -7885,7 +7885,7 @@ internal sealed record BirCallStatic : BirGraphNode, IBirExpression, IBirAttribu
         WriteOptional(writer, "declarationId", DeclarationId, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "defaultDeclarationId", DefaultDeclarationId, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "defaultOwnerType", DefaultOwnerType, (writer, value) => { TypeNode.WriteJson(writer, value); });
-        WriteOptional(writer, "dotktFrontendDeclarationConsumed", DotktFrontendDeclarationConsumed, (writer, value) => { writer.WriteBooleanValue(value); });
+        WriteOptional(writer, "koltFrontendDeclarationConsumed", KoltFrontendDeclarationConsumed, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "clrFlagsOperation", ClrFlagsOperation, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "anySlot", AnySlot, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "sty", Sty, (writer, value) => { TypeNode.WriteJson(writer, value); });
@@ -7903,13 +7903,13 @@ internal sealed record BirCallStatic : BirGraphNode, IBirExpression, IBirAttribu
         WriteOptional(writer, "_innerFactoryArguments", _innerFactoryArguments, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "declarationReferencedIntrinsic", DeclarationReferencedIntrinsic, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "declarationReferencedFactory", DeclarationReferencedFactory, (writer, value) => { writer.WriteBooleanValue(value); });
-        WriteOptional(writer, "dotktProjectedCollection", DotktProjectedCollection, (writer, value) => { writer.WriteBooleanValue(value); });
+        WriteOptional(writer, "koltProjectedCollection", KoltProjectedCollection, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "_resolvedMethodTypeParams", _resolvedMethodTypeParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
-        WriteOptional(writer, "dotktKotlinSigId", DotktKotlinSigId, (writer, value) => { writer.WriteNumberValue(value); });
+        WriteOptional(writer, "koltKotlinSigId", KoltKotlinSigId, (writer, value) => { writer.WriteNumberValue(value); });
         WriteOptional(writer, "projectedHelperReceiver", ProjectedHelperReceiver, (writer, value) => { writer.WriteNumberValue(value); });
         WriteOptional(writer, "nullableWitnessCount", NullableWitnessCount, (writer, value) => { writer.WriteNumberValue(value); });
         WriteOptional(writer, "nullablePendingWitnesses", NullablePendingWitnesses, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
-        WriteOptional(writer, "dotktDeclarationIdentityBound", DotktDeclarationIdentityBound, (writer, value) => { writer.WriteBooleanValue(value); });
+        WriteOptional(writer, "koltDeclarationIdentityBound", KoltDeclarationIdentityBound, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "propertyName", PropertyName, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "propertyAccessor", PropertyAccessor, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "functionCallSignature", FunctionCallSignature, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { TypeNode.WriteJson(writer, item0); } writer.WriteEndArray(); });
@@ -7951,7 +7951,7 @@ internal sealed record BirCallStatic : BirGraphNode, IBirExpression, IBirAttribu
         if (DeclarationId.IsPresent) result["declarationId"] = DeclarationId.IsNull ? null : JsonValue.Create(DeclarationId.Value);
         if (DefaultDeclarationId.IsPresent) result["defaultDeclarationId"] = DefaultDeclarationId.IsNull ? null : JsonValue.Create(DefaultDeclarationId.Value);
         if (DefaultOwnerType.IsPresent) result["defaultOwnerType"] = DefaultOwnerType.IsNull ? null : TypeNode.Write(DefaultOwnerType.Value);
-        if (DotktFrontendDeclarationConsumed.IsPresent) result["dotktFrontendDeclarationConsumed"] = DotktFrontendDeclarationConsumed.IsNull ? null : JsonValue.Create(DotktFrontendDeclarationConsumed.Value);
+        if (KoltFrontendDeclarationConsumed.IsPresent) result["koltFrontendDeclarationConsumed"] = KoltFrontendDeclarationConsumed.IsNull ? null : JsonValue.Create(KoltFrontendDeclarationConsumed.Value);
         if (ClrFlagsOperation.IsPresent) result["clrFlagsOperation"] = ClrFlagsOperation.IsNull ? null : JsonValue.Create(ClrFlagsOperation.Value);
         if (AnySlot.IsPresent) result["anySlot"] = AnySlot.IsNull ? null : JsonValue.Create(AnySlot.Value);
         if (Sty.IsPresent) result["sty"] = Sty.IsNull ? null : TypeNode.Write(Sty.Value);
@@ -7969,13 +7969,13 @@ internal sealed record BirCallStatic : BirGraphNode, IBirExpression, IBirAttribu
         if (_innerFactoryArguments.IsPresent) result["_innerFactoryArguments"] = _innerFactoryArguments.IsNull ? null : JsonValue.Create(_innerFactoryArguments.Value);
         if (DeclarationReferencedIntrinsic.IsPresent) result["declarationReferencedIntrinsic"] = DeclarationReferencedIntrinsic.IsNull ? null : JsonValue.Create(DeclarationReferencedIntrinsic.Value);
         if (DeclarationReferencedFactory.IsPresent) result["declarationReferencedFactory"] = DeclarationReferencedFactory.IsNull ? null : JsonValue.Create(DeclarationReferencedFactory.Value);
-        if (DotktProjectedCollection.IsPresent) result["dotktProjectedCollection"] = DotktProjectedCollection.IsNull ? null : JsonValue.Create(DotktProjectedCollection.Value);
+        if (KoltProjectedCollection.IsPresent) result["koltProjectedCollection"] = KoltProjectedCollection.IsNull ? null : JsonValue.Create(KoltProjectedCollection.Value);
         if (_resolvedMethodTypeParams.IsPresent) result["_resolvedMethodTypeParams"] = _resolvedMethodTypeParams.IsNull ? null : new JsonArray(_resolvedMethodTypeParams.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
-        if (DotktKotlinSigId.IsPresent) result["dotktKotlinSigId"] = DotktKotlinSigId.IsNull ? null : JsonValue.Create(DotktKotlinSigId.Value);
+        if (KoltKotlinSigId.IsPresent) result["koltKotlinSigId"] = KoltKotlinSigId.IsNull ? null : JsonValue.Create(KoltKotlinSigId.Value);
         if (ProjectedHelperReceiver.IsPresent) result["projectedHelperReceiver"] = ProjectedHelperReceiver.IsNull ? null : JsonValue.Create(ProjectedHelperReceiver.Value);
         if (NullableWitnessCount.IsPresent) result["nullableWitnessCount"] = NullableWitnessCount.IsNull ? null : JsonValue.Create(NullableWitnessCount.Value);
         if (NullablePendingWitnesses.IsPresent) result["nullablePendingWitnesses"] = NullablePendingWitnesses.IsNull ? null : new JsonArray(NullablePendingWitnesses.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
-        if (DotktDeclarationIdentityBound.IsPresent) result["dotktDeclarationIdentityBound"] = DotktDeclarationIdentityBound.IsNull ? null : JsonValue.Create(DotktDeclarationIdentityBound.Value);
+        if (KoltDeclarationIdentityBound.IsPresent) result["koltDeclarationIdentityBound"] = KoltDeclarationIdentityBound.IsNull ? null : JsonValue.Create(KoltDeclarationIdentityBound.Value);
         if (PropertyName.IsPresent) result["propertyName"] = PropertyName.IsNull ? null : JsonValue.Create(PropertyName.Value);
         if (PropertyAccessor.IsPresent) result["propertyAccessor"] = PropertyAccessor.IsNull ? null : JsonValue.Create(PropertyAccessor.Value);
         if (FunctionCallSignature.IsPresent) result["functionCallSignature"] = FunctionCallSignature.IsNull ? null : new JsonArray(FunctionCallSignature.Value.Select(item0 => (JsonNode?)(TypeNode.Write(item0))).ToArray());
@@ -8028,7 +8028,7 @@ internal sealed record BirCallInstance : BirGraphNode, IBirExpression, IBirAttri
     public OptionalField<string> DeclarationId { get; set; }
     public OptionalField<string> DefaultDeclarationId { get; set; }
     public OptionalField<TypeNode> DefaultOwnerType { get; set; }
-    public OptionalField<bool> DotktFrontendDeclarationConsumed { get; set; }
+    public OptionalField<bool> KoltFrontendDeclarationConsumed { get; set; }
     public OptionalField<string> ClrFlagsOperation { get; set; }
     public OptionalField<TypeNode> Sty { get; set; }
     public OptionalField<string> MemberVisibility { get; set; }
@@ -8046,7 +8046,7 @@ internal sealed record BirCallInstance : BirGraphNode, IBirExpression, IBirAttri
     public OptionalField<BirTypeParameter[]> _resolvedMethodTypeParams { get; set; }
     public OptionalField<int> NullableWitnessCount { get; set; }
     public OptionalField<IBirExpression[]> NullablePendingWitnesses { get; set; }
-    public OptionalField<bool> DotktDeclarationIdentityBound { get; set; }
+    public OptionalField<bool> KoltDeclarationIdentityBound { get; set; }
     public OptionalField<string> PropertyName { get; set; }
     public OptionalField<string> PropertyAccessor { get; set; }
     public OptionalField<TypeNode[]> FunctionCallSignature { get; set; }
@@ -8667,7 +8667,7 @@ internal sealed record BirCallInstance : BirGraphNode, IBirExpression, IBirAttri
             && EqualField(DeclarationId, value.DeclarationId, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
             && EqualField(DefaultDeclarationId, value.DefaultDeclarationId, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
             && EqualField(DefaultOwnerType, value.DefaultOwnerType, (left, right) => TypeNodeDataEquality.Equal(left, right))
-            && EqualField(DotktFrontendDeclarationConsumed, value.DotktFrontendDeclarationConsumed, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
+            && EqualField(KoltFrontendDeclarationConsumed, value.KoltFrontendDeclarationConsumed, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(ClrFlagsOperation, value.ClrFlagsOperation, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
             && EqualField(Sty, value.Sty, (left, right) => TypeNodeDataEquality.Equal(left, right))
             && EqualField(MemberVisibility, value.MemberVisibility, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
@@ -8685,7 +8685,7 @@ internal sealed record BirCallInstance : BirGraphNode, IBirExpression, IBirAttri
             && EqualField(_resolvedMethodTypeParams, value._resolvedMethodTypeParams, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
             && EqualField(NullableWitnessCount, value.NullableWitnessCount, (left, right) => EqualityComparer<int>.Default.Equals(left, right))
             && EqualField(NullablePendingWitnesses, value.NullablePendingWitnesses, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
-            && EqualField(DotktDeclarationIdentityBound, value.DotktDeclarationIdentityBound, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
+            && EqualField(KoltDeclarationIdentityBound, value.KoltDeclarationIdentityBound, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(PropertyName, value.PropertyName, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
             && EqualField(PropertyAccessor, value.PropertyAccessor, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
             && EqualField(FunctionCallSignature, value.FunctionCallSignature, (left, right) => EqualItems(left, right, (left0, right0) => TypeNodeDataEquality.Equal(left0, right0)))
@@ -8734,7 +8734,7 @@ internal sealed record BirCallInstance : BirGraphNode, IBirExpression, IBirAttri
         WriteOptional(writer, "declarationId", DeclarationId, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "defaultDeclarationId", DefaultDeclarationId, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "defaultOwnerType", DefaultOwnerType, (writer, value) => { TypeNode.WriteJson(writer, value); });
-        WriteOptional(writer, "dotktFrontendDeclarationConsumed", DotktFrontendDeclarationConsumed, (writer, value) => { writer.WriteBooleanValue(value); });
+        WriteOptional(writer, "koltFrontendDeclarationConsumed", KoltFrontendDeclarationConsumed, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "clrFlagsOperation", ClrFlagsOperation, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "sty", Sty, (writer, value) => { TypeNode.WriteJson(writer, value); });
         WriteOptional(writer, "memberVisibility", MemberVisibility, (writer, value) => { writer.WriteStringValue(value); });
@@ -8752,7 +8752,7 @@ internal sealed record BirCallInstance : BirGraphNode, IBirExpression, IBirAttri
         WriteOptional(writer, "_resolvedMethodTypeParams", _resolvedMethodTypeParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
         WriteOptional(writer, "nullableWitnessCount", NullableWitnessCount, (writer, value) => { writer.WriteNumberValue(value); });
         WriteOptional(writer, "nullablePendingWitnesses", NullablePendingWitnesses, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
-        WriteOptional(writer, "dotktDeclarationIdentityBound", DotktDeclarationIdentityBound, (writer, value) => { writer.WriteBooleanValue(value); });
+        WriteOptional(writer, "koltDeclarationIdentityBound", KoltDeclarationIdentityBound, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "propertyName", PropertyName, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "propertyAccessor", PropertyAccessor, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "functionCallSignature", FunctionCallSignature, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { TypeNode.WriteJson(writer, item0); } writer.WriteEndArray(); });
@@ -8803,7 +8803,7 @@ internal sealed record BirCallInstance : BirGraphNode, IBirExpression, IBirAttri
         if (DeclarationId.IsPresent) result["declarationId"] = DeclarationId.IsNull ? null : JsonValue.Create(DeclarationId.Value);
         if (DefaultDeclarationId.IsPresent) result["defaultDeclarationId"] = DefaultDeclarationId.IsNull ? null : JsonValue.Create(DefaultDeclarationId.Value);
         if (DefaultOwnerType.IsPresent) result["defaultOwnerType"] = DefaultOwnerType.IsNull ? null : TypeNode.Write(DefaultOwnerType.Value);
-        if (DotktFrontendDeclarationConsumed.IsPresent) result["dotktFrontendDeclarationConsumed"] = DotktFrontendDeclarationConsumed.IsNull ? null : JsonValue.Create(DotktFrontendDeclarationConsumed.Value);
+        if (KoltFrontendDeclarationConsumed.IsPresent) result["koltFrontendDeclarationConsumed"] = KoltFrontendDeclarationConsumed.IsNull ? null : JsonValue.Create(KoltFrontendDeclarationConsumed.Value);
         if (ClrFlagsOperation.IsPresent) result["clrFlagsOperation"] = ClrFlagsOperation.IsNull ? null : JsonValue.Create(ClrFlagsOperation.Value);
         if (Sty.IsPresent) result["sty"] = Sty.IsNull ? null : TypeNode.Write(Sty.Value);
         if (MemberVisibility.IsPresent) result["memberVisibility"] = MemberVisibility.IsNull ? null : JsonValue.Create(MemberVisibility.Value);
@@ -8821,7 +8821,7 @@ internal sealed record BirCallInstance : BirGraphNode, IBirExpression, IBirAttri
         if (_resolvedMethodTypeParams.IsPresent) result["_resolvedMethodTypeParams"] = _resolvedMethodTypeParams.IsNull ? null : new JsonArray(_resolvedMethodTypeParams.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
         if (NullableWitnessCount.IsPresent) result["nullableWitnessCount"] = NullableWitnessCount.IsNull ? null : JsonValue.Create(NullableWitnessCount.Value);
         if (NullablePendingWitnesses.IsPresent) result["nullablePendingWitnesses"] = NullablePendingWitnesses.IsNull ? null : new JsonArray(NullablePendingWitnesses.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
-        if (DotktDeclarationIdentityBound.IsPresent) result["dotktDeclarationIdentityBound"] = DotktDeclarationIdentityBound.IsNull ? null : JsonValue.Create(DotktDeclarationIdentityBound.Value);
+        if (KoltDeclarationIdentityBound.IsPresent) result["koltDeclarationIdentityBound"] = KoltDeclarationIdentityBound.IsNull ? null : JsonValue.Create(KoltDeclarationIdentityBound.Value);
         if (PropertyName.IsPresent) result["propertyName"] = PropertyName.IsNull ? null : JsonValue.Create(PropertyName.Value);
         if (PropertyAccessor.IsPresent) result["propertyAccessor"] = PropertyAccessor.IsNull ? null : JsonValue.Create(PropertyAccessor.Value);
         if (FunctionCallSignature.IsPresent) result["functionCallSignature"] = FunctionCallSignature.IsNull ? null : new JsonArray(FunctionCallSignature.Value.Select(item0 => (JsonNode?)(TypeNode.Write(item0))).ToArray());
@@ -13072,7 +13072,7 @@ internal sealed record BirFunctionDeclaration : BirGraphValue
     public OptionalField<bool> SuspendTaskOnlyBridge { get; set; }
     public OptionalField<TypeNode[]> SuspendSourceParams { get; set; }
     public OptionalField<TypeNode> SuspendSourceRet { get; set; }
-    public OptionalField<bool> DotktValueReturn { get; set; }
+    public OptionalField<bool> KoltValueReturn { get; set; }
     public OptionalField<OwnerConstraintOverrideBounds> _ownerConstraintOverrideBounds { get; set; }
     public OptionalField<OwnerConstraintDispatchBounds> _ownerConstraintDispatchBounds { get; set; }
     public OptionalField<bool> _physicalDeclarationSignature { get; set; }
@@ -13194,7 +13194,7 @@ internal sealed record BirFunctionDeclaration : BirGraphValue
         Action<string, BirPhysicalTypeRole, BirGraphSlot> child)
     {
         if (Params.HasValue) { for (var index0 = 0; index0 < Params.Value.Length; index0++) { var at0 = index0; var child0 = Params.Value[at0]; child("params", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)Params.Value[at0]!, replacement => Params.Value[at0] = (BirParameter)replacement)); } }
-        if (Ret.HasValue) Ret = OptionalField<TypeNode>.Of(type("ret", (DotktValueReturn.OrDefault() ? BirPhysicalTypeRole.Value : BirPhysicalTypeRole.Return), Ret.Value));
+        if (Ret.HasValue) Ret = OptionalField<TypeNode>.Of(type("ret", (KoltValueReturn.OrDefault() ? BirPhysicalTypeRole.Value : BirPhysicalTypeRole.Return), Ret.Value));
         if (Body.HasValue) { for (var index0 = 0; index0 < Body.Value.Length; index0++) { var at0 = index0; var child0 = Body.Value[at0]; child("body", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)Body.Value[at0]!, replacement => Body.Value[at0] = (IBirStatement)replacement)); } }
         if (TypeParams.HasValue) { for (var index0 = 0; index0 < TypeParams.Value.Length; index0++) { var at0 = index0; var child0 = TypeParams.Value[at0]; child("typeParams", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)TypeParams.Value[at0]!, replacement => TypeParams.Value[at0] = (BirTypeParameter)replacement)); } }
         if (Mods.HasValue) { child("mods", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)Mods.Value!, replacement => Mods = OptionalField<BirModifiers>.Of((BirModifiers)replacement))); }
@@ -13229,7 +13229,7 @@ internal sealed record BirFunctionDeclaration : BirGraphValue
         SuspendTaskResult = default;
         SuspendSourceParams = default;
         SuspendSourceRet = default;
-        DotktValueReturn = default;
+        KoltValueReturn = default;
         KotlinSourceMember = default;
     }
     public override void VisitStringFields(Action<string> visit)
@@ -13792,7 +13792,7 @@ internal sealed record BirFunctionDeclaration : BirGraphValue
             && EqualField(SuspendTaskOnlyBridge, value.SuspendTaskOnlyBridge, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(SuspendSourceParams, value.SuspendSourceParams, (left, right) => EqualItems(left, right, (left0, right0) => TypeNodeDataEquality.Equal(left0, right0)))
             && EqualField(SuspendSourceRet, value.SuspendSourceRet, (left, right) => TypeNodeDataEquality.Equal(left, right))
-            && EqualField(DotktValueReturn, value.DotktValueReturn, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
+            && EqualField(KoltValueReturn, value.KoltValueReturn, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(_ownerConstraintOverrideBounds, value._ownerConstraintOverrideBounds, (left, right) => left.FrozenText == right.FrozenText)
             && EqualField(_ownerConstraintDispatchBounds, value._ownerConstraintDispatchBounds, (left, right) => left.FrozenText == right.FrozenText)
             && EqualField(_physicalDeclarationSignature, value._physicalDeclarationSignature, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
@@ -13897,7 +13897,7 @@ internal sealed record BirFunctionDeclaration : BirGraphValue
         WriteOptional(writer, "suspendTaskOnlyBridge", SuspendTaskOnlyBridge, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "suspendSourceParams", SuspendSourceParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { TypeNode.WriteJson(writer, item0); } writer.WriteEndArray(); });
         WriteOptional(writer, "suspendSourceRet", SuspendSourceRet, (writer, value) => { TypeNode.WriteJson(writer, value); });
-        WriteOptional(writer, "dotktValueReturn", DotktValueReturn, (writer, value) => { writer.WriteBooleanValue(value); });
+        WriteOptional(writer, "koltValueReturn", KoltValueReturn, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "_ownerConstraintOverrideBounds", _ownerConstraintOverrideBounds, (writer, value) => { OwnerConstraintOverrideBounds.Write(writer, value); });
         WriteOptional(writer, "_ownerConstraintDispatchBounds", _ownerConstraintDispatchBounds, (writer, value) => { OwnerConstraintDispatchBounds.Write(writer, value); });
         WriteOptional(writer, "_physicalDeclarationSignature", _physicalDeclarationSignature, (writer, value) => { writer.WriteBooleanValue(value); });
@@ -13916,7 +13916,7 @@ internal sealed record BirFunctionDeclaration : BirGraphValue
         WriteOptional(writer, "pendingOverrideMember", PendingOverrideMember, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "pendingOverrideNativeKey", PendingOverrideNativeKey, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "methodTypeParameterBoundsPre", MethodTypeParameterBoundsPre, (writer, value) => { SourceBoundsSnapshot.Write(writer, value); });
-        WriteOptional(writer, "nullableRepresentationFrame", NullableRepresentationFrame, (writer, value) => { DotKt.Bir.NullableRepresentationFrame.Write(writer, value); });
+        WriteOptional(writer, "nullableRepresentationFrame", NullableRepresentationFrame, (writer, value) => { Kolt.Bir.NullableRepresentationFrame.Write(writer, value); });
         WriteOptional(writer, "kotlinPropertyAccessorCarrier", KotlinPropertyAccessorCarrier, (writer, value) => { ((BirGraphValue)value).WriteJson(writer); });
         WriteOptional(writer, "signatureOverrideDeclarations", SignatureOverrideDeclarations, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { writer.WriteStringValue(item0); } writer.WriteEndArray(); });
         WriteOptional(writer, "reflectedWitnessIndices", ReflectedWitnessIndices, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { writer.WriteNumberValue(item0); } writer.WriteEndArray(); });
@@ -14004,7 +14004,7 @@ internal sealed record BirFunctionDeclaration : BirGraphValue
         if (SuspendTaskOnlyBridge.IsPresent) result["suspendTaskOnlyBridge"] = SuspendTaskOnlyBridge.IsNull ? null : JsonValue.Create(SuspendTaskOnlyBridge.Value);
         if (SuspendSourceParams.IsPresent) result["suspendSourceParams"] = SuspendSourceParams.IsNull ? null : new JsonArray(SuspendSourceParams.Value.Select(item0 => (JsonNode?)(TypeNode.Write(item0))).ToArray());
         if (SuspendSourceRet.IsPresent) result["suspendSourceRet"] = SuspendSourceRet.IsNull ? null : TypeNode.Write(SuspendSourceRet.Value);
-        if (DotktValueReturn.IsPresent) result["dotktValueReturn"] = DotktValueReturn.IsNull ? null : JsonValue.Create(DotktValueReturn.Value);
+        if (KoltValueReturn.IsPresent) result["koltValueReturn"] = KoltValueReturn.IsNull ? null : JsonValue.Create(KoltValueReturn.Value);
         if (_ownerConstraintOverrideBounds.IsPresent) result["_ownerConstraintOverrideBounds"] = _ownerConstraintOverrideBounds.IsNull ? null : OwnerConstraintOverrideBounds.ToDom(_ownerConstraintOverrideBounds.Value);
         if (_ownerConstraintDispatchBounds.IsPresent) result["_ownerConstraintDispatchBounds"] = _ownerConstraintDispatchBounds.IsNull ? null : OwnerConstraintDispatchBounds.ToDom(_ownerConstraintDispatchBounds.Value);
         if (_physicalDeclarationSignature.IsPresent) result["_physicalDeclarationSignature"] = _physicalDeclarationSignature.IsNull ? null : JsonValue.Create(_physicalDeclarationSignature.Value);
@@ -14023,7 +14023,7 @@ internal sealed record BirFunctionDeclaration : BirGraphValue
         if (PendingOverrideMember.IsPresent) result["pendingOverrideMember"] = PendingOverrideMember.IsNull ? null : JsonValue.Create(PendingOverrideMember.Value);
         if (PendingOverrideNativeKey.IsPresent) result["pendingOverrideNativeKey"] = PendingOverrideNativeKey.IsNull ? null : JsonValue.Create(PendingOverrideNativeKey.Value);
         if (MethodTypeParameterBoundsPre.IsPresent) result["methodTypeParameterBoundsPre"] = MethodTypeParameterBoundsPre.IsNull ? null : SourceBoundsSnapshot.ToDom(MethodTypeParameterBoundsPre.Value);
-        if (NullableRepresentationFrame.IsPresent) result["nullableRepresentationFrame"] = NullableRepresentationFrame.IsNull ? null : DotKt.Bir.NullableRepresentationFrame.ToDom(NullableRepresentationFrame.Value);
+        if (NullableRepresentationFrame.IsPresent) result["nullableRepresentationFrame"] = NullableRepresentationFrame.IsNull ? null : Kolt.Bir.NullableRepresentationFrame.ToDom(NullableRepresentationFrame.Value);
         if (KotlinPropertyAccessorCarrier.IsPresent) result["kotlinPropertyAccessorCarrier"] = KotlinPropertyAccessorCarrier.IsNull ? null : ((BirGraphValue)KotlinPropertyAccessorCarrier.Value).ToDom(projected);
         if (SignatureOverrideDeclarations.IsPresent) result["signatureOverrideDeclarations"] = SignatureOverrideDeclarations.IsNull ? null : new JsonArray(SignatureOverrideDeclarations.Value.Select(item0 => (JsonNode?)(JsonValue.Create(item0))).ToArray());
         if (ReflectedWitnessIndices.IsPresent) result["reflectedWitnessIndices"] = ReflectedWitnessIndices.IsNull ? null : new JsonArray(ReflectedWitnessIndices.Value.Select(item0 => (JsonNode?)(JsonValue.Create(item0))).ToArray());
@@ -16707,7 +16707,7 @@ internal sealed record BirClassDefinition : BirGraphValue, IBirTypeDeclaration
     public OptionalField<BirCompanionCarrier> CompanionCarrier { get; set; }
     public OptionalField<SourceTypeFacts> RoundtripSupertypesPre { get; set; }
     public OptionalField<bool> RoundtripTypeHeaderPending { get; set; }
-    public OptionalField<SourceTypeVector> DotktKotlinMutableCollectionContract { get; set; }
+    public OptionalField<SourceTypeVector> KoltKotlinMutableCollectionContract { get; set; }
     public OptionalField<bool> Final { get; set; }
     public OptionalField<bool> SpecialName { get; set; }
     public OptionalField<bool> BeforeFieldInit { get; set; }
@@ -17137,7 +17137,7 @@ internal sealed record BirClassDefinition : BirGraphValue, IBirTypeDeclaration
             && EqualField(CompanionCarrier, value.CompanionCarrier, (left, right) => ((BirGraphValue)left).StructurallyEquals((BirGraphValue)right))
             && EqualField(RoundtripSupertypesPre, value.RoundtripSupertypesPre, (left, right) => left.FrozenText == right.FrozenText)
             && EqualField(RoundtripTypeHeaderPending, value.RoundtripTypeHeaderPending, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
-            && EqualField(DotktKotlinMutableCollectionContract, value.DotktKotlinMutableCollectionContract, (left, right) => left.FrozenText == right.FrozenText)
+            && EqualField(KoltKotlinMutableCollectionContract, value.KoltKotlinMutableCollectionContract, (left, right) => left.FrozenText == right.FrozenText)
             && EqualField(Final, value.Final, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(SpecialName, value.SpecialName, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(BeforeFieldInit, value.BeforeFieldInit, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
@@ -17185,7 +17185,7 @@ internal sealed record BirClassDefinition : BirGraphValue, IBirTypeDeclaration
         WriteOptional(writer, "companionCarrier", CompanionCarrier, (writer, value) => { ((BirGraphValue)value).WriteJson(writer); });
         WriteOptional(writer, "roundtripSupertypesPre", RoundtripSupertypesPre, (writer, value) => { SourceTypeFacts.Write(writer, value); });
         WriteOptional(writer, "roundtripTypeHeaderPending", RoundtripTypeHeaderPending, (writer, value) => { writer.WriteBooleanValue(value); });
-        WriteOptional(writer, "dotktKotlinMutableCollectionContract", DotktKotlinMutableCollectionContract, (writer, value) => { SourceTypeVector.Write(writer, value); });
+        WriteOptional(writer, "koltKotlinMutableCollectionContract", KoltKotlinMutableCollectionContract, (writer, value) => { SourceTypeVector.Write(writer, value); });
         WriteOptional(writer, "final", Final, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "specialName", SpecialName, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "beforeFieldInit", BeforeFieldInit, (writer, value) => { writer.WriteBooleanValue(value); });
@@ -17235,7 +17235,7 @@ internal sealed record BirClassDefinition : BirGraphValue, IBirTypeDeclaration
         if (CompanionCarrier.IsPresent) result["companionCarrier"] = CompanionCarrier.IsNull ? null : ((BirGraphValue)CompanionCarrier.Value).ToDom(projected);
         if (RoundtripSupertypesPre.IsPresent) result["roundtripSupertypesPre"] = RoundtripSupertypesPre.IsNull ? null : SourceTypeFacts.ToDom(RoundtripSupertypesPre.Value);
         if (RoundtripTypeHeaderPending.IsPresent) result["roundtripTypeHeaderPending"] = RoundtripTypeHeaderPending.IsNull ? null : JsonValue.Create(RoundtripTypeHeaderPending.Value);
-        if (DotktKotlinMutableCollectionContract.IsPresent) result["dotktKotlinMutableCollectionContract"] = DotktKotlinMutableCollectionContract.IsNull ? null : SourceTypeVector.ToDom(DotktKotlinMutableCollectionContract.Value);
+        if (KoltKotlinMutableCollectionContract.IsPresent) result["koltKotlinMutableCollectionContract"] = KoltKotlinMutableCollectionContract.IsNull ? null : SourceTypeVector.ToDom(KoltKotlinMutableCollectionContract.Value);
         if (Final.IsPresent) result["final"] = Final.IsNull ? null : JsonValue.Create(Final.Value);
         if (SpecialName.IsPresent) result["specialName"] = SpecialName.IsNull ? null : JsonValue.Create(SpecialName.Value);
         if (BeforeFieldInit.IsPresent) result["beforeFieldInit"] = BeforeFieldInit.IsNull ? null : JsonValue.Create(BeforeFieldInit.Value);
@@ -19584,17 +19584,17 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
     public OptionalField<TypeNode> FuncType { get; set; }
     public OptionalField<TypeNode[]> TypeArgs { get; set; }
     public OptionalField<BirClosureDefinition> SynthClass { get; set; }
-    public OptionalField<TypeNode> DotktDelegateSlot { get; set; }
+    public OptionalField<TypeNode> KoltDelegateSlot { get; set; }
     public OptionalField<BirMemberReference> DelegateCtorRef { get; set; }
     public override TypeNode? FunctionTypeStamp => FuncType.OrDefault();
-    public override bool HasDeclaredDelegateSlot => DotktDelegateSlot.IsPresent;
+    public override bool HasDeclaredDelegateSlot => KoltDelegateSlot.IsPresent;
     public override OptionalField<TypeNode[]> ApplicationTypeArguments { get => TypeArgs; set => TypeArgs = value; }
     public override void VisitOwnTypeFields(Action<string, TypeNode> visit)
     {
         if (ClosureType.HasValue) { visit("closureType", (TypeNode)ClosureType.Value); }
         if (FuncType.HasValue) { visit("funcType", (TypeNode)FuncType.Value); }
         if (TypeArgs.HasValue) { foreach (var item0 in TypeArgs.Value) { visit("typeArgs", (TypeNode)item0); } }
-        if (DotktDelegateSlot.HasValue) { visit("dotktDelegateSlot", (TypeNode)DotktDelegateSlot.Value); }
+        if (KoltDelegateSlot.HasValue) { visit("koltDelegateSlot", (TypeNode)KoltDelegateSlot.Value); }
     }
     public override void RewriteOwnTypeFieldsInPlace(
         Func<string, BirGenericFrameRole, TypeNode, TypeNode> rewrite)
@@ -19602,7 +19602,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         if (ClosureType.HasValue) ClosureType = OptionalField<TypeNode>.Of(rewrite("closureType", BirGenericFrameRole.Lexical, ClosureType.Value));
         if (FuncType.HasValue) FuncType = OptionalField<TypeNode>.Of(rewrite("funcType", BirGenericFrameRole.Lexical, FuncType.Value));
         if (TypeArgs.HasValue) TypeArgs = OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => rewrite("typeArgs", BirGenericFrameRole.Lexical, item0)).ToArray());
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite("dotktDelegateSlot", BirGenericFrameRole.Lexical, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite("koltDelegateSlot", BirGenericFrameRole.Lexical, KoltDelegateSlot.Value));
     }
     public override void RewriteOwnFieldsInPlace(
         Func<string, BirGenericFrameRole, TypeNode, TypeNode> rewrite,
@@ -19613,7 +19613,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         if (FuncType.HasValue) FuncType = OptionalField<TypeNode>.Of(rewrite("funcType", BirGenericFrameRole.Lexical, FuncType.Value));
         if (TypeArgs.HasValue) TypeArgs = OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => rewrite("typeArgs", BirGenericFrameRole.Lexical, item0)).ToArray());
         if (SynthClass.HasValue) { visit("synthClass", BirGenericFrameRole.SyntheticDeclaration, new BirGraphSlot(() => (BirGraphValue)SynthClass.Value!, replacement => SynthClass = OptionalField<BirClosureDefinition>.Of((BirClosureDefinition)replacement))); }
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite("dotktDelegateSlot", BirGenericFrameRole.Lexical, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite("koltDelegateSlot", BirGenericFrameRole.Lexical, KoltDelegateSlot.Value));
         if (DelegateCtorRef.HasValue) { visit("delegateCtorRef", BirGenericFrameRole.Lexical, new BirGraphSlot(() => (BirGraphValue)DelegateCtorRef.Value!, replacement => DelegateCtorRef = OptionalField<BirMemberReference>.Of((BirMemberReference)replacement))); }
     }
     public override void RewritePhysicalFieldsInPlace(
@@ -19626,7 +19626,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         if (FuncType.HasValue) FuncType = OptionalField<TypeNode>.Of(type("funcType", BirPhysicalTypeRole.Delegate, FuncType.Value));
         if (TypeArgs.HasValue) TypeArgs = OptionalField<TypeNode[]>.Of(vector("typeArgs", BirPhysicalTypeRole.GenericArgument, TypeArgs.Value));
         if (SynthClass.HasValue) { child("synthClass", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)SynthClass.Value!, replacement => SynthClass = OptionalField<BirClosureDefinition>.Of((BirClosureDefinition)replacement))); }
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(type("dotktDelegateSlot", BirPhysicalTypeRole.Delegate, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(type("koltDelegateSlot", BirPhysicalTypeRole.Delegate, KoltDelegateSlot.Value));
         if (DelegateCtorRef.HasValue) { child("delegateCtorRef", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)DelegateCtorRef.Value!, replacement => DelegateCtorRef = OptionalField<BirMemberReference>.Of((BirMemberReference)replacement))); }
     }
     public override void VisitStringFields(Action<string> visit)
@@ -19635,14 +19635,14 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         if (Method.HasValue) { visit((string)Method.Value); }
         if (FuncType.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)FuncType.Value, visit); }
         if (TypeArgs.HasValue) { foreach (var item0 in TypeArgs.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
-        if (DotktDelegateSlot.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)DotktDelegateSlot.Value, visit); }
+        if (KoltDelegateSlot.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)KoltDelegateSlot.Value, visit); }
     }
     public override void VisitNameFields(Action<string> visit, bool includeVariableNames = true)
     {
         if (ClosureType.HasValue) { BirGraphNameFields.VisitType((TypeNode)ClosureType.Value, visit); }
         if (FuncType.HasValue) { BirGraphNameFields.VisitType((TypeNode)FuncType.Value, visit); }
         if (TypeArgs.HasValue) { foreach (var item0 in TypeArgs.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
-        if (DotktDelegateSlot.HasValue) { BirGraphNameFields.VisitType((TypeNode)DotktDelegateSlot.Value, visit); }
+        if (KoltDelegateSlot.HasValue) { BirGraphNameFields.VisitType((TypeNode)KoltDelegateSlot.Value, visit); }
     }
     public override void VisitChildren(Action<BirGraphValue> visit)
     {
@@ -19676,7 +19676,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         FuncType = FuncType.HasValue ? OptionalField<TypeNode>.Of(CopyType(FuncType.Value)) : FuncType,
         TypeArgs = TypeArgs.HasValue ? OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => CopyType(item0)).ToArray()) : TypeArgs,
         SynthClass = SynthClass.HasValue ? OptionalField<BirClosureDefinition>.Of((BirClosureDefinition)((BirGraphValue)SynthClass.Value).DeepClone()) : SynthClass,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(KoltDelegateSlot.Value)) : KoltDelegateSlot,
         DelegateCtorRef = DelegateCtorRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)((BirGraphValue)DelegateCtorRef.Value).DeepClone()) : DelegateCtorRef,
     };
     public override BirGraphValue DeepClone(Action<BirGraphValue, BirGraphValue> born)
@@ -19688,7 +19688,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
             FuncType = FuncType.HasValue ? OptionalField<TypeNode>.Of(CopyType(FuncType.Value)) : FuncType,
             TypeArgs = TypeArgs.HasValue ? OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => CopyType(item0)).ToArray()) : TypeArgs,
             SynthClass = SynthClass.HasValue ? OptionalField<BirClosureDefinition>.Of((BirClosureDefinition)((BirGraphValue)SynthClass.Value).DeepClone(born)) : SynthClass,
-            DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+            KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(KoltDelegateSlot.Value)) : KoltDelegateSlot,
             DelegateCtorRef = DelegateCtorRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)((BirGraphValue)DelegateCtorRef.Value).DeepClone(born)) : DelegateCtorRef,
         };
         born(this, result);
@@ -19699,7 +19699,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         ClosureType = ClosureType.HasValue ? OptionalField<TypeNode>.Of(rewrite(ClosureType.Value)) : ClosureType,
         FuncType = FuncType.HasValue ? OptionalField<TypeNode>.Of(rewrite(FuncType.Value)) : FuncType,
         TypeArgs = TypeArgs.HasValue ? OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => rewrite(item0)).ToArray()) : TypeArgs,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(rewrite(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(rewrite(KoltDelegateSlot.Value)) : KoltDelegateSlot,
     };
     public override BirGraphValue RewriteGenericFrame(
         Func<BirGenericFrameRole, TypeNode, TypeNode> type,
@@ -19710,7 +19710,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         FuncType = FuncType.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, FuncType.Value)) : FuncType,
         TypeArgs = TypeArgs.HasValue ? OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => type(BirGenericFrameRole.Lexical, item0)).ToArray()) : TypeArgs,
         SynthClass = SynthClass.HasValue ? OptionalField<BirClosureDefinition>.Of((BirClosureDefinition)child(BirGenericFrameRole.SyntheticDeclaration, (BirGraphValue)SynthClass.Value)) : SynthClass,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, KoltDelegateSlot.Value)) : KoltDelegateSlot,
         DelegateCtorRef = DelegateCtorRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)child(BirGenericFrameRole.Lexical, (BirGraphValue)DelegateCtorRef.Value)) : DelegateCtorRef,
     };
     public override void RewriteTypeFieldsInPlace(Func<TypeNode, TypeNode> rewrite)
@@ -19718,7 +19718,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         if (ClosureType.HasValue) ClosureType = OptionalField<TypeNode>.Of(rewrite(ClosureType.Value));
         if (FuncType.HasValue) FuncType = OptionalField<TypeNode>.Of(rewrite(FuncType.Value));
         if (TypeArgs.HasValue) TypeArgs = OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => rewrite(item0)).ToArray());
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite(DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite(KoltDelegateSlot.Value));
     }
     public override void VisitGenericFrame(
         Action<BirGenericFrameRole, TypeNode> type,
@@ -19729,7 +19729,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         if (FuncType.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)FuncType.Value); }
         if (TypeArgs.HasValue) { foreach (var item0 in TypeArgs.Value) { type(BirGenericFrameRole.Lexical, (TypeNode)item0); } }
         if (SynthClass.HasValue) { child(BirGenericFrameRole.SyntheticDeclaration, (BirGraphValue)SynthClass.Value); }
-        if (DotktDelegateSlot.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)DotktDelegateSlot.Value); }
+        if (KoltDelegateSlot.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)KoltDelegateSlot.Value); }
         if (DelegateCtorRef.HasValue) { child(BirGenericFrameRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
     }
     public override void RewriteGenericFrameInPlace(
@@ -19741,7 +19741,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         if (FuncType.HasValue) { FuncType = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, FuncType.Value)); }
         if (TypeArgs.HasValue) { TypeArgs = OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => type(BirGenericFrameRole.Lexical, item0)).ToArray()); }
         if (SynthClass.HasValue) { child(BirGenericFrameRole.SyntheticDeclaration, (BirGraphValue)SynthClass.Value); }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, KoltDelegateSlot.Value)); }
         if (DelegateCtorRef.HasValue) { child(BirGenericFrameRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
     }
     public override void RewriteRepresentationInPlace(
@@ -19753,7 +19753,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         if (FuncType.HasValue) { FuncType = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, FuncType.Value)); }
         if (TypeArgs.HasValue) { TypeArgs = OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => type(BirGenericFrameRole.Lexical, BirRepresentationRole.TypeArguments, item0)).ToArray()); }
         if (SynthClass.HasValue) { child(BirGenericFrameRole.SyntheticDeclaration, BirRepresentationRole.Lexical, (BirGraphValue)SynthClass.Value); }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, KoltDelegateSlot.Value)); }
         if (DelegateCtorRef.HasValue) { child(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
     }
     public override void RewriteOwnershipInPlace(
@@ -19765,7 +19765,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         if (FuncType.HasValue) { FuncType = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, FuncType.Value)); }
         if (TypeArgs.HasValue) { TypeArgs = OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => type(BirOwnershipRole.Lexical, item0)).ToArray()); }
         if (SynthClass.HasValue) { child(BirOwnershipRole.SyntheticDeclaration, (BirGraphValue)SynthClass.Value); }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, KoltDelegateSlot.Value)); }
         if (DelegateCtorRef.HasValue) { child(BirOwnershipRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
     }
     public override bool StructurallyEquals(BirGraphValue other)
@@ -19776,7 +19776,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
             && EqualField(FuncType, value.FuncType, (left, right) => TypeNodeDataEquality.Equal(left, right))
             && EqualField(TypeArgs, value.TypeArgs, (left, right) => EqualItems(left, right, (left0, right0) => TypeNodeDataEquality.Equal(left0, right0)))
             && EqualField(SynthClass, value.SynthClass, (left, right) => ((BirGraphValue)left).StructurallyEquals((BirGraphValue)right))
-            && EqualField(DotktDelegateSlot, value.DotktDelegateSlot, (left, right) => TypeNodeDataEquality.Equal(left, right))
+            && EqualField(KoltDelegateSlot, value.KoltDelegateSlot, (left, right) => TypeNodeDataEquality.Equal(left, right))
             && EqualField(DelegateCtorRef, value.DelegateCtorRef, (left, right) => ((BirGraphValue)left).StructurallyEquals((BirGraphValue)right));
     public override void WriteJson(Utf8JsonWriter writer)
     {
@@ -19788,7 +19788,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         WriteOptional(writer, "funcType", FuncType, (writer, value) => { TypeNode.WriteJson(writer, value); });
         WriteOptional(writer, "typeArgs", TypeArgs, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { TypeNode.WriteJson(writer, item0); } writer.WriteEndArray(); });
         WriteOptional(writer, "synthClass", SynthClass, (writer, value) => { ((BirGraphValue)value).WriteJson(writer); });
-        WriteOptional(writer, "dotktDelegateSlot", DotktDelegateSlot, (writer, value) => { TypeNode.WriteJson(writer, value); });
+        WriteOptional(writer, "koltDelegateSlot", KoltDelegateSlot, (writer, value) => { TypeNode.WriteJson(writer, value); });
         WriteOptional(writer, "delegateCtorRef", DelegateCtorRef, (writer, value) => { ((BirGraphValue)value).WriteJson(writer); });
         writer.WriteEndObject();
     }
@@ -19802,7 +19802,7 @@ internal sealed record BirNewClosure : BirGraphNode, IBirExpression, IBirAttribu
         if (FuncType.IsPresent) result["funcType"] = FuncType.IsNull ? null : TypeNode.Write(FuncType.Value);
         if (TypeArgs.IsPresent) result["typeArgs"] = TypeArgs.IsNull ? null : new JsonArray(TypeArgs.Value.Select(item0 => (JsonNode?)(TypeNode.Write(item0))).ToArray());
         if (SynthClass.IsPresent) result["synthClass"] = SynthClass.IsNull ? null : ((BirGraphValue)SynthClass.Value).ToDom(projected);
-        if (DotktDelegateSlot.IsPresent) result["dotktDelegateSlot"] = DotktDelegateSlot.IsNull ? null : TypeNode.Write(DotktDelegateSlot.Value);
+        if (KoltDelegateSlot.IsPresent) result["koltDelegateSlot"] = KoltDelegateSlot.IsNull ? null : TypeNode.Write(KoltDelegateSlot.Value);
         if (DelegateCtorRef.IsPresent) result["delegateCtorRef"] = DelegateCtorRef.IsNull ? null : ((BirGraphValue)DelegateCtorRef.Value).ToDom(projected);
         projected?.Invoke(this, result);
         return result;
@@ -19822,8 +19822,8 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
     public OptionalField<TypeNode> CompanionReceiver { get; set; }
     public OptionalField<string> DeclarationId { get; set; }
     public OptionalField<BirMethodWitness[]> ProjectedMethodWitnesses { get; set; }
-    public OptionalField<bool> DotktDeclarationIdentityBound { get; set; }
-    public OptionalField<TypeNode> DotktDelegateSlot { get; set; }
+    public OptionalField<bool> KoltDeclarationIdentityBound { get; set; }
+    public OptionalField<TypeNode> KoltDelegateSlot { get; set; }
     public OptionalField<BirTypeParameter[]> _resolvedMethodTypeParams { get; set; }
     public OptionalField<BirMemberReference> DelegateCtorRef { get; set; }
     public OptionalField<BirMemberReference> MemberRef { get; set; }
@@ -19834,7 +19834,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
     public OptionalField<TypeNode> ResolvedMemberReturn { get; set; }
     public override TypeNode? FunctionTypeStamp => FuncType.OrDefault();
     public override OptionalField<string> DeclarationIdentityFact => DeclarationId;
-    public override bool HasDeclaredDelegateSlot => DotktDelegateSlot.IsPresent;
+    public override bool HasDeclaredDelegateSlot => KoltDelegateSlot.IsPresent;
     internal override OptionalField<BirMethodWitness[]> MethodWitnessFacts { get => ProjectedMethodWitnesses; set => ProjectedMethodWitnesses = value; }
     public override OptionalField<TypeNode[]> ApplicationTypeArguments { get => TypeArgs; set => TypeArgs = value; }
     public override void VisitOwnTypeFields(Action<string, TypeNode> visit)
@@ -19843,7 +19843,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { visit("sig", (TypeNode)item0); } }
         if (TypeArgs.HasValue) { foreach (var item0 in TypeArgs.Value) { visit("typeArgs", (TypeNode)item0); } }
         if (CalleeOwner.HasValue) { visit("calleeOwner", (TypeNode)CalleeOwner.Value); }
-        if (DotktDelegateSlot.HasValue) { visit("dotktDelegateSlot", (TypeNode)DotktDelegateSlot.Value); }
+        if (KoltDelegateSlot.HasValue) { visit("koltDelegateSlot", (TypeNode)KoltDelegateSlot.Value); }
         if (CalleeRet.HasValue) { visit("calleeRet", (TypeNode)CalleeRet.Value); }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { visit("calleeParams", (TypeNode)item0); } }
         if (ResolvedMemberParams.HasValue) { foreach (var item0 in ResolvedMemberParams.Value) { visit("resolvedMemberParams", (TypeNode)item0); } }
@@ -19856,7 +19856,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (Sig.HasValue) Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite("sig", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (TypeArgs.HasValue) TypeArgs = OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => rewrite("typeArgs", BirGenericFrameRole.Lexical, item0)).ToArray());
         if (CalleeOwner.HasValue) CalleeOwner = OptionalField<TypeNode>.Of(rewrite("calleeOwner", BirGenericFrameRole.Lexical, CalleeOwner.Value));
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite("dotktDelegateSlot", BirGenericFrameRole.Lexical, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite("koltDelegateSlot", BirGenericFrameRole.Lexical, KoltDelegateSlot.Value));
         if (CalleeRet.HasValue) CalleeRet = OptionalField<TypeNode>.Of(rewrite("calleeRet", BirGenericFrameRole.Lexical, CalleeRet.Value));
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite("calleeParams", BirGenericFrameRole.Lexical, item0)).ToArray());
         if (ResolvedMemberParams.HasValue) ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => rewrite("resolvedMemberParams", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
@@ -19871,7 +19871,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (TypeArgs.HasValue) TypeArgs = OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => rewrite("typeArgs", BirGenericFrameRole.Lexical, item0)).ToArray());
         if (CalleeOwner.HasValue) CalleeOwner = OptionalField<TypeNode>.Of(rewrite("calleeOwner", BirGenericFrameRole.Lexical, CalleeOwner.Value));
         if (ProjectedMethodWitnesses.HasValue) { for (var index0 = 0; index0 < ProjectedMethodWitnesses.Value.Length; index0++) { var at0 = index0; var child0 = ProjectedMethodWitnesses.Value[at0]; visit("projectedMethodWitnesses", BirGenericFrameRole.Lexical, new BirGraphSlot(() => (BirGraphValue)ProjectedMethodWitnesses.Value[at0]!, replacement => ProjectedMethodWitnesses.Value[at0] = (BirMethodWitness)replacement)); } }
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite("dotktDelegateSlot", BirGenericFrameRole.Lexical, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite("koltDelegateSlot", BirGenericFrameRole.Lexical, KoltDelegateSlot.Value));
         if (_resolvedMethodTypeParams.HasValue) { for (var index0 = 0; index0 < _resolvedMethodTypeParams.Value.Length; index0++) { var at0 = index0; var child0 = _resolvedMethodTypeParams.Value[at0]; visit("_resolvedMethodTypeParams", BirGenericFrameRole.ResolvedDeclaration, new BirGraphSlot(() => (BirGraphValue)_resolvedMethodTypeParams.Value[at0]!, replacement => _resolvedMethodTypeParams.Value[at0] = (BirTypeParameter)replacement)); } }
         if (DelegateCtorRef.HasValue) { visit("delegateCtorRef", BirGenericFrameRole.Lexical, new BirGraphSlot(() => (BirGraphValue)DelegateCtorRef.Value!, replacement => DelegateCtorRef = OptionalField<BirMemberReference>.Of((BirMemberReference)replacement))); }
         if (MemberRef.HasValue) { visit("memberRef", BirGenericFrameRole.Lexical, new BirGraphSlot(() => (BirGraphValue)MemberRef.Value!, replacement => MemberRef = OptionalField<BirMemberReference>.Of((BirMemberReference)replacement))); }
@@ -19890,7 +19890,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (TypeArgs.HasValue) TypeArgs = OptionalField<TypeNode[]>.Of(vector("typeArgs", BirPhysicalTypeRole.GenericArgument, TypeArgs.Value));
         if (CalleeOwner.HasValue) CalleeOwner = OptionalField<TypeNode>.Of(type("calleeOwner", BirPhysicalTypeRole.Value, CalleeOwner.Value));
         if (ProjectedMethodWitnesses.HasValue) { for (var index0 = 0; index0 < ProjectedMethodWitnesses.Value.Length; index0++) { var at0 = index0; var child0 = ProjectedMethodWitnesses.Value[at0]; child("projectedMethodWitnesses", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)ProjectedMethodWitnesses.Value[at0]!, replacement => ProjectedMethodWitnesses.Value[at0] = (BirMethodWitness)replacement)); } }
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(type("dotktDelegateSlot", BirPhysicalTypeRole.Delegate, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(type("koltDelegateSlot", BirPhysicalTypeRole.Delegate, KoltDelegateSlot.Value));
         if (_resolvedMethodTypeParams.HasValue) { for (var index0 = 0; index0 < _resolvedMethodTypeParams.Value.Length; index0++) { var at0 = index0; var child0 = _resolvedMethodTypeParams.Value[at0]; child("_resolvedMethodTypeParams", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)_resolvedMethodTypeParams.Value[at0]!, replacement => _resolvedMethodTypeParams.Value[at0] = (BirTypeParameter)replacement)); } }
         if (DelegateCtorRef.HasValue) { child("delegateCtorRef", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)DelegateCtorRef.Value!, replacement => DelegateCtorRef = OptionalField<BirMemberReference>.Of((BirMemberReference)replacement))); }
         if (MemberRef.HasValue) { child("memberRef", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)MemberRef.Value!, replacement => MemberRef = OptionalField<BirMemberReference>.Of((BirMemberReference)replacement))); }
@@ -19907,7 +19907,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (TypeArgs.HasValue) { foreach (var item0 in TypeArgs.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
         if (CalleeOwner.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)CalleeOwner.Value, visit); }
         if (DeclarationId.HasValue) { visit((string)DeclarationId.Value); }
-        if (DotktDelegateSlot.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)DotktDelegateSlot.Value, visit); }
+        if (KoltDelegateSlot.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)KoltDelegateSlot.Value, visit); }
         if (CalleeRet.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)CalleeRet.Value, visit); }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
         if (ResolvedMemberParams.HasValue) { foreach (var item0 in ResolvedMemberParams.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
@@ -19919,7 +19919,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
         if (TypeArgs.HasValue) { foreach (var item0 in TypeArgs.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
         if (CalleeOwner.HasValue) { BirGraphNameFields.VisitType((TypeNode)CalleeOwner.Value, visit); }
-        if (DotktDelegateSlot.HasValue) { BirGraphNameFields.VisitType((TypeNode)DotktDelegateSlot.Value, visit); }
+        if (KoltDelegateSlot.HasValue) { BirGraphNameFields.VisitType((TypeNode)KoltDelegateSlot.Value, visit); }
         if (CalleeRet.HasValue) { BirGraphNameFields.VisitType((TypeNode)CalleeRet.Value, visit); }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
         if (ResolvedMemberParams.HasValue) { foreach (var item0 in ResolvedMemberParams.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
@@ -19962,7 +19962,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         CalleeOwner = CalleeOwner.HasValue ? OptionalField<TypeNode>.Of(CopyType(CalleeOwner.Value)) : CalleeOwner,
         CompanionReceiver = CompanionReceiver.HasValue ? OptionalField<TypeNode>.Of(CopyType(CompanionReceiver.Value)) : CompanionReceiver,
         ProjectedMethodWitnesses = ProjectedMethodWitnesses.HasValue ? OptionalField<BirMethodWitness[]>.Of(ProjectedMethodWitnesses.Value.Select(item0 => (BirMethodWitness)((BirGraphValue)item0).DeepClone()).ToArray()) : ProjectedMethodWitnesses,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(KoltDelegateSlot.Value)) : KoltDelegateSlot,
         _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)((BirGraphValue)item0).DeepClone()).ToArray()) : _resolvedMethodTypeParams,
         DelegateCtorRef = DelegateCtorRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)((BirGraphValue)DelegateCtorRef.Value).DeepClone()) : DelegateCtorRef,
         MemberRef = MemberRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)((BirGraphValue)MemberRef.Value).DeepClone()) : MemberRef,
@@ -19981,7 +19981,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
             CalleeOwner = CalleeOwner.HasValue ? OptionalField<TypeNode>.Of(CopyType(CalleeOwner.Value)) : CalleeOwner,
             CompanionReceiver = CompanionReceiver.HasValue ? OptionalField<TypeNode>.Of(CopyType(CompanionReceiver.Value)) : CompanionReceiver,
             ProjectedMethodWitnesses = ProjectedMethodWitnesses.HasValue ? OptionalField<BirMethodWitness[]>.Of(ProjectedMethodWitnesses.Value.Select(item0 => (BirMethodWitness)((BirGraphValue)item0).DeepClone(born)).ToArray()) : ProjectedMethodWitnesses,
-            DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+            KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(KoltDelegateSlot.Value)) : KoltDelegateSlot,
             _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)((BirGraphValue)item0).DeepClone(born)).ToArray()) : _resolvedMethodTypeParams,
             DelegateCtorRef = DelegateCtorRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)((BirGraphValue)DelegateCtorRef.Value).DeepClone(born)) : DelegateCtorRef,
             MemberRef = MemberRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)((BirGraphValue)MemberRef.Value).DeepClone(born)) : MemberRef,
@@ -19999,7 +19999,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         Sig = Sig.HasValue ? OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite(item0)).ToArray()) : Sig,
         TypeArgs = TypeArgs.HasValue ? OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => rewrite(item0)).ToArray()) : TypeArgs,
         CalleeOwner = CalleeOwner.HasValue ? OptionalField<TypeNode>.Of(rewrite(CalleeOwner.Value)) : CalleeOwner,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(rewrite(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(rewrite(KoltDelegateSlot.Value)) : KoltDelegateSlot,
         CalleeRet = CalleeRet.HasValue ? OptionalField<TypeNode>.Of(rewrite(CalleeRet.Value)) : CalleeRet,
         CalleeParams = CalleeParams.HasValue ? OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite(item0)).ToArray()) : CalleeParams,
         ResolvedMemberParams = ResolvedMemberParams.HasValue ? OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => rewrite(item0)).ToArray()) : ResolvedMemberParams,
@@ -20015,7 +20015,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         CalleeOwner = CalleeOwner.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, CalleeOwner.Value)) : CalleeOwner,
         CompanionReceiver = CompanionReceiver.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.FrozenSourceFact, CompanionReceiver.Value)) : CompanionReceiver,
         ProjectedMethodWitnesses = ProjectedMethodWitnesses.HasValue ? OptionalField<BirMethodWitness[]>.Of(ProjectedMethodWitnesses.Value.Select(item0 => (BirMethodWitness)child(BirGenericFrameRole.Lexical, (BirGraphValue)item0)).ToArray()) : ProjectedMethodWitnesses,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, KoltDelegateSlot.Value)) : KoltDelegateSlot,
         _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0)).ToArray()) : _resolvedMethodTypeParams,
         DelegateCtorRef = DelegateCtorRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)child(BirGenericFrameRole.Lexical, (BirGraphValue)DelegateCtorRef.Value)) : DelegateCtorRef,
         MemberRef = MemberRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)child(BirGenericFrameRole.Lexical, (BirGraphValue)MemberRef.Value)) : MemberRef,
@@ -20030,7 +20030,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (Sig.HasValue) Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite(item0)).ToArray());
         if (TypeArgs.HasValue) TypeArgs = OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => rewrite(item0)).ToArray());
         if (CalleeOwner.HasValue) CalleeOwner = OptionalField<TypeNode>.Of(rewrite(CalleeOwner.Value));
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite(DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite(KoltDelegateSlot.Value));
         if (CalleeRet.HasValue) CalleeRet = OptionalField<TypeNode>.Of(rewrite(CalleeRet.Value));
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite(item0)).ToArray());
         if (ResolvedMemberParams.HasValue) ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => rewrite(item0)).ToArray());
@@ -20046,7 +20046,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (CalleeOwner.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)CalleeOwner.Value); }
         if (CompanionReceiver.HasValue) { type(BirGenericFrameRole.FrozenSourceFact, (TypeNode)CompanionReceiver.Value); }
         if (ProjectedMethodWitnesses.HasValue) { foreach (var item0 in ProjectedMethodWitnesses.Value) { child(BirGenericFrameRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)DotktDelegateSlot.Value); }
+        if (KoltDelegateSlot.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)KoltDelegateSlot.Value); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0); } }
         if (DelegateCtorRef.HasValue) { child(BirGenericFrameRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
         if (MemberRef.HasValue) { child(BirGenericFrameRole.Lexical, (BirGraphValue)MemberRef.Value); }
@@ -20065,7 +20065,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (CalleeOwner.HasValue) { CalleeOwner = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, CalleeOwner.Value)); }
         if (CompanionReceiver.HasValue) { CompanionReceiver = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.FrozenSourceFact, CompanionReceiver.Value)); }
         if (ProjectedMethodWitnesses.HasValue) { foreach (var item0 in ProjectedMethodWitnesses.Value) { child(BirGenericFrameRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, KoltDelegateSlot.Value)); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0); } }
         if (DelegateCtorRef.HasValue) { child(BirGenericFrameRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
         if (MemberRef.HasValue) { child(BirGenericFrameRole.Lexical, (BirGraphValue)MemberRef.Value); }
@@ -20083,7 +20083,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (TypeArgs.HasValue) { TypeArgs = OptionalField<TypeNode[]>.Of(TypeArgs.Value.Select(item0 => type(BirGenericFrameRole.Lexical, BirRepresentationRole.TypeArguments, item0)).ToArray()); }
         if (CalleeOwner.HasValue) { CalleeOwner = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, CalleeOwner.Value)); }
         if (ProjectedMethodWitnesses.HasValue) { foreach (var item0 in ProjectedMethodWitnesses.Value) { child(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, KoltDelegateSlot.Value)); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, BirRepresentationRole.Lexical, (BirGraphValue)item0); } }
         if (DelegateCtorRef.HasValue) { child(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
         if (MemberRef.HasValue) { child(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, (BirGraphValue)MemberRef.Value); }
@@ -20102,7 +20102,7 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (CalleeOwner.HasValue) { CalleeOwner = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, CalleeOwner.Value)); }
         if (CompanionReceiver.HasValue) { CompanionReceiver = OptionalField<TypeNode>.Of(type(BirOwnershipRole.FrozenFact, CompanionReceiver.Value)); }
         if (ProjectedMethodWitnesses.HasValue) { foreach (var item0 in ProjectedMethodWitnesses.Value) { child(BirOwnershipRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, KoltDelegateSlot.Value)); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirOwnershipRole.Lexical, (BirGraphValue)item0); } }
         if (DelegateCtorRef.HasValue) { child(BirOwnershipRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
         if (MemberRef.HasValue) { child(BirOwnershipRole.Lexical, (BirGraphValue)MemberRef.Value); }
@@ -20121,8 +20121,8 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
             && EqualField(CompanionReceiver, value.CompanionReceiver, (left, right) => TypeNodeDataEquality.Equal(left, right))
             && EqualField(DeclarationId, value.DeclarationId, (left, right) => EqualityComparer<string>.Default.Equals(left, right))
             && EqualField(ProjectedMethodWitnesses, value.ProjectedMethodWitnesses, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
-            && EqualField(DotktDeclarationIdentityBound, value.DotktDeclarationIdentityBound, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
-            && EqualField(DotktDelegateSlot, value.DotktDelegateSlot, (left, right) => TypeNodeDataEquality.Equal(left, right))
+            && EqualField(KoltDeclarationIdentityBound, value.KoltDeclarationIdentityBound, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
+            && EqualField(KoltDelegateSlot, value.KoltDelegateSlot, (left, right) => TypeNodeDataEquality.Equal(left, right))
             && EqualField(_resolvedMethodTypeParams, value._resolvedMethodTypeParams, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
             && EqualField(DelegateCtorRef, value.DelegateCtorRef, (left, right) => ((BirGraphValue)left).StructurallyEquals((BirGraphValue)right))
             && EqualField(MemberRef, value.MemberRef, (left, right) => ((BirGraphValue)left).StructurallyEquals((BirGraphValue)right))
@@ -20143,8 +20143,8 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         WriteOptional(writer, "companionReceiver", CompanionReceiver, (writer, value) => { writer.WriteStringValue(TypeNode.ToJson(value)); });
         WriteOptional(writer, "declarationId", DeclarationId, (writer, value) => { writer.WriteStringValue(value); });
         WriteOptional(writer, "projectedMethodWitnesses", ProjectedMethodWitnesses, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
-        WriteOptional(writer, "dotktDeclarationIdentityBound", DotktDeclarationIdentityBound, (writer, value) => { writer.WriteBooleanValue(value); });
-        WriteOptional(writer, "dotktDelegateSlot", DotktDelegateSlot, (writer, value) => { TypeNode.WriteJson(writer, value); });
+        WriteOptional(writer, "koltDeclarationIdentityBound", KoltDeclarationIdentityBound, (writer, value) => { writer.WriteBooleanValue(value); });
+        WriteOptional(writer, "koltDelegateSlot", KoltDelegateSlot, (writer, value) => { TypeNode.WriteJson(writer, value); });
         WriteOptional(writer, "_resolvedMethodTypeParams", _resolvedMethodTypeParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
         WriteOptional(writer, "delegateCtorRef", DelegateCtorRef, (writer, value) => { ((BirGraphValue)value).WriteJson(writer); });
         WriteOptional(writer, "memberRef", MemberRef, (writer, value) => { ((BirGraphValue)value).WriteJson(writer); });
@@ -20167,8 +20167,8 @@ internal sealed record BirNewDelegate : BirGraphNode, IBirExpression, IBirAttrib
         if (CompanionReceiver.IsPresent) result["companionReceiver"] = CompanionReceiver.IsNull ? null : JsonValue.Create(TypeNode.ToJson(CompanionReceiver.Value));
         if (DeclarationId.IsPresent) result["declarationId"] = DeclarationId.IsNull ? null : JsonValue.Create(DeclarationId.Value);
         if (ProjectedMethodWitnesses.IsPresent) result["projectedMethodWitnesses"] = ProjectedMethodWitnesses.IsNull ? null : new JsonArray(ProjectedMethodWitnesses.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
-        if (DotktDeclarationIdentityBound.IsPresent) result["dotktDeclarationIdentityBound"] = DotktDeclarationIdentityBound.IsNull ? null : JsonValue.Create(DotktDeclarationIdentityBound.Value);
-        if (DotktDelegateSlot.IsPresent) result["dotktDelegateSlot"] = DotktDelegateSlot.IsNull ? null : TypeNode.Write(DotktDelegateSlot.Value);
+        if (KoltDeclarationIdentityBound.IsPresent) result["koltDeclarationIdentityBound"] = KoltDeclarationIdentityBound.IsNull ? null : JsonValue.Create(KoltDeclarationIdentityBound.Value);
+        if (KoltDelegateSlot.IsPresent) result["koltDelegateSlot"] = KoltDelegateSlot.IsNull ? null : TypeNode.Write(KoltDelegateSlot.Value);
         if (_resolvedMethodTypeParams.IsPresent) result["_resolvedMethodTypeParams"] = _resolvedMethodTypeParams.IsNull ? null : new JsonArray(_resolvedMethodTypeParams.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
         if (DelegateCtorRef.IsPresent) result["delegateCtorRef"] = DelegateCtorRef.IsNull ? null : ((BirGraphValue)DelegateCtorRef.Value).ToDom(projected);
         if (MemberRef.IsPresent) result["memberRef"] = MemberRef.IsNull ? null : ((BirGraphValue)MemberRef.Value).ToDom(projected);
@@ -22926,8 +22926,8 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
     public OptionalField<BirMethodWitness[]> ProjectedMethodWitnesses { get; set; }
     public OptionalField<bool> DeclarationReferencedIntrinsic { get; set; }
     public OptionalField<bool> CompanionCall { get; set; }
-    public OptionalField<bool> DotktDeclarationIdentityBound { get; set; }
-    public OptionalField<TypeNode> DotktDelegateSlot { get; set; }
+    public OptionalField<bool> KoltDeclarationIdentityBound { get; set; }
+    public OptionalField<TypeNode> KoltDelegateSlot { get; set; }
     public OptionalField<BirTypeParameter[]> _resolvedMethodTypeParams { get; set; }
     public OptionalField<BirMemberReference> DelegateCtorRef { get; set; }
     public OptionalField<int> LocalMethodDefinitionSlot { get; set; }
@@ -22941,7 +22941,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
     public OptionalField<TypeNode> ResolvedMemberReturn { get; set; }
     public override TypeNode? FunctionTypeStamp => FuncType.OrDefault();
     public override OptionalField<string> DeclarationIdentityFact => DeclarationId;
-    public override bool HasDeclaredDelegateSlot => DotktDelegateSlot.IsPresent;
+    public override bool HasDeclaredDelegateSlot => KoltDelegateSlot.IsPresent;
     internal override OptionalField<BirMethodWitness[]> MethodWitnessFacts { get => ProjectedMethodWitnesses; set => ProjectedMethodWitnesses = value; }
     public override OptionalField<TypeNode[]> ApplicationTypeArguments { get => TypeArgs; set => TypeArgs = value; }
     public override void VisitOwnTypeFields(Action<string, TypeNode> visit)
@@ -22953,7 +22953,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (CalleeOwner.HasValue) { visit("calleeOwner", (TypeNode)CalleeOwner.Value); }
         if (MemberSignature.HasValue) { foreach (var item0 in MemberSignature.Value) { visit("memberSignature", (TypeNode)item0); } }
         if (MemberReturnType.HasValue) { visit("memberReturnType", (TypeNode)MemberReturnType.Value); }
-        if (DotktDelegateSlot.HasValue) { visit("dotktDelegateSlot", (TypeNode)DotktDelegateSlot.Value); }
+        if (KoltDelegateSlot.HasValue) { visit("koltDelegateSlot", (TypeNode)KoltDelegateSlot.Value); }
         if (CalleeRet.HasValue) { visit("calleeRet", (TypeNode)CalleeRet.Value); }
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { visit("sig", (TypeNode)item0); } }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { visit("calleeParams", (TypeNode)item0); } }
@@ -22970,7 +22970,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (CalleeOwner.HasValue) CalleeOwner = OptionalField<TypeNode>.Of(rewrite("calleeOwner", BirGenericFrameRole.Lexical, CalleeOwner.Value));
         if (MemberSignature.HasValue) MemberSignature = OptionalField<TypeNode[]>.Of(MemberSignature.Value.Select(item0 => rewrite("memberSignature", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (MemberReturnType.HasValue) MemberReturnType = OptionalField<TypeNode>.Of(rewrite("memberReturnType", BirGenericFrameRole.ReferencedDeclaration, MemberReturnType.Value));
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite("dotktDelegateSlot", BirGenericFrameRole.Lexical, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite("koltDelegateSlot", BirGenericFrameRole.Lexical, KoltDelegateSlot.Value));
         if (CalleeRet.HasValue) CalleeRet = OptionalField<TypeNode>.Of(rewrite("calleeRet", BirGenericFrameRole.Lexical, CalleeRet.Value));
         if (Sig.HasValue) Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite("sig", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite("calleeParams", BirGenericFrameRole.Lexical, item0)).ToArray());
@@ -22992,7 +22992,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (MemberSignature.HasValue) MemberSignature = OptionalField<TypeNode[]>.Of(MemberSignature.Value.Select(item0 => rewrite("memberSignature", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (MemberReturnType.HasValue) MemberReturnType = OptionalField<TypeNode>.Of(rewrite("memberReturnType", BirGenericFrameRole.ReferencedDeclaration, MemberReturnType.Value));
         if (ProjectedMethodWitnesses.HasValue) { for (var index0 = 0; index0 < ProjectedMethodWitnesses.Value.Length; index0++) { var at0 = index0; var child0 = ProjectedMethodWitnesses.Value[at0]; visit("projectedMethodWitnesses", BirGenericFrameRole.Lexical, new BirGraphSlot(() => (BirGraphValue)ProjectedMethodWitnesses.Value[at0]!, replacement => ProjectedMethodWitnesses.Value[at0] = (BirMethodWitness)replacement)); } }
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite("dotktDelegateSlot", BirGenericFrameRole.Lexical, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite("koltDelegateSlot", BirGenericFrameRole.Lexical, KoltDelegateSlot.Value));
         if (_resolvedMethodTypeParams.HasValue) { for (var index0 = 0; index0 < _resolvedMethodTypeParams.Value.Length; index0++) { var at0 = index0; var child0 = _resolvedMethodTypeParams.Value[at0]; visit("_resolvedMethodTypeParams", BirGenericFrameRole.ResolvedDeclaration, new BirGraphSlot(() => (BirGraphValue)_resolvedMethodTypeParams.Value[at0]!, replacement => _resolvedMethodTypeParams.Value[at0] = (BirTypeParameter)replacement)); } }
         if (DelegateCtorRef.HasValue) { visit("delegateCtorRef", BirGenericFrameRole.Lexical, new BirGraphSlot(() => (BirGraphValue)DelegateCtorRef.Value!, replacement => DelegateCtorRef = OptionalField<BirMemberReference>.Of((BirMemberReference)replacement))); }
         if (MemberRef.HasValue) { visit("memberRef", BirGenericFrameRole.Lexical, new BirGraphSlot(() => (BirGraphValue)MemberRef.Value!, replacement => MemberRef = OptionalField<BirMemberReference>.Of((BirMemberReference)replacement))); }
@@ -23019,7 +23019,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (MemberSignature.HasValue) MemberSignature = OptionalField<TypeNode[]>.Of(vector("memberSignature", BirPhysicalTypeRole.Value, MemberSignature.Value));
         if (MemberReturnType.HasValue) MemberReturnType = OptionalField<TypeNode>.Of(type("memberReturnType", BirPhysicalTypeRole.Structural, MemberReturnType.Value));
         if (ProjectedMethodWitnesses.HasValue) { for (var index0 = 0; index0 < ProjectedMethodWitnesses.Value.Length; index0++) { var at0 = index0; var child0 = ProjectedMethodWitnesses.Value[at0]; child("projectedMethodWitnesses", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)ProjectedMethodWitnesses.Value[at0]!, replacement => ProjectedMethodWitnesses.Value[at0] = (BirMethodWitness)replacement)); } }
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(type("dotktDelegateSlot", BirPhysicalTypeRole.Delegate, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(type("koltDelegateSlot", BirPhysicalTypeRole.Delegate, KoltDelegateSlot.Value));
         if (_resolvedMethodTypeParams.HasValue) { for (var index0 = 0; index0 < _resolvedMethodTypeParams.Value.Length; index0++) { var at0 = index0; var child0 = _resolvedMethodTypeParams.Value[at0]; child("_resolvedMethodTypeParams", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)_resolvedMethodTypeParams.Value[at0]!, replacement => _resolvedMethodTypeParams.Value[at0] = (BirTypeParameter)replacement)); } }
         if (DelegateCtorRef.HasValue) { child("delegateCtorRef", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)DelegateCtorRef.Value!, replacement => DelegateCtorRef = OptionalField<BirMemberReference>.Of((BirMemberReference)replacement))); }
         if (MemberRef.HasValue) { child("memberRef", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)MemberRef.Value!, replacement => MemberRef = OptionalField<BirMemberReference>.Of((BirMemberReference)replacement))); }
@@ -23042,7 +23042,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (MemberVisibility.HasValue) { visit((string)MemberVisibility.Value); }
         if (MemberSignature.HasValue) { foreach (var item0 in MemberSignature.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
         if (MemberReturnType.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)MemberReturnType.Value, visit); }
-        if (DotktDelegateSlot.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)DotktDelegateSlot.Value, visit); }
+        if (KoltDelegateSlot.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)KoltDelegateSlot.Value, visit); }
         if (CalleeRet.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)CalleeRet.Value, visit); }
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
@@ -23058,7 +23058,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (CalleeOwner.HasValue) { BirGraphNameFields.VisitType((TypeNode)CalleeOwner.Value, visit); }
         if (MemberSignature.HasValue) { foreach (var item0 in MemberSignature.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
         if (MemberReturnType.HasValue) { BirGraphNameFields.VisitType((TypeNode)MemberReturnType.Value, visit); }
-        if (DotktDelegateSlot.HasValue) { BirGraphNameFields.VisitType((TypeNode)DotktDelegateSlot.Value, visit); }
+        if (KoltDelegateSlot.HasValue) { BirGraphNameFields.VisitType((TypeNode)KoltDelegateSlot.Value, visit); }
         if (CalleeRet.HasValue) { BirGraphNameFields.VisitType((TypeNode)CalleeRet.Value, visit); }
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
@@ -23124,7 +23124,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         MemberSignature = MemberSignature.HasValue ? OptionalField<TypeNode[]>.Of(MemberSignature.Value.Select(item0 => CopyType(item0)).ToArray()) : MemberSignature,
         MemberReturnType = MemberReturnType.HasValue ? OptionalField<TypeNode>.Of(CopyType(MemberReturnType.Value)) : MemberReturnType,
         ProjectedMethodWitnesses = ProjectedMethodWitnesses.HasValue ? OptionalField<BirMethodWitness[]>.Of(ProjectedMethodWitnesses.Value.Select(item0 => (BirMethodWitness)((BirGraphValue)item0).DeepClone()).ToArray()) : ProjectedMethodWitnesses,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(KoltDelegateSlot.Value)) : KoltDelegateSlot,
         _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)((BirGraphValue)item0).DeepClone()).ToArray()) : _resolvedMethodTypeParams,
         DelegateCtorRef = DelegateCtorRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)((BirGraphValue)DelegateCtorRef.Value).DeepClone()) : DelegateCtorRef,
         MemberRef = MemberRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)((BirGraphValue)MemberRef.Value).DeepClone()) : MemberRef,
@@ -23151,7 +23151,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
             MemberSignature = MemberSignature.HasValue ? OptionalField<TypeNode[]>.Of(MemberSignature.Value.Select(item0 => CopyType(item0)).ToArray()) : MemberSignature,
             MemberReturnType = MemberReturnType.HasValue ? OptionalField<TypeNode>.Of(CopyType(MemberReturnType.Value)) : MemberReturnType,
             ProjectedMethodWitnesses = ProjectedMethodWitnesses.HasValue ? OptionalField<BirMethodWitness[]>.Of(ProjectedMethodWitnesses.Value.Select(item0 => (BirMethodWitness)((BirGraphValue)item0).DeepClone(born)).ToArray()) : ProjectedMethodWitnesses,
-            DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+            KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(KoltDelegateSlot.Value)) : KoltDelegateSlot,
             _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)((BirGraphValue)item0).DeepClone(born)).ToArray()) : _resolvedMethodTypeParams,
             DelegateCtorRef = DelegateCtorRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)((BirGraphValue)DelegateCtorRef.Value).DeepClone(born)) : DelegateCtorRef,
             MemberRef = MemberRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)((BirGraphValue)MemberRef.Value).DeepClone(born)) : MemberRef,
@@ -23174,7 +23174,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         CalleeOwner = CalleeOwner.HasValue ? OptionalField<TypeNode>.Of(rewrite(CalleeOwner.Value)) : CalleeOwner,
         MemberSignature = MemberSignature.HasValue ? OptionalField<TypeNode[]>.Of(MemberSignature.Value.Select(item0 => rewrite(item0)).ToArray()) : MemberSignature,
         MemberReturnType = MemberReturnType.HasValue ? OptionalField<TypeNode>.Of(rewrite(MemberReturnType.Value)) : MemberReturnType,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(rewrite(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(rewrite(KoltDelegateSlot.Value)) : KoltDelegateSlot,
         CalleeRet = CalleeRet.HasValue ? OptionalField<TypeNode>.Of(rewrite(CalleeRet.Value)) : CalleeRet,
         Sig = Sig.HasValue ? OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite(item0)).ToArray()) : Sig,
         CalleeParams = CalleeParams.HasValue ? OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite(item0)).ToArray()) : CalleeParams,
@@ -23197,7 +23197,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         MemberSignature = MemberSignature.HasValue ? OptionalField<TypeNode[]>.Of(MemberSignature.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray()) : MemberSignature,
         MemberReturnType = MemberReturnType.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.ReferencedDeclaration, MemberReturnType.Value)) : MemberReturnType,
         ProjectedMethodWitnesses = ProjectedMethodWitnesses.HasValue ? OptionalField<BirMethodWitness[]>.Of(ProjectedMethodWitnesses.Value.Select(item0 => (BirMethodWitness)child(BirGenericFrameRole.Lexical, (BirGraphValue)item0)).ToArray()) : ProjectedMethodWitnesses,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, KoltDelegateSlot.Value)) : KoltDelegateSlot,
         _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0)).ToArray()) : _resolvedMethodTypeParams,
         DelegateCtorRef = DelegateCtorRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)child(BirGenericFrameRole.Lexical, (BirGraphValue)DelegateCtorRef.Value)) : DelegateCtorRef,
         MemberRef = MemberRef.HasValue ? OptionalField<BirMemberReference>.Of((BirMemberReference)child(BirGenericFrameRole.Lexical, (BirGraphValue)MemberRef.Value)) : MemberRef,
@@ -23217,7 +23217,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (CalleeOwner.HasValue) CalleeOwner = OptionalField<TypeNode>.Of(rewrite(CalleeOwner.Value));
         if (MemberSignature.HasValue) MemberSignature = OptionalField<TypeNode[]>.Of(MemberSignature.Value.Select(item0 => rewrite(item0)).ToArray());
         if (MemberReturnType.HasValue) MemberReturnType = OptionalField<TypeNode>.Of(rewrite(MemberReturnType.Value));
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite(DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite(KoltDelegateSlot.Value));
         if (CalleeRet.HasValue) CalleeRet = OptionalField<TypeNode>.Of(rewrite(CalleeRet.Value));
         if (Sig.HasValue) Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite(item0)).ToArray());
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite(item0)).ToArray());
@@ -23240,7 +23240,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (MemberSignature.HasValue) { foreach (var item0 in MemberSignature.Value) { type(BirGenericFrameRole.ReferencedDeclaration, (TypeNode)item0); } }
         if (MemberReturnType.HasValue) { type(BirGenericFrameRole.ReferencedDeclaration, (TypeNode)MemberReturnType.Value); }
         if (ProjectedMethodWitnesses.HasValue) { foreach (var item0 in ProjectedMethodWitnesses.Value) { child(BirGenericFrameRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)DotktDelegateSlot.Value); }
+        if (KoltDelegateSlot.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)KoltDelegateSlot.Value); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0); } }
         if (DelegateCtorRef.HasValue) { child(BirGenericFrameRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
         if (MemberRef.HasValue) { child(BirGenericFrameRole.Lexical, (BirGraphValue)MemberRef.Value); }
@@ -23267,7 +23267,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (MemberSignature.HasValue) { MemberSignature = OptionalField<TypeNode[]>.Of(MemberSignature.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray()); }
         if (MemberReturnType.HasValue) { MemberReturnType = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.ReferencedDeclaration, MemberReturnType.Value)); }
         if (ProjectedMethodWitnesses.HasValue) { foreach (var item0 in ProjectedMethodWitnesses.Value) { child(BirGenericFrameRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, KoltDelegateSlot.Value)); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0); } }
         if (DelegateCtorRef.HasValue) { child(BirGenericFrameRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
         if (MemberRef.HasValue) { child(BirGenericFrameRole.Lexical, (BirGraphValue)MemberRef.Value); }
@@ -23293,7 +23293,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (MemberSignature.HasValue) { MemberSignature = OptionalField<TypeNode[]>.Of(MemberSignature.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, BirRepresentationRole.Declaration, item0)).ToArray()); }
         if (MemberReturnType.HasValue) { MemberReturnType = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.ReferencedDeclaration, BirRepresentationRole.Declaration, MemberReturnType.Value)); }
         if (ProjectedMethodWitnesses.HasValue) { foreach (var item0 in ProjectedMethodWitnesses.Value) { child(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, KoltDelegateSlot.Value)); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, BirRepresentationRole.Lexical, (BirGraphValue)item0); } }
         if (DelegateCtorRef.HasValue) { child(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
         if (MemberRef.HasValue) { child(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, (BirGraphValue)MemberRef.Value); }
@@ -23320,7 +23320,7 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (MemberSignature.HasValue) { MemberSignature = OptionalField<TypeNode[]>.Of(MemberSignature.Value.Select(item0 => type(BirOwnershipRole.MemberDescriptor, item0)).ToArray()); }
         if (MemberReturnType.HasValue) { MemberReturnType = OptionalField<TypeNode>.Of(type(BirOwnershipRole.MemberDescriptor, MemberReturnType.Value)); }
         if (ProjectedMethodWitnesses.HasValue) { foreach (var item0 in ProjectedMethodWitnesses.Value) { child(BirOwnershipRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, KoltDelegateSlot.Value)); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirOwnershipRole.Lexical, (BirGraphValue)item0); } }
         if (DelegateCtorRef.HasValue) { child(BirOwnershipRole.Lexical, (BirGraphValue)DelegateCtorRef.Value); }
         if (MemberRef.HasValue) { child(BirOwnershipRole.Lexical, (BirGraphValue)MemberRef.Value); }
@@ -23358,8 +23358,8 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
             && EqualField(ProjectedMethodWitnesses, value.ProjectedMethodWitnesses, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
             && EqualField(DeclarationReferencedIntrinsic, value.DeclarationReferencedIntrinsic, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(CompanionCall, value.CompanionCall, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
-            && EqualField(DotktDeclarationIdentityBound, value.DotktDeclarationIdentityBound, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
-            && EqualField(DotktDelegateSlot, value.DotktDelegateSlot, (left, right) => TypeNodeDataEquality.Equal(left, right))
+            && EqualField(KoltDeclarationIdentityBound, value.KoltDeclarationIdentityBound, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
+            && EqualField(KoltDelegateSlot, value.KoltDelegateSlot, (left, right) => TypeNodeDataEquality.Equal(left, right))
             && EqualField(_resolvedMethodTypeParams, value._resolvedMethodTypeParams, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
             && EqualField(DelegateCtorRef, value.DelegateCtorRef, (left, right) => ((BirGraphValue)left).StructurallyEquals((BirGraphValue)right))
             && EqualField(LocalMethodDefinitionSlot, value.LocalMethodDefinitionSlot, (left, right) => EqualityComparer<int>.Default.Equals(left, right))
@@ -23394,8 +23394,8 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         WriteOptional(writer, "projectedMethodWitnesses", ProjectedMethodWitnesses, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
         WriteOptional(writer, "declarationReferencedIntrinsic", DeclarationReferencedIntrinsic, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "companionCall", CompanionCall, (writer, value) => { writer.WriteBooleanValue(value); });
-        WriteOptional(writer, "dotktDeclarationIdentityBound", DotktDeclarationIdentityBound, (writer, value) => { writer.WriteBooleanValue(value); });
-        WriteOptional(writer, "dotktDelegateSlot", DotktDelegateSlot, (writer, value) => { TypeNode.WriteJson(writer, value); });
+        WriteOptional(writer, "koltDeclarationIdentityBound", KoltDeclarationIdentityBound, (writer, value) => { writer.WriteBooleanValue(value); });
+        WriteOptional(writer, "koltDelegateSlot", KoltDelegateSlot, (writer, value) => { TypeNode.WriteJson(writer, value); });
         WriteOptional(writer, "_resolvedMethodTypeParams", _resolvedMethodTypeParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
         WriteOptional(writer, "delegateCtorRef", DelegateCtorRef, (writer, value) => { ((BirGraphValue)value).WriteJson(writer); });
         WriteOptional(writer, "localMethodDefinitionSlot", LocalMethodDefinitionSlot, (writer, value) => { writer.WriteNumberValue(value); });
@@ -23432,8 +23432,8 @@ internal sealed record BirNewBoundDelegate : BirGraphNode, IBirExpression, IBirA
         if (ProjectedMethodWitnesses.IsPresent) result["projectedMethodWitnesses"] = ProjectedMethodWitnesses.IsNull ? null : new JsonArray(ProjectedMethodWitnesses.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
         if (DeclarationReferencedIntrinsic.IsPresent) result["declarationReferencedIntrinsic"] = DeclarationReferencedIntrinsic.IsNull ? null : JsonValue.Create(DeclarationReferencedIntrinsic.Value);
         if (CompanionCall.IsPresent) result["companionCall"] = CompanionCall.IsNull ? null : JsonValue.Create(CompanionCall.Value);
-        if (DotktDeclarationIdentityBound.IsPresent) result["dotktDeclarationIdentityBound"] = DotktDeclarationIdentityBound.IsNull ? null : JsonValue.Create(DotktDeclarationIdentityBound.Value);
-        if (DotktDelegateSlot.IsPresent) result["dotktDelegateSlot"] = DotktDelegateSlot.IsNull ? null : TypeNode.Write(DotktDelegateSlot.Value);
+        if (KoltDeclarationIdentityBound.IsPresent) result["koltDeclarationIdentityBound"] = KoltDeclarationIdentityBound.IsNull ? null : JsonValue.Create(KoltDeclarationIdentityBound.Value);
+        if (KoltDelegateSlot.IsPresent) result["koltDelegateSlot"] = KoltDelegateSlot.IsNull ? null : TypeNode.Write(KoltDelegateSlot.Value);
         if (_resolvedMethodTypeParams.IsPresent) result["_resolvedMethodTypeParams"] = _resolvedMethodTypeParams.IsNull ? null : new JsonArray(_resolvedMethodTypeParams.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
         if (DelegateCtorRef.IsPresent) result["delegateCtorRef"] = DelegateCtorRef.IsNull ? null : ((BirGraphValue)DelegateCtorRef.Value).ToDom(projected);
         if (LocalMethodDefinitionSlot.IsPresent) result["localMethodDefinitionSlot"] = LocalMethodDefinitionSlot.IsNull ? null : JsonValue.Create(LocalMethodDefinitionSlot.Value);
@@ -32557,7 +32557,7 @@ internal sealed record BirConstrainedCall : BirGraphNode, IBirExpression, IBirAt
     public OptionalField<bool> DeclarationReferencedIntrinsic { get; set; }
     public OptionalField<IBirExpression[]> NullablePendingWitnesses { get; set; }
     public OptionalField<IBirExpression[]> ReflectedArguments { get; set; }
-    public OptionalField<bool> DotktDeclarationIdentityBound { get; set; }
+    public OptionalField<bool> KoltDeclarationIdentityBound { get; set; }
     public OptionalField<TypeNode[]> FunctionCallSignature { get; set; }
     public OptionalField<int> NullableWitnessCount { get; set; }
     public OptionalField<TypeNode[]> ResolvedMemberParams { get; set; }
@@ -33086,7 +33086,7 @@ internal sealed record BirConstrainedCall : BirGraphNode, IBirExpression, IBirAt
             && EqualField(DeclarationReferencedIntrinsic, value.DeclarationReferencedIntrinsic, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(NullablePendingWitnesses, value.NullablePendingWitnesses, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
             && EqualField(ReflectedArguments, value.ReflectedArguments, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
-            && EqualField(DotktDeclarationIdentityBound, value.DotktDeclarationIdentityBound, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
+            && EqualField(KoltDeclarationIdentityBound, value.KoltDeclarationIdentityBound, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(FunctionCallSignature, value.FunctionCallSignature, (left, right) => EqualItems(left, right, (left0, right0) => TypeNodeDataEquality.Equal(left0, right0)))
             && EqualField(NullableWitnessCount, value.NullableWitnessCount, (left, right) => EqualityComparer<int>.Default.Equals(left, right))
             && EqualField(ResolvedMemberParams, value.ResolvedMemberParams, (left, right) => EqualItems(left, right, (left0, right0) => TypeNodeDataEquality.Equal(left0, right0)))
@@ -33133,7 +33133,7 @@ internal sealed record BirConstrainedCall : BirGraphNode, IBirExpression, IBirAt
         WriteOptional(writer, "declarationReferencedIntrinsic", DeclarationReferencedIntrinsic, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "nullablePendingWitnesses", NullablePendingWitnesses, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
         WriteOptional(writer, "reflectedArguments", ReflectedArguments, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
-        WriteOptional(writer, "dotktDeclarationIdentityBound", DotktDeclarationIdentityBound, (writer, value) => { writer.WriteBooleanValue(value); });
+        WriteOptional(writer, "koltDeclarationIdentityBound", KoltDeclarationIdentityBound, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "functionCallSignature", FunctionCallSignature, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { TypeNode.WriteJson(writer, item0); } writer.WriteEndArray(); });
         WriteOptional(writer, "nullableWitnessCount", NullableWitnessCount, (writer, value) => { writer.WriteNumberValue(value); });
         WriteOptional(writer, "resolvedMemberParams", ResolvedMemberParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { TypeNode.WriteJson(writer, item0); } writer.WriteEndArray(); });
@@ -33182,7 +33182,7 @@ internal sealed record BirConstrainedCall : BirGraphNode, IBirExpression, IBirAt
         if (DeclarationReferencedIntrinsic.IsPresent) result["declarationReferencedIntrinsic"] = DeclarationReferencedIntrinsic.IsNull ? null : JsonValue.Create(DeclarationReferencedIntrinsic.Value);
         if (NullablePendingWitnesses.IsPresent) result["nullablePendingWitnesses"] = NullablePendingWitnesses.IsNull ? null : new JsonArray(NullablePendingWitnesses.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
         if (ReflectedArguments.IsPresent) result["reflectedArguments"] = ReflectedArguments.IsNull ? null : new JsonArray(ReflectedArguments.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
-        if (DotktDeclarationIdentityBound.IsPresent) result["dotktDeclarationIdentityBound"] = DotktDeclarationIdentityBound.IsNull ? null : JsonValue.Create(DotktDeclarationIdentityBound.Value);
+        if (KoltDeclarationIdentityBound.IsPresent) result["koltDeclarationIdentityBound"] = KoltDeclarationIdentityBound.IsNull ? null : JsonValue.Create(KoltDeclarationIdentityBound.Value);
         if (FunctionCallSignature.IsPresent) result["functionCallSignature"] = FunctionCallSignature.IsNull ? null : new JsonArray(FunctionCallSignature.Value.Select(item0 => (JsonNode?)(TypeNode.Write(item0))).ToArray());
         if (NullableWitnessCount.IsPresent) result["nullableWitnessCount"] = NullableWitnessCount.IsNull ? null : JsonValue.Create(NullableWitnessCount.Value);
         if (ResolvedMemberParams.IsPresent) result["resolvedMemberParams"] = ResolvedMemberParams.IsNull ? null : new JsonArray(ResolvedMemberParams.Value.Select(item0 => (JsonNode?)(TypeNode.Write(item0))).ToArray());
@@ -36976,14 +36976,14 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
     public OptionalField<TypeNode[]> CalleeParams { get; set; }
     public OptionalField<bool> ClrOwnerResolved { get; set; }
     public OptionalField<BirTypeParameter[]> _resolvedMethodTypeParams { get; set; }
-    public OptionalField<TypeNode> DotktDelegateSlot { get; set; }
+    public OptionalField<TypeNode> KoltDelegateSlot { get; set; }
     public OptionalField<TypeNode[]> ResolvedMemberParams { get; set; }
     public OptionalField<TypeNode> ResolvedMemberReturn { get; set; }
     public override TypeNode? FunctionTypeStamp => FuncType.OrDefault();
     public override TypeNode? CallBindingTypeHint => Type.OrDefault();
     public override TypeNode? ExplicitSourceType => Type.OrDefault();
     public override TypeNode? OwnTypeOrReturnStamp => Type.OrDefault();
-    public override bool HasDeclaredDelegateSlot => DotktDelegateSlot.IsPresent;
+    public override bool HasDeclaredDelegateSlot => KoltDelegateSlot.IsPresent;
     public override OptionalField<TypeNode[]> ApplicationTypeArguments { get => TypeArgs; set => TypeArgs = value; }
     public override void VisitOwnTypeFields(Action<string, TypeNode> visit)
     {
@@ -36994,7 +36994,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (Type.HasValue) { visit("type", (TypeNode)Type.Value); }
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { visit("sig", (TypeNode)item0); } }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { visit("calleeParams", (TypeNode)item0); } }
-        if (DotktDelegateSlot.HasValue) { visit("dotktDelegateSlot", (TypeNode)DotktDelegateSlot.Value); }
+        if (KoltDelegateSlot.HasValue) { visit("koltDelegateSlot", (TypeNode)KoltDelegateSlot.Value); }
         if (ResolvedMemberParams.HasValue) { foreach (var item0 in ResolvedMemberParams.Value) { visit("resolvedMemberParams", (TypeNode)item0); } }
         if (ResolvedMemberReturn.HasValue) { visit("resolvedMemberReturn", (TypeNode)ResolvedMemberReturn.Value); }
     }
@@ -37008,7 +37008,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (Type.HasValue) Type = OptionalField<TypeNode>.Of(rewrite("type", BirGenericFrameRole.Lexical, Type.Value));
         if (Sig.HasValue) Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite("sig", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite("calleeParams", BirGenericFrameRole.Lexical, item0)).ToArray());
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite("dotktDelegateSlot", BirGenericFrameRole.Lexical, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite("koltDelegateSlot", BirGenericFrameRole.Lexical, KoltDelegateSlot.Value));
         if (ResolvedMemberParams.HasValue) ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => rewrite("resolvedMemberParams", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (ResolvedMemberReturn.HasValue) ResolvedMemberReturn = OptionalField<TypeNode>.Of(rewrite("resolvedMemberReturn", BirGenericFrameRole.ResolvedDeclaration, ResolvedMemberReturn.Value));
     }
@@ -37027,7 +37027,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (Sig.HasValue) Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite("sig", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite("calleeParams", BirGenericFrameRole.Lexical, item0)).ToArray());
         if (_resolvedMethodTypeParams.HasValue) { for (var index0 = 0; index0 < _resolvedMethodTypeParams.Value.Length; index0++) { var at0 = index0; var child0 = _resolvedMethodTypeParams.Value[at0]; visit("_resolvedMethodTypeParams", BirGenericFrameRole.ResolvedDeclaration, new BirGraphSlot(() => (BirGraphValue)_resolvedMethodTypeParams.Value[at0]!, replacement => _resolvedMethodTypeParams.Value[at0] = (BirTypeParameter)replacement)); } }
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite("dotktDelegateSlot", BirGenericFrameRole.Lexical, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite("koltDelegateSlot", BirGenericFrameRole.Lexical, KoltDelegateSlot.Value));
         if (ResolvedMemberParams.HasValue) ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => rewrite("resolvedMemberParams", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (ResolvedMemberReturn.HasValue) ResolvedMemberReturn = OptionalField<TypeNode>.Of(rewrite("resolvedMemberReturn", BirGenericFrameRole.ResolvedDeclaration, ResolvedMemberReturn.Value));
     }
@@ -37047,7 +37047,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (Sig.HasValue) Sig = OptionalField<TypeNode[]>.Of(vector("sig", BirPhysicalTypeRole.Value, Sig.Value));
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(vector("calleeParams", BirPhysicalTypeRole.Value, CalleeParams.Value));
         if (_resolvedMethodTypeParams.HasValue) { for (var index0 = 0; index0 < _resolvedMethodTypeParams.Value.Length; index0++) { var at0 = index0; var child0 = _resolvedMethodTypeParams.Value[at0]; child("_resolvedMethodTypeParams", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)_resolvedMethodTypeParams.Value[at0]!, replacement => _resolvedMethodTypeParams.Value[at0] = (BirTypeParameter)replacement)); } }
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(type("dotktDelegateSlot", BirPhysicalTypeRole.Delegate, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(type("koltDelegateSlot", BirPhysicalTypeRole.Delegate, KoltDelegateSlot.Value));
         if (ResolvedMemberParams.HasValue) ResolvedMemberParams = OptionalField<TypeNode[]>.Of(vector("resolvedMemberParams", BirPhysicalTypeRole.Value, ResolvedMemberParams.Value));
         if (ResolvedMemberReturn.HasValue) ResolvedMemberReturn = OptionalField<TypeNode>.Of(type("resolvedMemberReturn", BirPhysicalTypeRole.Structural, ResolvedMemberReturn.Value));
     }
@@ -37061,7 +37061,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (Type.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)Type.Value, visit); }
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
-        if (DotktDelegateSlot.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)DotktDelegateSlot.Value, visit); }
+        if (KoltDelegateSlot.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)KoltDelegateSlot.Value, visit); }
         if (ResolvedMemberParams.HasValue) { foreach (var item0 in ResolvedMemberParams.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
         if (ResolvedMemberReturn.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)ResolvedMemberReturn.Value, visit); }
     }
@@ -37074,7 +37074,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (Type.HasValue) { BirGraphNameFields.VisitType((TypeNode)Type.Value, visit); }
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
-        if (DotktDelegateSlot.HasValue) { BirGraphNameFields.VisitType((TypeNode)DotktDelegateSlot.Value, visit); }
+        if (KoltDelegateSlot.HasValue) { BirGraphNameFields.VisitType((TypeNode)KoltDelegateSlot.Value, visit); }
         if (ResolvedMemberParams.HasValue) { foreach (var item0 in ResolvedMemberParams.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
         if (ResolvedMemberReturn.HasValue) { BirGraphNameFields.VisitType((TypeNode)ResolvedMemberReturn.Value, visit); }
     }
@@ -37120,7 +37120,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         Sig = Sig.HasValue ? OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => CopyType(item0)).ToArray()) : Sig,
         CalleeParams = CalleeParams.HasValue ? OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => CopyType(item0)).ToArray()) : CalleeParams,
         _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)((BirGraphValue)item0).DeepClone()).ToArray()) : _resolvedMethodTypeParams,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(KoltDelegateSlot.Value)) : KoltDelegateSlot,
         ResolvedMemberParams = ResolvedMemberParams.HasValue ? OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => CopyType(item0)).ToArray()) : ResolvedMemberParams,
         ResolvedMemberReturn = ResolvedMemberReturn.HasValue ? OptionalField<TypeNode>.Of(CopyType(ResolvedMemberReturn.Value)) : ResolvedMemberReturn,
     };
@@ -37139,7 +37139,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
             Sig = Sig.HasValue ? OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => CopyType(item0)).ToArray()) : Sig,
             CalleeParams = CalleeParams.HasValue ? OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => CopyType(item0)).ToArray()) : CalleeParams,
             _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)((BirGraphValue)item0).DeepClone(born)).ToArray()) : _resolvedMethodTypeParams,
-            DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+            KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(KoltDelegateSlot.Value)) : KoltDelegateSlot,
             ResolvedMemberParams = ResolvedMemberParams.HasValue ? OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => CopyType(item0)).ToArray()) : ResolvedMemberParams,
             ResolvedMemberReturn = ResolvedMemberReturn.HasValue ? OptionalField<TypeNode>.Of(CopyType(ResolvedMemberReturn.Value)) : ResolvedMemberReturn,
         };
@@ -37155,7 +37155,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         Type = Type.HasValue ? OptionalField<TypeNode>.Of(rewrite(Type.Value)) : Type,
         Sig = Sig.HasValue ? OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite(item0)).ToArray()) : Sig,
         CalleeParams = CalleeParams.HasValue ? OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite(item0)).ToArray()) : CalleeParams,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(rewrite(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(rewrite(KoltDelegateSlot.Value)) : KoltDelegateSlot,
         ResolvedMemberParams = ResolvedMemberParams.HasValue ? OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => rewrite(item0)).ToArray()) : ResolvedMemberParams,
         ResolvedMemberReturn = ResolvedMemberReturn.HasValue ? OptionalField<TypeNode>.Of(rewrite(ResolvedMemberReturn.Value)) : ResolvedMemberReturn,
     };
@@ -37174,7 +37174,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         Sig = Sig.HasValue ? OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray()) : Sig,
         CalleeParams = CalleeParams.HasValue ? OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => type(BirGenericFrameRole.Lexical, item0)).ToArray()) : CalleeParams,
         _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0)).ToArray()) : _resolvedMethodTypeParams,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, KoltDelegateSlot.Value)) : KoltDelegateSlot,
         ResolvedMemberParams = ResolvedMemberParams.HasValue ? OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray()) : ResolvedMemberParams,
         ResolvedMemberReturn = ResolvedMemberReturn.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.ResolvedDeclaration, ResolvedMemberReturn.Value)) : ResolvedMemberReturn,
     };
@@ -37187,7 +37187,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (Type.HasValue) Type = OptionalField<TypeNode>.Of(rewrite(Type.Value));
         if (Sig.HasValue) Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite(item0)).ToArray());
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite(item0)).ToArray());
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite(DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite(KoltDelegateSlot.Value));
         if (ResolvedMemberParams.HasValue) ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => rewrite(item0)).ToArray());
         if (ResolvedMemberReturn.HasValue) ResolvedMemberReturn = OptionalField<TypeNode>.Of(rewrite(ResolvedMemberReturn.Value));
     }
@@ -37206,7 +37206,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { type(BirGenericFrameRole.ReferencedDeclaration, (TypeNode)item0); } }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { type(BirGenericFrameRole.Lexical, (TypeNode)item0); } }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)DotktDelegateSlot.Value); }
+        if (KoltDelegateSlot.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)KoltDelegateSlot.Value); }
         if (ResolvedMemberParams.HasValue) { foreach (var item0 in ResolvedMemberParams.Value) { type(BirGenericFrameRole.ReferencedDeclaration, (TypeNode)item0); } }
         if (ResolvedMemberReturn.HasValue) { type(BirGenericFrameRole.ResolvedDeclaration, (TypeNode)ResolvedMemberReturn.Value); }
     }
@@ -37225,7 +37225,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (Sig.HasValue) { Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray()); }
         if (CalleeParams.HasValue) { CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => type(BirGenericFrameRole.Lexical, item0)).ToArray()); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, KoltDelegateSlot.Value)); }
         if (ResolvedMemberParams.HasValue) { ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray()); }
         if (ResolvedMemberReturn.HasValue) { ResolvedMemberReturn = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.ResolvedDeclaration, ResolvedMemberReturn.Value)); }
     }
@@ -37244,7 +37244,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (Sig.HasValue) { Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, BirRepresentationRole.Declaration, item0)).ToArray()); }
         if (CalleeParams.HasValue) { CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, item0)).ToArray()); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, BirRepresentationRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, KoltDelegateSlot.Value)); }
         if (ResolvedMemberParams.HasValue) { ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, BirRepresentationRole.Foreign, item0)).ToArray()); }
         if (ResolvedMemberReturn.HasValue) { ResolvedMemberReturn = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.ResolvedDeclaration, BirRepresentationRole.Foreign, ResolvedMemberReturn.Value)); }
     }
@@ -37263,7 +37263,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (Sig.HasValue) { Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => type(BirOwnershipRole.ForeignVector, item0)).ToArray()); }
         if (CalleeParams.HasValue) { CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => type(BirOwnershipRole.Lexical, item0)).ToArray()); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirOwnershipRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, KoltDelegateSlot.Value)); }
         if (ResolvedMemberParams.HasValue) { ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => type(BirOwnershipRole.ForeignVector, item0)).ToArray()); }
         if (ResolvedMemberReturn.HasValue) { ResolvedMemberReturn = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, ResolvedMemberReturn.Value)); }
     }
@@ -37283,7 +37283,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
             && EqualField(CalleeParams, value.CalleeParams, (left, right) => EqualItems(left, right, (left0, right0) => TypeNodeDataEquality.Equal(left0, right0)))
             && EqualField(ClrOwnerResolved, value.ClrOwnerResolved, (left, right) => EqualityComparer<bool>.Default.Equals(left, right))
             && EqualField(_resolvedMethodTypeParams, value._resolvedMethodTypeParams, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
-            && EqualField(DotktDelegateSlot, value.DotktDelegateSlot, (left, right) => TypeNodeDataEquality.Equal(left, right))
+            && EqualField(KoltDelegateSlot, value.KoltDelegateSlot, (left, right) => TypeNodeDataEquality.Equal(left, right))
             && EqualField(ResolvedMemberParams, value.ResolvedMemberParams, (left, right) => EqualItems(left, right, (left0, right0) => TypeNodeDataEquality.Equal(left0, right0)))
             && EqualField(ResolvedMemberReturn, value.ResolvedMemberReturn, (left, right) => TypeNodeDataEquality.Equal(left, right));
     public override void WriteJson(Utf8JsonWriter writer)
@@ -37304,7 +37304,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         WriteOptional(writer, "calleeParams", CalleeParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { TypeNode.WriteJson(writer, item0); } writer.WriteEndArray(); });
         WriteOptional(writer, "clrOwnerResolved", ClrOwnerResolved, (writer, value) => { writer.WriteBooleanValue(value); });
         WriteOptional(writer, "_resolvedMethodTypeParams", _resolvedMethodTypeParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
-        WriteOptional(writer, "dotktDelegateSlot", DotktDelegateSlot, (writer, value) => { TypeNode.WriteJson(writer, value); });
+        WriteOptional(writer, "koltDelegateSlot", KoltDelegateSlot, (writer, value) => { TypeNode.WriteJson(writer, value); });
         WriteOptional(writer, "resolvedMemberParams", ResolvedMemberParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { TypeNode.WriteJson(writer, item0); } writer.WriteEndArray(); });
         WriteOptional(writer, "resolvedMemberReturn", ResolvedMemberReturn, (writer, value) => { TypeNode.WriteJson(writer, value); });
         writer.WriteEndObject();
@@ -37327,7 +37327,7 @@ internal sealed record BirBoundClrDelegate : BirGraphNode, IBirExpression, IBirA
         if (CalleeParams.IsPresent) result["calleeParams"] = CalleeParams.IsNull ? null : new JsonArray(CalleeParams.Value.Select(item0 => (JsonNode?)(TypeNode.Write(item0))).ToArray());
         if (ClrOwnerResolved.IsPresent) result["clrOwnerResolved"] = ClrOwnerResolved.IsNull ? null : JsonValue.Create(ClrOwnerResolved.Value);
         if (_resolvedMethodTypeParams.IsPresent) result["_resolvedMethodTypeParams"] = _resolvedMethodTypeParams.IsNull ? null : new JsonArray(_resolvedMethodTypeParams.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
-        if (DotktDelegateSlot.IsPresent) result["dotktDelegateSlot"] = DotktDelegateSlot.IsNull ? null : TypeNode.Write(DotktDelegateSlot.Value);
+        if (KoltDelegateSlot.IsPresent) result["koltDelegateSlot"] = KoltDelegateSlot.IsNull ? null : TypeNode.Write(KoltDelegateSlot.Value);
         if (ResolvedMemberParams.IsPresent) result["resolvedMemberParams"] = ResolvedMemberParams.IsNull ? null : new JsonArray(ResolvedMemberParams.Value.Select(item0 => (JsonNode?)(TypeNode.Write(item0))).ToArray());
         if (ResolvedMemberReturn.IsPresent) result["resolvedMemberReturn"] = ResolvedMemberReturn.IsNull ? null : TypeNode.Write(ResolvedMemberReturn.Value);
         projected?.Invoke(this, result);
@@ -37350,14 +37350,14 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
     public OptionalField<TypeNode[]> CalleeParams { get; set; }
     public OptionalField<TypeNode[]> ArgTypes { get; set; }
     public OptionalField<BirTypeParameter[]> _resolvedMethodTypeParams { get; set; }
-    public OptionalField<TypeNode> DotktDelegateSlot { get; set; }
+    public OptionalField<TypeNode> KoltDelegateSlot { get; set; }
     public OptionalField<TypeNode[]> ResolvedMemberParams { get; set; }
     public OptionalField<TypeNode> ResolvedMemberReturn { get; set; }
     public override TypeNode? FunctionTypeStamp => FuncType.OrDefault();
     public override TypeNode? CallBindingTypeHint => Type.OrDefault();
     public override TypeNode? ExplicitSourceType => Type.OrDefault();
     public override TypeNode? OwnTypeOrReturnStamp => Type.OrDefault();
-    public override bool HasDeclaredDelegateSlot => DotktDelegateSlot.IsPresent;
+    public override bool HasDeclaredDelegateSlot => KoltDelegateSlot.IsPresent;
     public override OptionalField<TypeNode[]> ApplicationTypeArguments { get => TypeArgs; set => TypeArgs = value; }
     public override void VisitOwnTypeFields(Action<string, TypeNode> visit)
     {
@@ -37369,7 +37369,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { visit("sig", (TypeNode)item0); } }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { visit("calleeParams", (TypeNode)item0); } }
         if (ArgTypes.HasValue) { foreach (var item0 in ArgTypes.Value) { visit("argTypes", (TypeNode)item0); } }
-        if (DotktDelegateSlot.HasValue) { visit("dotktDelegateSlot", (TypeNode)DotktDelegateSlot.Value); }
+        if (KoltDelegateSlot.HasValue) { visit("koltDelegateSlot", (TypeNode)KoltDelegateSlot.Value); }
         if (ResolvedMemberParams.HasValue) { foreach (var item0 in ResolvedMemberParams.Value) { visit("resolvedMemberParams", (TypeNode)item0); } }
         if (ResolvedMemberReturn.HasValue) { visit("resolvedMemberReturn", (TypeNode)ResolvedMemberReturn.Value); }
     }
@@ -37384,7 +37384,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (Sig.HasValue) Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite("sig", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite("calleeParams", BirGenericFrameRole.Lexical, item0)).ToArray());
         if (ArgTypes.HasValue) ArgTypes = OptionalField<TypeNode[]>.Of(ArgTypes.Value.Select(item0 => rewrite("argTypes", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite("dotktDelegateSlot", BirGenericFrameRole.Lexical, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite("koltDelegateSlot", BirGenericFrameRole.Lexical, KoltDelegateSlot.Value));
         if (ResolvedMemberParams.HasValue) ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => rewrite("resolvedMemberParams", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (ResolvedMemberReturn.HasValue) ResolvedMemberReturn = OptionalField<TypeNode>.Of(rewrite("resolvedMemberReturn", BirGenericFrameRole.ResolvedDeclaration, ResolvedMemberReturn.Value));
     }
@@ -37403,7 +37403,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite("calleeParams", BirGenericFrameRole.Lexical, item0)).ToArray());
         if (ArgTypes.HasValue) ArgTypes = OptionalField<TypeNode[]>.Of(ArgTypes.Value.Select(item0 => rewrite("argTypes", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (_resolvedMethodTypeParams.HasValue) { for (var index0 = 0; index0 < _resolvedMethodTypeParams.Value.Length; index0++) { var at0 = index0; var child0 = _resolvedMethodTypeParams.Value[at0]; visit("_resolvedMethodTypeParams", BirGenericFrameRole.ResolvedDeclaration, new BirGraphSlot(() => (BirGraphValue)_resolvedMethodTypeParams.Value[at0]!, replacement => _resolvedMethodTypeParams.Value[at0] = (BirTypeParameter)replacement)); } }
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite("dotktDelegateSlot", BirGenericFrameRole.Lexical, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite("koltDelegateSlot", BirGenericFrameRole.Lexical, KoltDelegateSlot.Value));
         if (ResolvedMemberParams.HasValue) ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => rewrite("resolvedMemberParams", BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray());
         if (ResolvedMemberReturn.HasValue) ResolvedMemberReturn = OptionalField<TypeNode>.Of(rewrite("resolvedMemberReturn", BirGenericFrameRole.ResolvedDeclaration, ResolvedMemberReturn.Value));
     }
@@ -37423,7 +37423,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(vector("calleeParams", BirPhysicalTypeRole.Value, CalleeParams.Value));
         if (ArgTypes.HasValue) ArgTypes = OptionalField<TypeNode[]>.Of(vector("argTypes", BirPhysicalTypeRole.Value, ArgTypes.Value));
         if (_resolvedMethodTypeParams.HasValue) { for (var index0 = 0; index0 < _resolvedMethodTypeParams.Value.Length; index0++) { var at0 = index0; var child0 = _resolvedMethodTypeParams.Value[at0]; child("_resolvedMethodTypeParams", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)_resolvedMethodTypeParams.Value[at0]!, replacement => _resolvedMethodTypeParams.Value[at0] = (BirTypeParameter)replacement)); } }
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(type("dotktDelegateSlot", BirPhysicalTypeRole.Delegate, DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(type("koltDelegateSlot", BirPhysicalTypeRole.Delegate, KoltDelegateSlot.Value));
         if (ResolvedMemberParams.HasValue) ResolvedMemberParams = OptionalField<TypeNode[]>.Of(vector("resolvedMemberParams", BirPhysicalTypeRole.Value, ResolvedMemberParams.Value));
         if (ResolvedMemberReturn.HasValue) ResolvedMemberReturn = OptionalField<TypeNode>.Of(type("resolvedMemberReturn", BirPhysicalTypeRole.Structural, ResolvedMemberReturn.Value));
     }
@@ -37438,7 +37438,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
         if (ArgTypes.HasValue) { foreach (var item0 in ArgTypes.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
-        if (DotktDelegateSlot.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)DotktDelegateSlot.Value, visit); }
+        if (KoltDelegateSlot.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)KoltDelegateSlot.Value, visit); }
         if (ResolvedMemberParams.HasValue) { foreach (var item0 in ResolvedMemberParams.Value) { BirGraphNameFields.VisitTypeStrings((TypeNode)item0, visit); } }
         if (ResolvedMemberReturn.HasValue) { BirGraphNameFields.VisitTypeStrings((TypeNode)ResolvedMemberReturn.Value, visit); }
     }
@@ -37452,7 +37452,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (Sig.HasValue) { foreach (var item0 in Sig.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
         if (ArgTypes.HasValue) { foreach (var item0 in ArgTypes.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
-        if (DotktDelegateSlot.HasValue) { BirGraphNameFields.VisitType((TypeNode)DotktDelegateSlot.Value, visit); }
+        if (KoltDelegateSlot.HasValue) { BirGraphNameFields.VisitType((TypeNode)KoltDelegateSlot.Value, visit); }
         if (ResolvedMemberParams.HasValue) { foreach (var item0 in ResolvedMemberParams.Value) { BirGraphNameFields.VisitType((TypeNode)item0, visit); } }
         if (ResolvedMemberReturn.HasValue) { BirGraphNameFields.VisitType((TypeNode)ResolvedMemberReturn.Value, visit); }
     }
@@ -37494,7 +37494,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         CalleeParams = CalleeParams.HasValue ? OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => CopyType(item0)).ToArray()) : CalleeParams,
         ArgTypes = ArgTypes.HasValue ? OptionalField<TypeNode[]>.Of(ArgTypes.Value.Select(item0 => CopyType(item0)).ToArray()) : ArgTypes,
         _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)((BirGraphValue)item0).DeepClone()).ToArray()) : _resolvedMethodTypeParams,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(KoltDelegateSlot.Value)) : KoltDelegateSlot,
         ResolvedMemberParams = ResolvedMemberParams.HasValue ? OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => CopyType(item0)).ToArray()) : ResolvedMemberParams,
         ResolvedMemberReturn = ResolvedMemberReturn.HasValue ? OptionalField<TypeNode>.Of(CopyType(ResolvedMemberReturn.Value)) : ResolvedMemberReturn,
     };
@@ -37513,7 +37513,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
             CalleeParams = CalleeParams.HasValue ? OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => CopyType(item0)).ToArray()) : CalleeParams,
             ArgTypes = ArgTypes.HasValue ? OptionalField<TypeNode[]>.Of(ArgTypes.Value.Select(item0 => CopyType(item0)).ToArray()) : ArgTypes,
             _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)((BirGraphValue)item0).DeepClone(born)).ToArray()) : _resolvedMethodTypeParams,
-            DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+            KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(CopyType(KoltDelegateSlot.Value)) : KoltDelegateSlot,
             ResolvedMemberParams = ResolvedMemberParams.HasValue ? OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => CopyType(item0)).ToArray()) : ResolvedMemberParams,
             ResolvedMemberReturn = ResolvedMemberReturn.HasValue ? OptionalField<TypeNode>.Of(CopyType(ResolvedMemberReturn.Value)) : ResolvedMemberReturn,
         };
@@ -37530,7 +37530,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         Sig = Sig.HasValue ? OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite(item0)).ToArray()) : Sig,
         CalleeParams = CalleeParams.HasValue ? OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite(item0)).ToArray()) : CalleeParams,
         ArgTypes = ArgTypes.HasValue ? OptionalField<TypeNode[]>.Of(ArgTypes.Value.Select(item0 => rewrite(item0)).ToArray()) : ArgTypes,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(rewrite(DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(rewrite(KoltDelegateSlot.Value)) : KoltDelegateSlot,
         ResolvedMemberParams = ResolvedMemberParams.HasValue ? OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => rewrite(item0)).ToArray()) : ResolvedMemberParams,
         ResolvedMemberReturn = ResolvedMemberReturn.HasValue ? OptionalField<TypeNode>.Of(rewrite(ResolvedMemberReturn.Value)) : ResolvedMemberReturn,
     };
@@ -37549,7 +37549,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         CalleeParams = CalleeParams.HasValue ? OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => type(BirGenericFrameRole.Lexical, item0)).ToArray()) : CalleeParams,
         ArgTypes = ArgTypes.HasValue ? OptionalField<TypeNode[]>.Of(ArgTypes.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray()) : ArgTypes,
         _resolvedMethodTypeParams = _resolvedMethodTypeParams.HasValue ? OptionalField<BirTypeParameter[]>.Of(_resolvedMethodTypeParams.Value.Select(item0 => (BirTypeParameter)child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0)).ToArray()) : _resolvedMethodTypeParams,
-        DotktDelegateSlot = DotktDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, DotktDelegateSlot.Value)) : DotktDelegateSlot,
+        KoltDelegateSlot = KoltDelegateSlot.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, KoltDelegateSlot.Value)) : KoltDelegateSlot,
         ResolvedMemberParams = ResolvedMemberParams.HasValue ? OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray()) : ResolvedMemberParams,
         ResolvedMemberReturn = ResolvedMemberReturn.HasValue ? OptionalField<TypeNode>.Of(type(BirGenericFrameRole.ResolvedDeclaration, ResolvedMemberReturn.Value)) : ResolvedMemberReturn,
     };
@@ -37563,7 +37563,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (Sig.HasValue) Sig = OptionalField<TypeNode[]>.Of(Sig.Value.Select(item0 => rewrite(item0)).ToArray());
         if (CalleeParams.HasValue) CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => rewrite(item0)).ToArray());
         if (ArgTypes.HasValue) ArgTypes = OptionalField<TypeNode[]>.Of(ArgTypes.Value.Select(item0 => rewrite(item0)).ToArray());
-        if (DotktDelegateSlot.HasValue) DotktDelegateSlot = OptionalField<TypeNode>.Of(rewrite(DotktDelegateSlot.Value));
+        if (KoltDelegateSlot.HasValue) KoltDelegateSlot = OptionalField<TypeNode>.Of(rewrite(KoltDelegateSlot.Value));
         if (ResolvedMemberParams.HasValue) ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => rewrite(item0)).ToArray());
         if (ResolvedMemberReturn.HasValue) ResolvedMemberReturn = OptionalField<TypeNode>.Of(rewrite(ResolvedMemberReturn.Value));
     }
@@ -37582,7 +37582,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (CalleeParams.HasValue) { foreach (var item0 in CalleeParams.Value) { type(BirGenericFrameRole.Lexical, (TypeNode)item0); } }
         if (ArgTypes.HasValue) { foreach (var item0 in ArgTypes.Value) { type(BirGenericFrameRole.ReferencedDeclaration, (TypeNode)item0); } }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)DotktDelegateSlot.Value); }
+        if (KoltDelegateSlot.HasValue) { type(BirGenericFrameRole.Lexical, (TypeNode)KoltDelegateSlot.Value); }
         if (ResolvedMemberParams.HasValue) { foreach (var item0 in ResolvedMemberParams.Value) { type(BirGenericFrameRole.ReferencedDeclaration, (TypeNode)item0); } }
         if (ResolvedMemberReturn.HasValue) { type(BirGenericFrameRole.ResolvedDeclaration, (TypeNode)ResolvedMemberReturn.Value); }
     }
@@ -37601,7 +37601,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (CalleeParams.HasValue) { CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => type(BirGenericFrameRole.Lexical, item0)).ToArray()); }
         if (ArgTypes.HasValue) { ArgTypes = OptionalField<TypeNode[]>.Of(ArgTypes.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray()); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, KoltDelegateSlot.Value)); }
         if (ResolvedMemberParams.HasValue) { ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, item0)).ToArray()); }
         if (ResolvedMemberReturn.HasValue) { ResolvedMemberReturn = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.ResolvedDeclaration, ResolvedMemberReturn.Value)); }
     }
@@ -37620,7 +37620,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (CalleeParams.HasValue) { CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, item0)).ToArray()); }
         if (ArgTypes.HasValue) { ArgTypes = OptionalField<TypeNode[]>.Of(ArgTypes.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, BirRepresentationRole.Declaration, item0)).ToArray()); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirGenericFrameRole.ResolvedDeclaration, BirRepresentationRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.Lexical, BirRepresentationRole.Lexical, KoltDelegateSlot.Value)); }
         if (ResolvedMemberParams.HasValue) { ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => type(BirGenericFrameRole.ReferencedDeclaration, BirRepresentationRole.Foreign, item0)).ToArray()); }
         if (ResolvedMemberReturn.HasValue) { ResolvedMemberReturn = OptionalField<TypeNode>.Of(type(BirGenericFrameRole.ResolvedDeclaration, BirRepresentationRole.Foreign, ResolvedMemberReturn.Value)); }
     }
@@ -37639,7 +37639,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (CalleeParams.HasValue) { CalleeParams = OptionalField<TypeNode[]>.Of(CalleeParams.Value.Select(item0 => type(BirOwnershipRole.Lexical, item0)).ToArray()); }
         if (ArgTypes.HasValue) { ArgTypes = OptionalField<TypeNode[]>.Of(ArgTypes.Value.Select(item0 => type(BirOwnershipRole.ForeignVector, item0)).ToArray()); }
         if (_resolvedMethodTypeParams.HasValue) { foreach (var item0 in _resolvedMethodTypeParams.Value) { child(BirOwnershipRole.Lexical, (BirGraphValue)item0); } }
-        if (DotktDelegateSlot.HasValue) { DotktDelegateSlot = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, DotktDelegateSlot.Value)); }
+        if (KoltDelegateSlot.HasValue) { KoltDelegateSlot = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, KoltDelegateSlot.Value)); }
         if (ResolvedMemberParams.HasValue) { ResolvedMemberParams = OptionalField<TypeNode[]>.Of(ResolvedMemberParams.Value.Select(item0 => type(BirOwnershipRole.ForeignVector, item0)).ToArray()); }
         if (ResolvedMemberReturn.HasValue) { ResolvedMemberReturn = OptionalField<TypeNode>.Of(type(BirOwnershipRole.Lexical, ResolvedMemberReturn.Value)); }
     }
@@ -37657,7 +37657,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
             && EqualField(CalleeParams, value.CalleeParams, (left, right) => EqualItems(left, right, (left0, right0) => TypeNodeDataEquality.Equal(left0, right0)))
             && EqualField(ArgTypes, value.ArgTypes, (left, right) => EqualItems(left, right, (left0, right0) => TypeNodeDataEquality.Equal(left0, right0)))
             && EqualField(_resolvedMethodTypeParams, value._resolvedMethodTypeParams, (left, right) => EqualItems(left, right, (left0, right0) => ((BirGraphValue)left0).StructurallyEquals((BirGraphValue)right0)))
-            && EqualField(DotktDelegateSlot, value.DotktDelegateSlot, (left, right) => TypeNodeDataEquality.Equal(left, right))
+            && EqualField(KoltDelegateSlot, value.KoltDelegateSlot, (left, right) => TypeNodeDataEquality.Equal(left, right))
             && EqualField(ResolvedMemberParams, value.ResolvedMemberParams, (left, right) => EqualItems(left, right, (left0, right0) => TypeNodeDataEquality.Equal(left0, right0)))
             && EqualField(ResolvedMemberReturn, value.ResolvedMemberReturn, (left, right) => TypeNodeDataEquality.Equal(left, right));
     public override void WriteJson(Utf8JsonWriter writer)
@@ -37676,7 +37676,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         WriteOptional(writer, "calleeParams", CalleeParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { TypeNode.WriteJson(writer, item0); } writer.WriteEndArray(); });
         WriteOptional(writer, "argTypes", ArgTypes, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { TypeNode.WriteJson(writer, item0); } writer.WriteEndArray(); });
         WriteOptional(writer, "_resolvedMethodTypeParams", _resolvedMethodTypeParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { ((BirGraphValue)item0).WriteJson(writer); } writer.WriteEndArray(); });
-        WriteOptional(writer, "dotktDelegateSlot", DotktDelegateSlot, (writer, value) => { TypeNode.WriteJson(writer, value); });
+        WriteOptional(writer, "koltDelegateSlot", KoltDelegateSlot, (writer, value) => { TypeNode.WriteJson(writer, value); });
         WriteOptional(writer, "resolvedMemberParams", ResolvedMemberParams, (writer, value) => { writer.WriteStartArray(); foreach (var item0 in value) { TypeNode.WriteJson(writer, item0); } writer.WriteEndArray(); });
         WriteOptional(writer, "resolvedMemberReturn", ResolvedMemberReturn, (writer, value) => { TypeNode.WriteJson(writer, value); });
         writer.WriteEndObject();
@@ -37697,7 +37697,7 @@ internal sealed record BirClrStaticDelegate : BirGraphNode, IBirExpression, IBir
         if (CalleeParams.IsPresent) result["calleeParams"] = CalleeParams.IsNull ? null : new JsonArray(CalleeParams.Value.Select(item0 => (JsonNode?)(TypeNode.Write(item0))).ToArray());
         if (ArgTypes.IsPresent) result["argTypes"] = ArgTypes.IsNull ? null : new JsonArray(ArgTypes.Value.Select(item0 => (JsonNode?)(TypeNode.Write(item0))).ToArray());
         if (_resolvedMethodTypeParams.IsPresent) result["_resolvedMethodTypeParams"] = _resolvedMethodTypeParams.IsNull ? null : new JsonArray(_resolvedMethodTypeParams.Value.Select(item0 => (JsonNode?)(((BirGraphValue)item0).ToDom(projected))).ToArray());
-        if (DotktDelegateSlot.IsPresent) result["dotktDelegateSlot"] = DotktDelegateSlot.IsNull ? null : TypeNode.Write(DotktDelegateSlot.Value);
+        if (KoltDelegateSlot.IsPresent) result["koltDelegateSlot"] = KoltDelegateSlot.IsNull ? null : TypeNode.Write(KoltDelegateSlot.Value);
         if (ResolvedMemberParams.IsPresent) result["resolvedMemberParams"] = ResolvedMemberParams.IsNull ? null : new JsonArray(ResolvedMemberParams.Value.Select(item0 => (JsonNode?)(TypeNode.Write(item0))).ToArray());
         if (ResolvedMemberReturn.IsPresent) result["resolvedMemberReturn"] = ResolvedMemberReturn.IsNull ? null : TypeNode.Write(ResolvedMemberReturn.Value);
         projected?.Invoke(this, result);
@@ -38073,7 +38073,7 @@ internal sealed record BirMethodImpl : BirGraphValue
     public OptionalField<BirMemberReference> MemberRef { get; set; }
     public OptionalField<int> LocalMethodDefinitionSlot { get; set; }
     public OptionalField<SourceBoundsSnapshot> MethodTypeParameterBoundsPre { get; set; }
-    public OptionalField<bool> DotktValueReturn { get; set; }
+    public OptionalField<bool> KoltValueReturn { get; set; }
     public override void VisitOwnTypeFields(Action<string, TypeNode> visit)
     {
         if (Owner.HasValue) { visit("owner", (TypeNode)Owner.Value); }
@@ -38104,13 +38104,13 @@ internal sealed record BirMethodImpl : BirGraphValue
     {
         if (Owner.HasValue) Owner = OptionalField<TypeNode>.Of(type("owner", BirPhysicalTypeRole.Owner, Owner.Value));
         if (Params.HasValue) Params = OptionalField<TypeNode[]>.Of(vector("params", BirPhysicalTypeRole.Value, Params.Value));
-        if (Ret.HasValue) Ret = OptionalField<TypeNode>.Of(type("ret", (DotktValueReturn.OrDefault() ? BirPhysicalTypeRole.Value : BirPhysicalTypeRole.Return), Ret.Value));
+        if (Ret.HasValue) Ret = OptionalField<TypeNode>.Of(type("ret", (KoltValueReturn.OrDefault() ? BirPhysicalTypeRole.Value : BirPhysicalTypeRole.Return), Ret.Value));
         if (TypeParams.HasValue) { for (var index0 = 0; index0 < TypeParams.Value.Length; index0++) { var at0 = index0; var child0 = TypeParams.Value[at0]; child("typeParams", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)TypeParams.Value[at0]!, replacement => TypeParams.Value[at0] = (BirTypeParameter)replacement)); } }
         if (MemberRef.HasValue) { child("memberRef", BirPhysicalTypeRole.Structural, new BirGraphSlot(() => (BirGraphValue)MemberRef.Value!, replacement => MemberRef = OptionalField<BirMemberReference>.Of((BirMemberReference)replacement))); }
     }
     public override void ConsumePhysicalSourceFacts()
     {
-        DotktValueReturn = default;
+        KoltValueReturn = default;
     }
     public override void VisitStringFields(Action<string> visit)
     {
@@ -38240,7 +38240,7 @@ internal sealed record BirMethodImpl : BirGraphValue
             && EqualField(MemberRef, value.MemberRef, (left, right) => ((BirGraphValue)left).StructurallyEquals((BirGraphValue)right))
             && EqualField(LocalMethodDefinitionSlot, value.LocalMethodDefinitionSlot, (left, right) => EqualityComparer<int>.Default.Equals(left, right))
             && EqualField(MethodTypeParameterBoundsPre, value.MethodTypeParameterBoundsPre, (left, right) => left.FrozenText == right.FrozenText)
-            && EqualField(DotktValueReturn, value.DotktValueReturn, (left, right) => EqualityComparer<bool>.Default.Equals(left, right));
+            && EqualField(KoltValueReturn, value.KoltValueReturn, (left, right) => EqualityComparer<bool>.Default.Equals(left, right));
     public override void WriteJson(Utf8JsonWriter writer)
     {
         writer.WriteStartObject();
@@ -38253,7 +38253,7 @@ internal sealed record BirMethodImpl : BirGraphValue
         WriteOptional(writer, "memberRef", MemberRef, (writer, value) => { ((BirGraphValue)value).WriteJson(writer); });
         WriteOptional(writer, "localMethodDefinitionSlot", LocalMethodDefinitionSlot, (writer, value) => { writer.WriteNumberValue(value); });
         WriteOptional(writer, "methodTypeParameterBoundsPre", MethodTypeParameterBoundsPre, (writer, value) => { SourceBoundsSnapshot.Write(writer, value); });
-        WriteOptional(writer, "dotktValueReturn", DotktValueReturn, (writer, value) => { writer.WriteBooleanValue(value); });
+        WriteOptional(writer, "koltValueReturn", KoltValueReturn, (writer, value) => { writer.WriteBooleanValue(value); });
         writer.WriteEndObject();
     }
     public override JsonObject ToDom(Action<BirGraphValue, JsonObject>? projected = null)
@@ -38268,7 +38268,7 @@ internal sealed record BirMethodImpl : BirGraphValue
         if (MemberRef.IsPresent) result["memberRef"] = MemberRef.IsNull ? null : ((BirGraphValue)MemberRef.Value).ToDom(projected);
         if (LocalMethodDefinitionSlot.IsPresent) result["localMethodDefinitionSlot"] = LocalMethodDefinitionSlot.IsNull ? null : JsonValue.Create(LocalMethodDefinitionSlot.Value);
         if (MethodTypeParameterBoundsPre.IsPresent) result["methodTypeParameterBoundsPre"] = MethodTypeParameterBoundsPre.IsNull ? null : SourceBoundsSnapshot.ToDom(MethodTypeParameterBoundsPre.Value);
-        if (DotktValueReturn.IsPresent) result["dotktValueReturn"] = DotktValueReturn.IsNull ? null : JsonValue.Create(DotktValueReturn.Value);
+        if (KoltValueReturn.IsPresent) result["koltValueReturn"] = KoltValueReturn.IsNull ? null : JsonValue.Create(KoltValueReturn.Value);
         projected?.Invoke(this, result);
         return result;
     }
@@ -39072,7 +39072,7 @@ internal static class BirCallConversion
             CompanionReceiver = source.CompanionReceiver,
             DefaultDeclarationId = source.DefaultDeclarationId,
             DefaultOwnerType = source.DefaultOwnerType,
-            DotktFrontendDeclarationConsumed = source.DotktFrontendDeclarationConsumed,
+            KoltFrontendDeclarationConsumed = source.KoltFrontendDeclarationConsumed,
             ClrFlagsOperation = source.ClrFlagsOperation,
             Sty = source.Sty,
             MemberMethodTypeParams = source.MemberMethodTypeParams,
@@ -39088,7 +39088,7 @@ internal static class BirCallConversion
             _resolvedMethodTypeParams = source._resolvedMethodTypeParams,
             NullableWitnessCount = source.NullableWitnessCount,
             NullablePendingWitnesses = source.NullablePendingWitnesses,
-            DotktDeclarationIdentityBound = source.DotktDeclarationIdentityBound,
+            KoltDeclarationIdentityBound = source.KoltDeclarationIdentityBound,
             PropertyName = source.PropertyName,
             PropertyAccessor = source.PropertyAccessor,
             FunctionCallSignature = source.FunctionCallSignature,

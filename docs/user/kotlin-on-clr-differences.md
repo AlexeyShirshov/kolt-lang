@@ -1,9 +1,9 @@
 # Kotlin on the CLR — what's different from Kotlin/JVM
 
-DotKt runs real Kotlin, but it is a **.NET program**, not a JVM program wearing a mask. Where
-Kotlin's surface carries JVM-specific baggage, DotKt follows the .NET host instead — openly and
+Kolt runs real Kotlin, but it is a **.NET program**, not a JVM program wearing a mask. Where
+Kotlin's surface carries JVM-specific baggage, Kolt follows the .NET host instead — openly and
 by design. This page is the friendly tour; the canonical, exhaustive reference is
-[`docs/dotkt-semantics.md`](../dotkt-semantics.md).
+[`docs/kolt-semantics.md`](../kolt-semantics.md).
 
 ## Printing follows .NET conventions
 
@@ -25,7 +25,7 @@ Not Java `printf` (`"%d"`). It binds straight to `System.String.Format`.
 
 ## `CharSequence` is `string`
 
-`kotlin.CharSequence` has no faithful .NET equivalent, so DotKt models it as `System.String`:
+`kotlin.CharSequence` has no faithful .NET equivalent, so Kolt models it as `System.String`:
 
 - A `fun f(cs: CharSequence)` surfaces to C# as `void f(string cs)` — clean interop.
 - A `StringBuilder` (or any non-`String` char sequence) passed into a `CharSequence` slot is
@@ -49,7 +49,7 @@ suspend fun fetch(): Int          // CLR signature: Task<int> fetch()
   builder remains lazy and is driven by iteration.
 - The exported task method has no `Continuation` parameter; the continuation entry carries it.
 - Suspend lowering, continuations, coroutine context, and `Sequence`/`yield` builders are
-  implemented. Add the separate `dotktx.coroutines` library for structured concurrency APIs
+  implemented. Add the separate `koltx.coroutines` library for structured concurrency APIs
   such as `Job`, `CoroutineScope`, `launch`, and `async`; they are not bundled in the stdlib.
 
 ## Generics are real (reified) — and that mostly helps
@@ -133,7 +133,7 @@ C# permits a public class to implement an `internal` interface and to satisfy a 
 private explicit implementation. Kotlin consumers see only the accessible public supertypes, but inherited members
 remain concrete: subclassing such a .NET class does not create an “unimplemented abstract member” obligation. For an
 explicitly implemented event, subscribing through the projected class member reaches the original C# add/remove
-accessors and backing delegate; DotKt does not create a second event store.
+accessors and backing delegate; Kolt does not create a second event store.
 
 ## Context parameters are ordinary leading parameters on the CLR
 
@@ -177,7 +177,7 @@ can translate.
 ## Not supported (current, honest list)
 
 - **Kotlinx libraries without a CLR port** require separate porting and validation. The
-  `dotktx.coroutines` and `dotktx.atomicfu` ports are available as separate libraries; see
+  `koltx.coroutines` and `koltx.atomicfu` ports are available as separate libraries; see
   [external kotlinx libraries](supported-features.md#external-kotlinx-libraries).
 - **Live `CharSequence` views** and user implementations of `Appendable` (use `StringBuilder`).
 - `internal` is assembly-visibility; there is no friend-module (`InternalsVisibleTo`) wiring yet.

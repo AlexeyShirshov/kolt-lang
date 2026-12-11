@@ -6,10 +6,10 @@ mkdir -p "$work"
 cp "$config" "$work/nuget.config"
 cd "$work"
 cat > global.json <<EOF
-{"sdk":{"version":"11.0.100","rollForward":"latestFeature"},"msbuild-sdks":{"DotKt.Sdk":"$version"}}
+{"sdk":{"version":"11.0.100","rollForward":"latestFeature"},"msbuild-sdks":{"Kolt.Sdk":"$version"}}
 EOF
 cat > App.ktproj <<'EOF'
-<Project Sdk="DotKt.Sdk">
+<Project Sdk="Kolt.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework></PropertyGroup>
 </Project>
 EOF
@@ -22,9 +22,9 @@ fun main() {
 EOF
 dotnet build App.ktproj --nologo
 # The metadata and runtime checks alone cannot distinguish compiling against the .NET 10 ref pack.
-grep -F '/ref/net11.0/System.Runtime.dll' obj/Debug/net11.0/dotkt-bir2cir.rsp >/dev/null
+grep -F '/ref/net11.0/System.Runtime.dll' obj/Debug/net11.0/kolt-bir2cir.rsp >/dev/null
 dotnet bin/Debug/net11.0/App.dll
-if dotnet msbuild App.ktproj -t:DotKtValidateTargetFramework -p:TargetFramework=net9.0 > unsupported.log 2>&1; then
+if dotnet msbuild App.ktproj -t:KoltValidateTargetFramework -p:TargetFramework=net9.0 > unsupported.log 2>&1; then
     echo 'Unexpectedly accepted net9.0' >&2; exit 1
 fi
-grep -F 'DOTKTSDK001' unsupported.log
+grep -F 'KOLTSDK001' unsupported.log

@@ -4,12 +4,12 @@
 // All declarations (types and functions) use the descriptive `genericReceiverSuspend`/`GenericReceiverSuspend` stem so their simple names are UNIQUE across this
 // assembly — bir2cir's cold-core suspend lowering keys top-level suspend funs by simple name AND a suspend member's
 // cold entry by its OWNER TYPE simple name, so a shared type name (`Sink`/`Source`) or fn name across two flow-shaped
-// cases collides at runtime (EntryPointNotFound). Driven by the shared `dotkt.support.blockOn` harness; the former
+// cases collides at runtime (EntryPointNotFound). Driven by the shared `kolt.support.blockOn` harness; the former
 // `main` + golden -> one @TestAttribute method (values 1:1).
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import System.Type
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 abstract class GenericReceiverSuspendBaseSink<T> {
     abstract suspend fun emit(value: T)

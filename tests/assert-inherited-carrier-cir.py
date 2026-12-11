@@ -39,7 +39,7 @@ elif lane == "consumer":
     named = imported("inheritedcarrier.NameContract`1", "System.String")
     base = imported("inheritedcarrier.GenericBase$star")
     unit = imported("inheritedcarrier.UnitContract`1", "kotlin.Unit")
-    unit["args"][0]["assembly"] = "DotKt.Stdlib"
+    unit["args"][0]["assembly"] = "Kolt.Stdlib"
     required = {
         "ReferencedCarrierTask$star": [imported("inheritedcarrier.RunnableContract"), named],
         "ReferencedCarrierRedeclared$star": [named],

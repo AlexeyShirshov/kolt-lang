@@ -1,6 +1,6 @@
 // Suspend functional-VALUE + this-capture battery — migrates the `suspend (...) -> T` value-invoke and
 // enclosing-instance-capture coroutine cases onto the in-process NUnit suite. Driven by the shared
-// `dotkt.support.blockOn` harness. Each old case's `main` + stdout-golden becomes one @TestAttribute method
+// `kolt.support.blockOn` harness. Each old case's `main` + stdout-golden becomes one @TestAttribute method
 // preserving every asserted value 1:1 (see the `// <expected>` comments).
 //
 // Coverage preserved (old case -> method):
@@ -21,7 +21,7 @@ import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import System.Type
 import System.Threading.Tasks.Task1
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // ---- il-suspendvalue -----------------------------------------------------------------------------------------
 suspend fun suspendValueAdd(a: Int, b: Int): Int = a + b
@@ -107,7 +107,7 @@ private fun invokeSuspendStorageGeneratedLocalNamesTask(): Task1<String> =
 
 // BIR local slots are declaration identities, not Kotlin source spellings. This deliberately keeps two `value`
 // declarations of different types alive around a genuinely asynchronous resume; bir2cir must spill the slots already
-// named by kotc, without reconstructing lexical shadowing from nested JSON.
+// named by koltc, without reconstructing lexical shadowing from nested JSON.
 suspend fun suspendCaptureShadowedFrameSlots(): String {
     val value = 1
     val resumed = suspendContextAsyncResume()

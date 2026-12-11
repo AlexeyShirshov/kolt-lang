@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // NULLABLE-Tv ERASURE call-site realignment (#4; the value-type-array-nullability / generic-boundary
 // read family — #113/#117/#120/#142, READ side).
@@ -14,7 +14,7 @@ using DotKt.Cir;
 // real null for BOTH a reference and a value instantiation of the unconstrained T. So Box's emitted
 // field/getter/`elem` all return `Ref<object>` (…[]). That erasure is correct (#142) and mandatory.
 //
-// But a CALL site is emitted by kotc with T ALREADY substituted to the concrete argument — e.g.
+// But a CALL site is emitted by koltc with T ALREADY substituted to the concrete argument — e.g.
 // `Box<Int>.get_a()` carries `Array<Ref<Nullable(kotlin.Int)>>`, NOT a bare `Nullable(Tv)`. The blanket
 // EraseNullableTv sweep cannot see it (there is no `Tv` left), so it lowers to `Ref<Nullable<int32>>`,
 // contradicting the member's ACTUAL erased return `Ref<object>`. `Ref<object>` and `Ref<Nullable<int32>>`
@@ -138,7 +138,7 @@ static partial class NullableTvErasureCallRealign
         public readonly Dictionary<string, Dictionary<string, List<DeclSig>>> TopLevelPropertiesByOwner;
         // The file classes THIS compilation declares. A `callStatic` naming one of them is a same-module top-level
         // call — its declaration is in `TopLevel`, keyed by bare name+arity — and a `callStatic` naming any other
-        // owner is a call into a referenced assembly. kotc names the owner in both cases, and MemberCallSubstitution
+        // owner is a call into a referenced assembly. koltc names the owner in both cases, and MemberCallSubstitution
         // fills it in for the referenced calls that arrived without one, so the owner alone cannot tell them apart.
         public readonly HashSet<string> FileClasses;
         // Exact declaration order, including rows with no usable parameter facts.

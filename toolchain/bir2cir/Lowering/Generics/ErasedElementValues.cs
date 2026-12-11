@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Open Kotlin arrays and iterators preserve their actual elements, not the caller's concrete T.
 // Their elements are erased values until an actual consuming slot asks for T.

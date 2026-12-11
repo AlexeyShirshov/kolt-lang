@@ -9,9 +9,9 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class InheritedMemberOwnerBinding
 {
@@ -118,7 +118,7 @@ static partial class InheritedMemberOwnerBinding
         const string genericBaseName = "Scoped.GenericBase`1";
         const string left = "InheritedOwnerLeft", right = "InheritedOwnerRight";
         const string facade = "InheritedOwnerFacade", forwardedName = "Scoped.Forwarded`1";
-        var directory = Directory.CreateTempSubdirectory("dotkt-inherited-owner-");
+        var directory = Directory.CreateTempSubdirectory("kolt-inherited-owner-");
         try
         {
             using var refs = ReferenceMetadataIndex.Build([typeof(object).Assembly.Location, Emit(left), Emit(right), Forwarder()]);

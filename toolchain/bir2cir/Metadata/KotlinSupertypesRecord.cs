@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Shared pass-local hand-off for every BIR transform that changes the Kotlin identity of a supertype edge or a
 // type-parameter declaration fact. Producers contribute only the positions they move; RoundtripMetadata consumes the

@@ -1,5 +1,5 @@
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed partial class AliasDeclarationTransitions
 {

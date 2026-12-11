@@ -1,7 +1,7 @@
 using System.Threading;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Executable expansion owns the live typed graph until every inline call and
 // prepared omission is consumed. A single identity source spans the module;

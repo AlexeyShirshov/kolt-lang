@@ -1,10 +1,10 @@
 package roundtriptests.suppression
 
 import NUnit.Framework.TestAttribute
-import DotKt.Tests.Suppression.SuppressionGcProbe
-import DotKt.Tests.Suppression.NativeCustomDescription
-import DotKt.Tests.Suppression.NativeHiddenDescriptionChild
-import DotKt.Tests.Suppression.NativeDescriptionFactory
+import Kolt.Tests.Suppression.SuppressionGcProbe
+import Kolt.Tests.Suppression.NativeCustomDescription
+import Kolt.Tests.Suppression.NativeHiddenDescriptionChild
+import Kolt.Tests.Suppression.NativeDescriptionFactory
 import roundtrip.suppression.suppressInProducer
 import roundtrip.suppression.suppressionSnapshotFromProducer
 import roundtrip.suppression.ProducerCause

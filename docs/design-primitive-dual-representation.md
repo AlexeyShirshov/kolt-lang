@@ -25,7 +25,7 @@ collection aliases such as `List<Int>` use `object`, while exact native declarat
 their CLR interface types. Nullable generic storage is also positional: an open `T?` uses `object`,
 and a possibly-value nullable argument such as `Box<Int?>` uses an erased argument with its source
 type retained in metadata. These are storage rules owned by `bir2cir`, not Kotlin source-type changes.
-See [dotkt-semantics.md](dotkt-semantics.md) §§2, 5c, and 9c-bis.
+See [kolt-semantics.md](kolt-semantics.md) §§2, 5c, and 9c-bis.
 
 ## Number is a Kotlin classifier over native values
 
@@ -48,11 +48,11 @@ original Kotlin bound is preserved in metadata. No public runtime `kotlin.Number
 carry separate Kotlin facts. Array storage follows the array representation contract: for example,
 `Array<Number>` uses `object[]`, while an `Array<out Number>` view can retain a native numeric array
 through `System.Array`. The detailed classifier and array rules are in
-[dotkt-semantics.md §5-number](dotkt-semantics.md#5-number-number-values-keep-native-clr-boxing-authored-subclasses-use-nominal-slots).
+[kolt-semantics.md §5-number](kolt-semantics.md#5-number-number-values-keep-native-clr-boxing-authored-subclasses-use-nominal-slots).
 
 ## Artifact and layer ownership
 
-- `kotc` records Kotlin identities, types, bounds, and operations in BIR. It does not select CLR
+- `koltc` records Kotlin identities, types, bounds, and operations in BIR. It does not select CLR
   wrappers, boxing, or native collection signatures.
 - The metadata stdlib build retains the pure Kotlin declaration surface and its binding annotations.
   Runtime and application builds apply the bindings in `bir2cir`.

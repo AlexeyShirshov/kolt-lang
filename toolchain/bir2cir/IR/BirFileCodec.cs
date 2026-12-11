@@ -1,12 +1,12 @@
 using System.Buffers;
-using DotKt.Bir.Lowering;
+using Kolt.Bir.Lowering;
 using MessagePack;
 
 // Explicit artifact and codec framing. Input construction always owns typed BIR;
 // neither transport reconstructs semantics or reparses a serialized IR graph.
 static partial class BirFileCodec
 {
-    static ReadOnlySpan<byte> Header => "DOTKT\0BIR\0MSGPACK\0"u8;
+    static ReadOnlySpan<byte> Header => "KOLT\0BIR\0MSGPACK\0"u8;
 
     internal static BirFileDeclaration Read(string path)
     {

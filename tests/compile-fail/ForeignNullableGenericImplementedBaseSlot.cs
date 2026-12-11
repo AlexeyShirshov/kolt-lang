@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 
-// A PLAIN .NET surface — no DotKt metadata of any kind. That provenance is the point: the carrier machinery that
-// repairs an erased slot reads DotKt attributes, so a BCL or third-party interface has nothing for it to read, and
+// A PLAIN .NET surface — no Kolt metadata of any kind. That provenance is the point: the carrier machinery that
+// repairs an erased slot reads Kolt attributes, so a BCL or third-party interface has nothing for it to read, and
 // this whole column fell through to a load-time failure with our type's name on it.
 namespace plainnet
 {

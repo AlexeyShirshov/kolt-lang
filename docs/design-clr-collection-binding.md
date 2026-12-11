@@ -25,7 +25,7 @@ exact. At a Kotlin call the selected class method uses the exact closed receiver
 selected method definition on the actual receiver otherwise; an unrelated interface slot is not substituted.
 Factories return ordinary BCL implementations;
 widening passes the same reference without requiring CLR variance between value-element instantiations.
-The mapping is declared by stdlib `@ClrTypeAlias` and `@ClrIntrinsic` metadata and applied by bir2cir; kotc does not hard-code it.
+The mapping is declared by stdlib `@ClrTypeAlias` and `@ClrIntrinsic` metadata and applied by bir2cir; koltc does not hard-code it.
 
 Emitted Kotlin Set implementations carry the nominal Kotlin Set classifier; foreign Sets are recognized through
 their actual `IReadOnlySet<T>` / `ISet<T>` interfaces. A shared Collection storage interface alone does not identify
@@ -74,7 +74,7 @@ Kotlin and CLR expose different protocols:
 | `next(): T` | `Current` reads the current element |
 | no disposal contract | `IDisposable.Dispose()` |
 
-Binding the identities directly would make `hasNext()` consume an element or require hidden buffering in every caller. DotKt therefore uses explicit adapters at the protocol boundary.
+Binding the identities directly would make `hasNext()` consume an element or require hidden buffering in every caller. Kolt therefore uses explicit adapters at the protocol boundary.
 
 ### CLR enumeration consumed as Kotlin
 
@@ -82,11 +82,11 @@ Binding the identities directly would make `hasNext()` consume an element or req
 
 ### Kotlin iterable exposed as CLR
 
-`dotkt$EnumeratorOverKotlinIterator<T>` wraps a Kotlin iterator as an `IEnumerator<T>`. Generated `GetEnumerator()` bridges let Kotlin `Iterable<T>` and `Sequence<T>` implementations satisfy CLR enumeration consumers. The compiler records that Kotlin obligation before lowering: the same CLR `IEnumerable<T>` face also represents a native enumerable, whose unrelated `iterator()` method must not replace its selected native slot.
+`kolt$EnumeratorOverKotlinIterator<T>` wraps a Kotlin iterator as an `IEnumerator<T>`. Generated `GetEnumerator()` bridges let Kotlin `Iterable<T>` and `Sequence<T>` implementations satisfy CLR enumeration consumers. The compiler records that Kotlin obligation before lowering: the same CLR `IEnumerable<T>` face also represents a native enumerable, whose unrelated `iterator()` method must not replace its selected native slot.
 
 A Kotlin implementation of `ClrEnumerable<T>` (including delegation or an interface default) already supplies a native cursor. A compatible cursor is returned unchanged. When Kotlin covariance widens a value-type element, e.g. `ClrEnumerable<Int>` to `ClrEnumerable<Any>`, the CLR slot needs an `IEnumerator<object>` view of the original cursor. The view forwards movement, reset and disposal; only the typed `Current` read converts the element. When a single generic implementation supplies enumeration and the raw slot is otherwise unimplemented, raw CLR enumeration forwards to that slot. A same-named Kotlin helper does not select the iterator protocol.
 
-bir2cir authors both halves as ordinary CIR — the adapter's TypeDef, fields, constructor, method bodies, and the `GetEnumerator()`/`dotkt$NonGenericGetEnumerator()` pair on each qualifying class, each carrying the exact MethodImpl descriptor of the slot it fills. The adapter cannot be written in Kotlin, because `IEnumerator<T>` and the non-generic `IEnumerator` declare two `Current` slots that differ only in return type; it is emitted once per module, since its CLR identity never appears in a signature.
+bir2cir authors both halves as ordinary CIR — the adapter's TypeDef, fields, constructor, method bodies, and the `GetEnumerator()`/`kolt$NonGenericGetEnumerator()` pair on each qualifying class, each carrying the exact MethodImpl descriptor of the slot it fills. The adapter cannot be written in Kotlin, because `IEnumerator<T>` and the non-generic `IEnumerator` declare two `Current` slots that differ only in return type; it is emitted once per module, since its CLR identity never appears in a signature.
 
 When several Kotlin protocols share a CLR classifier, the hierarchy in `KotlinTypeMetadata` preserves the
 declared interface applications in the owner's Kotlin generic frame. Re-import uses that
@@ -165,7 +165,7 @@ the protocol adapter because they expect `hasNext()` and `next()`; this adapter 
 - ilemit emits the resolved CIR, adapter type included; it synthesizes no member and recognizes no Kotlin collection symbol.
 - dll2klib maps CLR collection signatures back to their Kotlin-facing types for source consumption.
 
-These responsibilities follow [architecture.md](architecture.md). User-visible equality, mutability, and representation rules are documented in [dotkt-semantics.md](dotkt-semantics.md).
+These responsibilities follow [architecture.md](architecture.md). User-visible equality, mutability, and representation rules are documented in [kolt-semantics.md](kolt-semantics.md).
 
 ## Required properties
 

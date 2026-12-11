@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed partial class ValueRepresentationLowering
 {
@@ -123,7 +123,7 @@ sealed partial class ValueRepresentationLowering
                         if (reference != null)
                         {
                             call.MemberRef = BirMemberReference.FromPhysical(reference);
-                            call.DotktDeclarationIdentityBound = true;
+                            call.KoltDeclarationIdentityBound = true;
                         }
                         else call.DeclarationId = localBody.DeclarationId.OrDefault()
                             ?? throw new InvalidOperationException("Selected local nominal-slot implementation has no declaration ID");
@@ -131,7 +131,7 @@ sealed partial class ValueRepresentationLowering
                     }
                     else forwarded = DefaultCallValue(source.Owner, declaration, new BirThis(), arguments);
                 }
-                var name = "dotkt$value$" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+                var name = "kolt$value$" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
                     System.Text.Encoding.UTF8.GetBytes(source.Slot))).ToLowerInvariant()[..16];
                 var implementation = new BirMethodImpl {
                     Owner = BirGraphValue.CopyType(slotType), Member = slotMember, Arity = 0,

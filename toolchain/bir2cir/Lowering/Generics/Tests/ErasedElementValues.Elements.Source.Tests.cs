@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ErasedElementValues
 {
@@ -92,11 +92,11 @@ static partial class ErasedElementValues
 
         using var iteratorRefs = ReferenceMetadataIndex.Build(new[] { typeof(object).Assembly.Location }, runtimeStdlibBuild: true);
         iteratorRefs.CaptureCompilerRuntimeDeclarations([new BirFileDeclaration { Types = new IBirTypeDeclaration[] {
-            Capability("KotlinIteratorValueSlot", "dotktNextValue"),
-            Capability("KotlinListIteratorValueSlot", "dotktPreviousValue"),
+            Capability("KotlinIteratorValueSlot", "koltNextValue"),
+            Capability("KotlinListIteratorValueSlot", "koltPreviousValue"),
         } }]);
         BirClassDefinition Capability(string type, string member) => new() {
-            Name = "DotKt.Runtime.CompilerServices." + type, Kind = "interface",
+            Name = "Kolt.Runtime.CompilerServices." + type, Kind = "interface",
             Methods = new[] { new BirFunctionDeclaration { Name = member, DeclarationId = "runtime-" + member,
                 Params = Array.Empty<BirParameter>(), Ret = ObjectType } },
         };
@@ -135,7 +135,7 @@ static partial class ErasedElementValues
                 && direct.DeclarationId.Value == "iterator-" + direction && direct.Sty.Value == ObjectType
                 && direct.ErasedValueVariableFact.Value == variable && !block.ErasedValueVariableFact.IsPresent
                 && direct.Recv.Value is BirLocal use && use.Name.Value == temporary.Name.Value
-                && erased.Method.Value == (direction == "previous" ? "dotktPreviousValue" : "dotktNextValue")
+                && erased.Method.Value == (direction == "previous" ? "koltPreviousValue" : "koltNextValue")
                 && erased.DeclarationId.Value == "runtime-" + erased.Method.Value
                 && ((BirIsInstance)((BirConditional)block.Result.Value).Cond.Value).Type.Value == erased.OwnerType.Value,
                 "iterator receiver was cloned/evaluated twice or exact fallback/origin facts were lost");

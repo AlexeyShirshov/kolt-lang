@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://dotkt/kotlin-typealias.schema.json",
+  "$id": "https://kolt/kotlin-typealias.schema.json",
   "title": "Actualized Kotlin alias declaration",
-  "x-dotkt-model": {"name": "SourceTypeAlias", "interfaces": ["BirValue"], "jsonWriter": "SourceMetadataJson.write"},
+  "x-kolt-model": {"name": "SourceTypeAlias", "interfaces": ["BirValue"], "jsonWriter": "SourceMetadataJson.write"},
   "type": "object",
   "required": ["packageName", "ownerPath", "name", "visibility", "typeParameters", "underlyingType", "expandedType", "annotations"],
   "additionalProperties": false,
@@ -18,7 +18,7 @@
   },
   "$defs": {
     "declarationAnnotations": {
-      "x-dotkt-model": {"name": "SourceDeclarationAnnotations", "interfaces": ["BirValue"], "jsonWriter": "SourceMetadataJson.write"},
+      "x-kolt-model": {"name": "SourceDeclarationAnnotations", "interfaces": ["BirValue"], "jsonWriter": "SourceMetadataJson.write"},
       "type": "object", "additionalProperties": false, "required": ["sites"],
       "properties": {
         "classifier": {"$ref": "#/$defs/classifier"},
@@ -28,7 +28,7 @@
         "annotationDependencyVisibility": {"enum": ["public", "protected", "internal", "private", "private_to_this", "local"]}}
     },
     "annotationSite": {
-      "x-dotkt-model": {"name": "SourceAnnotationSite"},
+      "x-kolt-model": {"name": "SourceAnnotationSite"},
       "type": "object", "additionalProperties": false, "required": ["site", "annotations"],
       "properties": {
         "site": {"enum": ["declaration", "receiver", "getter", "setter", "setterParameter", "field", "delegate", "valueParameter", "contextParameter", "typeParameter", "enumEntry"]},
@@ -49,7 +49,7 @@
       }
     },
     "annotationArgumentOrder": {
-      "x-dotkt-model": {"name": "SourceAnnotationArgumentOrder"},
+      "x-kolt-model": {"name": "SourceAnnotationArgumentOrder"},
       "type": "object", "additionalProperties": false, "required": ["position", "indices"],
       "properties": {
         "position": {"type": "integer", "minimum": 0},
@@ -57,7 +57,7 @@
       }
     },
     "externalAnnotationRow": {
-      "x-dotkt-model": {"name": "SourceExternalAnnotationRow"},
+      "x-kolt-model": {"name": "SourceExternalAnnotationRow"},
       "type": "object", "additionalProperties": false, "required": ["assembly", "type", "occurrence"],
       "properties": {
         "assembly": {"type": "string", "minLength": 1},
@@ -74,7 +74,7 @@
       }
     },
     "callable": {
-      "x-dotkt-model": {"name": "SourceCallable", "interfaces": ["BirValue"], "jsonWriter": "SourceMetadataJson.write"},
+      "x-kolt-model": {"name": "SourceCallable", "interfaces": ["BirValue"], "jsonWriter": "SourceMetadataJson.write"},
       "type": "object", "additionalProperties": false,
       "required": ["declarationId", "name", "flags", "typeParameters", "reifiedParameters", "contextParameters", "valueParameters", "returnType"],
       "properties": {
@@ -89,7 +89,7 @@
       }
     },
     "propertyAccessors": {
-      "x-dotkt-model": {"name": "SourcePropertyAccessors"},
+      "x-kolt-model": {"name": "SourcePropertyAccessors"},
       "type": "object", "additionalProperties": false,
       "required": [],
       "properties": {
@@ -98,7 +98,7 @@
       }
     },
     "valueParameter": {
-      "x-dotkt-model": {"name": "SourceValueParameter"},
+      "x-kolt-model": {"name": "SourceValueParameter"},
       "type": "object", "additionalProperties": false, "required": ["name", "flags", "type"],
       "properties": {
         "name": {"type": "string"}, "flags": {"type": "integer"}, "type": {"$ref": "#/$defs/type"},
@@ -107,13 +107,13 @@
     },
     "path": {"type": "array", "items": {"type": "string", "minLength": 1}},
     "classifier": {
-      "x-dotkt-model": {"name": "SourceClassifier"},
+      "x-kolt-model": {"name": "SourceClassifier"},
       "type": "object", "required": ["packageName", "ownerPath", "name"], "additionalProperties": false,
       "properties": {"packageName": {"type": "string"}, "ownerPath": {"$ref": "#/$defs/path"}, "name": {"type": "string", "minLength": 1},
         "declaringAssembly": {"type": "string", "minLength": 1, "description": "Assembly of an already bound source classifier; separate from the Kotlin classifier spelling."}}
     },
     "parameter": {
-      "x-dotkt-model": {"name": "SourceTypeParameter"},
+      "x-kolt-model": {"name": "SourceTypeParameter"},
       "type": "object", "required": ["id", "name", "variance", "bounds", "annotations"], "additionalProperties": false,
       "properties": {
         "id": {"type": "integer", "minimum": 0}, "name": {"type": "string", "minLength": 1},
@@ -122,7 +122,7 @@
       }
     },
     "type": {
-      "x-dotkt-model": {"name": "SourceType", "discriminator": "kind", "variantSuffix": "Type"},
+      "x-kolt-model": {"name": "SourceType", "discriminator": "kind", "variantSuffix": "Type"},
       "type": "object",
       "required": ["kind", "nullable", "suspend", "definitelyNotNull", "arguments", "annotations"],
       "additionalProperties": false,
@@ -141,14 +141,14 @@
       ]
     },
     "argument": {
-      "x-dotkt-model": {"name": "SourceTypeArgument", "discriminator": "variance", "variantSuffix": "Argument"},
+      "x-kolt-model": {"name": "SourceTypeArgument", "discriminator": "variance", "variantSuffix": "Argument"},
       "type": "object", "required": ["variance"], "additionalProperties": false,
       "properties": {"variance": {"enum": ["inv", "in", "out", "star"]}, "type": {"$ref": "#/$defs/type"}},
       "allOf": [{"if": {"properties": {"variance": {"const": "star"}}}, "then": {"not": {"required": ["type"]}}, "else": {"required": ["type"]}}]
     },
     "annotations": {"type": "array", "items": {"$ref": "#/$defs/annotation"}},
     "annotation": {
-      "x-dotkt-model": {"name": "SourceAnnotation"},
+      "x-kolt-model": {"name": "SourceAnnotation"},
       "type": "object", "required": ["classifier", "arguments"], "additionalProperties": false,
       "properties": {
         "classifier": {"$ref": "#/$defs/classifier"},
@@ -156,22 +156,22 @@
       }
     },
     "annotationArgument": {
-      "x-dotkt-model": {"name": "SourceAnnotationArgument"},
+      "x-kolt-model": {"name": "SourceAnnotationArgument"},
       "type": "object", "required": ["name", "value"], "additionalProperties": false,
       "properties": {"name": {"type": "string", "minLength": 1}, "value": {"$ref": "#/$defs/value"}}
     },
     "value": {
-      "x-dotkt-model": {"name": "SourceAnnotationValue", "discriminator": "kind", "variantSuffix": "Value"},
+      "x-kolt-model": {"name": "SourceAnnotationValue", "discriminator": "kind", "variantSuffix": "Value"},
       "type": "object", "required": ["kind", "unsigned"],
       "unevaluatedProperties": false,
       "properties": {"unsigned": {"type": "boolean"}},
       "oneOf": [
-        {"properties": {"kind": {"enum": ["byte", "char", "short", "int", "long", "boolean"]}, "value": {"type": "integer", "x-dotkt-kotlin-type": "Long", "x-dotkt-csharp-type": "long"}}, "required": ["value"]},
+        {"properties": {"kind": {"enum": ["byte", "char", "short", "int", "long", "boolean"]}, "value": {"type": "integer", "x-kolt-kotlin-type": "Long", "x-kolt-csharp-type": "long"}}, "required": ["value"]},
         {"properties": {"kind": {"const": "string"}, "value": {
           "oneOf": [{"type": "string"}, {"$ref": "bir-cir.schema.json#/$defs/utf16Literal"}],
-          "x-dotkt-kotlin-type": "String", "x-dotkt-csharp-type": "string", "x-dotkt-codec": "literalText"
+          "x-kolt-kotlin-type": "String", "x-kolt-csharp-type": "string", "x-kolt-codec": "literalText"
         }}, "required": ["value"]},
-        {"properties": {"kind": {"enum": ["float", "double"]}, "bits": {"type": "integer", "x-dotkt-kotlin-type": "Long", "x-dotkt-csharp-type": "long"}}, "required": ["bits"]},
+        {"properties": {"kind": {"enum": ["float", "double"]}, "bits": {"type": "integer", "x-kolt-kotlin-type": "Long", "x-kolt-csharp-type": "long"}}, "required": ["bits"]},
         {"properties": {"kind": {"const": "class"}, "classifier": {"$ref": "#/$defs/classifier"}, "arrayDimensions": {"type": "integer", "minimum": 0}}, "required": ["classifier", "arrayDimensions"]},
         {"properties": {"kind": {"const": "enum"}, "classifier": {"$ref": "#/$defs/classifier"}, "name": {"type": "string", "minLength": 1}}, "required": ["classifier", "name"]},
         {"properties": {"kind": {"const": "annotation"}, "value": {"$ref": "#/$defs/annotation"}}, "required": ["value"]},

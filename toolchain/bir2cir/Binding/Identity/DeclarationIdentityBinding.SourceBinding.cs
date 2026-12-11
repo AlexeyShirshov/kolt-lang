@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class DeclarationIdentityBinding
 {
@@ -215,7 +215,7 @@ static partial class DeclarationIdentityBinding
         var target = StaticIntrinsicTarget(id, intrinsic);
         return new BirClrStaticDelegate { ClrType = new TypeNode.Fqn(target.Owner), Method = target.Name,
             ArgTypes = StaticIntrinsicParameters(id, source.Sig.OrDefault(), source.FuncType.OrDefault()),
-            FuncType = source.FuncType, TypeArgs = source.TypeArgs, DotktDelegateSlot = source.DotktDelegateSlot,
+            FuncType = source.FuncType, TypeArgs = source.TypeArgs, KoltDelegateSlot = source.KoltDelegateSlot,
             _resolvedMethodTypeParams = source._resolvedMethodTypeParams,
             DelegateCtorRef = source.DelegateCtorRef, MemberRef = source.MemberRef, CalleeParams = source.CalleeParams,
             ResolvedMemberParams = source.ResolvedMemberParams, ResolvedMemberReturn = source.ResolvedMemberReturn };

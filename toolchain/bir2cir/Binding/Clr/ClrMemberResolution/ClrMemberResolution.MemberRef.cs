@@ -1,6 +1,6 @@
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 static partial class ClrMemberResolution
 {

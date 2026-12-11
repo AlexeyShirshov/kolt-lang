@@ -2,9 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 public interface ICirContainer
 {

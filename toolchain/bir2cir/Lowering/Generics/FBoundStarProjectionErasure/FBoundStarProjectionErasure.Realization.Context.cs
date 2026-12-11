@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using DeclarationBinding = CurrentDeclarationBindings.DeclarationBinding;
 
 static partial class FBoundStarProjectionErasure
@@ -152,7 +152,7 @@ static partial class FBoundStarProjectionErasure
             if (erasedScopes.TryGetValue(parent, out var scope)) return scope;
             var outer = ErasedEnclosingScope(root, declaration);
             if (outer == null) return null;
-            scope = Demand.AllocateTypeName(parent + "$dotkt_erased_scope");
+            scope = Demand.AllocateTypeName(parent + "$kolt_erased_scope");
             erasedScopes.Add(parent, scope);
             AttachType(root, new BirClassDefinition {
                 Name = scope, Kind = "class", Abstract = true, Final = true, Generated = true,

@@ -6,7 +6,7 @@ using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
 using NUnit.Framework;
-using DotKt.Bir;
+using Kolt.Bir;
 
 internal static class KotlinTypeMetadata
 {

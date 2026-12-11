@@ -13,11 +13,11 @@ upstream verification of that tree: https://github.com/tmyt/dotkt/actions/runs/4
 |---|---|---|
 | .NET SDK | `10.0.100`, roll-forward `latestFeature`, no prereleases | `global.json` |
 | .NET runtime for the compiler tools | 10.0.12 or later in the 10.0 line | `docs/user/getting-started.md` |
-| Kotlin compiler / frontend | 2.4.21 (embeddable + Gradle plugin), MessagePack core 0.9.12 | `toolchain/kotc/build.gradle.kts`, `packaging/DotKt.Versions.props` |
-| JDK for the frontend build | 21 (a host JVM launches Gradle; the Foojay resolver auto-provisions the JDK 21 toolchain when the host differs; CI installs Temurin 21 explicitly) | `settings.gradle.kts`, `toolchain/kotc/build.gradle.kts`, `.github/workflows/verify.yml` |
+| Kotlin compiler / frontend | 2.4.21 (embeddable + Gradle plugin), MessagePack core 0.9.12 | `toolchain/koltc/build.gradle.kts`, `packaging/Kolt.Versions.props` |
+| JDK for the frontend build | 21 (a host JVM launches Gradle; the Foojay resolver auto-provisions the JDK 21 toolchain when the host differs; CI installs Temurin 21 explicitly) | `settings.gradle.kts`, `toolchain/koltc/build.gradle.kts`, `.github/workflows/verify.yml` |
 | Gradle | 8.14 (wrapper) | `gradle/wrapper/gradle-wrapper.properties` |
 | ILVerify | `dotnet-ilverify` 10.0.15, installed by CI; allowed failures are the machine-readable `ILVERIFY_XFAIL` baseline in `tests/run-ilverify.sh` | `.github/workflows/verify.yml` |
-| Custom MSBuild SDKs in-repo | `DotKt.Sdk` / `DotKt.Sdk.Mpp` `0.9.37` (inherited package identity; separation is #1) | `global.json`, `packaging/DotKt.Versions.props` |
+| Custom MSBuild SDKs in-repo | `Kolt.Sdk` / `Kolt.Sdk.Mpp` `0.1.0` (renamed from the inherited DotKt identities in #1) | `global.json`, `packaging/Kolt.Versions.props` |
 | Host tools | `bash`, `make`, `find`, `tar`, `python3`, `git` (the Makefile and test harnesses are bash/python) | `Makefile`, `scripts/`, `tests/` |
 
 A JVM must be available to launch the Gradle wrapper (`JAVA_HOME` or `java`
@@ -31,12 +31,12 @@ packaged SDK supports `net11.0` targets; the compiler tools themselves run on .N
 ## Build and test commands
 
 The Makefile is the only build interface; it orchestrates `scripts/` and
-`tests/` and owns the artifact DAG (`kotc` → stdlib KLIB/ref/rt → five packages).
+`tests/` and owns the artifact DAG (`koltc` → stdlib KLIB/ref/rt → five packages).
 
 | Goal | Command |
 |---|---|
 | Full local package build (toolchain → stdlib → 5 NuGet packages into `build/nuget-feed`) | `make pack` |
-| Compiler toolchain only (`kotc` installDist + `bir2cir`/`ilemit`/`dll2klib` + MSBuild tasks) | `make toolchain` |
+| Compiler toolchain only (`koltc` installDist + `bir2cir`/`ilemit`/`dll2klib` + MSBuild tasks) | `make toolchain` |
 | CLR stdlib artifacts (frontend KLIB, reference DLL, runtime DLL) | `make stdlib` |
 | Canonical full gate | `make verify` (= `verify-core` + `verify-packaged-sdk`) |
 | Compiler behaviour only (categorized NUnit + ILVerify + negative compilation) | `make verify-tests` |
@@ -89,7 +89,7 @@ manages Actions itself).
   the inherited tree itself.
 - Platforms: CI executes on `ubuntu-latest` only. Local foundation work was
   done on Linux (WSL2/Ubuntu) with the pins above. Windows is unverified
-  (the build assumes bash/make/find/tar; `gradlew.bat` covers only the `kotc`
+  (the build assumes bash/make/find/tar; `gradlew.bat` covers only the `koltc`
   sub-build). macOS is unverified (same shell assumptions; filesystem case
   sensitivity has not been audited). Treat non-Linux support as a gap to
   close deliberately, not as inherited fact.

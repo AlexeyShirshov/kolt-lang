@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Text.Json.Nodes;
-using DotKt.Klib.Metadata;
+using Kolt.Klib.Metadata;
 
 // Compare each boundary with the native producer, independently of runtime assertions: a constant that happens
 // to equal its ordinal must not hide a dropped external identity or physical representation on another entry.

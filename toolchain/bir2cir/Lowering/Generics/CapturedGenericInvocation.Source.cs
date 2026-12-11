@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CapturedGenericInvocation
 {
@@ -138,7 +138,7 @@ static partial class CapturedGenericInvocation
                     string AllocateHelper() {
                         var methods = (host != null ? host.Methods : file.Methods).OrEmpty();
                         string name;
-                        do name = "dotkt$consumeResult$" + _next++; while (methods.Any(m => m.Name.OrDefault() == name));
+                        do name = "kolt$consumeResult$" + _next++; while (methods.Any(m => m.Name.OrDefault() == name));
                         return name;
                     }
                     live = LiveResultUse.Find(enclosing, lexicalOwner, ownerFrame, host?.Kind.OrDefault() == "struct", refs, scope, AllocateHelper, finishFixedCalls);
@@ -406,7 +406,7 @@ static partial class CapturedGenericInvocation
         {
             var definition = host ?? definitions[lexicalOwner].Type;
             string name;
-            do { name = "dotkt$capturedSuper$" + _next++; }
+            do { name = "kolt$capturedSuper$" + _next++; }
             while (definition.Methods.OrEmpty().Any(method => method.Name.OrDefault() == name));
             var forward = call.Instance ? call.SuperForward(parameters, result, frame.Length, local)
                 : call.Forward(target, frame.Length, parameters, result, local);
@@ -663,7 +663,7 @@ static partial class CapturedGenericInvocation
             // not the erased Kotlin star at the original call site.
             ForgetReopenedMaterial(forwardCall, closedSlots.Contains);
             string name;
-            do { name = lexicalOwner + ".dotkt$captured$" + _next++; } while (emitted.Contains(name));
+            do { name = lexicalOwner + ".kolt$captured$" + _next++; } while (emitted.Contains(name));
             var returnsVoid = IsVoid(declaredReturn);
             var body = Body(forwardCall, returnsVoid, objectResult: true);
             var receiverPlan = call.Instance && !local && refs.IsValueType(owner)

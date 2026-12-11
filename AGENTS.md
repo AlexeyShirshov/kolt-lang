@@ -4,7 +4,7 @@ The compiler pipeline must preserve strict ownership of meaning. Each layer must
 operate only on the facts assigned to it and must not infer semantics owned by
 another layer.
 
-- `kotc` must project Kotlin IR into BIR using Kotlin vocabulary and semantics.
+- `koltc` must project Kotlin IR into BIR using Kotlin vocabulary and semantics.
   It must not decide the CLR representation of those semantics.
 - `bir2cir` must resolve Kotlin semantics into their concrete CLR physical
   representation.

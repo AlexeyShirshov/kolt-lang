@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Bind an inherited instance member to its CONSTRUCTED declaring owner.
 //
 // BIR deliberately records the Kotlin receiver owner.  For example, a call through
 // `Derived<T>` to `Base<T>.m()` remains ownerType=Derived<T>; that is the faithful
-// Kotlin-IR projection and must not be polluted with a CLR MemberRef decision in kotc.
+// Kotlin-IR projection and must not be polluted with a CLR MemberRef decision in koltc.
 // A CLR MemberRef, however, cannot name the open `Base<>.m` when the call is made on
 // `Base<T>`: doing so produces "containing type is not fully instantiated" at JIT time.
 //
@@ -19,7 +19,7 @@ using DotKt.Bir.Lowering;
 // (`Base<T>`).  ilemit subsequently links that owner one-to-one.
 //
 // Resolution is intentionally conservative:
-//   * a kotc `overrides` fact wins when it names one unambiguous reachable declaration;
+//   * a koltc `overrides` fact wins when it names one unambiguous reachable declaration;
 //   * otherwise an exact name/generic-arity/parameter-signature match is required at the
 //     nearest hierarchy depth;
 //   * ambiguity or incomplete type information leaves the node untouched (never guesses

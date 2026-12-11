@@ -1,4 +1,4 @@
-// A Kotlin function type wider than any CLR delegate. System.Func/Action carry arities 0..16 and the DotKt stdlib
+// A Kotlin function type wider than any CLR delegate. System.Func/Action carry arities 0..16 and the Kolt stdlib
 // defines KFunc/KAction for 17..22; each of those is a real pre-baked type in the stdlib, and Kotlin's function types
 // are unbounded, so the family cannot simply be extended one more row. Whether a Kotlin type has a CLR representation
 // at all is bir2cir's decision, so the refusal comes from there and names the arity — not from a deeper failure to

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 DotKt contributors.
+ * Copyright 2026 Kolt contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 

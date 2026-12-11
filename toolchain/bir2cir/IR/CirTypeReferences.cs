@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Follow references through typed CIR without serializing it or walking opaque
 // Kotlin payloads. MemberRefs select external declarations; only the actual

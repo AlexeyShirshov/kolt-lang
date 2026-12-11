@@ -1,8 +1,8 @@
 using System.Reflection;
 using System.Reflection.Emit;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ForeignNullableGenericCrossing
 {
@@ -82,7 +82,7 @@ static partial class ForeignNullableGenericCrossing
         const string scope = "NativeSlotOccupancy";
         const MethodAttributes virtualSlot = MethodAttributes.Public | MethodAttributes.Virtual;
         const TypeAttributes face = TypeAttributes.Public | TypeAttributes.Interface | TypeAttributes.Abstract;
-        var directory = Directory.CreateTempSubdirectory("dotkt-native-slot-occupancy-");
+        var directory = Directory.CreateTempSubdirectory("kolt-native-slot-occupancy-");
         try
         {
             var assembly = new PersistedAssemblyBuilder(new AssemblyName(scope), typeof(object).Assembly);
@@ -241,7 +241,7 @@ static partial class ForeignNullableGenericCrossing
     {
         const string common = "Crossing.IContract";
         const string left = "CrossingLeft", right = "CrossingRight";
-        var directory = Directory.CreateTempSubdirectory("dotkt-crossing-scope-");
+        var directory = Directory.CreateTempSubdirectory("kolt-crossing-scope-");
         try
         {
             string Emit(string scope, string view, Type result)

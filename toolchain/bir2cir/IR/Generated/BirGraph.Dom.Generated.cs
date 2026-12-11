@@ -2,8 +2,8 @@
 // Source: docs/bir-cir.schema.json; run scripts/generate-ir-model.py.
 #nullable enable
 using System.Text.Json.Nodes;
-using DotKt.Cir;
-namespace DotKt.Bir.Lowering;
+using Kolt.Cir;
+namespace Kolt.Bir.Lowering;
 
 // Removed when the remaining DOM-owning passes are migrated.
 internal static class BirGraphDom
@@ -59,7 +59,7 @@ internal static class BirGraphDom
             DeclarationSemanticSignature = Field<SourceDeclarationSignature>(fields, "declarationSemanticSignature", value => SourceDeclarationSignature.Read(value!)),
             SemanticReifiedIndices = Field<int[]>(fields, "semanticReifiedIndices", value => ((JsonArray)value!).Select(item0 => item0!.GetValue<int>()).ToArray()),
             NullableWitnessIndices = Field<int[]>(fields, "nullableWitnessIndices", value => ((JsonArray)value!).Select(item0 => item0!.GetValue<int>()).ToArray()),
-            NullableRepresentationFrame = Field<NullableRepresentationFrame>(fields, "nullableRepresentationFrame", value => DotKt.Bir.NullableRepresentationFrame.ReadFrozenText(value!.GetValue<string>())),
+            NullableRepresentationFrame = Field<NullableRepresentationFrame>(fields, "nullableRepresentationFrame", value => Kolt.Bir.NullableRepresentationFrame.ReadFrozenText(value!.GetValue<string>())),
             ReflectedWitnessIndices = Field<int[]>(fields, "reflectedWitnessIndices", value => ((JsonArray)value!).Select(item0 => item0!.GetValue<int>()).ToArray()),
         };
     }
@@ -478,7 +478,7 @@ internal static class BirGraphDom
                 case "erasedTypeOperand": break;
                 case "e": break;
                 case "exactNativeCollectionTarget": break;
-                case "dotktProjectedCollection": break;
+                case "koltProjectedCollection": break;
                 case "_erasedValueVariable": break;
                 case "suspendFnTypePre": break;
                 case "_physicalDeclarationSignature": break;
@@ -497,7 +497,7 @@ internal static class BirGraphDom
             ErasedTypeOperand = Field<TypeNode>(fields, "erasedTypeOperand", value => TypeNode.Read(value) ?? throw new FormatException()),
             E = Field<IBirExpression>(fields, "e", value => ReadBirExpression(value!)),
             ExactNativeCollectionTarget = Field<TypeNode>(fields, "exactNativeCollectionTarget", value => TypeNode.Read(value) ?? throw new FormatException()),
-            DotktProjectedCollection = Field<bool>(fields, "dotktProjectedCollection", value => value!.GetValue<bool>()),
+            KoltProjectedCollection = Field<bool>(fields, "koltProjectedCollection", value => value!.GetValue<bool>()),
             _erasedValueVariable = Field<TypeNode>(fields, "_erasedValueVariable", value => TypeNode.Read(value) ?? throw new FormatException()),
             SuspendFnTypePre = Field<TypeNode>(fields, "suspendFnTypePre", value => TypeNode.Parse(value!.GetValue<string>())),
             _physicalDeclarationSignature = Field<bool>(fields, "_physicalDeclarationSignature", value => value!.GetValue<bool>()),
@@ -1089,7 +1089,7 @@ internal static class BirGraphDom
                 case "declarationId": break;
                 case "defaultDeclarationId": break;
                 case "defaultOwnerType": break;
-                case "dotktFrontendDeclarationConsumed": break;
+                case "koltFrontendDeclarationConsumed": break;
                 case "clrFlagsOperation": break;
                 case "anySlot": break;
                 case "sty": break;
@@ -1107,13 +1107,13 @@ internal static class BirGraphDom
                 case "_innerFactoryArguments": break;
                 case "declarationReferencedIntrinsic": break;
                 case "declarationReferencedFactory": break;
-                case "dotktProjectedCollection": break;
+                case "koltProjectedCollection": break;
                 case "_resolvedMethodTypeParams": break;
-                case "dotktKotlinSigId": break;
+                case "koltKotlinSigId": break;
                 case "projectedHelperReceiver": break;
                 case "nullableWitnessCount": break;
                 case "nullablePendingWitnesses": break;
-                case "dotktDeclarationIdentityBound": break;
+                case "koltDeclarationIdentityBound": break;
                 case "propertyName": break;
                 case "propertyAccessor": break;
                 case "functionCallSignature": break;
@@ -1153,7 +1153,7 @@ internal static class BirGraphDom
             DeclarationId = Field<string>(fields, "declarationId", value => value!.GetValue<string>()),
             DefaultDeclarationId = Field<string>(fields, "defaultDeclarationId", value => value!.GetValue<string>()),
             DefaultOwnerType = Field<TypeNode>(fields, "defaultOwnerType", value => TypeNode.Read(value) ?? throw new FormatException()),
-            DotktFrontendDeclarationConsumed = Field<bool>(fields, "dotktFrontendDeclarationConsumed", value => value!.GetValue<bool>()),
+            KoltFrontendDeclarationConsumed = Field<bool>(fields, "koltFrontendDeclarationConsumed", value => value!.GetValue<bool>()),
             ClrFlagsOperation = Field<string>(fields, "clrFlagsOperation", value => value!.GetValue<string>()),
             AnySlot = Field<bool>(fields, "anySlot", value => value!.GetValue<bool>()),
             Sty = Field<TypeNode>(fields, "sty", value => TypeNode.Read(value) ?? throw new FormatException()),
@@ -1171,13 +1171,13 @@ internal static class BirGraphDom
             _innerFactoryArguments = Field<bool>(fields, "_innerFactoryArguments", value => value!.GetValue<bool>()),
             DeclarationReferencedIntrinsic = Field<bool>(fields, "declarationReferencedIntrinsic", value => value!.GetValue<bool>()),
             DeclarationReferencedFactory = Field<bool>(fields, "declarationReferencedFactory", value => value!.GetValue<bool>()),
-            DotktProjectedCollection = Field<bool>(fields, "dotktProjectedCollection", value => value!.GetValue<bool>()),
+            KoltProjectedCollection = Field<bool>(fields, "koltProjectedCollection", value => value!.GetValue<bool>()),
             _resolvedMethodTypeParams = Field<BirTypeParameter[]>(fields, "_resolvedMethodTypeParams", value => ((JsonArray)value!).Select(item0 => ReadBirTypeParameter(item0!)).ToArray()),
-            DotktKotlinSigId = Field<int>(fields, "dotktKotlinSigId", value => value!.GetValue<int>()),
+            KoltKotlinSigId = Field<int>(fields, "koltKotlinSigId", value => value!.GetValue<int>()),
             ProjectedHelperReceiver = Field<int>(fields, "projectedHelperReceiver", value => value!.GetValue<int>()),
             NullableWitnessCount = Field<int>(fields, "nullableWitnessCount", value => value!.GetValue<int>()),
             NullablePendingWitnesses = Field<IBirExpression[]>(fields, "nullablePendingWitnesses", value => ((JsonArray)value!).Select(item0 => ReadBirExpression(item0!)).ToArray()),
-            DotktDeclarationIdentityBound = Field<bool>(fields, "dotktDeclarationIdentityBound", value => value!.GetValue<bool>()),
+            KoltDeclarationIdentityBound = Field<bool>(fields, "koltDeclarationIdentityBound", value => value!.GetValue<bool>()),
             PropertyName = Field<string>(fields, "propertyName", value => value!.GetValue<string>()),
             PropertyAccessor = Field<string>(fields, "propertyAccessor", value => value!.GetValue<string>()),
             FunctionCallSignature = Field<TypeNode[]>(fields, "functionCallSignature", value => ((JsonArray)value!).Select(item0 => TypeNode.Read(item0) ?? throw new FormatException()).ToArray()),
@@ -1228,7 +1228,7 @@ internal static class BirGraphDom
                 case "declarationId": break;
                 case "defaultDeclarationId": break;
                 case "defaultOwnerType": break;
-                case "dotktFrontendDeclarationConsumed": break;
+                case "koltFrontendDeclarationConsumed": break;
                 case "clrFlagsOperation": break;
                 case "sty": break;
                 case "memberVisibility": break;
@@ -1246,7 +1246,7 @@ internal static class BirGraphDom
                 case "_resolvedMethodTypeParams": break;
                 case "nullableWitnessCount": break;
                 case "nullablePendingWitnesses": break;
-                case "dotktDeclarationIdentityBound": break;
+                case "koltDeclarationIdentityBound": break;
                 case "propertyName": break;
                 case "propertyAccessor": break;
                 case "functionCallSignature": break;
@@ -1295,7 +1295,7 @@ internal static class BirGraphDom
             DeclarationId = Field<string>(fields, "declarationId", value => value!.GetValue<string>()),
             DefaultDeclarationId = Field<string>(fields, "defaultDeclarationId", value => value!.GetValue<string>()),
             DefaultOwnerType = Field<TypeNode>(fields, "defaultOwnerType", value => TypeNode.Read(value) ?? throw new FormatException()),
-            DotktFrontendDeclarationConsumed = Field<bool>(fields, "dotktFrontendDeclarationConsumed", value => value!.GetValue<bool>()),
+            KoltFrontendDeclarationConsumed = Field<bool>(fields, "koltFrontendDeclarationConsumed", value => value!.GetValue<bool>()),
             ClrFlagsOperation = Field<string>(fields, "clrFlagsOperation", value => value!.GetValue<string>()),
             Sty = Field<TypeNode>(fields, "sty", value => TypeNode.Read(value) ?? throw new FormatException()),
             MemberVisibility = Field<string>(fields, "memberVisibility", value => value!.GetValue<string>()),
@@ -1313,7 +1313,7 @@ internal static class BirGraphDom
             _resolvedMethodTypeParams = Field<BirTypeParameter[]>(fields, "_resolvedMethodTypeParams", value => ((JsonArray)value!).Select(item0 => ReadBirTypeParameter(item0!)).ToArray()),
             NullableWitnessCount = Field<int>(fields, "nullableWitnessCount", value => value!.GetValue<int>()),
             NullablePendingWitnesses = Field<IBirExpression[]>(fields, "nullablePendingWitnesses", value => ((JsonArray)value!).Select(item0 => ReadBirExpression(item0!)).ToArray()),
-            DotktDeclarationIdentityBound = Field<bool>(fields, "dotktDeclarationIdentityBound", value => value!.GetValue<bool>()),
+            KoltDeclarationIdentityBound = Field<bool>(fields, "koltDeclarationIdentityBound", value => value!.GetValue<bool>()),
             PropertyName = Field<string>(fields, "propertyName", value => value!.GetValue<string>()),
             PropertyAccessor = Field<string>(fields, "propertyAccessor", value => value!.GetValue<string>()),
             FunctionCallSignature = Field<TypeNode[]>(fields, "functionCallSignature", value => ((JsonArray)value!).Select(item0 => TypeNode.Read(item0) ?? throw new FormatException()).ToArray()),
@@ -2074,7 +2074,7 @@ internal static class BirGraphDom
                 case "suspendTaskOnlyBridge": break;
                 case "suspendSourceParams": break;
                 case "suspendSourceRet": break;
-                case "dotktValueReturn": break;
+                case "koltValueReturn": break;
                 case "_ownerConstraintOverrideBounds": break;
                 case "_ownerConstraintDispatchBounds": break;
                 case "_physicalDeclarationSignature": break;
@@ -2180,7 +2180,7 @@ internal static class BirGraphDom
             SuspendTaskOnlyBridge = Field<bool>(fields, "suspendTaskOnlyBridge", value => value!.GetValue<bool>()),
             SuspendSourceParams = Field<TypeNode[]>(fields, "suspendSourceParams", value => ((JsonArray)value!).Select(item0 => TypeNode.Read(item0) ?? throw new FormatException()).ToArray()),
             SuspendSourceRet = Field<TypeNode>(fields, "suspendSourceRet", value => TypeNode.Read(value) ?? throw new FormatException()),
-            DotktValueReturn = Field<bool>(fields, "dotktValueReturn", value => value!.GetValue<bool>()),
+            KoltValueReturn = Field<bool>(fields, "koltValueReturn", value => value!.GetValue<bool>()),
             _ownerConstraintOverrideBounds = Field<OwnerConstraintOverrideBounds>(fields, "_ownerConstraintOverrideBounds", value => OwnerConstraintOverrideBounds.ReadFrozenText(value!.GetValue<string>())),
             _ownerConstraintDispatchBounds = Field<OwnerConstraintDispatchBounds>(fields, "_ownerConstraintDispatchBounds", value => OwnerConstraintDispatchBounds.ReadFrozenText(value!.GetValue<string>())),
             _physicalDeclarationSignature = Field<bool>(fields, "_physicalDeclarationSignature", value => value!.GetValue<bool>()),
@@ -2199,7 +2199,7 @@ internal static class BirGraphDom
             PendingOverrideMember = Field<string>(fields, "pendingOverrideMember", value => value!.GetValue<string>()),
             PendingOverrideNativeKey = Field<string>(fields, "pendingOverrideNativeKey", value => value!.GetValue<string>()),
             MethodTypeParameterBoundsPre = Field<SourceBoundsSnapshot>(fields, "methodTypeParameterBoundsPre", value => SourceBoundsSnapshot.ReadFrozenText(value!.GetValue<string>())),
-            NullableRepresentationFrame = Field<NullableRepresentationFrame>(fields, "nullableRepresentationFrame", value => DotKt.Bir.NullableRepresentationFrame.ReadFrozenText(value!.GetValue<string>())),
+            NullableRepresentationFrame = Field<NullableRepresentationFrame>(fields, "nullableRepresentationFrame", value => Kolt.Bir.NullableRepresentationFrame.ReadFrozenText(value!.GetValue<string>())),
             KotlinPropertyAccessorCarrier = Field<EventPropertySourceFacts>(fields, "kotlinPropertyAccessorCarrier", value => ReadEventPropertySourceFacts(value!)),
             SignatureOverrideDeclarations = Field<string[]>(fields, "signatureOverrideDeclarations", value => ((JsonArray)value!).Select(item0 => item0!.GetValue<string>()).ToArray()),
             ReflectedWitnessIndices = Field<int[]>(fields, "reflectedWitnessIndices", value => ((JsonArray)value!).Select(item0 => item0!.GetValue<int>()).ToArray()),
@@ -2729,7 +2729,7 @@ internal static class BirGraphDom
                 case "companionCarrier": break;
                 case "roundtripSupertypesPre": break;
                 case "roundtripTypeHeaderPending": break;
-                case "dotktKotlinMutableCollectionContract": break;
+                case "koltKotlinMutableCollectionContract": break;
                 case "final": break;
                 case "specialName": break;
                 case "beforeFieldInit": break;
@@ -2778,7 +2778,7 @@ internal static class BirGraphDom
             CompanionCarrier = Field<BirCompanionCarrier>(fields, "companionCarrier", value => ReadBirCompanionCarrier(value!)),
             RoundtripSupertypesPre = Field<SourceTypeFacts>(fields, "roundtripSupertypesPre", value => SourceTypeFacts.ReadFrozenText(value!.GetValue<string>())),
             RoundtripTypeHeaderPending = Field<bool>(fields, "roundtripTypeHeaderPending", value => value!.GetValue<bool>()),
-            DotktKotlinMutableCollectionContract = Field<SourceTypeVector>(fields, "dotktKotlinMutableCollectionContract", value => SourceTypeVector.ReadFrozenText(value!.GetValue<string>())),
+            KoltKotlinMutableCollectionContract = Field<SourceTypeVector>(fields, "koltKotlinMutableCollectionContract", value => SourceTypeVector.ReadFrozenText(value!.GetValue<string>())),
             Final = Field<bool>(fields, "final", value => value!.GetValue<bool>()),
             SpecialName = Field<bool>(fields, "specialName", value => value!.GetValue<bool>()),
             BeforeFieldInit = Field<bool>(fields, "beforeFieldInit", value => value!.GetValue<bool>()),
@@ -3168,7 +3168,7 @@ internal static class BirGraphDom
                 case "funcType": break;
                 case "typeArgs": break;
                 case "synthClass": break;
-                case "dotktDelegateSlot": break;
+                case "koltDelegateSlot": break;
                 case "delegateCtorRef": break;
                 default: throw new FormatException($"Unprojected {field.Key} on BirNewClosure at {source.GetPath()}");
             }
@@ -3180,7 +3180,7 @@ internal static class BirGraphDom
             FuncType = Field<TypeNode>(fields, "funcType", value => TypeNode.Read(value) ?? throw new FormatException()),
             TypeArgs = Field<TypeNode[]>(fields, "typeArgs", value => ((JsonArray)value!).Select(item0 => TypeNode.Read(item0) ?? throw new FormatException()).ToArray()),
             SynthClass = Field<BirClosureDefinition>(fields, "synthClass", value => ReadBirClosureDefinition(value!)),
-            DotktDelegateSlot = Field<TypeNode>(fields, "dotktDelegateSlot", value => TypeNode.Read(value) ?? throw new FormatException()),
+            KoltDelegateSlot = Field<TypeNode>(fields, "koltDelegateSlot", value => TypeNode.Read(value) ?? throw new FormatException()),
             DelegateCtorRef = Field<BirMemberReference>(fields, "delegateCtorRef", value => ReadBirMemberReference(value!)),
         };
     }
@@ -3200,8 +3200,8 @@ internal static class BirGraphDom
                 case "companionReceiver": break;
                 case "declarationId": break;
                 case "projectedMethodWitnesses": break;
-                case "dotktDeclarationIdentityBound": break;
-                case "dotktDelegateSlot": break;
+                case "koltDeclarationIdentityBound": break;
+                case "koltDelegateSlot": break;
                 case "_resolvedMethodTypeParams": break;
                 case "delegateCtorRef": break;
                 case "memberRef": break;
@@ -3222,8 +3222,8 @@ internal static class BirGraphDom
             CompanionReceiver = Field<TypeNode>(fields, "companionReceiver", value => TypeNode.Parse(value!.GetValue<string>())),
             DeclarationId = Field<string>(fields, "declarationId", value => value!.GetValue<string>()),
             ProjectedMethodWitnesses = Field<BirMethodWitness[]>(fields, "projectedMethodWitnesses", value => ((JsonArray)value!).Select(item0 => ReadBirMethodWitness(item0!)).ToArray()),
-            DotktDeclarationIdentityBound = Field<bool>(fields, "dotktDeclarationIdentityBound", value => value!.GetValue<bool>()),
-            DotktDelegateSlot = Field<TypeNode>(fields, "dotktDelegateSlot", value => TypeNode.Read(value) ?? throw new FormatException()),
+            KoltDeclarationIdentityBound = Field<bool>(fields, "koltDeclarationIdentityBound", value => value!.GetValue<bool>()),
+            KoltDelegateSlot = Field<TypeNode>(fields, "koltDelegateSlot", value => TypeNode.Read(value) ?? throw new FormatException()),
             _resolvedMethodTypeParams = Field<BirTypeParameter[]>(fields, "_resolvedMethodTypeParams", value => ((JsonArray)value!).Select(item0 => ReadBirTypeParameter(item0!)).ToArray()),
             DelegateCtorRef = Field<BirMemberReference>(fields, "delegateCtorRef", value => ReadBirMemberReference(value!)),
             MemberRef = Field<BirMemberReference>(fields, "memberRef", value => ReadBirMemberReference(value!)),
@@ -3639,8 +3639,8 @@ internal static class BirGraphDom
                 case "projectedMethodWitnesses": break;
                 case "declarationReferencedIntrinsic": break;
                 case "companionCall": break;
-                case "dotktDeclarationIdentityBound": break;
-                case "dotktDelegateSlot": break;
+                case "koltDeclarationIdentityBound": break;
+                case "koltDelegateSlot": break;
                 case "_resolvedMethodTypeParams": break;
                 case "delegateCtorRef": break;
                 case "localMethodDefinitionSlot": break;
@@ -3675,8 +3675,8 @@ internal static class BirGraphDom
             ProjectedMethodWitnesses = Field<BirMethodWitness[]>(fields, "projectedMethodWitnesses", value => ((JsonArray)value!).Select(item0 => ReadBirMethodWitness(item0!)).ToArray()),
             DeclarationReferencedIntrinsic = Field<bool>(fields, "declarationReferencedIntrinsic", value => value!.GetValue<bool>()),
             CompanionCall = Field<bool>(fields, "companionCall", value => value!.GetValue<bool>()),
-            DotktDeclarationIdentityBound = Field<bool>(fields, "dotktDeclarationIdentityBound", value => value!.GetValue<bool>()),
-            DotktDelegateSlot = Field<TypeNode>(fields, "dotktDelegateSlot", value => TypeNode.Read(value) ?? throw new FormatException()),
+            KoltDeclarationIdentityBound = Field<bool>(fields, "koltDeclarationIdentityBound", value => value!.GetValue<bool>()),
+            KoltDelegateSlot = Field<TypeNode>(fields, "koltDelegateSlot", value => TypeNode.Read(value) ?? throw new FormatException()),
             _resolvedMethodTypeParams = Field<BirTypeParameter[]>(fields, "_resolvedMethodTypeParams", value => ((JsonArray)value!).Select(item0 => ReadBirTypeParameter(item0!)).ToArray()),
             DelegateCtorRef = Field<BirMemberReference>(fields, "delegateCtorRef", value => ReadBirMemberReference(value!)),
             LocalMethodDefinitionSlot = Field<int>(fields, "localMethodDefinitionSlot", value => value!.GetValue<int>()),
@@ -5075,7 +5075,7 @@ internal static class BirGraphDom
                 case "declarationReferencedIntrinsic": break;
                 case "nullablePendingWitnesses": break;
                 case "reflectedArguments": break;
-                case "dotktDeclarationIdentityBound": break;
+                case "koltDeclarationIdentityBound": break;
                 case "functionCallSignature": break;
                 case "nullableWitnessCount": break;
                 case "resolvedMemberParams": break;
@@ -5122,7 +5122,7 @@ internal static class BirGraphDom
             DeclarationReferencedIntrinsic = Field<bool>(fields, "declarationReferencedIntrinsic", value => value!.GetValue<bool>()),
             NullablePendingWitnesses = Field<IBirExpression[]>(fields, "nullablePendingWitnesses", value => ((JsonArray)value!).Select(item0 => ReadBirExpression(item0!)).ToArray()),
             ReflectedArguments = Field<IBirExpression[]>(fields, "reflectedArguments", value => ((JsonArray)value!).Select(item0 => ReadBirExpression(item0!)).ToArray()),
-            DotktDeclarationIdentityBound = Field<bool>(fields, "dotktDeclarationIdentityBound", value => value!.GetValue<bool>()),
+            KoltDeclarationIdentityBound = Field<bool>(fields, "koltDeclarationIdentityBound", value => value!.GetValue<bool>()),
             FunctionCallSignature = Field<TypeNode[]>(fields, "functionCallSignature", value => ((JsonArray)value!).Select(item0 => TypeNode.Read(item0) ?? throw new FormatException()).ToArray()),
             NullableWitnessCount = Field<int>(fields, "nullableWitnessCount", value => value!.GetValue<int>()),
             ResolvedMemberParams = Field<TypeNode[]>(fields, "resolvedMemberParams", value => ((JsonArray)value!).Select(item0 => TypeNode.Read(item0) ?? throw new FormatException()).ToArray()),
@@ -5708,7 +5708,7 @@ internal static class BirGraphDom
                 case "calleeParams": break;
                 case "clrOwnerResolved": break;
                 case "_resolvedMethodTypeParams": break;
-                case "dotktDelegateSlot": break;
+                case "koltDelegateSlot": break;
                 case "resolvedMemberParams": break;
                 case "resolvedMemberReturn": break;
                 default: throw new FormatException($"Unprojected {field.Key} on BirBoundClrDelegate at {source.GetPath()}");
@@ -5729,7 +5729,7 @@ internal static class BirGraphDom
             CalleeParams = Field<TypeNode[]>(fields, "calleeParams", value => ((JsonArray)value!).Select(item0 => TypeNode.Read(item0) ?? throw new FormatException()).ToArray()),
             ClrOwnerResolved = Field<bool>(fields, "clrOwnerResolved", value => value!.GetValue<bool>()),
             _resolvedMethodTypeParams = Field<BirTypeParameter[]>(fields, "_resolvedMethodTypeParams", value => ((JsonArray)value!).Select(item0 => ReadBirTypeParameter(item0!)).ToArray()),
-            DotktDelegateSlot = Field<TypeNode>(fields, "dotktDelegateSlot", value => TypeNode.Read(value) ?? throw new FormatException()),
+            KoltDelegateSlot = Field<TypeNode>(fields, "koltDelegateSlot", value => TypeNode.Read(value) ?? throw new FormatException()),
             ResolvedMemberParams = Field<TypeNode[]>(fields, "resolvedMemberParams", value => ((JsonArray)value!).Select(item0 => TypeNode.Read(item0) ?? throw new FormatException()).ToArray()),
             ResolvedMemberReturn = Field<TypeNode>(fields, "resolvedMemberReturn", value => TypeNode.Read(value) ?? throw new FormatException()),
         };
@@ -5754,7 +5754,7 @@ internal static class BirGraphDom
                 case "calleeParams": break;
                 case "argTypes": break;
                 case "_resolvedMethodTypeParams": break;
-                case "dotktDelegateSlot": break;
+                case "koltDelegateSlot": break;
                 case "resolvedMemberParams": break;
                 case "resolvedMemberReturn": break;
                 default: throw new FormatException($"Unprojected {field.Key} on BirClrStaticDelegate at {source.GetPath()}");
@@ -5773,7 +5773,7 @@ internal static class BirGraphDom
             CalleeParams = Field<TypeNode[]>(fields, "calleeParams", value => ((JsonArray)value!).Select(item0 => TypeNode.Read(item0) ?? throw new FormatException()).ToArray()),
             ArgTypes = Field<TypeNode[]>(fields, "argTypes", value => ((JsonArray)value!).Select(item0 => TypeNode.Read(item0) ?? throw new FormatException()).ToArray()),
             _resolvedMethodTypeParams = Field<BirTypeParameter[]>(fields, "_resolvedMethodTypeParams", value => ((JsonArray)value!).Select(item0 => ReadBirTypeParameter(item0!)).ToArray()),
-            DotktDelegateSlot = Field<TypeNode>(fields, "dotktDelegateSlot", value => TypeNode.Read(value) ?? throw new FormatException()),
+            KoltDelegateSlot = Field<TypeNode>(fields, "koltDelegateSlot", value => TypeNode.Read(value) ?? throw new FormatException()),
             ResolvedMemberParams = Field<TypeNode[]>(fields, "resolvedMemberParams", value => ((JsonArray)value!).Select(item0 => TypeNode.Read(item0) ?? throw new FormatException()).ToArray()),
             ResolvedMemberReturn = Field<TypeNode>(fields, "resolvedMemberReturn", value => TypeNode.Read(value) ?? throw new FormatException()),
         };
@@ -5859,7 +5859,7 @@ internal static class BirGraphDom
                 case "memberRef": break;
                 case "localMethodDefinitionSlot": break;
                 case "methodTypeParameterBoundsPre": break;
-                case "dotktValueReturn": break;
+                case "koltValueReturn": break;
                 default: throw new FormatException($"Unprojected {field.Key} on BirMethodImpl at {source.GetPath()}");
             }
         return new BirMethodImpl
@@ -5873,7 +5873,7 @@ internal static class BirGraphDom
             MemberRef = Field<BirMemberReference>(fields, "memberRef", value => ReadBirMemberReference(value!)),
             LocalMethodDefinitionSlot = Field<int>(fields, "localMethodDefinitionSlot", value => value!.GetValue<int>()),
             MethodTypeParameterBoundsPre = Field<SourceBoundsSnapshot>(fields, "methodTypeParameterBoundsPre", value => SourceBoundsSnapshot.ReadFrozenText(value!.GetValue<string>())),
-            DotktValueReturn = Field<bool>(fields, "dotktValueReturn", value => value!.GetValue<bool>()),
+            KoltValueReturn = Field<bool>(fields, "koltValueReturn", value => value!.GetValue<bool>()),
         };
     }
 

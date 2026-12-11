@@ -19,11 +19,11 @@ for codec in json msgpack; do
         output="$OUT/$codec-$public"
         dotnet build "$project" -c Release -v:minimal \
             -p:ScopeFixture="$OUT" -p:PublicCopyLocal="$public" -p:ShadowCopyLocal="$shadow" \
-            -p:DotKtBirFormat="$codec" -p:DotKtCirFormat="$codec" \
+            -p:KoltBirFormat="$codec" -p:KoltCirFormat="$codec" \
             -p:BaseIntermediateOutputPath="$output/obj/" -p:BaseOutputPath="$output/bin/"
         if [[ "$codec" == json ]]; then
             jq -e '.types[] | select(.name == "scope.consumer.RuntimeDerivedList")
-                | any(.methods[] | select(any(.clrInterfaceImpls[]?; .member == "dotktListUsesSourceGet"));
+                | any(.methods[] | select(any(.clrInterfaceImpls[]?; .member == "koltListUsesSourceGet"));
                     .body[-1].value.memberRef.assembly == "ScopeLibrary"
                     and .body[-1].value.memberRef.declaringType.name == "scope.collections.LibraryList")' \
                 "$output/obj/Release/net10.0/cir/RuntimeContractProviders.cir.json" >/dev/null
@@ -36,11 +36,11 @@ for codec in json msgpack; do
                 | index("Companion") != null and index("$INSTANCE") != null' \
                 "$output/obj/Release/net10.0/cir/SelectedScope.cir.json" >/dev/null
             jq -e '.methods | any(.[]; .name == "selectedStdlibRange"
-                and .ret.name == "kotlin.ranges.IntRange" and .ret.kotlinAssembly == "DotKt.Stdlib")' \
+                and .ret.name == "kotlin.ranges.IntRange" and .ret.kotlinAssembly == "Kolt.Stdlib")' \
                 "$output/obj/Release/net10.0/bir/SelectedScope.bir.json" >/dev/null
             jq -e '([.methods[] | select(.name == "selectedStdlibRange" or .name == "selectedRangeNamesake")
-                | select(.ret.name == "kotlin.ranges.IntRange") | .ret.assembly] | sort) == ["DotKt.Stdlib", "ScopePublic"]
-                and any(.. | objects | .memberRef?; .name == "get_first" and .assembly == "DotKt.Stdlib"
+                | select(.ret.name == "kotlin.ranges.IntRange") | .ret.assembly] | sort) == ["Kolt.Stdlib", "ScopePublic"]
+                and any(.. | objects | .memberRef?; .name == "get_first" and .assembly == "Kolt.Stdlib"
                     and .declaringType.name == "kotlin.ranges.IntProgression")' \
                 "$output/obj/Release/net10.0/cir/SelectedScope.cir.json" >/dev/null
             jq -e '[.methods[] | select(.name == "selectedClassifier" or .name == "keepPointer") | .ret]
@@ -48,11 +48,11 @@ for codec in json msgpack; do
                     and any(.[]; .t == "ptr" and .of.name == "System.Int32")' \
                 "$output/obj/Release/net10.0/cir/SelectedScope.cir.json" >/dev/null
             jq -e '.types[] | select(.name == "scope.consumer.SelectedMarker")
-                | any(.attrs[]; .attr.name == "kotlin.annotation.Target" and .attr.kotlinAssembly == "DotKt.Stdlib")' \
+                | any(.attrs[]; .attr.name == "kotlin.annotation.Target" and .attr.kotlinAssembly == "Kolt.Stdlib")' \
                 "$output/obj/Release/net10.0/bir/SelectedScope.bir.json" >/dev/null
             jq -e '.types[] | select(.name == "scope.consumer.SelectedMarker")
                 | any(.attrs[]; .memberRef.declaringType.name == "kotlin.annotation.Target"
-                    and .memberRef.assembly == "DotKt.Stdlib")' \
+                    and .memberRef.assembly == "Kolt.Stdlib")' \
                 "$output/obj/Release/net10.0/cir/SelectedScope.cir.json" >/dev/null
             jq -e '[.types[] | select((.base.name // "") | endswith("SuspendLambda")) | .base.name] == [
                 "kotlin.coroutines.clr.internal.SuspendLambda",
@@ -61,7 +61,7 @@ for codec in json msgpack; do
                 "kotlin.coroutines.clr.internal.RestrictedSuspendLambda"]' \
                 "$output/obj/Release/net10.0/cir/Suspension.cir.json" >/dev/null
             jq -e '
-                def continuation: .name == "kotlin.coroutines.Continuation$star" and .assembly == "DotKt.Stdlib";
+                def continuation: .name == "kotlin.coroutines.Continuation$star" and .assembly == "Kolt.Stdlib";
                 [.types[] | select((.base.name // "") | endswith("SuspendLambda"))]
                 | length == 4 and all(.[];
                     ([.methods[] | select(.name == "create")]
@@ -70,14 +70,14 @@ for codec in json msgpack; do
                     and (.ctors | length == 1 and (.[0].params[-1].type | continuation)))
             ' "$output/obj/Release/net10.0/cir/Suspension.cir.json" >/dev/null
             jq -es '
-                def context: .name == "kotlin.coroutines.CoroutineContext" and .assembly == "DotKt.Stdlib";
+                def context: .name == "kotlin.coroutines.CoroutineContext" and .assembly == "Kolt.Stdlib";
                 any(.[] | .. | objects | select(.memberRef.name? == "get_context"); .ret | context)
                 and any(.[] | .types[] | select(.name == "kotlin.coroutines.clr.internal.RootContinuation");
-                    any(.interfaces[]; .name == "kotlin.coroutines.Continuation`1" and .assembly == "DotKt.Stdlib")
+                    any(.interfaces[]; .name == "kotlin.coroutines.Continuation`1" and .assembly == "Kolt.Stdlib")
                     and any(.properties[] | select(.name == "context"); .type | context)
                     and any(.. | objects; .k? == "isInst"
                         and .type.name == "kotlin.coroutines.cancellation.CancellationException"
-                        and .type.assembly == "DotKt.Stdlib"))
+                        and .type.assembly == "Kolt.Stdlib"))
             ' "$output/obj/Release/net10.0/cir/"*.cir.json >/dev/null
             jq -e '.methods[] | select(.name == "readCapturedWitness")
                 | [.. | objects | select(.k? == "classRef" and .type.name? == "ScopeCase.Witness`1") | .type.assembly]
@@ -131,7 +131,7 @@ for codec in json msgpack; do
         fi
         # Run with the same dependencies in both cases: CopyLocal above only changes the compilation's runtime refs.
         runtime="$output/bin/Release/net10.0"
-        dotnet "$OUT/runner/Runner.dll" "$runtime/Consumer.dll" "$runtime/DotKt.Stdlib.dll" \
+        dotnet "$OUT/runner/Runner.dll" "$runtime/Consumer.dll" "$runtime/Kolt.Stdlib.dll" \
             "$OUT/public/ScopePublic.dll" "$OUT/shadow/ScopeShadow.dll" "$OUT/library/ScopeLibrary.dll" \
             "$OUT/shadow-kotlin/ScopeTagShadow.dll" "$OUT/alias/AliasNamesake.dll"
     done

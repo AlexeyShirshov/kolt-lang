@@ -19,7 +19,7 @@ import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import System.Span
 import System.Threading.Tasks.Task
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 suspend fun suspendLocalTick(n: Int): Int {
     Task.Delay(1).await()          // a GENUINE suspension: a synchronously-completing relay never re-enters

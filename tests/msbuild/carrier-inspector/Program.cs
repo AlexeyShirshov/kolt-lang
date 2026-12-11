@@ -12,7 +12,7 @@ foreach (var handle in metadata.CustomAttributes)
     // The tested producer defines its own compiler metadata carrier classes.
     if (attribute.Constructor.Kind != HandleKind.MethodDefinition) continue;
     var owner = metadata.GetTypeDefinition(metadata.GetMethodDefinition((MethodDefinitionHandle)attribute.Constructor).GetDeclaringType());
-    if (metadata.GetString(owner.Namespace) != "DotKt.Runtime.CompilerServices") continue;
+    if (metadata.GetString(owner.Namespace) != "Kolt.Runtime.CompilerServices") continue;
     var name = metadata.GetString(owner.Name);
     // Inspect every embedded record declared by the compiler, including newly
     // added carriers. Skip native scalar attributes based on their actual ctor.

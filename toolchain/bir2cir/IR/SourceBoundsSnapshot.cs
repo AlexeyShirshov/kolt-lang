@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Method bounds have no base/interface edges. Share leaf encoding and merging
 // with owner facts, without exposing owner-only facts in a method's typed API.

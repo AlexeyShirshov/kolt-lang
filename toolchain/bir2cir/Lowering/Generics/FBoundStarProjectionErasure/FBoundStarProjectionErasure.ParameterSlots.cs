@@ -13,7 +13,7 @@ static partial class FBoundStarProjectionErasure
             {
                 if (alias) return false;
             }
-            else if (!refs.HasDotKtOwner(name) || refs.TryResolveClrOwner(name, out _, out _)) return false;
+            else if (!refs.HasKoltOwner(name) || refs.TryResolveClrOwner(name, out _, out _)) return false;
         }
         return true;
     }

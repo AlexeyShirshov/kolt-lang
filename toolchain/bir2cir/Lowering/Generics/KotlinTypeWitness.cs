@@ -1,7 +1,7 @@
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Facts erased by CLR type projection, transported in the declaration-owned generic frame.
 // Bit zero is nullability; the remaining value is the nominal collection classifier. These
@@ -10,7 +10,7 @@ static class KotlinTypeWitness
 {
     internal const string OperandKey = "kotlinTypeWitness";
     // A Kotlin unchecked cast to an ordinary T does not inspect T's Kotlin classifier.
-    // kotc retains the checked reified operand fact through lifting/inlining; a method's
+    // koltc retains the checked reified operand fact through lifting/inlining; a method's
     // reified parameter annotation alone does not select this ABI.
     internal static bool NeedsWitness(JsonObject operation) =>
         NeedsWitness(operation["k"]?.GetValue<string>(), operation["reifiedTypeOperand"] is JsonValue value

@@ -44,8 +44,8 @@ helper_calls = [
     for item in objects(state_machine.get("methods", []))
     if item.get("k") == "callInstance"
     and isinstance(item.get("method"), str)
-    and item["method"].startswith("dotkt$super$")
-    and item["method"].endswith("$token_dotkt_suspend")
+    and item["method"].startswith("kolt$super$")
+    and item["method"].endswith("$token_kolt_suspend")
 ]
 if len(helper_calls) != 1:
     raise SystemExit(f"#439 CIR: state machine has {len(helper_calls)} super-helper calls, expected 1")
@@ -80,7 +80,7 @@ direct_base_calls = [
     item
     for item in objects(state_machines)
     if item.get("k") in ("callInstance", "clrInstance")
-    and item.get("method") == "token$dotkt_suspend"
+    and item.get("method") == "token$kolt_suspend"
     and (item.get("ownerType") or item.get("type")) == base_type
 ]
 if direct_base_calls:
@@ -99,7 +99,7 @@ if helper.get("vis") != "private" or helper.get("static") is not False or helper
 base_calls = [
     item
     for item in objects(helper.get("body", []))
-    if item.get("k") == "callInstance" and item.get("method") == "token$dotkt_suspend"
+    if item.get("k") == "callInstance" and item.get("method") == "token$kolt_suspend"
 ]
 if len(base_calls) != 1:
     raise SystemExit(f"#439 CIR: helper has {len(base_calls)} base cold calls, expected 1")
@@ -108,16 +108,16 @@ base_call = base_calls[0]
 member_ref = base_call.get("memberRef")
 expected_member_ref = {
     "kind": "method",
-    "assembly": "DotKt.AsyncGate",
+    "assembly": "Kolt.AsyncGate",
     "declaringType": base_type,
-    "name": "token$dotkt_suspend",
+    "name": "token$kolt_suspend",
     "genericArity": 0,
     "returnType": object_type,
     "callingConvention": "instance",
-    "parameterTypes": [string_type, {**continuation_type, "assembly": "DotKt.Stdlib"}],
+    "parameterTypes": [string_type, {**continuation_type, "assembly": "Kolt.Stdlib"}],
 }
 if (
-    base_call.get("ownerType") != {**base_type, "assembly": "DotKt.AsyncGate"}
+    base_call.get("ownerType") != {**base_type, "assembly": "Kolt.AsyncGate"}
     or base_call.get("recv") != {"k": "this"}
     or base_call.get("virtual") is not False
     or member_ref != expected_member_ref

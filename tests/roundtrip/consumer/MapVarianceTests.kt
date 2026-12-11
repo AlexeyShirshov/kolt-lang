@@ -35,7 +35,7 @@ class MapVarianceTests {
 
     @TestAttribute
     fun defaultMapsLoadAndRetainReadAndMutableBehavior() {
-        System.Reflection.Assembly.Load("DotKt.Stdlib").GetTypes()
+        System.Reflection.Assembly.Load("Kolt.Stdlib").GetTypes()
         val values = mapOf("present" to 1).withDefault { 42 }
         assertTrue(values.getValue("present") == 1)
         assertTrue(values.getValue("absent") == 42)

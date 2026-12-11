@@ -1,7 +1,7 @@
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // A declaration edge or MethodImpl owner is CLR metadata, not a Kotlin lookup token. Keep every referenced
 // base/interface and descriptor owner on the exact TypeDef identity selected by bir2cir. In particular, a semantic

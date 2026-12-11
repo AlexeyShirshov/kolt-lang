@@ -5,6 +5,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="OperandProducer" HintPath="$(OperandProducer)" Private="false" />
-    <Reference Include="DotKt.Stdlib" HintPath="$(DotKtStdlib)" Private="false" />
+    <Reference Include="Kolt.Stdlib" HintPath="$(KoltStdlib)" Private="false" />
   </ItemGroup>
 </Project>

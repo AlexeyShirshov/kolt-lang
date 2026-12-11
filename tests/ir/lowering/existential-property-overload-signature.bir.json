@@ -4,7 +4,7 @@
   "refTypes": [],
   "types": [
     {
-      "name": "SemanticPropertyBox$dotkt$star",
+      "name": "SemanticPropertyBox$kolt$star",
       "kind": "interface",
       "generated": true,
       "kotlinType": "{\"t\":\"fqn\",\"name\":\"SemanticPropertyBox\",\"args\":[{\"t\":\"star\"}]}",
@@ -50,9 +50,9 @@
       "body": [
         {
           "k": "var", "name": "box",
-          "type": { "t": "fqn", "name": "SemanticPropertyBox$dotkt$star" },
+          "type": { "t": "fqn", "name": "SemanticPropertyBox$kolt$star" },
           "init": {
-            "k": "const", "type": { "t": "fqn", "name": "SemanticPropertyBox$dotkt$star" },
+            "k": "const", "type": { "t": "fqn", "name": "SemanticPropertyBox$kolt$star" },
             "value": null
           }
         },

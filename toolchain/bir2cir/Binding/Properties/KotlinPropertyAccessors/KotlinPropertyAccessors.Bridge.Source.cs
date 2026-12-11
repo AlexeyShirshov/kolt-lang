@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class KotlinPropertyAccessors
 {
@@ -15,10 +15,10 @@ static partial class KotlinPropertyAccessors
             throw new InvalidOperationException("property setter override bridge has no value parameter");
         if (string.IsNullOrEmpty(sourceAssociation))
             throw new InvalidOperationException("property override bridge has no source association");
-        if (exactInterface) return new("dotkt$bridge$property$" + sourceAssociation + "|exact-interface", null);
+        if (exactInterface) return new("kolt$bridge$property$" + sourceAssociation + "|exact-interface", null);
         var propertyType = accessorKind == "get" ? slotRet : slotParams[^1];
         var indexParams = accessorKind == "get" ? slotParams : slotParams[..^1];
-        return new("dotkt$bridge$property$" + sourceAssociation + "|" + SupertypeGraph.TypeKey(propertyType)
+        return new("kolt$bridge$property$" + sourceAssociation + "|" + SupertypeGraph.TypeKey(propertyType)
             + "(" + string.Join(",", indexParams.Select(SupertypeGraph.TypeKey)) + ")", propertyType);
     }
 

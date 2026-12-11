@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
 sealed partial class ReferenceMetadataIndex
 {
@@ -105,7 +105,7 @@ sealed partial class ReferenceMetadataIndex
 
     // Each index belongs to the selected producer. Public definitions that do not carry a
     // Kotlin ABI shape still have a producer TypeDef entry, including nested classifier names.
-    static string KotlinMetadataName(ReferenceDotKtMetadata metadata, TypeNode.Fqn owner) =>
+    static string KotlinMetadataName(ReferenceKoltMetadata metadata, TypeNode.Fqn owner) =>
         metadata?.PhysicalTypeBySemanticName.GetValueOrDefault(owner.Name)
         ?? (metadata?.PhysicalTypeShapes.ContainsKey(owner.Name) == true ? owner.Name
             : metadata?.ExactPhysicalTypeByDottedName.GetValueOrDefault(
@@ -128,7 +128,7 @@ sealed partial class ReferenceMetadataIndex
         return RepresentationOf(ScopedOwnerMetadata(definition.Assembly.GetName().Name), exact);
     }
 
-    static BirTypeLowering.SelectedKotlinRepresentation RepresentationOf(ReferenceDotKtMetadata metadata, string exact) =>
+    static BirTypeLowering.SelectedKotlinRepresentation RepresentationOf(ReferenceKoltMetadata metadata, string exact) =>
         new(exact,
             metadata?.AliasesByTypeDef.GetValueOrDefault(exact),
             metadata?.NullableFrames.GetValueOrDefault(exact));
@@ -177,7 +177,7 @@ sealed partial class ReferenceMetadataIndex
         return true;
     }
 
-    static ClrAliasBinding ReadAlias(ReferenceDotKtMetadata metadata, TypeNode.Fqn owner, out string kind)
+    static ClrAliasBinding ReadAlias(ReferenceKoltMetadata metadata, TypeNode.Fqn owner, out string kind)
     {
         kind = null;
         var definition = KotlinMetadataName(metadata, owner);

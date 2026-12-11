@@ -16,7 +16,7 @@ class SanityHarnessTests(unittest.TestCase):
     def invoke(self, prefix=""):
         real_dotnet = shutil.which("dotnet")
         self.assertIsNotNone(real_dotnet)
-        with tempfile.TemporaryDirectory(prefix="dotkt-sanity-harness-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="kolt-sanity-harness-") as temporary:
             shim = Path(temporary) / "dotnet"
             shim.write_text(
                 '#!/usr/bin/env bash\n' + prefix +
@@ -44,13 +44,13 @@ class SanityHarnessTests(unittest.TestCase):
         self.assertIn("controlled unrelated crash", result.stdout)
 
     def test_host_that_skips_validation_is_not_acceptance(self):
-        result = self.invoke('case "$1" in */DotKt.Tests.SanityCheck.dll) exit 0 ;; esac\n')
+        result = self.invoke('case "$1" in */Kolt.Tests.SanityCheck.dll) exit 0 ;; esac\n')
         self.assert_red(result)
         self.assertIn("sanity-check host did not refuse the negative control", result.stdout)
 
     def test_host_that_skips_source_checkpoint_is_not_acceptance(self):
         result = self.invoke(
-            'case "$1" in */DotKt.Tests.SanityCheck.dll)\n'
+            'case "$1" in */Kolt.Tests.SanityCheck.dll)\n'
             '  if [[ "${2:-}" == --source-stamps ]]; then exit 0; fi ;;\n'
             'esac\n')
         self.assert_red(result)

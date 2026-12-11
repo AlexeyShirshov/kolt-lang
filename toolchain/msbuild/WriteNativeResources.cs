@@ -5,7 +5,7 @@ using Microsoft.Build.Framework;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace DotKt.Build;
+namespace Kolt.Build;
 
 // Roslyn owns VERSIONINFO, default manifests and icon conversion. Its resource APIs return RES directly:
 // no Compilation.Emit, provider DLL, placeholder PDB or replacement of the Kotlin assembly is involved.

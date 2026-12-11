@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // The owning realization of the call-evaluation plan. The ordering decision and
 // ID allocator are shared with remaining DOM producers; graph operations are not.

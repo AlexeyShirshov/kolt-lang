@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // A lateinit slot distinguishes uninitialized storage from every initialized value, including default(T).
 // Its logical accessors retain their Kotlin signatures; a private helper exposes only initialization state.
@@ -113,7 +113,7 @@ static class LateinitInitializationLowering
         var names = existing.Select(method => method.Name.OrDefault()).ToHashSet(StringComparer.Ordinal);
         var ordinal = 0;
         string name;
-        while (!names.Add(name = "dotkt<lateinitInitialized>" + ordinal++)) { }
+        while (!names.Add(name = "kolt<lateinitInitialized>" + ordinal++)) { }
         var parameters = storage.Declaration is IBirTypeDeclaration type ? type.TypeParams.OrEmpty() : Array.Empty<BirTypeParameter>();
         var arguments = parameters.Select((_, index) => (TypeNode)new TypeNode.Tv("type", index)).ToArray();
         var read = RawRead(storage, new TypeNode.Fqn(storage.Owner, arguments.Length == 0 ? null : arguments), OptionalField<IBirExpression>.Of(new BirThis()));

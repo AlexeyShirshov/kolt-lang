@@ -227,7 +227,7 @@ time by weakening the release contract or redoing already valid checks.
 
 Before reporting completion, confirm all of the following:
 
-- The requested version in `packaging/DotKt.Versions.props` is merged, with
+- The requested version in `packaging/Kolt.Versions.props` is merged, with
   valid final-gate/review/CI evidence. Reconcile the tested and merged trees;
   do not tag an untested integration result.
 - An annotated matching `vVERSION` tag points to that release commit and has

@@ -4,11 +4,11 @@
 // (startCoroutine/Continuation for the cold-core drive) + System.Threading.Monitor (the cross-thread Wait/Pulse
 // drain). ZERO compiler special-casing — this harness IS a mini-Track-2, the living proof that runBlocking is
 // ordinary library code over the shared cold core. Every suspend-driving fixture in this assembly imports
-// `dotkt.support.blockOn` from here — this SINGLE copy replaces the per-case duplicated harness.kt files that
+// `kolt.support.blockOn` from here — this SINGLE copy replaces the per-case duplicated harness.kt files that
 // the migrated cases/il-* each carried (design-nunit-test-harness.md §4: "one shared harness/Coroutines.kt").
 @file:Suppress("UNCHECKED_CAST")
 
-package dotkt.support
+package kolt.support
 
 import System.Threading.Monitor
 import kotlin.coroutines.Continuation

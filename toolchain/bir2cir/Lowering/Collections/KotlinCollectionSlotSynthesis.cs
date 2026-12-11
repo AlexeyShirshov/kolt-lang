@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using SelectedParameterHeader = KotlinOverrideSlotBridge.SelectedParameterHeader;
 
 // KOTLIN-ONLY collection-interface slots — the mirror image of CollectionBclSlotSynthesis.
@@ -20,7 +20,7 @@ using SelectedParameterHeader = KotlinOverrideSlotBridge.SelectedParameterHeader
 // native view selection is ambiguous; they do not replace a nonambiguous native implementation.
 //
 // Give every emitted class whose Kotlin supertypes reach such a member a real compiler-owned CLR interface slot and
-// one private `dotkt$slot$…` bridge per member, wired by an exact `clrInterfaceImpls` MethodImpl descriptor. Each
+// one private `kolt$slot$…` bridge per member, wired by an exact `clrInterfaceImpls` MethodImpl descriptor. Each
 // bridge forwards opaque collection arguments unchanged and restores element arguments with a cast/unbox.
 // It forwards VIRTUALLY, so a further-derived override still wins and
 // a subclass needs no bridge of its own.
@@ -51,18 +51,18 @@ static partial class KotlinCollectionSlotSynthesis
     const string List = "kotlin.collections.List";
     const string MutableCollection = "kotlin.collections.MutableCollection";
     const string MutableList = "kotlin.collections.MutableList";
-    const string IteratorSlots = "DotKt.Runtime.CompilerServices.KotlinMutableIteratorSlots";
-    internal const string CollectionDefaultSlots = "DotKt.Runtime.CompilerServices.KotlinCollectionDefaultSlots";
-    internal const string ListDefaultSlots = "DotKt.Runtime.CompilerServices.KotlinListDefaultSlots";
-    const string CollectionSlots = "DotKt.Runtime.CompilerServices.KotlinMutableCollectionSlots";
-    internal const string CollectionAddSlot = "DotKt.Runtime.CompilerServices.KotlinMutableCollectionAddSlot";
-    const string ListSlots = "DotKt.Runtime.CompilerServices.KotlinMutableListSlots";
-    internal const string ListSetSlot = "DotKt.Runtime.CompilerServices.KotlinMutableListSetSlot";
-    internal const string ListRemoveAtSlot = "DotKt.Runtime.CompilerServices.KotlinMutableListRemoveAtSlot";
+    const string IteratorSlots = "Kolt.Runtime.CompilerServices.KotlinMutableIteratorSlots";
+    internal const string CollectionDefaultSlots = "Kolt.Runtime.CompilerServices.KotlinCollectionDefaultSlots";
+    internal const string ListDefaultSlots = "Kolt.Runtime.CompilerServices.KotlinListDefaultSlots";
+    const string CollectionSlots = "Kolt.Runtime.CompilerServices.KotlinMutableCollectionSlots";
+    internal const string CollectionAddSlot = "Kolt.Runtime.CompilerServices.KotlinMutableCollectionAddSlot";
+    const string ListSlots = "Kolt.Runtime.CompilerServices.KotlinMutableListSlots";
+    internal const string ListSetSlot = "Kolt.Runtime.CompilerServices.KotlinMutableListSetSlot";
+    internal const string ListRemoveAtSlot = "Kolt.Runtime.CompilerServices.KotlinMutableListRemoveAtSlot";
     const string Map = "kotlin.collections.Map";
     const string MutableMap = "kotlin.collections.MutableMap";
-    internal const string MapSlots = "DotKt.Runtime.CompilerServices.KotlinMapDefaultSlots";
-    internal const string MutableMapSlots = "DotKt.Runtime.CompilerServices.KotlinMutableMapSlots";
+    internal const string MapSlots = "Kolt.Runtime.CompilerServices.KotlinMapDefaultSlots";
+    internal const string MutableMapSlots = "Kolt.Runtime.CompilerServices.KotlinMutableMapSlots";
 
     enum ParameterCarrier
     {
@@ -92,58 +92,58 @@ static partial class KotlinCollectionSlotSynthesis
     static readonly Slot[] Slots = new Slot[]
     {
         new() { DeclaringInterface = List, Member = "iterator", Arity = 0,
-                SlotInterface = "DotKt.Runtime.CompilerServices.KotlinListReadSlots",
-                SlotMember = "dotktSourceIterator", Bridge = "dotkt$slot$sourceIterator", EraseReturn = true, SourceRead = true },
+                SlotInterface = "Kolt.Runtime.CompilerServices.KotlinListReadSlots",
+                SlotMember = "koltSourceIterator", Bridge = "kolt$slot$sourceIterator", EraseReturn = true, SourceRead = true },
         new() { DeclaringInterface = List, Member = "size", Arity = 0, Kind = "getter",
-                SlotInterface = "DotKt.Runtime.CompilerServices.KotlinListReadSlots",
-                SlotMember = "dotktSourceSize", Bridge = "dotkt$slot$sourceSize", SourceRead = true },
+                SlotInterface = "Kolt.Runtime.CompilerServices.KotlinListReadSlots",
+                SlotMember = "koltSourceSize", Bridge = "kolt$slot$sourceSize", SourceRead = true },
         new() { DeclaringInterface = MutableIterable, Member = "iterator", Arity = 0,
-                SlotInterface = IteratorSlots, SlotMember = "dotktIterator", Bridge = "dotkt$slot$iterator",
+                SlotInterface = IteratorSlots, SlotMember = "koltIterator", Bridge = "kolt$slot$iterator",
                 EraseReturn = true },
         new() { DeclaringInterface = Collection, Member = "isEmpty", Arity = 0,
-                SlotInterface = CollectionDefaultSlots, SlotMember = "dotktIsEmpty", Bridge = "dotkt$slot$isEmpty" },
+                SlotInterface = CollectionDefaultSlots, SlotMember = "koltIsEmpty", Bridge = "kolt$slot$isEmpty" },
         new() { DeclaringInterface = Collection, Member = "contains", Arity = 1,
-                SlotInterface = CollectionDefaultSlots, SlotMember = "dotktContains", Bridge = "dotkt$slot$contains",
+                SlotInterface = CollectionDefaultSlots, SlotMember = "koltContains", Bridge = "kolt$slot$contains",
                 Parameters = new[] { ParameterCarrier.ErasedValue } },
         new() { DeclaringInterface = Collection, Member = "containsAll", Arity = 1,
-                SlotInterface = CollectionDefaultSlots, SlotMember = "dotktContainsAll", Bridge = "dotkt$slot$containsAll",
+                SlotInterface = CollectionDefaultSlots, SlotMember = "koltContainsAll", Bridge = "kolt$slot$containsAll",
                 Parameters = new[] { ParameterCarrier.ErasedCollection } },
         new() { DeclaringInterface = List, Member = "indexOf", Arity = 1,
-                SlotInterface = ListDefaultSlots, SlotMember = "dotktIndexOf", Bridge = "dotkt$slot$indexOf",
+                SlotInterface = ListDefaultSlots, SlotMember = "koltIndexOf", Bridge = "kolt$slot$indexOf",
                 Parameters = new[] { ParameterCarrier.ErasedValue } },
         new() { DeclaringInterface = List, Member = "lastIndexOf", Arity = 1,
-                SlotInterface = ListDefaultSlots, SlotMember = "dotktLastIndexOf", Bridge = "dotkt$slot$lastIndexOf",
+                SlotInterface = ListDefaultSlots, SlotMember = "koltLastIndexOf", Bridge = "kolt$slot$lastIndexOf",
                 Parameters = new[] { ParameterCarrier.ErasedValue } },
         new() { DeclaringInterface = List, Member = "listIterator", Arity = 0,
-                SlotInterface = ListDefaultSlots, SlotMember = "dotktListIterator", Bridge = "dotkt$slot$listIterator",
+                SlotInterface = ListDefaultSlots, SlotMember = "koltListIterator", Bridge = "kolt$slot$listIterator",
                 EraseReturn = true },
         new() { DeclaringInterface = List, Member = "listIterator", Arity = 1,
-                SlotInterface = ListDefaultSlots, SlotMember = "dotktListIteratorAt", Bridge = "dotkt$slot$listIteratorAt",
+                SlotInterface = ListDefaultSlots, SlotMember = "koltListIteratorAt", Bridge = "kolt$slot$listIteratorAt",
                 Parameters = new[] { ParameterCarrier.Exact }, EraseReturn = true },
         new() { DeclaringInterface = List, Member = "subList", Arity = 2,
-                SlotInterface = ListDefaultSlots, SlotMember = "dotktSubList", Bridge = "dotkt$slot$subList",
+                SlotInterface = ListDefaultSlots, SlotMember = "koltSubList", Bridge = "kolt$slot$subList",
                 Parameters = new[] { ParameterCarrier.Exact, ParameterCarrier.Exact }, EraseReturn = true },
         new() { DeclaringInterface = MutableCollection, Member = "add", Arity = 1,
-                SlotInterface = CollectionAddSlot, SlotMember = "dotktAdd", Bridge = "dotkt$slot$add",
+                SlotInterface = CollectionAddSlot, SlotMember = "koltAdd", Bridge = "kolt$slot$add",
                 Parameters = new[] { ParameterCarrier.ErasedInput } },
         new() { DeclaringInterface = MutableCollection, Member = "removeAll", Arity = 1,
-                SlotInterface = CollectionSlots, SlotMember = "dotktRemoveAll", Bridge = "dotkt$slot$removeAll",
+                SlotInterface = CollectionSlots, SlotMember = "koltRemoveAll", Bridge = "kolt$slot$removeAll",
                 Parameters = new[] { ParameterCarrier.ErasedCollection } },
         new() { DeclaringInterface = MutableCollection, Member = "retainAll", Arity = 1,
-                SlotInterface = CollectionSlots, SlotMember = "dotktRetainAll", Bridge = "dotkt$slot$retainAll",
+                SlotInterface = CollectionSlots, SlotMember = "koltRetainAll", Bridge = "kolt$slot$retainAll",
                 Parameters = new[] { ParameterCarrier.ErasedCollection } },
         new() { DeclaringInterface = MutableCollection, Member = "addAll", Arity = 1,
-                SlotInterface = CollectionSlots, SlotMember = "dotktAddAll", Bridge = "dotkt$slot$addAll",
+                SlotInterface = CollectionSlots, SlotMember = "koltAddAll", Bridge = "kolt$slot$addAll",
                 Parameters = new[] { ParameterCarrier.ErasedCollection } },
         new() { DeclaringInterface = MutableList, Member = "addAll", Arity = 2,
-                SlotInterface = ListSlots, SlotMember = "dotktAddAllAt", Bridge = "dotkt$slot$addAllAt",
+                SlotInterface = ListSlots, SlotMember = "koltAddAllAt", Bridge = "kolt$slot$addAllAt",
                 Parameters = new[] { ParameterCarrier.Exact, ParameterCarrier.ErasedCollection } },
         new() { DeclaringInterface = MutableList, Member = "set", Arity = 2,
-                SlotInterface = ListSetSlot, SlotMember = "dotktSet", Bridge = "dotkt$slot$set",
+                SlotInterface = ListSetSlot, SlotMember = "koltSet", Bridge = "kolt$slot$set",
                 Parameters = new[] { ParameterCarrier.Exact, ParameterCarrier.ErasedInput },
                 EraseReturn = true, NullableReturn = true },
         new() { DeclaringInterface = MutableList, Member = "removeAt", Arity = 1,
-                SlotInterface = ListRemoveAtSlot, SlotMember = "dotktRemoveAt", Bridge = "dotkt$slot$removeAt",
+                SlotInterface = ListRemoveAtSlot, SlotMember = "koltRemoveAt", Bridge = "kolt$slot$removeAt",
                 Parameters = new[] { ParameterCarrier.Exact }, EraseReturn = true, NullableReturn = true },
     }.Concat(MapSlotDefinitions()).ToArray();
 
@@ -155,38 +155,38 @@ static partial class KotlinCollectionSlotSynthesis
         Slot Read(string member, string target, bool erased = false, bool nullable = false,
             string kind = "method", params ParameterCarrier[] parameters) => new() {
                 DeclaringInterface = Map, Member = member, Arity = parameters.Length, Kind = kind,
-                SlotInterface = MapSlots, SlotMember = target, Bridge = "dotkt$slot$" + target,
+                SlotInterface = MapSlots, SlotMember = target, Bridge = "kolt$slot$" + target,
                 EraseReturn = erased, NullableReturn = nullable, Parameters = parameters,
             };
         Slot Write(string member, string target, bool erased = false, bool nullable = false,
             string kind = "method", params ParameterCarrier[] parameters) => new() {
                 DeclaringInterface = MutableMap, Member = member, Arity = parameters.Length, Kind = kind,
-                SlotInterface = MutableMapSlots, SlotMember = target, Bridge = "dotkt$slot$" + target,
+                SlotInterface = MutableMapSlots, SlotMember = target, Bridge = "kolt$slot$" + target,
                 EraseReturn = erased, NullableReturn = nullable, Parameters = parameters,
             };
         const ParameterCarrier query = ParameterCarrier.ErasedValue;
         const ParameterCarrier input = ParameterCarrier.ErasedInput;
-        yield return Read("size", "dotktMapSize", kind: "getter");
-        yield return Read("isEmpty", "dotktMapIsEmpty");
-        yield return Read("containsKey", "dotktMapContainsKey", parameters: new[] { query });
-        yield return Read("containsValue", "dotktMapContainsValue", parameters: new[] { query });
-        yield return Read("get", "dotktMapGet", true, true, parameters: new[] { query });
-        yield return Read("keys", "dotktMapKeys", true, kind: "getter");
-        yield return Read("values", "dotktMapValues", true, kind: "getter");
-        yield return Read("entries", "dotktMapEntries", true, kind: "getter");
-        yield return Read("getOrDefault", "dotktMapGetOrDefault", true, true, parameters: new[] { query, input });
-        yield return Write("put", "dotktMapPut", true, true, parameters: new[] { input, input });
-        yield return Write("remove", "dotktMapRemove", true, true, parameters: new[] { query });
-        yield return Write("putAll", "dotktMapPutAll", parameters: new[] { input });
-        yield return Write("clear", "dotktMapClear");
-        yield return Write("keys", "dotktMapMutableKeys", true, kind: "getter");
-        yield return Write("values", "dotktMapMutableValues", true, kind: "getter");
-        yield return Write("entries", "dotktMapMutableEntries", true, kind: "getter");
-        yield return Write("remove", "dotktMapRemoveEntry", parameters: new[] { query, query });
-        yield return Write("putIfAbsent", "dotktMapPutIfAbsent", true, true, parameters: new[] { input, input });
-        yield return Write("replace", "dotktMapReplace", true, true, parameters: new[] { query, input });
-        yield return Write("replace", "dotktMapReplaceEntry", parameters: new[] { query, query, input });
-        yield return Write("merge", "dotktMapMerge", true, true,
+        yield return Read("size", "koltMapSize", kind: "getter");
+        yield return Read("isEmpty", "koltMapIsEmpty");
+        yield return Read("containsKey", "koltMapContainsKey", parameters: new[] { query });
+        yield return Read("containsValue", "koltMapContainsValue", parameters: new[] { query });
+        yield return Read("get", "koltMapGet", true, true, parameters: new[] { query });
+        yield return Read("keys", "koltMapKeys", true, kind: "getter");
+        yield return Read("values", "koltMapValues", true, kind: "getter");
+        yield return Read("entries", "koltMapEntries", true, kind: "getter");
+        yield return Read("getOrDefault", "koltMapGetOrDefault", true, true, parameters: new[] { query, input });
+        yield return Write("put", "koltMapPut", true, true, parameters: new[] { input, input });
+        yield return Write("remove", "koltMapRemove", true, true, parameters: new[] { query });
+        yield return Write("putAll", "koltMapPutAll", parameters: new[] { input });
+        yield return Write("clear", "koltMapClear");
+        yield return Write("keys", "koltMapMutableKeys", true, kind: "getter");
+        yield return Write("values", "koltMapMutableValues", true, kind: "getter");
+        yield return Write("entries", "koltMapMutableEntries", true, kind: "getter");
+        yield return Write("remove", "koltMapRemoveEntry", parameters: new[] { query, query });
+        yield return Write("putIfAbsent", "koltMapPutIfAbsent", true, true, parameters: new[] { input, input });
+        yield return Write("replace", "koltMapReplace", true, true, parameters: new[] { query, input });
+        yield return Write("replace", "koltMapReplaceEntry", parameters: new[] { query, query, input });
+        yield return Write("merge", "koltMapMerge", true, true,
             parameters: new[] { input, input, ParameterCarrier.MapRemapping });
     }
 
@@ -289,7 +289,7 @@ static partial class KotlinCollectionSlotSynthesis
             var source = new TypeNode.Fqn(Collection, new[] { element });
             var physical = new TypeNode.Fqn("kotlin.Any");
             var parameter = SelectedParameterHeader.FromSource(new BirParameter { Type = physical, KotlinType = source });
-            var forwarded = SourceCollectionArgument(Slots.Single(slot => slot.SlotMember == "dotktContainsAll"),
+            var forwarded = SourceCollectionArgument(Slots.Single(slot => slot.SlotMember == "koltContainsAll"),
                 parameter, physical, "collection");
             if (forwarded.Name.OrDefault() != "collection")
                 throw new InvalidOperationException("Collection slot changed an opaque argument's identity");

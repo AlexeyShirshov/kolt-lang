@@ -1,12 +1,12 @@
 # Compiler architecture
 
-DotKt reuses the stock Kotlin frontend and replaces the backend with a CLR pipeline whose
+Kolt reuses the stock Kotlin frontend and replaces the backend with a CLR pipeline whose
 frontend dependencies are ordinary KLIBs:
 
 ```text
 CLR reference DLLs -> dll2klib -> reference KLIBs --+
                                                      v
-Kotlin source + stdlib frontend KLIB ------------> kotc -> BIR -> bir2cir -> CIR -> ilemit -> CIL
+Kotlin source + stdlib frontend KLIB ------------> koltc -> BIR -> bir2cir -> CIR -> ilemit -> CIL
                                                                       ^
                                                             CLR reference metadata
 ```
@@ -16,7 +16,7 @@ Kotlin source + stdlib frontend KLIB ------------> kotc -> BIR -> bir2cir -> CIR
 | Stage | Inputs | Owns | Must not own |
 |---|---|---|---|
 | `dll2klib` | One referenced CLR assembly plus the resolved reference catalog | ECMA-335 declaration metadata projected into Kotlin vocabulary as one metadata-only KLIB | CLR implementation bodies or downstream physical lowering |
-| `kotc` | Kotlin source, stdlib frontend KLIB, reference KLIBs | PSI/FIR/IR processing and BIR serialization | CLR physical representation or BCL policy |
+| `koltc` | Kotlin source, stdlib frontend KLIB, reference KLIBs | PSI/FIR/IR processing and BIR serialization | CLR physical representation or BCL policy |
 | `bir2cir` | BIR, stdlib reference assembly, referenced CLR assemblies | Kotlin-to-CLR type/call substitution, inline and suspend lowering, CIR production | Frontend symbol resolution |
 | `ilemit` | CIR, exact target compile references, and temporary runtime references | Mechanical CIL emission through `System.Reflection.Emit`; target metadata encoding | Kotlin-language or stdlib-binding policy, target inference from its execution runtime |
 
@@ -33,7 +33,7 @@ enabled. It uses the same resolved declaration graph as the implementation, pres
 constraints and Kotlin metadata while omitting executable bodies. This is distinct from the stdlib's
 binding assembly below.
 
-For source-line debugging, `kotc` provides lexical Kotlin source spans, `bir2cir` retains those
+For source-line debugging, `koltc` provides lexical Kotlin source spans, `bir2cir` retains those
 facts on authored operations as it lowers them, and `ilemit` attaches sequence points to their
 actual IL offsets. The external Portable PDB and implementation DLL carry matching identities.
 Reference images do not have PDBs, and exported executable metadata carriers do not copy the
@@ -47,7 +47,7 @@ from metadata without a runtime getter or a DLL reread.
 
 Typealias annotation Strings are retained in structured DLL metadata, not native
 CLR SerString. At DLL-to-KLIB serialization, tables needing unpaired UTF-16 units
-declare `dotkt_string_table_codec=utf16le-base64-indexed`. Each fragment's final
+declare `kolt_string_table_codec=utf16le-base64-indexed`. Each fragment's final
 row lists the selected indexes; only those rows contain raw UTF-16LE/Base64.
 Normal values and all existing source indexes remain unchanged.
 
@@ -66,9 +66,9 @@ The CLR stdlib has three deliberately separate views:
 
 | Artifact | Consumer | Purpose |
 |---|---|---|
-| `kotlin-stdlib-clr-frontend.klib` | `kotc` | Kotlin declarations and language metadata used for frontend resolution |
-| `DotKt.Private.Stdlib.dll` | `bir2cir` | Reference-only metadata carrying `@ClrTypeAlias`, `@ClrIntrinsic`, and related bindings |
-| `DotKt.Stdlib.dll` | Emitted applications; `bir2cir` for exact physical linkage | Shipping implementations and declaration-ID associations with the reference twin |
+| `kolt-stdlib-clr-frontend.klib` | `koltc` | Kotlin declarations and language metadata used for frontend resolution |
+| `Kolt.Private.Stdlib.dll` | `bir2cir` | Reference-only metadata carrying `@ClrTypeAlias`, `@ClrIntrinsic`, and related bindings |
+| `Kolt.Stdlib.dll` | Emitted applications; `bir2cir` for exact physical linkage | Shipping implementations and declaration-ID associations with the reference twin |
 
 The split prevents frontend declarations, binding metadata, and executable implementations from being treated as one interchangeable artifact.
 
@@ -80,13 +80,13 @@ TypeRef from the same trusted definition metadata; it never recovers source iden
 ## Binding invariants
 
 1. `kotlin.*` symbols come from the frontend KLIB; CLR declarations come from per-assembly reference KLIBs.
-2. `kotc` emits Kotlin identities and frontend facts. It does not decide BCL owners, member names, or call shapes.
+2. `koltc` emits Kotlin identities and frontend facts. It does not decide BCL owners, member names, or call shapes.
 3. `bir2cir` is the binding layer. It reads reference-assembly metadata and rewrites Kotlin identities to CLR types and calls.
 4. `@ClrIntrinsic` and related annotations are substitution metadata consumed by `bir2cir`; they are not runtime dispatch mechanisms.
 5. `ilemit` consumes resolved CIR and must not recover Kotlin semantics or implement stdlib recognition.
 6. BIR and CIR use the structured vocabulary defined by [bir-cir-spec.md](bir-cir-spec.md) and [bir-cir.schema.json](bir-cir.schema.json).
-7. `kotc` serializes each Kotlin `*` as a BIR `star`; it never substitutes `Any`. `bir2cir` alone selects the CLR
-   representation: trusted DotKt existential ABI, a known non-generic BCL surface, or the exact-token foreign-CLR
+7. `koltc` serializes each Kotlin `*` as a BIR `star`; it never substitutes `Any`. `bir2cir` alone selects the CLR
+   representation: trusted Kolt existential ABI, a known non-generic BCL surface, or the exact-token foreign-CLR
    reflection runtime. `ilemit` sees only the already-authored CIR calls and types.
 8. Kotlin companion-extension association remains a BIR semantic fact. `bir2cir` alone partitions the declarations
    by receiver and authors the released C# 14 extension graph. For a generic receiver it also separates the
@@ -139,7 +139,7 @@ TypeRef from the same trusted definition metadata; it never recovers source iden
 
 ## Sources of truth
 
-- [dotkt-semantics.md](dotkt-semantics.md): user-visible Kotlin-to-CLR behavior and deliberate Kotlin/JVM differences.
+- [kolt-semantics.md](kolt-semantics.md): user-visible Kotlin-to-CLR behavior and deliberate Kotlin/JVM differences.
 - [bir-cir-spec.md](bir-cir-spec.md): serialized backend contract.
 - [design-compiler-modes.md](design-compiler-modes.md): mode-specific lowering and attribute rules.
 - [GitHub Issues](https://github.com/tmyt/dotkt/issues): the only task and bug backlog.

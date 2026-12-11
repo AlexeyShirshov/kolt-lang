@@ -24,20 +24,20 @@
 #   tests/<suite>/**                   -> that suite
 #   scripts/gate.sh                    -> verify-gate-selection
 #   eng/KotlinClr.targets              -> MSBuild + target-universe
-#   scripts/{lib,build-stdlib*,dotkt,  -> FULL   (shared build machinery — affects every stage)
+#   scripts/{lib,build-stdlib*,kolt,  -> FULL   (shared build machinery — affects every stage)
 #     gen-*}.sh
 #   scripts/pack-nuget.sh              -> FULL + verify-packaged-sdk
 #   toolchain/bir2cir/** | ilemit/**   -> clean stdlib + compiler tests + schema/sanity + lowering +
 #                                          MSBuild + target-universe + P/Invoke + DLL-to-KLIB E2E + packaged SDK
-#                                          (the unchanged kotc launcher is reused)
-#   toolchain/bir-common/** | kotc/** | dll2klib/** | libraries/stdlib/**
+#                                          (the unchanged koltc launcher is reused)
+#   toolchain/bir-common/** | koltc/** | dll2klib/** | libraries/stdlib/**
 #                                       -> FULL + packaged SDK + clean stdlib (shared/upstream compiler inputs)
 #   tests/{basic,interop,coroutines,roundtrip}/** -> compiler tests
 #   tests/run-ilverify.sh              -> compiler tests + C# ABI + P/Invoke + DLL-to-KLIB E2E + packaged SDK
 #   anything else                      -> FULL
 #
 # CLEAN STDLIB REBUILD (rm -rf build/clr-stdlib*) happens iff a stdlib-BAKING axis changed
-# (kotc / bir2cir / ilemit / stdlib sources / --full) — the exact axes the cache-masking
+# (koltc / bir2cir / ilemit / stdlib sources / --full) — the exact axes the cache-masking
 # landmine names. On every other selection the stdlib artifacts are reused (lib.sh need_* + the #13
 # toolstamp still rebuild them if their fingerprint drifted, so reuse is safe).
 source "$(dirname "$0")/lib.sh"
@@ -118,7 +118,7 @@ classify() { # <path>
 		scripts/verify-sanity.py) want sanity; reason "$p -> verify-sanity" ;;
 		scripts/pack-nuget.sh)
 			NEED_FULL=1; want packagedsdk; reason "$p -> FULL + verify-packaged-sdk (package assembly)" ;;
-		scripts/lib.sh|scripts/build-stdlib*.sh|scripts/dotkt.sh|scripts/gen-*|scripts/hooks/*)
+		scripts/lib.sh|scripts/build-stdlib*.sh|scripts/kolt.sh|scripts/gen-*|scripts/hooks/*)
 			NEED_FULL=1; reason "$p -> FULL (shared build machinery)" ;;
 		# ---- toolchain --------------------------------------------------------------------------
 		toolchain/msbuild|toolchain/msbuild/*)
@@ -132,7 +132,7 @@ classify() { # <path>
 		toolchain/bir-common|toolchain/bir-common/*)
 			NEED_FULL=1; CLEAN=1; want packagedsdk
 			reason "$p -> FULL + packaged SDK (bir-common is <Compile Link/>-shared into every tool)" ;;
-		toolchain/kotc|toolchain/kotc/*|toolchain/dll2klib|toolchain/dll2klib/*|libraries/stdlib|libraries/stdlib/*)
+		toolchain/koltc|toolchain/koltc/*|toolchain/dll2klib|toolchain/dll2klib/*|libraries/stdlib|libraries/stdlib/*)
 			NEED_FULL=1; CLEAN=1; want packagedsdk
 			reason "$p -> FULL + packaged SDK + clean stdlib (upstream compiler/stdlib input)" ;;
 		# ---- tests ------------------------------------------------------------------------------

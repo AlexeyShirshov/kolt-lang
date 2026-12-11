@@ -10,7 +10,7 @@
 #nullable enable
 using System.Text.Json;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public static class BirJson
 {

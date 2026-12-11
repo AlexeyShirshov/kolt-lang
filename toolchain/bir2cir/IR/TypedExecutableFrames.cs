@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Saved executable occurrences are instantiated at their use site. Declaration
 // descriptors keep their own generic frame; applications use one simultaneous

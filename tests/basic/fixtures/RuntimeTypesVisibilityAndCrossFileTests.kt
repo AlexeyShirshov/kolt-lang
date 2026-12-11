@@ -314,7 +314,7 @@ private fun runtimeTypessecret(): Int = 99
 
 // #225: accessor-routed properties keep a private CLR backing field. This frontend-valid address edge originates on
 // the file facade and targets the sibling class TypeDef, so bir2cir must synthesize a caller-owned UnsafeAccessor
-// instead of kotc widening the slot. The test below executes the edge so the runtime's name/signature binding is
+// instead of koltc widening the slot. The test below executes the edge so the runtime's name/signature binding is
 // covered in addition to compile/ILVerify.
 private class RuntimeTypesByRefOwner(var slot: Int)
 private fun runtimeTypesTakeByRef(slot: ClrRef<Int>) {}

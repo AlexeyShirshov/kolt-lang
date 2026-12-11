@@ -1,10 +1,10 @@
 using System;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
-// kotc states the default expression and its Kotlin argument position. The CLR layer freezes that source fact
+// koltc states the default expression and its Kotlin argument position. The CLR layer freezes that source fact
 // before ordinary walkers can lower it, and owns the physical compiler-metadata attribute just as for inline BIR.
 static class DefaultBirCarrier
 {

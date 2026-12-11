@@ -9,7 +9,7 @@ The following documents define Kolt's project goals and proposed design, not fea
 - [Roadmap](kolt/roadmap.md)
 - [Architecture decision records](kolt/adr/README.md)
 
-The remaining sections describe the inherited DotKt implementation and its current contracts. See the [original DotKt README](../README.dotkt.md) for upstream context.
+The remaining sections describe the inherited Kolt implementation and its current contracts. See the [original Kolt README](../README.kolt.md) for upstream context.
 
 The documentation tree contains current user guidance, normative contracts, and active design records. Completed plans, point-in-time reviews, and superseded audits live in Git history instead of the working tree.
 
@@ -27,7 +27,7 @@ The documentation tree contains current user guidance, normative contracts, and 
 | Document | Role |
 |---|---|
 | [architecture.md](architecture.md) | Compiler layers, artifact split, and binding invariants |
-| [dotkt-semantics.md](dotkt-semantics.md) | Complete Kotlin-to-CLR behavior and deliberate deviations |
+| [kolt-semantics.md](kolt-semantics.md) | Complete Kotlin-to-CLR behavior and deliberate deviations |
 | [bir-cir-spec.md](bir-cir-spec.md) | Normative BIR/CIR serialization contract |
 | [bir-cir.schema.json](bir-cir.schema.json) | Machine-readable BIR/CIR schema |
 | [design-compiler-modes.md](design-compiler-modes.md) | Metadata, runtime, and application build modes |

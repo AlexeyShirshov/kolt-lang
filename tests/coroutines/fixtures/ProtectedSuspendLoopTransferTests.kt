@@ -4,7 +4,7 @@ import NUnit.Framework.Legacy.ClassicAssert.IsTrue as assertTrue
 import System.Threading.ManualResetEventSlim
 import System.Threading.Tasks.Task
 import System.Threading.Tasks.TaskCompletionSource1
-import dotkt.support.blockOn
+import kolt.support.blockOn
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.coroutines.startCoroutine

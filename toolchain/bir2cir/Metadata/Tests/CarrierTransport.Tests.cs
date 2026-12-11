@@ -1,10 +1,10 @@
 using System.Buffers;
 using System.IO.Compression;
 using System.Text.Json;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 using MessagePack;
-using A = DotKt.Cir.AttributeArgument;
+using A = Kolt.Cir.AttributeArgument;
 
 static class CarrierTransportTests
 {
@@ -89,7 +89,7 @@ static class CarrierTransportTests
         {
             var definitions = RoundtripMetadata.SynthDefsFile(refs, runtimeOnly).Types;
             var expected = common.Concat(runtimeOnly ? ["AliasedCompanionInstance"] : ordinary)
-                .Select(name => "DotKt.Runtime.CompilerServices.Kotlin" + name + "Attribute").Order(StringComparer.Ordinal);
+                .Select(name => "Kolt.Runtime.CompilerServices.Kotlin" + name + "Attribute").Order(StringComparer.Ordinal);
             Need(definitions.Select(type => type.Name).Order(StringComparer.Ordinal).SequenceEqual(expected),
                 $"Wrong synthesized vocabulary in runtime mode {runtimeOnly}");
             foreach (var definition in definitions)

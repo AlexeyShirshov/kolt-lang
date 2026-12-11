@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // The captured input inventory keeps its SAME source anchors until terminal
 // custody completes. This is not another eligibility or physical-member index.

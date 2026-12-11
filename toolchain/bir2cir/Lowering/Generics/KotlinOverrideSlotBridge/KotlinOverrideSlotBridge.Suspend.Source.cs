@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class KotlinOverrideSlotBridge
 {
@@ -162,10 +162,10 @@ static partial class KotlinOverrideSlotBridge
                 {
                     bridge = selectedBody == null
                         ? BuildBridgeSource(declaration, implementation.Source, slot.Signature ?? slot.Parameters, slot.Return,
-                            $"dotkt$ovslot${SafeName(slot.IdentityName)}${ordinal++}", isValue, refs,
+                            $"kolt$ovslot${SafeName(slot.IdentityName)}${ordinal++}", isValue, refs,
                             unitValueReturn: slot.UnitValueReturn)
                         : BuildBridgeSource(declaration, selectedBody, slot.Signature ?? slot.Parameters, slot.Return,
-                            $"dotkt$ovslot${SafeName(slot.IdentityName)}${ordinal++}", isValue, refs,
+                            $"kolt$ovslot${SafeName(slot.IdentityName)}${ordinal++}", isValue, refs,
                             callOwner: selectedBody.Owner, callMember: implementation.ExplicitClrName,
                             unitValueReturn: slot.UnitValueReturn);
                     if (!fit.Parameters.Contains(Fit.Bridge)) bridge.SuspendTaskOnlyBridge = true;
@@ -214,7 +214,7 @@ static partial class KotlinOverrideSlotBridge
         Params = parameters.Select(BirGraphValue.CopyType).ToArray(), Ret = BirGraphValue.CopyType(result),
         TypeParams = typeParameters == null ? default(OptionalField<BirTypeParameter[]>)
             : OptionalField<BirTypeParameter[]>.Of(typeParameters.Select(parameter => (BirTypeParameter)parameter.DeepClone()).ToArray()),
-        DotktValueReturn = unitValueReturn ? OptionalField<bool>.Of(true) : default,
+        KoltValueReturn = unitValueReturn ? OptionalField<bool>.Of(true) : default,
     };
 
     internal static BirMethodImpl AddSourceImpl(BirFunctionDeclaration method, BirMethodImpl descriptor, bool isInterface)

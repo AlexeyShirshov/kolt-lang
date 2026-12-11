@@ -4,7 +4,7 @@ using Microsoft.Build.Framework;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace DotKt.Build;
+namespace Kolt.Build;
 
 // Transport SDK-selected physical facts, not source fragments or Kotlin semantics. In particular, passing an
 // ITaskItem[] preserves empty strings and punctuation without reinterpreting them as MSBuild item separators.

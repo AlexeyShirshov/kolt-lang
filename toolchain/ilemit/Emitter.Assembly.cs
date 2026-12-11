@@ -5,9 +5,9 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
-using DotKt.Bir;
-using DotKt.Toolchain;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Toolchain;
+using Kolt.Cir;
 
 // EmitAssembly passes 1-6 (DefineType/bases/signatures/bodies/.cctor/entry/bake), bridges, and Save.
 sealed partial class Emitter
@@ -53,14 +53,14 @@ sealed partial class Emitter
             SetAttribute(ab.SetCustomAttribute, constructor, parameters, jitDebugging, jitDebugging);
         }
         // Assembly provenance: the emitter owns the final assembly in BOTH SDK and direct-CLI flows, so it stamps an
-        // explicit, versioned DotKt protocol marker here (not in MSBuild-only SDK plumbing). The readers identify
+        // explicit, versioned Kolt protocol marker here (not in MSBuild-only SDK plumbing). The readers identify
         // the assembly by this marker and validate each carrier independently.
-        const string dotKtMarkerKey = "DotKt.Compiler";
-        const string dotKtMarkerValue = "metadata-v1";
+        const string koltMarkerKey = "Kolt.Compiler";
+        const string koltMarkerValue = "metadata-v1";
         // member-lookup-residual: metadata the output format obliges: an attribute the emitter stamps to DESCRIBE the assembly, not a call any program makes
         var assemblyMetadataCtor = Bcl("System.Reflection.AssemblyMetadataAttribute").GetConstructor(new[] { Bcl("System.String"), Bcl("System.String") });
         SetAttribute(ab.SetCustomAttribute, assemblyMetadataCtor,
-            new[] { Bcl("System.String"), Bcl("System.String") }, dotKtMarkerKey, dotKtMarkerValue);
+            new[] { Bcl("System.String"), Bcl("System.String") }, koltMarkerKey, koltMarkerValue);
         // The project/direct driver owns the target framework fact. Stamp it only when explicitly supplied; deriving
         // it from ilemit's net10 host would make cross-target output lie about its contract.
         if (_targetFrameworkMoniker != null)
@@ -94,9 +94,9 @@ sealed partial class Emitter
         // generic CLR-reference projectors can route them away from dll2klib without guessing from assembly names.
         if (_stdlibAssembly)
             SetAttribute(ab.SetCustomAttribute, assemblyMetadataCtor,
-                new[] { Bcl("System.String"), Bcl("System.String") }, "DotKt.LibraryKind", "stdlib");
+                new[] { Bcl("System.String"), Bcl("System.String") }, "Kolt.LibraryKind", "stdlib");
         _mod = ab.DefineDynamicModule(_asmName);
-        // #71 S2: DotKt.Runtime.CompilerServices.* carrier classes are ordinary CIR type declarations. Standard
+        // #71 S2: Kolt.Runtime.CompilerServices.* carrier classes are ordinary CIR type declarations. Standard
         // nullable metadata attributes resolve from the target BCL and are never redefined in user assemblies.
 
         // Pass 1: DefineType for every file-static-class and every user class.
@@ -176,7 +176,7 @@ sealed partial class Emitter
                 var metadataName = arity > 0 ? simpleName + "`" + arity : simpleName;
                 var typeBuilder = nested ? parent.TB.DefineNestedType(metadataName, attributes) : _mod.DefineType(metadataName, attributes);
                 if (generated) StampCompilerGenerated(typeBuilder);
-                var baseType = type.Base.OrDefault() as DotKt.Bir.TypeNode.Fqn;
+                var baseType = type.Base.OrDefault() as Kolt.Bir.TypeNode.Fqn;
                 if (type.Base.HasValue && baseType == null) throw new FormatException("CIR base must be an fqn Type node");
                 var info = new TypeInfo {
                     TB = typeBuilder, Def = type, IsInterface = isInterface, BaseFqn = baseType,
@@ -230,7 +230,7 @@ sealed partial class Emitter
                 // bir2cir's ReadOnlyCollectionViewInterfaces states — is already in this array.
                 foreach (var i in implementingDeclaration.Interfaces.OrEmpty())
                 {
-                    if (i is not DotKt.Bir.TypeNode.Fqn iFqn) continue;
+                    if (i is not Kolt.Bir.TypeNode.Fqn iFqn) continue;
                     ti.TB.AddInterfaceImplementation(InterfaceOwnerType(iFqn, out var localInterface));
                     if (localInterface != null) (ti.LocalInterfaces ??= new()).Add(localInterface);
                 }
@@ -287,7 +287,7 @@ sealed partial class Emitter
                 _curMethodParams = _methodTypeParams.TryGetValue(bridge, out var bridgeTps) ? bridgeTps : null;
                 foreach (var impl in m.ClrBaseImpls.Value)
                 {
-                    var ownerFqn = impl.Owner as DotKt.Bir.TypeNode.Fqn
+                    var ownerFqn = impl.Owner as Kolt.Bir.TypeNode.Fqn
                         ?? throw new InvalidOperationException("Base MethodImpl owner must be an FQN");
                     if (impl.MemberRef.HasValue)
                     {
@@ -704,7 +704,7 @@ sealed partial class Emitter
             parameterSlots.Select(slot => slot.Optional).ToArray());
         RecordMethodSignature(mb, m, returnSlot, parameterSlots);
         if (genTps.Length > 0) _curMethodParams = null;
-        // A kotc-authored lifted method (`newDelegate` target) carries the same structural generated fact as
+        // A koltc-authored lifted method (`newDelegate` target) carries the same structural generated fact as
         // synthesized types. Stamp the standard marker here; dll2klib uses it to keep implementation-only helpers
         // out of the re-imported Kotlin surface. This is a direct CIR flag -> metadata mapping, not name inference.
         if (m.Generated.OrDefault())
@@ -739,7 +739,7 @@ sealed partial class Emitter
                 m.ClrOverrideRef.OrDefault()?.DeclaringType as TypeNode.Fqn);
         }
         // Kotlin's `@kotlin.internal.InlineOnly` says "this fn is meant to be inlined, not called as a method". The direct
-        // CLR translation is a [MethodImpl(AggressiveInlining)] hint on the emitted method. kotc reads the annotation and
+        // CLR translation is a [MethodImpl(AggressiveInlining)] hint on the emitted method. koltc reads the annotation and
         // emits `mods.inlineOnly`; ilemit stamps the flag. Pure metadata, no behavior change; the JIT ignores the hint for
         // a too-large method. Skip abstract slots (no body to inline). ilemit adds no Kotlin knowledge — it stamps a flag.
         if (m.Mods.OrDefault()?.InlineOnly.OrDefault() == true && (attrs & MethodAttributes.Abstract) == 0)
@@ -839,7 +839,7 @@ sealed partial class Emitter
 
     // A structured owner Fqn -> (open name, constructed .NET type or null for a non-generic). An emitted open type
     // (`_types`) is MakeGenericType'd; a referenced generic is arity-suffixed by reflection.
-    (string open, Type constructed) ParseOwnerT(DotKt.Bir.TypeNode.Fqn f)
+    (string open, Type constructed) ParseOwnerT(Kolt.Bir.TypeNode.Fqn f)
     {
         if (f.Assembly != null && SelfScopedDefinition(f) is { } self)
             return (self.TypeDeclaration?.Name ?? self.TB.FullName, f.Args is { Length: > 0 } ? MapType(f) : null);

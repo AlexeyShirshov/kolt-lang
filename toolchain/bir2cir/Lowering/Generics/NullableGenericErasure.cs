@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // THE ERASURE INVARIANT (#86): CARRIER-ARGUMENT ERASURE. For any declaration slot `s`,
 // `physical(s) = Erase(declaredKotlinType(s))`, and `Erase` is POSITIONAL — one rule, read off where the type sits:
@@ -20,7 +20,7 @@ using DotKt.Bir;
 //
 // A DELEGATE PARAMETER IS THE ONE ARGUMENT POSITION THAT KEEPS THE DECLARED FORM for a CONCRETE `V?`, so
 // `(Int?) -> String` is `Func<Nullable<int32>, string>` while `(T?) -> String` is `Func<object, string>` at every
-// instantiation. That is not the general rule and is recorded as such in `docs/dotkt-semantics.md` §9c-bis: a
+// instantiation. That is not the general rule and is recorded as such in `docs/kolt-semantics.md` §9c-bis: a
 // delegate's target may be a member the AUTHOR declared (`::handle`, `expr::member`), whose slots are its Kotlin
 // surface and are not this pass's to move, and ECMA-335 II.14.6 admits no `Func<object, …>` over a target declaring
 // `Nullable<int32>`. Closing it needs a synthesized FORWARDER at those two reference forms — a static one for
@@ -45,7 +45,7 @@ using DotKt.Bir;
 // REFUSED by ForeignNullableGenericCrossing rather than silently adapted.
 //
 // The pre-erasure Kotlin TypeNode rides `[KotlinNullableGeneric]` so the Kotlin surface survives the trip; the
-// user-visible consequences are recorded in `docs/dotkt-semantics.md` §9c-bis.
+// user-visible consequences are recorded in `docs/kolt-semantics.md` §9c-bis.
 //
 // USES of a slot are typed `Subst(Erase(declaredKotlinType(s)), typeArgs)` and NEVER `Erase(Subst(...))` — that is
 // NullableTvErasureCallRealign's job, on both the read and the write axis. This pass owns only the declaration axis.

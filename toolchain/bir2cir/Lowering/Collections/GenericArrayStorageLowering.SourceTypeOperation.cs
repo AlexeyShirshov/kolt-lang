@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class GenericArrayStorageLowering
 {
@@ -111,7 +111,7 @@ static partial class GenericArrayStorageLowering
                 return NeedsStorage(nested) ? ErasedComponent(new TypeNode.Fqn("System.Array"), actualType, native) : native;
             }
             if (expected is TypeNode.Fqn { Name: "kotlin.Any" or "System.Object" or "object", Args: null }) return Boolean(true);
-            const string runtime = "DotKt.Runtime.CompilerServices.ReflectionRuntimeKt";
+            const string runtime = "Kolt.Runtime.CompilerServices.ReflectionRuntimeKt";
             var declaration = LocalRuntimeStaticCalls.Call(runtime, "arrayBoundComponent", typeType,
                 [typeType], !refs.OwnsStdlibRuntimeDeclaration(runtime), CopyGenerated(actualType));
             if (componentPredicate(expected, declaration) is { } semantic)

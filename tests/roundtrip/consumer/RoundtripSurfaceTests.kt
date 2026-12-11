@@ -500,7 +500,7 @@ class RoundtripSurfaceTests {
 
         ClassicAssert.AreEqual(101, NestedCompanionOwners.NestedInterface.marker())
         ClassicAssert.AreEqual(102, NestedCompanionOwners.NestedEnum.marker())
-        ClassicAssert.AreEqual(104, StarProjectedCompanionHost.dotkt_star.marker())
+        ClassicAssert.AreEqual(104, StarProjectedCompanionHost.kolt_star.marker())
         ClassicAssert.AreEqual(7, useStarProjectedCompanionHost(StarProjectedCompanionHost(1)))
         ClassicAssert.AreEqual(103, NestedGenericCompanionOwners.Inner.Key.marker())
         ClassicAssert.AreSame(NestedGenericCompanionOwners.Inner.Key, NestedGenericCompanionOwners.Inner.Key)

@@ -19,13 +19,13 @@ with TemporaryDirectory() as tmp:
     leaf.write_text('fun result(): String = imported\n')
     library = work / "hidden.klib"
     subprocess.run([compiler, hidden, "-classpath", stdlib, "-module-name", "hidden", "-d", library],
-                   check=True, env={**os.environ, "DOTKT_BUILD_KLIB": "1"})
+                   check=True, env={**os.environ, "KOLT_BUILD_KLIB": "1"})
     subprocess.run([compiler, common, leaf, "-classpath", stdlib, "-Xseparate-kmp-compilation",
                     "-Xfragments=common,clr", "-Xfragment-refines=clr:common",
                     f"-Xfragment-sources=common:{common}", f"-Xfragment-sources=clr:{leaf}",
                     f"-Xcommon-sources={common}", f"-Xfragment-dependency=common:{library}",
                     f"-Xfragment-dependency=common:{producer}", f"-Xfragment-dependency=common:{stdlib}",
-                    "-P", "plugin:dotkt:bir-format=json", "-d", work / "bir"], check=True)
+                    "-P", "plugin:kolt:bir-format=json", "-d", work / "bir"], check=True)
     fields = json.loads((work / "bir" / "Common.bir.json").read_text(encoding="utf-8"))["fields"]
     value = next(field["init"]["value"] for field in fields if field["name"] == "imported")
     if value != {"encoding": "utf16", "units": [0xDFFF]}:

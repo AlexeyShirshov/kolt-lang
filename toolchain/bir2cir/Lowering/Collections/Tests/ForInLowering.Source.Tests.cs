@@ -1,17 +1,17 @@
 using System;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ForInLowering
 {
     internal static void SelfTestTypedRangePrefix()
     {
         bool SelectsStdlibRanges(string id) => id == "stdlib-range-overload";
-        TypeNode.Fqn SelectsStdlibType(TypeNode.Fqn type) => type.DeclarationAssembly is null or "DotKt.Private.Stdlib"
-            ? type with { KotlinAssembly = "DotKt.Private.Stdlib" } : null;
-        TypeNode.Fqn SelectedProgression() => new(IntProgressionFqn) { KotlinAssembly = "DotKt.Private.Stdlib" };
+        TypeNode.Fqn SelectsStdlibType(TypeNode.Fqn type) => type.DeclarationAssembly is null or "Kolt.Private.Stdlib"
+            ? type with { KotlinAssembly = "Kolt.Private.Stdlib" } : null;
+        TypeNode.Fqn SelectedProgression() => new(IntProgressionFqn) { KotlinAssembly = "Kolt.Private.Stdlib" };
         BirForIn Loop(string type) => new() {
             SrcType = new TypeNode.Fqn(type), Src = Read("source"), Var = "item",
             Elem = new TypeNode.Fqn("kotlin.Int"), Body = Array.Empty<IBirStatement>(),
@@ -76,7 +76,7 @@ static partial class ForInLowering
         var captured = (BirVariable)block.Body.Value[0];
         var counted = (BirFor)block.Body.Value[1];
         if (!ReferenceEquals(captured.Init.Value, source)
-            || captured.Type.Value is not TypeNode.Fqn { Name: "kotlin.ranges.IntRange", KotlinAssembly: "DotKt.Private.Stdlib" }
+            || captured.Type.Value is not TypeNode.Fqn { Name: "kotlin.ranges.IntRange", KotlinAssembly: "Kolt.Private.Stdlib" }
             || counted.Label.Value != "loop" || counted.Cmp.Value != "<=" || counted.Step.Value != 1
             || counted.From.Value is not BirCallInstance { Prop.Value: "get", Method.Value: "first", DeclarationId.Value: "range-first", Recv.Value: BirLocal from }
             || counted.To.Value is not BirCallInstance { Prop.Value: "get", Method.Value: "last", DeclarationId.Value: "range-last", Recv.Value: BirLocal to }
@@ -128,7 +128,7 @@ static partial class ForInLowering
         var integer = new TypeNode.Fqn("kotlin.Int");
         var longType = new TypeNode.Fqn("kotlin.Long");
         bool SelectsMember(string id, string owner) => id == "stdlib-member:" + owner;
-        bool SelectsType(TypeNode.Fqn owner) => owner.DeclarationAssembly is null or "DotKt.Private.Stdlib";
+        bool SelectsType(TypeNode.Fqn owner) => owner.DeclarationAssembly is null or "Kolt.Private.Stdlib";
         BirCallInstance Bounds(string method, TypeNode primitive, IBirExpression lo, IBirExpression hi) => new() {
             OwnerType = primitive, Method = method, Sig = new[] { primitive },
             Recv = OptionalField<IBirExpression>.Of(lo), Args = new[] { hi },
@@ -205,8 +205,8 @@ static partial class ForInLowering
         var decoy = Bounds("rangeTo", new TypeNode.Fqn("kotlin.Long") { Assembly = "Foreign" }, lo, hi);
         var decoyStatement = new BirExpressionStatement { Expr = decoy };
         RangeConstructionLowering.Apply(File(construction, userStatement, decoyStatement),
-            name => (new TypeNode.Fqn(name) { KotlinAssembly = "DotKt.Private.Stdlib" }, "selected-range-ctor"));
-        if (construction.Expr.Value is not BirNew { Type.Value: TypeNode.Fqn { Name: "kotlin.ranges.LongRange", KotlinAssembly: "DotKt.Private.Stdlib" },
+            name => (new TypeNode.Fqn(name) { KotlinAssembly = "Kolt.Private.Stdlib" }, "selected-range-ctor"));
+        if (construction.Expr.Value is not BirNew { Type.Value: TypeNode.Fqn { Name: "kotlin.ranges.LongRange", KotlinAssembly: "Kolt.Private.Stdlib" },
                 Args.Value: [var start, BirBinaryOperation { Op.Value: "-", Lhs.Value: var end,
                     Rhs.Value: BirConstant { Type.Value: TypeNode.Fqn { Name: "kotlin.Long" }, Value.Value: BirLiteral.IntegerLiteral { Value: 1 } } }] } created
             || !ReferenceEquals(start, lo) || !ReferenceEquals(end, hi)

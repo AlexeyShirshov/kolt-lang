@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Resolve the lateinit null-check's failure path to an ordinary construction.
 // The same exact constructor binder handles it; ilemit only evaluates and throws.

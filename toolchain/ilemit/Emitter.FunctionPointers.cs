@@ -1,5 +1,5 @@
 using System.Reflection;
-using DotKt.Bir;
+using Kolt.Bir;
 
 sealed partial class Emitter
 {

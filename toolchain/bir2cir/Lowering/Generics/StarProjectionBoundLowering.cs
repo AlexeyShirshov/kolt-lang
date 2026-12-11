@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
 // STAR-PROJECTION BOUND LOWERING (#2): a `T<*>` on a SELF-REF-BOUNDED generic `interface Key<E : Element>` is lowered by
-// kotc to `Key<kotlin.Any>` (its `at == null -> OBJ` star-projection rule discards the bound), which then becomes
+// koltc to `Key<kotlin.Any>` (its `at == null -> OBJ` star-projection rule discards the bound), which then becomes
 // `Key<System.Object>` at BirTypeLowering. But `System.Object` does NOT satisfy `E : Element`, so the reified generic
 // instantiation is illegal on the CLR:
 //   - a stdlib `get_key(): Key<*>` methodimpl signature no longer matches its interface declaration ("Signature of the
@@ -25,7 +25,7 @@ using DotKt.Cir;
 //
 // F-BOUND TERMINATION: for a self-referential bound (`Enum<E : Enum<E>>`) there is no valid closed generic to substitute
 // to, and expanding the bound would only push the same `object` violation one level deeper. So a bound that REFERENCES a
-// type var (`Enum<E>` — ContainsTypeVar) is NOT substituted: the objectish arg is left exactly as kotc produced it
+// type var (`Enum<E>` — ContainsTypeVar) is NOT substituted: the objectish arg is left exactly as koltc produced it
 // (`Enum<*>` stays `Enum<object>`, finite). The referenced-owner path also skips
 // generic-parameter-dependent bounds. Only a CONCRETE bound (`Element`, which does not reference `E`) is substituted, so
 // `Key<*>` -> `Key<Element>`. (Enum is separately collapsed to the non-generic `System.Enum` by BirTypeLowering, so its

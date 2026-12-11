@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // The adapter's storage and calls share the selected physical iterator ABI.
 sealed class KotlinIteratorPhysicalProtocol

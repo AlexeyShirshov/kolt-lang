@@ -1,9 +1,9 @@
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class TypedAttributeBinding
 {
@@ -95,7 +95,7 @@ static partial class TypedAttributeBinding
         var declaring = typeof(NamedAttribute);
         var constructor = declaring.GetConstructor(Type.EmptyTypes);
         using var image = new PEReader(File.OpenRead(declaring.Assembly.Location));
-        var key = DotKt.Toolchain.RawSignatureTypeProvider<object>.ConstructorKey(image.GetMetadataReader(),
+        var key = Kolt.Toolchain.RawSignatureTypeProvider<object>.ConstructorKey(image.GetMetadataReader(),
             MetadataTokens.MethodDefinitionHandle(constructor.MetadataToken & 0xffffff));
         var core = typeof(object).Assembly.Location;
         using var refs = ReferenceMetadataIndex.Build([

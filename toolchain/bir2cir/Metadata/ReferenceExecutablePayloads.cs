@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Fixed imported executable facts, not live declarations or a reflection service.
 // Scan publishes read-only templates; queries return independently owned splice

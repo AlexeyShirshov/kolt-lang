@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // A BIR member call keeps the callee declaration's return type vocabulary. For `AtomicRef<Any>.value`, for example,
 // that is `tv{scope:type,0}` plus the constructed owner `AtomicRef<Any>`. Once bir2cir has resolved the exact declaring
@@ -52,7 +52,7 @@ static partial class ConstructedMemberReturnSubstitution
     static bool RewriteSlot(JsonObject obj, string key, TypeNode[] args)
     {
         if (TypeJson.Read(obj[key]) is not TypeNode type) return false;
-        // kotc's `sty` is the frontend-resolved CALL-SITE result. When the result slot is exactly that shape, every
+        // koltc's `sty` is the frontend-resolved CALL-SITE result. When the result slot is exactly that shape, every
         // tv in it already belongs to the caller's frame; substituting it through the callee owner would apply the
         // construction twice (`Iterator<Entry<K,V>>.next()` -> `Entry<Entry<K,V>,V>`). A callee-relative result is
         // distinguishable at the slot boundary without inventing another tv scope: it differs from the exact stamp

@@ -1,10 +1,10 @@
-# Consuming a DotKt assembly AS KOTLIN — metadata attributes
+# Consuming a Kolt assembly AS KOTLIN — metadata attributes
 
 Status: current implementation record. Source restoration is exercised by `tests/roundtrip/`.
 
 ## Goal
 
-A DotKt-compiled assembly is a normal .NET assembly, so it can be consumed from C# (reverse interop, R-1).
+A Kolt-compiled assembly is a normal .NET assembly, so it can be consumed from C# (reverse interop, R-1).
 But to consume it **as Kotlin** — another `.ktproj` using it with Kotlin syntax — the Kotlin-language facts that
 have **no native .NET representation** must travel with the assembly and be restored on the consumer's FIR. This is
 the foundation for shipping compiled Kotlin libraries (kotlinx-coroutines, serialization, …) for the CLR and
@@ -48,7 +48,7 @@ Only Kotlin facts that plain .NET metadata cannot express or cannot express with
 | Kotlin `val` backed by a **`@ClrField` public field** | public field | yes if the field is CLI `initonly` or `literal`; no if it remains CLR-writable | `ReadOnly` flag on the writable field only (see [design-clr-property-model.md](design-clr-property-model.md)) |
 | reference-type nullability (`String?`) | .NET nullable reference metadata | yes for NRT-aware tools; must be emitted | `[Nullable]` / `[NullableContext]` |
 | a nullable GENERIC `T?` on an unconstrained `T` (`fun <T> f(x: T?): T?`, `Holder<T?>`, `Array<T?>`, `(T) -> T?`) | `System.Object` at that position — the one CLR slot that carries a real null for a value AND a reference instantiation (#86) | no; `object` names neither `T` nor the `?` | erased type role in `[KotlinSlotMetadata]` **plus** the slot's own `[Nullable(2)]` byte |
-| imported CLR event endpoint (`ClrEvent<T>`) | real CLR event metadata + add/remove accessors | yes for the event itself; Kotlin endpoint syntax must be synthesized | plain CLR event metadata, no DotKt attribute by default |
+| imported CLR event endpoint (`ClrEvent<T>`) | real CLR event metadata + add/remove accessors | yes for the event itself; Kotlin endpoint syntax must be synthesized | plain CLR event metadata, no Kolt attribute by default |
 | `final`/`open`/`abstract` (modality) | non-virtual / virtual / abstract | **yes** — rides .NET virtual-ness | (none) |
 | visibility | public/assembly/family, potentially widened for the inline ABI | recoverable when native access gives the same Kotlin visibility; CLR top-level NotPublic alone is ambiguous | TypeMetadata key 2 for an ambiguous or widened type; a visibility delta in `[KotlinMemberMetadata]` for a differing method, accessor or field |
 | generics, including `reified` | real CLR generic method `<T>`; demanded classifier/nullability-sensitive operations add hidden type witnesses | runtime type: yes; Kotlin nullability/classifier/reified indices: no | `[KotlinDeclarationIdentity]` separately carries semantic `reified` indices and physical witness indices |
@@ -115,9 +115,9 @@ metadata. Pre-plugin callables use this same representation for their declaratio
 annotation sites; the signature record retains type-use annotations, not a separate
 copy of declaration annotations. `SOURCE`-retained applications belong in neither representation.
 
-The attributes are **compiler-EMBEDDED per-assembly** as internal `DotKt.Runtime.CompilerServices.*` types (like csc's
-own `NullableAttribute`/`IsReadOnlyAttribute`) — there is **no referenced `DotKt.Runtime` DLL** (that runtime is
-ELIMINATED; the real CLR stdlib superseded it). They are metadata-only, never executed. The shipping runtime implementation is `DotKt.Stdlib.dll`.
+The attributes are **compiler-EMBEDDED per-assembly** as internal `Kolt.Runtime.CompilerServices.*` types (like csc's
+own `NullableAttribute`/`IsReadOnlyAttribute`) — there is **no referenced `Kolt.Runtime` DLL** (that runtime is
+ELIMINATED; the real CLR stdlib superseded it). They are metadata-only, never executed. The shipping runtime implementation is `Kolt.Stdlib.dll`.
 
 `KotlinMemberMetadata` combines source-only flags, visibility deltas, source method links,
 source generic bounds, logical suspend results, and property and extension edges on their owning
@@ -149,10 +149,10 @@ physical-only so it adds no Kotlin supertype or abstract member to a downstream 
 ### Provenance
 
 Full-name equality is not enough to identify these internal carriers: an ordinary C# assembly can declare a
-lookalike. DotKt identifies an assembly by its BCL `[assembly: AssemblyMetadata("DotKt.Compiler", "metadata-v1")]`.
+lookalike. Kolt identifies an assembly by its BCL `[assembly: AssemblyMetadata("Kolt.Compiler", "metadata-v1")]`.
 Each embedded carrier definition also has `[CompilerGenerated]`, and readers check that local definition before
 using an application as Kotlin metadata. The presence of a file facade or its marker type does not identify an
-assembly. An unmarked `DotKt.Runtime.CompilerServices.Kotlin*Attribute` is treated as an ordinary third-party attribute
+assembly. An unmarked `Kolt.Runtime.CompilerServices.Kotlin*Attribute` is treated as an ordinary third-party attribute
 and cannot enable Kotlin-only reverse mappings. Artifacts without the current provenance contract are outside the
 supported input set; there is no namespace-only compatibility fallback because it would recreate false-positive
 classification.
@@ -177,14 +177,14 @@ because another class in the same DLL needs that restoration.
 ## Pipeline
 
 ```text
-  kotc:     records Kotlin declaration identities, modifiers, types, receivers,
+  koltc:     records Kotlin declaration identities, modifiers, types, receivers,
             contexts, source visibility, inline/default bodies, and nullability in BIR
   bir2cir:  selects physical CLR declarations and signatures, constructs carrier attributes,
             and preserves source facts before representation changes
   ilemit:   emits the authored CIR declarations, attributes, provenance, and NRT metadata
   dll2klib: verifies provenance and restores declarations into a standard metadata-only KLIB;
             keeps exact physical linkage in compiler metadata
-  kotc:     loads the consumer KLIB through the ordinary Kotlin symbol provider
+  koltc:     loads the consumer KLIB through the ordinary Kotlin symbol provider
   bir2cir:  binds consumer calls to the recorded declaration identity; Kotlin suspend calls
             use cold continuation entries and exported CLR callers use Task bridges
 ```
@@ -197,9 +197,9 @@ internal ABI; facts missing from an older artifact are not reconstructed from na
 
 ### Companion placement — one physical link and one source record
 
-`kotc` always emits one representation-neutral semantic companion declaration carrying
+`koltc` always emits one representation-neutral semantic companion declaration carrying
 `{owner:"p.Host",name:"Factory",visibility:"public"}`. Its identity is deliberately non-physical
-(`p.Host.<companion:Factory>`): `kotc` emits no CLR `INSTANCE` and does not choose a physical owner.
+(`p.Host.<companion:Factory>`): `koltc` emits no CLR `INSTANCE` and does not choose a physical owner.
 
 `bir2cir` consumes that logical declaration and creates one ordinary CLR carrier for it, spelled with a `$` the
 source cannot write, so this physical namespace cannot collide with source declarations. The carrier owns the
@@ -245,7 +245,7 @@ projection indexes or hiding are populated, so it cannot abort assembly conversi
 ### The erased slot type — which slots carry it, and why it needs the NRT byte too
 
 `bir2cir` erases a possibly-value `X?` to `object` in every reified ARGUMENT and an open `Nullable(Tv)` everywhere
-(carrier-argument erasure, `docs/dotkt-semantics.md` §9c-bis), and records the pre-erasure type node on the same
+(carrier-argument erasure, `docs/kolt-semantics.md` §9c-bis), and records the pre-erasure type node on the same
 slot in `[KotlinSlotMetadata]`. The position set is the full declaration surface, not a subset:
 
 | slot | carrier rides |
@@ -320,7 +320,7 @@ primary semantics are secondary.
 The identity payload is a typed MessagePack map with integer keys: 0 ID, 1 distinct source name,
 2 signature allocation, 3 primary-constructor flag, 4 semantic signature, 5 reified indices,
 6 nullable witness indices, 7 reflected witness indices, and 8 nullable frame. Only the ID is
-mandatory. An ID with the prefix `dotkt-declaration-v1:` and exactly 64 lowercase ASCII hex
+mandatory. An ID with the prefix `kolt-declaration-v1:` and exactly 64 lowercase ASCII hex
 digits is encoded as 32 binary bytes and restored verbatim at lookup. Other IDs retain their
 IR string representation. Source-callable records, inline bodies and KLIB annotations still
 refer to the same decoded ID. Native annotation site matching uses the original declaration
@@ -501,10 +501,10 @@ From the **consumer surface**, an imported inline body and a reified type parame
 | cross-module **reified** inline | ✅ real generic method; nullable-sensitive positions receive hidden witnesses that stay hidden from Kotlin source |
 | cross-module inline + lambda with **non-local return** | ✅ carried as raw BIR and spliced by bir2cir |
 
-**Where inlining happens.** DotKt does NOT run the standard JVM IR `FunctionInlining` lowering — its pipeline is the
-four layers `dll2klib` / `kotc` / `bir2cir` / `ilemit` (the frontend is
+**Where inlining happens.** Kolt does NOT run the standard JVM IR `FunctionInlining` lowering — its pipeline is the
+four layers `dll2klib` / `koltc` / `bir2cir` / `ilemit` (the frontend is
 `…Fir2Ir then ClrBackendPhase`, no JVM lowerings). **Inlining (the `[KotlinInline]` splice) is a `bir2cir` (BIR→CIR)
-responsibility.** kotc projects the call and caller-lambda body to a `callInline` BIR node; bir2cir resolves either
+responsibility.** koltc projects the call and caller-lambda body to a `callInline` BIR node; bir2cir resolves either
 the same-module raw stash or the referenced `[KotlinInline]` payload and performs the splice. Lambda-less inline funs
 are left as ordinary calls for the JIT. `inline` is decoration unless a lambda literal is passed; `reified` remains
 a Kotlin semantic declaration fact, independent of the structurally derived nullability-witness ABI.
@@ -538,6 +538,6 @@ inspect the physical signatures and metadata. Receiver restoration is covered by
 `tests/roundtrip/consumer/fixtures/MemberExtensionIndexerRoundtripTests.kt`. Ordinary function slots
 are covered by `tests/roundtrip/consumer/FunctionVarianceTests.kt`.
 
-The full behavioral contract and projection limits are in [dotkt-semantics.md](dotkt-semantics.md)
+The full behavioral contract and projection limits are in [kolt-semantics.md](kolt-semantics.md)
 §§6 and 10. [design-compiler-modes.md](design-compiler-modes.md) defines which artifacts retain
 metadata. GitHub Issues is the source of truth for remaining work.

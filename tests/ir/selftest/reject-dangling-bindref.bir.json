@@ -7,7 +7,7 @@
       "body": [
         {
           "k": "exprStmt",
-          "expr": { "k": "bindRef", "id": "dotkt$b0", "sty": { "t": "fqn", "name": "kotlin.Int" } }
+          "expr": { "k": "bindRef", "id": "kolt$b0", "sty": { "t": "fqn", "name": "kotlin.Int" } }
         }
       ]
     }

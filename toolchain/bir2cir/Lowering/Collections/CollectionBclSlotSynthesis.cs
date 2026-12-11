@@ -1,5 +1,5 @@
 using System;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // BCL-only collection-interface slots. A Kotlin `MutableCollection<E>` is `@ClrTypeAlias("System.Collections.Generic.
 // ICollection")` and `MutableList<E>` is `IList` — but `ICollection<T>`/`IList<T>` carry members Kotlin's collection

@@ -12,7 +12,7 @@ package kotlin.reflect
  * ${property.name}`, …) — `get()`/`set()`/`invoke()` are never called on it, which is why this stub does not
  * implement `KProperty0`/`KProperty1`.
  *
- * (b) As the **base class** of kotc's `propertyRef` lift for a genuine callable reference (`::prop`, `obj::p`,
+ * (b) As the **base class** of koltc's `propertyRef` lift for a genuine callable reference (`::prop`, `obj::p`,
  * `Type::p`). That lift is a `KProperty0`/`KMutableProperty0`/`KProperty1`/`KMutableProperty1` subclass which
  * adds the `get`/`set`/`invoke` slots and inherits `name` + `annotations` from here (it passes the property
  * name to this ctor), rather than hand-synthesizing them.

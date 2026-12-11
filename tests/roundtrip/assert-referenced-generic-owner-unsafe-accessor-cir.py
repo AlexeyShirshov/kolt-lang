@@ -39,14 +39,14 @@ for call in calls:
     concrete = {"t": "array", "elem": call["ownerType"]["args"][1]}
     assert any(node.get("k") == "cast" and node.get("type") == concrete and result_value(node["e"]) is call
                for node in objects(root))
-assert not any(owner.get("name", "").startswith("dotkt$unsafe$holder$") for owner in root["types"])
+assert not any(owner.get("name", "").startswith("kolt$unsafe$holder$") for owner in root["types"])
 
 def facts(declaration, name):
     if name == "representation":
         return [decoded_types[id(declaration)]] if id(declaration) in decoded_types else []
     return [metadata_attribute(attr, declaration)
             for attr in declaration.get("attrs", [])
-            if attr.get("attr", {}).get("name") == "DotKt.Runtime.CompilerServices." + name + "Attribute"]
+            if attr.get("attr", {}).get("name") == "Kolt.Runtime.CompilerServices." + name + "Attribute"]
 
 source_owner = "roundtrip.protectedgenericowner.ReferencedProtectedGenericOwnerBase"
 source = next(item for item in producer["types"] if item["name"] == source_owner)

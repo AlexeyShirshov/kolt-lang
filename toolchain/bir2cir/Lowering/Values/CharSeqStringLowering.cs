@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // A pure application's owning source pass selects String snapshots for its
 // CharSequence declarations. External signatures retain their declared view;
 // StringCharSequenceBridge materializes that boundary after member binding.
 static partial class CharSeqStringLowering
 {
-    const string CharSeq = "dotkt$CharSequence";
+    const string CharSeq = "kolt$CharSequence";
     static readonly TypeNode StringTn = new TypeNode.Fqn("kotlin.String");
     static readonly HashSet<string> StringTokens = new(StringComparer.Ordinal)
         { "kotlin.String", "System.String", "string" };

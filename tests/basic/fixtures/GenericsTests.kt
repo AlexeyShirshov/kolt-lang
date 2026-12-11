@@ -611,7 +611,7 @@ class GenericsTests {
         assertEquals("class", covariantClassArray()[0].value.toString())
         // String -> the synthetic CharSequence representation needs a separate runtime adapter when the value is
         // consumed. This case fixes the array boundary here: allocating the array itself must not assume CLR
-        // covariance that System.String/dotkt$CharSequence do not have.
+        // covariance that System.String/kolt$CharSequence do not have.
         assertEquals(1, charSequenceProducerArray().size)
         assertEquals(1, unsafeVarianceProducerArray().size)
         assertEquals("invariant", invariantProjectedValue(arrayOf(InvariantValue("invariant"))))

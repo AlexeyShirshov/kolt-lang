@@ -4,25 +4,25 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Cir;
+using Kolt.Cir;
 
 // Member resolution: fields/methods/ctors against TypeBuilders + reflected BCL, sig-key matching, type lookup.
 sealed partial class Emitter
 {
     // Local member descriptors can link only against actual emitted definitions.
-    TypeInfo EmittedMemberOwner(DotKt.Bir.TypeNode.Fqn owner) => owner switch
+    TypeInfo EmittedMemberOwner(Kolt.Bir.TypeNode.Fqn owner) => owner switch
     {
         { DeclarationAssembly: null } => _types.GetValueOrDefault(owner.Name),
         { Assembly: not null } => SelfScopedDefinition(owner),
         _ => null,
     };
 
-    FieldInfo LinkLocalField(DotKt.Bir.TypeNode owner, string name, int slot, bool? isStatic, out Type fieldType, string position)
+    FieldInfo LinkLocalField(Kolt.Bir.TypeNode owner, string name, int slot, bool? isStatic, out Type fieldType, string position)
     {
         if (!_localFieldDefinitions.TryGetValue(slot, out var selected))
             throw new InvalidOperationException(
                 $"ilemit: {position} refers to unknown local FieldDef slot {slot}");
-        if (owner is not DotKt.Bir.TypeNode.Fqn application
+        if (owner is not Kolt.Bir.TypeNode.Fqn application
             || !ReferenceEquals(EmittedMemberOwner(application), selected.Owner)
             || (application.Args?.Length ?? 0) != EffectiveTps(selected.Owner).Count)
             throw new InvalidOperationException(
@@ -197,7 +197,7 @@ sealed partial class Emitter
         t.IsGenericParameter && (t.DeclaringMethod != null || _emittedMethodTps.Contains(t));
 
     static bool DescriptorTypeParamsMatch(CirMethodImpl descriptor, CirMethod declaration,
-        DotKt.Bir.TypeNode[] ownerArgs = null)
+        Kolt.Bir.TypeNode[] ownerArgs = null)
     {
         if (!descriptor.TypeParams.IsPresent) return true;
         if (!declaration.TypeParams.IsPresent) return descriptor.TypeParams.HasValue && descriptor.TypeParams.Value.Length == 0;
@@ -224,13 +224,13 @@ sealed partial class Emitter
         return true;
     }
 
-    static IEnumerable<DotKt.Bir.TypeNode> TypeParameterConstraints(CirTypeParameter parameter) => parameter.Constraints.OrEmpty();
+    static IEnumerable<Kolt.Bir.TypeNode> TypeParameterConstraints(CirTypeParameter parameter) => parameter.Constraints.OrEmpty();
 
     static HashSet<string> TypeParameterSpecialConstraints(CirTypeParameter parameter)
         => parameter.SpecialConstraints.OrEmpty().ToHashSet(StringComparer.Ordinal);
 
 
-    MethodInfo ApplyTypeArgs(MethodInfo m, DotKt.Bir.TypeNode[] typeArguments, out Type retType, out Type[] paramTypes)
+    MethodInfo ApplyTypeArgs(MethodInfo m, Kolt.Bir.TypeNode[] typeArguments, out Type retType, out Type[] paramTypes)
     {
         // Defense: an unresolved call (FindMethod/FindStatic returned null — e.g. a bad owner the CIR should never carry)
         // must fail with a legible message naming the call, not a cryptic Dictionary ArgumentNullException(key) below.
@@ -338,8 +338,8 @@ sealed partial class Emitter
         DefinitionSigKey(name, DeclaredMethodArity(methodDef),
             methodDef.Params.Select(p => p.Type), methodDef.Ret);
 
-    MethodSigKey DefinitionSigKey(string name, int methodArity, IEnumerable<DotKt.Bir.TypeNode> sig,
-        DotKt.Bir.TypeNode returnType = null) =>
+    MethodSigKey DefinitionSigKey(string name, int methodArity, IEnumerable<Kolt.Bir.TypeNode> sig,
+        Kolt.Bir.TypeNode returnType = null) =>
         new(name, methodArity, string.Join("|", sig.Select(DefinitionSigCanon)),
             returnType == null ? null : DefinitionSigCanon(returnType));
 
@@ -347,28 +347,28 @@ sealed partial class Emitter
 
     static string PhysicalMethodName(CirMethod methodDef) => methodDef.Name;
 
-    static DotKt.Bir.TypeNode[] MethodTypeArguments(DotKt.Cir.OptionalField<DotKt.Bir.TypeNode[]> arguments)
+    static Kolt.Bir.TypeNode[] MethodTypeArguments(Kolt.Cir.OptionalField<Kolt.Bir.TypeNode[]> arguments)
         => arguments.IsPresent ? arguments.Value : [];
 
-    string DefinitionSigCanon(DotKt.Bir.TypeNode t) => DefinitionSigCanon(t, SignatureTypeDefinition);
+    string DefinitionSigCanon(Kolt.Bir.TypeNode t) => DefinitionSigCanon(t, SignatureTypeDefinition);
 
-    string DefinitionSigCanon(DotKt.Bir.TypeNode t, Func<DotKt.Bir.TypeNode.Fqn, Type> resolve)
+    string DefinitionSigCanon(Kolt.Bir.TypeNode t, Func<Kolt.Bir.TypeNode.Fqn, Type> resolve)
     {
-        string Canon(DotKt.Bir.TypeNode node) => node switch
+        string Canon(Kolt.Bir.TypeNode node) => node switch
         {
-            DotKt.Bir.TypeNode.Mod m => (m.Req ? "modreq:" : "modopt:") + Canon(m.M) + ":" + Canon(m.Of),
-            DotKt.Bir.TypeNode.Fqn f => NominalDefinitionSignature(resolve(f), f.Args, Canon),
-            DotKt.Bir.TypeNode.Tv tv => "gp:" + tv.Scope + ":" + tv.I,
-            DotKt.Bir.TypeNode.Fn => throw new InvalidOperationException("CIR delegate slot is not nominal"),
-            DotKt.Bir.TypeNode.FnPtr pointer => FunctionPointerKey(pointer, Canon),
-            DotKt.Bir.TypeNode.Ptr pointer => "ptr:" + Canon(pointer.Of),
-            DotKt.Bir.TypeNode.Nullable n => (n.Of is DotKt.Bir.TypeNode.Fqn named ? IsValueType(resolve(named)) : IsSignatureValueType(n.Of))
+            Kolt.Bir.TypeNode.Mod m => (m.Req ? "modreq:" : "modopt:") + Canon(m.M) + ":" + Canon(m.Of),
+            Kolt.Bir.TypeNode.Fqn f => NominalDefinitionSignature(resolve(f), f.Args, Canon),
+            Kolt.Bir.TypeNode.Tv tv => "gp:" + tv.Scope + ":" + tv.I,
+            Kolt.Bir.TypeNode.Fn => throw new InvalidOperationException("CIR delegate slot is not nominal"),
+            Kolt.Bir.TypeNode.FnPtr pointer => FunctionPointerKey(pointer, Canon),
+            Kolt.Bir.TypeNode.Ptr pointer => "ptr:" + Canon(pointer.Of),
+            Kolt.Bir.TypeNode.Nullable n => (n.Of is Kolt.Bir.TypeNode.Fqn named ? IsValueType(resolve(named)) : IsSignatureValueType(n.Of))
                 ? NominalDefinitionSignature(Bcl("System.Nullable`1"), [n.Of], Canon)
                 : Canon(n.Of),
-            DotKt.Bir.TypeNode.Oblivious o => Canon(o.Of),
-            DotKt.Bir.TypeNode.Array a => "array:" + a.Rank + ":" + a.SzArray + ":"
+            Kolt.Bir.TypeNode.Oblivious o => Canon(o.Of),
+            Kolt.Bir.TypeNode.Array a => "array:" + a.Rank + ":" + a.SzArray + ":"
                 + string.Join(",", a.Sizes ?? []) + ":" + string.Join(",", a.LowerBounds ?? []) + ":" + Canon(a.Elem),
-            DotKt.Bir.TypeNode.ByRef b => "byref:" + Canon(b.Of),
+            Kolt.Bir.TypeNode.ByRef b => "byref:" + Canon(b.Of),
             _ => "object",
         };
         return Canon(t);
@@ -377,11 +377,11 @@ sealed partial class Emitter
     // Resolve only the nominal leaves, by the same TypeDef mapping used to
     // emit the signature. Open variables belong to the encoded frame, not a
     // Reflection.Emit builder; no overload lookup is performed here.
-    Type SignatureTypeDefinition(DotKt.Bir.TypeNode.Fqn type) =>
+    Type SignatureTypeDefinition(Kolt.Bir.TypeNode.Fqn type) =>
         type.Assembly != null || type.Args == null ? MapType(type with { Args = null })
             : GenericDefinition(type.Name, type.Args.Length);
 
-    static string NominalDefinitionSignature(Type definition, DotKt.Bir.TypeNode[] arguments, Func<DotKt.Bir.TypeNode, string> encode)
+    static string NominalDefinitionSignature(Type definition, Kolt.Bir.TypeNode[] arguments, Func<Kolt.Bir.TypeNode, string> encode)
     {
         static string Part(string value) => $"{value.Length}:{value}";
         var identity = "def:" + Part(definition.Assembly.FullName) + Part(definition.FullName);
@@ -390,34 +390,34 @@ sealed partial class Emitter
     }
 
 
-    static string FunctionPointerKey(DotKt.Bir.TypeNode.FnPtr signature, Func<DotKt.Bir.TypeNode, string> encode) =>
+    static string FunctionPointerKey(Kolt.Bir.TypeNode.FnPtr signature, Func<Kolt.Bir.TypeNode, string> encode) =>
         "fnPtr:" + signature.CallingConvention + ":" + signature.GenericArity + ":" + signature.RequiredParams
         + "[" + string.Join(";", signature.Params.Select(encode)) + "]->" + encode(signature.Ret);
 
     // Signature indexing precedes creation of the MethodDef's generic-parameter builders. A constructed
     // type's value/reference classification belongs to its TypeDef, independent of its arguments. Resolve
     // that definition without trying to instantiate method variables in a frame that does not exist yet.
-    bool IsSignatureValueType(DotKt.Bir.TypeNode type) => type is DotKt.Bir.TypeNode.Fqn f
+    bool IsSignatureValueType(Kolt.Bir.TypeNode type) => type is Kolt.Bir.TypeNode.Fqn f
         ? IsValueType(SignatureTypeDefinition(f))
         : IsValueType(MapType(type));
 
     // Substitute a type-scope type variable `Tv{type,i}` -> `args[i]` (the interface's instantiation), recursively.
     // Used to re-anchor an interface method's declared type (which names the INTERFACE's own params) to the
     // implementer's concrete args. A method-scope tv / an out-of-range index is left as-is.
-    static DotKt.Bir.TypeNode SubstTv(DotKt.Bir.TypeNode t, DotKt.Bir.TypeNode[] args) => t switch
+    static Kolt.Bir.TypeNode SubstTv(Kolt.Bir.TypeNode t, Kolt.Bir.TypeNode[] args) => t switch
     {
-        DotKt.Bir.TypeNode.Mod m => new DotKt.Bir.TypeNode.Mod(m.Req, SubstTv(m.M, args), SubstTv(m.Of, args)),
-        DotKt.Bir.TypeNode.Tv { Scope: "type" } tv when args != null && tv.I >= 0 && tv.I < args.Length => args[tv.I],
-        DotKt.Bir.TypeNode.Fqn { Args: { } fa } f => f with { Args = fa.Select(a => SubstTv(a, args)).ToArray() },
-        DotKt.Bir.TypeNode.Nullable n => new DotKt.Bir.TypeNode.Nullable(SubstTv(n.Of, args)),
-        DotKt.Bir.TypeNode.Oblivious o => o with { Of = SubstTv(o.Of, args) },
-        DotKt.Bir.TypeNode.Array a => new DotKt.Bir.TypeNode.Array(SubstTv(a.Elem, args), a.Rank, a.SzArray),
-        DotKt.Bir.TypeNode.ByRef b => new DotKt.Bir.TypeNode.ByRef(SubstTv(b.Of, args)),
-        DotKt.Bir.TypeNode.Ptr pointer => new DotKt.Bir.TypeNode.Ptr(SubstTv(pointer.Of, args)),
-        DotKt.Bir.TypeNode.FnPtr pointer => pointer with {
+        Kolt.Bir.TypeNode.Mod m => new Kolt.Bir.TypeNode.Mod(m.Req, SubstTv(m.M, args), SubstTv(m.Of, args)),
+        Kolt.Bir.TypeNode.Tv { Scope: "type" } tv when args != null && tv.I >= 0 && tv.I < args.Length => args[tv.I],
+        Kolt.Bir.TypeNode.Fqn { Args: { } fa } f => f with { Args = fa.Select(a => SubstTv(a, args)).ToArray() },
+        Kolt.Bir.TypeNode.Nullable n => new Kolt.Bir.TypeNode.Nullable(SubstTv(n.Of, args)),
+        Kolt.Bir.TypeNode.Oblivious o => o with { Of = SubstTv(o.Of, args) },
+        Kolt.Bir.TypeNode.Array a => new Kolt.Bir.TypeNode.Array(SubstTv(a.Elem, args), a.Rank, a.SzArray),
+        Kolt.Bir.TypeNode.ByRef b => new Kolt.Bir.TypeNode.ByRef(SubstTv(b.Of, args)),
+        Kolt.Bir.TypeNode.Ptr pointer => new Kolt.Bir.TypeNode.Ptr(SubstTv(pointer.Of, args)),
+        Kolt.Bir.TypeNode.FnPtr pointer => pointer with {
             Ret = SubstTv(pointer.Ret, args), Params = pointer.Params.Select(p => SubstTv(p, args)).ToArray(),
         },
-        DotKt.Bir.TypeNode.Fn fn => fn with {
+        Kolt.Bir.TypeNode.Fn fn => fn with {
             Ret = SubstTv(fn.Ret, args), Params = fn.Params.Select(p => SubstTv(p, args)).ToArray(),
             Recv = fn.Recv == null ? null : SubstTv(fn.Recv, args),
             Ctx = fn.Ctx?.Select(type => SubstTv(type, args)).ToArray(),
@@ -456,19 +456,19 @@ sealed partial class Emitter
     // A shared compiler-synthetic type that, once verified cross-assembly, is emitted ONCE (public) in the rt stdlib
     // dll and REFERENCED by app assemblies instead of re-synthesized per-assembly (canonicalization), so a value
     // crossing the app<->rt boundary keeps ONE CLR identity. CharSequence first; extend as each synthetic is verified.
-    // (`dotkt$KProperty`/`dotkt$KPropertyImpl` — formerly listed here — are RETIRED, #70: `kotlin.reflect.KProperty*`
+    // (`kolt$KProperty`/`kolt$KPropertyImpl` — formerly listed here — are RETIRED, #70: `kotlin.reflect.KProperty*`
     // is now a REAL rt-stdlib interface and `kotlin.reflect.ClrPropertyStub` a REAL rt-stdlib class, both referenced
     // — not re-synthesized per-assembly — so no canonicalization is needed for either.)
     // #68: stamp the STANDARD [System.Runtime.CompilerServices.CompilerGenerated] on a compiler-generated type — the
     // generated signal read from the `generated:true` BIR flag (and applied to ilemit's OWN synthetics too), so dll2klib
-    // skips generated types by attribute rather than by `dotkt$` name-sniffing.
+    // skips generated types by attribute rather than by `kolt$` name-sniffing.
     internal void StampCompilerGenerated(TypeBuilder tb) =>
         SetAttribute(tb.SetCustomAttribute,
             // member-lookup-residual: metadata the output format obliges: an attribute the emitter stamps to DESCRIBE the assembly, not a call any program makes
             Bcl("System.Runtime.CompilerServices.CompilerGeneratedAttribute").GetConstructor(Type.EmptyTypes), Array.Empty<Type>());
 
     // #68: same stamp for an ilemit-authored generated METHOD (the covar/dim* variance-bridge synthetics, the reverse-
-    // enumerator adapter's own methods) — one consistent `dotkt$` + [CompilerGenerated] marking for every synthetic member.
+    // enumerator adapter's own methods) — one consistent `kolt$` + [CompilerGenerated] marking for every synthetic member.
     internal void StampCompilerGenerated(MethodBuilder mb) =>
         SetAttribute(mb.SetCustomAttribute,
             // member-lookup-residual: metadata the output format obliges: an attribute the emitter stamps to DESCRIBE the assembly, not a call any program makes
@@ -501,7 +501,7 @@ sealed partial class Emitter
     /// The DEFINITION is a lookup — the reference names it. The instantiation is not part of which declaration is
     /// meant (ECMA II.9.8 puts it on the method spec), so it is applied here, to whatever the reference named.
     /// </remarks>
-    MethodInfo ResolveGenericMethod(Type type, string name, Type[] typeArgs, DotKt.Bir.MemberRefNode reference, bool instance = false)
+    MethodInfo ResolveGenericMethod(Type type, string name, Type[] typeArgs, Kolt.Bir.MemberRefNode reference, bool instance = false)
     {
         if (PrimaryFromRef(reference) is MethodInfo definition) return ConstructedMethod(definition, typeArgs);
         throw new InvalidOperationException(

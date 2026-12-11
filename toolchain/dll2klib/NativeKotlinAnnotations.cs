@@ -2,8 +2,8 @@ using System.Collections.Concurrent;
 using System.Reflection.Metadata;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
 
 internal sealed partial class AssemblyScanner
 {

@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // STATIC-TYPE CONSUMPTION (#59/#122): the remaining DOM paths read an operand's Kotlin static type here.
 // The frontend already resolved every expression's type in FIR, so bir2cir CONSUMES that fact rather than re-deriving
-// it (the no-re-resolution-downstream invariant): kotc STAMPS the instantiated `node.type` as a `sty` slot on every
+// it (the no-re-resolution-downstream invariant): koltc STAMPS the instantiated `node.type` as a `sty` slot on every
 // value node at its expr() chokepoint, and bir2cir's lowering carries it (MemberCallSubstitution / NetInteropBinding /
 // EnumMemberBinding / AnySlotRebind copy `sty` onto the nodes they synthesize, alongside `ret`). Surface reads that
 // stamp directly — it no longer re-does overload return-type resolution against the ref.dll (the deleted
@@ -19,7 +19,7 @@ using DotKt.Bir;
 // resolves to its refined type with no local re-inference. A bir2cir-SYNTHESIZED node that carries no stamp resolves
 // through its own structural type slot (a lowered `binOp`/`unaryOp`, a `valueBlock` result, a `newArray` elem) or —
 // for a synthesized/spliced `local` read — the lexical `BirScope`, which records declared var/param `type` slots (a
-// carried frontend fact, NOT a ref.dll re-resolution). Every kotc-emitted `local`/call/field read carries `sty`, so
+// carried frontend fact, NOT a ref.dll re-resolution). Every koltc-emitted `local`/call/field read carries `sty`, so
 // BirScope only ever answers for a bir2cir-introduced temp the passes track via its own `var` decl.
 
 // A local/param type environment for a method body: name -> declared TypeNode. Built by extending a parent scope with a
@@ -77,7 +77,7 @@ sealed class BirScope
 
 static class StaticType
 {
-    // The operand expression's OWN static type. A value node reads the FRONTEND-STAMPED `sty` (kotc's instantiated
+    // The operand expression's OWN static type. A value node reads the FRONTEND-STAMPED `sty` (koltc's instantiated
     // node.type, carried through lowering); a bir2cir-synthesized node reads its own structural type slot. null when
     // the node carries no recoverable static type. Callers conservatively treat that as "not a recognized bare
     // primitive"/"not a recognized collection" rather than inferring a type from physical layout.

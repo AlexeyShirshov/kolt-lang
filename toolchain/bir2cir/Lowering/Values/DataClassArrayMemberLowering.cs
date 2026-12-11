@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Resolve the compiler's array content operations before source types are erased and before helper demand
 // analysis. In particular, Array<UInt> and IntArray can share CLR array identity without sharing content policy.

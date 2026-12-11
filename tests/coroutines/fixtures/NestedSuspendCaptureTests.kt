@@ -3,14 +3,14 @@
 // All top-level declarations use the descriptive `nestedCapture`/`NestedCapture` stem so their simple names are
 // UNIQUE across this assembly (bir2cir's cold-core suspend lowering keys top-level suspend funs by simple name; note
 // this case's `nestedCaptureSuspend` must not clash with il-inlmatsetcap's `materializedCaptureSuspend`). Driven by the shared
-// `dotkt.support.blockOn` harness; the former `main` + golden -> one @TestAttribute method (values 1:1).
+// `kolt.support.blockOn` harness; the former `main` + golden -> one @TestAttribute method (values 1:1).
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.resume
 import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlin.coroutines.intrinsics.COROUTINE_SUSPENDED
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 suspend inline fun <T> nestedCaptureSuspend(crossinline block: (Continuation<T>) -> Unit): T =
     suspendCoroutineUninterceptedOrReturn { uCont -> block(uCont); COROUTINE_SUSPENDED }

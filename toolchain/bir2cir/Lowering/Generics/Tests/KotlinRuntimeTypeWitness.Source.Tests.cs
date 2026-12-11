@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class KotlinRuntimeTypeWitness
 {
@@ -19,7 +19,7 @@ static partial class KotlinRuntimeTypeWitness
             KotlinRuntimeTypeWitness = Classifier(), KotlinClassifierPredicate = Predicate() };
         var body = new IBirStatement[] { new BirReturn { Value = cast }, new BirExpressionStatement { Expr = safe } };
         var method = new BirFunctionDeclaration { Name = "probe", Params = new[] {
-            new BirParameter { Name = "dotkt$runtimeClassifier$value$0", Type = NullableAny } }, Body = body };
+            new BirParameter { Name = "kolt$runtimeClassifier$value$0", Type = NullableAny } }, Body = body };
         var methods = new[] { method };
         var root = new BirFileDeclaration { Methods = methods };
         LowerOperations(root, refs);
@@ -29,8 +29,8 @@ static partial class KotlinRuntimeTypeWitness
         var nestedVariable = (BirVariable)nested.Stmts.Value[0];
         var safeBlock = (BirValueBlock)((BirExpressionStatement)body[1]).Expr.Value;
         Check(ReferenceEquals(root.Methods.Value, methods) && ReferenceEquals(method.Body.Value, body)
-            && nestedVariable.Name.Value == "dotkt$runtimeClassifier$value$1" && first.Name.Value == "dotkt$runtimeClassifier$value$2"
-            && ((BirVariable)safeBlock.Stmts.Value[0]).Name.Value == "dotkt$runtimeClassifier$value$3"
+            && nestedVariable.Name.Value == "kolt$runtimeClassifier$value$1" && first.Name.Value == "kolt$runtimeClassifier$value$2"
+            && ((BirVariable)safeBlock.Stmts.Value[0]).Name.Value == "kolt$runtimeClassifier$value$3"
             && outer.Stmts.Value[1] is BirIf && outer.Result.Value is BirCast { KotlinRuntimeTypeWitness.IsPresent: false }
             && safeBlock.Result.Value is BirConditional { Type.Value: TypeNode.Fqn { Name: "object" } },
             "postorder lowering must preserve declarations, avoid names and keep checked/safe result shapes");

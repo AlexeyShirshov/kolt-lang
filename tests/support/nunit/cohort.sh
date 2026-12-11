@@ -13,8 +13,8 @@ nunit_prepare_cohort() {
 	# Keep SDK resolution and restore on the same private cache even when the caller exports another NuGet root.
 	export NUGET_PACKAGES="$cache"
 	if [[ -d "$cache" ]]; then
-		if ! find "$cache" -mindepth 1 -maxdepth 1 -type d -iname 'dotkt.*' -exec rm -rf -- {} +; then
-			echo 'NUnit cohort: could not clear the previous DotKt package cohort' >&2
+		if ! find "$cache" -mindepth 1 -maxdepth 1 -type d -iname 'kolt.*' -exec rm -rf -- {} +; then
+			echo 'NUnit cohort: could not clear the previous Kolt package cohort' >&2
 			return 1
 		fi
 	fi
@@ -47,7 +47,7 @@ nunit_build_project() {
 	name="${project//\//-}"
 	dotnet build "$root/$project" -c "$configuration" --no-restore -m:1 -v:normal --nologo \
 		-p:CustomAfterMicrosoftCommonTargets="$root/tests/support/nunit/record-ir.targets" \
-		-p:DotKtTestIrManifest="$root/build/nunit-ir-corpus.pending" \
+		-p:KoltTestIrManifest="$root/build/nunit-ir-corpus.pending" \
 		> "$root/build/nunit-$name.build.log" 2>&1
 }
 

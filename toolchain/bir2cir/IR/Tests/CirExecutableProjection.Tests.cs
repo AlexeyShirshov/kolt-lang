@@ -3,9 +3,9 @@ using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CirDeclarationProjection
 {
@@ -164,7 +164,7 @@ static partial class CirDeclarationProjection
         {
             var selected = add ? declaredEvent.GetAddMethod() : declaredEvent.GetRemoveMethod();
             var accessor = selected.Name;
-            var key = DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(eventPe.GetMetadataReader(),
+            var key = Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(eventPe.GetMetadataReader(),
                 MetadataTokens.MethodDefinitionHandle(selected.MetadataToken & 0xffffff));
             var receiver = new BirLocal { Name = "receiver" };
             var handler = new BirLocal { Name = "handler" };
@@ -202,7 +202,7 @@ static partial class CirDeclarationProjection
         var vector = typeof(System.Numerics.Vector3);
         var component = vector.GetField(nameof(System.Numerics.Vector3.X))!;
         using var vectorPe = new PEReader(System.IO.File.OpenRead(vector.Assembly.Location));
-        var componentKey = DotKt.Toolchain.RawSignatureTypeProvider<object>.FieldKey(vectorPe.GetMetadataReader(),
+        var componentKey = Kolt.Toolchain.RawSignatureTypeProvider<object>.FieldKey(vectorPe.GetMetadataReader(),
             (FieldDefinitionHandle)MetadataTokens.Handle(component.MetadataToken));
         foreach (var result in new[] { "System.Text.StringBuilder", "System.Single" })
         {

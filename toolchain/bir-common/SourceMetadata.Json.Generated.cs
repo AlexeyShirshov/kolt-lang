@@ -2,7 +2,7 @@
 // Source: docs/kotlin-typealias.schema.json; run scripts/generate-ir-model.py.
 #nullable enable
 using System.Text.Json;
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public static class SourceMetadataJson
 {

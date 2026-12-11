@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // PRIMITIVE OPERATOR LOWERING (#52 Phase 5): recognize faithful primitive value-type operator calls and realize the
 // canonical CIR `binOp`/`unaryOp` nodes that ilemit emits one-to-one. Also recognizes `kotlin.String.plus` (the last
-// operator-recognition residual) and realizes the CIR `concat` node for the string-`+` member call. kotc emits
+// operator-recognition residual) and realizes the CIR `concat` node for the string-`+` member call. koltc emits
 // the FAITHFUL member call (`callInstance kotlin.Int.plus`, `kotlin.Char.unaryMinus`, `kotlin.Int.inc`,
 // `kotlin.String.plus`); its recv/args are already value-shaped by
-// kotc (recvExpr/argExpr — nullable-unwrap + boxed-Any cast). The primitive-op GATE and the IL-op selection are
+// koltc (recvExpr/argExpr — nullable-unwrap + boxed-Any cast). The primitive-op GATE and the IL-op selection are
 // the Kotlin<->CLR relation, so they live HERE now, keyed off the pure-Kotlin owner FQN.
 //
 // Runs UNCONDITIONALLY (reference AND app builds) on owning source BIR at representation entry, then again on
@@ -40,13 +40,13 @@ static partial class PrimitiveOperatorLowering
         ["unaryMinus"] = "-", ["unaryPlus"] = "+", ["not"] = "!", ["inv"] = "~",
     };
     // Comparison intrinsic name -> IL comparison symbol. These are `kotlin.internal.ir` COMPILER INTRINSICS
-    // (top-level, no ref.dll symbol); kotc emits them faithfully as a `callStatic owner=kotlin.internal.ir`
+    // (top-level, no ref.dll symbol); koltc emits them faithfully as a `callStatic owner=kotlin.internal.ir`
     // (the owner marker makes the match collision-safe vs a user top-level `less`).
     static readonly Dictionary<string, string> CompareOp = new(StringComparer.Ordinal)
     {
         ["less"] = "<", ["lessOrEqual"] = "<=", ["greater"] = ">", ["greaterOrEqual"] = ">=",
     };
-    // The IR-intrinsic marker owner kotc stamps on the comparison/equality intrinsic calls.
+    // The IR-intrinsic marker owner koltc stamps on the comparison/equality intrinsic calls.
     const string IntrinsicOwner = "kotlin.internal.ir";
     // The value primitives whose Kotlin type has a VALUE `<`/`>`/`<=`/`>=` compare (the signed integrals + Double/Float
     // + bool/char, NOT the unsigned inline classes). TypedCompareOperand reads this to detect a value-nullable operand

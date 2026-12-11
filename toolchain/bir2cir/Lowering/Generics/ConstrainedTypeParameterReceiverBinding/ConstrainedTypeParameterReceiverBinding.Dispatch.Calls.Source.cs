@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ConstrainedTypeParameterReceiverBinding
 {
@@ -53,7 +53,7 @@ static partial class ConstrainedTypeParameterReceiverBinding
                     CalleeRet = call.CalleeRet, CalleeParams = call.CalleeParams,
                     SuspendCall = call.SuspendCall, DeclarationReferencedIntrinsic = call.DeclarationReferencedIntrinsic,
                     NullablePendingWitnesses = call.NullablePendingWitnesses, NullableWitnessCount = call.NullableWitnessCount,
-                    DotktDeclarationIdentityBound = call.DotktDeclarationIdentityBound,
+                    KoltDeclarationIdentityBound = call.KoltDeclarationIdentityBound,
                     FunctionCallSignature = call.FunctionCallSignature,
                     ResolvedMemberParams = call.ResolvedMemberParams, ResolvedMemberReturn = call.ResolvedMemberReturn,
                     _capturedGenericArgument = call._capturedGenericArgument, _capturedGenericResult = call._capturedGenericResult,
@@ -135,7 +135,7 @@ static partial class ConstrainedTypeParameterReceiverBinding
             ArgTypes = call.ArgTypes, CalleeRet = call.CalleeRet, CalleeParams = call.CalleeParams,
             SuspendCall = call.SuspendCall, DeclarationReferencedIntrinsic = call.DeclarationReferencedIntrinsic,
             NullablePendingWitnesses = call.NullablePendingWitnesses, NullableWitnessCount = call.NullableWitnessCount,
-            DotktDeclarationIdentityBound = call.DotktDeclarationIdentityBound,
+            KoltDeclarationIdentityBound = call.KoltDeclarationIdentityBound,
             FunctionCallSignature = call.FunctionCallSignature,
             ResolvedMemberParams = call.ResolvedMemberParams, ResolvedMemberReturn = call.ResolvedMemberReturn,
             _capturedGenericArgument = call._capturedGenericArgument, _capturedGenericResult = call._capturedGenericResult,

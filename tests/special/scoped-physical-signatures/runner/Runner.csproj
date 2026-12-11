@@ -7,6 +7,6 @@
     <Reference Include="ScopeLeft" HintPath="$(ScopeProbeDirectory)/ScopeLeft.dll" Aliases="Left" />
     <Reference Include="ScopeRight" HintPath="$(ScopeProbeDirectory)/ScopeRight.dll" Aliases="Right" />
     <Reference Include="ScopeProbe" HintPath="$(ScopeProbeDirectory)/ScopeProbe.dll" />
-    <Reference Include="DotKt.Stdlib" HintPath="$(ScopeProbeDirectory)/DotKt.Stdlib.dll" />
+    <Reference Include="Kolt.Stdlib" HintPath="$(ScopeProbeDirectory)/Kolt.Stdlib.dll" />
   </ItemGroup>
 </Project>

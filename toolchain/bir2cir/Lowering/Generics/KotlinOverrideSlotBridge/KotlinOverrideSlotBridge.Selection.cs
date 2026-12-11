@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 using Def = SupertypeGraph.Def;
 
 static partial class KotlinOverrideSlotBridge
@@ -350,7 +350,7 @@ static partial class KotlinOverrideSlotBridge
                 // Resolve the declaration before two distinct Kotlin applications can become
                 // the same carrier. A fake override on an intermediate type is not a MethodDef.
                 if (phase == Phase.DeclarationMoves && !supIsInterface && o.Row != null
-                    && (owner.Assembly != null || !refs.HasDotKtOwner(owner.Name))
+                    && (owner.Assembly != null || !refs.HasKoltOwner(owner.Name))
                     && !o.Row.ProjectedNativeBase.Selected && (accessorKind != null || FBoundStarProjectionErasure.ContainsExistentialProjection(owner))
                     && refs.ResolveNetType(owner) is { IsInterface: false } open)
                     o.Row.ProjectedNativeBase = (true, accessorKind == null
@@ -414,7 +414,7 @@ static partial class KotlinOverrideSlotBridge
                 // base can close the same MethodDef at different representations.
                 // Select the overload in the former frame, emit its slot in the latter.
                 var lookupArgs = phase == Phase.PhysicalBridges && !supIsInterface && (accessorKind == null || nativeSelection.Method != null)
-                    && !refs.HasDotKtOwner(spec.Name) && SupertypeGraph.SameDeclaration(spec, owner, refs.PhysicalTypeNames)
+                    && !refs.HasKoltOwner(spec.Name) && SupertypeGraph.SameDeclaration(spec, owner, refs.PhysicalTypeNames)
                     ? owner.Args ?? Array.Empty<TypeNode>() : selectedSlotArgs;
                 // A referenced interface can redeclare a Kotlin property while its flattened override facts also name
                 // an inherited semantic declaration whose CLR slot has a different identity. Resolve each property
@@ -425,7 +425,7 @@ static partial class KotlinOverrideSlotBridge
                 var selectedArgs = selectedSpec.Args ?? Array.Empty<TypeNode>();
                 var physicalSelectedSpec = accessorKind != null && inheritedDeclarer == null
                     ? (TypeNode.Fqn)sourceMapping.Slot(selectedSpec) : selectedSpec;
-                var nativeOwner = accessorKind != null && (selectedSpec.Assembly != null || !refs.HasDotKtOwner(selectedSpec.Name))
+                var nativeOwner = accessorKind != null && (selectedSpec.Assembly != null || !refs.HasKoltOwner(selectedSpec.Name))
                     ? refs.ResolveNetType(selectedSpec) : null;
                 var scopedNativeProperty = accessorKind != null && selectedSpec.Assembly != null;
                 // The closure also contains fake overrides. They do not own
@@ -442,7 +442,7 @@ static partial class KotlinOverrideSlotBridge
                 // A class has one base chain. Bind its property only at the reached
                 // declarer: the edge already carries the exact CLR storage arguments.
                 else if (phase == Phase.PhysicalBridges && accessorKind != null
-                    && refs.HasDotKtOwner(selectedSpec.Name) && !refs.IsInterfaceType(physicalSelectedSpec))
+                    && refs.HasKoltOwner(selectedSpec.Name) && !refs.IsInterfaceType(physicalSelectedSpec))
                 {
                     if (supIsInterface || !SupertypeGraph.SameDeclaration(spec, physicalSelectedSpec, refs.PhysicalTypeNames)) continue;
                     physicalSelectedSpec = spec;
@@ -515,7 +515,7 @@ static partial class KotlinOverrideSlotBridge
                 System.Reflection.MethodInfo referencedMethod = null;
                 var hasSelectedBody = false;
                 if (!supIsInterface && accessorKind == null && physicalProjection == null && nativeKeySlot == null
-                    && refs.HasDotKtOwner(spec.Name)
+                    && refs.HasKoltOwner(spec.Name)
                     && !refs.TrySelectedOverrideDeclarationByShape(spec, member, null,
                         semanticSelection
                             ? impl.Frame?.SourceArity ?? methodArity
@@ -754,7 +754,7 @@ static partial class KotlinOverrideSlotBridge
                         descriptorMember = clrName;
                     else if (selectedSourceId == null && owner.DeclarationAssembly == null
                         && physicalProjection == null && descriptorMember == member
-                        && refs.HasDotKtOwner(spec.Name)
+                        && refs.HasKoltOwner(spec.Name)
                         && !refs.TryResolveClrOwner(spec.Name, out _, out _))
                     {
                         // Metadata-only stdlib declarations retain Kotlin names,
@@ -782,17 +782,17 @@ static partial class KotlinOverrideSlotBridge
                         && loweredOwner.Name != selectedDescriptorOwner.Name)
                         loweredOwner = refs.BindAliasTarget(loweredOwner, refs.DeclaredClrAlias(selectedDescriptorOwner));
                     // An explicit alias selects a CLR face even if its target
-                    // was produced by DotKt. Keep the reflected surface method
+                    // was produced by Kolt. Keep the reflected surface method
                     // only for unaliased Kotlin slots, not as the alias's target.
                     if (loweredOwner != null
                         && refs.ResolveNetType(loweredOwner) is { IsInterface: true } reflectedOwner
-                        && (isAlias || !ReferenceMetadataReader.IsDotKtEmittedAssembly(reflectedOwner.Assembly)))
+                        && (isAlias || !ReferenceMetadataReader.IsKoltEmittedAssembly(reflectedOwner.Assembly)))
                     {
                         var usesSelectionFrame = selectionOwnerArgs != null
                             && selectionOwnerArgs.Length == (loweredOwner.Args?.Length ?? 0);
                         var comparableParams = (usesSelectionFrame ? implementationSignature : slotParams).Select(parameter => BirTypeLowering.LowerPhysicalType(parameter, new BirTypeLowering.PhysicalTypeContext(refs, isValue: isValue), typeArg: false)).ToArray();
                         var metadataOwner = metadataProjection != null && loweredOwner.Args is { Length: > 0 }
-                            && IsNativeSlotOwner(selectedDescriptorOwner.Name, defs, refs.HasDotKtOwner)
+                            && IsNativeSlotOwner(selectedDescriptorOwner.Name, defs, refs.HasKoltOwner)
                             ? (TypeNode.Fqn)BirTypeLowering.LowerSlot(selectedDescriptorOwner, metadataProjection,
                                 BirTypeLowering.PhysicalSlotRole.Owner) : null;
                         selectedInterfaceMethod = ClrMemberResolution.ResolveAliasedInterfaceMethodByShape(

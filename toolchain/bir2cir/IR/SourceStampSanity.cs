@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Owning adapter for the source checkpoint. StampAgrees remains the one
 // conservative relation; no expression-type inference belongs in this walk.

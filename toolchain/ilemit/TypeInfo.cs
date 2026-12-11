@@ -5,7 +5,7 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
-using DotKt.Cir;
+using Kolt.Cir;
 
 // Exact signature used only to reject duplicate MethodDefs when declaring them.
 readonly record struct MethodSigKey(string Name, int GenericArity, string Parameters, string Return)
@@ -24,7 +24,7 @@ sealed class TypeInfo
     public bool IsFileClass;
     public MethodBuilder EntryPointTarget;
     public OptionalField<AttributeApplication[]> EntryPointAttrs;
-    public DotKt.Bir.TypeNode.Fqn BaseFqn;  // the exact base application from CIR
+    public Kolt.Bir.TypeNode.Fqn BaseFqn;  // the exact base application from CIR
     public TypeInfo LocalBase;             // the emitted TypeDef selected when setting the parent
     public List<TypeInfo> LocalInterfaces; // emitted TypeDefs selected for the InterfaceImpl rows
     public readonly Dictionary<CirField, FieldBuilder> DeclaredFields = new(ReferenceEqualityComparer.Instance);

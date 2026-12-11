@@ -11,6 +11,6 @@
     <Reference Include="Native" HintPath="$(QuoteArtifacts)/native/Native.dll" />
     <Reference Include="Quoted" HintPath="$(QuoteArtifacts)/producer/Quoted.dll" />
     <Reference Include="InlineQuoted" HintPath="$(QuoteArtifacts)/inline/InlineQuoted.dll" />
-    <Reference Include="DotKt.Stdlib" HintPath="$(QuoteStdlib)" />
+    <Reference Include="Kolt.Stdlib" HintPath="$(QuoteStdlib)" />
   </ItemGroup>
 </Project>

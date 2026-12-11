@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 
 // A mutable capture's heap cell keeps the original Kotlin generic frame, but its value field must accept the
 // representation actually written to it. Only cells explicitly assembled from refTypes participate: neither

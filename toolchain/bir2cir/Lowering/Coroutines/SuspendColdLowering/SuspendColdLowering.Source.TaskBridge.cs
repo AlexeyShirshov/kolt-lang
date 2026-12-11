@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class SuspendColdLowering
 {
@@ -11,7 +11,7 @@ static partial class SuspendColdLowering
 
         BirFunctionDeclaration BuildBridge(BirFunctionDeclaration cold, TypeNode view = null, string viewId = null, string viewName = null)
         {
-            var isUnit = view == null && IsUnitTn(_resultType) && !_resultNullable && !_m.DotktValueReturn.OrDefault();
+            var isUnit = view == null && IsUnitTn(_resultType) && !_resultNullable && !_m.KoltValueReturn.OrDefault();
             var result = view ?? (IsUnitTn(_resultType) ? UnitTn : _taskResultType);
             var resultSlot = BirTypeLowering.AsReadonlyResultSlot(result);
             var taskType = new TypeNode.Fqn(_taskBcl, new[] { resultSlot });

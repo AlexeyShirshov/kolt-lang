@@ -1,10 +1,10 @@
-namespace DotKt.Toolchain;
+namespace Kolt.Toolchain;
 
 /// <summary>
 /// Expands UTF-8 <c>@argfile</c> arguments using the same token grammar as the
 /// Kotlin compiler: whitespace separates arguments, either quote character may
 /// delimit one argument, and a backslash inside quotes escapes the next
-/// character. Expansion is deliberately one level, matching kotc.
+/// character. Expansion is deliberately one level, matching koltc.
 /// </summary>
 internal static class ResponseFileArguments
 {

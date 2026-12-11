@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class NullableTvErasureCallRealign
 {
@@ -213,7 +213,7 @@ static partial class NullableTvErasureCallRealign
         var source = new TypeNode.Fqn("Holder", new TypeNode[] { new TypeNode.Nullable(variable) });
         var expected = new TypeNode.Fqn("Holder", new TypeNode[] { new TypeNode.Nullable(integer) });
         var physical = new TypeNode.Fqn("Holder", new TypeNode[] { erased });
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         metadata.MemberBindings.Add(new("Producer", "read", 0, null, false, true, MethodArity: 1,
             ParamTypeNodes: Array.Empty<TypeNode>(), ReturnTypeNode: physical, NullableGenericRet: source,
             DeclarationId: "referenced-read"));

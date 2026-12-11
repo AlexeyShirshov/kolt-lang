@@ -10,7 +10,7 @@ implementation accessors are **not** `specialname`; only their declarations in t
 actual Property rows. Executable calls must target the top-level implementations and never the grouping stubs.
 
 The negative fixture pins Roslyn's `CS0111` rule for identical receiverless implementation signatures in one
-container. This is why DotKt must partition companion extensions by associated receiver rather than placing every
+container. This is why Kolt must partition companion extensions by associated receiver rather than placing every
 implementation on one file facade.
 
 The Increment 1 interop lane consumes this producer through `dll2klib`, calls every method/property shape from

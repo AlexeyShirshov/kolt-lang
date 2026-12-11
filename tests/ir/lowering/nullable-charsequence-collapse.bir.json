@@ -11,7 +11,7 @@
       "params": [],
       "ret": {
         "t": "nullable",
-        "of": { "t": "fqn", "name": "dotkt$CharSequence" }
+        "of": { "t": "fqn", "name": "kolt$CharSequence" }
       },
       "body": [
         {
@@ -20,7 +20,7 @@
             "k": "const",
             "type": {
               "t": "nullable",
-              "of": { "t": "fqn", "name": "dotkt$CharSequence" }
+              "of": { "t": "fqn", "name": "kolt$CharSequence" }
             },
             "value": null
           }
@@ -42,7 +42,7 @@
       ],
       "ret": {
         "t": "nullable",
-        "of": { "t": "fqn", "name": "dotkt$CharSequence" }
+        "of": { "t": "fqn", "name": "kolt$CharSequence" }
       },
       "body": [
         {
@@ -60,7 +60,7 @@
           "name": "value",
           "type": {
             "t": "nullable",
-            "of": { "t": "fqn", "name": "dotkt$CharSequence" }
+            "of": { "t": "fqn", "name": "kolt$CharSequence" }
           }
         }
       ],
@@ -79,13 +79,13 @@
           "name": "localCs",
           "type": {
             "t": "nullable",
-            "of": { "t": "fqn", "name": "dotkt$CharSequence" }
+            "of": { "t": "fqn", "name": "kolt$CharSequence" }
           },
           "init": {
             "k": "const",
             "type": {
               "t": "nullable",
-              "of": { "t": "fqn", "name": "dotkt$CharSequence" }
+              "of": { "t": "fqn", "name": "kolt$CharSequence" }
             },
             "value": null
           }
@@ -107,7 +107,7 @@
             "sig": [
               {
                 "t": "nullable",
-                "of": { "t": "fqn", "name": "dotkt$CharSequence" }
+                "of": { "t": "fqn", "name": "kolt$CharSequence" }
               }
             ],
             "args": [
@@ -115,7 +115,7 @@
                 "k": "const",
                 "type": {
                   "t": "nullable",
-                  "of": { "t": "fqn", "name": "dotkt$CharSequence" }
+                  "of": { "t": "fqn", "name": "kolt$CharSequence" }
                 },
                 "value": null
               }
@@ -131,7 +131,7 @@
       "params": [],
       "ret": {
         "t": "nullable",
-        "of": { "t": "fqn", "name": "dotkt$CharSequence" }
+        "of": { "t": "fqn", "name": "kolt$CharSequence" }
       },
       "body": [
         {
@@ -140,13 +140,13 @@
             "k": "cast",
             "type": {
               "t": "nullable",
-              "of": { "t": "fqn", "name": "dotkt$CharSequence" }
+              "of": { "t": "fqn", "name": "kolt$CharSequence" }
             },
             "e": {
               "k": "const",
               "type": {
                 "t": "nullable",
-                "of": { "t": "fqn", "name": "dotkt$CharSequence" }
+                "of": { "t": "fqn", "name": "kolt$CharSequence" }
               },
               "value": null
             }

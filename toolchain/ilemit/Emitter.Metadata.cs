@@ -6,8 +6,8 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Text;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
 // Typed physical CIR metadata -> ECMA-335 custom-attribute blobs and parameter
 // metadata. #71 S2:
@@ -19,7 +19,7 @@ sealed partial class Emitter
     sealed record EncodedAttribute(ConstructorInfo Constructor, byte[] Blob);
     sealed record NamedAttributeArg(bool Field, string Name, Type Type, object Value);
 
-    // Fields carrying `@kotlin.concurrent.Volatile` (kotc emits `"volatile":true`). Emitted with a REQUIRED
+    // Fields carrying `@kotlin.concurrent.Volatile` (koltc emits `"volatile":true`). Emitted with a REQUIRED
     // `modreq(System.Runtime.CompilerServices.IsVolatile)` custom modifier — EXACTLY how C# encodes a `volatile`
     // field — so the JIT treats every access as volatile; the `volatile.` IL prefix is additionally emitted before
     // ld/st on these fields (MaybeVolatile). Populated at DefineField (Program.cs pass3 field declaration).
@@ -45,7 +45,7 @@ sealed partial class Emitter
     }
 
     // Returns null when the CLR custom-attribute encoder cannot represent this annotation's shape (so the caller
-    // skips it). kotc retains source annotation applications according to their Kotlin retention; the CLR layer decides
+    // skips it). koltc retains source annotation applications according to their Kotlin retention; the CLR layer decides
     // what is encodable. The blob is encoded here instead of through CustomAttributeBuilder: CAB validates target-MLC
     // parameter Types against host-runtime argument Types, which would reintroduce the mixed-universe bug #336 removes.
     EncodedAttribute? BuildAttribute(AttributeApplication a)

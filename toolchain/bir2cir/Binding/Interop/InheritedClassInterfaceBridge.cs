@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Materialize a CLR interface slot when Kotlin satisfies it with a NON-VIRTUAL method inherited from a base class.
 //
 // Kotlin fake-override resolution accepts `class D : B(), I` when B has the matching public concrete function. CLR
 // implicit interface implementation cannot bind I.M to an inherited non-virtual method, so D is unloadable unless it
-// owns a virtual slot. kotc records the selected inherited implementation and override closure; bir2cir resolves that
+// owns a virtual slot. koltc records the selected inherited implementation and override closure; bir2cir resolves that
 // exact declaration in its constructed owner frame. ilemit then emits an ordinary CIR method and wires its declared override; it
 // performs no fake-override inference.
 //

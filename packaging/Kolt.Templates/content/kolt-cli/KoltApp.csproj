@@ -1,0 +1,8 @@
+<Project Sdk="Kolt.Sdk/KOLT_SDK_VERSION">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+</Project>

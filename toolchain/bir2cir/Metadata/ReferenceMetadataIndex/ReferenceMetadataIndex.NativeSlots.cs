@@ -1,9 +1,9 @@
 using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using static ReferenceMetadataReader;
 
 sealed partial class ReferenceMetadataIndex
@@ -145,7 +145,7 @@ sealed partial class ReferenceMetadataIndex
     internal MetadataMethodSlot? PhysicalValueSlot(string name, string member)
     {
         var definition = !_metadataBuild && _universe.PhysicalStdlib is { } shipped ? shipped.GetType(name, throwOnError: true)
-            : ResolveRefTypeIn(name, DotKt.Toolchain.ManagedReferenceCatalog.StdlibAssemblyName(_metadataBuild));
+            : ResolveRefTypeIn(name, Kolt.Toolchain.ManagedReferenceCatalog.StdlibAssemblyName(_metadataBuild));
         if (definition == null) return null;
         var method = definition.GetMethods(DeclaredInstanceSlots).Single(candidate => candidate.Name == member);
         return new(OpenMetadataOwner(definition), method);
@@ -226,7 +226,7 @@ sealed partial class ReferenceMetadataIndex
     {
         var face = target.Owner.Definition;
         if (!face.IsInterface || !target.Method.IsPublic || !target.Method.IsVirtual
-            || ScopedOwnerMetadata(face.Assembly.GetName().Name)?.DotKtOwners.Contains(StripGenericArity(DottedFqn(face.FullName))) == true)
+            || ScopedOwnerMetadata(face.Assembly.GetName().Name)?.KoltOwners.Contains(StripGenericArity(DottedFqn(face.FullName))) == true)
             return null;
         var frames = MetadataClassFrames(nativeBase).Select(frame => frame.Closed).ToArray();
         if (frames.Any(frame => MetadataInterfaceAncestors([frame]).Contains(target.Owner))) return null;

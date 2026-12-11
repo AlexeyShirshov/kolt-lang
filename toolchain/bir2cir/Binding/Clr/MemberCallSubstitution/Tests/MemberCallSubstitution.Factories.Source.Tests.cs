@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class MemberCallSubstitution
 {
@@ -12,7 +12,7 @@ static partial class MemberCallSubstitution
         var single = new TypeNode.Fqn("kotlin.Float");
         var text = new TypeNode.Fqn("kotlin.String");
         var any = new TypeNode.Fqn("object");
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         metadata.Aliases["kotlin.collections.HashSet"] = "System.Collections.Generic.HashSet";
         metadata.TypeArity["kotlin.collections.HashSet"] = 1;
         metadata.Aliases["kotlin.text.StringBuilder"] = "System.Text.StringBuilder";
@@ -108,7 +108,7 @@ static partial class MemberCallSubstitution
             BindSpreadOperands(TransformSpread(mixed), context, _isValue, refs);
             Require(mixed.LogicalSpreadOperands && mixed.Parts.Value[0].E.Value is BirConstant
                 && mixed.Parts.Value[1].E.Value is BirLocal, "mixed spread adapted its operands before their ordered evaluation");
-            Require(CompilerMetadataIntrinsicValue("dotkt.equalityStorage.Set", refs) is BirNewArray {
+            Require(CompilerMetadataIntrinsicValue("kolt.equalityStorage.Set", refs) is BirNewArray {
                 Elem.Value: TypeNode.Fqn { Name: "System.Type" } } && CompilerMetadataIntrinsicValue("ordinary", refs) == null,
                 "compiler metadata intrinsic did not use the authoritative declaration table");
 

@@ -67,7 +67,7 @@ Type CheckDto(string name, bool mutable)
              input.GetCustomAttributesData(), property.GetCustomAttributesData(), property.GetMethod!.GetCustomAttributesData(),
              field.GetCustomAttributesData(), parameter.GetCustomAttributesData() })
         Require(!attributes.Any(attribute => attribute.AttributeType.FullName is string attr &&
-            (attr.StartsWith("DotKt.Runtime.CompilerServices.Kotlin", StringComparison.Ordinal) || attr == "kotlin.clr.ClrClass")),
+            (attr.StartsWith("Kolt.Runtime.CompilerServices.Kotlin", StringComparison.Ordinal) || attr == "kotlin.clr.ClrClass")),
             "DTO has no Kotlin round-trip carriers");
     return definition;
 }

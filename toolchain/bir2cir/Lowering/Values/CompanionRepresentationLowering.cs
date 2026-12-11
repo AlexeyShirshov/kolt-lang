@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Every companion has one non-generic carrier and exactly one self-typed $INSTANCE. A companion whose physical
 // owner has generic slots is hoisted, so closed owner instantiations do not multiply the Kotlin singleton.

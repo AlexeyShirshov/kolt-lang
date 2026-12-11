@@ -1,5 +1,5 @@
 using System.IO.Compression;
-using DotKt.Klib.Metadata;
+using Kolt.Klib.Metadata;
 
 internal static class ExternalAwaitMetadataInspector
 {

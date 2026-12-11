@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using SelectedMethodHeader = KotlinOverrideSlotBridge.SelectedMethodHeader;
 using SelectedParameterHeader = KotlinOverrideSlotBridge.SelectedParameterHeader;
 
@@ -270,10 +270,10 @@ static partial class KotlinCollectionSlotSynthesis
     };
 
     static IBirExpression SourceErasedQueryMiss(Slot slot) => slot.SlotMember switch {
-        "dotktContains" or "dotktMapContainsKey" or "dotktMapContainsValue" or "dotktMapRemoveEntry" or "dotktMapReplaceEntry" => SourceBool(false),
-        "dotktMapGet" or "dotktMapRemove" or "dotktMapReplace" => SourceNull(),
-        "dotktMapGetOrDefault" => SourceLocal("p1"),
-        "dotktIndexOf" or "dotktLastIndexOf" => new BirConstant { Type = new TypeNode.Fqn("kotlin.Int"), Value = new BirLiteral.IntegerLiteral(-1) },
+        "koltContains" or "koltMapContainsKey" or "koltMapContainsValue" or "koltMapRemoveEntry" or "koltMapReplaceEntry" => SourceBool(false),
+        "koltMapGet" or "koltMapRemove" or "koltMapReplace" => SourceNull(),
+        "koltMapGetOrDefault" => SourceLocal("p1"),
+        "koltIndexOf" or "koltLastIndexOf" => new BirConstant { Type = new TypeNode.Fqn("kotlin.Int"), Value = new BirLiteral.IntegerLiteral(-1) },
         _ => throw new InvalidOperationException($"bir2cir: erased-value slot '{slot.SlotInterface}.{slot.SlotMember}' has no query-miss value"),
     };
 

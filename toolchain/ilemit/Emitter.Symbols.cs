@@ -4,8 +4,8 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Cir;
-using DotKt.Toolchain;
+using Kolt.Cir;
+using Kolt.Toolchain;
 
 sealed partial class Emitter
 {

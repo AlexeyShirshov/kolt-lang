@@ -5,7 +5,7 @@ using System.Buffers.Binary;
 using System.Text;
 using MessagePack;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 // MessagePack strings are UTF-8. Kotlin/CLR strings are UTF-16 code units and may
 // contain lone surrogates: extension 1 stores those strings as little-endian units.

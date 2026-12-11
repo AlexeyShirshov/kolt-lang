@@ -180,7 +180,7 @@ public actual fun String.toCharArray(startIndex: Int = 0, endIndex: Int = this.l
 // UTF8Encoding(encoderShouldEmitBOM, throwOnInvalidBytes) whose throwing fallbacks raise
 // DecoderFallbackException/EncoderFallbackException on malformed input — used for throwOnInvalidSequence=true.
 @kotlin.clr.ClrTypeAlias("System.Text.UTF8Encoding", "System.Text.Encoding.Extensions")
-internal class DotktUtf8 {
+internal class KoltUtf8 {
     constructor()
     constructor(encoderShouldEmitBOM: Boolean, throwOnInvalidBytes: Boolean)
 
@@ -192,7 +192,7 @@ internal class DotktUtf8 {
 }
 
 @SinceKotlin("1.4")
-public actual fun ByteArray.decodeToString(): String = DotktUtf8().getString(this)
+public actual fun ByteArray.decodeToString(): String = KoltUtf8().getString(this)
 
 @SinceKotlin("1.4")
 @Suppress("ACTUAL_FUNCTION_WITH_DEFAULT_ARGUMENTS")
@@ -207,7 +207,7 @@ public actual fun ByteArray.decodeToString(
     // (per the Kotlin contract) on malformed UTF-8, instead of silently substituting U+FFFD.
     return if (throwOnInvalidSequence) {
         try {
-            DotktUtf8(false, true).getString(slice)
+            KoltUtf8(false, true).getString(slice)
         } catch (e: IllegalArgumentException) {
             // System.Text.Decoder/EncoderFallbackException both derive from System.ArgumentException
             // (= kotlin.IllegalArgumentException); a narrow catch lets an unrelated fault (OOM, a
@@ -215,12 +215,12 @@ public actual fun ByteArray.decodeToString(
             throw CharacterCodingException()
         }
     } else {
-        DotktUtf8().getString(slice)
+        KoltUtf8().getString(slice)
     }
 }
 
 @SinceKotlin("1.4")
-public actual fun String.encodeToByteArray(): ByteArray = DotktUtf8().getBytes(this)
+public actual fun String.encodeToByteArray(): ByteArray = KoltUtf8().getBytes(this)
 
 @SinceKotlin("1.4")
 @Suppress("ACTUAL_FUNCTION_WITH_DEFAULT_ARGUMENTS")
@@ -235,7 +235,7 @@ public actual fun String.encodeToByteArray(
     // unpaired surrogate, instead of encoding it as the U+FFFD replacement.
     return if (throwOnInvalidSequence) {
         try {
-            DotktUtf8(false, true).getBytes(slice)
+            KoltUtf8(false, true).getBytes(slice)
         } catch (e: IllegalArgumentException) {
             // System.Text.Decoder/EncoderFallbackException both derive from System.ArgumentException
             // (= kotlin.IllegalArgumentException); a narrow catch lets an unrelated fault (OOM, a
@@ -243,7 +243,7 @@ public actual fun String.encodeToByteArray(
             throw CharacterCodingException()
         }
     } else {
-        DotktUtf8().getBytes(slice)
+        KoltUtf8().getBytes(slice)
     }
 }
 
@@ -387,7 +387,7 @@ public actual val String.Companion.CASE_INSENSITIVE_ORDER: Comparator<String>
 
 // `String.format` — CLR PLATFORM API (like Kotlin/JVM's own `format`, which is JVM-only platform API; Native/JS
 // have none). Bound to System.String.Format: the format string is the .NET COMPOSITE format ("{0} items",
-// "{0:D5}", "{0,-4}"), NOT Java printf ("%d") — host conventions win. See docs/dotkt-semantics.md.
+// "{0:D5}", "{0,-4}"), NOT Java printf ("%d") — host conventions win. See docs/kolt-semantics.md.
 @kotlin.clr.ClrIntrinsic("System.String.Format")
 private fun clrStringFormat(format: String, args: Array<out Any?>): String = TODO("@Clr System.String.Format(string, object[])")
 

@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using System.Reflection.Metadata;
-using DotKt.Klib.Metadata;
-using Value = DotKt.Klib.Metadata.Annotation.Types.Argument.Types.Value;
+using Kolt.Klib.Metadata;
+using Value = Kolt.Klib.Metadata.Annotation.Types.Argument.Types.Value;
 
 internal sealed partial class AssemblyScanner
 {

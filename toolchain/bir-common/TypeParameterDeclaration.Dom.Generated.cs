@@ -3,7 +3,7 @@
 using System;
 using System.Linq;
 using System.Text.Json.Nodes;
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 // Temporary boundary to not-yet-migrated enclosing declarations.
 public sealed partial record TypeParameterDeclaration

@@ -3,7 +3,7 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // A private source member can be reached through its compiler-authored value carrier without a caller-side
 // UnsafeAccessor. Pin the complete replacement path, not merely a smaller count of accessors.

@@ -10,8 +10,8 @@
 
 package kotlin.collections
 
-import DotKt.Runtime.CompilerServices.copyProjectedArrayRange
-import DotKt.Runtime.CompilerServices.prepareKotlinArrayCopy
+import Kolt.Runtime.CompilerServices.copyProjectedArrayRange
+import Kolt.Runtime.CompilerServices.prepareKotlinArrayCopy
 
 @kotlin.internal.InlineOnly
 public actual inline fun <T> Array<out T>.elementAt(index: Int): T {
@@ -664,20 +664,20 @@ public actual fun CharArray.copyOf(newSize: Int): CharArray {
 
 // Native allocation preserves reference components; nullable value elements need object slots.
 @kotlin.clr.ClrTypeAlias("System.Type")
-private interface DotktType {
-    @kotlin.clr.ClrIntrinsic("GetElementType") fun getElementType(): DotktType
+private interface KoltType {
+    @kotlin.clr.ClrIntrinsic("GetElementType") fun getElementType(): KoltType
     @kotlin.clr.ClrProperty(kotlin.clr.READ, "IsValueType") fun isValueType(): Boolean
-    @kotlin.clr.ClrIntrinsic("IsAssignableFrom") fun isAssignableFrom(other: DotktType): Boolean
+    @kotlin.clr.ClrIntrinsic("IsAssignableFrom") fun isAssignableFrom(other: KoltType): Boolean
 }
 
 @kotlin.clr.ClrIntrinsic("GetType")                            // object.GetType() -> the receiver's runtime array Type (e.g. int[])
-private fun Any.dotktRuntimeType(): DotktType = TODO("clr binding should be implemented")
+private fun Any.koltRuntimeType(): KoltType = TODO("clr binding should be implemented")
 
 @kotlin.clr.ClrIntrinsic("System.Type.GetType")                // static Type.GetType(string) — resolves System.Object from CoreLib
-private fun dotktTypeNamed(name: String): DotktType = TODO("clr binding should be implemented")
+private fun koltTypeNamed(name: String): KoltType = TODO("clr binding should be implemented")
 
 @kotlin.clr.ClrIntrinsic("System.Array.CreateInstance")        // static Array.CreateInstance(Type, int) -> Array
-private fun <T> dotktNewArrayOfType(elementType: DotktType, length: Int): Array<T?> = TODO("clr binding should be implemented")
+private fun <T> koltNewArrayOfType(elementType: KoltType, length: Int): Array<T?> = TODO("clr binding should be implemented")
 
 public actual fun <T> Array<T>.copyOf(newSize: Int): Array<T?> {
     return this.copyOfNulls(newSize)
@@ -696,8 +696,8 @@ private fun <T> Array<out T>.nativeArrayCopy(sourceIndex: Int, dest: Array<T>, d
 private fun <T> Array<out T>.copyArrayRange(destination: Array<T>, sourceIndex: Int, destinationIndex: Int, length: Int) {
     if (length == 0) return
     if (copyProjectedArrayRange(this, sourceIndex, destination, destinationIndex, length)) return
-    val sourceType = (this as Any).dotktRuntimeType()
-    val destinationType = (destination as Any).dotktRuntimeType()
+    val sourceType = (this as Any).koltRuntimeType()
+    val destinationType = (destination as Any).koltRuntimeType()
     var bulkCopy = destinationType.isAssignableFrom(sourceType)
     if (!bulkCopy) {
         val sourceElement = sourceType.getElementType()
@@ -743,9 +743,9 @@ internal fun <E> Array<E>.copyOfNulls(fromIndex: Int, toIndex: Int): Array<E?> {
     if (newSize < 0) {
         throw IllegalArgumentException("$fromIndex > $toIndex")
     }
-    val element = (this as Any).dotktRuntimeType().getElementType()
-    val nullableElement = if (element.isValueType()) dotktTypeNamed("System.Object") else element
-    val result: Array<E?> = dotktNewArrayOfType(nullableElement, newSize)
+    val element = (this as Any).koltRuntimeType().getElementType()
+    val nullableElement = if (element.isValueType()) koltTypeNamed("System.Object") else element
+    val result: Array<E?> = koltNewArrayOfType(nullableElement, newSize)
     prepareKotlinArrayCopy(result)
     this.copyInto(result, 0, fromIndex, toIndex.coerceAtMost(size))
     return result

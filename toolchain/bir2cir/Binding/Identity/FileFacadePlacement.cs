@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static class FileFacadePlacement
 {
@@ -17,7 +17,7 @@ static class FileFacadePlacement
         var physical = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var group in groups.Where(name => name.StartsWith(FileOwnerTag, StringComparison.Ordinal)).Order(StringComparer.Ordinal))
         {
-            var candidate = group[FileOwnerTag.Length..] + "_DotKtFile";
+            var candidate = group[FileOwnerTag.Length..] + "_KoltFile";
             while (!occupied.Add(candidate)) candidate += "_";
             physical.Add(group, candidate);
         }

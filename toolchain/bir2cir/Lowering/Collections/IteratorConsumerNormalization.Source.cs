@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class IteratorConsumerNormalization
 {
@@ -26,7 +26,7 @@ static partial class IteratorConsumerNormalization
             else if (IteratorVarElem(variable.Type.OrDefault()) is (string head, TypeNode item)
                 && InitializerOwner((BirGraphValue)variable.Init.Value) is { } owner
                 && (owner.StartsWith("kotlin.", StringComparison.Ordinal)
-                    || owner.StartsWith("dotkt$ClrH_kotlin_", StringComparison.Ordinal)))
+                    || owner.StartsWith("kolt$ClrH_kotlin_", StringComparison.Ordinal)))
             {
                 if (item is TypeNode.Fqn { Args: { } } entry
                     && entry.Name is "kotlin.collections.MutableMap.MutableEntry" or "kotlin.collections.MutableMap$MutableEntry"

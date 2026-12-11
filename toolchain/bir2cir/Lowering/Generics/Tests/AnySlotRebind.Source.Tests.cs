@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class AnySlotRebind
 {
@@ -83,7 +83,7 @@ sealed partial class ReferenceMetadataIndex
 {
     internal static ReferenceMetadataIndex ObjectSlotUseTestIndex()
     {
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         metadata.ExistentialPhysicalBySemanticOwner["Imported.Semantic"] = "Imported.Physical";
         return new ReferenceMetadataIndex(new List<ReferenceAssembly> { new("slots.dll", "slots", "1", metadata) },
             Build(Array.Empty<string>())._compileRefs);

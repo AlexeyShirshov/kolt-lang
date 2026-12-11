@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class KotlinRuntimeTypeWitness
 {
@@ -18,7 +18,7 @@ static partial class KotlinRuntimeTypeWitness
             var flags = operation.Flags.HasValue ? CopyExpression(operation.Flags.Value)
                 : throw new InvalidOperationException("Runtime classifier has no Kotlin type flags");
             string name;
-            do name = "dotkt$runtimeClassifier$value$" + next++; while (!names.Add(name));
+            do name = "kolt$runtimeClassifier$value$" + next++; while (!names.Add(name));
             BirLocal Local() => new() { Name = name, Sty = BirGraphValue.CopyType(NullableAny) };
             BirNativeInstance NativeCall(string owner, string method, IBirExpression receiver, string result,
                 string[] parameters, params IBirExpression[] arguments) => new() {

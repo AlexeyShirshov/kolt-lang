@@ -8,7 +8,7 @@
 package kotlin.collections
 
 internal actual fun AbstractList<*>.orderedEquals(left: AbstractList<*>, other: List<*>): Boolean =
-    DotKt.Runtime.CompilerServices.skeletalOrderedEquals(left, other)
+    Kolt.Runtime.CompilerServices.skeletalOrderedEquals(left, other)
 
 /**
  * Provides a skeletal implementation of the [MutableList] interface.
@@ -22,7 +22,7 @@ public actual abstract class AbstractMutableList<E> protected actual constructor
         if (other === this) return true
         if (other !is List<*>) return false
 
-        return DotKt.Runtime.CompilerServices.skeletalOrderedEquals(this, other)
+        return Kolt.Runtime.CompilerServices.skeletalOrderedEquals(this, other)
     }
 
     override fun hashCode(): Int = AbstractList.orderedHashCode(this)

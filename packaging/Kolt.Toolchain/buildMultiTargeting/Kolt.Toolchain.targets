@@ -1,0 +1,17 @@
+<!-- Cross-targeting half of the public reference-KLIB resolution contract. Reference selection and projection
+     belong to TFM-specific inner builds: the outer build only dispatches and aggregates the returned public items. -->
+<Project>
+  <Target Name="KoltResolveKlibReferences"
+          DependsOnTargets="_ComputeTargetFrameworkItems"
+          Returns="@(KoltResolvedKlibReference)">
+    <ItemGroup>
+      <KoltResolvedKlibReference Remove="@(KoltResolvedKlibReference)" />
+    </ItemGroup>
+    <MSBuild Projects="@(_InnerBuildProjects)"
+             Condition="'@(_InnerBuildProjects)' != ''"
+             Targets="KoltResolveKlibReferences"
+             BuildInParallel="$(BuildInParallel)">
+      <Output ItemName="KoltResolvedKlibReference" TaskParameter="TargetOutputs" />
+    </MSBuild>
+  </Target>
+</Project>

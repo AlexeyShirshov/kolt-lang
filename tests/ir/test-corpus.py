@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class CorpusTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="dotkt-ir-corpus-")
+        temporary = tempfile.TemporaryDirectory(prefix="kolt-ir-corpus-")
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name) / "repo [with spaces]"
         self.stdlib = set()
@@ -103,14 +103,14 @@ class CorpusTests(unittest.TestCase):
         child = ET.Element("Project", DefaultTargets="Build")
         properties = ET.SubElement(child, "PropertyGroup")
         for kind in ("Bir", "Cir"):
-            ET.SubElement(properties, f"DotKtIntermediate{kind}Path").text = \
+            ET.SubElement(properties, f"KoltIntermediate{kind}Path").text = \
                 f"$(MSBuildProjectDirectory)/custom output/{kind.lower()}"
         ET.SubElement(child, "Import", Project="$(CustomAfterMicrosoftCommonTargets)")
-        ET.SubElement(child, "Target", Name="Build", DependsOnTargets="DotKtIlEmit")
-        emit = ET.SubElement(child, "Target", Name="DotKtIlEmit", Inputs="input.kt", Outputs="emit.stamp")
-        ET.SubElement(emit, "MakeDir", Directories="$(DotKtIntermediateBirPath);$(DotKtIntermediateCirPath)")
+        ET.SubElement(child, "Target", Name="Build", DependsOnTargets="KoltIlEmit")
+        emit = ET.SubElement(child, "Target", Name="KoltIlEmit", Inputs="input.kt", Outputs="emit.stamp")
+        ET.SubElement(emit, "MakeDir", Directories="$(KoltIntermediateBirPath);$(KoltIntermediateCirPath)")
         for kind in ("Bir", "Cir"):
-            ET.SubElement(emit, "WriteLinesToFile", File=f"$(DotKtIntermediate{kind}Path)/Output.{kind.lower()}.json",
+            ET.SubElement(emit, "WriteLinesToFile", File=f"$(KoltIntermediate{kind}Path)/Output.{kind.lower()}.json",
                           Lines="{}", Overwrite="true")
         ET.SubElement(emit, "WriteLinesToFile", File="compile-count.txt", Lines="compiled", Overwrite="false")
         ET.SubElement(emit, "Touch", Files="emit.stamp", AlwaysCreate="true")
@@ -133,7 +133,7 @@ class CorpusTests(unittest.TestCase):
             result = subprocess.run(
                 ["dotnet", "msbuild", str(project), "-nologo", "-v:quiet", "-m:1",
                  "-p:CustomAfterMicrosoftCommonTargets=" + str(ROOT / "tests/support/nunit/record-ir.targets"),
-                 "-p:DotKtTestIrManifest=" + str(pending)], capture_output=True, text=True)
+                 "-p:KoltTestIrManifest=" + str(pending)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             records = pending.read_text(encoding="utf-8-sig").splitlines()
             self.assertEqual(set(map(Path, records)), expected)

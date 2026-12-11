@@ -4,7 +4,7 @@ using System.Buffers;
 using System.Linq;
 using MessagePack;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public static class TypeNodeCarrierSelfTest
 {

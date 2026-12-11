@@ -4,8 +4,8 @@ From the repository root, build and run the focused probe against this checkout:
 make -j4 toolchain stdlib
 probe="$PWD/tests/special/aot-exception-suppression"
 output="$PWD/build/aot-exception-suppression"
-bash scripts/dotkt.sh -o Suppression -d "$output" "$probe/Suppression.kt"
-cp build/clr-stdlib-rt/dll/DotKt.Stdlib.dll "$output/"
+bash scripts/kolt.sh -o Suppression -d "$output" "$probe/Suppression.kt"
+cp build/clr-stdlib-rt/dll/Kolt.Stdlib.dll "$output/"
 dotnet run --project "$probe/Host.csproj" -c Release -p:SuppressionProbeDir="$output"
 dotnet publish "$probe/Host.csproj" -c Release -r linux-x64 -o "$output/native" \
   -p:SuppressionProbeDir="$output" -p:PublishAot=true

@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
+using Kolt.Bir;
 
 static partial class ClrMemberResolution
 {
@@ -31,7 +31,7 @@ static partial class ClrMemberResolution
 
     internal static void NativeSignatureLifetimeSelfTest()
     {
-        var path = Path.Combine(Path.GetTempPath(), "dotkt-native-signatures-" + Guid.NewGuid().ToString("N") + ".dll");
+        var path = Path.Combine(Path.GetTempPath(), "kolt-native-signatures-" + Guid.NewGuid().ToString("N") + ".dll");
         try
         {
             File.WriteAllBytes(path, NativeSignatureImage());
@@ -43,7 +43,7 @@ static partial class ClrMemberResolution
             var signature = first.NativeMethodSignature(method);
             var independent = second.NativeMethodSignature(secondMethod);
             var scanned = first.Assemblies.Single(assembly => assembly.Path == path)
-                .DotKt.MemberBindings.Single(binding => binding.Name == "Pointer");
+                .Kolt.MemberBindings.Single(binding => binding.Name == "Pointer");
             if (signature == null || independent == null || ReferenceEquals(signature, independent)
                 || !ReferenceEquals(signature.Return, scanned.SignatureReturn)
                 || !ReferenceEquals(signature.Return, first.DeclarationSignatureSlot(method.ReturnParameter))

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using Def = SupertypeGraph.Def;
 
 static partial class KotlinOverrideSlotBridge
@@ -308,7 +308,7 @@ static partial class KotlinOverrideSlotBridge
                 && slot.SelectedReferenceOverride?.Row?.NativeMethodKey.HasValue == true
                 && typeParameters is { Length: > 0 } ? typeParameters : null;
             var nativeMetadata = slot.IsInterface && slot.Referenced
-                && IsNativeSlotOwner(slot.SemanticSpec.Name, defs, refs.HasDotKtOwner) ? context.MetadataProjection : null;
+                && IsNativeSlotOwner(slot.SemanticSpec.Name, defs, refs.HasKoltOwner) ? context.MetadataProjection : null;
             var fit = AssessFit(implementation, ownArguments, slot.Parameters, slot.Return, slot.UnitValueReturn,
                 slot.Signature, slot.IsInterface, slot.Referenced, slot.DescriptorSpec, slot.PropertyAccessor,
                 Phase.PhysicalBridges, selectedBody != null, isValue, refs, context.LocalNames, mapping,
@@ -353,7 +353,7 @@ static partial class KotlinOverrideSlotBridge
                 return descriptor;
             }
             if (!needsSignature && definition.Kind == "class" && selectedBody == null
-                && IsNativeSlotOwner(slot.DescriptorSpec.Name, defs, refs.HasDotKtOwner))
+                && IsNativeSlotOwner(slot.DescriptorSpec.Name, defs, refs.HasKoltOwner))
             {
                 var nativeDescriptor = Descriptor();
                 nativeDescriptor.RewriteOwnTypeFieldsInPlace((_, _, type) => context.Physical(type));
@@ -418,7 +418,7 @@ static partial class KotlinOverrideSlotBridge
             if (slot.UnitValueReturn) key += "[value-return]";
             if (!bridges.TryGetValue(key,out var bridge))
             {
-                var name = $"dotkt$ovslot${SafeName(slot.IdentityName)}${ordinal++}";
+                var name = $"kolt$ovslot${SafeName(slot.IdentityName)}${ordinal++}";
                 bridge = selectedBody == null
                     ? BuildBridgeSource(declaration,implementation.Source,slot.Signature ?? slot.Parameters,slot.Return,name,isValue,refs,
                         unitValueReturn:slot.UnitValueReturn,physicalImplementation:true,nativeCursor:context.CursorDemand(declaration))

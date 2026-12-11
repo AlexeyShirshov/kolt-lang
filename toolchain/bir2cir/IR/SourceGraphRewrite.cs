@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Source recognition's lexical walk, shared by passes that consume source type
 // facts. Statement-vector boundaries come from the maintained owning schema.

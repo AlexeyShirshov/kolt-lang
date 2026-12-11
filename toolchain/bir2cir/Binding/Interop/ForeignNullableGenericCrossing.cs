@@ -4,9 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using static ReferenceMetadataIndex;
 
 // THE ONE SHAPE CARRIER-ARGUMENT ERASURE CANNOT MEET (#86).
@@ -61,8 +61,8 @@ static partial class ForeignNullableGenericCrossing
     // author would be writing an override they cannot name their own argument in, so they are owed the message
     // rather than a TypeLoadException with our type's name on it.
     //
-    // ASKED OF EVERY PROVENANCE. The carrier machinery that repairs erased slots reads DotKt metadata and so covers
-    // only DotKt-authored supertypes; a plain BCL or third-party interface has none, which is exactly the column
+    // ASKED OF EVERY PROVENANCE. The carrier machinery that repairs erased slots reads Kolt metadata and so covers
+    // only Kolt-authored supertypes; a plain BCL or third-party interface has none, which is exactly the column
     // that fell through. This asks the REFLECTED declaration, which every referenced assembly has.
     //
     // OVER THE WHOLE GRAPH, AND OVER THE WHOLE COMPILATION. `SupertypeGraph` is the same walk the override-slot

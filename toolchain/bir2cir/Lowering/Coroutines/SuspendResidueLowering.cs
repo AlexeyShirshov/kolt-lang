@@ -1,5 +1,5 @@
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // bir2cir — the PHYSICAL BODY of a suspend declaration the cold-core lowering deliberately does not lower, and the
 // disposal of the Kotlin `suspend` modifier at the CIR boundary.
@@ -10,13 +10,13 @@ using DotKt.Cir;
 //
 //   * the self-build RETAINS the original declaration beside its cold entry (ApplyNamedSource removes it only when
 //     SuspendModuleContext.ContinuationBaseIsLocal is false) —
-//     kotc's pre-ignition @RestrictsSuspension builder path (`sequence{}`/`iterator{}`) still calls SequenceScope's
+//     koltc's pre-ignition @RestrictsSuspension builder path (`sequence{}`/`iterator{}`) still calls SequenceScope's
 //     yield/yieldAll by name, so the Kotlin-shaped slot must stay declared;
 //   * IsSourceColdCandidate excludes an `inline` suspend fun outside an app build —
 //     that is how the coroutine PRIMITIVES, whose call sites are reconstructed inline instead, keep their standalone
 //     declarations.
 //
-// Neither category has a state-machine form: the body kotc emitted for it suspends over a continuation that was never
+// Neither category has a state-machine form: the body koltc emitted for it suspends over a continuation that was never
 // materialized, so there is no CIL that means it. Its physical body is therefore a call-time throw, and bir2cir STATES
 // it here as ordinary CIR — the same `throw new NotSupportedException(msg)` shape SuspendColdLowering's ColdEntryStub
 // uses for a concrete-but-not-segmentable member. `bodyTerminates` records that the authored body cannot fall through,

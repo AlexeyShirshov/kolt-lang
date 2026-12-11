@@ -5,7 +5,7 @@
 // lowering keys top-level suspend funs by simple name). The former `main` + golden -> one @TestAttribute method (1:1).
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 suspend fun inlineSuspendDefaultAdd(a: Int, b: Int): Int = a + b
 

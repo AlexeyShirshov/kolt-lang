@@ -1,7 +1,7 @@
 // The @ClrIntrinsic binding annotation (the kotlin.clr-namespaced replacement for the now-removed legacy root-package binding): a MEMBER
 // (function / property) of a CLR-bound class binds to the named .NET member. CLASS-level type aliasing is now
 // @ClrTypeAlias's role — @ClrIntrinsic NO LONGER targets CLASS (the @Target below enforces the role split, so
-// @ClrIntrinsic on a class is a compile error). bir2cir reads it from the REFERENCE assembly (NOT kotc) and
+// @ClrIntrinsic on a class is a compile error). bir2cir reads it from the REFERENCE assembly (NOT koltc) and
 // substitutes the member call:
 //  - on a MEMBER -> binds to the named .NET member (e.g. @ClrIntrinsic("Length") on a member of a
 //    @ClrTypeAlias("System.String") class -> System.String.get_Length); an unannotated member rolls up to its own name.
@@ -21,7 +21,7 @@ public annotation class ClrExternal(
     val sourceView: String = "",
     // An additional source view may name an already-selected constructed CLR
     // declaration. Its owner uses the declaring class's type-parameter frame;
-    // kotc forwards this compiler fact, and bir2cir alone applies that frame.
+    // koltc forwards this compiler fact, and bir2cir alone applies that frame.
     val memberOwner: String = "",
     val memberName: String = "",
     // A comparison view represents two selected native declarations with the same operands.
@@ -60,7 +60,7 @@ public annotation class ClrEventDeclaration(
 )
 
 // Marks a metadata-only suspend declaration synthesized by dll2klib beside a
-// conforming CLR GetAwaiter pattern. kotc forwards this declaration fact to
+// conforming CLR GetAwaiter pattern. koltc forwards this declaration fact to
 // BIR; bir2cir resolves GetAwaiter/GetResult and realizes the suspension.
 // There is deliberately no CLR method with this name to bind or emit.
 @Target(AnnotationTarget.FUNCTION)
@@ -68,7 +68,7 @@ public annotation class ClrEventDeclaration(
 public annotation class ClrAwaitBridge
 
 // Compiler-owned semantic role on metadata-only operations synthesized by dll2klib for an exact CLR [Flags] enum.
-// The declaration has no corresponding MethodDef: kotc carries the selected role to BIR without interpreting its CLR
+// The declaration has no corresponding MethodDef: koltc carries the selected role to BIR without interpreting its CLR
 // representation, and bir2cir consumes it into explicit enum-width bit operations before CIR. User-authored use is
 // undefined compiler metadata, just like ClrExternal/KotlinDeclarationIdentity.
 @Target(AnnotationTarget.FUNCTION)
@@ -77,7 +77,7 @@ public annotation class ClrFlagsOperation(val role: String)
 
 // Compiler-internal DLL -> KLIB transport for CLR custom-attribute named arguments. dll2klib appends a CLR
 // attribute's writable public field/property to its selected annotation primary as an optional Kotlin
-// parameter and marks that parameter with its original metadata role. kotc then keeps fixed constructor arguments
+// parameter and marks that parameter with its original metadata role. koltc then keeps fixed constructor arguments
 // and named field/property arguments distinct in BIR; bir2cir remains responsible for interpreting pseudo-custom
 // attributes such as DllImportAttribute. User-authored use is undefined compiler metadata.
 @Target(AnnotationTarget.VALUE_PARAMETER)
@@ -86,7 +86,7 @@ internal annotation class ClrAttributeNamedArgument(val kind: String, val name: 
 
 // A projected CLR FieldDef has no exact declaration form in Kotlin metadata:
 // KLIB exposes it as a Kotlin property for frontend lookup, while this marker
-// preserves the storage fact so kotc emits a BIR field access. bir2cir still
+// preserves the storage fact so koltc emits a BIR field access. bir2cir still
 // resolves the actual CLR field and ilemit only emits the resulting CIR.
 // This opt-out cannot be applied to lateinit properties, whose source contract requires accessors.
 @Target(AnnotationTarget.PROPERTY)
@@ -104,9 +104,9 @@ public annotation class ClrIntrinsic(val name: String)
 // Marks a primitive numeric CONVERSION function (`Int.toLong()`, `Double.toInt()`, `Char.toInt()`, ...): a call to it
 // lowers to a CIL `conv` to the function's OWN declared return type (toLong -> kotlin.Long, toInt -> kotlin.Int, ...).
 // bir2cir reads this marker off the REFERENCE assembly and emits `{k:conv, to:<callee return type>, e:<receiver>}` — the
-// SAME node kotc used to synthesize from a `NUMBER_CONV[name]` name-heuristic. The genuine primitive IL op stays a
+// SAME node koltc used to synthesize from a `NUMBER_CONV[name]` name-heuristic. The genuine primitive IL op stays a
 // lowering (ilemit selects conv.i4/conv.i8/conv.r8), but the RECOGNITION ("this call is a numeric conversion") is now
-// metadata on the exact stdlib symbol, not a kotc name+receiver guess (which could misfire on any `toLong`-named member
+// metadata on the exact stdlib symbol, not a koltc name+receiver guess (which could misfire on any `toLong`-named member
 // with a numeric receiver). NO argument: the conv target is always the callee's declared return type.
 @Target(AnnotationTarget.FUNCTION)
 public annotation class ClrConv
@@ -120,7 +120,7 @@ public const val READ: Int = 1
 public const val WRITE: Int = 2
 
 // Explicitly binds a Kotlin property OR a standalone accessor FUNCTION to a .NET PROPERTY `name`: bir2cir reads it from
-// the REFERENCE assembly (NOT kotc) and routes reads -> clrPropGet(name) [access has READ], writes -> clrPropSet(name)
+// the REFERENCE assembly (NOT koltc) and routes reads -> clrPropGet(name) [access has READ], writes -> clrPropSet(name)
 // [access has WRITE] — the accessor role stated EXPLICITLY, replacing the fragile get_/set_ intrinsic STRING-PREFIX
 // sniff. For the Kotlin idiom where a property's read/write is split across a read-only `val X` + a standalone
 // `fun setX(v)` (e.g. StringBuilder.length + setLength()), each accessor carries @ClrProperty with the SAME `name`.
@@ -137,7 +137,7 @@ public annotation class ClrProperty(val access: Int, val name: String)
 // (ldloca for a local, ldflda for a field). This keeps the CLR stdlib ABI identical to the standard (JVM) Kotlin
 // stdlib — the visible signature is unchanged — so user code stays source/ABI-compatible; `ClrRef<T>`/`byref` stay
 // USER-code CLR-interop intrinsics only and never appear in stdlib source. A marker (no args): the position is the
-// only datum. (kotc also reads it, but ONLY to shape the argument as an addressable lvalue — the backing FIELD of a
+// only datum. (koltc also reads it, but ONLY to shape the argument as an addressable lvalue — the backing FIELD of a
 // property read rather than its getter call; the CLR call-substitution decision itself is bir2cir's.)
 @Target(AnnotationTarget.VALUE_PARAMETER)
 public annotation class ClrRefArgument

@@ -21,8 +21,8 @@ done
 for order in friend-first public-first; do
     if [[ "$order" == friend-first ]]; then pair="$friend:$public"; else pair="$public:$friend"; fi
     cp="$base:$pair"
-    DOTKT_DECLARATION_MODULE=ScopeClient "$KOTC" "$fixture/Client.kt" "$fixture/CompanionProbe.kt" -classpath "$cp" \
-        "-Xfriend-paths=$friend" -d "$output/$order" -P plugin:dotkt:bir-format=json
+    KOLT_DECLARATION_MODULE=ScopeClient "$KOTC" "$fixture/Client.kt" "$fixture/CompanionProbe.kt" -classpath "$cp" \
+        "-Xfriend-paths=$friend" -d "$output/$order" -P plugin:kolt:bir-format=json
     jq -e '[.. | objects | select(.method? == "marker" or .method? == "NativeMarker") |
         [.method, .ownerType.kotlinAssembly, .ownerType.assembly]] ==
         [["marker", "ScopeLibrary", null], ["NativeMarker", null, "ScopePublic"], ["NativeMarker", null, "ScopePublic"]]' \
@@ -31,8 +31,8 @@ for order in friend-first public-first; do
         | ($receivers | length) == 2 and all($receivers[];
             .name == "ScopeFriend.ITag`1" and .kotlinAssembly == "ScopeLibrary")' \
         "$output/$order/CompanionProbe.bir.json" >/dev/null
-    DOTKT_DECLARATION_MODULE=ScopeClient "$KOTC" "$fixture/Ordinary.kt" -classpath "$cp" \
-        -d "$output/$order" -P plugin:dotkt:bir-format=json
+    KOLT_DECLARATION_MODULE=ScopeClient "$KOTC" "$fixture/Ordinary.kt" -classpath "$cp" \
+        -d "$output/$order" -P plugin:kolt:bir-format=json
 done
 cmp "$output/"{friend-first,public-first}/Client.bir.json
 cmp "$output/"{friend-first,public-first}/CompanionProbe.bir.json
@@ -45,9 +45,9 @@ dotnet "$BIR2CIR_DLL" "$output/companion-cir" --compile-refs "$compile_refs" \
 jq -e '[.types[].methods[] | select(.name == "<Extension>$") | .params[].type] as $types
     | ($types | length) == 1 and ($types[0] | .name == "ScopeFriend.ITag`1" and .assembly == "ScopeLibrary")' \
     "$output/companion-cir/CompanionProbe.cir.json" >/dev/null
-DOTKT_DECLARATION_MODULE=ScopeClient "$KOTC" "$fixture/Common.kt" "$fixture/Platform.kt" \
+KOLT_DECLARATION_MODULE=ScopeClient "$KOTC" "$fixture/Common.kt" "$fixture/Platform.kt" \
     -classpath "$base:$public:$friend" "-Xcommon-sources=$fixture/Common.kt" \
-    -Xmulti-platform -Xexpect-actual-classes -d "$output/mpp" -P plugin:dotkt:bir-format=json
+    -Xmulti-platform -Xexpect-actual-classes -d "$output/mpp" -P plugin:kolt:bir-format=json
 jq -e '.methods[] | select(.name == "dependencyAuthoredValue")
     | [.. | objects | select(.t? == "fqn" and .name? == "ScopeCase.Authored`2")] as $types
     | ($types | length) > 0 and all($types[]; .kotlinAssembly == "ScopeLibrary")' \
@@ -62,15 +62,15 @@ jq -e '.methods[] | select(.name == "localAuthoredValue")
     | [.. | objects | select(.t? == "fqn" and .name? == "ScopeCase.Authored")] as $types
     | ($types | length) > 0 and all($types[]; .kotlinAssembly == null and .assembly == null)' \
     "$output/mpp/Platform.bir.json" >/dev/null
-DOTKT_BUILD_KLIB=1 DOTKT_DECLARATION_MODULE=ScopeMetadata "$KOTC" "$fixture/Common.kt" "$fixture/Platform.kt" \
+KOLT_BUILD_KLIB=1 KOLT_DECLARATION_MODULE=ScopeMetadata "$KOTC" "$fixture/Common.kt" "$fixture/Platform.kt" \
     -classpath "$base:$public:$friend" "-Xcommon-sources=$fixture/Common.kt" \
     -Xmulti-platform -Xexpect-actual-classes -d "$output/mpp/ScopeMetadata.klib"
 "$KOTC" "$fixture/Published.kt" -classpath "$base:$output/mpp/ScopeMetadata.klib:$public:$friend" \
-    -d "$output/published" -P plugin:dotkt:bir-format=json
+    -d "$output/published" -P plugin:kolt:bir-format=json
 jq -e 'any(.. | objects; .method? == "value" and .ownerType.kotlinAssembly == "ScopeLibrary"
     and .ownerType.name == "ScopeCase.Authored`2")' "$output/published/Published.bir.json" >/dev/null
-if DOTKT_DECLARATION_MODULE=Unrelated "$KOTC" "$fixture/Client.kt" -classpath "$base:$friend:$public" \
-    -d "$output/not-friend" -P plugin:dotkt:bir-format=json >"$output/not-friend.log" 2>&1; then
+if KOLT_DECLARATION_MODULE=Unrelated "$KOTC" "$fixture/Client.kt" -classpath "$base:$friend:$public" \
+    -d "$output/not-friend" -P plugin:kolt:bir-format=json >"$output/not-friend.log" 2>&1; then
     die "friend alias unexpectedly accessible without a friend path"
 fi
 grep -q "cannot access.*FriendTag.*it is internal" "$output/not-friend.log"
@@ -84,10 +84,10 @@ grep -Eq 'exhaustive.*SecondChoice' "$output/incomplete-choice.log"
 # An earlier ordinary metadata KLIB must not be another declaration for that key.
 classifiers="$fixture/classifiers"
 mkdir -p "$output/classifiers"
-java -cp "${KOTC%/bin/kotc}/lib/*" org.jetbrains.kotlin.cli.metadata.KotlinMetadataCompiler \
+java -cp "${KOTC%/bin/koltc}/lib/*" org.jetbrains.kotlin.cli.metadata.KotlinMetadataCompiler \
     -Xmetadata-klib -module-name OrdinaryClassifiers -classpath "$FE_KLIB" \
     -d "$output/classifiers/ordinary.klib" "$classifiers/Ordinary.kt"
-DOTKT_BUILD_KLIB=1 DOTKT_DECLARATION_MODULE=SelectedClassifiers "$KOTC" "$classifiers/Projected.kt" \
+KOLT_BUILD_KLIB=1 KOLT_DECLARATION_MODULE=SelectedClassifiers "$KOTC" "$classifiers/Projected.kt" \
     -no-stdlib -module-name SelectedClassifiers -classpath "$FE_KLIB" -d "$output/classifiers/selected.klib"
 for order in selected-only ordinary-first selected-first; do
     case "$order" in
@@ -97,7 +97,7 @@ for order in selected-only ordinary-first selected-first; do
     esac
     "$KOTC" "$classifiers/Consumer.kt" -no-stdlib \
         -classpath "$FE_KLIB:$output/classifiers/$deps" \
-        -d "$output/classifiers/$order" -P plugin:dotkt:bir-format=json
+        -d "$output/classifiers/$order" -P plugin:kolt:bir-format=json
     jq -e '[.. | objects | select(.method? == "selected") | .ownerType] as $owners
         | ([$owners[].name] | sort) == ["scope.classifiers.AliasTarget", "scope.classifiers.Peer", "scope.classifiers.Peer",
             "scope.classifiers.Peer.Nested", "scope.classifiers.Peer.Nested"]
@@ -110,14 +110,14 @@ done
 cp "$output/classifiers/selected.klib" "$output/classifiers/copied.klib"
 "$KOTC" "$classifiers/Consumer.kt" -no-stdlib \
     -classpath "$FE_KLIB:$output/classifiers/selected.klib:$output/classifiers/copied.klib" \
-    -d "$output/classifiers/selected-copy" -P plugin:dotkt:bir-format=json
+    -d "$output/classifiers/selected-copy" -P plugin:kolt:bir-format=json
 cmp "$output/classifiers/selected-only/Consumer.bir.json" "$output/classifiers/selected-copy/Consumer.bir.json"
 
 # Local declarations win unqualified source lookup, but cannot rebind a
 # projected function's already-selected return classifier or typealias.
-DOTKT_DECLARATION_MODULE=LocalNamesake "$KOTC" "$classifiers/LocalNamesake.kt" -no-stdlib \
+KOLT_DECLARATION_MODULE=LocalNamesake "$KOTC" "$classifiers/LocalNamesake.kt" -no-stdlib \
     -classpath "$FE_KLIB:$output/classifiers/ordinary.klib:$output/classifiers/selected.klib" \
-    -d "$output/classifiers/local-namesake" -P plugin:dotkt:bir-format=json
+    -d "$output/classifiers/local-namesake" -P plugin:kolt:bir-format=json
 jq -e '[.. | objects | select(.method? == "local" or .method? == "selected") | .ownerType + {method}]
     | group_by(.method) as $calls
     | all($calls[]; ([.[].name] | sort) == ["scope.classifiers.AliasTarget", "scope.classifiers.Peer", "scope.classifiers.Peer.Nested"])

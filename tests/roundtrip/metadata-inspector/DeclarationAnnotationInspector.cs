@@ -1,8 +1,8 @@
 using System.IO.Compression;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
 
 internal static class DeclarationAnnotationInspector
 {
@@ -246,7 +246,7 @@ internal static class DeclarationAnnotationInspector
         .Select(md.GetCustomAttribute)
         .Where(row => row.Constructor.Kind == HandleKind.MethodDefinition &&
             NativeSignatureReader.NominalLeaf(md, md.GetMethodDefinition((MethodDefinitionHandle)row.Constructor).GetDeclaringType()).Name ==
-                "DotKt.Runtime.CompilerServices.KotlinSourceAnnotationsAttribute")
+                "Kolt.Runtime.CompilerServices.KotlinSourceAnnotationsAttribute")
         .Select(row =>
         {
             var blob = md.GetBlobReader(row.Value);
@@ -690,7 +690,7 @@ internal static class DeclarationAnnotationInspector
         var unlinkedToken = md.GetBlobReader(md.GetCustomAttribute(unlinkedRow).Value);
         Check(unlinkedToken.ReadUInt16() == 1 && unlinkedToken.ReadSerializationTypeCode() == SerializationTypeCode.Type &&
             System.Reflection.Metadata.TypeName.Parse(unlinkedToken.ReadSerializedString()!).FullName ==
-                "DotKt.Runtime.CompilerServices.ListLiteral" && unlinkedToken.ReadInt32() == 2 &&
+                "Kolt.Runtime.CompilerServices.ListLiteral" && unlinkedToken.ReadInt32() == 2 &&
             unlinkedToken.ReadSerializationTypeCode() == SerializationTypeCode.Type &&
             System.Reflection.Metadata.TypeName.Parse(unlinkedToken.ReadSerializedString()!) is {
                 FullName: "System.Collections.Generic.List`1", AssemblyName: not null } &&

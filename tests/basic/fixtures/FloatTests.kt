@@ -54,7 +54,7 @@ class FltSafeD(val d: Double)
 class FltSafeF(val f: Float)
 
 // #198: a safe-call over a VALUE-NULLABLE member (`b?.nd` where `nd: Double?`). `b.nd` is already `Nullable<Double>`,
-// so `b?.nd` flattens to that same `Nullable<Double>` — kotc must NOT re-wrap it (a `newobj Nullable<T>(Nullable<T>)`
+// so `b?.nd` flattens to that same `Nullable<Double>` — koltc must NOT re-wrap it (a `newobj Nullable<T>(Nullable<T>)`
 // -> InvalidProgram). This is the #181 literal repro (`class B(val d: Double?)`).
 class FltSafeNND(val nd: Double?)
 
@@ -185,7 +185,7 @@ class FloatTests {
         assertFalse(nullF == 2.0f)       // False  (mixed, left null)
     }
 
-    // #181: a safe-call nullable-float operand (`c?.d == y`) with a BARE-LOCAL nullable receiver — kotc emits the
+    // #181: a safe-call nullable-float operand (`c?.d == y`) with a BARE-LOCAL nullable receiver — koltc emits the
     // safe-call as a raw `cond` (nullableWrap/nullableNull arms) with NO valueBlock `type` stamp, so bir2cir's
     // StaticType.Surface must recover the value-nullable `Double?`/`Float?` surface from those arms to route the
     // ieee754equals to the #180 null-safe path (else a raw `ceq` over `Nullable<T>` — unverifiable IL). A null

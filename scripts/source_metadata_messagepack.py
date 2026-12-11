@@ -5,7 +5,7 @@ import json
 def outputs(root, named, definitions, variants, parameters, cs_type, cs_name, kt_type):
     header = "// Generated from docs/kotlin-typealias.schema.json; run scripts/generate-ir-model.py."
     cs = [header, "#nullable enable", "using System;", "using System.Collections.Generic;", "using MessagePack;",
-          "namespace DotKt.Bir;", "", "public static class SourceMetadataMessagePack", "{",
+          "namespace Kolt.Bir;", "", "public static class SourceMetadataMessagePack", "{",
           "    public static SourceTypeAlias Read(ref MessagePackReader reader) => ReadSourceTypeAlias(ref reader);",
           "    public static void Write(ref MessagePackWriter writer, SourceTypeAlias value) => WriteSourceTypeAlias(ref writer, value, 0);",
           "    public static void Write(ref MessagePackWriter writer, SourceTypeAlias value, int depth) => WriteSourceTypeAlias(ref writer, value, depth);",
@@ -15,7 +15,7 @@ def outputs(root, named, definitions, variants, parameters, cs_type, cs_name, kt
           "    public static SourceDeclarationAnnotations ReadDeclarationAnnotations(ref MessagePackReader reader) => ReadSourceDeclarationAnnotations(ref reader);",
           "    public static void Write(ref MessagePackWriter writer, SourceDeclarationAnnotations value) => WriteSourceDeclarationAnnotations(ref writer, value, 0);",
           "    public static void Write(ref MessagePackWriter writer, SourceDeclarationAnnotations value, int depth) => WriteSourceDeclarationAnnotations(ref writer, value, depth);", ""]
-    kt = [header, "package kotc.bir", "", "import org.msgpack.core.MessagePack", "import org.msgpack.core.MessagePacker", "",
+    kt = [header, "package koltc.bir", "", "import org.msgpack.core.MessagePack", "import org.msgpack.core.MessagePacker", "",
           "internal object SourceMetadataMessagePack {",
           "    fun encode(value: SourceTypeAlias): ByteArray = MessagePack.newDefaultBufferPacker().use { packer ->",
           "        write(value, packer)", "        packer.toByteArray()", "    }",
@@ -30,10 +30,10 @@ def outputs(root, named, definitions, variants, parameters, cs_type, cs_name, kt
     def cs_read(shape):
         if "$ref" in shape:
             definition = target(shape)
-            return f'Read{definition["x-dotkt-model"]["name"]}(ref reader)' if "x-dotkt-model" in definition else cs_read(definition)
+            return f'Read{definition["x-kolt-model"]["name"]}(ref reader)' if "x-kolt-model" in definition else cs_read(definition)
         if shape.get("type") == "array":
             item = shape["items"]
-            method = ("Read" + target(item)["x-dotkt-model"]["name"] if "$ref" in item else
+            method = ("Read" + target(item)["x-kolt-model"]["name"] if "$ref" in item else
                       {"string": "ReadText", "integer": "static (ref MessagePackReader item) => item.ReadInt32()"}[item["type"]])
             return f"ReadArray(ref reader, {method})"
         return {"string": "ReadText(ref reader)", "int": "reader.ReadInt32()", "long": "reader.ReadInt64()",
@@ -42,8 +42,8 @@ def outputs(root, named, definitions, variants, parameters, cs_type, cs_name, kt
     def cs_write(shape, value, indent, level=1):
         if "$ref" in shape:
             definition = target(shape)
-            if "x-dotkt-model" in definition:
-                return [f'{indent}Write{definition["x-dotkt-model"]["name"]}(ref writer, {value}, depth + {level});']
+            if "x-kolt-model" in definition:
+                return [f'{indent}Write{definition["x-kolt-model"]["name"]}(ref writer, {value}, depth + {level});']
             return cs_write(definition, value, indent, level)
         if shape.get("type") == "array":
             return [f"{indent}if (depth + {level} >= BirJson.MaxDepth) throw new FormatException();",
@@ -57,8 +57,8 @@ def outputs(root, named, definitions, variants, parameters, cs_type, cs_name, kt
     def kt_write(shape, value, indent, level=1):
         if "$ref" in shape:
             definition = target(shape)
-            if "x-dotkt-model" in definition:
-                return [f'{indent}write{definition["x-dotkt-model"]["name"]}({value}, packer, depth + {level})']
+            if "x-kolt-model" in definition:
+                return [f'{indent}write{definition["x-kolt-model"]["name"]}({value}, packer, depth + {level})']
             return kt_write(definition, value, indent, level)
         if shape.get("type") == "array":
             return [f"{indent}checkDepth(depth + {level})", f"{indent}packer.packArrayHeader({value}.size)",
@@ -129,7 +129,7 @@ def outputs(root, named, definitions, variants, parameters, cs_type, cs_name, kt
         kt.extend(["    }", ""])
 
     for definition in named:
-        info = definition["x-dotkt-model"]
+        info = definition["x-kolt-model"]
         name = info["name"]
         if "discriminator" in info:
             cases = list(variants(definition))
@@ -194,5 +194,5 @@ def outputs(root, named, definitions, variants, parameters, cs_type, cs_name, kt
     kt.extend(["}", ""])
     return {
         root / "toolchain/bir-common/SourceMetadata.MessagePack.Generated.cs": "\n".join(cs),
-        root / "toolchain/kotc/src/main/kotlin/kotc/bir/SourceMetadataMessagePack.kt": "\n".join(kt),
+        root / "toolchain/koltc/src/main/kotlin/koltc/bir/SourceMetadataMessagePack.kt": "\n".join(kt),
     }

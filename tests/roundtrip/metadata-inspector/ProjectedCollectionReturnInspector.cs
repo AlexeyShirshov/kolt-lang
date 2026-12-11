@@ -1,8 +1,8 @@
 using System.IO.Compression;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
 
 internal static class ProjectedCollectionReturnInspector
 {
@@ -58,7 +58,7 @@ internal static class ProjectedCollectionReturnInspector
         Require(fragments.Length == 1, "collection return source package was lost or duplicated");
         var fragment = fragments.Single();
         Function Function(string name) => fragment.Package.Function.Single(function => fragment.Strings.String[function.Name] == name);
-        void ListOfAny(DotKt.Klib.Metadata.Type type)
+        void ListOfAny(Kolt.Klib.Metadata.Type type)
         {
             Require(type.HasClassName && Name(fragment, type.ClassName) == "kotlin.collections.List"
                 && type.Argument.Count == 1 && type.Argument[0].Type.HasClassName
@@ -84,7 +84,7 @@ internal static class ProjectedCollectionReturnInspector
             "nested source List projection was erased in the KLIB");
         var comparable = list.Argument[0].Type;
         Require(Name(fragment, comparable.ClassName) == "kotlin.Comparable" && comparable.Argument.Count == 1
-            && comparable.Argument[0].Projection == DotKt.Klib.Metadata.Type.Types.Argument.Types.Projection.Star,
+            && comparable.Argument[0].Projection == Kolt.Klib.Metadata.Type.Types.Argument.Types.Projection.Star,
             "nested Comparable<*> did not survive DLL import");
     }
 

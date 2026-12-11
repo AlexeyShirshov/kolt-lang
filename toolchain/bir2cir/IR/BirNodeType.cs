@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Node-local types for owning BIR. Index-dependent answers remain the caller's
 // responsibility; missing facts never become an invented object slot.
@@ -62,7 +62,7 @@ static class BirNodeType
             BirExpressionQuote value => value.Type.OrDefault(),
             BirStackAsSpan value => value.Elem.OrDefault() is { } element
                 ? new TypeNode.Fqn("System.Span", new[] { element }) : null,
-            BirStackAllocation => new TypeNode.Fqn("dotkt$stackptr"),
+            BirStackAllocation => new TypeNode.Fqn("kolt$stackptr"),
             BirNewClosure value => value.FuncType.OrDefault() ?? ClosureHead(value.ClosureType.OrDefault()),
             BirNewDelegate value => value.FuncType.OrDefault(),
             BirNewSam value => NodeType.ConstructedSamType(value.SamType.OrDefault(), value.TypeArgs.OrDefault()),

@@ -13,7 +13,7 @@ cat > "$ws/nuget.config" <<EOF
 </configuration>
 EOF
 cat > "$lib/Producer.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$version">
+<Project Sdk="Kolt.Sdk/$version">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
@@ -54,7 +54,7 @@ class ` Host` {
 EOF
 for consumer in kotlin csharp; do
     case "$consumer" in
-        kotlin) sdk="DotKt.Sdk/$version"; ext=ktproj ;;
+        kotlin) sdk="Kolt.Sdk/$version"; ext=ktproj ;;
         csharp) sdk=Microsoft.NET.Sdk; ext=csproj ;;
     esac
     cat > "$ws/$consumer/Consumer.$ext" <<EOF
@@ -194,7 +194,7 @@ static (string Type, string Attribute, string Blob)[] Placement(MetadataReader r
             where row.Constructor.Kind == HandleKind.MethodDefinition
             let ctor = reader.GetMethodDefinition((MethodDefinitionHandle)row.Constructor)
             let attribute = reader.GetTypeDefinition(ctor.GetDeclaringType())
-            where reader.GetString(attribute.Namespace) == "DotKt.Runtime.CompilerServices"
+            where reader.GetString(attribute.Namespace) == "Kolt.Runtime.CompilerServices"
             let name = reader.GetString(attribute.Name)
             where name is "KotlinCompanionInstanceAttribute" or "KotlinTypeMetadataAttribute"
             select (Type: Identity(type), Attribute: name, Blob: Convert.ToHexString(reader.GetBlobBytes(row.Value))))
@@ -216,14 +216,14 @@ impl="$lib/bin/Debug/net10.0/Producer.dll"
 ref="$obj/ref/Producer.dll"; refint="$obj/refint/Producer.dll"
 build opt-out "$lib/Producer.ktproj" -p:ProduceReferenceAssembly=false
 [[ -f "$impl" && ! -e "$ref" && ! -e "$refint" ]]
-build kotlin "$ws/kotlin/Consumer.ktproj" -p:CscToolExe=dotkt-csc-must-not-run -p:UseSharedCompilation=false
+build kotlin "$ws/kotlin/Consumer.ktproj" -p:CscToolExe=kolt-csc-must-not-run -p:UseSharedCompilation=false
 cmp "$ref" "$refint"
 if cmp -s "$ref" "$impl"; then
     echo 'The reference and implementation images are identical.' >&2
     exit 1
 fi
-grep -Fxq "$ref" "$ws/kotlin/obj/Debug/net10.0/dotkt-reference-klibs.rsp"
-awk '$0 == "--compile-refs" { getline; print; exit }' "$ws/kotlin/obj/Debug/net10.0/dotkt-bir2cir.rsp" \
+grep -Fxq "$ref" "$ws/kotlin/obj/Debug/net10.0/kolt-reference-klibs.rsp"
+awk '$0 == "--compile-refs" { getline; print; exit }' "$ws/kotlin/obj/Debug/net10.0/kolt-bir2cir.rsp" \
     | tr -d '"' | tr ';' '\n' | grep -Fx "$ref" >/dev/null
 dotnet "$ws/kotlin/bin/Debug/net10.0/Consumer.dll"
 
@@ -233,7 +233,7 @@ grep -F '/reference:' "$ws/csharp.log" | grep -F "$ref" >/dev/null
 dotnet "$ws/csharp/bin/Debug/net10.0/Consumer.dll" "$ref" "$impl"
 for consumer in kotlin csharp; do cmp "$impl" "$ws/$consumer/bin/Debug/net10.0/Producer.dll"; done
 
-state() { stat -c '%y' "$impl" "$ref" "$refint" "$obj/dotkt-ilemit.stamp"; }
+state() { stat -c '%y' "$impl" "$ref" "$refint" "$obj/kolt-ilemit.stamp"; }
 before="$(state)"
 build no-op "$lib/Producer.ktproj"
 [[ "$before" == "$(state)" ]]

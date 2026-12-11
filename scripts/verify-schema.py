@@ -31,10 +31,10 @@ _scalar_shapes = [_definitions[entry["$ref"].rsplit("/", 1)[1]]
 CIR_SCALAR_SHAPES = {shape["properties"]["a"]["const"]: shape for shape in _scalar_shapes}
 FLOAT_LITERAL_SHAPES = {shape["properties"]["encoding"]["const"]: shape
                         for shape in _definitions.values() if isinstance(shape, dict)
-                        and shape.get("x-dotkt-model", {}).get("domain") == "birFloatingLiteral"}
+                        and shape.get("x-kolt-model", {}).get("domain") == "birFloatingLiteral"}
 CIR_NODE_SHAPES = {kind: shape for shape in _definitions.values()
                    if isinstance(shape, dict)
-                   and shape.get("x-dotkt-model", {}).get("domain") in {"cirExecutable", "cirDeclarations"}
+                   and shape.get("x-kolt-model", {}).get("domain") in {"cirExecutable", "cirDeclarations"}
                    and (kind := shape.get("properties", {}).get("k", {}).get("const")) is not None}
 
 TYPE_TAGS = {"fqn", "tv", "star", "projection", "fn", "nullable", "oblivious", "array", "byRef", "ptr", "fnPtr", "mod"}
@@ -205,7 +205,7 @@ STR_OK = {
                                                 # clrPropGet/clrPropSet (get/set) or the default-indexed-property accessor
                                                 # (index-get/index-set), so it never survives to CIR. A marker, not a type slot.
     "id", "phase", "role",                      # §2.7 plan ids and lexical local-declaration ids
-                                                # (`dotkt$bN` / `cir$bN`, also the `bindRef.id` that reads it), the
+                                                # (`kolt$bN` / `cir$bN`, also the `bindRef.id` that reads it), the
                                                 # evaluation PHASE enum (recv/arg/default) and the source-level ROLE a
                                                 # storage diagnostic names the value by ("receiver of 'copy'"). The
                                                 # role travels onto the lowered `var`. Names/enums, not type slots.
@@ -223,7 +223,7 @@ STR_OK = {
     "typeFrame",                               # bir2cir-internal generic-frame vocabulary (currently "dense").
     "declaringLocalFunctionId",                # #225 optional lexical owner of a synthetic captured-var ref cell.
     "nestedIn",                                 # CIR enclosing-type name (owner-FQN island — §2.2.1). (The applied-attribute
-                                                # `attr` type is now a structured `{t:fqn}` node — #48; kotc flags an
+                                                # `attr` type is now a structured `{t:fqn}` node — #48; koltc flags an
                                                 # imported .NET attr with `attrClr:true`, which bir2cir AttrExternalNormalize
                                                 # consumes into the `attrExternal` bool. No `clr:` prefix, no attr string.)
     "attrAssembly",                             # exact external custom-attribute declaration assembly identity;
@@ -249,7 +249,7 @@ STR_OK = {
                                                  # carrier-encodes them into [KotlinNullableGeneric] for dll2klib.
                                                  # Payloads, NOT type slots.
     "companionReceiver",                         # #382: the Kotlin type a COMPANION EXTENSION (`companion fun C.f()`)
-                                                 # is associated with, stashed by kotc as a canonical-JSON string so the
+                                                 # is associated with, stashed by koltc as a canonical-JSON string so the
                                                  # CLR type-lowering passes leave the KOTLIN identity untouched.
                                                  # RoundtripMetadata preserves it in the residual companion-extension field
                                                  # for dll2klib. A payload, NOT a value-type slot.
@@ -280,7 +280,7 @@ STR_OK = {
     "companionCaptureOwner", # Temporary local association key, not a type slot; consumed before CIR.
     # OWNER-FQN owner slots (§2.2.1 — a type IDENTITY used as a resolution key) are ALL structured `{t:fqn}` nodes now
     # (#48 fully realized): `owner` (callStatic AND callInline.owner/callee), `ownerType`
-    # (callInstance/field/setField/staticField, incl. the top-level-file-class + interop-extension owners kotc formerly
+    # (callInstance/field/setField/staticField, incl. the top-level-file-class + interop-extension owners koltc formerly
     # emitted as bare strings), `accessOwner`, and clr* `type`. bir2cir reads them via TypeJson.Read/OwnerName
     # and ilemit via SlotName/ParseOwnerSlot/ClrRef — both node-native. No owner-FQN string slot remains.
 }
@@ -315,7 +315,7 @@ VIS = {"public", "private", "protected", "internal", "protectedInternal"}
 
 # BIR vocabulary (§2.5). CIR tags instead come from the same phase-specific model used by the codecs.
 BIR_KINDS = {
-    # --- core expr/stmt (kotc emit) ---
+    # --- core expr/stmt (koltc emit) ---
     "local", "const", "this", "var", "setLocal", "field", "setField", "staticField",
     "callInstance", "callStatic", "callLocal", "localFunRef", "objMethod", "delegateInvoke",
     "binOp", "unaryOp", "conv", "cast", "samConvert", "isInst", "isInstRef", "objEq", "concat", "cond",
@@ -339,11 +339,11 @@ BIR_KINDS = {
     "tupleItem", "unsupportedExpr",
     "stackAlloc", "stackGet", "stackSet", "stackAsSpan",
     "byrefOf", "byrefLoad", "byrefStore",
-    # kotc-dialect CLR-only-vocab: a .NET event READ (`w.Changed`), the ClrEvent<T> handle. Emitted by kotc (a .NET
+    # koltc-dialect CLR-only-vocab: a .NET event READ (`w.Changed`), the ClrEvent<T> handle. Emitted by koltc (a .NET
     # event has no getter), materialized by bir2cir into a retained ClrEvent value with add/remove callbacks.
     # The dialect node never reaches ilemit/CIR; the ordinary runtime ClrEvent class does.
     "clrEventGet", "expressionQuote",
-    # kotc-dialect CLR-only-vocab for the .NET-event IMPLEMENT/RAISE feature (§4.2/§4.3, #187). BIR-only (kotc -> bir2cir):
+    # koltc-dialect CLR-only-vocab for the .NET-event IMPLEMENT/RAISE feature (§4.2/§4.3, #187). BIR-only (koltc -> bir2cir):
     #   clrEventBacking  — a per-event `by clrEvent(...)` directive (in a type's `clrEvents`; optional policyField names Kotlin storage; carries the handler
     #                      Kotlin fn type). bir2cir ClrEventImplBinding -> a real `<E>$delegate` field + a `clrEventDecl`.
     #   clrEventAccessor — the tagged body of a synthesized add_/remove_/raise_<E> accessor. bir2cir -> clrEventAccessorImpl.
@@ -437,7 +437,7 @@ class V:
                 self.err(f, path + "/" + key, message)
 
     def rich_enum_decl(self, f, path, o, is_type_decl):
-        """Validate kotc's exact current rich-enum type-declaration facts."""
+        """Validate koltc's exact current rich-enum type-declaration facts."""
         has_marker = "enumRich" in o
         has_carrier = "richEnum" in o
         if not has_marker and not has_carrier:
@@ -593,12 +593,12 @@ class V:
             clr = o.get("clr")
             delegate_families = {
                 "System.Func", "System.Action",
-                "DotKt.Runtime.CompilerServices.KFunc", "DotKt.Runtime.CompilerServices.KAction",
+                "Kolt.Runtime.CompilerServices.KFunc", "Kolt.Runtime.CompilerServices.KAction",
             }
             if clr is not None and clr not in delegate_families:
                 self.err(f, path, f"fn.clr={clr!r} is not a supported CIR delegate family")
             if f.endswith(".bir.json") and clr is not None:
-                self.err(f, path, "fn.clr is CIR-only and must not appear in kotc BIR")
+                self.err(f, path, "fn.clr is CIR-only and must not appear in koltc BIR")
             # suspendFnType is pre-erasure Kotlin metadata carried for [KotlinSuspendFunctionType];
             # it is not a CLR value/delegate slot and intentionally keeps the pure Kotlin fn shape.
             if f.endswith(".cir.json") and clr is None and not source_suspend_type:
@@ -631,12 +631,12 @@ class V:
         if t == "star" and f.endswith(".cir.json"):
             self.err(f, path, "Kotlin star projection must be lowered by bir2cir before CIR")
         # The three ECMA signature carriers are bir2cir-authored CIR facts: Kotlin source cannot spell a
-        # pointer, a multi-dimensional array or a custom modifier, so one in kotc's BIR is a producer defect.
+        # pointer, a multi-dimensional array or a custom modifier, so one in koltc's BIR is a producer defect.
         if f.endswith(".bir.json") and not native_signature:
             if t in ("ptr", "fnPtr", "mod"):
-                self.err(f, path, f"type {t!r} is a CIR-only ECMA signature carrier and must not appear in kotc BIR")
+                self.err(f, path, f"type {t!r} is a CIR-only ECMA signature carrier and must not appear in koltc BIR")
             if t == "array" and "rank" in o:
-                self.err(f, path, "array.rank is a CIR-only ECMA signature carrier and must not appear in kotc BIR")
+                self.err(f, path, "array.rank is a CIR-only ECMA signature carrier and must not appear in koltc BIR")
         # Custom modifiers also belong to local MethodDef/linkage signatures, but not value storage.
         # General-array ranks are physical CIR types, including retained native
         # array values outside member references. `ptr` likewise:
@@ -670,7 +670,7 @@ class V:
         if allowed is not None and val.get("kind") not in allowed:
             self.err(f, path, f"{key} must hold a reference of kind {sorted(allowed)}, got {val.get('kind')!r}")
         if f.endswith(".bir.json"):
-            self.err(f, path, "memberRef is a bir2cir-authored resolved member identity and must not appear in kotc BIR")
+            self.err(f, path, "memberRef is a bir2cir-authored resolved member identity and must not appear in koltc BIR")
 
     def member_ref(self, f, path, o):
         """#370: a memberRef must be a COMPLETE member identity — the point of the shape (spec §2.2.2).
@@ -961,7 +961,7 @@ class V:
                     self.member_ref(f, path, o)
                     self.err(f, path, f"a resolved member identity must ride on a frozen memberRef carrier key, not {carrier!r}")
                     if f.endswith(".bir.json"):
-                        self.err(f, path, "memberRef is a bir2cir-authored resolved member identity and must not appear in kotc BIR")
+                        self.err(f, path, "memberRef is a bir2cir-authored resolved member identity and must not appear in koltc BIR")
             if "clrFlagsOperation" in o:
                 role = o.get("clrFlagsOperation")
                 if f.endswith(".cir.json"):
@@ -1032,7 +1032,7 @@ class V:
                 if k == "constrainedCall" and "args" in o and not isinstance(o["args"], list):
                     self.err(f, path + "/args", "constrainedCall.args must be an array")
                 if k == "new":
-                    # kotc BIR and same-unit CIR constructions retain the aligned use-site vector. External CIR
+                    # koltc BIR and same-unit CIR constructions retain the aligned use-site vector. External CIR
                     # constructions consume it into memberRef.parameterTypes, so requiring argTypes there would
                     # duplicate the resolved declaration identity ilemit is required to trust.
                     needs_arg_types = f.endswith(".bir.json") or "memberRef" not in o
@@ -1129,14 +1129,14 @@ class V:
             # §2.7 PHASE SPLIT. The call-evaluation plan is BIR vocabulary: `callEval`/`bindRef` and the ctor
             # declaration's `delegationBindings` are lowered by CallEvalLowering, so a survivor in CIR means a plan
             # reached ilemit, which has no notion of one. `preStmts` is the CIR form of a delegation's plan and is
-            # authored by that same pass, so it must not appear in kotc's BIR.
+            # authored by that same pass, so it must not appear in koltc's BIR.
             if f.endswith(".cir.json"):
                 if o.get("k") == "binOp" and o.get("op") == "===":
                     self.err(f, path, "identity comparison must have physical operands and lower to == before CIR")
                 if o.get("k") == "samConvert":
                     self.err(f, path, "samConvert is a BIR operation and must be consumed before CIR")
-                if "dotktValueReturn" in o:
-                    self.err(f, path, "dotktValueReturn is an internal return-representation fact and must be consumed before CIR")
+                if "koltValueReturn" in o:
+                    self.err(f, path, "koltValueReturn is an internal return-representation fact and must be consumed before CIR")
                 if o.get("k") in ("callEval", "bindRef"):
                     self.err(f, path, f"{o['k']!r} is a BIR call-evaluation plan node and must be lowered before CIR")
                 if "delegationBindings" in o:

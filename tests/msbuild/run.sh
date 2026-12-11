@@ -21,7 +21,7 @@ fail=0
 WORK="$ROOT/build/tests-msbuild"
 mkdir -p "$WORK"
 # Build the compiler launcher once (a plain Java app) so the MSBuild EnsureKotlinClrCompiler bootstrap is a no-op.
-"$ROOT/gradlew" -q :kotc:installDist >/dev/null 2>&1
+"$ROOT/gradlew" -q :koltc:installDist >/dev/null 2>&1
 bash "$ROOT/tests/msbuild/klib-cache.sh" || fail=1
 
 # ktproj_run <absolute-project> <stderr-logfile> — build+run a .ktproj; echo its noise-filtered stdout;
@@ -141,7 +141,7 @@ incr_rc1=0; incr1="$(ktproj_run "$incr/app.ktproj" "$incr/run1.err")" || incr_rc
 rm -f "$incr/Shape.kt"
 printf 'class Shape(val w: Int, val h: Int) { fun area() = w * h }\nfun main() { println(Shape(3, 4).area()) }\n' > "$incr/App.kt"
 incr_rc2=0; incr2="$(ktproj_run "$incr/app.ktproj" "$incr/run2.err")" || incr_rc2=$?
-if ! grep -Fxq -- '-Xklib-zip-file-accessor-cache-limit=256' "$incr/obj/Debug/net10.0/dotkt-kotc.rsp"; then
+if ! grep -Fxq -- '-Xklib-zip-file-accessor-cache-limit=256' "$incr/obj/Debug/net10.0/kolt-koltc.rsp"; then
 	echo "FAIL ktproj-klib-zip-cache: SDK cache limit missing from frontend response"
 	fail=1
 fi
@@ -259,40 +259,40 @@ for cfg_root in "$cfg_debug_root" "$cfg_release_root"; do
 	if [[ -z "$config_msg" ]] && {
 		[[ ! -f "$cfg_root/bir/.stamp" ]] || [[ ! -f "$cfg_root/cir/.stamp" ]] \
 			|| [[ ! -f "$cfg_root/klib/ConfigReference.klib" ]] \
-			|| [[ ! -f "$cfg_root/dotkt-reference-klibs.rsp" ]] \
-			|| [[ ! -f "$cfg_root/dotkt-kotc.rsp" ]] \
-			|| [[ ! -f "$cfg_root/dotkt-bir2cir.rsp" ]] \
-			|| [[ ! -f "$cfg_root/dotkt-ilemit.rsp" ]] \
-			|| [[ ! -f "$cfg_root/dotkt-compile-options.txt" ]] \
-			|| [[ ! -f "$cfg_root/dotkt-emit-options.txt" ]];
+			|| [[ ! -f "$cfg_root/kolt-reference-klibs.rsp" ]] \
+			|| [[ ! -f "$cfg_root/kolt-koltc.rsp" ]] \
+			|| [[ ! -f "$cfg_root/kolt-bir2cir.rsp" ]] \
+			|| [[ ! -f "$cfg_root/kolt-ilemit.rsp" ]] \
+			|| [[ ! -f "$cfg_root/kolt-compile-options.txt" ]] \
+			|| [[ ! -f "$cfg_root/kolt-emit-options.txt" ]];
 	}; then
 		config_msg="incomplete compiler state under ${cfg_root#"$ROOT/"}"
 	fi
 done
 for cfg_root in "$cfg_debug_root" "$cfg_release_root"; do
-	for rsp in dotkt-kotc.rsp dotkt-bir2cir.rsp dotkt-ilemit.rsp; do
+	for rsp in kolt-koltc.rsp kolt-bir2cir.rsp kolt-ilemit.rsp; do
 		if [[ -z "$config_msg" ]] && (( $(wc -c < "$cfg_root/$rsp") <= 8191 )); then
 			config_msg="$rsp did not carry an argument set longer than cmd.exe's 8191-character limit"
 		fi
 	done
 done
-if [[ -z "$config_msg" ]] && { ! grep -q 'dotkt-kotc.rsp' "$config/debug-build.log" \
-	|| ! grep -q 'dotkt-bir2cir.rsp' "$config/debug-build.log" \
-	|| ! grep -q 'dotkt-ilemit.rsp' "$config/debug-build.log" \
-	|| ! grep -q 'dotkt-kotc.rsp' "$config/release-build.log" \
-	|| ! grep -q 'dotkt-bir2cir.rsp' "$config/release-build.log" \
-	|| ! grep -q 'dotkt-ilemit.rsp' "$config/release-build.log" \
-	|| grep -Eq 'kotc(\.bat)?"? .* -classpath |bir2cir\.dll" .*--compile-refs|ilemit\.dll" .*--(compile|runtime)-refs' "$config/debug-build.log" "$config/release-build.log"; }; then
+if [[ -z "$config_msg" ]] && { ! grep -q 'kolt-koltc.rsp' "$config/debug-build.log" \
+	|| ! grep -q 'kolt-bir2cir.rsp' "$config/debug-build.log" \
+	|| ! grep -q 'kolt-ilemit.rsp' "$config/debug-build.log" \
+	|| ! grep -q 'kolt-koltc.rsp' "$config/release-build.log" \
+	|| ! grep -q 'kolt-bir2cir.rsp' "$config/release-build.log" \
+	|| ! grep -q 'kolt-ilemit.rsp' "$config/release-build.log" \
+	|| grep -Eq 'koltc(\.bat)?"? .* -classpath |bir2cir\.dll" .*--compile-refs|ilemit\.dll" .*--(compile|runtime)-refs' "$config/debug-build.log" "$config/release-build.log"; }; then
 	config_msg="a compiler tool did not use its short response-file invocation"
 fi
 if [[ -z "$config_msg" ]] && awk '
-	/kotc(\.bat)?"? @|bir2cir\.dll" @|ilemit\.dll" @/ { if (length($0) > 8191) long = 1 }
+	/koltc(\.bat)?"? @|bir2cir\.dll" @|ilemit\.dll" @/ { if (length($0) > 8191) long = 1 }
 	END { exit long ? 0 : 1 }
 ' "$config/debug-build.log" "$config/release-build.log"; then
 	config_msg="a compiler tool invocation still exceeds cmd.exe's 8191-character limit"
 fi
-if [[ -z "$config_msg" ]] && { ! grep -q 'Semicolon;Probe.kt' "$cfg_debug_root/dotkt-kotc.rsp" \
-	|| ! grep -q 'Semicolon;Probe.kt' "$cfg_release_root/dotkt-kotc.rsp" \
+if [[ -z "$config_msg" ]] && { ! grep -q 'Semicolon;Probe.kt' "$cfg_debug_root/kolt-koltc.rsp" \
+	|| ! grep -q 'Semicolon;Probe.kt' "$cfg_release_root/kolt-koltc.rsp" \
 	|| ! grep -q 'semicolon-path-marker' "$cfg_debug_root/bir/Semicolon;Probe.bir.json" \
 	|| ! grep -q 'semicolon-path-marker' "$cfg_release_root/bir/Semicolon;Probe.bir.json"; }; then
 	config_msg="a whitespace/apostrophe/semicolon source path did not survive response-file parsing"
@@ -329,7 +329,7 @@ if [[ -z "$config_msg" ]]; then
 	dotnet build "$config/app/app.ktproj" -c Release --no-restore -v n --nologo >"$config/release-noop.log" 2>&1 \
 		|| config_msg="Release no-op rebuild failed"
 fi
-if [[ -z "$config_msg" ]] && grep -Eq 'DotKt: (projecting|compiling|lowering|emitting)' \
+if [[ -z "$config_msg" ]] && grep -Eq 'Kolt: (projecting|compiling|lowering|emitting)' \
 	"$config/debug-noop.log" "$config/release-noop.log"; then
 	config_msg="a configuration-local no-op rebuild reran the compiler pipeline"
 fi
@@ -355,11 +355,11 @@ if [[ -z "$config_msg" ]]; then
 		|| config_msg="Debug clean failed"
 fi
 if [[ -z "$config_msg" ]] && { [[ -e "$cfg_debug_root/bir" ]] || [[ -e "$cfg_debug_root/cir" ]] \
-	|| [[ -e "$cfg_debug_root/klib" ]] || [[ -e "$cfg_debug_root/dotkt-reference-klibs.rsp" ]] \
-	|| [[ -e "$cfg_debug_root/dotkt-kotc.rsp" ]] \
-	|| [[ -e "$cfg_debug_root/dotkt-bir2cir.rsp" ]] \
-	|| [[ -e "$cfg_debug_root/dotkt-ilemit.rsp" ]] \
-	|| [[ -e "$cfg_debug_root/dotkt-compile-options.txt" ]] \
+	|| [[ -e "$cfg_debug_root/klib" ]] || [[ -e "$cfg_debug_root/kolt-reference-klibs.rsp" ]] \
+	|| [[ -e "$cfg_debug_root/kolt-koltc.rsp" ]] \
+	|| [[ -e "$cfg_debug_root/kolt-bir2cir.rsp" ]] \
+	|| [[ -e "$cfg_debug_root/kolt-ilemit.rsp" ]] \
+	|| [[ -e "$cfg_debug_root/kolt-compile-options.txt" ]] \
 	|| [[ ! -f "$cfg_release_root/bir/ReleaseConfig.bir.json" ]] \
 	|| [[ ! -f "$cfg_release_root/cir/ReleaseConfig.cir.json" ]] \
 	|| [[ ! -f "$cfg_release_root/klib/ConfigReference.klib" ]]; }; then
@@ -373,7 +373,7 @@ else
 	for config_log in debug-build release-build debug-noop release-noop debug-rename debug-clean; do
 		[[ -f "$config/$config_log.log" ]] || continue
 		printf -- '--- %s.log ---\n' "$config_log"
-		grep -E 'DotKt:|error |Exception' "$config/$config_log.log" | tail -8 || true
+		grep -E 'Kolt:|error |Exception' "$config/$config_log.log" | tail -8 || true
 	done
 	fail=1
 fi
@@ -381,7 +381,7 @@ fi
 # #192: CROSS-TARGET reference-asset selection (target RID != host RID), end to end through MSBuild.
 # A RID-impl package ships ONE assembly identity as several physical files — a RID-neutral `lib/` placeholder plus
 # `runtimes/<rid>/lib/` implementations — and ilemit must load the asset the TARGET runtime would use.
-# DotKt.Toolchain.targets drives that by passing $(RuntimeIdentifier) / $(RuntimeIdentifierGraphPath) to the tool.
+# Kolt.Toolchain.targets drives that by passing $(RuntimeIdentifier) / $(RuntimeIdentifierGraphPath) to the tool.
 # The HOST-RID half of the contract is covered in-process by tests/interop; only a real `dotnet build -r <other-rid>`
 # can cover the cross-target half, so it lives in this process-boundary gate.
 #
@@ -389,7 +389,7 @@ fi
 # declares. #336 requires emission to remain contract-shaped regardless of that runtime implementation difference;
 # the target-RID selection is observed through the runtime-catalog diagnostic, plus the emitted metadata is checked
 # against the compile surface. Two probe assemblies cover both selection paths —
-# DotKt.Tests.Rid.Exact ships an EXACT target-RID asset, DotKt.Tests.Rid.Family ships only the RID FAMILY asset
+# Kolt.Tests.Rid.Exact ships an EXACT target-RID asset, Kolt.Tests.Rid.Family ships only the RID FAMILY asset
 # (win / unix), which is reachable ONLY by walking the RID fallback chain (win-x64 -> win; linux-x64 -> unix).
 #
 # The RID-neutral file is packaged under a DIFFERENT FILE NAME (`*.Portable.dll`) on purpose: a RID-specific restore
@@ -422,10 +422,10 @@ rid_probe() { # <out-name> <assembly-name> <family true|false> <full true|false>
 		-p:BaseIntermediateOutputPath="$rid/asm/$1/obj/" -v q --nologo >"$rid/asm-$1.log" 2>&1 \
 		|| die "rid-crosstarget: probe assembly '$1' failed to build — see build/tests-msbuild/rid-crosstarget/asm-$1.log"
 }
-rid_probe exact-full     DotKt.Tests.Rid.Exact  false true
-rid_probe exact-neutral  DotKt.Tests.Rid.Exact  false false
-rid_probe family-full    DotKt.Tests.Rid.Family true  true
-rid_probe family-neutral DotKt.Tests.Rid.Family true  false
+rid_probe exact-full     Kolt.Tests.Rid.Exact  false true
+rid_probe exact-neutral  Kolt.Tests.Rid.Exact  false false
+rid_probe family-full    Kolt.Tests.Rid.Family true  true
+rid_probe family-neutral Kolt.Tests.Rid.Family true  false
 
 # Pack the probe assets into a throwaway feed. Each argument is `<source dll>=><path inside the package>`.
 rid_pack() { # <package-id> <src=>packagepath>...
@@ -435,7 +435,7 @@ rid_pack() { # <package-id> <src=>packagepath>...
 		printf '<Project Sdk="Microsoft.NET.Sdk">\n  <PropertyGroup>\n'
 		printf '    <TargetFramework>net10.0</TargetFramework>\n'
 		printf '    <PackageId>%s</PackageId>\n    <Version>1.0.0</Version>\n' "$id"
-		printf '    <Description>DotKt cross-target RID-asset gate fixture.</Description>\n'
+		printf '    <Description>Kolt cross-target RID-asset gate fixture.</Description>\n'
 		printf '    <IncludeBuildOutput>false</IncludeBuildOutput>\n'
 		printf '    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>\n'
 		printf '    <NoWarn>NU5128;CS2008</NoWarn>\n'
@@ -449,17 +449,17 @@ rid_pack() { # <package-id> <src=>packagepath>...
 		|| die "rid-crosstarget: packing '$id' failed — see build/tests-msbuild/rid-crosstarget/pack-$id.log"
 }
 # The compile (`ref/`) surface declares the markers; the RID-neutral runtime (`lib/`) placeholders do not.
-rid_pack DotKt.Tests.Rid.Neutral \
-	"$rid/asm/exact-full/DotKt.Tests.Rid.Exact.dll=>ref/net10.0/DotKt.Tests.Rid.Exact.dll" \
-	"$rid/asm/family-full/DotKt.Tests.Rid.Family.dll=>ref/net10.0/DotKt.Tests.Rid.Family.dll" \
-	"$rid/asm/exact-neutral/DotKt.Tests.Rid.Exact.dll=>lib/net10.0/DotKt.Tests.Rid.Exact.Portable.dll" \
-	"$rid/asm/family-neutral/DotKt.Tests.Rid.Family.dll=>lib/net10.0/DotKt.Tests.Rid.Family.Portable.dll"
-rid_pack DotKt.Tests.Rid.ExactRids \
-	"$rid/asm/exact-full/DotKt.Tests.Rid.Exact.dll=>runtimes/win-x64/lib/net10.0/DotKt.Tests.Rid.Exact.dll" \
-	"$rid/asm/exact-full/DotKt.Tests.Rid.Exact.dll=>runtimes/linux-x64/lib/net10.0/DotKt.Tests.Rid.Exact.dll"
-rid_pack DotKt.Tests.Rid.FamilyRids \
-	"$rid/asm/family-full/DotKt.Tests.Rid.Family.dll=>runtimes/win/lib/net10.0/DotKt.Tests.Rid.Family.dll" \
-	"$rid/asm/family-full/DotKt.Tests.Rid.Family.dll=>runtimes/unix/lib/net10.0/DotKt.Tests.Rid.Family.dll"
+rid_pack Kolt.Tests.Rid.Neutral \
+	"$rid/asm/exact-full/Kolt.Tests.Rid.Exact.dll=>ref/net10.0/Kolt.Tests.Rid.Exact.dll" \
+	"$rid/asm/family-full/Kolt.Tests.Rid.Family.dll=>ref/net10.0/Kolt.Tests.Rid.Family.dll" \
+	"$rid/asm/exact-neutral/Kolt.Tests.Rid.Exact.dll=>lib/net10.0/Kolt.Tests.Rid.Exact.Portable.dll" \
+	"$rid/asm/family-neutral/Kolt.Tests.Rid.Family.dll=>lib/net10.0/Kolt.Tests.Rid.Family.Portable.dll"
+rid_pack Kolt.Tests.Rid.ExactRids \
+	"$rid/asm/exact-full/Kolt.Tests.Rid.Exact.dll=>runtimes/win-x64/lib/net10.0/Kolt.Tests.Rid.Exact.dll" \
+	"$rid/asm/exact-full/Kolt.Tests.Rid.Exact.dll=>runtimes/linux-x64/lib/net10.0/Kolt.Tests.Rid.Exact.dll"
+rid_pack Kolt.Tests.Rid.FamilyRids \
+	"$rid/asm/family-full/Kolt.Tests.Rid.Family.dll=>runtimes/win/lib/net10.0/Kolt.Tests.Rid.Family.dll" \
+	"$rid/asm/family-full/Kolt.Tests.Rid.Family.dll=>runtimes/unix/lib/net10.0/Kolt.Tests.Rid.Family.dll"
 
 # An isolated feed + package cache: the fixture packages keep version 1.0.0 across runs, so a shared cache would
 # serve a previous run's content.
@@ -486,16 +486,16 @@ cat > "$rid/app/app.ktproj" <<KTPROJ
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DotKt.Tests.Rid.Neutral" Version="1.0.0" />
-    <PackageReference Include="DotKt.Tests.Rid.ExactRids" Version="1.0.0" />
-    <PackageReference Include="DotKt.Tests.Rid.FamilyRids" Version="1.0.0" />
+    <PackageReference Include="Kolt.Tests.Rid.Neutral" Version="1.0.0" />
+    <PackageReference Include="Kolt.Tests.Rid.ExactRids" Version="1.0.0" />
+    <PackageReference Include="Kolt.Tests.Rid.FamilyRids" Version="1.0.0" />
   </ItemGroup>
   <Import Project="$ROOT/eng/KotlinClr.targets" />
 </Project>
 KTPROJ
 cat > "$rid/app/App.kt" <<'KOTLIN'
-import DotKt.Tests.Rid.ExactRidProbe
-import DotKt.Tests.Rid.FamilyRidProbe
+import Kolt.Tests.Rid.ExactRidProbe
+import Kolt.Tests.Rid.FamilyRidProbe
 
 // Both markers exist ONLY in the runtimes/<rid>/lib assets, never in the RID-neutral placeholder.
 fun exactMarker(): String = ExactRidProbe.TargetOnlyMarker()
@@ -512,14 +512,14 @@ rid_msg=""
 if (( rid_rc != 0 )); then
 	rid_msg="the -r $rid_target build failed (exit $rid_rc)"
 elif [[ ! -f "$rid_intermediate/bir/.stamp" || ! -f "$rid_intermediate/cir/.stamp" \
-	|| ! -d "$rid_intermediate/klib" || ! -f "$rid_intermediate/dotkt-reference-klibs.rsp" \
-	|| ! -f "$rid_intermediate/dotkt-compile-options.txt" ]]; then
+	|| ! -d "$rid_intermediate/klib" || ! -f "$rid_intermediate/kolt-reference-klibs.rsp" \
+	|| ! -f "$rid_intermediate/kolt-compile-options.txt" ]]; then
 	rid_msg="compiler intermediates are not rooted under the RID-specific IntermediateOutputPath"
-elif ! grep -qF "ilemit runtime: 'DotKt.Tests.Rid.Exact' has 2 RID builds; selected runtimes/$rid_target/lib asset for target $rid_target" "$rid/build.log"; then
+elif ! grep -qF "ilemit runtime: 'Kolt.Tests.Rid.Exact' has 2 RID builds; selected runtimes/$rid_target/lib asset for target $rid_target" "$rid/build.log"; then
 	# Also guards the fixture itself: a group that degenerated to one candidate would let the build pass vacuously.
-	rid_msg="ilemit did not report selecting the runtimes/$rid_target/lib asset of DotKt.Tests.Rid.Exact out of 2 candidates"
-elif ! grep -qF "ilemit runtime: 'DotKt.Tests.Rid.Family' has 2 RID builds; selected runtimes/$rid_family/lib asset for target $rid_target" "$rid/build.log"; then
-	rid_msg="ilemit did not fall back through the RID graph to the runtimes/$rid_family/lib asset of DotKt.Tests.Rid.Family for target $rid_target"
+	rid_msg="ilemit did not report selecting the runtimes/$rid_target/lib asset of Kolt.Tests.Rid.Exact out of 2 candidates"
+elif ! grep -qF "ilemit runtime: 'Kolt.Tests.Rid.Family' has 2 RID builds; selected runtimes/$rid_family/lib asset for target $rid_target" "$rid/build.log"; then
+	rid_msg="ilemit did not fall back through the RID graph to the runtimes/$rid_family/lib asset of Kolt.Tests.Rid.Family for target $rid_target"
 elif [[ ! -f "$rid_asm" ]]; then
 	rid_msg="no emitted assembly at ${rid_asm#$ROOT/}"
 elif ! LC_ALL=C grep -qa 'TargetOnlyMarker' "$rid_asm" || ! LC_ALL=C grep -qa 'FamilyOnlyMarker' "$rid_asm"; then
@@ -530,7 +530,7 @@ fi
 
 # Two replays of the emit step. Both copy the generated response file and change one argument; the CIR and resolved
 # reference set stay exactly what MSBuild produced, so neither needs a second build.
-rid_rsp="$rid_intermediate/dotkt-ilemit.rsp"
+rid_rsp="$rid_intermediate/kolt-ilemit.rsp"
 if [[ -z "$rid_msg" ]] && [[ ! -s "$rid_rsp" ]]; then
 	rid_msg="ilemit did not materialize its response file under the RID-specific IntermediateOutputPath"
 fi

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Kotlin covariance needs a private exact-return CLR MethodImpl body while
 // retaining the authored narrow declaration and its virtual forwarding slot.

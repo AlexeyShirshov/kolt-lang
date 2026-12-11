@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Metadata-only decoder unit: literal reflection metacharacters must not be
 // mistaken for nesting or signature syntax. No executable PE is synthesized.
@@ -45,7 +45,7 @@ var stamp = resolverType.GetMethod("ResolveInterfaceSlots", BindingFlags.Static 
 // The owning BIR records are internal compiler implementation types. Construct
 // the small authored MethodImpl input through their real setters, without
 // changing production visibility or manufacturing external MethodDefs.
-Type BirType(string name) => compiler.GetType("DotKt.Bir.Lowering." + name, true)!;
+Type BirType(string name) => compiler.GetType("Kolt.Bir.Lowering." + name, true)!;
 Array BirArray(string name, params object[] values)
 {
     var result = Array.CreateInstance(BirType(name), values.Length);
@@ -79,7 +79,7 @@ var expected = new Dictionary<string, TypeNode> {
 // A runtime-named ancestor must resolve through the normal compile catalog's
 // explicit stdlib twin mapping, even when no runtime twin was supplied.
 var contextOwner = new TypeNode.Fqn("NativePointers.IContextSlot");
-using (var referenceOnly = OpenIndex(inputs.Where(path => Path.GetFileName(path) != "DotKt.Stdlib.dll").ToArray()))
+using (var referenceOnly = OpenIndex(inputs.Where(path => Path.GetFileName(path) != "Kolt.Stdlib.dll").ToArray()))
 {
     object[] contextCall = { null!, referenceOnly, contextOwner, "Ping", 0, Array.Empty<TypeNode>(), null!,
         null!, null!, null!, null!, null!, null!, null! };

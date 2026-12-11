@@ -18,7 +18,7 @@ sealed partial class Emitter
             : definition.MakeGenericType(arguments);
 
     // The bare NAME a type slot carries, for a name-keyed opcode switch (const/conv).
-    static string SlotName(DotKt.Bir.TypeNode type) => (type as DotKt.Bir.TypeNode.Fqn)?.Name;
+    static string SlotName(Kolt.Bir.TypeNode type) => (type as Kolt.Bir.TypeNode.Fqn)?.Name;
 
     // A primitive type slot may now arrive as the @ClrTypeAlias BCL name ("System.Int32") rather than the CLR
     // shorthand ("int"): bir2cir routes primitives through the ref.dll alias index (the redundant hardcoded
@@ -36,7 +36,7 @@ sealed partial class Emitter
     };
 
     // A clr* owner/type slot is a structured Type node authored by bir2cir.
-    Type ClrRef(DotKt.Bir.TypeNode type) => MapType(type);
+    Type ClrRef(Kolt.Bir.TypeNode type) => MapType(type);
 
     // A bare type-IDENTITY string (no legacy grammar prefix — those are retired, #48): a CLR-shorthand primitive routes
     // through MapType (which owns the shorthand switch — `argTypes` may synthesize e.g. "string" so the ctor-overload
@@ -55,34 +55,34 @@ sealed partial class Emitter
         return type;
     }
 
-    TypeInfo SelfScopedDefinition(DotKt.Bir.TypeNode.Fqn type) =>
+    TypeInfo SelfScopedDefinition(Kolt.Bir.TypeNode.Fqn type) =>
         string.Equals(type.Assembly, _asmName, StringComparison.OrdinalIgnoreCase)
             ? _emittedMetadataTypes.GetValueOrDefault(type.Name)
                 ?? throw new InvalidOperationException($"The output assembly '{_asmName}' has no TypeDef '{type.Name}'")
             : null;
 
-    Type ResolveScopedType(DotKt.Bir.TypeNode.Fqn type) =>
+    Type ResolveScopedType(Kolt.Bir.TypeNode.Fqn type) =>
         SelfScopedDefinition(type)?.AsType ?? _target.ResolveType(type.Name, type.Assembly);
 
-    Type MapType(DotKt.Bir.TypeNode t) => t switch
+    Type MapType(Kolt.Bir.TypeNode t) => t switch
     {
         // Custom modifiers distinguish declaration signatures, not runtime value types.
         // Declaration emission separately writes their arrays through MapSignatureSlot.
-        DotKt.Bir.TypeNode.Mod m => MapType(m.Of),
-        DotKt.Bir.TypeNode.ByRef b => MapType(b.Of).MakeByRefType(),
-        DotKt.Bir.TypeNode.Array { SzArray: true, Rank: 1 } a => MapType(a.Elem).MakeArrayType(),
-        DotKt.Bir.TypeNode.Array a => MapType(a.Elem).MakeArrayType(a.Rank),
-        DotKt.Bir.TypeNode.Ptr p => MapType(p.Of).MakePointerType(),
-        DotKt.Bir.TypeNode.FnPtr pointer => FunctionPointerType(pointer),
-        DotKt.Bir.TypeNode.Nullable n => MapNullable(n),
-        DotKt.Bir.TypeNode.Tv tv => ResolveTv(tv),
-        DotKt.Bir.TypeNode.Fqn f when f.KotlinAssembly != null || f.ProducerRelative != null =>
+        Kolt.Bir.TypeNode.Mod m => MapType(m.Of),
+        Kolt.Bir.TypeNode.ByRef b => MapType(b.Of).MakeByRefType(),
+        Kolt.Bir.TypeNode.Array { SzArray: true, Rank: 1 } a => MapType(a.Elem).MakeArrayType(),
+        Kolt.Bir.TypeNode.Array a => MapType(a.Elem).MakeArrayType(a.Rank),
+        Kolt.Bir.TypeNode.Ptr p => MapType(p.Of).MakePointerType(),
+        Kolt.Bir.TypeNode.FnPtr pointer => FunctionPointerType(pointer),
+        Kolt.Bir.TypeNode.Nullable n => MapNullable(n),
+        Kolt.Bir.TypeNode.Tv tv => ResolveTv(tv),
+        Kolt.Bir.TypeNode.Fqn f when f.KotlinAssembly != null || f.ProducerRelative != null =>
             throw new InvalidOperationException($"Kotlin declaration '{f.Name}' reached CIR without a physical owner"),
-        DotKt.Bir.TypeNode.Fqn { Assembly: not null } f => f.Args is { Length: > 0 }
+        Kolt.Bir.TypeNode.Fqn { Assembly: not null } f => f.Args is { Length: > 0 }
             ? ConstructedType(ResolveScopedType(f), f.Args.Select(a => RequireGenericArgument(MapType(a), a)).ToArray())
             : ResolveScopedType(f),
-        DotKt.Bir.TypeNode.Fqn { Args: null } f => MapType(f.Name),   // reuse the shorthand / bare-FQN resolver
-        DotKt.Bir.TypeNode.Fqn f => ConstructGeneric(f.Name, f.Args),
+        Kolt.Bir.TypeNode.Fqn { Args: null } f => MapType(f.Name),   // reuse the shorthand / bare-FQN resolver
+        Kolt.Bir.TypeNode.Fqn f => ConstructGeneric(f.Name, f.Args),
         _ => throw new NotSupportedException($"unencodable CIR type node `{t.GetType().Name}`"),
     };
 
@@ -91,12 +91,12 @@ sealed partial class Emitter
         internal bool HasModifiers => Required.Length != 0 || Optional.Length != 0;
     }
 
-    DeclaredSignatureSlot MapSignatureSlot(DotKt.Bir.TypeNode type)
+    DeclaredSignatureSlot MapSignatureSlot(Kolt.Bir.TypeNode type)
     {
         var required = new List<Type>();
         var optional = new List<Type>();
-        var modifierOrder = type is DotKt.Bir.TypeNode.Mod { Of: DotKt.Bir.TypeNode.Mod } ? new List<bool>() : null;
-        while (type is DotKt.Bir.TypeNode.Mod modifier)
+        var modifierOrder = type is Kolt.Bir.TypeNode.Mod { Of: Kolt.Bir.TypeNode.Mod } ? new List<bool>() : null;
+        while (type is Kolt.Bir.TypeNode.Mod modifier)
         {
             (modifier.Req ? required : optional).Add(MapType(modifier.M));
             modifierOrder?.Add(modifier.Req);
@@ -113,7 +113,7 @@ sealed partial class Emitter
     // byte at DECL positions, computed by bir2cir). bir2cir strips + byte-walks reference nullables at decl positions;
     // any `{t:nullable,of:<reference>}` that still reaches here is a USAGE position (an owner/nested type-arg, e.g.
     // `Continuation<Any?>`) where nullability is compile-time-only and carries no byte — so it simply resolves bare.
-    Type MapNullable(DotKt.Bir.TypeNode.Nullable n)
+    Type MapNullable(Kolt.Bir.TypeNode.Nullable n)
     {
         var inner = MapType(n.Of);
         return IsValueType(inner) ? ConstructedType(Bcl("System.Nullable`1"), inner) : inner;
@@ -121,7 +121,7 @@ sealed partial class Emitter
 
     // A constructed generic from a structured Fqn(name, args): an emitted open type -> MakeGenericType, else a
     // referenced .NET generic by arity-suffixed FQN. Every argument must already be CLR-legal in CIR.
-    Type ConstructGeneric(string name, DotKt.Bir.TypeNode[] args)
+    Type ConstructGeneric(string name, Kolt.Bir.TypeNode[] args)
     {
         var mapped = args.Select(a => RequireGenericArgument(MapType(a), a)).ToArray();
         return ConstructedType(GenericDefinition(name, args.Length), mapped);
@@ -141,7 +141,7 @@ sealed partial class Emitter
         _types.TryGetValue(name, out var local) && local.TypeParams.Count == arity ? local : null;
 
     // Interface rows contain a nominal TypeDef, never an IL primitive shorthand.
-    Type InterfaceOwnerType(DotKt.Bir.TypeNode.Fqn spec, out TypeInfo local)
+    Type InterfaceOwnerType(Kolt.Bir.TypeNode.Fqn spec, out TypeInfo local)
     {
         if (spec.DeclarationAssembly != null)
         {
@@ -153,13 +153,13 @@ sealed partial class Emitter
     }
 
     // A System.Type token, unlike a value signature, may denote an open generic TypeDef.
-    Type MapTypeToken(DotKt.Bir.TypeNode type) =>
-        type is DotKt.Bir.TypeNode.Fqn { Args: null, DeclarationAssembly: null } f && _types.TryGetValue(f.Name, out var local)
+    Type MapTypeToken(Kolt.Bir.TypeNode type) =>
+        type is Kolt.Bir.TypeNode.Fqn { Args: null, DeclarationAssembly: null } f && _types.TryGetValue(f.Name, out var local)
             ? local.AsType : MapType(type);
 
     // A `tv` (scope + flattened index) -> the CLR generic-parameter builder: scope "method" -> the method's own params
     // (`!!i`, GenericMethodParameter), scope "type" -> the enclosing type's flattened params (`!i`, GenericTypeParameter).
-    Type ResolveTv(DotKt.Bir.TypeNode.Tv tv)
+    Type ResolveTv(Kolt.Bir.TypeNode.Tv tv)
     {
         var pool = tv.Scope == "method" ? _curMethodParams : _curTypeParams;
         if (pool != null && tv.I >= 0 && tv.I < pool.Count) return pool[tv.I];
@@ -171,11 +171,11 @@ sealed partial class Emitter
 
     // A type NAME slot that is NOT a structured node — a bare FQN / CLR-shorthand IDENTITY (an owner-FQN island, a
     // primitive shorthand). Every value type travels as a structured `{t:…}` node (MapType(TypeNode)); this string
-    // resolver handles ONLY the bare-identity slots. `dotkt$stackptr` is the one synthetic pseudo-type kept — a canonical
-    // compiler-internal identity in the `dotkt$` synthetic namespace (#48), NOT a Kotlin/CLR type.
+    // resolver handles ONLY the bare-identity slots. `kolt$stackptr` is the one synthetic pseudo-type kept — a canonical
+    // compiler-internal identity in the `kolt$` synthetic namespace (#48), NOT a Kotlin/CLR type.
     Type MapType(string t)
     {
-        if (t == "dotkt$stackptr") return Bcl("System.Byte").MakePointerType();   // a localloc'd stack buffer pointer (unverifiable)
+        if (t == "kolt$stackptr") return Bcl("System.Byte").MakePointerType();   // a localloc'd stack buffer pointer (unverifiable)
         return t switch
         {
             "void" => Bcl("System.Void"), "int" => Bcl("System.Int32"), "long" => Bcl("System.Int64"),
@@ -185,12 +185,12 @@ sealed partial class Emitter
             // .NET-aligned 8-bit tokens (#54): token "sbyte" is SIGNED (kotlin.Byte, -128..127); token "byte" is
             // UNSIGNED (kotlin.UByte, System.Byte, 0..255) — matching int/short/long naming.
             "short" => Bcl("System.Int16"), "sbyte" => Bcl("System.SByte"),
-            // A bare FQN identity (kotc's pure-FQN output — NO `@`/`clr:` marker): an in-assembly emitted type wins;
+            // A bare FQN identity (koltc's pure-FQN output — NO `@`/`clr:` marker): an in-assembly emitted type wins;
             // every other identity must resolve exactly from the declared reference universe.
             // A dot-LESS name not emitted in THIS assembly but present in a REFERENCED (--ref, LoadFrom'd) assembly is a
-            // real external type — a `dotkt$*` canonical synthetic (`dotkt$CharSequence`) OR a root-package library
+            // real external type — a `kolt$*` canonical synthetic (`kolt$CharSequence`) OR a root-package library
             // class (`Vec`/`Lib`/`Pt`, no namespace). Resolve it by reflection, don't fall to object. Before the TYPE flip
-            // these rode the `@dotkt$X`/`@Name` emitted-type-hint branch; kotc/bir2cir now emit the bare FQN, so a
+            // these rode the `@kolt$X`/`@Name` emitted-type-hint branch; koltc/bir2cir now emit the bare FQN, so a
             // dot-less name that resolves externally must route to ResolveType here.
             _ => EmittedDefinition(t, 0)?.AsType ?? ResolveType(t),
         };

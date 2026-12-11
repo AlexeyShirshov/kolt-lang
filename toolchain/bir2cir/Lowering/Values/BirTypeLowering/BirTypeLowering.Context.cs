@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 
 static partial class BirTypeLowering
 {
@@ -63,8 +63,8 @@ static partial class BirTypeLowering
     internal enum PhysicalSlotRole { Value, Return, Owner, Delegate, GenericArgument }
 
     static bool UsesCompilerVocabulary(TypeNode.Fqn type) => type.Assembly == null
-        && (type.KotlinAssembly == null || DotKt.Toolchain.ManagedReferenceCatalog.PhysicalAssemblyName(type.KotlinAssembly)
-            == DotKt.Toolchain.ManagedReferenceCatalog.StdlibAssemblyName(metadataBuild: false));
+        && (type.KotlinAssembly == null || Kolt.Toolchain.ManagedReferenceCatalog.PhysicalAssemblyName(type.KotlinAssembly)
+            == Kolt.Toolchain.ManagedReferenceCatalog.StdlibAssemblyName(metadataBuild: false));
 
     static bool IsKotlinUnitToken(TypeNode type) =>
         type is TypeNode.Fqn { Name: "kotlin.Unit", Args: null } unit && UsesCompilerVocabulary(unit);

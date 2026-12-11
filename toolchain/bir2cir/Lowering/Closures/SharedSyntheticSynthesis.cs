@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 // typed entry runs after closure synthesis and appends only new declarations.
 static partial class SharedSyntheticSynthesis
 {
-    public const string CharSeq = "dotkt$CharSequence";
+    public const string CharSeq = "kolt$CharSequence";
 
     // Scalar handoff to later physical storage/erasure owners.
     internal readonly record struct CellStorage(string Owner, string Field, int ConstructorParameter);

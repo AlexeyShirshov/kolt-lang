@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Ordinary event callbacks stay in the caller frame. ClosureSynthesis alone
 // owns their one rebind into dense physical class declarations.
@@ -126,7 +126,7 @@ static partial class ClrEventSubscriptionBinding
             var callbackType = new TypeNode.Fn(false, unit, new[] { handler });
             BirNewClosure Callback(bool add)
             {
-                var name = $"dotkt${scope}$Event{(add ? "Add" : "Remove")}{id}";
+                var name = $"kolt${scope}$Event{(add ? "Add" : "Remove")}{id}";
                 var fields = new List<BirCaptureDescriptor>();
                 var captures = new List<IBirExpression>();
                 IBirExpression receiver = null;

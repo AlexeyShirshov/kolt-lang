@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Select the binding-owned Kotlin implementation while receiver arguments still denote source types.
 // The resulting ordinary declaration-bound call participates in demand analysis and frame materialization;
@@ -78,7 +78,7 @@ static partial class CollectionHelperBinding
         };
         var anyN = new TypeNode.Nullable(new TypeNode.Fqn("kotlin.Any"));
         var description = new BirFileDeclaration {
-            FileClass = "DotKt.Runtime.CompilerServices.ValueDescriptionRuntimeKt",
+            FileClass = "Kolt.Runtime.CompilerServices.ValueDescriptionRuntimeKt",
             Methods = new[] { new BirFunctionDeclaration {
                 Name = "kotlinValueDescription", DeclarationId = "render-description", Static = true,
                 Params = new[] { new BirParameter { Name = "value", Type = anyN },

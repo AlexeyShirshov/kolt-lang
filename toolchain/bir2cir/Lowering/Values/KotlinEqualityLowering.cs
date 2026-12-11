@@ -1,12 +1,12 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Kotlin Any equality and hashing have one meaning regardless of the receiver's static
 // type. Native CLR object calls and nonvirtual super calls retain their target.
 static class KotlinEqualityLowering
 {
-    const string Owner = "DotKt.Runtime.CompilerServices.KotlinEqualityKt";
+    const string Owner = "Kolt.Runtime.CompilerServices.KotlinEqualityKt";
     static string EqualsMethod(bool nullSafe) => nullSafe ? "kotlinEquals" : "kotlinInstanceEquals";
     static readonly TypeNode Object = new TypeNode.Fqn("System.Object");
     static readonly TypeNode Bool = new TypeNode.Fqn("System.Boolean");

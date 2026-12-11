@@ -1,7 +1,7 @@
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Capture the Kotlin declaration before any representation pass can replace it with a wider CLR entry point.
 // Field visibility is explicit in BIR, including both source properties and private backing storage.

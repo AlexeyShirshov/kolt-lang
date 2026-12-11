@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // CALL-EVALUATION PLAN LOWERING (BIR `callEval`/`bindRef`/`delegationBindings` -> today's vocabulary).
 //
-// kotc emits an ORDERED PLAN at every call site whose values can acquire a second reader (docs/bir-cir-spec.md §2.7):
+// koltc emits an ORDERED PLAN at every call site whose values can acquire a second reader (docs/bir-cir-spec.md §2.7):
 // the receiver, the supplied arguments and the filled defaults, in Kotlin evaluation order, each a BINDING; every
 // reader — the call's own slot or a spliced default — is a `bindRef`, a pure READ.
 //
@@ -21,7 +21,7 @@ using DotKt.Bir.Lowering;
 //   * a binding with SEVERAL readers becomes a `var`, so the value is evaluated once and every reader loads it;
 //   * a binding NOTHING reads is evaluated as a `var` anyway, because Kotlin evaluates every value the call supplies —
 //     unless evaluating it is unobservable (ValueStability.IsDroppable), in which case it is dropped
-//     (docs/dotkt-semantics.md §7a);
+//     (docs/kolt-semantics.md §7a);
 //   * ORDER is never traded: if any binding becomes a `var`, every earlier non-stable binding becomes one too, or its
 //     evaluation would slide behind it. That rule is what the three failed attempts in PR #270 each gave up one of.
 //
@@ -89,7 +89,7 @@ static partial class CallEvalLowering
             var expr = (bindings[i] as JsonObject)["expr"];
             var count = reads[ids[i]];
             // NOTHING READS IT: the emitted call shape has no slot for this value. Q2 alone decides what happens then
-            // (docs/dotkt-semantics.md §7a) — drop it if evaluating it cannot be observed, otherwise evaluate it into
+            // (docs/kolt-semantics.md §7a) — drop it if evaluating it cannot be observed, otherwise evaluate it into
             // a local nobody reads, because Kotlin evaluated it. `stable` has no say here: it answers whether a value
             // may be read TWICE, which is not a licence to read it ZERO times.
             drop[i] = count == 0 && ValueStability.IsDroppable(expr);
@@ -464,7 +464,7 @@ static partial class CallEvalLowering
     /// Move every operand that is NOT part of an addressable location's own path into a local, in the location's own
     /// operand order, leaving a location expression the call can still take the address of.
     ///
-    /// Shape-agnostic on purpose: kotc renders an address through the ordinary expression emitter, so a location is
+    /// Shape-agnostic on purpose: koltc renders an address through the ordinary expression emitter, so a location is
     /// whatever the lvalue happens to be — a bare `local`, a field over a receiver chain, or an `arrayGet` over an
     /// array and an index. The rule is the same for all of them, and it is keyed on STORAGE-PATH IDENTITY rather than
     /// on side effects ([StaysInLocation]): only an operand whose ROLE is the next value-type link stays and is
@@ -542,7 +542,7 @@ static partial class CallEvalLowering
 
     static int ReadPos(Dictionary<string, int> pos, string id) => pos.TryGetValue(id, out var p) ? p : int.MaxValue;
 
-    /// The local's declared type. The binding's own `type` is the caller-instantiated semantic type kotc resolved and
+    /// The local's declared type. The binding's own `type` is the caller-instantiated semantic type koltc resolved and
     /// is used whenever it is closed; a type that still names a positional type VARIABLE would resolve in the wrong
     /// generic frame, so the bound value's own static type — concrete at this call site — is preferred then. Neither
     /// closed is a best effort rather than a refusal: refusing to bind is what duplicated the evaluation.
@@ -551,7 +551,7 @@ static partial class CallEvalLowering
         var declared = binding["type"];
         if (declared != null && TypeJson.Read(declared) is TypeNode d && !IsOpen(d)) return declared;
         // The declared type still names a positional type VARIABLE. The bound VALUE's own static type was stamped by
-        // kotc in the CALLER's frame, so it resolves where the local lives even when it is itself open — which the
+        // koltc in the CALLER's frame, so it resolves where the local lives even when it is itself open — which the
         // declared type, written in the CALLEE's frame, may not. Prefer it whenever there is one.
         var own = (binding["expr"] as JsonObject)?["sty"] ?? (binding["expr"] as JsonObject)?["type"];
         return own ?? declared;
@@ -600,18 +600,18 @@ static partial class CallEvalLowering
 
     /// The node kinds whose OPERANDS are evaluated once, in order, unconditionally, at the moment the node itself is
     /// evaluated — the "eager spine" a binding may be inlined onto. A call's own argument and receiver slots are here,
-    /// as are the coercions kotc wraps a slot in (`argExpr`'s nullable unwrap / boxed-`Any` cast) and the ordinary
+    /// as are the coercions koltc wraps a slot in (`argExpr`'s nullable unwrap / boxed-`Any` cast) and the ordinary
     /// operator shapes a materialised default is built from. Everything NOT listed defers: a `valueBlock` runs its
     /// statements first, a `cond` takes one branch, a loop repeats its body, a closure runs at some later time, and a
     /// value read there is not a value evaluated at the call. Listing the eager kinds rather than the lazy ones is
     /// deliberate — an unfamiliar kind then costs one local, not a reordered evaluation.
     ///
-    /// `binOp` is eager in BOTH operands here: the short-circuit forms do not exist at this phase — kotc lowers
+    /// `binOp` is eager in BOTH operands here: the short-circuit forms do not exist at this phase — koltc lowers
     /// `&amp;&amp;`/`||` to a `cond`, and the `binOp` spelling of them is minted by PrimitiveOperatorLowering, which runs
     /// after this pass.
     ///
-    /// Only kinds that can reach a plan are listed — what kotc emits, plus what the passes that author their own plans
-    /// build them over. The .NET property accesses (`clrPropGet`/`clrPropSet`) are NOT kotc vocabulary, so `Apply` never sees them; later authors can,
+    /// Only kinds that can reach a plan are listed — what koltc emits, plus what the passes that author their own plans
+    /// build them over. The .NET property accesses (`clrPropGet`/`clrPropSet`) are NOT koltc vocabulary, so `Apply` never sees them; later authors can,
     /// since `Materialise` is reachable from MemberCallSubstitution and from the suspend lowering. The exact-intrinsic
     /// count adapter authors an ordinary CLR call containing an eager `binOp`, both listed below. Other unlisted kinds
     /// take the CONSERVATIVE direction — the value is materialised into a local instead of being inlined — so a new

@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed partial class InlineExpansion
 {
     BirGraphValue ForwardLambdaArgs(BirGraphValue node, Dictionary<string, BirInlineLambda> lambdas)
     {
         if (node == null) return null;
-        // kotc identifies inline forwards at the source call. A plain call is
+        // koltc identifies inline forwards at the source call. A plain call is
         // not permission to search for and splice a same-name declaration.
         if (node is BirCallInline inline && inline.Args.HasValue)
             for (var index = 0; index < inline.Args.Value.Length; index++)
@@ -73,6 +73,6 @@ sealed partial class InlineExpansion
         if (node is BirCallInline call) throw new NotSupportedException(
             $"inline splice: a `callInline` (callee={(call.Callee.OrDefault() as TypeNode.Fqn)?.Name}) survived the pass un-spliced"
             + (call.Pc.IsPresent ? "" : " — it carries NO `pc`, so Rewrite silently skipped it")
-            + "; ilemit cannot emit a callInline. Fix the kotc emission or the splice gate.");
+            + "; ilemit cannot emit a callInline. Fix the koltc emission or the splice gate.");
     });
 }

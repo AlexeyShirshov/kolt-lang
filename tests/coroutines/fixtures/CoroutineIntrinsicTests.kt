@@ -18,7 +18,7 @@ import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import kotlin.coroutines.resume
 import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlin.coroutines.intrinsics.COROUTINE_SUSPENDED
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // ---- il-suspendintrinsic -------------------------------------------------------------------------------------
 // The uninterceptedOrReturn intrinsic passes the state machine itself as `c`; a synchronous `c.resume(v)` buffers

@@ -21,7 +21,7 @@ def payloads(method, name):
     return [metadata_attribute(attribute, method)
             for attribute in method.get("attrs", [])
             if attribute.get("attr", {}).get("name")
-            == "DotKt.Runtime.CompilerServices." + name + "Attribute"]
+            == "Kolt.Runtime.CompilerServices." + name + "Attribute"]
 
 
 producer, source, consumer = [json.load(open(path, encoding="utf-8")) for path in sys.argv[1:4]]
@@ -56,7 +56,7 @@ assert call["ownerType"] == {**call["memberRef"]["declaringType"], "assembly": "
 assert call["memberRef"]["genericArity"] == len(call["typeArgs"]) == 2
 context, element, value = call["calleeParams"]
 assert call["memberRef"]["parameterTypes"] == [
-    {**context, "assembly": "DotKt.Stdlib"}, {**element, "assembly": "DotKt.Stdlib"}, value,
+    {**context, "assembly": "Kolt.Stdlib"}, {**element, "assembly": "Kolt.Stdlib"}, value,
 ]
 def physical_type(value):
     if isinstance(value, dict):

@@ -4,7 +4,7 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Cir;
+using Kolt.Cir;
 
 // Operator/constant/array/concat expression emission (arithmetic, conversions, literals).
 sealed partial class Emitter

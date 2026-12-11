@@ -401,7 +401,7 @@ class DefaultArgCell {
 }
 
 // A CROSS-MODULE data-class `copy` that omits a field. The frontend artifact preserves no default VALUE for a
-// referenced callee, so kotc RECONSTRUCTS each omitted field as a read of the call's receiver; that read must take the
+// referenced callee, so koltc RECONSTRUCTS each omitted field as a read of the call's receiver; that read must take the
 // receiver's single-evaluation temp. Reconstructing it as a second RENDERING of the receiver expression ran the
 // receiver once per omitted field ON TOP of the call's own use of it. `kotlin.Pair`/`kotlin.Triple` come from the
 // stdlib, so every `copy` below is cross-module by construction.

@@ -1,7 +1,7 @@
 package kotlin.reflect.full
 
-import DotKt.Runtime.CompilerServices.kClassCompanionInstance
-import DotKt.Runtime.CompilerServices.kClassIsInterface
+import Kolt.Runtime.CompilerServices.kClassCompanionInstance
+import Kolt.Runtime.CompilerServices.kClassIsInterface
 import kotlin.reflect.KClass
 
 /** Whether the represented declaration is an interface. CLR aliases sharing one class token report the same kind. */

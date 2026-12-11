@@ -1,4 +1,4 @@
 +"name":"bounded"
 +"name":"boundedFormattable"
-+"name":"bounded$dotkt_suspend"
-+"name":"boundedFormattable$dotkt_suspend"
++"name":"bounded$kolt_suspend"
++"name":"boundedFormattable$kolt_suspend"

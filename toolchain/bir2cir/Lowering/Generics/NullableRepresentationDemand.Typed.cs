@@ -1,7 +1,7 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
-using RepresentationRole = DotKt.Bir.NullableRepresentationFrame.Role;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
+using RepresentationRole = Kolt.Bir.NullableRepresentationFrame.Role;
 using OwnerView = NullableRepresentationViews.Owner;
 using MethodView = NullableRepresentationViews.Method;
 

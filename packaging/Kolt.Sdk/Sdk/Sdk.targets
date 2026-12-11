@@ -1,0 +1,25 @@
+<Project>
+  <!-- The kt -> BIR -> CIL pipeline isn't here: it ships WITH the Kolt.Toolchain package
+       (build/Kolt.Toolchain.targets) and NuGet auto-imports it because Sdk.props references that package. So this
+  file only chains the standard .NET SDK. -->
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+
+  <!-- Include registrations from project and package imports in the IDE's
+       timestamp-based check, before it decides whether to invoke MSBuild. -->
+  <ItemGroup>
+    <UpToDateCheckInput Include="@(KoltCompilerPlugin)" />
+  </ItemGroup>
+
+  <!-- Validate each inner build from SDK-owned capability data. NuGet also rejects Kolt.Stdlib on an incompatible
+       TFM, but this diagnostic remains deterministic when a project deliberately opts out of the implicit stdlib. -->
+  <Target Name="KoltValidateTargetFramework"
+          BeforeTargets="PrepareForBuild"
+          Condition="'$(IsCrossTargetingBuild)' != 'true'">
+    <ItemGroup>
+      <_KoltSupportedVersion Include="$(KoltSupportedTargetFrameworkVersion)" />
+    </ItemGroup>
+    <Error Code="KOLTSDK001"
+           Condition="'$(TargetFrameworkIdentifier)' != '$(KoltSupportedTargetFrameworkIdentifier)' or '@(_KoltSupportedVersion->WithMetadataValue('Identity', '$(TargetFrameworkVersion)'))' == ''"
+           Text="Kolt SDK $(KoltVersion) does not support target framework '$(TargetFramework)'. Supported targets use $(KoltSupportedTargetFrameworkIdentifier) with versions @(_KoltSupportedVersion, ', '), including platform-qualified targets." />
+  </Target>
+</Project>

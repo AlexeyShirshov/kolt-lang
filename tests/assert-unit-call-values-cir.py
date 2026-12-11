@@ -4,7 +4,7 @@ import json
 import sys
 
 UNIT_VALUE = {"t": "fqn", "name": "kotlin.Unit"}
-UNIT_STORAGE_OWNER = {**UNIT_VALUE, "assembly": "DotKt.Stdlib"}
+UNIT_STORAGE_OWNER = {**UNIT_VALUE, "assembly": "Kolt.Stdlib"}
 
 
 def objects(value):
@@ -48,7 +48,7 @@ for block in blocks:
     assert result in ({"t": "fqn", "name": "void"}, {"t": "fqn", "name": "System.Void"}), call
     field = block["result"]["fieldRef"]
     assert field["kind"] == "field" and field["name"] == "INSTANCE", field
-    assert field["assembly"] == "DotKt.Stdlib", field
+    assert field["assembly"] == "Kolt.Stdlib", field
     assert field["declaringType"] == UNIT_VALUE, field
     assert field["returnType"] == UNIT_STORAGE_OWNER, field
 

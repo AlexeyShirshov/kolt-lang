@@ -3,9 +3,9 @@ using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
-using DotKt.Bir;
+using Kolt.Bir;
 
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 // The scalar records are shared by metadata constants and executable constants.
 // Only the schema-declared scalar subset implements this role.

@@ -3,34 +3,34 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
-    <DotKtSharedIrDirectory Condition="'$(DotKtSharedIrDirectory)' == ''">$(MSBuildThisFileDirectory)../../../toolchain/bir-common</DotKtSharedIrDirectory>
-    <DotKtDll2KlibDirectory Condition="'$(DotKtDll2KlibDirectory)' == ''">$(MSBuildThisFileDirectory)../../../build/dll2klib-bin</DotKtDll2KlibDirectory>
+    <KoltSharedIrDirectory Condition="'$(KoltSharedIrDirectory)' == ''">$(MSBuildThisFileDirectory)../../../toolchain/bir-common</KoltSharedIrDirectory>
+    <KoltDll2KlibDirectory Condition="'$(KoltDll2KlibDirectory)' == ''">$(MSBuildThisFileDirectory)../../../build/dll2klib-bin</KoltDll2KlibDirectory>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(DotKtSharedIrDirectory)/TypeNode.cs" Link="TypeNode.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/TypeNode.Model.Generated.cs" Link="TypeNode.Model.Generated.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/TypeNode.Json.Generated.cs" Link="TypeNode.Json.Generated.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/TypeNode.MessagePack.Generated.cs" Link="TypeNode.MessagePack.Generated.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/TypeNodeCarrier.cs" Link="TypeNodeCarrier.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/DeclarationIdentityMetadata.cs" Link="DeclarationIdentityMetadata.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/NullableRepresentationFrame.cs" Link="NullableRepresentationFrame.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/BirJson.cs" Link="BirJson.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/BirCarrier.MessagePack.cs" Link="BirCarrier.MessagePack.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/SlotMetadata.cs" Link="SlotMetadata.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/TypeMetadata.cs" Link="TypeMetadata.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/CompilerCarrierCatalog.cs" Link="CompilerCarrierCatalog.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/MemberMetadata.cs" Link="MemberMetadata.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/MemberInvocationMetadata.cs" Link="MemberInvocationMetadata.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/NativeSignatureReader.cs" Link="NativeSignatureReader.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/../ref-common/RawSignatureTypeProvider.cs" Link="RawSignatureTypeProvider.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/IrMessagePack.cs" Link="IrMessagePack.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/LiteralText.cs" Link="LiteralText.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/../dll2klib/MetadataAttributes.cs" Link="MetadataAttributes.cs" />
-    <Compile Include="$(DotKtSharedIrDirectory)/../dll2klib/NullableFrameMetadata.cs" Link="NullableFrameMetadata.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/TypeNode.cs" Link="TypeNode.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/TypeNode.Model.Generated.cs" Link="TypeNode.Model.Generated.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/TypeNode.Json.Generated.cs" Link="TypeNode.Json.Generated.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/TypeNode.MessagePack.Generated.cs" Link="TypeNode.MessagePack.Generated.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/TypeNodeCarrier.cs" Link="TypeNodeCarrier.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/DeclarationIdentityMetadata.cs" Link="DeclarationIdentityMetadata.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/NullableRepresentationFrame.cs" Link="NullableRepresentationFrame.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/BirJson.cs" Link="BirJson.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/BirCarrier.MessagePack.cs" Link="BirCarrier.MessagePack.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/SlotMetadata.cs" Link="SlotMetadata.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/TypeMetadata.cs" Link="TypeMetadata.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/CompilerCarrierCatalog.cs" Link="CompilerCarrierCatalog.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/MemberMetadata.cs" Link="MemberMetadata.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/MemberInvocationMetadata.cs" Link="MemberInvocationMetadata.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/NativeSignatureReader.cs" Link="NativeSignatureReader.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/../ref-common/RawSignatureTypeProvider.cs" Link="RawSignatureTypeProvider.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/IrMessagePack.cs" Link="IrMessagePack.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/LiteralText.cs" Link="LiteralText.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/../dll2klib/MetadataAttributes.cs" Link="MetadataAttributes.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/../dll2klib/NullableFrameMetadata.cs" Link="NullableFrameMetadata.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="MessagePack">
-      <HintPath>$(DotKtDll2KlibDirectory)/MessagePack.dll</HintPath>
+      <HintPath>$(KoltDll2KlibDirectory)/MessagePack.dll</HintPath>
     </Reference>
   </ItemGroup>
 </Project>

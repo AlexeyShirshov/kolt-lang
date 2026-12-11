@@ -26,7 +26,7 @@ with (root / "trace").open("a") as trace:
     trace.write(json.dumps([stage, project, sys.argv[3:]]) + "\n")
 if stage == os.environ.get("FAIL_STAGE"):
     sys.exit("controlled " + stage + " failure")
-cache = root / "packages" / "dotkt.sdk" / "1.0" / "compiler"
+cache = root / "packages" / "kolt.sdk" / "1.0" / "compiler"
 if stage == "restore":
     if not cache.exists():
         cache.parent.mkdir(parents=True, exist_ok=True)
@@ -51,7 +51,7 @@ visit(project)
 
 class CohortTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix="dotkt-nunit-cohort-")
+        self.temp = tempfile.TemporaryDirectory(prefix="kolt-nunit-cohort-")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "repo with spaces"
         for name in ("bin", "build", "outputs", "packages/nunit"):
@@ -109,7 +109,7 @@ class CohortTests(unittest.TestCase):
                 self.assertNotIn("--no-incremental", args)
                 self.assertIn("-p:CustomAfterMicrosoftCommonTargets=" +
                               str(self.root / "tests/support/nunit/record-ir.targets"), args)
-                self.assertIn("-p:DotKtTestIrManifest=" + str(self.root / "build/nunit-ir-corpus.pending"), args)
+                self.assertIn("-p:KoltTestIrManifest=" + str(self.root / "build/nunit-ir-corpus.pending"), args)
 
     def test_restore_or_clean_failure_stops_preparation(self):
         for stage in ("restore", "clean"):

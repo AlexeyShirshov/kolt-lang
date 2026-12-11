@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class UncheckedGenericCastReturnErasure
 {
@@ -12,7 +12,7 @@ static partial class UncheckedGenericCastReturnErasure
         var erased = new TypeNode.Fqn("object");
         var methodVariable = new TypeNode.Tv("method", 0);
         var ownerVariable = new TypeNode.Tv("type", 0);
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         metadata.MemberBindings.Add(new("Producer", "read", 0, null, false, true,
             ReturnType: erased, MethodArity: 1, KotlinReturnType: methodVariable));
         metadata.MemberBindings.Add(new("Owner", "readOwner", 0, null, false, false,

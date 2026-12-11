@@ -380,7 +380,7 @@ fun nvS(): String? { nvM++; return "hey" }
 fun nvSn(): String? { nvM++; return null }
 
 // ---- il-safecallnvnullable : #198 safe-call over a VALUE-NULLABLE member (`b?.n` where `n: Int?`). `b.n` is already
-// `Nullable<Int>`, so `b?.n` flattens to that same `Nullable<Int>` — kotc must NOT re-wrap it (a
+// `Nullable<Int>`, so `b?.n` flattens to that same `Nullable<Int>` — koltc must NOT re-wrap it (a
 // `newobj Nullable<int>(Nullable<int>)` -> InvalidProgram). Non-float twin of FloatTests' FltSafeNND repro. ---------
 class NvIntBox(val n: Int?)
 // arm-1 twin: a VALUE-NULLABLE RECEIVER (`Int?`) whose member (an extension returning `Int?`) is ALSO value-nullable

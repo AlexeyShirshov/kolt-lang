@@ -10,45 +10,45 @@
 
 package kotlin.collections
 
-import DotKt.Runtime.CompilerServices.KotlinMutableCollectionSlots
-import DotKt.Runtime.CompilerServices.KotlinIteratorValueSlot
-import DotKt.Runtime.CompilerServices.KotlinListIteratorValueSlot
-import DotKt.Runtime.CompilerServices.KotlinMutableCollectionAddSlot
-import DotKt.Runtime.CompilerServices.KotlinMutableIteratorSlots
-import DotKt.Runtime.CompilerServices.KotlinMutableListSlots
-import DotKt.Runtime.CompilerServices.KotlinMutableListSetSlot
-import DotKt.Runtime.CompilerServices.KotlinMutableListRemoveAtSlot
-import DotKt.Runtime.CompilerServices.KotlinCollectionDefaultSlots
-import DotKt.Runtime.CompilerServices.KotlinListDefaultSlots
-import DotKt.Runtime.CompilerServices.listIteratorHasNextErased
-import DotKt.Runtime.CompilerServices.listIteratorHasPreviousErased
-import DotKt.Runtime.CompilerServices.listIteratorNextErased
-import DotKt.Runtime.CompilerServices.listIteratorNextIndexErased
-import DotKt.Runtime.CompilerServices.listIteratorPreviousErased
-import DotKt.Runtime.CompilerServices.listIteratorPreviousIndexErased
-import DotKt.Runtime.CompilerServices.mutableCollectionAddErased
-import DotKt.Runtime.CompilerServices.mutableCollectionRemoveErased
-import DotKt.Runtime.CompilerServices.mutableCollectionReplaceErased
-import DotKt.Runtime.CompilerServices.mutableListGetErased
-import DotKt.Runtime.CompilerServices.mutableListInsertErased
-import DotKt.Runtime.CompilerServices.mutableListAddErased
-import DotKt.Runtime.CompilerServices.mutableListIteratorAddErased
-import DotKt.Runtime.CompilerServices.mutableListIteratorSetErased
-import DotKt.Runtime.CompilerServices.mutableListRemoveAtErased
-import DotKt.Runtime.CompilerServices.mutableListSetErased
-import DotKt.Runtime.CompilerServices.mutableIteratorHasNextErased
-import DotKt.Runtime.CompilerServices.mutableIteratorNextErased
-import DotKt.Runtime.CompilerServices.mutableIteratorRemoveErased
-import DotKt.Runtime.CompilerServices.projectedCollectionCountErased
-import DotKt.Runtime.CompilerServices.projectedListCountErased
-import DotKt.Runtime.CompilerServices.projectedMutableListCountErased
-import DotKt.Runtime.CompilerServices.projectedSetCountErased
-import DotKt.Runtime.CompilerServices.projectedMembershipContainsErased
-import DotKt.Runtime.CompilerServices.projectedViewEnumeratorErased
-import DotKt.Runtime.CompilerServices.projectedViewCountErased
-import DotKt.Runtime.CompilerServices.projectedMutableSetCountErased
-import DotKt.Runtime.CompilerServices.projectedMutableCollectionCountErased
-import DotKt.Runtime.CompilerServices.projectedListViewGetErased
+import Kolt.Runtime.CompilerServices.KotlinMutableCollectionSlots
+import Kolt.Runtime.CompilerServices.KotlinIteratorValueSlot
+import Kolt.Runtime.CompilerServices.KotlinListIteratorValueSlot
+import Kolt.Runtime.CompilerServices.KotlinMutableCollectionAddSlot
+import Kolt.Runtime.CompilerServices.KotlinMutableIteratorSlots
+import Kolt.Runtime.CompilerServices.KotlinMutableListSlots
+import Kolt.Runtime.CompilerServices.KotlinMutableListSetSlot
+import Kolt.Runtime.CompilerServices.KotlinMutableListRemoveAtSlot
+import Kolt.Runtime.CompilerServices.KotlinCollectionDefaultSlots
+import Kolt.Runtime.CompilerServices.KotlinListDefaultSlots
+import Kolt.Runtime.CompilerServices.listIteratorHasNextErased
+import Kolt.Runtime.CompilerServices.listIteratorHasPreviousErased
+import Kolt.Runtime.CompilerServices.listIteratorNextErased
+import Kolt.Runtime.CompilerServices.listIteratorNextIndexErased
+import Kolt.Runtime.CompilerServices.listIteratorPreviousErased
+import Kolt.Runtime.CompilerServices.listIteratorPreviousIndexErased
+import Kolt.Runtime.CompilerServices.mutableCollectionAddErased
+import Kolt.Runtime.CompilerServices.mutableCollectionRemoveErased
+import Kolt.Runtime.CompilerServices.mutableCollectionReplaceErased
+import Kolt.Runtime.CompilerServices.mutableListGetErased
+import Kolt.Runtime.CompilerServices.mutableListInsertErased
+import Kolt.Runtime.CompilerServices.mutableListAddErased
+import Kolt.Runtime.CompilerServices.mutableListIteratorAddErased
+import Kolt.Runtime.CompilerServices.mutableListIteratorSetErased
+import Kolt.Runtime.CompilerServices.mutableListRemoveAtErased
+import Kolt.Runtime.CompilerServices.mutableListSetErased
+import Kolt.Runtime.CompilerServices.mutableIteratorHasNextErased
+import Kolt.Runtime.CompilerServices.mutableIteratorNextErased
+import Kolt.Runtime.CompilerServices.mutableIteratorRemoveErased
+import Kolt.Runtime.CompilerServices.projectedCollectionCountErased
+import Kolt.Runtime.CompilerServices.projectedListCountErased
+import Kolt.Runtime.CompilerServices.projectedMutableListCountErased
+import Kolt.Runtime.CompilerServices.projectedSetCountErased
+import Kolt.Runtime.CompilerServices.projectedMembershipContainsErased
+import Kolt.Runtime.CompilerServices.projectedViewEnumeratorErased
+import Kolt.Runtime.CompilerServices.projectedViewCountErased
+import Kolt.Runtime.CompilerServices.projectedMutableSetCountErased
+import Kolt.Runtime.CompilerServices.projectedMutableCollectionCountErased
+import Kolt.Runtime.CompilerServices.projectedListViewGetErased
 
 /** Variance-independent mutable-list face used after `MutableIterable<out T>` has widened its element type. */
 @kotlin.clr.ClrTypeAlias("System.Collections.IList")
@@ -61,14 +61,14 @@ private interface ClrRawMutableList {
 private class ClrErasedMutableIteratorAdapter<T>(private val iterator: Any) : MutableIterator<T>, KotlinIteratorValueSlot {
     override fun hasNext(): Boolean = mutableIteratorHasNextErased(iterator)
     override fun next(): T = mutableIteratorNextErased(iterator) as T
-    override fun dotktNextValue(): Any? = mutableIteratorNextErased(iterator)
+    override fun koltNextValue(): Any? = mutableIteratorNextErased(iterator)
     override fun remove() = mutableIteratorRemoveErased(iterator)
 }
 
 private class ClrProjectedIterator<T>(private val iterator: Iterator<Any?>) : Iterator<T>, KotlinIteratorValueSlot {
     override fun hasNext(): Boolean = iterator.hasNext()
     override fun next(): T = iterator.next() as T
-    override fun dotktNextValue(): Any? = iterator.next()
+    override fun koltNextValue(): Any? = iterator.next()
 }
 
 public fun <T> clrProjectedIterator(iterable: Any): Iterator<T> =
@@ -82,12 +82,12 @@ public fun <T> clrProjectedViewIterator(source: Any, preferredView: Any?, family
 
 public fun <T> clrProjectedViewIsEmpty(source: Any, preferredView: Any?, family: Int): Boolean {
     val slots = source as? KotlinCollectionDefaultSlots
-    return slots?.dotktIsEmpty() ?: (projectedViewCountErased(source, preferredView, family) == 0)
+    return slots?.koltIsEmpty() ?: (projectedViewCountErased(source, preferredView, family) == 0)
 }
 
 public fun <T> clrProjectedViewContains(source: Any, preferredView: Any?, family: Int, element: Any?): Boolean {
     val slots = source as? KotlinCollectionDefaultSlots
-    if (slots != null) return slots.dotktContains(element)
+    if (slots != null) return slots.koltContains(element)
     val native = projectedMembershipContainsErased(source, preferredView, family, element)
     if (native != null) return native
     val iterator = clrProjectedViewIterator<Any?>(source, preferredView, family)
@@ -97,7 +97,7 @@ public fun <T> clrProjectedViewContains(source: Any, preferredView: Any?, family
 
 public fun <T> clrProjectedViewContainsAll(source: Any, preferredView: Any?, family: Int, elements: Collection<T>): Boolean {
     val slots = source as? KotlinCollectionDefaultSlots
-    if (slots != null) return slots.dotktContainsAll(elements)
+    if (slots != null) return slots.koltContainsAll(elements)
     for (element in elements) if (!clrProjectedViewContains<T>(source, preferredView, family, element)) return false
     return true
 }
@@ -107,7 +107,7 @@ public fun <T> clrProjectedViewGet(source: Any, preferredView: Any?, family: Int
 
 private fun clrProjectedViewFindIndex(source: Any, preferredView: Any?, family: Int, element: Any?, last: Boolean): Int {
     val slots = source as? KotlinListDefaultSlots
-    if (slots != null) return if (last) slots.dotktLastIndexOf(element) else slots.dotktIndexOf(element)
+    if (slots != null) return if (last) slots.koltLastIndexOf(element) else slots.koltIndexOf(element)
     var found = -1
     var index = 0
     val iterator = clrProjectedViewIterator<Any?>(source, preferredView, family)
@@ -129,19 +129,19 @@ public fun <T> clrProjectedViewLastIndexOf(source: Any, preferredView: Any?, fam
 
 public fun <T> clrProjectedViewListIterator(source: Any, preferredView: Any?, family: Int): ListIterator<T> {
     val slots = source as? KotlinListDefaultSlots
-    if (slots != null) return ClrErasedListIteratorAdapter(slots.dotktListIterator())
+    if (slots != null) return ClrErasedListIteratorAdapter(slots.koltListIterator())
     return ClrProjectedListIterationView<T>(source, preferredView, family).listIterator()
 }
 
 public fun <T> clrProjectedViewListIteratorAt(source: Any, preferredView: Any?, family: Int, index: Int): ListIterator<T> {
     val slots = source as? KotlinListDefaultSlots
-    if (slots != null) return ClrErasedListIteratorAdapter(slots.dotktListIteratorAt(index))
+    if (slots != null) return ClrErasedListIteratorAdapter(slots.koltListIteratorAt(index))
     return ClrProjectedListIterationView<T>(source, preferredView, family).listIterator(index)
 }
 
 public fun <T> clrProjectedViewSubList(source: Any, preferredView: Any?, family: Int, fromIndex: Int, toIndex: Int): List<T> {
     val slots = source as? KotlinListDefaultSlots
-    if (slots != null) return slots.dotktSubList(fromIndex, toIndex) as List<T>
+    if (slots != null) return slots.koltSubList(fromIndex, toIndex) as List<T>
     return ClrProjectedListView(source, fromIndex, toIndex, preferredView)
 }
 
@@ -157,7 +157,7 @@ public fun <T> MutableCollection<T>.clrCollNativeAdd(element: T): Unit = TODO("c
  */
 public fun <T> clrCollAdd(c: MutableCollection<T>, element: T): Boolean {
     val slots = c as? KotlinMutableCollectionAddSlot
-    if (slots != null) return slots.dotktAdd(element)
+    if (slots != null) return slots.koltAdd(element)
     val before = c.size
     c.clrCollNativeAdd(element)
     return c.size != before
@@ -178,37 +178,37 @@ private fun <T> clrProjectedCollSnapshot(source: Any): ArrayList<T> {
 
 public fun <T> clrProjectedCollIsEmpty(c: Any): Boolean {
     val slots = c as? KotlinCollectionDefaultSlots
-    return slots?.dotktIsEmpty() ?: (projectedCollectionCountErased(c) == 0)
+    return slots?.koltIsEmpty() ?: (projectedCollectionCountErased(c) == 0)
 }
 
 public fun <T> clrProjectedListIsEmpty(c: Any): Boolean {
     val slots = c as? KotlinCollectionDefaultSlots
-    return slots?.dotktIsEmpty() ?: (projectedListCountErased(c) == 0)
+    return slots?.koltIsEmpty() ?: (projectedListCountErased(c) == 0)
 }
 
 public fun <T> clrProjectedMutableListIsEmpty(c: Any): Boolean {
     val slots = c as? KotlinCollectionDefaultSlots
-    return slots?.dotktIsEmpty() ?: (projectedMutableListCountErased(c) == 0)
+    return slots?.koltIsEmpty() ?: (projectedMutableListCountErased(c) == 0)
 }
 
 public fun <T> clrProjectedSetIsEmpty(c: Any): Boolean {
     val slots = c as? KotlinCollectionDefaultSlots
-    return slots?.dotktIsEmpty() ?: (projectedSetCountErased(c) == 0)
+    return slots?.koltIsEmpty() ?: (projectedSetCountErased(c) == 0)
 }
 
 public fun <T> clrProjectedMutableSetIsEmpty(c: Any): Boolean {
     val slots = c as? KotlinCollectionDefaultSlots
-    return slots?.dotktIsEmpty() ?: (projectedMutableSetCountErased(c) == 0)
+    return slots?.koltIsEmpty() ?: (projectedMutableSetCountErased(c) == 0)
 }
 
 public fun <T> clrProjectedMutableCollIsEmpty(c: Any): Boolean {
     val slots = c as? KotlinCollectionDefaultSlots
-    return slots?.dotktIsEmpty() ?: (projectedMutableCollectionCountErased(c) == 0)
+    return slots?.koltIsEmpty() ?: (projectedMutableCollectionCountErased(c) == 0)
 }
 
 public fun <T> clrProjectedCollContains(c: Any, element: T): Boolean {
     val slots = c as? KotlinCollectionDefaultSlots
-    if (slots != null) return slots.dotktContains(element)
+    if (slots != null) return slots.koltContains(element)
     val native = projectedMembershipContainsErased(c, null, 1, element)
     if (native != null) return native
     val iterator = iteratorOverRawEnumerable(c)
@@ -218,14 +218,14 @@ public fun <T> clrProjectedCollContains(c: Any, element: T): Boolean {
 
 public fun <T> clrProjectedCollContainsAll(c: Any, elements: Collection<T>): Boolean {
     val slots = c as? KotlinCollectionDefaultSlots
-    if (slots != null) return slots.dotktContainsAll(elements)
+    if (slots != null) return slots.koltContainsAll(elements)
     for (element in elements) if (!clrProjectedCollContains(c, element)) return false
     return true
 }
 
 public fun <T> clrProjectedCollAddAll(c: Any, elements: Collection<T>): Boolean {
     val slots = c as? KotlinMutableCollectionSlots
-    if (slots != null) return slots.dotktAddAll(elements)
+    if (slots != null) return slots.koltAddAll(elements)
     var changed = false
     for (element in clrCollSnapshot(elements)) if (mutableCollectionAddErased(c, element)) changed = true
     return changed
@@ -233,7 +233,7 @@ public fun <T> clrProjectedCollAddAll(c: Any, elements: Collection<T>): Boolean 
 
 public fun <T> clrProjectedCollRemoveAll(c: Any, elements: Collection<T>): Boolean {
     val slots = c as? KotlinMutableCollectionSlots
-    if (slots != null) return slots.dotktRemoveAll(elements)
+    if (slots != null) return slots.koltRemoveAll(elements)
     var changed = false
     for (element in clrCollSnapshot(elements)) while (mutableCollectionRemoveErased(c, element)) changed = true
     return changed
@@ -241,7 +241,7 @@ public fun <T> clrProjectedCollRemoveAll(c: Any, elements: Collection<T>): Boole
 
 public fun <T> clrProjectedCollRetainAll(c: Any, elements: Collection<T>): Boolean {
     val slots = c as? KotlinMutableCollectionSlots
-    if (slots != null) return slots.dotktRetainAll(elements)
+    if (slots != null) return slots.koltRetainAll(elements)
     val current = clrProjectedCollSnapshot<Any?>(c)
     val keep = clrCollSnapshot(elements)
     var changed = false
@@ -253,7 +253,7 @@ public fun <T> clrProjectedCollRetainAll(c: Any, elements: Collection<T>): Boole
 
 public fun <T> clrProjectedListAddAllAt(list: Any, sourceWitness: Any?, index: Int, elements: Collection<T>): Boolean {
     val slots = list as? KotlinMutableListSlots
-    if (slots != null) return slots.dotktAddAllAt(index, elements)
+    if (slots != null) return slots.koltAddAllAt(index, elements)
     val size = projectedViewCountErased(list, sourceWitness, 6)
     if (index < 0 || index > size) throw IndexOutOfBoundsException()
     var at = index
@@ -268,7 +268,7 @@ public fun <T> clrProjectedListAddAllAt(list: Any, sourceWitness: Any?, index: I
 
 public fun <T> clrProjectedListSet(list: Any, sourceWitness: Any?, index: Int, element: T): Any? {
     val slots = list as? KotlinMutableListSetSlot
-    if (slots != null) return slots.dotktSet(index, element)
+    if (slots != null) return slots.koltSet(index, element)
     val old = mutableListGetErased(list, index, sourceWitness)
     mutableListSetErased(list, index, element, sourceWitness)
     return old
@@ -280,7 +280,7 @@ public fun <T> clrProjectedListAddAt(list: Any, sourceWitness: Any?, index: Int,
 
 public fun <T> clrProjectedListRemoveAt(list: Any, sourceWitness: Any?, index: Int): Any? {
     val slots = list as? KotlinMutableListRemoveAtSlot
-    if (slots != null) return slots.dotktRemoveAt(index)
+    if (slots != null) return slots.koltRemoveAt(index)
     val old = mutableListGetErased(list, index, sourceWitness)
     mutableListRemoveAtErased(list, index, sourceWitness)
     return old
@@ -288,7 +288,7 @@ public fun <T> clrProjectedListRemoveAt(list: Any, sourceWitness: Any?, index: I
 
 public fun <T> clrProjectedListIndexOf(list: Any, element: T): Int {
     val slots = list as? KotlinListDefaultSlots
-    if (slots != null) return slots.dotktIndexOf(element)
+    if (slots != null) return slots.koltIndexOf(element)
     var index = 0
     val iterator = iteratorOverRawEnumerable(list)
     while (iterator.hasNext()) {
@@ -300,7 +300,7 @@ public fun <T> clrProjectedListIndexOf(list: Any, element: T): Int {
 
 public fun <T> clrProjectedListLastIndexOf(list: Any, element: T): Int {
     val slots = list as? KotlinListDefaultSlots
-    if (slots != null) return slots.dotktLastIndexOf(element)
+    if (slots != null) return slots.koltLastIndexOf(element)
     var found = -1
     var index = 0
     val iterator = iteratorOverRawEnumerable(list)
@@ -341,7 +341,7 @@ private fun <T> clrCollSnapshot(source: Collection<T>): ArrayList<T> {
 /** `MutableCollection.addAll`: Kotlin slot if the receiver has one, else element-wise [clrCollAdd]. */
 public fun <T> clrCollAddAll(c: MutableCollection<T>, elements: Collection<T>): Boolean {
     val slots = c as? KotlinMutableCollectionSlots
-    if (slots != null) return slots.dotktAddAll(elements)
+    if (slots != null) return slots.koltAddAll(elements)
     var changed = false
     for (e in clrCollSnapshot(elements)) if (clrCollAdd(c, e)) changed = true
     return changed
@@ -354,7 +354,7 @@ public fun <T> clrCollAddAll(c: MutableCollection<T>, elements: Collection<T>): 
  */
 public fun <T> clrCollRemoveAll(c: MutableCollection<T>, elements: Collection<T>): Boolean {
     val slots = c as? KotlinMutableCollectionSlots
-    if (slots != null) return slots.dotktRemoveAll(elements)
+    if (slots != null) return slots.koltRemoveAll(elements)
     var changed = false
     for (e in clrCollSnapshot(elements)) while (c.remove(e)) changed = true
     return changed
@@ -366,7 +366,7 @@ public fun <T> clrCollRemoveAll(c: MutableCollection<T>, elements: Collection<T>
  */
 public fun <T> clrCollRetainAll(c: MutableCollection<T>, elements: Collection<T>): Boolean {
     val slots = c as? KotlinMutableCollectionSlots
-    if (slots != null) return slots.dotktRetainAll(elements)
+    if (slots != null) return slots.koltRetainAll(elements)
     val keep = clrCollSnapshot(elements)
     var changed = false
     for (e in clrCollSnapshot(c)) if (!clrCollContains(keep, e)) { c.remove(e); changed = true }
@@ -376,7 +376,7 @@ public fun <T> clrCollRetainAll(c: MutableCollection<T>, elements: Collection<T>
 /** `MutableList.addAll(index, elements)`: Kotlin slot if the receiver has one, else element-wise `Insert`. */
 public fun <T> clrListAddAllAt(list: MutableList<T>, index: Int, elements: Collection<T>): Boolean {
     val slots = list as? KotlinMutableListSlots
-    if (slots != null) return slots.dotktAddAllAt(index, elements)
+    if (slots != null) return slots.koltAddAllAt(index, elements)
     var at = index
     var changed = false
     for (e in clrCollSnapshot(elements)) { list.add(at, e); at++; changed = true }
@@ -386,7 +386,7 @@ public fun <T> clrListAddAllAt(list: MutableList<T>, index: Int, elements: Colle
 /** Native storage queries honor authored slots; default bodies retain their non-dispatching search below. */
 public fun <T> clrCollStorageContains(c: Collection<T>, element: T): Boolean {
     val slots = c as? KotlinCollectionDefaultSlots
-    if (slots != null) return slots.dotktContains(element)
+    if (slots != null) return slots.koltContains(element)
     return clrCollContains(c, element)
 }
 
@@ -417,7 +417,7 @@ public fun <T> MutableList<T>.clrListNativeRemoveAt(index: Int): Unit = TODO("cl
 
 public fun <T> clrListSet(list: MutableList<T>, index: Int, element: T): T {
     val slots = list as? KotlinMutableListSetSlot
-    if (slots != null) return slots.dotktSet(index, element) as T
+    if (slots != null) return slots.koltSet(index, element) as T
     val old = list[index]
     list.clrListNativeSet(index, element)
     return old
@@ -425,7 +425,7 @@ public fun <T> clrListSet(list: MutableList<T>, index: Int, element: T): T {
 
 public fun <T> clrListRemoveAt(list: MutableList<T>, index: Int): T {
     val slots = list as? KotlinMutableListRemoveAtSlot
-    if (slots != null) return slots.dotktRemoveAt(index) as T
+    if (slots != null) return slots.koltRemoveAt(index) as T
     val old = list[index]
     list.clrListNativeRemoveAt(index)
     return old
@@ -434,7 +434,7 @@ public fun <T> clrListRemoveAt(list: MutableList<T>, index: Int): T {
 /** Native storage dispatch is separate from default search, so an authored default cannot reenter its slot. */
 public fun <T> clrListStorageIndexOf(list: List<T>, element: T): Int {
     val slots = list as? KotlinListDefaultSlots
-    if (slots != null) return slots.dotktIndexOf(element)
+    if (slots != null) return slots.koltIndexOf(element)
     return clrListIndexOf(list, element)
 }
 
@@ -503,8 +503,8 @@ private class ClrRawMutableListIterator<T>(private val list: ClrRawMutableList) 
     private var last = -1
 
     override fun hasNext(): Boolean = cursor < list.count
-    override fun next(): T = dotktNextValue() as T
-    override fun dotktNextValue(): Any? {
+    override fun next(): T = koltNextValue() as T
+    override fun koltNextValue(): Any? {
         if (!hasNext()) throw NoSuchElementException()
         val value = list.get(cursor)
         last = cursor
@@ -533,8 +533,8 @@ private class ClrErasedMutableCollectionIterator<T>(
     private var lastIndex = -1
 
     override fun hasNext(): Boolean = index < snapshot.size
-    override fun next(): T = dotktNextValue() as T
-    override fun dotktNextValue(): Any? {
+    override fun next(): T = koltNextValue() as T
+    override fun koltNextValue(): Any? {
         if (!hasNext()) throw NoSuchElementException()
         val value = snapshot[index]
         lastIndex = index
@@ -566,7 +566,7 @@ private class ClrErasedMutableCollectionIterator<T>(
 
 public fun <T> clrMutableIterator(iterable: Any): MutableIterator<T> {
     val slots = iterable as? KotlinMutableIteratorSlots
-    if (slots != null) return ClrErasedMutableIteratorAdapter(slots.dotktIterator())
+    if (slots != null) return ClrErasedMutableIteratorAdapter(slots.koltIterator())
     val list = iterable as? ClrRawMutableList
     if (list != null) return ClrRawMutableListIterator(list)
     val snapshot = ArrayList<Any?>()
@@ -578,7 +578,7 @@ public fun <T> clrMutableIterator(iterable: Any): MutableIterator<T> {
 /** Star-projected twin: both capability tests and BCL fallbacks are independent of the erased element type. */
 public fun clrMutableIteratorErased(iterable: Any): MutableIterator<Any?> {
     val slots = iterable as? KotlinMutableIteratorSlots
-    if (slots != null) return ClrErasedMutableIteratorAdapter<Any?>(slots.dotktIterator())
+    if (slots != null) return ClrErasedMutableIteratorAdapter<Any?>(slots.koltIterator())
     val list = iterable as? ClrRawMutableList
     if (list != null) return ClrRawMutableListIterator(list)
     val snapshot = ArrayList<Any?>()
@@ -603,16 +603,16 @@ private class ClrProjectedMutableListIterator<T>(
     }
 
     override fun hasNext(): Boolean = cursor < projectedViewCountErased(list, preferredView, 6)
-    override fun next(): T = dotktNextValue() as T
-    override fun dotktNextValue(): Any? {
+    override fun next(): T = koltNextValue() as T
+    override fun koltNextValue(): Any? {
         if (!hasNext()) throw NoSuchElementException()
         last = cursor
         cursor++
         return mutableListGetErased(list, last, preferredView)
     }
     override fun hasPrevious(): Boolean = cursor > 0
-    override fun previous(): T = dotktPreviousValue() as T
-    override fun dotktPreviousValue(): Any? {
+    override fun previous(): T = koltPreviousValue() as T
+    override fun koltPreviousValue(): Any? {
         if (!hasPrevious()) throw NoSuchElementException()
         cursor--
         last = cursor
@@ -640,10 +640,10 @@ private class ClrProjectedMutableListIterator<T>(
 private class ClrErasedListIteratorAdapter<T>(private val iterator: Any) : ListIterator<T>, KotlinIteratorValueSlot, KotlinListIteratorValueSlot {
     override fun hasNext(): Boolean = listIteratorHasNextErased(iterator)
     override fun next(): T = listIteratorNextErased(iterator) as T
-    override fun dotktNextValue(): Any? = listIteratorNextErased(iterator)
+    override fun koltNextValue(): Any? = listIteratorNextErased(iterator)
     override fun hasPrevious(): Boolean = listIteratorHasPreviousErased(iterator)
     override fun previous(): T = listIteratorPreviousErased(iterator) as T
-    override fun dotktPreviousValue(): Any? = listIteratorPreviousErased(iterator)
+    override fun koltPreviousValue(): Any? = listIteratorPreviousErased(iterator)
     override fun nextIndex(): Int = listIteratorNextIndexErased(iterator)
     override fun previousIndex(): Int = listIteratorPreviousIndexErased(iterator)
 }
@@ -651,10 +651,10 @@ private class ClrErasedListIteratorAdapter<T>(private val iterator: Any) : ListI
 private class ClrErasedMutableListIteratorAdapter<T>(private val iterator: Any) : MutableListIterator<T>, KotlinIteratorValueSlot, KotlinListIteratorValueSlot {
     override fun hasNext(): Boolean = listIteratorHasNextErased(iterator)
     override fun next(): T = listIteratorNextErased(iterator) as T
-    override fun dotktNextValue(): Any? = listIteratorNextErased(iterator)
+    override fun koltNextValue(): Any? = listIteratorNextErased(iterator)
     override fun hasPrevious(): Boolean = listIteratorHasPreviousErased(iterator)
     override fun previous(): T = listIteratorPreviousErased(iterator) as T
-    override fun dotktPreviousValue(): Any? = listIteratorPreviousErased(iterator)
+    override fun koltPreviousValue(): Any? = listIteratorPreviousErased(iterator)
     override fun nextIndex(): Int = listIteratorNextIndexErased(iterator)
     override fun previousIndex(): Int = listIteratorPreviousIndexErased(iterator)
     override fun remove() = mutableIteratorRemoveErased(iterator)
@@ -664,25 +664,25 @@ private class ClrErasedMutableListIteratorAdapter<T>(private val iterator: Any) 
 
 public fun <T> clrProjectedMutableListIterator(list: Any, preferredView: Any?): MutableListIterator<T> {
     val slots = list as? KotlinListDefaultSlots
-    if (slots != null) return ClrErasedMutableListIteratorAdapter(slots.dotktListIterator())
+    if (slots != null) return ClrErasedMutableListIteratorAdapter(slots.koltListIterator())
     return ClrProjectedMutableListIterator(list, preferredView, 0)
 }
 
 public fun <T> clrProjectedMutableListListIterator(list: Any, preferredView: Any?, index: Int): MutableListIterator<T> {
     val slots = list as? KotlinListDefaultSlots
-    if (slots != null) return ClrErasedMutableListIteratorAdapter(slots.dotktListIteratorAt(index))
+    if (slots != null) return ClrErasedMutableListIteratorAdapter(slots.koltListIteratorAt(index))
     return ClrProjectedMutableListIterator(list, preferredView, index)
 }
 
 public fun <T> clrProjectedListIterator(list: Any): ListIterator<T> {
     val slots = list as? KotlinListDefaultSlots
-    if (slots != null) return ClrErasedListIteratorAdapter(slots.dotktListIterator())
+    if (slots != null) return ClrErasedListIteratorAdapter(slots.koltListIterator())
     return ClrProjectedListIterationView<T>(list, null, 3).listIterator()
 }
 
 public fun <T> clrProjectedListListIterator(list: Any, index: Int): ListIterator<T> {
     val slots = list as? KotlinListDefaultSlots
-    if (slots != null) return ClrErasedListIteratorAdapter(slots.dotktListIteratorAt(index))
+    if (slots != null) return ClrErasedListIteratorAdapter(slots.koltListIteratorAt(index))
     return ClrProjectedListIterationView<T>(list, null, 3).listIterator(index)
 }
 
@@ -734,7 +734,7 @@ private class ClrProjectedListView<T>(
 public fun <T> clrProjectedListSubList(list: Any, fromIndex: Int, toIndex: Int): List<T> {
     val slots = list as? KotlinListDefaultSlots
     if (slots != null) {
-        val result = slots.dotktSubList(fromIndex, toIndex)
+        val result = slots.koltSubList(fromIndex, toIndex)
         return (result as? List<T>)
             ?: ClrProjectedListView(result, 0, projectedListCountErased(result), null)
     }
@@ -748,9 +748,9 @@ private class ClrProjectedMutableSubList<T>(
     private var end: Int,
     private val parent: ClrProjectedMutableSubList<T>? = null,
 ) : MutableList<T> {
-    override fun equals(other: Any?): Boolean = DotKt.Runtime.CompilerServices.structuralEquals(this, other, 0)
-    override fun hashCode(): Int = DotKt.Runtime.CompilerServices.structuralHash(this, 0)
-    override fun toString(): String = DotKt.Runtime.CompilerServices.defaultKotlinCollectionDescription(this)
+    override fun equals(other: Any?): Boolean = Kolt.Runtime.CompilerServices.structuralEquals(this, other, 0)
+    override fun hashCode(): Int = Kolt.Runtime.CompilerServices.structuralHash(this, 0)
+    override fun toString(): String = Kolt.Runtime.CompilerServices.defaultKotlinCollectionDescription(this)
 
     init { clrCheckSubListBounds(projectedViewCountErased(backing, preferredView, 6), start, end) }
 
@@ -889,7 +889,7 @@ public fun <T> clrMutableListSubList(
 ): MutableList<T> {
     val slots = list as? KotlinListDefaultSlots
     if (slots != null) {
-        return slots.dotktSubList(fromIndex, toIndex) as MutableList<T>
+        return slots.koltSubList(fromIndex, toIndex) as MutableList<T>
     }
     return ClrMutableSubList(list, fromIndex, toIndex)
 }
@@ -897,7 +897,7 @@ public fun <T> clrMutableListSubList(
 public fun <T> clrProjectedMutableListSubList(list: Any, preferredView: Any?, fromIndex: Int, toIndex: Int): MutableList<T> {
     val slots = list as? KotlinListDefaultSlots
     if (slots != null) {
-        val result = slots.dotktSubList(fromIndex, toIndex)
+        val result = slots.koltSubList(fromIndex, toIndex)
         return (result as? MutableList<T>)
             ?: ClrProjectedMutableSubList(result, null, 0, projectedMutableListCountErased(result))
     }

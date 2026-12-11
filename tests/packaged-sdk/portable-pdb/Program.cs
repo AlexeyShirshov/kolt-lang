@@ -61,7 +61,7 @@ var inline = inlineMethod.GetCustomAttributes().Select(metadata.GetCustomAttribu
     && metadata.GetMethodDefinition((MethodDefinitionHandle)attribute.Constructor).GetDeclaringType() is var parent
     && metadata.GetString(metadata.GetTypeDefinition(parent).Name) == "KotlinInlineAttribute");
 var carrier = metadata.GetBlobReader(inline.Value);
-Require(carrier.ReadUInt16() == 1 && carrier.ReadSerializedString() == DotKt.Bir.BirCarrier.MessagePackV1, "Unexpected inline carrier.");
+Require(carrier.ReadUInt16() == 1 && carrier.ReadSerializedString() == Kolt.Bir.BirCarrier.MessagePackV1, "Unexpected inline carrier.");
 var payload = MessagePack.MessagePackSerializer.ConvertToJson(carrier.ReadBytes(carrier.ReadInt32()));
 Require(payload.Contains("\"k\":\"sourcePoint\"") && !ContainsProducerDebugFacts(JsonNode.Parse(payload)!),
     "The executable DLL carrier must not contain the producer's source spans or locals.");
@@ -86,10 +86,10 @@ Require(defaultSignature.ReadSignatureHeader().IsInstance && defaultSignature.Re
     && defaultSignature.RemainingBytes == 0, "Unexpected physical default carrier constructor.");
 Require(defaultCarrier.ReadUInt16() == 1 && defaultCarrier.ReadInt32() == 0, "Unexpected default carrier.");
 var defaultCodec = defaultCarrier.ReadSerializedString()!;
-Require(defaultCodec == DotKt.Bir.BirCarrier.MessagePackV1, "Unexpected default codec.");
+Require(defaultCodec == Kolt.Bir.BirCarrier.MessagePackV1, "Unexpected default codec.");
 var defaultBytes = defaultCarrier.ReadBytes(defaultCarrier.ReadInt32());
 var defaultFacts = new MetadataAttributes(metadata).Find(parameterHandle,
-    "DotKt.Runtime.CompilerServices.KotlinDefaultAttribute");
+    "Kolt.Runtime.CompilerServices.KotlinDefaultAttribute");
 Require(defaultFacts is { Int32Value: 0 } && defaultFacts.StringValue == defaultCodec
     && defaultFacts.BytesValue!.SequenceEqual(defaultBytes),
     "The projection metadata reader did not preserve the indexed default carrier.");
@@ -272,7 +272,7 @@ var beforeResume = resumedLocals.Single(local => local.Name == "before");
 var afterResume = resumedLocals.Single(local => local.Name == "after");
 Require(beforeResume.End <= afterResume.Start,
     "A local from the preceding physical invocation remains visible after resumption.");
-Require(SourceLocals("sourceLocalDirectSuspend$dotkt_suspend").Single().Name == "direct",
+Require(SourceLocals("sourceLocalDirectSuspend$kolt_suspend").Single().Name == "direct",
     "A suspension-free direct function lost its ordinary local.");
 
 static bool ContainsProducerDebugFacts(JsonNode node) => node switch {

@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using System.Reflection;
 using System.Reflection.Metadata;
-using DotKt.Bir;
+using Kolt.Bir;
 
 internal sealed partial class AssemblyScanner
 {

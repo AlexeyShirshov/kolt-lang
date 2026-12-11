@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // NOMINAL KOTLIN COLLECTION IDENTITIES alongside the operational BCL faces.
 //
@@ -26,14 +26,14 @@ static partial class KotlinCollectionIdentitySynthesis
     const string Set = "kotlin.collections.Set";
     const string MutableSet = "kotlin.collections.MutableSet";
 
-    const string CollectionIdentity = "DotKt.Runtime.CompilerServices.KotlinCollectionClassifier";
-    const string MutableCollectionIdentity = "DotKt.Runtime.CompilerServices.KotlinMutableCollectionClassifier";
-    const string ListIdentity = "DotKt.Runtime.CompilerServices.KotlinListClassifier";
-    const string MutableListIdentity = "DotKt.Runtime.CompilerServices.KotlinMutableListClassifier";
-    const string SetIdentity = "DotKt.Runtime.CompilerServices.KotlinSetClassifier";
-    internal const string MutableSetIdentity = "DotKt.Runtime.CompilerServices.KotlinMutableSetClassifier";
-    internal const string IterableIdentity = "DotKt.Runtime.CompilerServices.KotlinIterableClassifier";
-    internal const string MutableIterableIdentity = "DotKt.Runtime.CompilerServices.KotlinMutableIterableClassifier";
+    const string CollectionIdentity = "Kolt.Runtime.CompilerServices.KotlinCollectionClassifier";
+    const string MutableCollectionIdentity = "Kolt.Runtime.CompilerServices.KotlinMutableCollectionClassifier";
+    const string ListIdentity = "Kolt.Runtime.CompilerServices.KotlinListClassifier";
+    const string MutableListIdentity = "Kolt.Runtime.CompilerServices.KotlinMutableListClassifier";
+    const string SetIdentity = "Kolt.Runtime.CompilerServices.KotlinSetClassifier";
+    internal const string MutableSetIdentity = "Kolt.Runtime.CompilerServices.KotlinMutableSetClassifier";
+    internal const string IterableIdentity = "Kolt.Runtime.CompilerServices.KotlinIterableClassifier";
+    internal const string MutableIterableIdentity = "Kolt.Runtime.CompilerServices.KotlinMutableIterableClassifier";
 
     sealed record Def<T>(T Node, TypeNode.Fqn Base, TypeNode.Fqn[] Interfaces);
 
@@ -73,7 +73,7 @@ static partial class KotlinCollectionIdentitySynthesis
                 if (local.Base != null) pending.Enqueue(local.Base);
                 foreach (var inherited in local.Interfaces) pending.Enqueue(inherited);
             }
-            else if (face.Assembly != null || !refs.HasDotKtOwner(face.Name))
+            else if (face.Assembly != null || !refs.HasKoltOwner(face.Name))
                 AddForeignClassifiers(face, names, refs);
             else names.Add(face.Name);
         }
@@ -86,7 +86,7 @@ static partial class KotlinCollectionIdentitySynthesis
         bool Has(string name) => refs.CoreType(name) is { } face && faces.All.Contains(face);
         // A foreign subclass of a Kotlin implementation inherits that implementation's nominal facts too.
         // Its manufactured BCL storage faces must not acquire a second, more permissive interpretation.
-        if (refs.ResolveRefTypeIn(IterableIdentity, "DotKt.Stdlib") is { } nominal && faces.All.Contains(nominal)) return;
+        if (refs.ResolveRefTypeIn(IterableIdentity, "Kolt.Stdlib") is { } nominal && faces.All.Contains(nominal)) return;
 
         // Match the foreign-value classifier policy used by StarProjectionLowering and its runtime helpers.
         // These are CLR interface contracts, not special cases for particular concrete BCL classes.

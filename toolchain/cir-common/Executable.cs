@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 // The Int32 counter cannot wrap to the opposite end of the comparison range.
 // Shared by the CIR emitter and the suspend pass that expands this loop to CFG.

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CollectionBclSlotSynthesis
 {
@@ -13,18 +13,18 @@ static partial class CollectionBclSlotSynthesis
         var list = new TypeNode.Fqn(IList, new TypeNode[] { element });
         var userCopy = new BirFunctionDeclaration { Name = "CopyTo", Static = false, Virtual = false,
             Params = Array.Empty<BirParameter>(), Ret = new TypeNode.Fqn("System.String") };
-        var reservedCopy = new BirFunctionDeclaration { Name = "dotkt$native$CopyTo" };
+        var reservedCopy = new BirFunctionDeclaration { Name = "kolt$native$CopyTo" };
         var suppliedContains = new BirFunctionDeclaration { Name = "Contains", Vis = "public", Virtual = true,
             Params = new[] { new BirParameter { Name = "value", Type = element } }, Ret = new TypeNode.Fqn("System.Boolean") };
         var original = new[] { userCopy, reservedCopy, suppliedContains };
         var owner = new BirClassDefinition { Name = "Tests.NativeCollectionSlots", Kind = "class", Interfaces = new TypeNode[] { list },
-            Methods = original, DotktKotlinMutableCollectionContract = SourceTypeVector.Create(new TypeNode[] { list }) };
+            Methods = original, KoltKotlinMutableCollectionContract = SourceTypeVector.Create(new TypeNode[] { list }) };
         var unused = new BirClassDefinition { Name = "Tests.UncapturedCollection", Kind = "class", Interfaces = new TypeNode[] { list } };
         BirFunctionDeclaration Slot(string name, string role) => new() { Name = name, DeclarationSourceName = role,
             Params = new[] { new BirParameter { Name = "element", Type = new TypeNode.Fqn("System.Object") } },
             Ret = new TypeNode.Fqn("System.Int32") };
-        var selected = Slot("renamed$index", "dotktIndexOf");
-        var namesake = Slot("dotktIndexOf", "otherIndex");
+        var selected = Slot("renamed$index", "koltIndexOf");
+        var namesake = Slot("koltIndexOf", "otherIndex");
         var provider = new BirInterfaceDefinition { Name = KotlinCollectionSlotSynthesis.ListDefaultSlots,
             Kind = "interface", Methods = new[] { namesake, selected } };
         var file = new BirFileDeclaration { Types = new IBirTypeDeclaration[] { owner, unused, provider } };
@@ -36,8 +36,8 @@ static partial class CollectionBclSlotSynthesis
             publications.AddRange(appended);
         });
         Require(owner.Methods.Value.Take(3).SequenceEqual(original, ReferenceEqualityComparer.Instance)
-            && publications.Select(method => method.Name.Value).SequenceEqual(new[] { "get_IsReadOnly", "dotkt$native$CopyTo$", "IndexOf" })
-            && !unused.Methods.IsPresent && !owner.DotktKotlinMutableCollectionContract.IsPresent,
+            && publications.Select(method => method.Name.Value).SequenceEqual(new[] { "get_IsReadOnly", "kolt$native$CopyTo$", "IndexOf" })
+            && !unused.Methods.IsPresent && !owner.KoltKotlinMutableCollectionContract.IsPresent,
             "exact public slot suppression, collision order or captured-only eligibility changed");
         var copy = publications[1];
         var descriptor = copy.ClrInterfaceImpls.Value.Single();
@@ -49,7 +49,7 @@ static partial class CollectionBclSlotSynthesis
             && descriptor.Ret.Value is TypeNode.Fqn { Name: "void" },
             "explicit native slot identity or exact physical signature changed");
         var query = (BirCallInstance)((BirReturn)publications[2].Body.Value.Single()).Value.Value;
-        Require(query.OwnerType.Value is TypeNode.Fqn { Name: "DotKt.Runtime.CompilerServices.KotlinListDefaultSlots" }
+        Require(query.OwnerType.Value is TypeNode.Fqn { Name: "Kolt.Runtime.CompilerServices.KotlinListDefaultSlots" }
             && query.Method.Value == selected.Name.Value
             && query.LocalMethodDefinition != null && ReferenceEquals(query.LocalMethodDefinition, selected.LocalMethodDefinition)
             && namesake.LocalMethodDefinition == null && query.Sig.Value is [TypeNode.Fqn { Name: "System.Object" }]

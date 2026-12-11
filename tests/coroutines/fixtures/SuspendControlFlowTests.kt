@@ -1,6 +1,6 @@
 // Cold-core suspend control-flow / generic-SM / for-over-array / inline-suspend battery (feature fixture). Migrates the
 // `suspend fun main`-driven cold state-machine cases onto the in-process NUnit suite: each old `main` + stdout golden
-// becomes one @TestAttribute method driven by the shared `dotkt.support.blockOn` cold-core harness, asserting every
+// becomes one @TestAttribute method driven by the shared `kolt.support.blockOn` cold-core harness, asserting every
 // value 1:1 (`// <expected>`). No genuine .NET async here — every suspension completes synchronously on the cold path.
 //
 // Coverage preserved (old case -> method):
@@ -19,7 +19,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.intrinsics.COROUTINE_SUSPENDED
 import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlin.contracts.*
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // ---- il-coldcf: control flow across suspension (sync-completion path) ----------------------------------------
 suspend fun suspendControlFlowOne(): Int = 1

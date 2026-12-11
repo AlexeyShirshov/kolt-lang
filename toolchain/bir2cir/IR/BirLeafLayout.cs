@@ -1,9 +1,9 @@
-global using FileBirMessagePack = DotKt.Bir.Lowering.BirGraphMessagePack<DotKt.Bir.Lowering.FileBirLeafLayout>;
-global using EmbeddedBirMessagePack = DotKt.Bir.Lowering.BirGraphMessagePack<DotKt.Bir.Lowering.EmbeddedBirLeafLayout>;
+global using FileBirMessagePack = Kolt.Bir.Lowering.BirGraphMessagePack<Kolt.Bir.Lowering.FileBirLeafLayout>;
+global using EmbeddedBirMessagePack = Kolt.Bir.Lowering.BirGraphMessagePack<Kolt.Bir.Lowering.EmbeddedBirLeafLayout>;
 using System.Text.Json;
 using MessagePack;
 
-namespace DotKt.Bir.Lowering;
+namespace Kolt.Bir.Lowering;
 
 // The annotated leaves are strings in the inter-stage file schema. Attributes
 // carry their structures; ordinary BIR string fields never pass through here.

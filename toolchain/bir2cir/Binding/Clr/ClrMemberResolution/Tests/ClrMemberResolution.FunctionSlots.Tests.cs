@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using DotKt.Bir;
+using Kolt.Bir;
 
 static partial class ClrMemberResolution
 {

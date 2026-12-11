@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // A frozen declaration-frame leaf. The text is only its boundary encoding;
 // semantic consumers use Type, decoded once with the shared TypeNode codec.

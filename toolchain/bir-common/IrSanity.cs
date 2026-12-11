@@ -38,7 +38,7 @@
 // scope across ALL of a type's static inits. Physical CIR walks only typed executable children. Bir2cir's
 // SourceStampSanity owns the BIR checkpoint and shares the StampAgrees relation below.
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 // A sanity violation, attributed to its declaration (with a #112 Phase-2 `File.kt:line` prefix when the decl carries
 // a `pos`). Consumers (ilemit's CirSanityException, bir2cir's catch) format it into their own layer's diagnostic.
