@@ -36,6 +36,7 @@ The upstream baseline is [`tmyt/dotkt@8789727b89241c08a08bbf16b073495f686dcb1c`]
 | [Architecture decisions](docs/kolt/adr/README.md) | Accepted decisions, proposals and open questions |
 | [Baseline build and CI](docs/kolt/baseline-build.md) | Pinned toolchain, build/test commands, CI lanes and the disabled-release guard |
 | [Naming and compatibility](docs/kolt/naming.md) | Kolt public names, the `.kolt` extension, retained upstream names and publication separation |
+| [Architecture audit](docs/kolt/architecture-audit.md) | Where ownership/allocation guarantees can live in the inherited pipeline, candidate approaches and proof-of-concept plan |
 | [Inherited DotKt README](README.dotkt.md) | Original upstream overview and build instructions |
 | [Compiler documentation](docs/README.md) | Existing architecture, semantics and implementation contracts |
 
