@@ -95,6 +95,8 @@ class FakeApi:
             self.ref = {"object": {"type": "tag", "sha": body["sha"]}}
         elif path == "releases":
             self.release = {"tag_name": body["tag_name"], "name": body["name"], "body": body["body"]}
+        elif path == "actions/workflows/publish-nuget.yml/dispatches":
+            pass
         else:
             raise AssertionError(f"Unexpected write: {path}")
         return {}
@@ -160,16 +162,32 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(len(self.api.posts("releases")), 1)
         body = self.api.posts("releases")[0]["body"]
         self.assertNotIn(release.METADATA_PREFIX, body)
-        self.assertIn("NuGet package publishing is not configured", body)
+        self.assertIn("dotnet add package Kolt.Sdk --version 0.1.0", body)
         self.assertEqual(self.api.posts("releases")[0]["name"], "Kolt 0.1.0")
+
+    def test_close_defers_until_package_pushed(self):
+        release.prepare(self.api, 40, COMMIT)
+        release.finalize(self.api, TAG, COMMIT)
+        release.close_milestone(self.api, TAG, COMMIT)
+        self.assertEqual(self.api.milestones[0]["state"], "open")
+        self.assertEqual(self.api.posts("milestones/1"), [])
+
+    def test_dispatch_requires_github_release_then_dispatches_tag(self):
+        release.prepare(self.api, 40, COMMIT)
+        with self.assertRaisesRegex(release.ReleaseError, "before dispatching"):
+            release.dispatch(self.api, TAG, COMMIT)
+        release.finalize(self.api, TAG, COMMIT)
+        release.dispatch(self.api, TAG, COMMIT)
+        dispatches = self.api.posts("actions/workflows/publish-nuget.yml/dispatches")
+        self.assertEqual(dispatches, [{"ref": TAG}])
 
     def test_close_closes_milestone_after_release(self):
         release.prepare(self.api, 40, COMMIT)
         release.finalize(self.api, TAG, COMMIT)
-        release.close_milestone(self.api, TAG, COMMIT)
+        release.close_milestone(self.api, TAG, COMMIT, package_pushed=True)
         self.assertEqual(self.api.milestones[0]["state"], "closed")
         # Idempotent retry.
-        release.close_milestone(self.api, TAG, COMMIT)
+        release.close_milestone(self.api, TAG, COMMIT, package_pushed=True)
         self.assertEqual(self.api.milestones[0]["state"], "closed")
 
     def test_close_rejects_membership_change_before_write(self):
@@ -177,7 +195,7 @@ class ReleaseTests(unittest.TestCase):
         late = {"number": 43, "title": "Layout", "state": "closed", "milestone": {"number": 1}}
         self.api.issues.append(late)
         with self.assertRaisesRegex(release.ReleaseError, "membership changed"):
-            release.close_milestone(self.api, TAG, COMMIT)
+            release.close_milestone(self.api, TAG, COMMIT, package_pushed=True)
         self.assertEqual(self.api.milestones[0]["state"], "open")
         self.assertEqual(self.api.posts("milestones/1"), [])
 

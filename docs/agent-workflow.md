@@ -238,10 +238,11 @@ Before reporting completion, confirm all of the following:
 - The annotated matching `vVERSION` tag points to the exact merge commit
   and the GitHub Release exists for it. A version bump or local package
   build is not a release.
-- Package publication is not configured (no Kolt feed or credentials yet;
-  see the release process). Until a separate publishing change lands,
-  report the GitHub release as source-only and say so explicitly — never
-  present the five built packages as published.
+- The five packages are published to nuget.org by the trusted-publishing
+  workflow dispatched on the tag (protected `nuget` environment; see the
+  release process). Report completion only after the push succeeded and
+  the milestone closed; a built `.nupkg` or an approved-but-failed login
+  is not publication. Partial upload is not completion.
 
 Do not rebuild downstream atomicfu, coroutines, or UI repositories solely as a
 release ritual unless the user requests that work. If publication or public

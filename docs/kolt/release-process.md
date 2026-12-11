@@ -2,9 +2,9 @@
 
 Status: adopted for Kolt releases; workflow and automation adapted from the
 `AlexeyShirshov/pginline` milestone-release pipeline
-(`release-milestone.yml` + `scripts/release_milestone.py`). Package
-publishing to a NuGet feed is **not** part of this process yet (see
-"Packages" below).
+(`release-milestone.yml` + `scripts/release_milestone.py`). NuGet
+publishing runs as a separate trusted-publishing workflow on the release
+tag (see "Packages" below).
 
 ## Model
 
@@ -58,8 +58,16 @@ publishing to a NuGet feed is **not** part of this process yet (see
    milestone issue list) plus a machine-readable metadata trailer.
 5. `finalize` — creates the GitHub release `Kolt <version>` from the tag
    annotation (metadata trailer stripped).
-6. `close` — re-verifies milestone membership against the tag snapshot,
-   then closes the milestone.
+6. `dispatch` — starts `.github/workflows/publish-nuget.yml` on the exact
+   tag (a token-created tag does not fire push workflows by itself). That
+   workflow re-validates the tag (on `main`, version matches
+   `Kolt.Versions.props`), re-checks the `verify` gate of the tagged
+   commit, builds the five packages from it, publishes them to nuget.org
+   from the protected `nuget` environment via OIDC trusted publishing,
+   and only after a successful push runs `close --package-pushed`:
+   re-verify milestone membership against the tag snapshot, then close
+   the milestone. Until the push succeeds the milestone stays open —
+   retry by dispatching the publishing workflow on the tag again.
 
 All steps are idempotent. A failed or interrupted run is retried with
 `workflow_dispatch` on `main` with the merged PR number as the only input;
@@ -75,16 +83,36 @@ built by `make pack` (`scripts/pack-nuget.sh`) into `build/nuget-feed`:
 `Kolt.Sdk`, `Kolt.Sdk.Mpp`, `Kolt.Toolchain`, `Kolt.Stdlib` and
 `Kolt.Templates`, versioned from `packaging/Kolt.Versions.props`.
 
-Publishing them is **not configured**: this repository has no NuGet feed,
-no publishing secrets, variables or environments, and the inherited
-upstream publishing path stays removed (see
+Publishing to nuget.org is automated by
+`.github/workflows/publish-nuget.yml` (workflow name "NuGet package
+publishing"), dispatched on the release tag as described above:
+
+- the publish job runs in the protected **`nuget` environment** (the
+  repository owner is the required reviewer, so each publication is
+  approved in the GitHub UI before anything is pushed);
+- credentials are **OIDC trusted publishing**, not a long-lived API key:
+  the job exchanges its GitHub OIDC token via `NuGet/login` using the
+  repository secret `NUGET_USER` (the nuget.org username);
+- pushes use `--skip-duplicate`, so a retry after a partial upload
+  completes the remaining packages instead of failing on the uploaded
+  ones; milestone closure waits for the successful push.
+
+For trusted publishing to actually work, the repository owner creates a
+trusted publishing policy on nuget.org with exactly these values:
+
+| Field | Value |
+|---|---|
+| Repository owner (GitHub user/org) | `AlexeyShirshov` |
+| Repository | `kolt-lang` |
+| Environment | `nuget` |
+| Workflow file name | `publish-nuget.yml` |
+
+and sets the repository secret `NUGET_USER` to the nuget.org username
+that owns the policy. Until both exist, the publish job fails at the
+NuGet login step after owner approval, no packages are pushed, and the
+milestone remains open for a retry. The inherited upstream publishing
+path (the old DotKt feed) stays removed (see
 [baseline build](baseline-build.md#release-audit-publishing-stays-disabled)).
-GitHub releases therefore state that package publishing is not configured
-and certify the verified source tree only. Configuring publication — a
-Kolt feed, a protected publishing environment and trusted publishing
-(OIDC), following the pginline `publish-nuget.yml` shape — is a separate,
-explicit change; when it lands, milestone closure should move behind the
-successful package push, as pginline does.
 
 ## Repository settings the owner enables
 

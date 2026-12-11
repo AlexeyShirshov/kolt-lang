@@ -119,10 +119,13 @@ As of this change:
   anything.
 - The stub is now replaced by the milestone release automation
   ([release process](release-process.md)): merging a `release/<version>`
-  branch into `main` creates the annotated tag, the GitHub release and
-  closes the milestone — and still publishes no packages, because no feed
-  or credentials exist. Do not restore the inherited publish steps.
-- Package publication remains a separate, explicit future change: a Kolt
-  feed, a protected publishing environment and trusted publishing, plus
-  the release checks in [the agent workflow](../agent-workflow.md#requested-releases)
-  and [the release process](release-process.md).
+  branch into `main` creates the annotated tag and the GitHub release,
+  dispatches trusted NuGet publishing on the exact tag, and closes the
+  milestone only after a successful package push. Do not restore the
+  inherited publish steps.
+- Package publication is configured in-repo (protected `nuget`
+  environment, OIDC trusted publishing via `NuGet/login`); it becomes
+  effective once the owner creates the matching trusted publishing
+  policy on nuget.org and sets the `NUGET_USER` repository secret — see
+  [the release process](release-process.md#packages) for the exact
+  policy values.

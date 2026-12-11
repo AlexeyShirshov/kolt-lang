@@ -1,17 +1,19 @@
 """Resolve, tag and complete a verified milestone release.
 
 Pattern adapted from AlexeyShirshov/pginline (scripts/release_milestone.py),
-simplified for Kolt: deterministic release notes (no model providers) and a
-GitHub source release only — NuGet package publishing is not configured yet
-(see docs/kolt/release-process.md).
+simplified for Kolt: deterministic release notes (no model providers);
+NuGet publishing is the separate trusted-publishing workflow dispatched
+from here (see docs/kolt/release-process.md).
 
 Flow: a merged ``release/<version>`` pull request into ``main`` triggers
 ``resolve`` (exact PR, merge commit, milestone, package version in
 ``packaging/Kolt.Versions.props``, all milestone issues closed), then the
 workflow waits for the ``verify`` run of that exact merge commit, and only
-then ``prepare`` (annotated tag), ``finalize`` (GitHub release) and ``close``
-(milestone) run. Every step is idempotent so a workflow_dispatch backfill
-with the PR number can safely retry.
+then ``prepare`` (annotated tag) and ``finalize`` (GitHub release) run, and
+``dispatch`` starts the independent NuGet publishing workflow on the exact
+tag. The milestone is closed by ``close --package-pushed`` only after that
+publishing workflow confirms a successful push. Every step is idempotent
+so a workflow_dispatch backfill with the PR number can safely retry.
 """
 import argparse
 import base64
@@ -272,6 +274,27 @@ def prepare(api, pr_number, expected_commit=None):
     return tag, commit
 
 
+def installation_notes(tag):
+    """Deterministic NuGet instructions for the exact release version."""
+    require(TAG.fullmatch(tag) is not None, "Invalid release tag")
+    version = tag[1:]
+    return (
+        "\n## Installation and upgrade\n\n"
+        f"NuGet: [Kolt.Sdk {version}](https://www.nuget.org/packages/Kolt.Sdk/{version}).\n\n"
+        "NuGet publishing runs independently after this GitHub release is "
+        "created. This release does not by itself certify NuGet package "
+        "availability; use the commands below once this exact version is "
+        "published to NuGet.\n\n"
+        "### .NET CLI\n\n"
+        "Run from the target project directory to install the Kolt.Sdk "
+        "MSBuild SDK or update an existing reference (the SDK pulls in "
+        "Kolt.Toolchain and Kolt.Stdlib implicitly):\n\n"
+        f"```bash\ndotnet add package Kolt.Sdk --version {version}\n```\n\n"
+        "Project templates are a separate package:\n\n"
+        f"```bash\ndotnet new install Kolt.Templates --version {version}\n```\n"
+    )
+
+
 def finalize(api, tag, commit):
     require(TAG.fullmatch(tag) is not None, "Invalid release tag")
     require(SHA.fullmatch(commit) is not None, "Invalid release commit")
@@ -285,12 +308,7 @@ def finalize(api, tag, commit):
         print(f"GitHub release {tag} already exists; preserving it")
         return
     _, notes = decode_metadata(annotation["message"])
-    notes += (
-        "\n## Packages\n\n"
-        "NuGet package publishing is not configured for this release yet; "
-        "this GitHub release covers the verified source tree only. "
-        "See `docs/kolt/release-process.md` in the repository.\n"
-    )
+    notes += installation_notes(tag)
     api.post("releases", {
         "tag_name": tag,
         "target_commitish": commit,
@@ -302,7 +320,23 @@ def finalize(api, tag, commit):
     print(f"Created GitHub release {tag} after successful build and tests")
 
 
-def close_milestone(api, tag, commit):
+def dispatch(api, tag, commit):
+    require(TAG.fullmatch(tag) is not None, "Invalid release tag")
+    require(SHA.fullmatch(commit) is not None, "Invalid release commit")
+    annotation = read_tag(api, tag, commit)
+    require(annotation["annotated"], "Automatic publishing requires an annotated release tag")
+    existing = api.get("releases/tags/" + urllib.parse.quote(tag, safe=""), missing_ok=True)
+    require(existing is not None and existing["tag_name"] == tag
+            and not existing.get("draft", False),
+            "Create the GitHub release before dispatching NuGet publishing")
+    # The GITHUB_TOKEN tag write does not fire a push workflow. Explicitly
+    # dispatch the trusted publishing workflow on the exact tag,
+    # independently of GitHub release creation and milestone closure.
+    api.post("actions/workflows/publish-nuget.yml/dispatches", {"ref": tag})
+    print(f"Dispatched publish-nuget.yml for {tag}; publication is not yet confirmed")
+
+
+def close_milestone(api, tag, commit, *, package_pushed=False):
     require(TAG.fullmatch(tag) is not None, "Invalid release tag")
     require(SHA.fullmatch(commit) is not None, "Invalid release commit")
     annotation = read_tag(api, tag, commit)
@@ -317,6 +351,9 @@ def close_milestone(api, tag, commit):
     require(expected_tag == tag and expected_commit == commit,
             "Release PR does not match the tagged commit and version")
     require(milestone["number"] == metadata["milestone"], "Release milestone mismatch")
+    if not package_pushed:
+        print(f"Deferring milestone {tag[1:]} closure until successful NuGet push")
+        return
     expected = set(metadata["issues"])
     items = milestone_members(api, milestone)
     actual = {i["number"] for i in items if "pull_request" not in i}
@@ -377,10 +414,12 @@ def main():
         release_parser = sub.add_parser(command)
         release_parser.add_argument("--pr", type=int, required=True)
         release_parser.add_argument("--commit", required=True)
-    for command in ("finalize", "close"):
+    for command in ("finalize", "close", "dispatch"):
         tag_parser = sub.add_parser(command)
         tag_parser.add_argument("--tag", required=True)
         tag_parser.add_argument("--commit", required=True)
+        if command == "close":
+            tag_parser.add_argument("--package-pushed", action="store_true")
     args = parser.parse_args()
     require(os.environ.get("GITHUB_REPOSITORY") == REPOSITORY, "Unexpected repository")
     api = Api(os.environ["GH_TOKEN"])
@@ -405,8 +444,10 @@ def main():
             prepare(api, args.pr, args.commit)
         elif args.command == "finalize":
             finalize(api, args.tag, args.commit)
+        elif args.command == "dispatch":
+            dispatch(api, args.tag, args.commit)
         else:
-            close_milestone(api, args.tag, args.commit)
+            close_milestone(api, args.tag, args.commit, package_pushed=args.package_pushed)
     except ReleaseError as error:
         raise SystemExit(str(error)) from error
 

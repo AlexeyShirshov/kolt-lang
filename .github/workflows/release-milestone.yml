@@ -5,7 +5,8 @@ name: Release milestone
 # repository owner. This workflow then, for the exact merge commit:
 # verifies the release PR/milestone/version, waits for the verify gate run
 # of that commit, creates the annotated v<version> tag and the GitHub
-# release, and closes the milestone. NuGet publishing is not configured
+# release, then dispatches the trusted NuGet publishing workflow on the
+# exact tag; the milestone closes only after a successful package push
 # (see docs/kolt/release-process.md). Pattern adapted from
 # AlexeyShirshov/pginline/.github/workflows/release-milestone.yml.
 
@@ -132,9 +133,24 @@ jobs:
           VERIFIED_COMMIT: ${{ needs.resolve.outputs.commit }}
         run: python3 scripts/release_milestone.py finalize --tag "$RELEASE_TAG" --commit "$VERIFIED_COMMIT"
 
-      - name: Close the milestone
+  dispatch-publish:
+    needs: [resolve, create-release]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+
+    steps:
+      - name: Checkout trusted merged automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Dispatch independent NuGet publishing
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
           VERIFIED_COMMIT: ${{ needs.resolve.outputs.commit }}
-        run: python3 scripts/release_milestone.py close --tag "$RELEASE_TAG" --commit "$VERIFIED_COMMIT"
+        run: python3 scripts/release_milestone.py dispatch --tag "$RELEASE_TAG" --commit "$VERIFIED_COMMIT"
