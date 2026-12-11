@@ -38,3 +38,5 @@ kolt-out/
 *.swp
 *.swo
 *~
+
+benchmarks/out/

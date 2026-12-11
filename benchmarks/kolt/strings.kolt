@@ -1,0 +1,36 @@
+// Workload: build a large string by appending formatted numbers, then scan it.
+import System.Diagnostics.Stopwatch
+import System.GC
+
+fun run(): Long {
+    val sb = StringBuilder()
+    var i = 0
+    while (i < 200000) {
+        sb.append(i)
+        sb.append(',')
+        i++
+    }
+    val s = sb.toString()
+    var checksum = 0L
+    var idx = 0
+    while (idx < s.length) {
+        checksum += s[idx].code.toLong() * (idx + 1).toLong()
+        idx++
+    }
+    return checksum xor s.length.toLong()
+}
+
+fun main() {
+    run() // warmup untimed
+    val watch = Stopwatch.StartNew()
+    val allocBefore = GC.GetTotalAllocatedBytes(true)
+    var checksum = 0L
+    var rep = 0
+    while (rep < 5) {
+        checksum = checksum xor run()
+        rep++
+    }
+    watch.Stop()
+    val alloc = GC.GetTotalAllocatedBytes(true) - allocBefore
+    println("workload=strings lang=kolt checksum=$checksum elapsed_ms=${watch.ElapsedMilliseconds} alloc_bytes=$alloc")
+}
