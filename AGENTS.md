@@ -122,6 +122,10 @@ linker, generated-binary, or runtime result for the undefined forms.
   `release/<version>` → `main` pull request is approved and merged only by
   the user — never merge it, however green it is; prepare it (full gate,
   complete description) and hand it over. See `docs/kolt/release-process.md`.
+- Never push to `main`, directly or through a merge. Direct pushes to
+  `main` are reserved to the user performing them manually. Committing
+  locally on a `main` checkout is allowed; pushing it is not — agent work
+  reaches the remote only on task/release branches.
 
 # Implementation Review
 

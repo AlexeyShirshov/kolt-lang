@@ -119,8 +119,10 @@ path (the old DotKt feed) stays removed (see
 `main` currently has **no branch protection and no rulesets** (verified
 through the GitHub API when this process was adopted), so today the
 merge-only-by-owner rule is procedural: agents are instructed never to
-merge a `release/*` → `main` pull request. The technical half is a branch
-ruleset the owner enables in repository settings:
+merge a `release/*` → `main` pull request and never to push to `main` at
+all. The technical half is a branch ruleset the owner enables in
+repository settings (recommended specification; the owner's recorded
+decision on direct pushes follows below):
 
 - target: the default branch (`main`), enforcement **active**, **no
   bypass actors** (not even administrators);
@@ -133,6 +135,13 @@ acting with the owner's credentials, and an author cannot approve their
 own pull request. A *technical* approve-and-merge-only-by-owner rule
 therefore additionally needs a separate bot/machine account that authors
 agent pull requests, with the owner's approval required via `CODEOWNERS`.
-Until such an account exists, the ruleset above is the enforceable part
-(no direct pushes, no merges without green checks) and the
-never-merge-a-release-PR rule binds the agent procedurally.
+
+Owner decision (recorded 2026-12-11): direct pushes to `main` remain
+possible **for the owner performing them manually** — that manual path is
+intentional and outside any agent's authority. Agents are prohibited
+from pushing to `main` in any form (direct push or merging the release
+pull request); agent work reaches the remote only on task/release
+branches. Committing locally on a `main` checkout is allowed for agents,
+pushing it is not. The ruleset above is the technical floor (no
+deletions, no force pushes, no bypass actors); the owner-only merge rule
+binds agents procedurally.
