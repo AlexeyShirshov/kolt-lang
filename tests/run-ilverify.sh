@@ -199,7 +199,7 @@ if (( ${#allowed_pointer_keys[@]} )); then
 	mapfile -t allowed_pointer_keys < <(printf '%s\n' "${allowed_pointer_keys[@]}" | LC_ALL=C sort)
 fi
 for key in ${allowed_pointer_keys[@]+"${allowed_pointer_keys[@]}"}; do
-	[[ -v MATCHED_UNMANAGED_POINTER["$key"] ]] && continue
+	[[ -n "${MATCHED_UNMANAGED_POINTER["$key"]+x}" ]] && continue
 	echo "VERIFY FAIL  ilverify-unmanaged-pointer:$key — no matching [UnmanagedPointer] finding"
 	rc=1
 done
@@ -208,7 +208,7 @@ done
 # See the header note on why this audit requires the complete emitted set.
 if (( audit )); then
 	for key in "${!ILVERIFY_SPAN_RETURN[@]}"; do
-		[[ -v MATCHED_SPAN_RETURN["$key"] ]] && continue
+		[[ -n "${MATCHED_SPAN_RETURN["$key"]+x}" ]] && continue
 		echo "FIXED     ilverify-span-return:$key — no matching [ReturnPtrToStack] finding; remove or update the exact verifier-limit entry"
 		rc=1
 	done
@@ -217,7 +217,7 @@ if (( audit )); then
 		mapfile -t audit_keys < <(printf '%s\n' "${audit_keys[@]}" | LC_ALL=C sort)
 	fi
 	for key in ${audit_keys[@]+"${audit_keys[@]}"}; do
-		[[ -v MATCHED_XFAIL["$key"] ]] && continue
+		[[ -n "${MATCHED_XFAIL["$key"]+x}" ]] && continue
 		echo "FIXED     ilverify:$key — fixed; remove it from the xfail list"
 		rc=1
 	done
@@ -226,7 +226,7 @@ if (( audit )); then
 		mapfile -t audit_keys < <(printf '%s\n' "${audit_keys[@]}" | LC_ALL=C sort)
 	fi
 	for key in ${audit_keys[@]+"${audit_keys[@]}"}; do
-		[[ -v MATCHED_UNVERIFIABLE["$key"] ]] && continue
+		[[ -n "${MATCHED_UNVERIFIABLE["$key"]+x}" ]] && continue
 		echo "FIXED     ilverify-unverifiable:$key — no matching [Unverifiable] finding; remove it from the unverifiable list"
 		rc=1
 	done
