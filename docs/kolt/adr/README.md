@@ -1,0 +1,31 @@
+# Architecture decision records (ADRs)
+
+ADRs record consequential decisions for Kolt. An accepted decision is a project direction or contract, not evidence that it has already been implemented. Record the issue, context, options, rationale, consequences and validation conditions. Design alternatives remain open until explicitly agreed; preserve superseded decisions with a link to their replacement.
+
+## Decisions
+
+| ADR | Status | Decision |
+|---|---|---|
+| [0001](0001-dotkt-and-dotnet.md) | Accepted (project foundation) | Build on DotKt and target .NET |
+
+## Open decision areas
+
+- Type and memory model, copy/move semantics, ownership and borrowing defaults (#6–#14).
+- Linear/affine resource obligations and cleanup semantics (#15–#17, #21).
+- Allocation effects and trusted contracts (#18–#20).
+- Native layout, allocator, ABI, managed interop and runtime strategy (#7, #21–#23, #27–#35).
+
+The open areas above are not accepted decisions. Record specific proposals once their prerequisites have been investigated.
+
+## ADR template
+
+    # NNNN: Short decision title
+
+    Status: Proposed | Accepted | Superseded | Rejected
+    Related issue:
+    Context:
+    Decision:
+    Alternatives considered:
+    Consequences and limitations:
+    Validation and success criteria:
+    Supersedes / superseded by:

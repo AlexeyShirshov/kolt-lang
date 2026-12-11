@@ -1,5 +1,16 @@
 # Documentation
 
+## Kolt project direction
+
+The following documents define Kolt's project goals and proposed design, not features already implemented by the inherited compiler:
+
+- [Vision](kolt/vision.md)
+- [Design principles](kolt/design-principles.md)
+- [Roadmap](kolt/roadmap.md)
+- [Architecture decision records](kolt/adr/README.md)
+
+The remaining sections describe the inherited DotKt implementation and its current contracts. See the [original DotKt README](../README.dotkt.md) for upstream context.
+
 The documentation tree contains current user guidance, normative contracts, and active design records. Completed plans, point-in-time reviews, and superseded audits live in Git history instead of the working tree.
 
 ## Start here
