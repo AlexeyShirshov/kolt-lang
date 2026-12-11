@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="398" viewBox="0 0 800 398" role="img" aria-labelledby="title desc">
+  <title id="title">Checked / managed interoperability</title>
+  <desc id="desc">Proposed trust boundary — ordinary .NET references remain managed</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#728398"/></marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#218775"/></marker>
+    <marker id="err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#bd514d"/></marker>
+  </defs>
+  <rect width="800" height="398" rx="14" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="30" y="35" text-anchor="start" font-size="22" font-weight="700" fill="#17283b">Checked / managed interoperability</text>
+    <text x="30" y="58" text-anchor="start" font-size="13" font-weight="400" fill="#4e6074">Proposed trust boundary — ordinary .NET references remain managed</text>
+    <rect x="24" y="86" width="228" height="258" rx="12" fill="#eef8f6" stroke="#218775" stroke-width="1.5"/>
+    <rect x="286" y="86" width="228" height="258" rx="12" fill="#ffffff" stroke="#b0bdcb" stroke-width="1.5"/>
+    <rect x="548" y="86" width="228" height="258" rx="12" fill="#f1f5fa" stroke="#95a6b9" stroke-width="1.5"/>
+    <text x="138" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#17283b">Checked Kolt subset</text>
+    <text x="400" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#17283b">Explicit boundary</text>
+    <text x="662" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#17283b">Managed .NET</text>
+    <rect x="38" y="133" width="200" height="65" rx="10" fill="#ffffff" stroke="#b0bdcb" stroke-width="1.5"/>
+    <text x="138" y="160" text-anchor="middle" font-size="15" font-weight="600" fill="#17283b">Owned storage</text>
+    <text x="138" y="181" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Value or native memory</text>
+    <rect x="38" y="228" width="200" height="65" rx="10" fill="#ffffff" stroke="#b0bdcb" stroke-width="1.5"/>
+    <text x="138" y="255" text-anchor="middle" font-size="15" font-weight="600" fill="#17283b">Borrowed view</text>
+    <text x="138" y="276" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Lifetime-checked</text>
+    <path d="M138 198 V222" fill="none" stroke="#728398" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="300" y="133" width="200" height="65" rx="10" fill="#ffffff" stroke="#b0bdcb" stroke-width="1.5"/>
+    <text x="400" y="160" text-anchor="middle" font-size="15" font-weight="600" fill="#17283b">Trusted / verified</text>
+    <text x="400" y="181" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Interop adapters</text>
+    <rect x="300" y="228" width="200" height="65" rx="10" fill="#fff3f2" stroke="#bd514d" stroke-width="1.5"/>
+    <text x="400" y="255" text-anchor="middle" font-size="15" font-weight="600" fill="#17283b">Unverified escape</text>
+    <text x="400" y="276" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Reject in safe code</text>
+    <rect x="562" y="133" width="200" height="65" rx="10" fill="#ffffff" stroke="#b0bdcb" stroke-width="1.5"/>
+    <text x="662" y="160" text-anchor="middle" font-size="15" font-weight="600" fill="#17283b">BCL and libraries</text>
+    <text x="662" y="181" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Foreign code</text>
+    <rect x="562" y="228" width="200" height="65" rx="10" fill="#ffffff" stroke="#b0bdcb" stroke-width="1.5"/>
+    <text x="662" y="255" text-anchor="middle" font-size="15" font-weight="600" fill="#17283b">Managed heap</text>
+    <text x="662" y="276" text-anchor="middle" font-size="14" font-weight="400" fill="#4e6074">Tracing GC</text>
+    <path d="M238 165 H294" fill="none" stroke="#218775" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+    <path d="M238 260 H294" fill="none" stroke="#bd514d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#err)"/>
+    <path d="M238 240 H266 V180 H294" fill="none" stroke="#218775" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+    <path d="M500 165 H556" fill="none" stroke="#728398" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M562 184 H506" fill="none" stroke="#728398" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <path d="M662 198 V222" fill="none" stroke="#728398" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <text x="138" y="323" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Ownership is checked</text>
+    <text x="400" y="323" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Contracts, copies, handles</text>
+    <text x="662" y="323" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">GC may still run</text>
+    <text x="400" y="380" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Trusted adapters must uphold their contracts; no unrestricted native reference escape.</text>
+  </g>
+</svg>

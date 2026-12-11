@@ -14,17 +14,7 @@ The compiler must conservatively reject unverifiable operations in the checked s
 
 The intended development loop keeps the agent outside the trusted safety boundary. Human review remains necessary for business logic and design; compiler acceptance is not a proof of arbitrary program correctness.
 
-```mermaid
-flowchart TD
-    H["Human: specify intent and review code"] --> A["Agent: write or revise code"]
-    A --> S["Readable Kolt source"]
-    S --> C["Compiler: verify static contracts"]
-    C --> Q{"Contracts proven?"}
-    Q -->|No| D["Actionable diagnostics"]
-    D --> A
-    Q -->|Yes| E["Lower and emit executable code"]
-    S --> H
-```
+![Agent writes readable source; compiler verifies static contracts and returns diagnostics; human reviews intent and code.](diagrams/agent-compiler-loop.svg)
 
 ## 2. Avoid allocating before optimizing reclamation
 
@@ -51,20 +41,7 @@ Track control flow, branch joins, loops, partial moves and exceptional paths as 
 
 This example illustrates a single-owner model, not a finalized lifetime algorithm or syntax. The owner may be transferred or destroyed only when doing so is compatible with all outstanding borrows.
 
-```mermaid
-flowchart TD
-    A["Acquire value"] --> O["Owner A"]
-    O --> B["Borrow for a checked operation"]
-    B --> R["Borrow ends"]
-    B --> X["Retain borrow beyond its valid lifetime"]
-    X --> XERR["Rejected by compiler"]
-    R --> M["Move ownership"]
-    M --> N["Owner B"]
-    M --> OLD["Use moved-from Owner A"]
-    OLD --> ERR["Rejected by compiler"]
-    N --> F["Consume or transfer value"]
-    F --> Z["Ownership obligation discharged or transferred"]
-```
+![Ownership transfers from owner A to B after a borrow ends; invalid escapes and use after move are rejected.](diagrams/ownership-and-borrowing.svg)
 
 For shared and mutable borrowing, the candidate Rust-inspired rule is multiple compatible read-only borrows or one exclusive mutable borrow, with the exact aliasing and lifetime rules still to be specified.
 
@@ -78,17 +55,7 @@ Memory safety and leak freedom are different properties. The design must explici
 
 A resource can have a protocol beyond simply releasing memory. The following illustrative state machine assumes a transaction must be finalized before its resource obligation is discharged. The real adapter must specify the effects of failures during commit, rollback and cleanup.
 
-```mermaid
-flowchart TD
-    A["Acquire transaction"] --> B["Active transaction"]
-    B -->|Success path| C["Commit"]
-    B -->|Error path| R["Rollback or specified recovery"]
-    C --> F["Finalize and release as required"]
-    R --> F
-    F --> D["Obligation discharged"]
-    B -->|Exit without transfer or cleanup| X["Unresolved obligation: reject"]
-    D -->|Use consumed transaction| Y["Invalid resource use: reject"]
-```
+![A transaction is committed or rolled back, then finalized; incomplete obligations and invalid reuse are rejected.](diagrams/resource-obligations.svg)
 
 ## 5. Allocation effects and observable cost
 
@@ -102,16 +69,7 @@ A no-managed-allocation method does not imply a GC-free process, and neither con
 
 The proposed checker must account for the complete contract of a call, not only the allocations visible in the caller's source. The example below shows a candidate no-dynamic-allocation contract within its specified verification scope.
 
-```mermaid
-flowchart TD
-    A["Function requesting noalloc"] --> B["Inspect direct operations"]
-    A --> C["Inspect reachable call effects"]
-    B --> J["Combine allocation effects"]
-    C --> J
-    J --> Q{"All effects proven allocation-free?"}
-    Q -->|Yes| P["Accept checked contract"]
-    Q -->|No or unknown| F["Reject or require a narrower or trusted contract"]
-```
+![Direct operations and reachable call effects must satisfy a proposed no-allocation contract.](diagrams/allocation-effects.svg)
 
 The same approach could distinguish managed allocations from native allocations, but their exact effect definitions and trust rules remain open.
 
@@ -125,28 +83,7 @@ The safe subset must not silently pass owned memory or nonescaping borrows to ar
 
 The checked model must remain sound even if an ordinary .NET library retains references or invokes callbacks later. The boundary below describes the intended policy, not an existing Kolt runtime or a fixed adapter ABI.
 
-```mermaid
-flowchart TD
-    subgraph K["Proposed checked Kolt subset"]
-        O["Owned values and native storage"]
-        B["Lifetime-checked borrows"]
-        O --> B
-    end
-    subgraph I["Explicit interop boundary"]
-        V["Verified contracts or trusted adapters"]
-        U["Unsupported or unsafe escape"]
-    end
-    subgraph N["Existing managed .NET"]
-        L["BCL and third-party assemblies"]
-        G["Managed heap and GC"]
-        L --> G
-    end
-    B -->|"Only with valid lifetime contract"| V
-    O -->|"Copy or explicitly managed conversion"| V
-    V <-->|"Controlled interop"| L
-    B -->|"Unverified retention or escape"| U
-    U --> X["Reject in safe code"]
-```
+![Owned storage and borrows cross into managed .NET only through a controlled boundary; unverified escape is rejected.](diagrams/managed-interop-boundary.svg)
 
 A trusted adapter is part of the safety assumptions, not automatically a verified library implementation. Keeping native storage outside the managed heap also does not prevent process-wide GC pauses if managed code is present.
 
@@ -160,24 +97,9 @@ Do not assume ordinary CLR objects can be manually freed. Explore CLR value repr
 
 ### Compiler and execution architecture
 
-Solid links show the inherited DotKt compilation path. Dashed links identify proposed Kolt responsibilities or targets that still require design and validation. The exact location of the checks, the IR representation and the runtime integration are intentionally not fixed.
+The diagram below adapts the original Kolt architecture concept: a modified Kotlin language, the Kotlin FIR/IR frontend, static ownership and resource verification, the DotKt BIR/CIR/CIL backend, and .NET execution with candidate memory and resource services. Solid blue-gray blocks identify the inherited foundation; dashed teal blocks and links identify proposed or unvalidated parts. Runtime services are logical dependencies, not a subsequent execution stage. The exact location of checks, IR representation and runtime integration remain open.
 
-```mermaid
-flowchart TD
-    S["Kotlin-derived source"] --> F["Kotlin frontend / IR"]
-    F --> B["BIR"]
-    B --> L["bir2cir: CLR lowering"]
-    L --> C["CIR"]
-    C --> E["ilemit: CIL emission"]
-    E --> J[".NET / CoreCLR JIT"]
-    E -.-> N["NativeAOT: validate feasibility"]
-    V["Proposed static ownership, lifetime, resource and effect verification"]
-    F -.-> V
-    V -.->|"Preserve verified facts through lowering"| L
-    V -.-> D["Compile-time diagnostics"]
-    J -.-> M["Candidate native storage and deterministic cleanup"]
-    N -.-> M
-```
+![Proposed Kolt architecture: Kotlin FIR and IR, ownership and resource checks, DotKt BIR to CIR to CIL, CoreCLR or potential NativeAOT, and candidate memory/resource services.](diagrams/compiler-architecture.svg)
 
 See the [inherited compiler architecture](../architecture.md) for the actual stage responsibilities and [ADR 0001](adr/0001-dotkt-and-dotnet.md) for the agreed foundation. The proposed checks are logical compiler responsibilities; the diagram does not prescribe a new standalone compiler phase.
 
