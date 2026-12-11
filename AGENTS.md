@@ -117,6 +117,11 @@ linker, generated-binary, or runtime result for the undefined forms.
 - When merging is in scope, complete the merge rather than leaving it implicitly
   to the user. Check CI, review disposition, and the final head SHA, and merge
   only that revision through the normal repository rules, without an admin bypass.
+- Release exception: a release is a milestone on its `release/<version>`
+  branch, and all milestone work merges into that branch. The
+  `release/<version>` → `main` pull request is approved and merged only by
+  the user — never merge it, however green it is; prepare it (full gate,
+  complete description) and hand it over. See `docs/kolt/release-process.md`.
 
 # Implementation Review
 

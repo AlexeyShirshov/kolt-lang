@@ -1,0 +1,140 @@
+name: Release milestone
+
+# A release is a milestone. Work lands on release/<milestone title> (e.g.
+# release/0.2.0); merging that branch into main is done only by the
+# repository owner. This workflow then, for the exact merge commit:
+# verifies the release PR/milestone/version, waits for the verify gate run
+# of that commit, creates the annotated v<version> tag and the GitHub
+# release, and closes the milestone. NuGet publishing is not configured
+# (see docs/kolt/release-process.md). Pattern adapted from
+# AlexeyShirshov/pginline/.github/workflows/release-milestone.yml.
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Merged release PR number (retry or backfill)'
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-milestone-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    if: >-
+      github.repository == 'AlexeyShirshov/kolt-lang' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.merged == true &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        startsWith(github.event.pull_request.head.ref, 'release/')) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      tag: ${{ steps.release.outputs.tag }}
+      commit: ${{ steps.release.outputs.commit }}
+
+    steps:
+      - name: Checkout trusted merged automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Resolve release PR and exact merge commit
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_PR: ${{ github.event.pull_request.number || inputs.pr_number }}
+        run: python3 scripts/release_milestone.py resolve --pr "$RELEASE_PR"
+
+  test-automation:
+    needs: resolve
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout trusted merged automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Test release automation
+        run: python3 -m unittest discover -s scripts/tests -p 'test_release_milestone.py'
+
+  verify-gate:
+    needs: resolve
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+      pull-requests: read
+
+    steps:
+      - name: Checkout trusted merged automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Wait for the verify gate of the exact merge commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_COMMIT: ${{ needs.resolve.outputs.commit }}
+        run: python3 scripts/release_milestone.py wait-verify --commit "$VERIFIED_COMMIT"
+
+  create-release:
+    needs: [resolve, test-automation, verify-gate]
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.verify-gate.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: read
+
+    steps:
+      - name: Checkout trusted merged automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Create annotated tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_PR: ${{ github.event.pull_request.number || inputs.pr_number }}
+          VERIFIED_COMMIT: ${{ needs.resolve.outputs.commit }}
+        run: python3 scripts/release_milestone.py prepare --pr "$RELEASE_PR" --commit "$VERIFIED_COMMIT"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
+          VERIFIED_COMMIT: ${{ needs.resolve.outputs.commit }}
+        run: python3 scripts/release_milestone.py finalize --tag "$RELEASE_TAG" --commit "$VERIFIED_COMMIT"
+
+      - name: Close the milestone
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
+          VERIFIED_COMMIT: ${{ needs.resolve.outputs.commit }}
+        run: python3 scripts/release_milestone.py close --tag "$RELEASE_TAG" --commit "$VERIFIED_COMMIT"

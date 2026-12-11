@@ -220,27 +220,28 @@ waiting, within the bounded concurrency described in section 1.
 
 ## Requested releases
 
-Release only when requested, using the existing
-[release workflow](../.github/workflows/release.yml), not a parallel publishing
-path. Preserve required PDBs, resources, references, and validation; do not save
-time by weakening the release contract or redoing already valid checks.
+A release is a milestone: see [the release process](kolt/release-process.md)
+for the binding model — `release/<version>` branch, all milestone work
+merged into it, one pull request into `main` that **only the repository
+owner approves and merges** (agents never merge it), then automated
+tag/GitHub-release/milestone closure. Release only when requested; do not
+save time by weakening the release contract or redoing already valid checks.
 
 Before reporting completion, confirm all of the following:
 
-- The requested version in `packaging/Kolt.Versions.props` is merged, with
-  valid final-gate/review/CI evidence. Reconcile the tested and merged trees;
-  do not tag an untested integration result.
-- An annotated matching `vVERSION` tag points to that release commit and has
-  been pushed. A version bump or local package build is not publication.
-- The tag's release workflow succeeded and every expected package (currently
-  five) is available at the public feed with the intended version and source
-  provenance. Partial upload is not completion.
-- A GitHub Release exists for that tag. The workflow's package push alone does
-  not create this release record.
-- Fresh CLI and MPP template projects restore, build, and run using only the
-  public packages in isolated package caches, with no local feed/cache masking
-  missing or stale publication. Preserve the public-source configuration and
-  logs as evidence.
+- The requested version in `packaging/Kolt.Versions.props` matches the
+  release branch and is merged, with valid final-gate/review/CI evidence.
+  Reconcile the tested and merged trees; do not tag an untested integration
+  result.
+- Every issue in the milestone is closed before the release PR is merged.
+  The automation refuses open milestone issues and never closes them itself.
+- The annotated matching `vVERSION` tag points to the exact merge commit
+  and the GitHub Release exists for it. A version bump or local package
+  build is not a release.
+- Package publication is not configured (no Kolt feed or credentials yet;
+  see the release process). Until a separate publishing change lands,
+  report the GitHub release as source-only and say so explicitly — never
+  present the five built packages as published.
 
 Do not rebuild downstream atomicfu, coroutines, or UI repositories solely as a
 release ritual unless the user requests that work. If publication or public

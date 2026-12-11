@@ -113,11 +113,16 @@ accidental-publication path #1 and #3 exist to remove.
 
 As of this change:
 
-- `release.yml` is a dispatch-only stub with `contents: read`, no secrets, no
-  feed and no packaging steps; its only job fails with an explicit error.
-  There is no tag trigger, so tagging a tree can never publish anything.
-- A future release requires a separate, explicit configuration change: Kolt
-  package identities and versions (#1), a Kolt feed and credentials, and the
-  release checks in [the agent workflow](../agent-workflow.md#requested-releases).
-  Until then, do not tag for release and do not restore the inherited publish
-  steps.
+- `release.yml` was a dispatch-only stub with `contents: read`, no secrets,
+  no feed and no packaging steps; its only job failed with an explicit
+  error. There was no tag trigger, so tagging a tree could never publish
+  anything.
+- The stub is now replaced by the milestone release automation
+  ([release process](release-process.md)): merging a `release/<version>`
+  branch into `main` creates the annotated tag, the GitHub release and
+  closes the milestone — and still publishes no packages, because no feed
+  or credentials exist. Do not restore the inherited publish steps.
+- Package publication remains a separate, explicit future change: a Kolt
+  feed, a protected publishing environment and trusted publishing, plus
+  the release checks in [the agent workflow](../agent-workflow.md#requested-releases)
+  and [the release process](release-process.md).
