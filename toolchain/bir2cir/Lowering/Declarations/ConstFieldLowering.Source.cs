@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Kotlin const selects a CLR literal field and metadata Constant, not executable
 // initializer storage. Local folded reads retain the declaration's Kotlin type.

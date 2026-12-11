@@ -15,7 +15,7 @@
 using System;
 using System.Text.RegularExpressions;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 /// <summary>Why a type cannot be the type of an instance field of an ordinary CLR type.</summary>
 public enum FieldRejection

@@ -95,7 +95,7 @@ else:
 
     checked = 0
     for name, declaration in types.items():
-        if "dotkt$captured$" not in name or not nested_in(name, derived):
+        if "kolt$captured$" not in name or not nested_in(name, derived):
             continue
         for method in declaration.get("methods", []):
             for call in walk(method.get("body")):

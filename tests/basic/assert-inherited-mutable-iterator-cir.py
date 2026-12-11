@@ -33,14 +33,14 @@ calls = [node for node in nodes(lowered["body"])
 assert len(calls) == 2
 for call in calls:
     selected = call["memberRef"]
-    assert selected["assembly"] == "DotKt.Stdlib"
+    assert selected["assembly"] == "Kolt.Stdlib"
     assert selected["declaringType"] == {"t": "fqn", "name": "kotlin.collections.ClrCollectionDefaultsKt"}
     assert selected["name"] == call["method"] and selected["genericArity"] == 1
     assert selected["callingConvention"] == "static"
     assert selected["parameterTypes"] == [{"t": "fqn", "name": name}
                                           for name in ("System.Object", "System.Object", "System.Int32", "System.Object")]
     assert selected["returnType"] == {"t": "fqn", "name": "System.Boolean"}
-    assert call["owner"] == {**selected["declaringType"], "assembly": "DotKt.Stdlib"}
+    assert call["owner"] == {**selected["declaringType"], "assembly": "Kolt.Stdlib"}
     assert call["typeArgs"] == [{"t": "tv", "scope": "method", "i": 0}]
     assert call["args"][1] == {"k": "classRef", "type": {
         "t": "fqn", "name": "System.Collections.Generic.IReadOnlyCollection`1", "args": call["typeArgs"]}}

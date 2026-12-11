@@ -1,0 +1,62 @@
+# Kolt — Kotlin → .NET (CLR)
+
+Kolt compiles **Kotlin to a normal .NET assembly**. It reuses the official Kotlin frontend
+(`kotlin-compiler-embeddable` — Configuration / FIR / Fir2Ir, so resolution and type checking are
+the real thing) and replaces only the backend, lowering Kotlin IR → CIL that runs on `dotnet`.
+
+## The packages
+
+| Package | Role |
+|---|---|
+| `Kolt.Sdk` | The MSBuild SDK: build Kotlin (`.kt`) projects to .NET assemblies. Pulls in the toolchain (build-only) and the runtime stdlib. |
+| `Kolt.Sdk.Mpp` | The SDK for multiplatform projects (common/actual `expect`/`actual` in one CLR compilation). |
+| `Kolt.Toolchain` | The compiler toolchain (`koltc`, `bir2cir`, `ilemit`, `dll2klib`) + the frontend stdlib klib + the compile-time stdlib reference assembly. Build-only. |
+| `Kolt.Stdlib` | The Kotlin standard library **runtime** assembly (`Kolt.Stdlib.dll`) apps link and ship against. |
+| `Kolt.Templates` | `dotnet new` project templates (`kolt-cli`, `kolt-mpp`). |
+
+## Getting started
+
+Use the .NET 10 SDK for `net10.0` or the .NET 11 SDK for `net11.0`. Both builds require Java 21
+or newer and the .NET 10 runtime (10.0.12 or later in the 10.0 line) for the compiler tools.
+Kolt packages are not published to a public feed yet; build them from source
+(`make pack`) and install from the resulting local feed. Configure the
+workspace's NuGet sources as shown
+in the [Getting started guide](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/user/getting-started.md#2-install).
+Then replace `<version>` with this package's version; an unpinned install skips pre-releases.
+
+```
+dotnet new install Kolt.Templates@<version> --nuget-source <local-feed>
+dotnet new kolt-cli -o hello
+cd hello
+dotnet run
+```
+
+## Provenance & licensing
+
+- Licensed under **Apache-2.0**. See the repository `LICENSE`.
+- Source & issues: <https://github.com/AlexeyShirshov/kolt-lang>
+- `Kolt.Toolchain` redistributes third-party components (the Kotlin compiler/runtime,
+  kotlinx-coroutines, JetBrains annotations, `System.Reflection.MetadataLoadContext`).
+  Their licenses are listed in `THIRD-PARTY-NOTICES.md`, shipped in the `Kolt.Toolchain` package.
+
+Full documentation, the supported-feature matrix, and the "Kotlin on the CLR — what's different"
+guide live in the repository: <https://github.com/AlexeyShirshov/kolt-lang>.
+
+## MSBuild integration contract
+
+Editor and analysis integrations can depend on the public `KoltResolveKlibReferences` target. Once it completes:
+
+- `@(KoltResolvedKlibReference)` contains every generated reference KLIB. Its item identity is the absolute KLIB path;
+  `SourceAssembly` is the MSBuild-selected source DLL, and `TargetFramework` / `RuntimeIdentifier` identify the
+  inner build that resolved it. `RuntimeIdentifier` is empty for framework-dependent builds.
+- On a project declaring `TargetFrameworks`, invoking the target without an explicit `TargetFramework` dispatches
+  to every inner build and returns their combined, TFM-specific items.
+- `$(KoltStdlib)` is the evaluation-time path to Kolt's embedded frontend standard-library KLIB; the target does
+  not produce or mutate it.
+- `$(KoltKotlinVersion)` identifies the embedded Kotlin toolchain.
+
+The item contains only the KLIB set projected from references selected by MSBuild for each TFM. It deliberately does
+not duplicate `$(KoltStdlib)` inside the item or synthesize a second "complete frontend input set" contract. A
+consumer that needs koltc's complete frontend classpath composes `$(KoltStdlib)` with the returned item set.
+
+Names beginning with `_Kolt` and the layout below `$(KoltToolchainDir)` remain private implementation details.

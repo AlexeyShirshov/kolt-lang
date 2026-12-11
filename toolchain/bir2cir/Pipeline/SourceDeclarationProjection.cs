@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // The SAME producer-report ledger validates terminal custody on actual records.
 // It never selects declarations from IDs, names, metadata or physical layout.

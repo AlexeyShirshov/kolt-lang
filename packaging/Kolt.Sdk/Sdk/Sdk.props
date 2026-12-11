@@ -1,0 +1,63 @@
+<Project>
+  <!-- The base SDK: thin build orchestration. The compiler binaries come from Kolt.Toolchain (injected as an
+       implicit build-only reference below) — so a consuming project needs only `<Project Sdk="Kolt.Sdk">` +
+       OutputType + TargetFramework. The pre-stdlib Kolt.Runtime DLL is retired (the real CLR stdlib supersedes it). -->
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <!-- MUST track the release version (drives the implicit Kolt.Toolchain + Kolt.Stdlib PackageReferences below).
+         This is copied verbatim into the package (nuspec `$version$` does NOT reach it), so a stale value silently
+         pulls an OLD toolchain — the 0.9.5 release shipped with 0.9.3 here and pulled the pre-2.4.0 compiler.
+         GUARD (#131 durable): scripts/pack-nuget.sh dies if this default != the release version CORE
+         (KoltVersionPrefix, plus -KoltVersionSuffix when pre-release — e.g. 0.9.6-rc7; both in
+         packaging/Kolt.Versions.props), so a stale value can never silently ship — bump both together. -->
+    <KoltVersion Condition="'$(KoltVersion)' == ''">0.1.0</KoltVersion>
+    <!-- Target capabilities use the framework identifier and version, independently of the platform suffix
+         and the runtime that hosts the compiler tools. -->
+    <KoltSupportedTargetFrameworkIdentifier Condition="'$(KoltSupportedTargetFrameworkIdentifier)' == ''">.NETCoreApp</KoltSupportedTargetFrameworkIdentifier>
+    <KoltSupportedTargetFrameworkVersion Condition="'$(KoltSupportedTargetFrameworkVersion)' == ''">v10.0;v11.0</KoltSupportedTargetFrameworkVersion>
+    <!-- We generate the assembly ourselves (kt -> BIR -> CIL); don't let the .NET SDK glob .cs and don't infer
+         a language from the project file. -->
+    <EnableDefaultCompileItems Condition="'$(EnableDefaultCompileItems)' == ''">false</EnableDefaultCompileItems>
+    <LanguageTargets Condition="'$(LanguageTargets)' == ''">$(MSBuildThisFileDirectory)Kolt.Language.targets</LanguageTargets>
+    <!-- A declaration-only Kotlin reference assembly is opt-in. By default emit only the implementation. -->
+    <ProduceReferenceAssembly Condition="'$(ProduceReferenceAssembly)' == ''">false</ProduceReferenceAssembly>
+  </PropertyGroup>
+
+  <!-- Implicit references: the toolchain (build-only) + the CLR stdlib runtime (a normal copy-local
+       compile+runtime reference — its dll sits at lib/net10.0, so the plain PackageReference is the packaged
+       equivalent of the in-repo dev entry's <Reference Private=true> to build/clr-stdlib-rt/dll/Kolt.Stdlib.dll,
+       eng/KotlinClr.targets). Opt out of the stdlib with <KotlinClrStdlibRef>false</KotlinClrStdlibRef>. -->
+  <ItemGroup>
+    <PackageReference Include="Kolt.Toolchain" Version="$(KoltVersion)" PrivateAssets="all"
+                      IncludeAssets="build" />
+    <PackageReference Include="Kolt.Stdlib" Version="$(KoltVersion)" Condition="'$(KotlinClrStdlibRef)' != 'false'" />
+  </ItemGroup>
+
+  <!-- The @Clr-metadata REFERENCE stdlib (Kolt.Private.Stdlib.dll, shipped inside Kolt.Toolchain at
+       tools/stdlib/): COMPILE-TIME ONLY, never copied to output — bir2cir reads its @ClrTypeAlias/@ClrIntrinsic
+       labels to lower kotlin.* (the shared KoltBir2Cir target picks it off @(ReferencePath) by file name).
+       $(KoltStdlibRefAsm) comes from Kolt.Toolchain.props (auto-imported via the PackageReference above, i.e.
+       already defined by the time this ItemGroup evaluates). Mirrors eng/KotlinClr.targets' non-copy Reference. -->
+  <ItemGroup Condition="'$(KotlinClrStdlibRef)' != 'false' and '$(KoltStdlibRefAsm)' != '' and Exists('$(KoltStdlibRefAsm)')">
+    <Reference Include="Kolt.Private.Stdlib">
+      <HintPath>$(KoltStdlibRefAsm)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Every .kt under the project is a Kotlin source. -->
+  <ItemGroup>
+    <KotlinCompile Include="**/*.kt;**/*.kolt" Exclude="$(BaseIntermediateOutputPath)**;$(IntermediateOutputPath)**;bin/**;obj/**" />
+  </ItemGroup>
+
+  <!-- Teach VS's fast up-to-date check (FUTDC) that .kt files are build inputs. FUTDC runs BEFORE MSBuild on
+       Build (Ctrl+B) / Run (F5) and only tracks Compile/Content/None/references + explicit UpToDateCheckInput
+       items. Our sources live in the custom KotlinCompile item, which FUTDC doesn't know about — so without this it
+       sees no tracked input change after a .kt edit, declares the project up-to-date, and skips the build (running
+       a stale assembly). Mapping KotlinCompile -> UpToDateCheckInput makes "edit .kt -> Ctrl+B/Run rebuilds" reliable.
+       Must be a top-level ItemGroup (evaluation time): FUTDC reads evaluated items, not target-produced ones. -->
+  <ItemGroup>
+    <UpToDateCheckInput Include="@(KotlinCompile)" />
+  </ItemGroup>
+</Project>

@@ -3,7 +3,7 @@ import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import NUnit.Framework.Legacy.ClassicAssert.IsTrue as assertTrue
 import CustomEvents.StaticEventEvidence
 import CustomEvents.GenericForeignEvents
-import dotkt.support.events.*
+import kolt.support.events.*
 
 class NativeStaticEventDeclarationTests {
     @TestAttribute

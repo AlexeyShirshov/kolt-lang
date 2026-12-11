@@ -3,9 +3,9 @@
 #nullable enable
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Cir;
-using static DotKt.Bir.Lowering.BirGraphJson;
-namespace DotKt.Bir.Lowering;
+using Kolt.Cir;
+using static Kolt.Bir.Lowering.BirGraphJson;
+namespace Kolt.Bir.Lowering;
 
 internal static partial class BirGraphJson
 {
@@ -115,7 +115,7 @@ internal static partial class BirGraphJson
                     break;
                 case "nullableRepresentationFrame":
                     Seen(ref seen, 1UL << 7);
-                    field7 = reader.TokenType == JsonTokenType.Null ? OptionalField<NullableRepresentationFrame>.Null : OptionalField<NullableRepresentationFrame>.Of(DotKt.Bir.NullableRepresentationFrame.Read(ref reader));
+                    field7 = reader.TokenType == JsonTokenType.Null ? OptionalField<NullableRepresentationFrame>.Null : OptionalField<NullableRepresentationFrame>.Of(Kolt.Bir.NullableRepresentationFrame.Read(ref reader));
                     break;
                 case "reflectedWitnessIndices":
                     Seen(ref seen, 1UL << 8);
@@ -1046,7 +1046,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 4);
                     field4 = reader.TokenType == JsonTokenType.Null ? OptionalField<TypeNode>.Null : OptionalField<TypeNode>.Of(TypeNode.ReadJson(ref reader));
                     break;
-                case "dotktProjectedCollection":
+                case "koltProjectedCollection":
                     Seen(ref seen, 1UL << 5);
                     field5 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
@@ -1097,7 +1097,7 @@ internal static partial class BirGraphJson
             ErasedTypeOperand = field2,
             E = field3,
             ExactNativeCollectionTarget = field4,
-            DotktProjectedCollection = field5,
+            KoltProjectedCollection = field5,
             _erasedValueVariable = field6,
             SuspendFnTypePre = field7,
             _physicalDeclarationSignature = field8,
@@ -2402,7 +2402,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 18);
                     field18 = reader.TokenType == JsonTokenType.Null ? OptionalField<TypeNode>.Null : OptionalField<TypeNode>.Of(TypeNode.ReadJson(ref reader));
                     break;
-                case "dotktFrontendDeclarationConsumed":
+                case "koltFrontendDeclarationConsumed":
                     Seen(ref seen, 1UL << 19);
                     field19 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
@@ -2474,7 +2474,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 36);
                     field36 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
-                case "dotktProjectedCollection":
+                case "koltProjectedCollection":
                     Seen(ref seen, 1UL << 37);
                     field37 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
@@ -2482,7 +2482,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 38);
                     field38 = reader.TokenType == JsonTokenType.Null ? OptionalField<BirTypeParameter[]>.Null : OptionalField<BirTypeParameter[]>.Of(ReadArray(ref reader, (ref Utf8JsonReader reader) => ReadBirTypeParameter(ref reader)));
                     break;
-                case "dotktKotlinSigId":
+                case "koltKotlinSigId":
                     Seen(ref seen, 1UL << 39);
                     field39 = reader.TokenType == JsonTokenType.Null ? OptionalField<int>.Null : OptionalField<int>.Of(reader.GetInt32());
                     break;
@@ -2498,7 +2498,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 42);
                     field42 = reader.TokenType == JsonTokenType.Null ? OptionalField<IBirExpression[]>.Null : OptionalField<IBirExpression[]>.Of(ReadArray(ref reader, (ref Utf8JsonReader reader) => ReadBirExpression(ref reader)));
                     break;
-                case "dotktDeclarationIdentityBound":
+                case "koltDeclarationIdentityBound":
                     Seen(ref seen, 1UL << 43);
                     field43 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
@@ -2591,7 +2591,7 @@ internal static partial class BirGraphJson
             DeclarationId = field16,
             DefaultDeclarationId = field17,
             DefaultOwnerType = field18,
-            DotktFrontendDeclarationConsumed = field19,
+            KoltFrontendDeclarationConsumed = field19,
             ClrFlagsOperation = field20,
             AnySlot = field21,
             Sty = field22,
@@ -2609,13 +2609,13 @@ internal static partial class BirGraphJson
             _innerFactoryArguments = field34,
             DeclarationReferencedIntrinsic = field35,
             DeclarationReferencedFactory = field36,
-            DotktProjectedCollection = field37,
+            KoltProjectedCollection = field37,
             _resolvedMethodTypeParams = field38,
-            DotktKotlinSigId = field39,
+            KoltKotlinSigId = field39,
             ProjectedHelperReceiver = field40,
             NullableWitnessCount = field41,
             NullablePendingWitnesses = field42,
-            DotktDeclarationIdentityBound = field43,
+            KoltDeclarationIdentityBound = field43,
             PropertyName = field44,
             PropertyAccessor = field45,
             FunctionCallSignature = field46,
@@ -2806,7 +2806,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 23);
                     field23 = reader.TokenType == JsonTokenType.Null ? OptionalField<TypeNode>.Null : OptionalField<TypeNode>.Of(TypeNode.ReadJson(ref reader));
                     break;
-                case "dotktFrontendDeclarationConsumed":
+                case "koltFrontendDeclarationConsumed":
                     Seen(ref seen, 1UL << 24);
                     field24 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
@@ -2878,7 +2878,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 41);
                     field41 = reader.TokenType == JsonTokenType.Null ? OptionalField<IBirExpression[]>.Null : OptionalField<IBirExpression[]>.Of(ReadArray(ref reader, (ref Utf8JsonReader reader) => ReadBirExpression(ref reader)));
                     break;
-                case "dotktDeclarationIdentityBound":
+                case "koltDeclarationIdentityBound":
                     Seen(ref seen, 1UL << 42);
                     field42 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
@@ -2992,7 +2992,7 @@ internal static partial class BirGraphJson
             DeclarationId = field21,
             DefaultDeclarationId = field22,
             DefaultOwnerType = field23,
-            DotktFrontendDeclarationConsumed = field24,
+            KoltFrontendDeclarationConsumed = field24,
             ClrFlagsOperation = field25,
             Sty = field26,
             MemberVisibility = field27,
@@ -3010,7 +3010,7 @@ internal static partial class BirGraphJson
             _resolvedMethodTypeParams = field39,
             NullableWitnessCount = field40,
             NullablePendingWitnesses = field41,
-            DotktDeclarationIdentityBound = field42,
+            KoltDeclarationIdentityBound = field42,
             PropertyName = field43,
             PropertyAccessor = field44,
             FunctionCallSignature = field45,
@@ -5038,7 +5038,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, (UInt128)1 << 57);
                     field57 = reader.TokenType == JsonTokenType.Null ? OptionalField<TypeNode>.Null : OptionalField<TypeNode>.Of(TypeNode.ReadJson(ref reader));
                     break;
-                case "dotktValueReturn":
+                case "koltValueReturn":
                     Seen(ref seen, (UInt128)1 << 58);
                     field58 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
@@ -5116,7 +5116,7 @@ internal static partial class BirGraphJson
                     break;
                 case "nullableRepresentationFrame":
                     Seen(ref seen, (UInt128)1 << 77);
-                    field77 = reader.TokenType == JsonTokenType.Null ? OptionalField<NullableRepresentationFrame>.Null : OptionalField<NullableRepresentationFrame>.Of(DotKt.Bir.NullableRepresentationFrame.Read(ref reader));
+                    field77 = reader.TokenType == JsonTokenType.Null ? OptionalField<NullableRepresentationFrame>.Null : OptionalField<NullableRepresentationFrame>.Of(Kolt.Bir.NullableRepresentationFrame.Read(ref reader));
                     break;
                 case "kotlinPropertyAccessorCarrier":
                     Seen(ref seen, (UInt128)1 << 78);
@@ -5278,7 +5278,7 @@ internal static partial class BirGraphJson
             SuspendTaskOnlyBridge = field55,
             SuspendSourceParams = field56,
             SuspendSourceRet = field57,
-            DotktValueReturn = field58,
+            KoltValueReturn = field58,
             _ownerConstraintOverrideBounds = field59,
             _ownerConstraintDispatchBounds = field60,
             _physicalDeclarationSignature = field61,
@@ -6735,7 +6735,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 36);
                     field36 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
-                case "dotktKotlinMutableCollectionContract":
+                case "koltKotlinMutableCollectionContract":
                     Seen(ref seen, 1UL << 37);
                     field37 = reader.TokenType == JsonTokenType.Null ? OptionalField<SourceTypeVector>.Null : OptionalField<SourceTypeVector>.Of(SourceTypeVector.Read(ref reader));
                     break;
@@ -6810,7 +6810,7 @@ internal static partial class BirGraphJson
             CompanionCarrier = field34,
             RoundtripSupertypesPre = field35,
             RoundtripTypeHeaderPending = field36,
-            DotktKotlinMutableCollectionContract = field37,
+            KoltKotlinMutableCollectionContract = field37,
             Final = field38,
             SpecialName = field39,
             BeforeFieldInit = field40,
@@ -7710,7 +7710,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 5);
                     field5 = reader.TokenType == JsonTokenType.Null ? OptionalField<BirClosureDefinition>.Null : OptionalField<BirClosureDefinition>.Of(ReadBirClosureDefinition(ref reader));
                     break;
-                case "dotktDelegateSlot":
+                case "koltDelegateSlot":
                     Seen(ref seen, 1UL << 6);
                     field6 = reader.TokenType == JsonTokenType.Null ? OptionalField<TypeNode>.Null : OptionalField<TypeNode>.Of(TypeNode.ReadJson(ref reader));
                     break;
@@ -7730,7 +7730,7 @@ internal static partial class BirGraphJson
             FuncType = field3,
             TypeArgs = field4,
             SynthClass = field5,
-            DotktDelegateSlot = field6,
+            KoltDelegateSlot = field6,
             DelegateCtorRef = field7,
         };
     }
@@ -7797,11 +7797,11 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 7);
                     field7 = reader.TokenType == JsonTokenType.Null ? OptionalField<BirMethodWitness[]>.Null : OptionalField<BirMethodWitness[]>.Of(ReadArray(ref reader, (ref Utf8JsonReader reader) => ReadBirMethodWitness(ref reader)));
                     break;
-                case "dotktDeclarationIdentityBound":
+                case "koltDeclarationIdentityBound":
                     Seen(ref seen, 1UL << 8);
                     field8 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
-                case "dotktDelegateSlot":
+                case "koltDelegateSlot":
                     Seen(ref seen, 1UL << 9);
                     field9 = reader.TokenType == JsonTokenType.Null ? OptionalField<TypeNode>.Null : OptionalField<TypeNode>.Of(TypeNode.ReadJson(ref reader));
                     break;
@@ -7851,8 +7851,8 @@ internal static partial class BirGraphJson
             CompanionReceiver = field5,
             DeclarationId = field6,
             ProjectedMethodWitnesses = field7,
-            DotktDeclarationIdentityBound = field8,
-            DotktDelegateSlot = field9,
+            KoltDeclarationIdentityBound = field8,
+            KoltDelegateSlot = field9,
             _resolvedMethodTypeParams = field10,
             DelegateCtorRef = field11,
             MemberRef = field12,
@@ -8853,11 +8853,11 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 18);
                     field18 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
-                case "dotktDeclarationIdentityBound":
+                case "koltDeclarationIdentityBound":
                     Seen(ref seen, 1UL << 19);
                     field19 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
-                case "dotktDelegateSlot":
+                case "koltDelegateSlot":
                     Seen(ref seen, 1UL << 20);
                     field20 = reader.TokenType == JsonTokenType.Null ? OptionalField<TypeNode>.Null : OptionalField<TypeNode>.Of(TypeNode.ReadJson(ref reader));
                     break;
@@ -8930,8 +8930,8 @@ internal static partial class BirGraphJson
             ProjectedMethodWitnesses = field16,
             DeclarationReferencedIntrinsic = field17,
             CompanionCall = field18,
-            DotktDeclarationIdentityBound = field19,
-            DotktDelegateSlot = field20,
+            KoltDeclarationIdentityBound = field19,
+            KoltDelegateSlot = field20,
             _resolvedMethodTypeParams = field21,
             DelegateCtorRef = field22,
             LocalMethodDefinitionSlot = field23,
@@ -11898,7 +11898,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 30);
                     field30 = reader.TokenType == JsonTokenType.Null ? OptionalField<IBirExpression[]>.Null : OptionalField<IBirExpression[]>.Of(ReadArray(ref reader, (ref Utf8JsonReader reader) => ReadBirExpression(ref reader)));
                     break;
-                case "dotktDeclarationIdentityBound":
+                case "koltDeclarationIdentityBound":
                     Seen(ref seen, 1UL << 31);
                     field31 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
@@ -11983,7 +11983,7 @@ internal static partial class BirGraphJson
             DeclarationReferencedIntrinsic = field28,
             NullablePendingWitnesses = field29,
             ReflectedArguments = field30,
-            DotktDeclarationIdentityBound = field31,
+            KoltDeclarationIdentityBound = field31,
             FunctionCallSignature = field32,
             NullableWitnessCount = field33,
             ResolvedMemberParams = field34,
@@ -13481,7 +13481,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 13);
                     field13 = reader.TokenType == JsonTokenType.Null ? OptionalField<BirTypeParameter[]>.Null : OptionalField<BirTypeParameter[]>.Of(ReadArray(ref reader, (ref Utf8JsonReader reader) => ReadBirTypeParameter(ref reader)));
                     break;
-                case "dotktDelegateSlot":
+                case "koltDelegateSlot":
                     Seen(ref seen, 1UL << 14);
                     field14 = reader.TokenType == JsonTokenType.Null ? OptionalField<TypeNode>.Null : OptionalField<TypeNode>.Of(TypeNode.ReadJson(ref reader));
                     break;
@@ -13513,7 +13513,7 @@ internal static partial class BirGraphJson
             CalleeParams = field11,
             ClrOwnerResolved = field12,
             _resolvedMethodTypeParams = field13,
-            DotktDelegateSlot = field14,
+            KoltDelegateSlot = field14,
             ResolvedMemberParams = field15,
             ResolvedMemberReturn = field16,
         };
@@ -13594,7 +13594,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 11);
                     field11 = reader.TokenType == JsonTokenType.Null ? OptionalField<BirTypeParameter[]>.Null : OptionalField<BirTypeParameter[]>.Of(ReadArray(ref reader, (ref Utf8JsonReader reader) => ReadBirTypeParameter(ref reader)));
                     break;
-                case "dotktDelegateSlot":
+                case "koltDelegateSlot":
                     Seen(ref seen, 1UL << 12);
                     field12 = reader.TokenType == JsonTokenType.Null ? OptionalField<TypeNode>.Null : OptionalField<TypeNode>.Of(TypeNode.ReadJson(ref reader));
                     break;
@@ -13624,7 +13624,7 @@ internal static partial class BirGraphJson
             CalleeParams = field9,
             ArgTypes = field10,
             _resolvedMethodTypeParams = field11,
-            DotktDelegateSlot = field12,
+            KoltDelegateSlot = field12,
             ResolvedMemberParams = field13,
             ResolvedMemberReturn = field14,
         };
@@ -13842,7 +13842,7 @@ internal static partial class BirGraphJson
                     Seen(ref seen, 1UL << 8);
                     field8 = reader.TokenType == JsonTokenType.Null ? OptionalField<SourceBoundsSnapshot>.Null : OptionalField<SourceBoundsSnapshot>.Of(SourceBoundsSnapshot.Read(ref reader));
                     break;
-                case "dotktValueReturn":
+                case "koltValueReturn":
                     Seen(ref seen, 1UL << 9);
                     field9 = reader.TokenType == JsonTokenType.Null ? OptionalField<bool>.Null : OptionalField<bool>.Of(reader.GetBoolean());
                     break;
@@ -13861,7 +13861,7 @@ internal static partial class BirGraphJson
             MemberRef = field6,
             LocalMethodDefinitionSlot = field7,
             MethodTypeParameterBoundsPre = field8,
-            DotktValueReturn = field9,
+            KoltValueReturn = field9,
         };
     }
 

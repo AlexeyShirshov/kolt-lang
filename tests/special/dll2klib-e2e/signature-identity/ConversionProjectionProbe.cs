@@ -9,7 +9,7 @@ internal static class ConversionProjectionProbe
 {
     public static void Run(Assembly tool, string evidence = null)
     {
-        var root = Path.Combine(Path.GetTempPath(), "dotkt-conversion-projection-" + Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(Path.GetTempPath(), "kolt-conversion-projection-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
         try
         {
@@ -65,7 +65,7 @@ internal static class ConversionProjectionProbe
 
             using var zip = ZipFile.OpenRead(Path.Combine(output, "ConversionShapes.klib"));
             using var bytes = zip.GetEntry("default/linkdata/package_Fixture/0_Fixture.knm")!.Open();
-            var parser = tool.GetType("DotKt.Klib.Metadata.PackageFragment", true)!.GetProperty("Parser")!.GetValue(null)!;
+            var parser = tool.GetType("Kolt.Klib.Metadata.PackageFragment", true)!.GetProperty("Parser")!.GetValue(null)!;
             var fragment = parser.GetType().GetMethod("ParseFrom", [typeof(Stream)])!.Invoke(parser, [bytes])!;
             static object Get(object value, string field) => value.GetType().GetProperty(field)!.GetValue(value)!;
             static object[] Items(object value, string field) => ((IEnumerable)Get(value, field)).Cast<object>().ToArray();

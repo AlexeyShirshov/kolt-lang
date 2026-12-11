@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CapturedGenericInvocation
 {
@@ -107,7 +107,7 @@ static partial class CapturedGenericInvocation
         var replacement = (BirCallStatic)((BirReturn)firstBody[0]).Value.Value;
         Require(ReferenceEquals(firstMethod, physical[0].Methods.Value[0]) && ReferenceEquals(firstBody, firstMethod.Body.Value)
             && ReferenceEquals(firstType, physical[0].Types.Value[1]) && ReferenceEquals(target, firstType.Methods.Value[0])
-            && helper.Name.Value == "First.dotkt$captured$0" && physical[1].Types.Value.Single().Name.Value == "Second.dotkt$captured$1"
+            && helper.Name.Value == "First.kolt$captured$0" && physical[1].Types.Value.Single().Name.Value == "Second.kolt$captured$1"
             && emitted.Contains(helper.Name.Value) && forward.Ret.Value == String && forward.TypeArgs.Value.Single() == variable
             && !forward._capturedGenericArgument.HasValue && !forward._capturedGenericTarget.HasValue
             && !forward._capturedGenericResult.HasValue && !forward._resolvedMethodTypeParams.HasValue

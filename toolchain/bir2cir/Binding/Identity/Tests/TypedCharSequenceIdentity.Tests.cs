@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static class TypedCharSequenceIdentityTests
 {
@@ -63,13 +63,13 @@ static class TypedCharSequenceIdentityTests
         var stable = root.DeepClone();
         TypedCharSequenceIdentity.ApplyAll(new[] { root });
         if (!root.StructurallyEquals(stable)) throw new InvalidOperationException("CharSequence identity selection was applied twice");
-        var reference = source with { KotlinAssembly = "DotKt.Private.Stdlib" };
+        var reference = source with { KotlinAssembly = "Kolt.Private.Stdlib" };
         var kotlinNamesake = source with { KotlinAssembly = "OtherKotlinAssembly" };
         if (!TypeNodeDataEquality.Equal(TypedCharSequenceIdentity.RewriteType(reference), physical with { KotlinAssembly = reference.KotlinAssembly })
             || !TypeNodeDataEquality.Equal(TypedCharSequenceIdentity.RewriteType(kotlinNamesake), kotlinNamesake))
             throw new InvalidOperationException("CharSequence identity did not distinguish the stdlib reference twin from a Kotlin namesake");
         if (!StringCharSequenceBridge.IsGenericCharSequenceBound(reference)
-            || !StringCharSequenceBridge.IsGenericCharSequenceBound(physical with { Assembly = "DotKt.Stdlib" })
+            || !StringCharSequenceBridge.IsGenericCharSequenceBound(physical with { Assembly = "Kolt.Stdlib" })
             || StringCharSequenceBridge.IsGenericCharSequenceBound(namesake)
             || StringCharSequenceBridge.IsGenericCharSequenceBound(kotlinNamesake)
             || StringCharSequenceBridge.IsGenericCharSequenceBound(physical with { Assembly = "OtherAssembly" }))

@@ -2,7 +2,7 @@ using System.IO.Compression;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Klib.Metadata;
+using Kolt.Klib.Metadata;
 
 internal static class NumberMetadataInspector
 {
@@ -66,7 +66,7 @@ internal static class NumberMetadataInspector
             .Select(entry => { using var input = entry.Open(); return PackageFragment.Parser.ParseFrom(input); })
             .Single(fragment => Name(fragment, fragment.Package.PackageFqName) == Package);
         Function Function(string name) => fragment.Package.Function.Single(function => fragment.Strings.String[function.Name] == name);
-        bool IsNumber(DotKt.Klib.Metadata.Type type) => type.HasClassName && Name(fragment, type.ClassName) == "kotlin.Number";
+        bool IsNumber(Kolt.Klib.Metadata.Type type) => type.HasClassName && Name(fragment, type.ClassName) == "kotlin.Number";
         Require(IsNumber(Function("numberValue").ValueParameter.Single().Type), "DLL import lost a source Number parameter");
         foreach (var name in new[] { "boundedNumber", "numberCast" })
         {
@@ -83,7 +83,7 @@ internal static class NumberMetadataInspector
             && Name(fragment, type.ClassName) == "kotlin.Comparable" && type.Argument.Count == 1
             && IsNumber(type.Argument[0].Type)), "DLL import lost the Number-bearing Comparable source edge");
         Require(!implementation.Supertype.Any(type => type.HasClassName && Name(fragment, type.ClassName)
-            .StartsWith("DotKt.Runtime.CompilerServices.", StringComparison.Ordinal)),
+            .StartsWith("Kolt.Runtime.CompilerServices.", StringComparison.Ordinal)),
             "a physical nominal carrier was reverse-mapped into the Kotlin API");
         var slots = fragment.Class.Single(type => Name(fragment, type.FqName) == Package + ".NumberSlots");
         foreach (var property in slots.Property)

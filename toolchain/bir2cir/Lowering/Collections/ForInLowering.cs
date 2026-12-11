@@ -1,7 +1,7 @@
 using System;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Realize the remaining Kotlin forIn sources. Native iteration is lowered
 // earlier, from the selected protocol in the authored iterator initializer.

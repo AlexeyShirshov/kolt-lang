@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class DeclarationSignatureIdentity
 {
@@ -186,7 +186,7 @@ static partial class DeclarationSignatureIdentity
                 {
                     var selected = new BirMethodImpl { Owner = new TypeNode.Fqn(isInterface ? "NativeSlot" : "NativeBase"),
                         Member = "keep", Arity = 0, Params = new TypeNode[] { obj }, Ret = text,
-                        TypeParams = OptionalField<BirTypeParameter[]>.Null, DotktValueReturn = false };
+                        TypeParams = OptionalField<BirTypeParameter[]>.Null, KoltValueReturn = false };
                     RecordSelectedPhysicalSlot(first, selected, isInterface);
                     if (isInterface) first.ClrInterfaceImpls = new[] { selected }; else first.ClrBaseImpls = new[] { selected };
                     previous.Add(selected);
@@ -221,7 +221,7 @@ static partial class DeclarationSignatureIdentity
                 "implicit signature bridge changed output signature or invented source identity");
             if (includeNative)
                 Require(first.ClrInterfaceImpls.Value.Length == 0 && first.ClrBaseImpls.Value.Length == 0
-                    && admitted.Skip(1).All(row => row.TypeParams.IsNull && row.DotktValueReturn.IsPresent && !row.DotktValueReturn.Value),
+                    && admitted.Skip(1).All(row => row.TypeParams.IsNull && row.KoltValueReturn.IsPresent && !row.KoltValueReturn.Value),
                     "native descriptor optional presence was lost");
         }
         Console.Error.WriteLine("[source declaration signatures] self-test OK (nominal allocation, constructor/call handoffs, exact slot births/retirement)");

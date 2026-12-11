@@ -118,7 +118,7 @@ command = ["dotnet", str(verifiers[-1]), str(assembly.resolve()), "-r", str(Path
            "-s", "System.Private.CoreLib", "--include", re.escape(name) + r"$", "--statistics", "--verbose"]
 result = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 log.write_text(result.stdout)
-assert f"Verifying [DotKt.Stdlib]{name}\n" in result.stdout, "actual entropy body was not verified"
+assert f"Verifying [Kolt.Stdlib]{name}\n" in result.stdout, "actual entropy body was not verified"
 assert result.returncode == 0, f"actual UUID entropy body fails ILVerify: {log}"
 assert f"All Classes and Methods in {assembly.resolve()} Verified." in result.stdout
 assert not re.search(r"^\[(?:IL|MD)\]: Error", result.stdout, re.MULTILINE)

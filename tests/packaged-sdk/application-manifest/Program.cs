@@ -157,7 +157,7 @@ try
     }
     else if (args[0] == "--resources")
     {
-        // Compare the control's payloads, but independently enforce valid ordering on DotKt's outputs.
+        // Compare the control's payloads, but independently enforce valid ordering on Kolt's outputs.
         // C# preserves RES language insertion order rather than sorting it, so it is not an ordering oracle.
         var expected = Resources(args[1], requireOrdering: false);
         foreach (var file in args.Skip(2))
@@ -232,7 +232,7 @@ try
         using var pe = new PEReader(File.OpenRead(args[1]));
         var metadata = pe.GetMetadataReader();
         var names = metadata.TypeDefinitions.Select(h => metadata.GetString(metadata.GetTypeDefinition(h).Name)).ToArray();
-        if (!names.Contains("ProgramKt") || names.Contains("_DotKtPlaceholder"))
+        if (!names.Contains("ProgramKt") || names.Contains("_KoltPlaceholder"))
             throw new InvalidDataException("Final managed output is not the Kotlin program: " + args[1]);
     }
     else if (args[0] == "--bytes")

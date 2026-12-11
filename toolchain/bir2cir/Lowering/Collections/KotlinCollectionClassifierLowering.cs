@@ -1,13 +1,13 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using static KotlinRuntimeTypeWitness;
 
 // A compiler-provided CLR storage face is not evidence of Kotlin MutableCollection membership.
 // Apply the declaration-owned nominal guard while the tested Kotlin classifier is still explicit.
 static partial class KotlinCollectionClassifierLowering
 {
-    internal const string RuntimeOwner = "DotKt.Runtime.CompilerServices.StarProjectionRuntimeKt";
+    internal const string RuntimeOwner = "Kolt.Runtime.CompilerServices.StarProjectionRuntimeKt";
     const string Matches = "kotlinCollectionMatches";
     const string CastCandidate = "kotlinCollectionCastCandidate";
 
@@ -92,7 +92,7 @@ static partial class KotlinCollectionClassifierLowering
         // A sentinel would itself satisfy erased T=object. Guard membership
         // separately and spill the original operand so its effects execute once.
         string temp;
-        do temp = "dotkt$collectionClassifier$value$" + next++; while (!names.Add(temp));
+        do temp = "kolt$collectionClassifier$value$" + next++; while (!names.Add(temp));
         var local = new BirLocal { Name = temp };
         IBirExpression testedValue = (IBirExpression)local.DeepClone();
         var physical = operation.CopyWithOperand(testedValue);

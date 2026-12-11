@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class FaithfulHintRecognition
 {
@@ -53,7 +53,7 @@ static partial class FaithfulHintRecognition
             throw new InvalidOperationException("Owning recognition replaced a continuing declaration or local");
         BirCallStatic Description(IBirExpression value)
         {
-            if (value is not BirCallStatic { Owner.Value: TypeNode.Fqn { Name: "DotKt.Runtime.CompilerServices.ValueDescriptionRuntimeKt" },
+            if (value is not BirCallStatic { Owner.Value: TypeNode.Fqn { Name: "Kolt.Runtime.CompilerServices.ValueDescriptionRuntimeKt" },
                     DeclarationId.Value: "helper:kotlinValueDescription", Method.Value: "kotlinValueDescription" } call
                 || call.TypeArgs.IsPresent || !call.Sig.Value.SequenceEqual(new TypeNode[] { anyN, anyN, new TypeNode.Fqn("kotlin.Int") }))
                 throw new InvalidOperationException("Owning recognition changed the selected description declaration");

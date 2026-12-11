@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Immutable module facts at the source/physical boundary. Only declaration-owned
 // methods and type attributes participate; expression IDs are uses, not definitions.

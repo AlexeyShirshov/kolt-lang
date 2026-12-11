@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Dispatch on a type-parameter receiver is chosen in two physical phases.
 // CloseOpenOwners first closes the receiver's direct constraint so inherited

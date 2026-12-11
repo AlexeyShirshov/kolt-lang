@@ -1,8 +1,8 @@
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
+using Kolt.Toolchain;
 
 static partial class ClrMemberResolution
 {
@@ -162,7 +162,7 @@ static partial class ClrMemberResolution
                         Array.Empty<TypeNode>(), refs.WitnessConstraintKey);
                     candidates = candidates.Where(candidate => {
                         var declared = candidate.Method.GetGenericArguments().Select(gp =>
-                            descriptor.SelectedReferenceMethod == null && refs.HasDotKtOwner(iface.Name)
+                            descriptor.SelectedReferenceMethod == null && refs.HasKoltOwner(iface.Name)
                             ? ReferenceMetadataReader.GenericParamSourceDeclaration(gp) : refs.SelectedNativeTypeParameter(gp)).ToArray();
                         return KotlinOverrideSlotBridge.MethodTypeParameterShapeKey(declared, candidate.DeclaringArguments,
                             refs.WitnessConstraintKey) == shape;

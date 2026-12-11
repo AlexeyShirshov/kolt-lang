@@ -4,11 +4,11 @@
 // `inlineSuspend`/`InlineSuspend` stem so their simple names are UNIQUE across this single assembly —
 // bir2cir's cold-core suspend lowering keys top-level suspend funs by simple name, so a shared name across cases
 // collides ("reached codegen un-lowered"); the pilots prefix for the same reason. Driven by the shared
-// `dotkt.support.blockOn` harness; the former `main` + golden -> one @TestAttribute method (value 1:1).
+// `kolt.support.blockOn` harness; the former `main` + golden -> one @TestAttribute method (value 1:1).
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import System.Threading.Tasks.Task
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 suspend fun inlineSuspendTick() { Task.Delay(1).await() }   // a real .NET-async suspension point
 

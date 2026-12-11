@@ -1,6 +1,6 @@
 # Target-reference emission universe
 
-DotKt has three distinct CLR assembly universes. Their owners and identities remain separate even
+Kolt has three distinct CLR assembly universes. Their owners and identities remain separate even
 when two `System.Type` objects have the same `FullName`.
 
 | Universe | Selected by | Purpose |

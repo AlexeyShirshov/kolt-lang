@@ -4,10 +4,10 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyName>DotKt.Tests.BirGraph</AssemblyName>
-    <DotKtBir2CirPath Condition="'$(DotKtBir2CirPath)' == ''">$(MSBuildThisFileDirectory)../../../build/bir2cir-bin/bir2cir.dll</DotKtBir2CirPath>
+    <AssemblyName>Kolt.Tests.BirGraph</AssemblyName>
+    <KoltBir2CirPath Condition="'$(KoltBir2CirPath)' == ''">$(MSBuildThisFileDirectory)../../../build/bir2cir-bin/bir2cir.dll</KoltBir2CirPath>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="bir2cir"><HintPath>$(DotKtBir2CirPath)</HintPath></Reference>
+    <Reference Include="bir2cir"><HintPath>$(KoltBir2CirPath)</HintPath></Reference>
   </ItemGroup>
 </Project>

@@ -1,19 +1,19 @@
 using System.Collections.Generic;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // INHERITED kotlin.Any universal-method rebind for REFERENCE types (issue #96) — the reference-type sibling of
 // EnumMemberBinding (which closes the same gap for value-type enums).
 //
 // A user reference `class`/`interface` receiver that does NOT declare its own `toString`/`hashCode`/`equals` INHERITS
-// them from `kotlin.Any` (== System.Object). kotc emits a plain `callInstance ownerType=<UserType> method=hashCode
+// them from `kotlin.Any` (== System.Object). koltc emits a plain `callInstance ownerType=<UserType> method=hashCode
 // anySlot:true` (the fake override is a member of the receiver's static type, so that type IS the owner), and
 // ObjectSlotRename renames it to the BCL slot (`hashCode`->GetHashCode / `toString`->ToString / `equals`->Equals). But
 // <UserType> declares no such slot and its `base` is the IMPLICIT kotlin.Any (the field is absent — and an interface
 // never has a base), so ilemit's FindMethod — which only reflects a base when `BaseName != null` — dead-ends at
 // "method <UserType>.GetHashCode not found" (Emitter.Resolve.cs). The `(x as Any).hashCode()` form works only because
-// kotc keeps the kotlin.Any owner and MemberCallSubstitution substitutes it to System.Object; a bare user-type receiver
+// koltc keeps the kotlin.Any owner and MemberCallSubstitution substitutes it to System.Object; a bare user-type receiver
 // never reaches that substitution.
 //
 // Rebind such a CALL to an `objMethod` (a box-free `callvirt instance object::Slot`, i.e. virtual dispatch to the

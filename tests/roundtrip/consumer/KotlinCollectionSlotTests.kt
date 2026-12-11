@@ -3,7 +3,7 @@
 // `roundtrip.collslots.TrackedBag` is compiled into the producer library and consumed HERE through its projected
 // reference KLIB. Its `removeAll`/`retainAll`/`addAll` overrides have no slot on the BCL `ICollection<E>` face; they
 // are reachable only because the producer assembly carries the compiler-authored
-// `DotKt.Runtime.CompilerServices.KotlinMutableCollectionSlots` interface with an exact MethodImpl per member, and the
+// `Kolt.Runtime.CompilerServices.KotlinMutableCollectionSlots` interface with an exact MethodImpl per member, and the
 // consumer emits nothing but a call to the stdlib dispatcher that tests for it.
 //
 // The assertions are on the producer's CALL COUNTERS, not on results: a result can coincide with what the BCL default
@@ -123,7 +123,7 @@ class KotlinCollectionSlotTests {
     }
 
     // The reverse enumerator bridge across the boundary (#400): the producer's `GetEnumerator` and its module-private
-    // `dotkt$EnumeratorOverKotlinIterator` adapter live in the PRODUCER assembly, and this consumer reaches them
+    // `kolt$EnumeratorOverKotlinIterator` adapter live in the PRODUCER assembly, and this consumer reaches them
     // through the ordinary CLR enumerable face — a `for`-in here, and a compiled stdlib body reached through the
     // read-only `Collection<E>` slot.
     @TestAttribute

@@ -9,7 +9,7 @@ using System.Reflection.PortableExecutable;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 
-namespace DotKt.Toolchain;
+namespace Kolt.Toolchain;
 
 /// <summary>
 /// The already-resolved assembly set handed to a tool.  This deliberately models files, not search
@@ -22,15 +22,15 @@ sealed class ManagedReferenceCatalog
     // The ref/runtime stdlib split (docs/architecture.md): the REFERENCE stdlib
     // (metadata twin, kept by ref-READERS bir2cir+dll2klib) and the RUNTIME stdlib (shipped, loaded by
     // ilemit) define the SAME `kotlin.clr.*` type shapes; only the assembly name differs.
-    const string RefStdlibName = "DotKt.Private.Stdlib";
-    const string RuntimeStdlibName = "DotKt.Stdlib";
+    const string RefStdlibName = "Kolt.Private.Stdlib";
+    const string RuntimeStdlibName = "Kolt.Stdlib";
 
     // Compiler-owned types whose CLR identity is emitted once by the runtime stdlib and referenced by applications.
     // Keep this registry beside the ref/runtime-twin policy so bir2cir and ilemit cannot disagree about whether an
     // otherwise-identical generated template is a local TypeDef or an external declaration.
     static readonly HashSet<string> CanonicalRuntimeSyntheticTypes = new(StringComparer.Ordinal)
     {
-        "dotkt$CharSequence",
+        "kolt$CharSequence",
     };
 
     public static bool IsCanonicalRuntimeSyntheticType(string name) =>
@@ -62,10 +62,10 @@ sealed class ManagedReferenceCatalog
         Entries = entries;
         Paths = entries.Select(e => e.Path).ToArray();
         foreach (var entry in entries) _bySimpleName.Add(entry.Identity.Name!, entry);
-        // Ref-READER alias: a consumed cross-module DotKt library references the RUNTIME stdlib (`DotKt.Stdlib`) in
+        // Ref-READER alias: a consumed cross-module Kolt library references the RUNTIME stdlib (`Kolt.Stdlib`) in
         // its `[kotlin.clr.*]` round-trip metadata (and via any `kotlin.*` member type). A ref-reader carries only
-        // the REFERENCE twin `DotKt.Private.Stdlib` (the runtime twin, if it was on the set, was dropped in Create —
-        // see the twin-collapse below), so resolve a `DotKt.Stdlib` reference to it. A single, documented,
+        // the REFERENCE twin `Kolt.Private.Stdlib` (the runtime twin, if it was on the set, was dropped in Create —
+        // see the twin-collapse below), so resolve a `Kolt.Stdlib` reference to it. A single, documented,
         // stdlib-specific mapping, NOT a fuzzy name match. ilemit does NOT set this flag: it loads the real runtime.
         if (refStdlibAliasesRuntime
             && _bySimpleName.TryGetValue(RefStdlibName, out var refStdlib)
@@ -88,12 +88,12 @@ sealed class ManagedReferenceCatalog
     /// else the RID-neutral <c>lib</c> asset). Throw ONLY on same simple name + CONFLICTING identity — that
     /// preserves the duplicate-identity detection and the shared-dependency dedup win.</item>
     /// </list>
-    /// <para><paramref name="refStdlibAliasesRuntime"/> (ref-readers bir2cir/dll2klib ONLY): a consumed DotKt
-    /// library is emitted by ilemit against the RUNTIME stdlib (<c>DotKt.Stdlib</c>), so its members / round-trip
+    /// <para><paramref name="refStdlibAliasesRuntime"/> (ref-readers bir2cir/dll2klib ONLY): a consumed Kolt
+    /// library is emitted by ilemit against the RUNTIME stdlib (<c>Kolt.Stdlib</c>), so its members / round-trip
     /// <c>[kotlin.clr.*]</c> attributes reference <c>kotlin.*</c> types scoped to that assembly. A ref-reader holds
-    /// the REFERENCE twin (<c>DotKt.Private.Stdlib</c>), the correct pure-Kotlin-shape metadata source. When BOTH
+    /// the REFERENCE twin (<c>Kolt.Private.Stdlib</c>), the correct pure-Kotlin-shape metadata source. When BOTH
     /// twins land on the set (copy-local), this DROPS the runtime twin (so <c>kotlin.*</c> resolves to one assembly,
-    /// not two — see the twin-collapse in <see cref="Create"/>) and the constructor aliases a <c>DotKt.Stdlib</c>
+    /// not two — see the twin-collapse in <see cref="Create"/>) and the constructor aliases a <c>Kolt.Stdlib</c>
     /// request to the ref twin — keeping the ref-reader ref.dll-only. NEVER set for ilemit (it loads the real
     /// runtime stdlib).</para>
     /// <para><paramref name="targetRid"/> / <paramref name="ridGraphPath"/> (runtime set only, #51): the RID the app
@@ -214,19 +214,19 @@ sealed class ManagedReferenceCatalog
             entries.Add(SelectRuntimeAsset(name, list, toolName, effectiveRid, ridChain.Value));
         }
 
-        // Ref-READER twin collapse (#73): a consumed cross-module DotKt library is emitted by ilemit against the
+        // Ref-READER twin collapse (#73): a consumed cross-module Kolt library is emitted by ilemit against the
         // RUNTIME stdlib, so a copy-local build puts BOTH stdlib twins on a ref-reader's compile set — the REFERENCE
-        // twin `DotKt.Private.Stdlib` (which bir2cir/dll2klib are meant to read) AND the RUNTIME twin `DotKt.Stdlib`.
+        // twin `Kolt.Private.Stdlib` (which bir2cir/dll2klib are meant to read) AND the RUNTIME twin `Kolt.Stdlib`.
         // The runtime twin is the SUBSTITUTE build (its @Clr-bound types are dropped/BCL-substituted and its
         // `[Kotlin*]`/`[Clr]` metadata stripped — docs/architecture.md), so for a ref-reader it
         // is not just redundant but an actively WRONG metadata source. Worse, loading BOTH into one MetadataLoadContext
         // makes every `kotlin.*` type (e.g. `kotlin.reflect.KProperty`, `kotlin.concurrent.atomics.AtomicReference`)
         // resolve to TWO defining assemblies, so a ref-reader's use-site duplicate-definition check throws and a
         // consumed type whose members reference `kotlin.*` is silently skipped (the atomicfu AtomicInt/Long/Boolean/Ref
-        // regression). So DROP the runtime twin here (the constructor's alias then resolves a `DotKt.Stdlib` reference
+        // regression). So DROP the runtime twin here (the constructor's alias then resolves a `Kolt.Stdlib` reference
         // to the ref twin) — realizing the invariant "ref-readers function with the REFERENCE stdlib ALONE". Done AFTER
-        // phase 2 so a genuine same-name conflict (two physical `DotKt.Stdlib` files) still throws first. ilemit never
-        // sets the flag; its runtime set carries only `DotKt.Stdlib` (the ref twin is compile-only) so this is inert.
+        // phase 2 so a genuine same-name conflict (two physical `Kolt.Stdlib` files) still throws first. ilemit never
+        // sets the flag; its runtime set carries only `Kolt.Stdlib` (the ref twin is compile-only) so this is inert.
         string dropped = null;
         if (refStdlibAliasesRuntime
             && entries.Any(e => string.Equals(e.Identity.Name, RefStdlibName, StringComparison.OrdinalIgnoreCase)))
@@ -251,8 +251,8 @@ sealed class ManagedReferenceCatalog
     /// <para>
     /// A ref-reader resolves members against the files IT was given, but what the emitted assembly must
     /// reference is what the program will LOAD. Those are the same identity everywhere except at the one
-    /// documented ref/runtime split above: a ref-reader holds <c>DotKt.Private.Stdlib</c> while the shipped
-    /// assembly is <c>DotKt.Stdlib</c>. This is the exact inverse of the alias the constructor installs for
+    /// documented ref/runtime split above: a ref-reader holds <c>Kolt.Private.Stdlib</c> while the shipped
+    /// assembly is <c>Kolt.Stdlib</c>. This is the exact inverse of the alias the constructor installs for
     /// the reading direction — the SAME single stdlib-specific mapping, not a fuzzy name match — so the
     /// physical identity is derived here rather than re-decided by each caller.
     /// </para>
@@ -463,8 +463,8 @@ sealed class ManagedReferenceCatalog
 
     /// <summary>
     /// Create an isolated metadata context that can read the physical stdlib twin by its real assembly identity.
-    /// The ordinary ref-reader context deliberately aliases <c>DotKt.Stdlib</c> to
-    /// <c>DotKt.Private.Stdlib</c>; loading the dropped runtime path into that same context therefore resolves back
+    /// The ordinary ref-reader context deliberately aliases <c>Kolt.Stdlib</c> to
+    /// <c>Kolt.Private.Stdlib</c>; loading the dropped runtime path into that same context therefore resolves back
     /// to the reference twin and cannot expose runtime-only declarations.  Keep the semantic/reference context
     /// unchanged and build a second exact-path universe containing both distinct identities.
     /// </summary>

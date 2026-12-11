@@ -1,4 +1,4 @@
-// Producer source for the migrated il-fieldvis case. A .NET host that reflects over a DotKt-emitted type to report a
+// Producer source for the migrated il-fieldvis case. A .NET host that reflects over a Kolt-emitted type to report a
 // member's CLR visibility — consumed façade-free as a plain instance-method call. Under the CLR property model a
 // Kotlin property becomes a real CLR property whose ACCESSORS carry the Kotlin visibility (the backing field is
 // uniformly assembly-internal), so the honored private/internal/public shows up on the getter. Own namespace.

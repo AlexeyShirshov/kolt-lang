@@ -3,7 +3,7 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Runtime.InteropServices;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 // PersistedAssemblyBuilder consumes these applications rather than writing a
 // CustomAttribute row. A selector is still required: the CLR facts do not say

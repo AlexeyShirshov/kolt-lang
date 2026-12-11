@@ -1,8 +1,8 @@
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Immutable declaration-frame type facts, not executable children. Frozen text
 // preserves their metadata encoding without value-type rewrites.

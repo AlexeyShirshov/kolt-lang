@@ -11,14 +11,14 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 STACK = "StackBufferTests::stackAllocationAndSpanInterop()"
 BYREF = "ByRefParameterTests::byrefOfAStackSlotEvaluatesItsIndexOnce()"
-SPAN_INPUT = "NominalFunctionDelegateTests::dotkt:lambda:62([S.P.CoreLib]System.Span`1<int32>)"
-SPAN_HEAP = "NominalFunctionDelegateTests+dotkt$NominalFunctionDelegateTestsKt$Closure183::invoke()"
+SPAN_INPUT = "NominalFunctionDelegateTests::kolt:lambda:62([S.P.CoreLib]System.Span`1<int32>)"
+SPAN_HEAP = "NominalFunctionDelegateTests+kolt$NominalFunctionDelegateTestsKt$Closure183::invoke()"
 SPAN_RETURNS = (SPAN_INPUT, SPAN_HEAP, "NominalFunctionDelegateTests::heapView(int32[])")
 
 
 class HarnessTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix="dotkt-ilverify-test-")
+        self.temp = tempfile.TemporaryDirectory(prefix="kolt-ilverify-test-")
         self.addCleanup(self.temp.cleanup)
         self.work = Path(self.temp.name)
         self.dll = self.work / "assembly with spaces.dll"

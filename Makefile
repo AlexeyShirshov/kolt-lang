@@ -4,11 +4,11 @@
 # them and adds incremental file targets.
 # The artifact DAG:
 #
-#   kotc ──┬────────────────────────────────► stdlib-klib (frontend KLIB, kotc -classpath)
+#   koltc ──┬────────────────────────────────► stdlib-klib (frontend KLIB, koltc -classpath)
 #          ├─ ilemit/bir2cir/dll2klib
 #          └────────────► stdlib-ref ──► stdlib-rt ──► pack (5 NuGet packages -> build/nuget-feed)
 #
-# Output paths are LOAD-BEARING (dotkt.sh, test runners, and eng/KotlinClr.targets hard-reference
+# Output paths are LOAD-BEARING (kolt.sh, test runners, and eng/KotlinClr.targets hard-reference
 # build/<tool>-bin, build/clr-stdlib*/dll, build/clr-stdlib-frontend-klib) — do not rename them here.
 #
 #   make help          # this listing (the default goal)
@@ -20,17 +20,17 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 # ---- artifacts -----------------------------------------------------------------------------------
-KOTC       := toolchain/kotc/build/install/kotc/bin/kotc
+KOTC       := toolchain/koltc/build/install/koltc/bin/koltc
 TOOLS      := ilemit bir2cir dll2klib
 TOOL_DLLS  := $(foreach t,$(TOOLS),build/$(t)-bin/$(t).dll)
-TOOL_DLLS  += build/msbuild-bin/DotKt.Build.dll
-FE_KLIB    := build/clr-stdlib-frontend-klib/kotlin-stdlib-clr-frontend.klib
-STDLIB_REF := build/clr-stdlib/dll/DotKt.Private.Stdlib.dll
-STDLIB_RT  := build/clr-stdlib-rt/dll/DotKt.Stdlib.dll
+TOOL_DLLS  += build/msbuild-bin/Kolt.Build.dll
+FE_KLIB    := build/clr-stdlib-frontend-klib/kolt-stdlib-clr-frontend.klib
+STDLIB_REF := build/clr-stdlib/dll/Kolt.Private.Stdlib.dll
+STDLIB_RT  := build/clr-stdlib-rt/dll/Kolt.Stdlib.dll
 FEED       := build/nuget-feed
 
 # ---- source sets (prerequisites for incrementality) ----------------------------------------------
-KOTC_SRC   := $(shell find toolchain/kotc/src -type f 2>/dev/null) toolchain/kotc/build.gradle.kts settings.gradle.kts
+KOTC_SRC   := $(shell find toolchain/koltc/src -type f 2>/dev/null) toolchain/koltc/build.gradle.kts settings.gradle.kts
 STDLIB_SRC := $(shell find libraries/stdlib -name '*.kt' 2>/dev/null)
 # bir-common/TypeNode.cs is <Compile Link/>-shared into bir2cir/ilemit/dll2klib, so it is a source
 # prerequisite of every C# tool — include it for incrementality.
@@ -39,7 +39,7 @@ tool_src    = $(shell find toolchain/$(1) toolchain/bir-common -name '*.cs' -o -
 # ==================================================================================================
 # Aggregate targets
 # ==================================================================================================
-.PHONY: all toolchain kotc $(TOOLS) stdlib stdlib-klib stdlib-ref stdlib-rt pack verify-prebuilt-feed verify-prebuilt-tools \
+.PHONY: all toolchain koltc $(TOOLS) stdlib stdlib-klib stdlib-ref stdlib-rt pack verify-prebuilt-feed verify-prebuilt-tools \
         verify verify-core verify-tests verify-nunit verify-compile-fail verify-test-corpus verify-integration \
         verify-schema verify-sanity verify-lowering verify-msbuild verify-gate-selection verify-packaged-sdk \
         verify-target-universe verify-csharp14-extension-abi verify-stdlib-upstream verify-stdlib-source-array \
@@ -52,10 +52,10 @@ all: pack ## one-shot: toolchain -> stdlib -> the 5 NuGet packages in build/nuge
 toolchain: $(KOTC) $(TOOL_DLLS) ## the compiler toolchain
 
 # ---- individual tools ----------------------------------------------------------------------------
-kotc: $(KOTC) ## the Kotlin frontend (FIR/IR -> BIR) launcher, via gradlew installDist
+koltc: $(KOTC) ## the Kotlin frontend (FIR/IR -> BIR) launcher, via gradlew installDist
 
 $(KOTC): $(KOTC_SRC)
-	./gradlew -q :kotc:installDist
+	./gradlew -q :koltc:installDist
 	@touch "$@"
 
 # One rule per .NET tool: build/<t>-bin/<t>.dll from toolchain/<t>/** (plus a phony alias `make <t>`;
@@ -72,7 +72,7 @@ build/$(1)-bin/$(1).dll: force-dotnet-build $$(call tool_src,$(1))
 endef
 $(foreach t,$(TOOLS),$(eval $(call TOOL_RULE,$(t))))
 
-build/msbuild-bin/DotKt.Build.dll: force-dotnet-build $(call tool_src,msbuild) toolchain/ilemit/SdkAssemblyOptions.cs toolchain/ilemit/AssemblyVersions.cs
+build/msbuild-bin/Kolt.Build.dll: force-dotnet-build $(call tool_src,msbuild) toolchain/ilemit/SdkAssemblyOptions.cs toolchain/ilemit/AssemblyVersions.cs
 	dotnet build toolchain/msbuild -c Release -o build/msbuild-bin -v q --nologo
 
 # ---- stdlib (klib + ref + rt); see CLAUDE.md "Building the CLR stdlib" -----------------------------
@@ -83,20 +83,20 @@ force-stdlib-check:
 
 stdlib: stdlib-klib stdlib-ref stdlib-rt ## the CLR stdlib: frontend KLIB + reference dll + runtime dll
 
-stdlib-klib: $(FE_KLIB) ## kotlin-stdlib-clr-frontend.klib (kotc -classpath input)
+stdlib-klib: $(FE_KLIB) ## kolt-stdlib-clr-frontend.klib (koltc -classpath input)
 $(FE_KLIB): force-stdlib-check $(KOTC) $(STDLIB_SRC) scripts/build-stdlib-klib.sh scripts/lib.sh $(call tool_src,dll2klib) \
                | build/dll2klib-bin/dll2klib.dll
 	SCRIPT_NAME=make bash -c 'source scripts/lib.sh; need_fe_klib'
 
 # Keep tool outputs order-only: they must be current before the content check, but mtimes are not a rebuild signal.
-stdlib-ref: $(STDLIB_REF) ## DotKt.Private.Stdlib.dll (compile-time @Clr metadata; bir2cir's --ref)
+stdlib-ref: $(STDLIB_REF) ## Kolt.Private.Stdlib.dll (compile-time @Clr metadata; bir2cir's --ref)
 $(STDLIB_REF): force-stdlib-check $(KOTC) $(STDLIB_SRC) scripts/build-stdlib-ref.sh scripts/lib.sh \
                $(call tool_src,bir2cir) $(call tool_src,ilemit) $(call tool_src,dll2klib) \
                | build/bir2cir-bin/bir2cir.dll build/ilemit-bin/ilemit.dll build/dll2klib-bin/dll2klib.dll
 	SCRIPT_NAME=make bash -c 'source scripts/lib.sh; need_stdlib_ref'
 	@test -f "$@" || { echo "make: stdlib-ref did not produce $@ (see build/clr-stdlib/*.err)"; exit 1; }
 
-stdlib-rt: $(STDLIB_RT) ## DotKt.Stdlib.dll (the shipping runtime assembly)
+stdlib-rt: $(STDLIB_RT) ## Kolt.Stdlib.dll (the shipping runtime assembly)
 # The script exits 0 on success / nonzero on real failure (the old final-error-grep footgun — exit 1
 # exactly when the build was CLEAN — is fixed, so no compensating `|| true` here any more).
 $(STDLIB_RT): force-stdlib-check $(STDLIB_REF) $(STDLIB_SRC) scripts/build-stdlib-rt.sh scripts/lib.sh \
@@ -108,7 +108,7 @@ $(STDLIB_RT): force-stdlib-check $(STDLIB_REF) $(STDLIB_SRC) scripts/build-stdli
 # ---- packaging -----------------------------------------------------------------------------------
 # Apply the same produced-library configuration to prerequisite builds and the
 # standalone pack. Compiler executable build configuration is independent.
-pack: export DOTKT_BUILD_CONFIGURATION ?= Release
+pack: export KOLT_BUILD_CONFIGURATION ?= Release
 pack: toolchain stdlib ## the 5 NuGet packages (Sdk/Sdk.Mpp/Toolchain/Stdlib/Templates) -> build/nuget-feed
 	bash scripts/pack-nuget.sh
 
@@ -117,8 +117,8 @@ pack: toolchain stdlib ## the 5 NuGet packages (Sdk/Sdk.Mpp/Toolchain/Stdlib/Tem
 # ==================================================================================================
 # Canonical verification consumes the same Release stdlib as packaging. Keep
 # its prerequisite cache coherent across shards and recursive make invocations.
-verify: export DOTKT_BUILD_CONFIGURATION ?= Release
-verify-%: export DOTKT_BUILD_CONFIGURATION ?= Release
+verify: export KOLT_BUILD_CONFIGURATION ?= Release
+verify-%: export KOLT_BUILD_CONFIGURATION ?= Release
 verify: ## run ALL gates (the canonical set + the packaged-SDK release gate)
 	+$(MAKE) verify-core
 	+$(MAKE) verify-packaged-sdk
@@ -139,8 +139,8 @@ verify-tests: ## canonical compiler behavior gate (categorized NUnit suites + IL
 	+$(MAKE) verify-compile-fail
 
 # Only CI requests a feed restored from the same workflow run. Never repack silently on stale/missing input.
-VERIFY_FEED := $(if $(filter 1,$(DOTKT_VERIFY_PREBUILT_FEED)),verify-prebuilt-feed,pack)
-VERIFY_TOOLS := $(if $(filter 1,$(DOTKT_VERIFY_PREBUILT_TOOLS)),verify-prebuilt-tools,toolchain stdlib)
+VERIFY_FEED := $(if $(filter 1,$(KOLT_VERIFY_PREBUILT_FEED)),verify-prebuilt-feed,pack)
+VERIFY_TOOLS := $(if $(filter 1,$(KOLT_VERIFY_PREBUILT_TOOLS)),verify-prebuilt-tools,toolchain stdlib)
 verify-prebuilt-feed:
 	@test -s $(FEED)/source-commit.txt && test "$$(<$(FEED)/source-commit.txt)" = "$$(git rev-parse HEAD)" || \
 		{ echo "Expected a NuGet feed produced for the current checkout" >&2; exit 1; }
@@ -152,7 +152,7 @@ verify-prebuilt-tools:
 		test -s "$$path" || { echo "Missing Verify prerequisite: $$path" >&2; exit 1; }; done
 
 verify-nunit: $(VERIFY_FEED) $(filter verify-prebuilt-tools,$(VERIFY_TOOLS)) ## categorized NUnit suites; emits the fresh corpus consumed by schema/sanity
-ifneq ($(DOTKT_NUNIT_SHARD),roundtrip)
+ifneq ($(KOLT_NUNIT_SHARD),roundtrip)
 	python3 tests/ilverify/test_harness.py
 	python3 tests/support/nunit/test_cohort.py
 endif
@@ -191,10 +191,10 @@ verify-sanity: ## offline IR-sanity gate (semantic invariants over fresh BIR/CIR
 	python3 tests/ir/test-sanity-harness.py
 	bash tests/ir/run-sanity.sh
 
-verify-lowering: $(if $(filter 1,$(DOTKT_VERIFY_PREBUILT_TOOLS)),verify-prebuilt-tools,bir2cir stdlib-rt) ## synthetic BIR -> CIR assertions
+verify-lowering: $(if $(filter 1,$(KOLT_VERIFY_PREBUILT_TOOLS)),verify-prebuilt-tools,bir2cir stdlib-rt) ## synthetic BIR -> CIR assertions
 	bash tests/ir/run-lowering.sh
 
-verify-msbuild: $(if $(filter 1,$(DOTKT_VERIFY_PREBUILT_TOOLS)),verify-prebuilt-tools,build/msbuild-bin/DotKt.Build.dll) ## stateful MSBuild integration
+verify-msbuild: $(if $(filter 1,$(KOLT_VERIFY_PREBUILT_TOOLS)),verify-prebuilt-tools,build/msbuild-bin/Kolt.Build.dll) ## stateful MSBuild integration
 	bash tests/msbuild/run.sh
 
 verify-gate-selection: ## change-aware gate selector policy self-test
@@ -224,7 +224,7 @@ verify-stdlib-source-array: $(VERIFY_TOOLS) ## source-owned stdlib array contrac
 # ==================================================================================================
 dev: ## compile (and run) one .kt: make dev SRC=Foo.kt [RUN=1 EXE=1 REF=x.dll NO_STDLIB=1 OUT=name DIR=dir]
 	@test -n "$(SRC)" || { echo "usage: make dev SRC=path/to/Foo.kt [RUN=1 EXE=1 REF=x.dll NO_STDLIB=1 OUT=name DIR=dir]"; exit 2; }
-	bash scripts/dotkt.sh $(if $(RUN),--run) $(if $(EXE),--exe) $(if $(REF),--ref "$(REF)") \
+	bash scripts/kolt.sh $(if $(RUN),--run) $(if $(EXE),--exe) $(if $(REF),--ref "$(REF)") \
 		$(if $(NO_STDLIB),--no-stdlib) \
 		$(if $(OUT),-o "$(OUT)") $(if $(DIR),-d "$(DIR)") $(SRC)
 
@@ -245,14 +245,14 @@ dll2klib-index-benchmark: ## repeatable synthetic benchmark for dll2klib assembl
 # ==================================================================================================
 clean: clean-tools clean-stdlib clean-pack ## everything below
 
-clean-tools: ## the built tools (kotc install + build/<tool>-bin)
-	rm -rf $(foreach t,$(TOOLS),build/$(t)-bin) toolchain/kotc/build/install
+clean-tools: ## the built tools (koltc install + build/<tool>-bin)
+	rm -rf $(foreach t,$(TOOLS),build/$(t)-bin) toolchain/koltc/build/install
 
 clean-stdlib: ## the built stdlib artifacts (klib + ref + rt)
 	rm -rf build/clr-stdlib build/clr-stdlib-rt build/clr-stdlib-frontend-klib
 
 clean-pack: ## the NuGet feed + the assembled package staging dirs
-	rm -rf $(FEED) packaging/DotKt.Toolchain/tools packaging/DotKt.Stdlib/lib \
+	rm -rf $(FEED) packaging/Kolt.Toolchain/tools packaging/Kolt.Stdlib/lib \
 	       packaging/*/bin packaging/*/obj
 
 # ==================================================================================================

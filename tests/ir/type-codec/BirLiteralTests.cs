@@ -1,9 +1,9 @@
 using System.Reflection;
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
-using DotKt.Bir;
-using DotKt.Cir;
-using A = DotKt.Cir.AttributeArgument;
+using Kolt.Bir;
+using Kolt.Cir;
+using A = Kolt.Cir.AttributeArgument;
 
 internal static class BirLiteralTests
 {

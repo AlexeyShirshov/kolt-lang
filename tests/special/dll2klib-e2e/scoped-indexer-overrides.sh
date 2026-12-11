@@ -1,5 +1,5 @@
 # Source from the prepared dll2klib e2e harness. Only the selected DLL's
-# KLIB is visible to kotc, while bir2cir sees both same-named CLR TypeDefs.
+# KLIB is visible to koltc, while bir2cir sees both same-named CLR TypeDefs.
 verify_scoped_indexer_overrides() (
     local out="$OUT/scoped-indexer-overrides"
     local selected="$out/SelectedIndexers.dll" namesake="$out/NamesakeIndexers.dll"
@@ -41,7 +41,7 @@ verify_scoped_indexer_overrides() (
     dotnet "$ILEMIT_DLL" "$out" ScopedIndexerOverrides \
         --compile-refs "$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_RT_DLL" "$namesake" "$selected")" \
         --runtime-refs "$(refset_join "$STDLIB_RT_DLL" "$selected")" \
-        --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" "$out/cir/"*.cir.json
+        --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" "$out/cir/"*.cir.json
     cp "$STDLIB_RT_DLL" "$out/"
     write_runtimeconfig "$out" ScopedIndexerOverrides
     dotnet "$out/ScopedIndexerOverrides.dll"

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed partial class InlineExpansion
 {
@@ -310,5 +310,5 @@ sealed partial class InlineExpansion
 
     static void FailInline(string owner, string name, int parameters, int arity, string reason) => throw new NotSupportedException(
         $"inline splice: cannot splice {owner}.{name} (pc={parameters} ga={arity}): {reason} — "
-        + "under splice-all a callInline arrives for every inline+lambda call, so there is no fallback; fix the splice shape or the kotc gate.");
+        + "under splice-all a callInline arrives for every inline+lambda call, so there is no fallback; fix the splice shape or the koltc gate.");
 }

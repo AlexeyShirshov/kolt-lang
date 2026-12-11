@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class SuspendColdLowering
 {
@@ -77,7 +77,7 @@ static partial class SuspendColdLowering
         IBirExpression ColdCall(BirGraphValue source, List<IBirStatement> output)
         {
             if (IsSuspendValueCallInScope(source)) return SuspendValueColdCall((BirCallInstance)source, output);
-            var method = SourceOperandMethod(source) + "$dotkt_suspend";
+            var method = SourceOperandMethod(source) + "$kolt_suspend";
             var identity = source.DeclarationIdentityFact.OrDefault() is { } sourceIdentity ? sourceIdentity + "|cold" : null;
             var order = EvalOrderOf((IBirExpression)source, _isValueFqn).Value;
             var rewritten = order.Operands.Select(operand => operand == null ? null : Rewrite(operand, output)).ToArray();

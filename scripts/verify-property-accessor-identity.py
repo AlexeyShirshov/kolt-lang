@@ -66,11 +66,11 @@ def validate_bir(file: Path, root: Any) -> list[str]:
                 not isinstance(node.get("propertyAssociation"), str) or not node["propertyAssociation"]
             ):
                 errors.append(f"{file}:{path}: accessor declaration has no propertyAssociation")
-            # A raw kotc method declaration is still in Kotlin vocabulary. Calls may acquire the same facts inside
+            # A raw koltc method declaration is still in Kotlin vocabulary. Calls may acquire the same facts inside
             # bir2cir, but no such intermediate tree is persisted as a .bir.json artifact.
             if "params" in node and "static" in node and "k" not in node and node.get("name") != property_name:
                 errors.append(
-                    f"{file}:{path}: kotc accessor declaration name must remain its Kotlin property name"
+                    f"{file}:{path}: koltc accessor declaration name must remain its Kotlin property name"
                 )
 
         if "kotlinAccessors" in node:
@@ -185,7 +185,7 @@ def validate_sources() -> list[str]:
         ROOT / "toolchain" / "bir2cir",
         ROOT / "toolchain" / "dll2klib",
         ROOT / "toolchain" / "ilemit",
-        ROOT / "toolchain" / "kotc" / "src" / "main" / "kotlin" / "kotc" / "backend",
+        ROOT / "toolchain" / "koltc" / "src" / "main" / "kotlin" / "koltc" / "backend",
     )
     allocator = (ROOT / "toolchain" / "bir2cir" / "Binding" / "Properties"
                  / "KotlinPropertyAccessors" / "KotlinPropertyAccessors.cs")

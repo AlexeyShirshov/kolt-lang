@@ -17,7 +17,7 @@ import System.Span
 import System.Threading.Tasks.Task
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 suspend fun byRefStorageTick(n: Int): Int {
     Task.Delay(1).await()

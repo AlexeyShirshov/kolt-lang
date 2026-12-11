@@ -17,7 +17,7 @@ def nodes(value):
 
 def facts(method, name):
     return [metadata_attribute(attr, method) for attr in method.get("attrs", [])
-            if attr.get("attr", {}).get("name") == "DotKt.Runtime.CompilerServices." + name + "Attribute"]
+            if attr.get("attr", {}).get("name") == "Kolt.Runtime.CompilerServices." + name + "Attribute"]
 
 
 root = json.load(open(sys.argv[1], encoding="utf-8"))

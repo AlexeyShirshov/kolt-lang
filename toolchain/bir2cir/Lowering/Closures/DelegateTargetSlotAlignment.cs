@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // A lifted method's ordinary declaration slots must match the reified delegate
 // construction that consumes it. `(T?) -> String` can become Func<object,string>
@@ -34,7 +34,7 @@ static partial class DelegateTargetSlotAlignment
         if (IsBareObject(fn.Ret)) d.Ret = true;
     }
 
-    // The wildcard is only for a target without an authored sig: kotc minted
+    // The wildcard is only for a target without an authored sig: koltc minted
     // that unique lifted target. AMBIGUOUS MEANS NONE. Method generic arity is
     // part of a CLI signature, but the reference cannot distinguish two targets
     // with coinciding erased value vectors. Moving both would rewrite a public

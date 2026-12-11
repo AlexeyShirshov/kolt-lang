@@ -1,6 +1,6 @@
 using System;
 using System.Linq;
-using DotKt.Bir.Lowering;
+using Kolt.Bir.Lowering;
 
 sealed partial class InlineExpansion
 {

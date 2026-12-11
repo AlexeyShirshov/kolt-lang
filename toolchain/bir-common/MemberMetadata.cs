@@ -6,7 +6,7 @@ using System.IO;
 using System.Linq;
 using MessagePack;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 internal enum MemberMetadataTarget { Method, Constructor, Field }
 
@@ -85,7 +85,7 @@ internal sealed record MemberMetadata(
 
 internal static class MemberMetadataCodec
 {
-    internal const string AttributeName = "DotKt.Runtime.CompilerServices.KotlinMemberMetadataAttribute";
+    internal const string AttributeName = "Kolt.Runtime.CompilerServices.KotlinMemberMetadataAttribute";
     private const int Flags = 0, Visibility = 1, Origin = 2, Bounds = 3, SuspendResult = 4;
     private const int Accessor = 5, Storage = 6, LateinitState = 7, CompanionExtension = 8, ExtensionCore = 9;
     private const int InnerFactory = 10, InvocationPlan = 11;

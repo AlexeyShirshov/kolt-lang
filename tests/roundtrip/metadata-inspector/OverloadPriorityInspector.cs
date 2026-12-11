@@ -1,8 +1,8 @@
 using System.IO.Compression;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
 
 internal static class OverloadPriorityInspector
 {
@@ -24,7 +24,7 @@ internal static class OverloadPriorityInspector
             var method = metadata.GetMethodDefinition(handle);
             if (!TypeName(metadata, method.GetDeclaringType()).StartsWith(Package + ".", StringComparison.Ordinal)) continue;
             var flags = attributes.KotlinMemberFlags(handle);
-            if (metadata.GetString(method.Name).Contains("$dotkt_suspend", StringComparison.Ordinal))
+            if (metadata.GetString(method.Name).Contains("$kolt_suspend", StringComparison.Ordinal))
                 Require((flags & 8) == 0, "physical cold entry acquired source priority");
             if (Attributes(metadata, method.GetCustomAttributes(), "CompilerGeneratedAttribute").Length != 0)
                 continue;

@@ -14,7 +14,7 @@ public class NumberInteropTests
         Assert.That(typeof(NumberSlots).GetProperty("value")!.PropertyType, Is.EqualTo(typeof(object)));
         Assert.That(typeof(LibraryNumber).BaseType, Is.EqualTo(typeof(object)));
         var nominal = typeof(LibraryNumber).GetInterfaces().Single(type =>
-            type.FullName == "DotKt.Runtime.CompilerServices.NumberSlots");
+            type.FullName == "Kolt.Runtime.CompilerServices.NumberSlots");
         Assert.That(nominal.Assembly.GetType("kotlin.Number"), Is.Null);
         var order = new NumberOrder();
         Assert.That(((IComparable)order).CompareTo(19), Is.EqualTo(19));

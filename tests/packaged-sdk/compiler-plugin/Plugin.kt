@@ -30,7 +30,7 @@ import org.jetbrains.kotlin.ir.types.classOrNull
 import org.jetbrains.kotlin.ir.visitors.*
 import org.jetbrains.kotlin.name.*
 
-private const val PLUGIN = "dotkt.fixture"
+private const val PLUGIN = "kolt.fixture"
 private val answer = CompilerConfigurationKey<List<String>>("fixture answer parts")
 private val functionName = Name.identifier("generatedAnswer")
 private val owner = ClassId.topLevel(FqName("fixture.Receiver"))

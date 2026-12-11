@@ -7,7 +7,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using MessagePack;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public static partial class BirCarrier
 {

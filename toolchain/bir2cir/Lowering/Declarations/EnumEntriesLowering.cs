@@ -1,7 +1,7 @@
 using System.Threading;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Author ordinary, declaration-bound stdlib calls before representation demand analysis.
 // Keep the cold enumValues operation semantic until inline specialization has selected its enum type.

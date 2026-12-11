@@ -1,9 +1,9 @@
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // A native declaration for the direct reflection selector test, not a Kotlin event implementation policy.
 abstract class ClrEventImplementationNativeBase<T>
@@ -90,7 +90,7 @@ static partial class ClrEventImplBinding
                 using var stream = File.OpenRead(type.Assembly.Location);
                 using var image = new PEReader(stream);
                 var reader = image.GetMetadataReader();
-                string Key(System.Reflection.MethodInfo method) => DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(
+                string Key(System.Reflection.MethodInfo method) => Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(
                     reader, MetadataTokens.MethodDefinitionHandle(method.MetadataToken & 0xffffff));
                 return new BirNativeEventBinding { AddKey = Key(@event.GetAddMethod()), RemoveKey = Key(@event.GetRemoveMethod()) };
             }

@@ -2,7 +2,7 @@
 //
 // Coverage preserved (old case -> method):
 //   il-vtboundref  -> boundRefOverStruct        #149 a bound callable-ref over a VALUE-TYPE (.NET struct, System.TimeSpan) receiver — a compiler-owned closure captures the value, including a nullable receiver unwrapped by bir2cir
-//   il-inlonlyintr -> stringBuilderIndexerSet   #40 a cross-module @InlineOnly + @ClrIntrinsic("set_Chars") stdlib member (StringBuilder.set) keeps its BCL binding across the assembly boundary — kotc carries the annotation as OPAQUE ref.dll metadata, bir2cir's MemberCallSubstitution binds the plain call
+//   il-inlonlyintr -> stringBuilderIndexerSet   #40 a cross-module @InlineOnly + @ClrIntrinsic("set_Chars") stdlib member (StringBuilder.set) keeps its BCL binding across the assembly boundary — koltc carries the annotation as OPAQUE ref.dll metadata, bir2cir's MemberCallSubstitution binds the plain call
 //
 // PARTIAL DUP — il-inlonlyintr's Char-predicate lines (isLetter/isDigit/isLetterOrDigit) already live in
 // CharacterAndCaseMappingTests.kt; only the unique `sb[0]='X'` StringBuilder indexer-set (@InlineOnly @ClrIntrinsic) is

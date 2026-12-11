@@ -1,10 +1,10 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ReverseEnumeratorBridgeSynthesis
 {
-    const string ErasedEnumerator = "DotKt.Runtime.CompilerServices.KotlinErasedEnumerator";
+    const string ErasedEnumerator = "Kolt.Runtime.CompilerServices.KotlinErasedEnumerator";
 
     internal static IReadOnlyList<BirClassDefinition> ApplyAll(IReadOnlyList<BirFileDeclaration> roots,
         ReferenceMetadataIndex refs,
@@ -53,7 +53,7 @@ static partial class ReverseEnumeratorBridgeSynthesis
                         declaration, declaration.DeclaringType, iterator.Owner.Args ?? []);
                     iteratorCall.MemberRef = BirMemberReference.FromPhysical(reference);
                     iteratorCall.Method = reference.Name;
-                    iteratorCall.DotktDeclarationIdentityBound = true;
+                    iteratorCall.KoltDeclarationIdentityBound = true;
                 }
                 IBirExpression result;
                 if (NodeType.IsNothing(iterator.SemanticReturn))
@@ -143,10 +143,10 @@ static partial class ReverseEnumeratorBridgeSynthesis
         rawCurrent.ClrInterfaceImpls = new[] { Slot(rawFace, "get_Current", rawElement) };
         // Native Current is a publication boundary, not the Kotlin value slot:
         // its T can differ from the erased element carried by this iterator.
-        var erasedCurrent = SourceMethod("dotktCurrentValue", "public", rawElement,
+        var erasedCurrent = SourceMethod("koltCurrentValue", "public", rawElement,
             new IBirStatement[] { SourceReturn(Read(currentField)) });
         erasedCurrent.ClrInterfaceImpls = new[] {
-            SourceDescriptor(new TypeNode.Fqn(ErasedEnumerator), "dotktCurrentValue", rawElement) };
+            SourceDescriptor(new TypeNode.Fqn(ErasedEnumerator), "koltCurrentValue", rawElement) };
         var reset = SourceMethod("Reset", "public", new TypeNode.Fqn("void"), new IBirStatement[] {
             new BirThrow { Value = E(new BirNew { Type = new TypeNode.Fqn("System.NotSupportedException"),
                 ArgTypes = Array.Empty<TypeNode>(), Args = Array.Empty<IBirExpression>() }) },

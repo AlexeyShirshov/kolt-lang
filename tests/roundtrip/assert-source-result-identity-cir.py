@@ -21,7 +21,7 @@ def facts(declaration, name):
         return [decoded_types[id(declaration)]] if id(declaration) in decoded_types else []
     return [executable_payload(attr, sys.argv[5]) if name == "KotlinInline"
             else metadata_attribute(attr, declaration) for attr in declaration.get("attrs", [])
-            if attr.get("attr", {}).get("name") == "DotKt.Runtime.CompilerServices." + name + "Attribute"]
+            if attr.get("attr", {}).get("name") == "Kolt.Runtime.CompilerServices." + name + "Attribute"]
 
 
 producer, consumer, iterable_producer, iterable = [json.load(open(path, encoding="utf-8")) for path in sys.argv[1:5]]
@@ -108,7 +108,7 @@ arity = len(readonly_base["typeParams"])
 assert child["base"] == {"t": "fqn", "name": f"{readonly_base['name']}`{arity}",
                          "args": [tv(i) for i in range(arity)], "assembly": "RoundtripProducer"}
 assert any(edge["name"] == "roundtrip.iterableidentity.ReadOnlyIterable$star" for edge in view["interfaces"])
-assert not any(edge["name"] == "DotKt.Runtime.CompilerServices.KotlinMutableIterableClassifier"
+assert not any(edge["name"] == "Kolt.Runtime.CompilerServices.KotlinMutableIterableClassifier"
                for declaration in (child, view) for edge in declaration.get("interfaces", []))
 inline = next(method for method in iterable_producer["methods"] if any(
     fact.get("name", method["name"]) == "inlineReadOnlyChild" for fact in facts(method, "KotlinDeclarationIdentity")))
@@ -120,9 +120,9 @@ declaration = next(item for item in iterable_producer["types"] if any(
     fact.get("id") == selected_identity for ctor in item.get("ctors", [])
     for fact in facts(ctor, "KotlinDeclarationIdentity")))
 assert declaration["base"]["name"] == "roundtrip.iterableidentity.ReadOnlyIterable"
-assert {"t": "fqn", "name": "DotKt.Runtime.CompilerServices.KotlinIterableClassifier",
-        "assembly": "DotKt.Stdlib"} in declaration["interfaces"]
-assert not any(edge["name"] == "DotKt.Runtime.CompilerServices.KotlinMutableIterableClassifier"
+assert {"t": "fqn", "name": "Kolt.Runtime.CompilerServices.KotlinIterableClassifier",
+        "assembly": "Kolt.Stdlib"} in declaration["interfaces"]
+assert not any(edge["name"] == "Kolt.Runtime.CompilerServices.KotlinMutableIterableClassifier"
                for edge in declaration["interfaces"])
 # Anonymous object synthesis is producer-owned: splicing constructs that selected class directly, not a fresh
 # consumer TypeDef. Prove actual expansion and exact construction without depending on its allocated name/ordinal.

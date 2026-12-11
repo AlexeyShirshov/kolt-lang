@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Computes the CLR-only demand for a nullable-instantiation witness.  Kotlin `reified` is deliberately absent from
 // this analysis: it is a source/declaration fact, whereas a witness is needed only when a nullable-sensitive operation

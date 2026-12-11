@@ -3,15 +3,15 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClrMemberResolution
 {
     static void ScopedMetadataIdentitySelfTest()
     {
-        var folder = Path.Combine(Path.GetTempPath(), "dotkt-scoped-interfaces-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Combine(Path.GetTempPath(), "kolt-scoped-interfaces-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         try
         {
@@ -223,7 +223,7 @@ static partial class ClrMemberResolution
 
     static void ProjectedInterfaceTwinSelfTest(string folder, string core, string forwarder)
     {
-        const string compile = "DotKt.Private.Stdlib", shipped = "DotKt.Stdlib";
+        const string compile = "Kolt.Private.Stdlib", shipped = "Kolt.Stdlib";
         const string parentName = "TwinParent`1", childName = "TwinChild`1", elementName = "TwinElement", baseName = "TwinBase";
         const TypeAttributes face = TypeAttributes.Public | TypeAttributes.Interface | TypeAttributes.Abstract;
         string Emit(string name)

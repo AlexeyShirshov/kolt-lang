@@ -6,7 +6,7 @@
 // dispatch(t); they NEVER split/scan a string. Structural data and streaming codecs are schema-generated;
 // semantic helpers and the temporary DOM adapters live here.
 //
-// It agrees with kotc.bir.TypeNode for BIR. The phase extensions are all bir2cir-authored CIR facts kotc
+// It agrees with koltc.bir.TypeNode for BIR. The phase extensions are all bir2cir-authored CIR facts koltc
 // omits: Fn.Clr (the physical delegate family) and the three ECMA signature carriers Ptr, Array.Rank and
 // Mod, which exist so a #370 memberRef can spell any signature the target metadata can declare.
 
@@ -15,7 +15,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 /// <summary>
 /// The structured type representation shared by the compiler tools. The <see cref="Star"/> variant is a
@@ -39,11 +39,11 @@ public abstract partial record TypeNode
     /// <summary>
     /// `fn`: a function type; <c>Suspend</c> is a flag, <c>Recv</c> is the extension receiver
     /// (subsumes func:/sfunc:). <c>Clr</c> is a CIR-only physical delegate-family decision authored by bir2cir;
-    /// kotc's BIR projection always omits it.
+    /// koltc's BIR projection always omits it.
     /// <c>Ctx</c> is reference-metadata-only: dll2klib consumes it while serializing the
     /// corresponding context-function shape into KLIB metadata. It states the function's leading Kotlin
     /// context-parameter types: `context(A) B.(D) -&gt; E`
-    /// restores as <c>Ctx=[A]</c>, <c>Recv=B</c>, <c>Params=[D]</c>. kotc's BIR carries the same fact as the
+    /// restores as <c>Ctx=[A]</c>, <c>Recv=B</c>, <c>Params=[D]</c>. koltc's BIR carries the same fact as the
     /// declaration-slot key `ctxFnType` instead, because a type node is rebuilt by many lowering passes.
     /// </summary>
     public sealed partial record Fn
@@ -57,7 +57,7 @@ public abstract partial record TypeNode
         /// The delegate ARG list: an extension receiver (`P.() -> R`) is the delegate's FIRST argument on the CLR
         /// (`P.() -> R` = `KAction`1[P]` / `Func&lt;P,R&gt;`), so <c>Recv</c> — when present — is prepended to
         /// <c>Params</c>. Every delegate-shape reader (ilemit FuncType/SigTokenOf/FuncArity, mentions-tv) uses this
-        /// so the emitted delegate + overload token match whether kotc kept the receiver in <c>Recv</c> (a restored
+        /// so the emitted delegate + overload token match whether koltc kept the receiver in <c>Recv</c> (a restored
         /// `P.() -> R` param type) or flat in <c>Params</c> (a lambda-value closure). Non-receiver fn -> just Params.
         /// </summary>
         public TypeNode[] DelegateParams
@@ -461,7 +461,7 @@ public abstract partial record TypeNode
         return arr;
     }
 
-    /// <summary>Compact canonical JSON string of a type, sharing kotc's logical type contract.</summary>
+    /// <summary>Compact canonical JSON string of a type, sharing koltc's logical type contract.</summary>
     public static string ToJson(TypeNode t) =>
         TypeToJson(t);
 
@@ -581,7 +581,7 @@ public static class TypeNodeSelfTest
                 "{\"t\":\"array\",\"elem\":{\"t\":\"byRef\",\"of\":{\"t\":\"fqn\",\"name\":\"kotlin.Long\"}}}"),
         };
 
-        // CIR-ONLY signature carriers (#370). kotc never emits these, so they are deliberately NOT part of the
+        // CIR-ONLY signature carriers (#370). koltc never emits these, so they are deliberately NOT part of the
         // cross-language fixture above: only bir2cir authors them and only ilemit reads them.
         var cirOnly = new (TypeNode node, string json)[]
         {

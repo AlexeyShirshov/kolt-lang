@@ -1,6 +1,6 @@
 // CROSS-MODULE suspend callees for the operand-order battery in tests/coroutines (SuspendOperandOrderTests.kt).
 //
-// They live HERE, in a separate assembly, on purpose: a suspend call to a REFERENCED callee is emitted by kotc in
+// They live HERE, in a separate assembly, on purpose: a suspend call to a REFERENCED callee is emitted by koltc in
 // the `clr*` vocabulary (`clrStatic`/`clrInstance` and, for a generic callee, `clrGenericStatic`/
 // `clrGenericInstance`), not as `callStatic`/`callInstance`. Those are a different arm of the operand descriptor
 // bir2cir orders a suspension against, and one of them — `clrGenericInstance` — was reachable only when the call
@@ -10,7 +10,7 @@
 // returns COROUTINE_SUSPENDED, and only then reads back the wrong saved state, when the cold call really does
 // suspend. Every callee that must genuinely suspend therefore awaits a real `Task.Delay`, including the generic state
 // machines whose callback owner must remain constructed at the await point (#303).
-package dotkt.support
+package kolt.support
 
 import System.Threading.Tasks.Task
 

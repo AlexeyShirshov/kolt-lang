@@ -5,8 +5,8 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // The selected override's weakening plan is a frozen scalar metadata leaf,
 // not an executable graph or a second declaration representation.

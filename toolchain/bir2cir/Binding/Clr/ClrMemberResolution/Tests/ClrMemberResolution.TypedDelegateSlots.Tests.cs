@@ -1,7 +1,7 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
+using Kolt.Toolchain;
 using System.Reflection;
 using System.Reflection.Emit;
 
@@ -9,12 +9,12 @@ static partial class ClrMemberResolution
 {
     static void WithDelegateConstructionReferences(Action<ReferenceMetadataIndex> test)
     {
-        var directory = Directory.CreateTempSubdirectory("dotkt-delegate-slots-");
+        var directory = Directory.CreateTempSubdirectory("kolt-delegate-slots-");
         try
         {
             var scope = ManagedReferenceCatalog.StdlibAssemblyName(metadataBuild: false);
             var assembly = new PersistedAssemblyBuilder(new AssemblyName(scope), typeof(object).Assembly);
-            assembly.DefineDynamicModule(scope).DefineType("DotKt.Runtime.CompilerServices.KotlinCallbackEntry",
+            assembly.DefineDynamicModule(scope).DefineType("Kolt.Runtime.CompilerServices.KotlinCallbackEntry",
                 TypeAttributes.Public | TypeAttributes.Interface | TypeAttributes.Abstract).CreateType();
             var path = Path.Combine(directory.FullName, scope + ".dll");
             assembly.Save(path);
@@ -38,14 +38,14 @@ static partial class ClrMemberResolution
             var selected = new BirMemberReference { Name = "SelectedTarget" };
 
             BirGraphValue[] Marked(TypeNode natural, TypeNode slot) => new BirGraphValue[] {
-                new BirNewDelegate { Method = "target", FuncType = natural, DotktDelegateSlot = slot, MemberRef = selected },
-                new BirNewClosure { Method = "invoke", ClosureType = new TypeNode.Fqn("Closure"), FuncType = natural, DotktDelegateSlot = slot },
+                new BirNewDelegate { Method = "target", FuncType = natural, KoltDelegateSlot = slot, MemberRef = selected },
+                new BirNewClosure { Method = "invoke", ClosureType = new TypeNode.Fqn("Closure"), FuncType = natural, KoltDelegateSlot = slot },
                 new BirNewBoundDelegate { Method = "target", OwnerType = objectType, Recv = new BirThis(),
-                    FuncType = natural, DotktDelegateSlot = slot, MemberRef = selected, InvokeRef = selected },
+                    FuncType = natural, KoltDelegateSlot = slot, MemberRef = selected, InvokeRef = selected },
                 new BirBoundClrDelegate { Method = "target", ClrType = objectType, Recv = new BirThis(),
-                    FuncType = natural, DotktDelegateSlot = slot, MemberRef = selected },
+                    FuncType = natural, KoltDelegateSlot = slot, MemberRef = selected },
                 new BirClrStaticDelegate { Method = "target", ClrType = objectType,
-                    FuncType = natural, DotktDelegateSlot = slot, MemberRef = selected },
+                    FuncType = natural, KoltDelegateSlot = slot, MemberRef = selected },
             };
             BirFileDeclaration File(params BirGraphValue[] expressions) => new() {
                 FileClass = "Construction.Owner",
@@ -129,13 +129,13 @@ static partial class ClrMemberResolution
                 && ReferenceEquals(inner.Captures.Value.Single(), nestedChild),
                 "nested constructions were not materialized children first");
 
-            var namedNatural = new BirNewDelegate { FuncType = valueSlot, DotktDelegateSlot = voidSlot };
-            var nullMark = new BirNewDelegate { FuncType = action, DotktDelegateSlot = OptionalField<TypeNode>.Null };
+            var namedNatural = new BirNewDelegate { FuncType = valueSlot, KoltDelegateSlot = voidSlot };
+            var nullMark = new BirNewDelegate { FuncType = action, KoltDelegateSlot = OptionalField<TypeNode>.Null };
             var noMark = new BirNewDelegate { FuncType = action, DelegateCtorRef = OptionalField<BirMemberReference>.Null };
             root = File(namedNatural, nullMark, noMark);
             Apply(root);
-            Require(!namedNatural.DotktDelegateSlot.IsPresent && namedNatural.FuncType.Value == valueSlot
-                && !nullMark.DotktDelegateSlot.IsPresent && noMark.DelegateCtorRef.IsNull
+            Require(!namedNatural.KoltDelegateSlot.IsPresent && namedNatural.FuncType.Value == valueSlot
+                && !nullMark.KoltDelegateSlot.IsPresent && noMark.DelegateCtorRef.IsNull
                 && root.Types.Value.Length == 0,
                 "marker presence or already-named delegate semantics changed");
 

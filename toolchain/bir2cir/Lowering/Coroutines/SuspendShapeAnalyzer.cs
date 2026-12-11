@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed class SuspendShapeAnalyzer
 {

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using Def = SupertypeGraph.Def;
 
 static partial class KotlinOverrideSlotBridge
@@ -132,7 +132,7 @@ static partial class KotlinOverrideSlotBridge
             // only when the actual physical return is assignable; Kotlin variance alone is no proof.
             else if (!supIsInterface && phase == Phase.PhysicalBridges && canForwardClassReturn(
                     PhysicalSlotType(SupertypeGraph.SubstOwnerTvs(declRet, ownArgs)),
-                    referencedSlot && !refs.HasDotKtOwner(descriptorSpec.Name)
+                    referencedSlot && !refs.HasKoltOwner(descriptorSpec.Name)
                         ? slotRet : PhysicalSlotType(slotRet)))
                 retFit = Fit.Bridge;
             else

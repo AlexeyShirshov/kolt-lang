@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClrEventImplBinding
 {
@@ -132,9 +132,9 @@ static partial class ClrEventImplBinding
                 return new BirLocal { Name = id, Sty = Copy(type) };
             }
             if (receiver.HasValue && receiver.Value is not BirThis)
-                receiver = OptionalField<IBirExpression>.Of(Bind("dotkt$eventReceiver",
+                receiver = OptionalField<IBirExpression>.Of(Bind("kolt$eventReceiver",
                     ((BirGraphValue)receiver.Value).ResultTypeStamp ?? owner, receiver.Value));
-            var packed = Bind("dotkt$eventArgs", new TypeNode.Array(element), raise.PackedArgs.Value);
+            var packed = Bind("kolt$eventArgs", new TypeNode.Array(element), raise.PackedArgs.Value);
             BirLocal Read() => (BirLocal)((BirGraphValue)packed).DeepClone();
             BirConstant Int(int n) => new() { Type = new TypeNode.Fqn("kotlin.Int"), Value = new BirLiteral.IntegerLiteral(n) };
             prelude.Add(new BirIf { Branches = new[] { new BirBranch {
@@ -176,7 +176,7 @@ static partial class ClrEventImplBinding
                     throw new InvalidOperationException($"bir2cir: cannot raise the .NET event '{name}' on '{owner.Name}' — you can only raise an "
                         + "event you DECLARE in Kotlin (`override val E by clrEvent()`), not a consumed foreign .NET event");
                 declaring = ApplySelectedEventOwner(owner, native);
-                var isInstance = DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyIsInstance(native.RaiseKey.Value);
+                var isInstance = Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyIsInstance(native.RaiseKey.Value);
                 (_, method) = ClrMemberResolution.SelectedEventAccessor(refs, declaring, !isInstance, native.RaiseKey.Value);
             }
             var arguments = Arguments(method.GetParameters().Length);

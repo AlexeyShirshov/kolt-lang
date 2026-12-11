@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Reflection.Metadata;
-using DotKt.Bir;
-using KType = DotKt.Klib.Metadata.Type;
+using Kolt.Bir;
+using KType = Kolt.Klib.Metadata.Type;
 
 // Decode once, retaining a native view only where CLR information differs from
 // the ordinary Kotlin projection. Modifiers outside function pointers retain

@@ -12,7 +12,7 @@
 #   can never witness it and neither can Kotlin source (the violation is a pass bug, not a program).
 #   `reject-stale-sty-after-passes` is that witness.
 #
-#   docs/dotkt-semantics.md §7a — a call-evaluation-plan binding that NOTHING reads is EVALUATED anyway, unless
+#   docs/kolt-semantics.md §7a — a call-evaluation-plan binding that NOTHING reads is EVALUATED anyway, unless
 #   evaluating it is genuinely unobservable (bir-common/ValueStability.cs, Q2). Two fixtures are the same plan either
 #   side of that line — a `staticField` read (its declaring type's initializer can print, throw, mutate) and a `const`
 #   — and they must lower differently.
@@ -22,7 +22,7 @@
 #   oblivious wrapper always wraps a made-not-null type) and which no input in the corpus has yet produced through a
 #   pass. `oblivious-over-nullable-byte` pins the bytes so the precedence cannot be re-decided arm by arm.
 #
-#   docs/dotkt-semantics.md §7b — a slot whose type cannot be derived is a REFUSAL, never `kotlin.Any`. Those
+#   docs/kolt-semantics.md §7b — a slot whose type cannot be derived is a REFUSAL, never `kotlin.Any`. Those
 #   refusals are invariant asserts: they cannot fire on the BIR the frontend produces, which is exactly why no
 #   Kotlin source can witness them. The `reject-*` documents below are the witness, so the asserts cannot be
 #   silently defeated by a later change that stops deriving (or stops checking).
@@ -97,7 +97,7 @@ if ! dotnet build tests/ir/reference-fixtures/exact-intrinsic-overloads/ExactInt
 	--nologo -v:q -o "$exact_intrinsic_ref" \
 	-p:BaseIntermediateOutputPath="$work/exact-intrinsic-obj/" \
 	-p:MSBuildProjectExtensionsPath="$work/exact-intrinsic-obj/" \
-	-p:DotKtStdlibRef="$STDLIB_REF_DLL" >/dev/null; then
+	-p:KoltStdlibRef="$STDLIB_REF_DLL" >/dev/null; then
 	echo "LOWERING GATE: RED — failed to build exact-intrinsic compiler metadata fixture"
 	exit 1
 fi
@@ -107,13 +107,13 @@ if ! dotnet build tests/roundtrip/metadata-inspector/CompanionMetadataInspector.
 	exit 1
 fi
 
-reference_refs="$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_REF_DLL" "$exact_intrinsic_ref/DotKt.Tests.ExactIntrinsicOverloads.dll")"
+reference_refs="$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_REF_DLL" "$exact_intrinsic_ref/Kolt.Tests.ExactIntrinsicOverloads.dll")"
 refs="$(refset_join "$reference_refs" "$STDLIB_RT_DLL")"
 
 detected_jobs="$(getconf _NPROCESSORS_ONLN 2>/dev/null || printf '1')"
 (( detected_jobs > 4 )) && detected_jobs=4
-lowering_jobs="${DOTKT_LOWERING_JOBS:-$detected_jobs}"
-[[ "$lowering_jobs" =~ ^[1-9][0-9]*$ ]] || die "DOTKT_LOWERING_JOBS must be a positive integer (got '$lowering_jobs')"
+lowering_jobs="${KOLT_LOWERING_JOBS:-$detected_jobs}"
+[[ "$lowering_jobs" =~ ^[1-9][0-9]*$ ]] || die "KOLT_LOWERING_JOBS must be a positive integer (got '$lowering_jobs')"
 
 run_fixture() {
 	local fixture="$1" out="$2" name="$3" stem expected log text line option fixture_refs="$refs" bad=0 checks=0

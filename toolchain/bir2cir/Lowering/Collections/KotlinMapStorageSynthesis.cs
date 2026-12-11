@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Kotlin Map operations and native IDictionary slots have different contracts.
 // The physical canonical carrier supplies native faces through selected Kotlin
 // slots; its reference twin and runtime definition share one identity.
 static partial class KotlinMapStorageSynthesis
 {
-    const string CarrierName = "DotKt.Runtime.CompilerServices.dotkt$KotlinMapStorage";
-    const string EnumeratorName = "dotkt$MapEnumeratorOverKotlinIterator";
+    const string CarrierName = "Kolt.Runtime.CompilerServices.kolt$KotlinMapStorage";
+    const string EnumeratorName = "kolt$MapEnumeratorOverKotlinIterator";
     const string Dictionary = "System.Collections.Generic.IDictionary";
     const string Collection = "System.Collections.Generic.ICollection";
     const string Enumerable = "System.Collections.Generic.IEnumerable";

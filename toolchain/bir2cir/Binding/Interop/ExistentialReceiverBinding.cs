@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // FBoundStarProjectionErasure gives Kotlin's G<*> / erased G<T> cast a physical non-generic
 // compiler-generated existential interface. Calls through a local stored in that representation must target its exact interface

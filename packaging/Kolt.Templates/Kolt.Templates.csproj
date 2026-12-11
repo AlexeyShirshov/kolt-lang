@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="$(MSBuildThisFileDirectory)../Kolt.Versions.props" />
+  <PropertyGroup>
+    <PackageType>Template</PackageType>
+    <PackageId>Kolt.Templates</PackageId>
+    <Title>Kolt project templates</Title>
+    <Description>`dotnet new` templates for Kolt (Kotlin -&gt; .NET). Includes kolt-cli and kolt-mpp.</Description>
+    <Authors>Kolt</Authors>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/AlexeyShirshov/kolt-lang</PackageProjectUrl>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/AlexeyShirshov/kolt-lang.git</RepositoryUrl>
+    <RepositoryCommit>$(RepoCommit)</RepositoryCommit>
+    <PackageReadmeFile>Kolt.README.md</PackageReadmeFile>
+    <TargetFramework>net10.0</TargetFramework>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <NoWarn>NU5128</NoWarn>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="content/**/*" Exclude="content/**/bin/**;content/**/obj/**" />
+    <Compile Remove="**/*" />
+    <!-- Packaged NuGet readme (rendered on the gallery page). Staged as a sibling of this csproj by
+         scripts/pack-nuget.sh, alongside the Kolt.Versions.props import above. -->
+    <None Include="$(MSBuildThisFileDirectory)../Kolt.README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

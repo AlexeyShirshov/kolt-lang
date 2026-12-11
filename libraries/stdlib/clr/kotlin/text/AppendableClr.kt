@@ -5,7 +5,7 @@ package kotlin.text
 // `Appendable` is a JVM-shaped abstraction with no distinct .NET representation: the only CLR "appendable char sink"
 // is System.Text.StringBuilder (the sole CLR implementer of this interface — see StringBuilderClr.kt). Per the project
 // philosophy (Kotlin carries JVM accidental complexity; on the CLR, identify and discard it — clr-not-jvm-discard-jvmisms),
-// and mirroring the CharSequence->System.String collapse (docs/design-charsequence-clr-string.md), DotKt models
+// and mirroring the CharSequence->System.String collapse (docs/design-charsequence-clr-string.md), Kolt models
 // `Appendable` as `System.Text.StringBuilder` at the CLR boundary. bir2cir reads this @ClrTypeAlias from the ref.dll and
 // lowers every `Appendable` token (including the generic bound `A : Appendable` on joinTo/joinToString) to the BCL type,
 // so the constraint `A : Appendable` becomes the satisfiable `A : System.Text.StringBuilder` and the type argument

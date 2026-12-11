@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 static partial class CompanionExtensionBinding
 {
@@ -59,7 +59,7 @@ static partial class CompanionExtensionBinding
                 || wrapper.Ret.Value != new TypeNode.Tv("method", 1)
                 || wrapper.Params.Value[0].Type.Value != new TypeNode.Tv("method", 1)
                 || wrapper.Body.Value.Single() is not BirReturn { Value.Value: BirCallStatic { DeclarationId.Value: "echo-id" } }
-                || group.TypeParams.Value.Single().Name.Value != "dotkt$receiver$0"
+                || group.TypeParams.Value.Single().Name.Value != "kolt$receiver$0"
                 || marker.CapturedTypeParams.Value.Length != 1
                 || marker.Methods.Value.Single().Params.Value.Single().Type.Value is not TypeNode.Fqn { Name: "ExtensionProbe.Receiver", Args: [TypeNode.Tv { Scope: "type", I: 0 }] })
                 throw new InvalidOperationException("Typed companion extension placement lost owning declarations, initialization order or wrapper frames");

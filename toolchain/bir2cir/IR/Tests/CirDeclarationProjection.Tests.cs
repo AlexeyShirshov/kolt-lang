@@ -1,8 +1,8 @@
 using System.Text;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CirDeclarationProjection
 {
@@ -86,7 +86,7 @@ static partial class CirDeclarationProjection
         var runtimeDeclarations = ReadCirFileDeclaration(runtimeSource, runtimeMode: true);
         var physical = runtimeDeclarations.Types[0].Methods.Value[0];
         if (transfers != 1 || physical.Name != "M" || physical.TypeParams.Value.Length != 2 || !physical.Body.HasValue
-            || physical.Attrs.OrEmpty().Count(a => a.Attr is TypeNode.Fqn { Name: "DotKt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute" }) != 1)
+            || physical.Attrs.OrEmpty().Count(a => a.Attr is TypeNode.Fqn { Name: "Kolt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute" }) != 1)
             throw new Exception("Runtime handoff consumption changed the physical declaration or its linkage");
         Console.WriteLine("[CIR declaration boundary] self-test OK (exact slot metadata, runtime handoffs, physical frames/linkage)");
     }
@@ -105,7 +105,7 @@ static partial class CirDeclarationProjection
     {
         // Attribute admission is part of this boundary test; declaration emission is covered by real binaries.
         file.Types = file.Types.OrEmpty().Append<IBirTypeDeclaration>(new BirClassDefinition {
-            Name = "DotKt.Runtime.CompilerServices." + name, Kind = "class",
+            Name = "Kolt.Runtime.CompilerServices." + name, Kind = "class",
         }).ToArray();
     }
 }

@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
-// kotc emits ordinary selected Kotlin calls. The selected stdlib declaration
+// koltc emits ordinary selected Kotlin calls. The selected stdlib declaration
 // identifies which intrinsic to realize; the spelling at the use does not.
 // On the CLR every type arg is reified, so values/parse lower at the call
 // site exactly like `T.values()` / `T.valueOf(name)` — a Kotlin<->CLR equivalence, so it lives HERE:

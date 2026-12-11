@@ -1,7 +1,7 @@
 using System.Reflection;
 using Microsoft.CodeAnalysis;
 
-namespace DotKt.Build;
+namespace Kolt.Build;
 
 static class SdkVersionResourceWriter
 {

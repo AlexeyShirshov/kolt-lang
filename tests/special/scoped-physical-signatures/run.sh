@@ -39,7 +39,7 @@ grep -qiF 'physical signature' <<<"$result" || die "unexpected duplicate BIR fai
 jq '(.methods[] | select(.name == "Choose" and .params[0].type.assembly == "ScopeRight")
     | .params[0].type.assembly) = "ScopeForwarder"' \
     "$OUT/cir/methods.cir.json" > "$OUT/duplicate.cir.json"
-if result="$("${emit[@]}" "$OUT/cir/000-dotkt-roundtrip-attrs.cir.json" "$OUT/duplicate.cir.json" 2>&1)"; then
+if result="$("${emit[@]}" "$OUT/cir/000-kolt-roundtrip-attrs.cir.json" "$OUT/duplicate.cir.json" 2>&1)"; then
     die "ilemit accepted a duplicate physical signature"
 fi
 grep -qF 'duplicate physical method signature' <<<"$result" || die "unexpected duplicate CIR failure: $result"

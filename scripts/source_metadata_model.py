@@ -5,21 +5,21 @@ from source_metadata_messagepack import outputs as messagepack_outputs
 
 def outputs(root, schema):
     definitions = schema["$defs"]
-    named = [schema, *(value for value in definitions.values() if "x-dotkt-model" in value)]
+    named = [schema, *(value for value in definitions.values() if "x-kolt-model" in value)]
 
     def type_name(field):
         if "$ref" in field:
             target = definitions[field["$ref"].removeprefix("#/$defs/")]
-            return target["x-dotkt-model"]["name"] if "x-dotkt-model" in target else type_name(target)
-        if "x-dotkt-kotlin-type" in field:
-            return field["x-dotkt-kotlin-type"]
+            return target["x-kolt-model"]["name"] if "x-kolt-model" in target else type_name(target)
+        if "x-kolt-kotlin-type" in field:
+            return field["x-kolt-kotlin-type"]
         if field.get("type") == "array":
             return f'List<{type_name(field["items"])}>'
         return {"string": "String", "boolean": "Boolean", "integer": "Int"}[
             field.get("type", "string" if "enum" in field else None)]
 
     def variants(definition):
-        info = definition["x-dotkt-model"]
+        info = definition["x-kolt-model"]
         discriminator = info["discriminator"]
         for branch in definition.get("oneOf", [{}]):
             properties = {**definition["properties"], **branch.get("properties", {})}
@@ -54,8 +54,8 @@ def outputs(root, schema):
                 for key, shape in properties.items() if "const" not in shape]
 
     header = "// Generated from docs/kotlin-typealias.schema.json; run scripts/generate-ir-model.py."
-    model = [header, "package kotc.bir", ""]
-    writer = [header, "package kotc.bir", "", "internal object SourceMetadataJson {",
+    model = [header, "package koltc.bir", ""]
+    writer = [header, "package koltc.bir", "", "internal object SourceMetadataJson {",
               "    fun encode(value: SourceTypeAlias): String = buildString { write(value, this) }",
               "    fun write(value: SourceTypeAlias, output: StringBuilder) = writeSourceTypeAlias(value, output)",
               "    fun write(value: SourceCallable, output: StringBuilder) = writeSourceCallable(value, output)",
@@ -64,7 +64,7 @@ def outputs(root, schema):
     def declaration(name, definition, parent=None, indent=""):
         fields = [f'val {key}: {type_name(shape)}' + ("? = null" if optional else "")
                   for key, shape, optional in parameters(definition)]
-        info = definition.get("x-dotkt-model", {})
+        info = definition.get("x-kolt-model", {})
         parents = ([parent] if parent else []) + info.get("interfaces", [])
         suffix = " : " + ", ".join(parents) if parents else ""
         if fields:
@@ -76,12 +76,12 @@ def outputs(root, schema):
             model[-1] += " {\n" + indent + "    override fun writeJson(output: StringBuilder) = " + info["jsonWriter"] + "(this, output)\n" + indent + "}"
 
     def write_value(shape, expression, indent):
-        if shape.get("x-dotkt-codec") == "literalText":
+        if shape.get("x-kolt-codec") == "literalText":
             return [f"{indent}LiteralText.writeJson({expression}, sb)"]
         if "$ref" in shape:
             target = definitions[shape["$ref"].removeprefix("#/$defs/")]
-            if "x-dotkt-model" in target:
-                return [f'{indent}write{target["x-dotkt-model"]["name"]}({expression}, sb)']
+            if "x-kolt-model" in target:
+                return [f'{indent}write{target["x-kolt-model"]["name"]}({expression}, sb)']
             return write_value(target, expression, indent)
         if shape.get("type") == "array":
             return [f"{indent}sb.append('[')", f"{indent}{expression}.forEachIndexed {{ index, item ->",
@@ -117,7 +117,7 @@ def outputs(root, schema):
         return lines
 
     for definition in named:
-        info = definition["x-dotkt-model"]
+        info = definition["x-kolt-model"]
         name = info["name"]
         if "discriminator" in info:
             model.append(f"sealed interface {name} {{")
@@ -137,9 +137,9 @@ def outputs(root, schema):
     def cs_type(shape):
         if "$ref" in shape:
             target = definitions[shape["$ref"].removeprefix("#/$defs/")]
-            return target["x-dotkt-model"]["name"] if "x-dotkt-model" in target else cs_type(target)
-        if "x-dotkt-csharp-type" in shape:
-            return shape["x-dotkt-csharp-type"]
+            return target["x-kolt-model"]["name"] if "x-kolt-model" in target else cs_type(target)
+        if "x-kolt-csharp-type" in shape:
+            return shape["x-kolt-csharp-type"]
         if shape.get("type") == "array":
             return cs_type(shape["items"]) + "[]"
         return {"string": "string", "boolean": "bool", "integer": "int"}[
@@ -152,9 +152,9 @@ def outputs(root, schema):
         return f'{cs_type(shape)}{"?" if optional else ""} {cs_name(key)}' + (" = null" if optional else "")
 
     cs_header = ["// <auto-generated />", "// Source: docs/kotlin-typealias.schema.json; run scripts/generate-ir-model.py.",
-                 "#nullable enable", "namespace DotKt.Bir;", ""]
+                 "#nullable enable", "namespace Kolt.Bir;", ""]
     cs_model = list(cs_header)
-    cs_codec = cs_header[:3] + ["using System.Text.Json;", "namespace DotKt.Bir;", "",
+    cs_codec = cs_header[:3] + ["using System.Text.Json;", "namespace Kolt.Bir;", "",
         "public static class SourceMetadataJson", "{",
         "    public static SourceTypeAlias Read(ref Utf8JsonReader reader) => ReadSourceTypeAlias(ref reader);",
         "    public static SourceTypeAlias[] ReadAliases(ref Utf8JsonReader reader) => ReadArray(ref reader, ReadSourceTypeAlias);",
@@ -165,28 +165,28 @@ def outputs(root, schema):
         "    public static void Write(Utf8JsonWriter writer, SourceDeclarationAnnotations value) => WriteSourceDeclarationAnnotations(writer, value);", ""]
 
     def cs_read(shape):
-        if shape.get("x-dotkt-codec") == "literalText":
+        if shape.get("x-kolt-codec") == "literalText":
             return "LiteralText.ReadJson(ref reader)"
         if "$ref" in shape:
             target = definitions[shape["$ref"].removeprefix("#/$defs/")]
-            return f'Read{target["x-dotkt-model"]["name"]}(ref reader)' if "x-dotkt-model" in target else cs_read(target)
+            return f'Read{target["x-kolt-model"]["name"]}(ref reader)' if "x-kolt-model" in target else cs_read(target)
         if shape.get("type") == "array":
             item = shape["items"]
             if "$ref" in item:
                 target = definitions[item["$ref"].removeprefix("#/$defs/")]
-                read = "Read" + target["x-dotkt-model"]["name"]
+                read = "Read" + target["x-kolt-model"]["name"]
             else:
                 read = {"string": "ReadString", "integer": "ReadInt32", "boolean": "ReadBoolean"}[item["type"]]
             return f"ReadArray(ref reader, {read})"
         return {"string": "ReadString", "int": "ReadInt32", "long": "ReadInt64", "bool": "ReadBoolean"}[cs_type(shape)] + "(ref reader)"
 
     def cs_write(shape, expression, indent):
-        if shape.get("x-dotkt-codec") == "literalText":
+        if shape.get("x-kolt-codec") == "literalText":
             return [f"{indent}LiteralText.WriteJson(writer, {expression});"]
         if "$ref" in shape:
             target = definitions[shape["$ref"].removeprefix("#/$defs/")]
-            if "x-dotkt-model" in target:
-                return [f'{indent}Write{target["x-dotkt-model"]["name"]}(writer, {expression});']
+            if "x-kolt-model" in target:
+                return [f'{indent}Write{target["x-kolt-model"]["name"]}(writer, {expression});']
             return cs_write(target, expression, indent)
         if shape.get("type") == "array":
             return [f"{indent}writer.WriteStartArray();", f"{indent}foreach (var item in {expression})", f"{indent}{{",
@@ -207,7 +207,7 @@ def outputs(root, schema):
     def cs_data_equal(shape, left, right, depth=0):
         if "$ref" in shape:
             target = definitions[shape["$ref"].removeprefix("#/$defs/")]
-            if "x-dotkt-model" in target:
+            if "x-kolt-model" in target:
                 return f"Equal({left}, {right})"
             return cs_data_equal(target, left, right, depth)
         if shape.get("type") == "array":
@@ -274,7 +274,7 @@ def outputs(root, schema):
         cs_codec.extend(["        writer.WriteEndObject();", "    }", ""])
 
     for definition in named:
-        info = definition["x-dotkt-model"]
+        info = definition["x-kolt-model"]
         name = info["name"]
         if "discriminator" in info:
             cases = list(variants(definition))
@@ -303,7 +303,7 @@ def outputs(root, schema):
                      "// Record equality alone would compare array storage rather than its contents.",
                      "internal static class SourceMetadataDataEquality", "{"])
     for definition in named:
-        info = definition["x-dotkt-model"]
+        info = definition["x-kolt-model"]
         name = info["name"]
         if "discriminator" in info:
             cases = list(variants(definition))
@@ -385,8 +385,8 @@ def outputs(root, schema):
 }''', ""])
     return {
         **messagepack_outputs(root, named, definitions, variants, parameters, cs_type, cs_name, type_name),
-        root / "toolchain/kotc/src/main/kotlin/kotc/bir/SourceMetadata.kt": "\n".join(model),
-        root / "toolchain/kotc/src/main/kotlin/kotc/bir/SourceMetadataJson.kt": "\n".join(writer),
+        root / "toolchain/koltc/src/main/kotlin/koltc/bir/SourceMetadata.kt": "\n".join(model),
+        root / "toolchain/koltc/src/main/kotlin/koltc/bir/SourceMetadataJson.kt": "\n".join(writer),
         root / "toolchain/bir-common/SourceMetadata.Model.Generated.cs": "\n".join(cs_model),
         root / "toolchain/bir-common/SourceMetadata.Json.Generated.cs": "\n".join(cs_codec),
     }

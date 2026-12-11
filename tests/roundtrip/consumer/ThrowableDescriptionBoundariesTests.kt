@@ -1,9 +1,9 @@
 package roundtriptests.throwabledescription
 
 import NUnit.Framework.TestAttribute
-import DotKt.Tests.Suppression.NativeObservableDescription
-import DotKt.Tests.Suppression.NativeMessageDescription
-import DotKt.Tests.Suppression.ThrowableDescriptionBoundaryFactory
+import Kolt.Tests.Suppression.NativeObservableDescription
+import Kolt.Tests.Suppression.NativeMessageDescription
+import Kolt.Tests.Suppression.ThrowableDescriptionBoundaryFactory
 import roundtrip.throwabledescription.*
 
 private const val opaqueDescription = "opaque first line\n   at user-owned text\nCaused by: still opaque"
@@ -30,12 +30,12 @@ class ThrowableDescriptionBoundariesTests {
         val actual = listOf(typed, opaque, generic, caughtDescription, causeMessage,
             sourceThrowableDescription(nullMessage), sourceThrowableDescription(emptyMessage))
         check(actual == listOf(expected, expected, expected, expected, expected,
-            "DotKt.Tests.Suppression.NativeMessageDescription", "DotKt.Tests.Suppression.NativeMessageDescription: ")) {
+            "Kolt.Tests.Suppression.NativeMessageDescription", "Kolt.Tests.Suppression.NativeMessageDescription: ")) {
             actual.joinToString("\n---\n")
         }
         val genericException = ThrowableDescriptionBoundaryFactory.Generic() as Throwable
         check(sourceThrowableDescription(genericException) ==
-            "DotKt.Tests.Suppression.NativeGenericDescription`1[System.String]: generic")
+            "Kolt.Tests.Suppression.NativeGenericDescription`1[System.String]: generic")
         check(sourceThrowableDescription(ProducerDefaultDescription()) ==
             "roundtrip.throwabledescription.ProducerDefaultDescription: producer-default")
 

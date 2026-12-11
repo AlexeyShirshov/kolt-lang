@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // The type operation used when materializing a declaration's explicit nullable frame. This does not choose
 // declaration identities or discover frame demand; both are inputs. Original Kotlin types remain immutable.

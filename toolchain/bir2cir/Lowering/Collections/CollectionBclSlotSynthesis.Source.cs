@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CollectionBclSlotSynthesis
 {
@@ -21,7 +21,7 @@ static partial class CollectionBclSlotSynthesis
             // Operational obligations are immutable declaration-frame facts,
             // not value slots for Continuation or physical type erasure.
             if (contracts.Length != 0)
-                ((BirClassDefinition)owners[definition.Name]).DotktKotlinMutableCollectionContract = SourceTypeVector.Create(contracts);
+                ((BirClassDefinition)owners[definition.Name]).KoltKotlinMutableCollectionContract = SourceTypeVector.Create(contracts);
         }
     }
 }

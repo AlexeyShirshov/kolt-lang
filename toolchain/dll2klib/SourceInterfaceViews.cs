@@ -1,6 +1,6 @@
 using System.Reflection;
 using System.Reflection.Metadata;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // A binding declaration states a Kotlin protocol view of an existing native interface. It does not add CLR
 // interfaces or methods. Keep the native declaration's own vocabulary and transport the extra source view separately.

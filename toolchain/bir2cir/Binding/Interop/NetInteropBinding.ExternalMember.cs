@@ -1,7 +1,7 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
+using Kolt.Toolchain;
 
 static partial class NetInteropBinding
 {
@@ -23,7 +23,7 @@ static partial class NetInteropBinding
         var integer = new TypeNode.Fqn("System.Int32");
         string Bind(string role, TypeNode type, IBirExpression value)
         {
-            var name = $"dotkt$comparison${site}${role}";
+            var name = $"kolt$comparison${site}${role}";
             statements.Add(new BirVariable { Name = name, Type = type, Init = OptionalField<IBirExpression>.Of(value) });
             return name;
         }
@@ -105,7 +105,7 @@ static partial class NetInteropBinding
         }
         return new BirConstrainedCall {
             Iface = owner, RecvType = sourceOwner,
-            Method = DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyName(call.NativeMethodKey.Value),
+            Method = Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyName(call.NativeMethodKey.Value),
             NativeMethodKey = call.NativeMethodKey, TypeArgs = call.TypeArguments,
             Recv = call.Receiver, Args = call.Arguments, Ret = call.Ret, Sty = call.Sty,
             ResolvedMemberParams = call.Shapes.HasValue ? call.Shapes : call.Signature,

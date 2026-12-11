@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Explicit Kotlin semantic owners select CLR nesting here. Inner outer-parameter
 // declarations become physical captured slots; ilemit emits that layout one-to-one.
@@ -131,7 +131,7 @@ static partial class TypeOwnershipLowering
     // the captured prefix in KotlinTypeMetadata, not these physical names.
     static string CapturedParameterName(int index, ISet<string> usedNames)
     {
-        var name = $"dotkt$outer{index}";
+        var name = $"kolt$outer{index}";
         while (!usedNames.Add(name)) name += "$";
         return name;
     }

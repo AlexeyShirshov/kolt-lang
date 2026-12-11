@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Placement decisions are allocated once over the owning typed declarations.
 // The remaining DOM use binders consume these same scalar identities.
@@ -39,7 +39,7 @@ static partial class CompanionExtensionBinding
 
     static string CoreName(string kind, string sourceName)
     {
-        var root = "dotkt$core$" + sourceName;
+        var root = "kolt$core$" + sourceName;
         return kind is "get" or "set" ? KotlinPropertyAccessors.PhysicalName(root, kind) : root;
     }
 
@@ -58,7 +58,7 @@ static partial class CompanionExtensionBinding
             ?? throw new InvalidOperationException(
                 "companion extension receiver is not a classifier type: " + receiverJson);
         var encoded = Convert.ToHexString(Encoding.UTF8.GetBytes(ReceiverIdentity(receiver))).ToLowerInvariant();
-        return "dotkt$companion$" + encoded + "$" + sourceName;
+        return "kolt$companion$" + encoded + "$" + sourceName;
     }
 
     static string Key(string owner, string receiver, string kind, string sourceName) =>

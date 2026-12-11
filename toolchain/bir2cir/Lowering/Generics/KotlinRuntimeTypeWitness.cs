@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // A generic value's storage type is not its Kotlin runtime classifier: Int? can be stored as Object.
 // Keep the classifier beside the existing nullability/nominal flags in one declaration-owned ABI value.

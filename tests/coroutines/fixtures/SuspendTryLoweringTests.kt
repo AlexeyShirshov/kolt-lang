@@ -4,7 +4,7 @@
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import System.Threading.Tasks.Task
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 var suspendTryTrace = ""
 

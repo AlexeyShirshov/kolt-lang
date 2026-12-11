@@ -1,7 +1,7 @@
 #nullable enable
 using System.Text.Json;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public abstract partial record BirLiteral
 {

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class KotlinMapStorageSynthesis
 {
@@ -16,8 +16,8 @@ static partial class KotlinMapStorageSynthesis
             SourceBinary("==", SourceCast(Any, new BirDefaultValue { Type = SourceType(type) }), Null()),
             SourceIs(type, SourceLocal(name)));
         BirIsInstance Mutable() => SourceIs(F(KotlinCollectionSlotSynthesis.MutableMapSlots), SourceSelf());
-        BirCallInstance Contains() => slotCall("dotktMapContainsKey", Bool, SourceCast(Any, SourceLocal("key")));
-        BirCallInstance Get() => slotCall("dotktMapGet", Any, SourceCast(Any, SourceLocal("key")));
+        BirCallInstance Contains() => slotCall("koltMapContainsKey", Bool, SourceCast(Any, SourceLocal("key")));
+        BirCallInstance Get() => slotCall("koltMapGet", Any, SourceCast(Any, SourceLocal("key")));
         void Define(TypeNode owner, string member, TypeNode ret, BirParameter[] parameters, Func<IBirStatement[]> body) =>
             methods.Add(SourceMethod(owner, member, ret, parameters, declarationOnly
                 ? new IBirStatement[] { SourceThrow("System.NotSupportedException") } : body()));
@@ -36,8 +36,8 @@ static partial class KotlinMapStorageSynthesis
             () => new IBirStatement[] { SourceIf(Contains(), Store(SourceCast(V, Get())), SourceReturn(SourceBool(true))),
                 Store(new BirDefaultValue { Type = SourceType(V) }), SourceReturn(SourceBool(false)) });
         Define(F("System.Collections.Generic.IReadOnlyCollection", Pair), "get_Count", Int,
-            Array.Empty<BirParameter>(), () => new IBirStatement[] { SourceReturn(slotCall("dotktMapSize", Int)) });
-        foreach (var (member, slot, element) in new[] { ("get_Keys", "dotktMapKeys", K), ("get_Values", "dotktMapValues", V) })
+            Array.Empty<BirParameter>(), () => new IBirStatement[] { SourceReturn(slotCall("koltMapSize", Int)) });
+        foreach (var (member, slot, element) in new[] { ("get_Keys", "koltMapKeys", K), ("get_Values", "koltMapValues", V) })
             Define(readOnly, member, F(Enumerable, element), Array.Empty<BirParameter>(), () => new IBirStatement[] {
                 SourceReturn(SourceCast(F(Enumerable, element), SourceHelper(refs, projectReferencedValueType, "clrAuthoredMapCollection", Any, new[] { element },
                     new TypeNode[] { new TypeNode.Fqn("kotlin.Any") }, slotCall(slot, Any)))) });
@@ -60,10 +60,10 @@ static partial class KotlinMapStorageSynthesis
         Define(raw, "Clear", Void, Array.Empty<BirParameter>(), () => new IBirStatement[] { SourceExpr(Helper("clrAuthoredMapClear", Void)) });
         foreach (var member in new[] { "get_IsReadOnly", "get_IsFixedSize" })
             Define(raw, member, Bool, Array.Empty<BirParameter>(), () => new IBirStatement[] { SourceReturn(SourceNot(Mutable())) });
-        Define(collection, "get_Count", Int, Array.Empty<BirParameter>(), () => new IBirStatement[] { SourceReturn(slotCall("dotktMapSize", Int)) });
+        Define(collection, "get_Count", Int, Array.Empty<BirParameter>(), () => new IBirStatement[] { SourceReturn(slotCall("koltMapSize", Int)) });
         Define(collection, "get_IsSynchronized", Bool, Array.Empty<BirParameter>(), () => new IBirStatement[] { SourceReturn(SourceBool(false)) });
         Define(collection, "get_SyncRoot", Any, Array.Empty<BirParameter>(), () => new IBirStatement[] { SourceReturn(SourceSelf()) });
-        foreach (var (member, slot, element) in new[] { ("get_Keys", "dotktMapKeys", K), ("get_Values", "dotktMapValues", V) })
+        foreach (var (member, slot, element) in new[] { ("get_Keys", "koltMapKeys", K), ("get_Values", "koltMapValues", V) })
             Define(raw, member, collection, Array.Empty<BirParameter>(), () => new IBirStatement[] {
                 SourceReturn(SourceCast(collection, RawHelper("clrAuthoredRawCollection", Any, Array.Empty<TypeNode>(),
                     new TypeNode[] { new TypeNode.Fqn("kotlin.Any"), new TypeNode.Fqn("kotlin.Any"), new TypeNode.Fqn("kotlin.Any") },

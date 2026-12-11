@@ -6,10 +6,10 @@
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
+using Kolt.Toolchain;
 
 static class Bir2Cir
 {
@@ -34,14 +34,14 @@ static class Bir2Cir
                 TypeNodeCarrierSelfTest.Run();
                 CarrierTransportTests.Run();
                 MemberRefNodeSelfTest.Run();
-                DotKt.Cir.AttributeSelfTest.Run(JsonOptions.Indented);
+                Kolt.Cir.AttributeSelfTest.Run(JsonOptions.Indented);
                 AttributeProjection.SelfTest();
                 PInvokeLowering.SelfTest();
                 TypedAttributeBinding.SelfTest();
                 ForeignNullableGenericCrossing.SelfTest();
-                DotKt.Cir.DeclarationSelfTest.Run();
-                DotKt.Cir.ExecutableSelfTest.Run();
-                DotKt.Cir.MessagePackSelfTest.Run();
+                Kolt.Cir.DeclarationSelfTest.Run();
+                Kolt.Cir.ExecutableSelfTest.Run();
+                Kolt.Cir.MessagePackSelfTest.Run();
                 CirDeclarationProjection.SelfTest();
                 CirDeclarationProjection.SelfTestExecutable();
                 CirFinalizationTests.Run();
@@ -351,11 +351,11 @@ sealed class Pipeline
         if (_options.ReflectionRestricted
             && (ForeignStarProjectionBinding.UsedRuntimeFallback || StarProjectionLowering.UsedRuntimeFallback))
             Console.Error.WriteLine(
-                "bir2cir: warning DOTKTSTAR001: a CLR star projection uses reflection; "
+                "bir2cir: warning KOLTSTAR001: a CLR star projection uses reflection; "
                 + "NativeAOT/trimming must preserve the referenced generic type and member metadata");
         if (_options.ReflectionRestricted && _enumRuntimeLookup)
             Console.Error.WriteLine(
-                "bir2cir: warning DOTKTENUM001: a generic enum operation uses reflection; "
+                "bir2cir: warning KOLTENUM001: a generic enum operation uses reflection; "
                 + "NativeAOT/trimming must preserve the enum declaration and its generated API metadata");
         // #112 Phase 4: run the SHARED IR sanity gate on the CIR we just produced — the EARLIEST catch, at the
         // bir2cir/CIR boundary (ilemit re-runs the SAME bir-common IrSanity at the head of EmitAssembly). A malformed
@@ -372,7 +372,7 @@ sealed class Pipeline
     static LoadedBirModule LoadBirFiles(IReadOnlyList<string> inputs, bool referenceBuild, bool substituteStdlibBuild, bool appBuild,
         ReferenceMetadataIndex refs)
     {
-        var inputsWithSources = new List<(string Path, DotKt.Bir.Lowering.BirFileDeclaration Source, SuspendShapeAnalysis Suspend)>();
+        var inputsWithSources = new List<(string Path, Kolt.Bir.Lowering.BirFileDeclaration Source, SuspendShapeAnalysis Suspend)>();
         foreach (var input in inputs)
         {
             var path = Path.GetFullPath(input);
@@ -394,7 +394,7 @@ sealed class Pipeline
         }
         FileFacadePlacement.Apply(inputsWithSources.Select(input => input.Source).ToArray());
 
-        IEnumerable<DotKt.Bir.Lowering.BirFileDeclaration> TakeSources()
+        IEnumerable<Kolt.Bir.Lowering.BirFileDeclaration> TakeSources()
         {
             for (var index = 0; index < inputsWithSources.Count; index++)
             {
@@ -459,17 +459,17 @@ sealed class Pipeline
         var collectionInputs = new SourceCollectionInputs(captured, refs);
         for (var index = 0; index < captured.Length; index++)
         {
-            captured[index] = (DotKt.Bir.Lowering.BirFileDeclaration)DataClassArrayMemberLowering.Apply(
+            captured[index] = (Kolt.Bir.Lowering.BirFileDeclaration)DataClassArrayMemberLowering.Apply(
                 captured[index], collectionInputs.Helpers.Bind);
-            captured[index] = (DotKt.Bir.Lowering.BirFileDeclaration)EnumEntriesLowering.Apply(
+            captured[index] = (Kolt.Bir.Lowering.BirFileDeclaration)EnumEntriesLowering.Apply(
                 captured[index], SelectedStdlibDeclaration, collectionInputs.Helpers.Bind);
             captured[index] = ReflectedKotlinType.Apply(captured[index], collectionInputs.Helpers, refs);
-            captured[index] = (DotKt.Bir.Lowering.BirFileDeclaration)ObjectSlotRename.Apply(captured[index]);
+            captured[index] = (Kolt.Bir.Lowering.BirFileDeclaration)ObjectSlotRename.Apply(captured[index]);
             // Representation-independent failure intrinsics must also be resolved in
             // the body frozen for local splicing and DLL consumers.
             captured[index] = (BirFileDeclaration)SourceGraphRewrite.Rewrite(captured[index], (node, scope) =>
                 FailureIntrinsicLowering.Rewrite(node, refs) ?? PrimitiveOperatorLowering.RewriteNode(node, scope));
-            captured[index] = (DotKt.Bir.Lowering.BirFileDeclaration)FaithfulHintRecognition.Apply(captured[index], collectionInputs.Helpers.Bind,
+            captured[index] = (Kolt.Bir.Lowering.BirFileDeclaration)FaithfulHintRecognition.Apply(captured[index], collectionInputs.Helpers.Bind,
                 selectsConsolePrint: collectionInputs.Helpers.SelectsKotlinConsolePrint);
         }
         CollectionHelperBinding.Apply(captured, refs, sourceIndex.CollisionAliases, collectionInputs, sourceIndex.DeclarationIds);
@@ -1573,7 +1573,7 @@ sealed class Pipeline
         CirFile roundtripDefinitions = null;
         if (!_options.SubstituteStdlibBuild || runtimeRepresentationTypes || localRichEnums.Count != 0 || hasAssemblyAttributes)
         {
-            const string synthName = "000-dotkt-roundtrip-attrs.cir.json";
+            const string synthName = "000-kolt-roundtrip-attrs.cir.json";
             // A real source file must never map to the reserved synthetic name — the two CirFiles would clobber on disk
             // and every Kotlin stamp would then silently vanish (its attr class absent -> BuildCab skips).
             if (pendingOutput.Any(f => f.OutputName == synthName) || physicalDefinitions.Any(file => file.OutputName == synthName))
@@ -1641,9 +1641,9 @@ sealed class Pipeline
     {
         foreach (var file in files)
         {
-            var name = _options.CirFormat == DotKt.Cir.CirFileFormat.MessagePack
+            var name = _options.CirFormat == Kolt.Cir.CirFileFormat.MessagePack
                 ? file.OutputName[..^".json".Length] + ".msgpack" : file.OutputName;
-            DotKt.Cir.CirFileCodec.Write(Path.Combine(_options.OutDir, name), file.Model, _options.CirFormat);
+            Kolt.Cir.CirFileCodec.Write(Path.Combine(_options.OutDir, name), file.Model, _options.CirFormat);
         }
     }
 
@@ -1667,16 +1667,16 @@ sealed class Pipeline
 enum BuildStdlibMode { App, Metadata, Runtime }
 
 sealed record DriverOptions(string OutDir, IReadOnlyList<string> CompileReferences, IReadOnlyList<string> Inputs,
-    BuildStdlibMode StdlibMode, bool ReflectionRestricted, DotKt.Cir.CirFileFormat CirFormat = DotKt.Cir.CirFileFormat.Json,
+    BuildStdlibMode StdlibMode, bool ReflectionRestricted, Kolt.Cir.CirFileFormat CirFormat = Kolt.Cir.CirFileFormat.Json,
     bool Release = false)
 {
-    // The pure-Kotlin REFERENCE stdlib surface (`--build-stdlib=metadata` -> DotKt.Private.Stdlib.dll) keeps kotlin.*
+    // The pure-Kotlin REFERENCE stdlib surface (`--build-stdlib=metadata` -> Kolt.Private.Stdlib.dll) keeps kotlin.*
     // type tokens verbatim and squashes bodies to a throw; EVERY other invocation — the runtime stdlib build and all
     // app builds — lowers kotlin.* to the CLR vocabulary.
     public bool RefBuild => StdlibMode == BuildStdlibMode.Metadata;
 
-    // The RUNTIME stdlib build (`--build-stdlib=runtime` -> DotKt.Stdlib.dll) — NOT an app build. Since #66 kotc emits
-    // one substitute-independent BIR, the rt-only type-param drops (kotlin.Comparable bound / `in` variance) that kotc
+    // The RUNTIME stdlib build (`--build-stdlib=runtime` -> Kolt.Stdlib.dll) — NOT an app build. Since #66 koltc emits
+    // one substitute-independent BIR, the rt-only type-param drops (kotlin.Comparable bound / `in` variance) that koltc
     // used to do live here (StdlibSubstituteTypeParams). App builds keep those, substituting the Comparable bound to
     // System.IComparable — so this is the stdlib-runtime build ONLY. Runtime attribute stripping and every other
     // Kotlin-to-CLR representation decision are likewise completed in bir2cir before ilemit sees the CIR.
@@ -1693,7 +1693,7 @@ sealed record DriverOptions(string OutDir, IReadOnlyList<string> CompileReferenc
         var mode = BuildStdlibMode.App;
         var reflectionRestricted = false;
         var release = false;
-        var cirFormat = DotKt.Cir.CirFileFormat.Json;
+        var cirFormat = Kolt.Cir.CirFileFormat.Json;
 
         for (var i = 1; i < args.Length; i++)
         {
@@ -1721,10 +1721,10 @@ sealed record DriverOptions(string OutDir, IReadOnlyList<string> CompileReferenc
                 case "--configuration":
                     throw new UsageException("bir2cir: --configuration requires the target project's build configuration");
                 case "--cir-format=json":
-                    cirFormat = DotKt.Cir.CirFileFormat.Json;
+                    cirFormat = Kolt.Cir.CirFileFormat.Json;
                     break;
                 case "--cir-format=msgpack":
-                    cirFormat = DotKt.Cir.CirFileFormat.MessagePack;
+                    cirFormat = Kolt.Cir.CirFileFormat.MessagePack;
                     break;
                 default:
                     if (args[i].StartsWith("--build-stdlib", StringComparison.Ordinal))
@@ -1760,13 +1760,13 @@ sealed record PhysicalAbiPreparation(HashSet<string> EmittedLocalTypes,
         IReadOnlyList<MemberCallSubstitution.LocalPropertyAccessor>> PropertyAccessors,
     SourceModuleIndex Declarations, ProjectedCallableEntries.Relay[] MaterialRelays);
 sealed record EnumPreparation(HashSet<string> Rich, HashSet<string> Basic, bool RuntimeLookup);
-sealed record CirFile(string OutputName, DotKt.Cir.CirFileDeclaration Model);
+sealed record CirFile(string OutputName, Kolt.Cir.CirFileDeclaration Model);
 
 static class JsonOptions
 {
     // MaxDepth raised off the STJ default (64) so a deeply-nested-lambda CIR document serializes (#147).
     public static readonly JsonSerializerOptions Indented = new() {
-        WriteIndented = true, MaxDepth = DotKt.Bir.BirJson.MaxDepth,
+        WriteIndented = true, MaxDepth = Kolt.Bir.BirJson.MaxDepth,
         TypeInfoResolver = new System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver(),
     };
 }

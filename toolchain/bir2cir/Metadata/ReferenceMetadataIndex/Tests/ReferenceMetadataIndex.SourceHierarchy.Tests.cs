@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 sealed partial class ReferenceMetadataIndex
 {
@@ -62,7 +62,7 @@ sealed partial class ReferenceMetadataIndex
                 new[] { 4, 5, 2, 3, 0, 1 }.Select(i => wideArguments[i])))
             throw new InvalidOperationException("Default carrier lost declaration argument ordering within nested groups");
         // Same path and flattened width, different enclosing groups in the selected producer.
-        var selected = new ReferenceDotKtMetadata();
+        var selected = new ReferenceKoltMetadata();
         selected.InnerCapturedCount["probe.Wide.Middle.Inner"] = 3;
         selected.InnerSemanticOwner["probe.Wide.Middle.Inner"] = "probe.Wide.Middle";
         selected.InnerCapturedCount["probe.Wide.Middle"] = 1;

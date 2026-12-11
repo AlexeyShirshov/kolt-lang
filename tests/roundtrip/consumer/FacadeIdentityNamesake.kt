@@ -1,5 +1,5 @@
 package roundtrip.identity
 
-class FacadeIdentityKt_DotKtFile_ {
+class FacadeIdentityKt_KoltFile_ {
     companion { val facadeIdentitySeed: Int = 99 }
 }

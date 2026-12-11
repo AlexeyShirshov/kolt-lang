@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed partial class KotlinIteratorValueBinding
 {
@@ -27,8 +27,8 @@ sealed partial class KotlinIteratorValueBinding
     internal BirValueBlock Bind(BirCallInstance read)
     {
         var previous = Operation(read) == "previous";
-        var member = previous ? "dotktPreviousValue" : "dotktNextValue";
-        var slot = _references.CompilerRuntimeInstanceSlot("DotKt.Runtime.CompilerServices."
+        var member = previous ? "koltPreviousValue" : "koltNextValue";
+        var slot = _references.CompilerRuntimeInstanceSlot("Kolt.Runtime.CompilerServices."
             + (previous ? "KotlinListIteratorValueSlot" : "KotlinIteratorValueSlot"), member, 0);
         var name = CallEvalLowering.FreshBindingId();
         BirLocal Local() => new() { Name = name };

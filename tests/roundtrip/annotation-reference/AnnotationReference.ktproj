@@ -1,4 +1,4 @@
-<Project Sdk="DotKt.Sdk">
+<Project Sdk="Kolt.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ProduceReferenceAssembly>true</ProduceReferenceAssembly>

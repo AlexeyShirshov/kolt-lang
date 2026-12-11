@@ -54,10 +54,10 @@ import System.Threading.Tasks.TaskCompletionSource1
 import Probe.Box
 import Probe.GenericMutableBox
 import Probe.IMutableBox
-import dotkt.support.blockOn
-import dotkt.support.SuspendOperandCrossModuleBox
-import dotkt.support.suspendOperandCrossModuleAdd
-import dotkt.support.suspendOperandCrossModuleFirst
+import kolt.support.blockOn
+import kolt.support.SuspendOperandCrossModuleBox
+import kolt.support.suspendOperandCrossModuleAdd
+import kolt.support.suspendOperandCrossModuleFirst
 
 val suspendOperandLog = mutableListOf<String>()
 

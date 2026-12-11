@@ -1,8 +1,8 @@
 using System.Buffers;
 using System.Text;
 using System.Text.Json;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 using MessagePack;
 
 static partial class BirFileCodec
@@ -19,7 +19,7 @@ static partial class BirFileCodec
             return result;
         }
         var absent = Roundtrip(new BirFileDeclaration { FileClass = "Codec" });
-        var explicitSlots = Roundtrip(new BirFileDeclaration { FileClass = "Codec", Fields = DotKt.Cir.OptionalField<BirFieldDeclaration[]>.Null,
+        var explicitSlots = Roundtrip(new BirFileDeclaration { FileClass = "Codec", Fields = Kolt.Cir.OptionalField<BirFieldDeclaration[]>.Null,
             Methods = Array.Empty<BirFunctionDeclaration>() });
         if (absent.Fields.IsPresent || !explicitSlots.Fields.IsNull || explicitSlots.Methods.Value.Length != 0)
             throw new InvalidOperationException("BIR binary file conflated absent, null and empty fields");
@@ -74,7 +74,7 @@ static partial class BirFileCodec
         }
 
         var valid = Encode(input);
-        foreach (var malformed in new[] { valid[..^1], valid.Concat(new byte[] { 0 }).ToArray(), "DOTKT\0CIR\0MSGPACK\0"u8.ToArray() })
+        foreach (var malformed in new[] { valid[..^1], valid.Concat(new byte[] { 0 }).ToArray(), "KOLT\0CIR\0MSGPACK\0"u8.ToArray() })
         {
             var failed = false;
             try { Decode(malformed); }

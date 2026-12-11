@@ -1,15 +1,15 @@
 using roundtrip.genericvalueinterop;
 using roundtrip.invariantstorage;
-using WideObjectCallback = DotKt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object,
+using WideObjectCallback = Kolt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object,
     object, object, object, object, object, object, object, object, object, object, object, object>;
-using WideIntCallback = DotKt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
+using WideIntCallback = Kolt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
     int, int, int, int, int, int, int, int, int>;
-using WideUnitCallback = DotKt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
+using WideUnitCallback = Kolt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
     int, int, int, int, int, int, int, int, kotlin.Unit>;
 
 namespace GenericValueInterop;
 
-using WideIntFactory = DotKt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object,
+using WideIntFactory = Kolt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object,
     object, object, object, object, object, object, object, object, object, object, object, WideIntCallback>;
 
 public interface ILeftMark { }
@@ -24,7 +24,7 @@ public sealed class CallbackArrayProbe
     public int Calls { get; private set; }
     public static object Combine(object first, object second) =>
         System.Delegate.Combine((System.Delegate)first, (System.Delegate)second);
-    public DotKt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object, object, object,
+    public Kolt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object, object, object,
         object, object, object, object, object, object, object, object, object, object> Inspect =>
         (first, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _) => {
             Calls++;
@@ -184,7 +184,7 @@ public class NativeCallbackBase(WideObjectCallback callback)
     public object InvokeStored(int slot) =>
         (slot == 0 ? Stored : slot == 1 ? Field : MakeCallback())(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17);
 }
-public class NativeIntCallbackBase(DotKt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int,
+public class NativeIntCallbackBase(Kolt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int,
     int, int, int, int, int, int, int, int, int, int, int, int> callback)
 {
     private event WideIntCallback Changed;
@@ -196,12 +196,12 @@ public class NativeIntCallbackBase(DotKt.Runtime.CompilerServices.KFunc<int, int
     public WideIntCallback ReadCallback(object tag) => Callback;
     public int Read() => Callback(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17);
 }
-public class NestedCallbackBase(DotKt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
+public class NestedCallbackBase(Kolt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
     int, int, int, int, int, int, int, int, WideIntCallback> callback)
 {
     public int Read() => NativeWideCallbacks.Read(callback(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17));
 }
-public sealed class NativeCallbackOwner<T>(DotKt.Runtime.CompilerServices.KFunc<T, int, int, int, int, int,
+public sealed class NativeCallbackOwner<T>(Kolt.Runtime.CompilerServices.KFunc<T, int, int, int, int, int,
     int, int, int, int, int, int, int, int, int, int, int, T> callback)
 {
     public T Read(T first) => callback(first, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17);
@@ -234,35 +234,35 @@ public static class NativeWideCallbacks
 {
     public static WideIntFactory Factory => (a, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, q) =>
         (first, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, last) => (int)a - (int)q + first - last;
-    public static DotKt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object, object,
+    public static Kolt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object, object,
         object, object, object, object, object, object, object, object, object, object,
-        DotKt.Runtime.CompilerServices.KFunc<MarkedValue<T>, int, int, int, int, int, int, int, int,
+        Kolt.Runtime.CompilerServices.KFunc<MarkedValue<T>, int, int, int, int, int, int, int, int,
             int, int, int, int, int, int, int, int, int>> SelectFactory<T>(T tag) where T : ILeftMark =>
         (_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _) =>
             (pick, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _) => ReferenceEquals(pick(), tag) ? 42 : -1;
     public static bool VisitExtension(this NativeCallbackScope scope, WideUnitCallback callback) => VisitUnit(callback);
     public static bool VisitUnit(WideUnitCallback callback) =>
         callback(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17) is not null;
-    public static void VisitVoid(DotKt.Runtime.CompilerServices.KAction<int, int, int, int, int, int, int, int, int,
+    public static void VisitVoid(Kolt.Runtime.CompilerServices.KAction<int, int, int, int, int, int, int, int, int,
         int, int, int, int, int, int, int, int> callback) =>
         callback(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17);
     public static int ReadFactory(WideFactory factory) => Read(factory());
-    public static int ReadNested(DotKt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
+    public static int ReadNested(Kolt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
         int, int, int, int, int, int, int, int, WideIntCallback> factory) => new NestedCallbackBase(factory).Read();
-    public static int Read<T>(DotKt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
+    public static int Read<T>(Kolt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
         int, int, int, int, int, int, int, int, int> callback) => Read(callback);
-    public static int Read<T>(DotKt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object,
+    public static int Read<T>(Kolt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object,
         object, object, object, object, object, object, object, object, object, object, object, object> callback) => -1;
-    public static int Read(DotKt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
+    public static int Read(Kolt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int, int, int, int,
         int, int, int, int, int, int, int, int, int> callback) =>
         callback(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17);
-    public static int Read(DotKt.Runtime.CompilerServices.KFunc<string, string, string, string, string, string,
+    public static int Read(Kolt.Runtime.CompilerServices.KFunc<string, string, string, string, string, string,
         string, string, string, string, string, string, string, string, string, string, string, int> callback) => -1;
-    public static DotKt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object, object,
+    public static Kolt.Runtime.CompilerServices.KFunc<object, object, object, object, object, object, object,
         object, object, object, object, object, object, object, object, object, object, int> IntResult =>
         (a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q) => (int)a + (int)q;
 }
-public class NativeArrayCallbackBase(DotKt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int,
+public class NativeArrayCallbackBase(Kolt.Runtime.CompilerServices.KFunc<int, int, int, int, int, int,
     int, int, int, int, int, int, int, int, int, int, int, object> callback)
 {
     public object Read() => callback(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17);

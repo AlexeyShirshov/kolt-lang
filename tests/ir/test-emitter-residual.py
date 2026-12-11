@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class EmitterResidualTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="dotkt-emitter-scanner-")
+        temporary = tempfile.TemporaryDirectory(prefix="kolt-emitter-scanner-")
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name) / "source with spaces"
         self.script = self.root / "tests/ir/check-emitter-residual.sh"

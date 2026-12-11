@@ -1,7 +1,7 @@
 using System.Globalization;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // CLR P/INVOKE DECLARATIONS — consume Kotlin's `external` declaration fact together with the exact external
 // DllImportAttribute application and normalize them into one physical CIR import descriptor. DllImportAttribute is a
@@ -85,7 +85,7 @@ static partial class PInvokeLowering
             var origin = string.IsNullOrEmpty(path) ? "bir2cir" : path;
             if (!string.IsNullOrEmpty(path) && position.L.OrDefault() is var line and > 0)
                 origin += position.C.OrDefault() is var column and > 0 ? $"({line},{column})" : $"({line})";
-            const string header = ": error DOTKTPINVOKE001:";
+            const string header = ": error KOLTPINVOKE001:";
             // MSBuild Exec parses the first 400 characters for the diagnostic header.
             // Only a drive-letter prefix may contain a colon in its origin.
             int drive = path is { Length: >= 2 } && char.IsAsciiLetter(path[0]) && path[1] == ':' ? 2 : 0;

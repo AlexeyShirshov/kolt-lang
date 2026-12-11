@@ -5,9 +5,9 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Toolchain;
 using MessagePack;
 
 sealed partial class ReferenceMetadataIndex
@@ -22,7 +22,7 @@ sealed partial class ReferenceMetadataIndex
         var content = SlotMetadataCodec.Encode(new(Exact: semantic), SlotMetadataTarget.Return);
         void Scan(string codec, byte[] bytes, bool marked, bool generated, bool reject)
         {
-            var file = Path.Combine(Path.GetTempPath(), "dotkt-carrier-scan-" + Guid.NewGuid().ToString("N") + ".dll");
+            var file = Path.Combine(Path.GetTempPath(), "kolt-carrier-scan-" + Guid.NewGuid().ToString("N") + ".dll");
             try
             {
                 File.WriteAllBytes(file, CarrierScanImage(Path.GetFileNameWithoutExtension(file), codec, bytes, marked, generated));
@@ -36,7 +36,7 @@ sealed partial class ReferenceMetadataIndex
                     return;
                 }
                 if (reject) throw new InvalidOperationException("Authenticated carrier failure became a warning or partial reference index");
-                var metadata = index.Assemblies.Single(assembly => assembly.Path == file).DotKt;
+                var metadata = index.Assemblies.Single(assembly => assembly.Path == file).Kolt;
                 var method = metadata.MemberBindings.Single(method => method.Owner == "CarrierScanSubject" && method.Name == "Read");
                 var trusted = marked && generated;
                 if (metadata.Diagnostics.Count != 0 || (trusted
@@ -44,7 +44,7 @@ sealed partial class ReferenceMetadataIndex
                         : method.KotlinReturnType != null))
                     throw new InvalidOperationException("Complete carrier scan lost its current payload or trusted/foreign distinction");
                 // The literal reader must use the selected FieldDef's own declaring-module
-                // row even when the assembly is not DotKt-owned.
+                // row even when the assembly is not Kolt-owned.
                 var literalField = index.ResolveRefTypeIn("CarrierScanSubject", Path.GetFileNameWithoutExtension(file))
                     ?.GetField("Literal", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly)
                     ?? throw new InvalidOperationException("Carrier scan lost its literal FieldDef");
@@ -65,7 +65,7 @@ sealed partial class ReferenceMetadataIndex
         Scan("unsupported-type-carrier", new byte[] { 0xc1 }, true, false, false);
         foreach (var truncateOrdinal in new[] { false, true })
         {
-            var file = Path.Combine(Path.GetTempPath(), "dotkt-enum-scan-" + Guid.NewGuid().ToString("N") + ".dll");
+            var file = Path.Combine(Path.GetTempPath(), "kolt-enum-scan-" + Guid.NewGuid().ToString("N") + ".dll");
             try
             {
                 File.WriteAllBytes(file, CarrierScanImage(Path.GetFileNameWithoutExtension(file), TypeNodeCarrier.Codec,
@@ -98,8 +98,8 @@ sealed partial class ReferenceMetadataIndex
 
     static void RestrictedReceiverIdentity()
     {
-        const string assembly = "DotKt.Private.Stdlib", source = "RestrictionProbe.Receiver", carrier = "RestrictionProbe.View";
-        var directory = Directory.CreateTempSubdirectory("dotkt-restricted-receiver-");
+        const string assembly = "Kolt.Private.Stdlib", source = "RestrictionProbe.Receiver", carrier = "RestrictionProbe.View";
+        var directory = Directory.CreateTempSubdirectory("kolt-restricted-receiver-");
         try
         {
             var md = new MetadataBuilder();
@@ -154,7 +154,7 @@ sealed partial class ReferenceMetadataIndex
 
     static void ScopedVarianceFacts()
     {
-        var directory = Directory.CreateTempSubdirectory("dotkt-scoped-variance-");
+        var directory = Directory.CreateTempSubdirectory("kolt-scoped-variance-");
         const string owner = "VarianceScope.Source`1";
         string Emit(string name, GenericParameterAttributes variance, bool isInterface = true, bool byRefLike = false,
             string physicalName = owner, bool constrainedInterface = false)
@@ -214,18 +214,18 @@ sealed partial class ReferenceMetadataIndex
             var invariant = unscoped with { Assembly = "VarianceInvariant" };
             var kotlin = unscoped with { KotlinAssembly = producer };
             var kotlinPhysical = unscoped with { Assembly = producer };
-            var surface = Emit("DotKt.Private.Stdlib", GenericParameterAttributes.None);
-            var runtime = Emit("DotKt.Stdlib", GenericParameterAttributes.Covariant);
+            var surface = Emit("Kolt.Private.Stdlib", GenericParameterAttributes.None);
+            var runtime = Emit("Kolt.Stdlib", GenericParameterAttributes.Covariant);
             using (var twins = Build([typeof(object).Assembly.Location, surface, runtime]))
-                if (twins.SourceOwnerParameters(unscoped with { Assembly = "DotKt.Stdlib" }).Rows.Single().Variance.OrDefault() != "out"
-                    || twins.SourceOwnerParameters(unscoped with { Assembly = "DotKt.Private.Stdlib" }).Rows.Single().Variance.OrDefault() != null)
+                if (twins.SourceOwnerParameters(unscoped with { Assembly = "Kolt.Stdlib" }).Rows.Single().Variance.OrDefault() != "out"
+                    || twins.SourceOwnerParameters(unscoped with { Assembly = "Kolt.Private.Stdlib" }).Rows.Single().Variance.OrDefault() != null)
                     throw new InvalidOperationException("Selected CLR variance did not come from the named stdlib TypeDef");
             using (var privateOnly = Build([typeof(object).Assembly.Location, surface], metadataBuild: true))
             {
-                var selected = unscoped with { KotlinAssembly = "DotKt.Stdlib" };
+                var selected = unscoped with { KotlinAssembly = "Kolt.Stdlib" };
                 var context = new BirTypeLowering.PhysicalTypeContext(privateOnly, refBuild: true);
                 if (BirTypeLowering.LowerPhysicalType(selected, context, typeArg: false)
-                    != unscoped with { Assembly = "DotKt.Private.Stdlib" })
+                    != unscoped with { Assembly = "Kolt.Private.Stdlib" })
                     throw new InvalidOperationException("Reference projection linked an absent runtime stdlib instead of the selected twin");
             }
 
@@ -320,16 +320,16 @@ sealed partial class ReferenceMetadataIndex
                     kotlin with { KotlinAssembly = constrainedProducer }, kotlin);
             }
             var privateBoundSurface = Path.Combine(directory.FullName, "private-bound-surface.dll");
-            File.WriteAllBytes(privateBoundSurface, CarrierScanImage("DotKt.Private.Stdlib", BirCarrier.MessagePackV1,
+            File.WriteAllBytes(privateBoundSurface, CarrierScanImage("Kolt.Private.Stdlib", BirCarrier.MessagePackV1,
                 TypeMetadataCodec.Encode(new(KotlinTypeRole.Authored)), marked: true, generated: true,
                 typeMetadata: new(), genericSubject: true, subjectNamespace: "VarianceScope", subjectName: "Source",
                 subjectClassConstraint: "Exception"));
             using (var referenceOnly = Build([typeof(object).Assembly.Location, kotlinFile, privateBoundSurface], metadataBuild: true))
                 StarProjectionBoundLowering.ScopedReferenceBoundSelfTest(referenceOnly,
-                    kotlin with { KotlinAssembly = "DotKt.Stdlib" }, kotlin);
+                    kotlin with { KotlinAssembly = "Kolt.Stdlib" }, kotlin);
             using var aliasIndex = Build([typeof(object).Assembly.Location, kotlinFile, classPath, constrainedFile, objectPath]);
             const string target = "System.Collections.Generic.List";
-            aliasIndex.Assemblies.Single(assembly => assembly.Path == kotlinFile).DotKt.AliasesByTypeDef[owner] = new(target);
+            aliasIndex.Assemblies.Single(assembly => assembly.Path == kotlinFile).Kolt.AliasesByTypeDef[owner] = new(target);
             aliasIndex._ownerAlias[BareOwnerFqn(owner)] = target;
             var aliasBound = kotlin with { Args = [new TypeNode.Star()] };
             var capturedAlias = kotlin with { Args = [ClrDefinitionType(typeof(string))] };
@@ -373,7 +373,7 @@ sealed partial class ReferenceMetadataIndex
 
     static void ScopedInheritedNativeMethodDef()
     {
-        var directory = Directory.CreateTempSubdirectory("dotkt-inherited-methoddef-scope-");
+        var directory = Directory.CreateTempSubdirectory("kolt-inherited-methoddef-scope-");
         const string owner = "InheritedMethodDefScope.Base", member = "Read";
         string Emit(string name, Type value)
         {
@@ -437,7 +437,7 @@ sealed partial class ReferenceMetadataIndex
         const string unique = "CarrierProbe.Unique";
         const string uniqueSemantic = unique + ".<companion:Named>";
         const string physical = unique + "+$Named";
-        const string staticCarrier = unique + "$dotkt_statics";
+        const string staticCarrier = unique + "$kolt_statics";
         var selected = new TypeNode.Fqn(physical) { KotlinAssembly = "First" };
         index._companionPhysicalOwnerBySemanticType.Add("First", uniqueSemantic, physical);
         index._companionSemanticTypeByPhysicalOwner.Add("First", unique + ".$Named", uniqueSemantic);
@@ -474,7 +474,7 @@ sealed partial class ReferenceMetadataIndex
 
     static void ScopedSelectedMethodSignature()
     {
-        var directory = Directory.CreateTempSubdirectory("dotkt-selected-signature-");
+        var directory = Directory.CreateTempSubdirectory("kolt-selected-signature-");
         string Emit(string name, bool addMethods)
         {
             var assembly = new PersistedAssemblyBuilder(new AssemblyName(name), typeof(object).Assembly);
@@ -550,11 +550,11 @@ sealed partial class ReferenceMetadataIndex
 
     static void ScopedExistentialCarrierNormalization()
     {
-        var directory = Directory.CreateTempSubdirectory("dotkt-scoped-existential-");
+        var directory = Directory.CreateTempSubdirectory("kolt-scoped-existential-");
         try
         {
             const string name = "CarrierScope.Box`1";
-            var files = new[] { "CarrierLeft", "CarrierRight", "DotKt.Stdlib" }.Select(assembly => {
+            var files = new[] { "CarrierLeft", "CarrierRight", "Kolt.Stdlib" }.Select(assembly => {
                 var path = Path.Combine(directory.FullName, assembly + ".dll");
                 File.WriteAllBytes(path, CarrierScanImage(assembly, BirCarrier.MessagePackV1,
                     TypeMetadataCodec.Encode(new(KotlinTypeRole.Authored)), marked: true, generated: true,
@@ -567,7 +567,7 @@ sealed partial class ReferenceMetadataIndex
                 var left = new TypeNode.Fqn(name, [new TypeNode.Fqn("kotlin.String")]) { KotlinAssembly = "CarrierLeft" };
                 var right = left with { KotlinAssembly = "CarrierRight" };
                 FBoundStarProjectionErasure.ScopedCarrierNormalizationSelfTest(refs, left, right,
-                    left with { KotlinAssembly = null, Assembly = "DotKt.Stdlib" });
+                    left with { KotlinAssembly = null, Assembly = "Kolt.Stdlib" });
                 var source = left with { Args = [new TypeNode.Tv("method", 0)] };
                 var carrier = new TypeNode.Fqn("CarrierScope.Box$star") { Assembly = "CarrierLeft" };
                 var foreignCarrier = carrier with { Assembly = "CarrierRight" };
@@ -585,7 +585,7 @@ sealed partial class ReferenceMetadataIndex
                     throw new InvalidOperationException("Captured parameter witness inferred the declaration from an unscoped name");
                 var declaration = refs.Assemblies.Single(reference => reference.Name == "CarrierLeft");
                 const string marker = "CarrierScope.Box";
-                declaration.DotKt.ValueRepresentations[marker] = new(null, null, null, null, marker, SourceTypeDef: name);
+                declaration.Kolt.ValueRepresentations[marker] = new(null, null, null, null, marker, SourceTypeDef: name);
                 var captures = ValueRepresentationLowering.CreateSource([], refs, false,
                     new([], refs, false), ValueRepresentationLowering.CaptureSource([]),
                     new(refs.Aliases, refs));
@@ -603,7 +603,7 @@ sealed partial class ReferenceMetadataIndex
     {
         const string kotlin = "SuspendResultKotlin", native = "SuspendResultNative";
         const string subject = "CarrierScanSubject`1";
-        var directory = Directory.CreateTempSubdirectory("dotkt-suspend-result-scope-");
+        var directory = Directory.CreateTempSubdirectory("kolt-suspend-result-scope-");
         try
         {
             var payload = MemberMetadataCodec.Encode(new(MemberFlags.Suspend,
@@ -635,7 +635,7 @@ sealed partial class ReferenceMetadataIndex
 
     static void TypeMetadataReadback()
     {
-        var file = Path.Combine(Path.GetTempPath(), "dotkt-type-metadata-" + Guid.NewGuid().ToString("N") + ".dll");
+        var file = Path.Combine(Path.GetTempPath(), "kolt-type-metadata-" + Guid.NewGuid().ToString("N") + ".dll");
         var namesake = Path.ChangeExtension(file, ".namesake.dll");
         var expected = new TypeMetadata(KotlinTypeRole.Authored);
         try
@@ -643,8 +643,8 @@ sealed partial class ReferenceMetadataIndex
             Write(expected, new());
             using (var index = Build([typeof(object).Assembly.Location, file]))
             {
-                var metadata = index.Assemblies.Single(assembly => assembly.Path == file).DotKt;
-                if (!metadata.DotKtOwners.Contains("CarrierScanSubject") ||
+                var metadata = index.Assemblies.Single(assembly => assembly.Path == file).Kolt;
+                if (!metadata.KoltOwners.Contains("CarrierScanSubject") ||
                     metadata.InnerCapturedCount.ContainsKey("CarrierScanSubject"))
                     throw new InvalidOperationException("Trusted TypeDef role did not preserve the standalone authored type");
             }
@@ -661,7 +661,7 @@ sealed partial class ReferenceMetadataIndex
             foreach (var files in new[] { new[] { namesake, file }, new[] { file, namesake } })
             {
                 using var index = Build([typeof(object).Assembly.Location, .. files]);
-                var metadata = index.Assemblies.Single(assembly => assembly.Path == file).DotKt;
+                var metadata = index.Assemblies.Single(assembly => assembly.Path == file).Kolt;
                 var relation = metadata.ManagedReferenceContracts["SemanticOwner"].Single();
                 if (relation.Declaration != null || !relation.Slots.SequenceEqual(new[] { 3 }))
                     throw new InvalidOperationException("Managed-reference view changed invocation identity or owner-relative slot");
@@ -710,19 +710,19 @@ sealed partial class ReferenceMetadataIndex
 
     static void ReflectedPhysicalTypeIdentity()
     {
-        var fixture = Directory.CreateTempSubdirectory("dotkt-physical-type-identity-");
+        var fixture = Directory.CreateTempSubdirectory("kolt-physical-type-identity-");
         try
         {
             var native = Path.Combine(fixture.FullName, "MarkedNative.dll");
             var authored = Path.Combine(fixture.FullName, "SelectedKotlin.dll");
-            var referenceTwin = Path.Combine(fixture.FullName, "DotKt.Private.Stdlib.dll");
+            var referenceTwin = Path.Combine(fixture.FullName, "Kolt.Private.Stdlib.dll");
             File.WriteAllBytes(native, CarrierScanImage("MarkedNative", BirCarrier.MessagePackV1,
                 SlotMetadataCodec.Encode(new(Exact: new TypeNode.Fqn("kotlin.String")), SlotMetadataTarget.Return),
                 marked: true, generated: true, genericSubject: true));
             File.WriteAllBytes(authored, CarrierScanImage("SelectedKotlin", BirCarrier.MessagePackV1,
                 TypeMetadataCodec.Encode(new(KotlinTypeRole.Authored)), marked: true, generated: true,
                 typeMetadata: new(), genericSubject: true));
-            File.WriteAllBytes(referenceTwin, CarrierScanImage("DotKt.Private.Stdlib", BirCarrier.MessagePackV1,
+            File.WriteAllBytes(referenceTwin, CarrierScanImage("Kolt.Private.Stdlib", BirCarrier.MessagePackV1,
                 TypeMetadataCodec.Encode(new(KotlinTypeRole.Authored)), marked: true, generated: true,
                 typeMetadata: new(), subjectNamespace: "kotlin", subjectName: "Boolean"));
             using var index = Build([typeof(object).Assembly.Location, native, authored, referenceTwin]);
@@ -742,8 +742,8 @@ sealed partial class ReferenceMetadataIndex
                 throw new InvalidOperationException("Reflected signature matching consulted the unscoped alias map");
             // The fixture publishes TypeDef provenance; supply the stdlib's binding
             // separately so this check isolates where that existing alias is applied.
-            index._assembliesByName["DotKt.Private.Stdlib"].DotKt.AliasesByTypeDef["kotlin.Boolean"] = new("System.Boolean");
-            var semanticBoolean = index.ResolveRefTypeIn("kotlin.Boolean", "DotKt.Private.Stdlib");
+            index._assembliesByName["Kolt.Private.Stdlib"].Kolt.AliasesByTypeDef["kotlin.Boolean"] = new("System.Boolean");
+            var semanticBoolean = index.ResolveRefTypeIn("kotlin.Boolean", "Kolt.Private.Stdlib");
             var referenceDelegate = index.ResolveRefType("System.Func`1").MakeGenericType(semanticBoolean);
             var loweredDelegate = (TypeNode.Fqn)ClrDeclarationMatching.RefTypeOf(index, null, referenceDelegate, scoped: true);
             var direct = ClrDeclarationMatching.RefTypeOf(index, null, semanticBoolean, scoped: true);
@@ -751,15 +751,15 @@ sealed partial class ReferenceMetadataIndex
                 || ClrDeclarationMatching.AliasResolve(index, semanticBoolean) != index.ResolveRefType("System.Boolean"))
                 throw new InvalidOperationException($"A native head concealed a selected semantic reference-twin argument: direct={direct}, argument={loweredDelegate.Args.Single()}");
 
-            var genericTwin = Path.Combine(fixture.CreateSubdirectory("generic").FullName, "DotKt.Private.Stdlib.dll");
-            File.WriteAllBytes(genericTwin, CarrierScanImage("DotKt.Private.Stdlib", BirCarrier.MessagePackV1,
+            var genericTwin = Path.Combine(fixture.CreateSubdirectory("generic").FullName, "Kolt.Private.Stdlib.dll");
+            File.WriteAllBytes(genericTwin, CarrierScanImage("Kolt.Private.Stdlib", BirCarrier.MessagePackV1,
                 TypeMetadataCodec.Encode(new(KotlinTypeRole.Authored)), marked: true, generated: true,
                 typeMetadata: new(), genericSubject: true, constructedSelfReturn: true));
             using (var generic = Build([typeof(object).Assembly.Location, native, genericTwin, authored], runtimeStdlibBuild: true))
             {
-                var metadata = generic._assembliesByName["DotKt.Private.Stdlib"].DotKt;
+                var metadata = generic._assembliesByName["Kolt.Private.Stdlib"].Kolt;
                 metadata.AliasesByTypeDef[peer] = new("CarrierScanSubject", "SelectedKotlin");
-                var source = generic.ResolveRefTypeIn(peer, "DotKt.Private.Stdlib");
+                var source = generic.ResolveRefTypeIn(peer, "Kolt.Private.Stdlib");
                 var target = generic.ResolveRefTypeIn(peer, "SelectedKotlin");
                 var argument = generic.ResolveRefType("System.String");
                 if (ClrDeclarationMatching.RefTypeOf(generic, null, source, scoped: true)
@@ -780,12 +780,12 @@ sealed partial class ReferenceMetadataIndex
                     throw new InvalidOperationException("A PE signature must project the constructed alias, not substitute its generic head alone");
             }
 
-            var runtimeTwin = Path.Combine(fixture.FullName, "DotKt.Stdlib.dll");
-            File.WriteAllBytes(runtimeTwin, CarrierScanImage("DotKt.Stdlib", BirCarrier.MessagePackV1,
+            var runtimeTwin = Path.Combine(fixture.FullName, "Kolt.Stdlib.dll");
+            File.WriteAllBytes(runtimeTwin, CarrierScanImage("Kolt.Stdlib", BirCarrier.MessagePackV1,
                 TypeMetadataCodec.Encode(new(KotlinTypeRole.Authored)), marked: true, generated: true,
                 typeMetadata: new(), subjectNamespace: "kotlin", subjectName: "Boolean"));
             using var twins = Build([typeof(object).Assembly.Location, referenceTwin, runtimeTwin]);
-            var declaration = twins.ResolveRefTypeIn("kotlin.Boolean", "DotKt.Private.Stdlib");
+            var declaration = twins.ResolveRefTypeIn("kotlin.Boolean", "Kolt.Private.Stdlib");
             try
             {
                 twins.PhysicalTwinOf(declaration.GetMethod("Read"));
@@ -798,7 +798,7 @@ sealed partial class ReferenceMetadataIndex
 
     static void SelectedPhysicalMemberIdentity()
     {
-        var directory = Directory.CreateTempSubdirectory("dotkt-field-declaration-twins-");
+        var directory = Directory.CreateTempSubdirectory("kolt-field-declaration-twins-");
         try
         {
             const string identity = "selected-storage";
@@ -809,21 +809,21 @@ sealed partial class ReferenceMetadataIndex
                 File.WriteAllBytes(path, CarrierScanImage(assembly, BirCarrier.MessagePackV1, [],
                     marked: true, generated: true, subjectName: ownerName, fields: fields,
                     physicalMethod: (methodName, "selected-callable"), physicalType: "selected-type", additionalTypes: additionalTypes,
-                    modifiedArrayReturn: assembly == "DotKt.Stdlib"));
+                    modifiedArrayReturn: assembly == "Kolt.Stdlib"));
                 return path;
             }
-            var reference = Emit("DotKt.Private.Stdlib", "CarrierScanSubject", "Read",
+            var reference = Emit("Kolt.Private.Stdlib", "CarrierScanSubject", "Read",
                 [("ReferenceOnly", "reference-only")], ("Original", 0x08, identity));
-            var runtime = Emit("DotKt.Stdlib", "ShippedSubject", "ReadImplementation",
+            var runtime = Emit("Kolt.Stdlib", "ShippedSubject", "ReadImplementation",
                 [("CarrierScanSubject", "different-type"), ("ReferenceOnly", "runtime-namesake")],
                 ("Original", 0x0d, "namesake-storage"), ("Shipped", 0x0e, identity));
             using var index = Build([typeof(object).Assembly.Location, reference, runtime]);
-            var owner = index.ResolveRefTypeIn("CarrierScanSubject", "DotKt.Private.Stdlib");
-            var referenceOnly = index.ResolveRefTypeIn("ReferenceOnly", "DotKt.Private.Stdlib");
+            var owner = index.ResolveRefTypeIn("CarrierScanSubject", "Kolt.Private.Stdlib");
+            var referenceOnly = index.ResolveRefTypeIn("ReferenceOnly", "Kolt.Private.Stdlib");
             if (index.PhysicalOwnerOf(owner) is not { FullName: "ShippedSubject" } || index.PhysicalOwnerOf(referenceOnly) != null)
                 throw new InvalidOperationException("Selected TypeDef proof used a runtime namesake instead of its identity");
             var selected = ClrMemberReferences.FieldRefOf(index, null, owner.GetField("Original"), owner, null);
-            if (selected.Assembly != "DotKt.Stdlib" || selected.DeclaringType is not TypeNode.Fqn { Name: "ShippedSubject" }
+            if (selected.Assembly != "Kolt.Stdlib" || selected.DeclaringType is not TypeNode.Fqn { Name: "ShippedSubject" }
                 || selected.Name != "Shipped"
                 || selected.ReturnType != new TypeNode.Fqn("System.String"))
                 throw new InvalidOperationException("Field reference did not use the selected shipped FieldDef's name and signature");
@@ -831,12 +831,12 @@ sealed partial class ReferenceMetadataIndex
             if (index.SourceDeclarationOfProjectedField(index.PhysicalTwinOf(sourceField), identity) != sourceField)
                 throw new InvalidOperationException("Published field association was not retained across the moved TypeDef and FieldDef");
             var shippedField = index.ResolveSelectedField(BirMemberReference.FromPhysical(selected), isStatic: true);
-            if (shippedField?.DeclaringType?.FullName != "ShippedSubject" || shippedField.Module.Assembly.GetName().Name != "DotKt.Stdlib"
+            if (shippedField?.DeclaringType?.FullName != "ShippedSubject" || shippedField.Module.Assembly.GetName().Name != "Kolt.Stdlib"
                 || shippedField.Name != "Shipped" || shippedField.FieldType.FullName != "System.String")
                 throw new InvalidOperationException("Selected field facts did not come from the shipped FieldDef");
             var method = ClrMemberReferences.MemberRefOf(index, null, owner.GetMethod("Read"),
                 MemberRefNode.Kinds.Method, owner, null);
-            if (method.Assembly != "DotKt.Stdlib" || method.DeclaringType is not TypeNode.Fqn { Name: "ShippedSubject" }
+            if (method.Assembly != "Kolt.Stdlib" || method.DeclaringType is not TypeNode.Fqn { Name: "ShippedSubject" }
                 || method.Name != "ReadImplementation"
                 || method.ReturnType is not TypeNode.Array { Elem: TypeNode.Mod { Req: false } })
                 throw new InvalidOperationException("Method reference did not use the selected shipped MethodDef, owner and exact signature");
@@ -856,9 +856,9 @@ sealed partial class ReferenceMetadataIndex
                 return path;
             }
             using (var slots = Build([typeof(object).Assembly.Location,
-                EmitSlot("DotKt.Private.Stdlib", "Read", false), EmitSlot("DotKt.Stdlib", "ReadImplementation", true)]))
+                EmitSlot("Kolt.Private.Stdlib", "Read", false), EmitSlot("Kolt.Stdlib", "ReadImplementation", true)]))
             {
-                var declaring = slots.ResolveRefTypeIn("CarrierScanSubject", "DotKt.Private.Stdlib");
+                var declaring = slots.ResolveRefTypeIn("CarrierScanSubject", "Kolt.Private.Stdlib");
                 var target = ClrMemberReferences.MemberRefOf(slots, null, declaring.GetMethod("Read"),
                     MemberRefNode.Kinds.Method, declaring, null);
                 var recipe = slots.CompilerRuntimeInstanceSlot("CarrierScanSubject", "originalRead", 0);
@@ -872,7 +872,7 @@ sealed partial class ReferenceMetadataIndex
             using var scoped = Build([typeof(object).Assembly.Location, reference, runtime, unrelated]);
             TypeNode.Fqn scope = new("CarrierScanSubject");
             var alias = new ClrAliasBinding(scope.Name, "OtherProducer");
-            var authored = scope with { Assembly = "DotKt.Private.Stdlib" };
+            var authored = scope with { Assembly = "Kolt.Private.Stdlib" };
             if (scoped.BindAliasTarget(scope, alias).Assembly != alias.Assembly
                 || scoped.BindAliasTarget(authored, alias) != authored
                 || scoped.ResolveDeclaredAliasTarget(scope.Name, 0, alias with { Assembly = "MissingProducer" }) != null)
@@ -888,7 +888,7 @@ sealed partial class ReferenceMetadataIndex
             }
             if (scoped.TryDeclarationIdentity(physicalId, out _, out _, out _, out _)
                 || scoped.HasPublishedMethodDefinition(scope, physicalId)
-                || !Selects("DotKt.Private.Stdlib", "Read") || !Selects("OtherProducer", "ReadAlternate"))
+                || !Selects("Kolt.Private.Stdlib", "Read") || !Selects("OtherProducer", "ReadAlternate"))
                 throw new InvalidOperationException("Published MethodDef identity entered the source index or lost its exact declaring scope");
             try
             {
@@ -898,7 +898,7 @@ sealed partial class ReferenceMetadataIndex
             catch (InvalidOperationException error) when (error.Message.Contains("has no shipped declaration identity", StringComparison.Ordinal)) { }
 
             using var consumer = Build([typeof(object).Assembly.Location, reference]);
-            var selectedReference = consumer.ResolveRefTypeIn("CarrierScanSubject", "DotKt.Private.Stdlib").GetMethod("Read");
+            var selectedReference = consumer.ResolveRefTypeIn("CarrierScanSubject", "Kolt.Private.Stdlib").GetMethod("Read");
             try
             {
                 consumer.PhysicalTwinOf(selectedReference);
@@ -906,18 +906,18 @@ sealed partial class ReferenceMetadataIndex
             }
             catch (InvalidOperationException error) when (error.Message.Contains("requires the shipped stdlib image", StringComparison.Ordinal)) { }
             using var producer = Build([typeof(object).Assembly.Location, reference], runtimeStdlibBuild: true);
-            if (producer.PhysicalTwinOf(producer.ResolveRefTypeIn("CarrierScanSubject", "DotKt.Private.Stdlib").GetMethod("Read")) != null)
+            if (producer.PhysicalTwinOf(producer.ResolveRefTypeIn("CarrierScanSubject", "Kolt.Private.Stdlib").GetMethod("Read")) != null)
                 throw new InvalidOperationException("The runtime build tried to bind against a shipped image");
-            if (producer.TrySelectGeneratedStatic(new TypeNode.Fqn("CarrierScanSubject") { Assembly = "DotKt.Stdlib" },
+            if (producer.TrySelectGeneratedStatic(new TypeNode.Fqn("CarrierScanSubject") { Assembly = "Kolt.Stdlib" },
                     "Read", 0, [], out _, out _))
                 throw new InvalidOperationException("Generated static selection used the compile twin as a missing physical provider");
 
-            var namesakePath = Path.Combine(directory.CreateSubdirectory("namesake").FullName, "DotKt.Stdlib.dll");
-            File.WriteAllBytes(namesakePath, CarrierScanImage("DotKt.Stdlib", BirCarrier.MessagePackV1, [],
+            var namesakePath = Path.Combine(directory.CreateSubdirectory("namesake").FullName, "Kolt.Stdlib.dll");
+            File.WriteAllBytes(namesakePath, CarrierScanImage("Kolt.Stdlib", BirCarrier.MessagePackV1, [],
                 marked: true, generated: true, subjectName: "ReferenceOnly", fields: [],
                 physicalMethod: ("ReadNamesake", "namesake-callable"), physicalType: "runtime-namesake"));
             using var namesake = Build([typeof(object).Assembly.Location, reference, namesakePath]);
-            var referenceProvider = new TypeNode.Fqn("ReferenceOnly") { Assembly = "DotKt.Private.Stdlib" };
+            var referenceProvider = new TypeNode.Fqn("ReferenceOnly") { Assembly = "Kolt.Private.Stdlib" };
             if (namesake.FindSelectedType(referenceProvider) == null
                 || namesake.TrySelectGeneratedStatic(referenceProvider, "ReadNamesake", 0, [], out _, out _))
                 throw new InvalidOperationException("A member miss substituted an unrelated same-named TypeDef");
@@ -927,10 +927,10 @@ sealed partial class ReferenceMetadataIndex
 
     static void SelectedGeneratedStaticParameterIdentity()
     {
-        var folder = Directory.CreateTempSubdirectory("dotkt-generated-parameter-twins-");
+        var folder = Directory.CreateTempSubdirectory("kolt-generated-parameter-twins-");
         try
         {
-            const string referenceAssembly = "DotKt.Private.Stdlib", shippedAssembly = "DotKt.Stdlib";
+            const string referenceAssembly = "Kolt.Private.Stdlib", shippedAssembly = "Kolt.Stdlib";
             string Write(string assembly, string parameter, params (string Name, string Identity)[] types)
             {
                 var path = Path.Combine(folder.FullName, assembly + ".dll");
@@ -960,7 +960,7 @@ sealed partial class ReferenceMetadataIndex
     static void MemberMetadataReadback()
     {
         const string declaration = "probe-read";
-        var file = Path.Combine(Path.GetTempPath(), "dotkt-source-method-" + Guid.NewGuid().ToString("N") + ".dll");
+        var file = Path.Combine(Path.GetTempPath(), "kolt-source-method-" + Guid.NewGuid().ToString("N") + ".dll");
         try
         {
             foreach (var origin in new[] { new MemberOrigin(declaration), new MemberOrigin(), null })
@@ -968,7 +968,7 @@ sealed partial class ReferenceMetadataIndex
                 var payload = MemberMetadataCodec.Encode(new MemberMetadata(MemberFlags.Infix, Origin: origin), MemberMetadataTarget.Method);
                 Write(payload, new());
                 using var index = Build([typeof(object).Assembly.Location, file]);
-                var method = index.Assemblies.Single(assembly => assembly.Path == file).DotKt.MemberBindings
+                var method = index.Assemblies.Single(assembly => assembly.Path == file).Kolt.MemberBindings
                     .Single(member => member.Owner == "CarrierScanSubject" && member.Name == "Read");
                 using var pe = new PEReader(File.OpenRead(file));
                 var md = pe.GetMetadataReader();
@@ -994,7 +994,7 @@ sealed partial class ReferenceMetadataIndex
             Write(renamed, new(NativePropertyRows: 1));
             using (var index = Build([typeof(object).Assembly.Location, file]))
             {
-                var method = index.Assemblies.Single(assembly => assembly.Path == file).DotKt.MemberBindings
+                var method = index.Assemblies.Single(assembly => assembly.Path == file).Kolt.MemberBindings
                     .Single(row => row.Owner == "CarrierScanSubject" && row.Name == "Read");
                 using var pe = new PEReader(File.OpenRead(file));
                 var attributes = new MetadataAttributes(pe.GetMetadataReader());
@@ -1033,7 +1033,7 @@ sealed partial class ReferenceMetadataIndex
 
     static void AssemblyAndFacadeMarkerIdentity(TypeNode semantic)
     {
-        var fixture = Directory.CreateTempSubdirectory("dotkt-provenance-");
+        var fixture = Directory.CreateTempSubdirectory("kolt-provenance-");
         try
         {
             var foreign = Path.Combine(fixture.FullName, "netstandard.dll");
@@ -1062,12 +1062,12 @@ sealed partial class ReferenceMetadataIndex
                     foreignMarker: foreignMarker, foreignFacade: true));
                 using var pe = new PEReader(File.OpenRead(path));
                 var attrs = new MetadataAttributes(pe.GetMetadataReader());
-                if (attrs.IsDotKtAssembly == foreignMarker)
+                if (attrs.IsKoltAssembly == foreignMarker)
                     failures.Add($"{stem}: PE assembly provenance");
                 if (attrs.TypeFacts(MetadataTokens.TypeDefinitionHandle(3))?.Role == KotlinTypeRole.FileFacade)
                     failures.Add($"{stem}: external facade attribute");
                 using var index = Build([typeof(object).Assembly.Location, foreign, path]);
-                var facts = index.Assemblies.Single(assembly => assembly.Path == path).DotKt;
+                var facts = index.Assemblies.Single(assembly => assembly.Path == path).Kolt;
                 var method = facts.MemberBindings.Single(method => method.Name == "Read");
                 if ((method.KotlinReturnType == null) != foreignMarker) failures.Add($"{stem}: reference assembly provenance");
             }
@@ -1086,8 +1086,8 @@ sealed partial class ReferenceMetadataIndex
             }
             using (var index = Build([typeof(object).Assembly.Location, foreign, mixed]))
             {
-                var facts = index.Assemblies.Single(assembly => assembly.Path == mixed).DotKt;
-                if (!facts.DotKtOwners.Contains("CarrierScanSubject"))
+                var facts = index.Assemblies.Single(assembly => assembly.Path == mixed).Kolt;
+                if (!facts.KoltOwners.Contains("CarrierScanSubject"))
                     failures.Add("foreign TypeDef constructor overrode local Kotlin ownership");
             }
             if (failures.Count != 0)
@@ -1142,7 +1142,7 @@ sealed partial class ReferenceMetadataIndex
         }
         var generatedBody = AttributeBody(_ => { });
         if (marked) metadata.AddCustomAttribute(assembly, markerCtor, AttributeBody(blob => {
-            blob.WriteSerializedString(DotKtAssemblyMarkerKey); blob.WriteSerializedString(DotKtAssemblyMarkerValue);
+            blob.WriteSerializedString(KoltAssemblyMarkerKey); blob.WriteSerializedString(KoltAssemblyMarkerValue);
         }));
         metadata.AddTypeDefinition(TypeAttributes.NotPublic, default, Text("<Module>"), default,
             MetadataTokens.FieldDefinitionHandle(1), MetadataTokens.MethodDefinitionHandle(1));
@@ -1152,7 +1152,7 @@ sealed partial class ReferenceMetadataIndex
         });
         // This assembly has no facade. Its provenance comes from AssemblyDef metadata.
         var carrier = metadata.AddTypeDefinition(TypeAttributes.Public | TypeAttributes.Sealed,
-            Text("DotKt.Runtime.CompilerServices"), Text(fields != null ? "KotlinDeclarationIdentityAttribute" :
+            Text("Kolt.Runtime.CompilerServices"), Text(fields != null ? "KotlinDeclarationIdentityAttribute" :
                 typeMetadata != null ? "KotlinTypeMetadataAttribute" :
                 member != null ? "KotlinMemberMetadataAttribute" : "KotlinSlotMetadataAttribute"), attributeType,
             MetadataTokens.FieldDefinitionHandle(1), MetadataTokens.MethodDefinitionHandle(1));
@@ -1182,7 +1182,7 @@ sealed partial class ReferenceMetadataIndex
         }
         if (foreignFacade)
         {
-            var facade = metadata.AddTypeReference(foreign, Text("DotKt.Runtime.CompilerServices"), Text("KotlinTypeMetadataAttribute"));
+            var facade = metadata.AddTypeReference(foreign, Text("Kolt.Runtime.CompilerServices"), Text("KotlinTypeMetadataAttribute"));
             var facadeCtor = metadata.AddMemberReference(facade, Text(".ctor"), Signature(0x20, 2, 1, 0x0e, 0x1d, 0x05));
             var facadePayload = TypeMetadataCodec.Encode(new(KotlinTypeRole.FileFacade));
             metadata.AddCustomAttribute(subject, facadeCtor, AttributeBody(blob => {
@@ -1252,7 +1252,7 @@ sealed partial class ReferenceMetadataIndex
             metadata.AddInterfaceImplementation(owner, metadata.AddTypeSpecification(
                 Signature(0x15, 0x12, checked((byte)(MetadataTokens.GetRowNumber(subject) << 2)), 1, 0x13, 3)));
             var memberCarrier = metadata.AddTypeDefinition(TypeAttributes.Public | TypeAttributes.Sealed,
-                Text("DotKt.Runtime.CompilerServices"), Text("KotlinMemberMetadataAttribute"), attributeType,
+                Text("Kolt.Runtime.CompilerServices"), Text("KotlinMemberMetadataAttribute"), attributeType,
                 MetadataTokens.FieldDefinitionHandle(2), MetadataTokens.MethodDefinitionHandle(4));
             metadata.AddCustomAttribute(memberCarrier, generatedCtor, generatedBody);
             var memberCtor = metadata.AddMethodDefinition(ctorFlags, MethodImplAttributes.IL, Text(".ctor"),
@@ -1262,7 +1262,7 @@ sealed partial class ReferenceMetadataIndex
                 blob.WriteSerializedString(BirCarrier.MessagePackV1); blob.WriteInt32(origin.Length); blob.WriteBytes(origin);
             }));
             var identityCarrier = metadata.AddTypeDefinition(TypeAttributes.Public | TypeAttributes.Sealed,
-                Text("DotKt.Runtime.CompilerServices"), Text("KotlinDeclarationIdentityAttribute"), attributeType,
+                Text("Kolt.Runtime.CompilerServices"), Text("KotlinDeclarationIdentityAttribute"), attributeType,
                 MetadataTokens.FieldDefinitionHandle(2), MetadataTokens.MethodDefinitionHandle(5));
             metadata.AddCustomAttribute(identityCarrier, generatedCtor, generatedBody);
             var identityCtor = metadata.AddMethodDefinition(ctorFlags, MethodImplAttributes.IL, Text(".ctor"),
@@ -1319,7 +1319,7 @@ sealed partial class ReferenceMetadataIndex
             MethodDefinitionHandle EnumAttribute(string name, int method, params byte[] signature)
             {
                 var type = metadata.AddTypeDefinition(TypeAttributes.Public | TypeAttributes.Sealed,
-                    Text("DotKt.Runtime.CompilerServices"), Text(name), attributeType,
+                    Text("Kolt.Runtime.CompilerServices"), Text(name), attributeType,
                     MetadataTokens.FieldDefinitionHandle(2), MetadataTokens.MethodDefinitionHandle(method));
                 metadata.AddCustomAttribute(type, generatedCtor, generatedBody);
                 return metadata.AddMethodDefinition(ctorFlags, MethodImplAttributes.IL, Text(".ctor"),

@@ -1,6 +1,6 @@
 using System;
 
-namespace DotKt.Tests.Suppression;
+namespace Kolt.Tests.Suppression;
 
 public sealed class NativeObservableDescription(string text, Exception? failure) : Exception("native-message")
 {

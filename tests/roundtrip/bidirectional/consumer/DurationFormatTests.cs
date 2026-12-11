@@ -10,7 +10,7 @@ public class DurationFormatTests
     {
         // Duration cannot itself represent arbitrary doubles. Exercise its internal
         // formatter from the actual stdlib DLL, including both neighbors of each tie.
-        var format = Assembly.Load("DotKt.Stdlib").GetType("kotlin.time.DurationKt", true)!
+        var format = Assembly.Load("Kolt.Stdlib").GetType("kotlin.time.DurationKt", true)!
             .GetMethod("formatToExactDecimals", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic,
                 [typeof(double), typeof(int)])!.CreateDelegate<Func<double, int, string>>();
         for (int d = 0; d <= 12; ++d)

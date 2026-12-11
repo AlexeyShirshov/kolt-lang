@@ -3,13 +3,13 @@
 // shapes (E1-E7). It is isolated in a dedicated package because this fixture deliberately exercises a deep chain of
 // same-module inline carriers and suspend state machines. The parameter below uses a non-original name to guard against
 // the former name-sensitive spill bug (#200): spill ownership must follow declarations, never incidental local names.
-// Driven by the shared `dotkt.support.blockOn`
+// Driven by the shared `kolt.support.blockOn`
 // harness; the former `main` + stdout-golden becomes one @TestAttribute method preserving every value 1:1.
 package corb.flowtransform
 
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 fun interface FlowTransformationFlowCollector<T> {
     suspend fun emit(value: T)

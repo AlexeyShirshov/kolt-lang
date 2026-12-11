@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Both receiver snapshots and native array exposure branch on typeof(T),
 // without inspecting (or boxing) the value of T.
@@ -58,7 +58,7 @@ static partial class TypedPhysicalOperandNormalization
         new Operand(() => values[index], value => values[index] = value)).ToArray();
     static IBirExpression Copy(IBirExpression value)
         => (IBirExpression)((BirGraphValue)value).Rewrite(node => node);
-    static string Temporary(string role) => "dotkt$" + role + Interlocked.Increment(ref nextTemporary);
+    static string Temporary(string role) => "kolt$" + role + Interlocked.Increment(ref nextTemporary);
 
     sealed class Normalizer(ValueTypeOracle isValue,
         Func<BirGraphValue, IReadOnlyDictionary<string, TypeNode>, TypeNode> typeOf,

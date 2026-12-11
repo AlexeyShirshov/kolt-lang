@@ -34,7 +34,7 @@ The authoritative layer table and invariants are `docs/architecture.md`. The rev
 | Layer | Reads | Owns | Must NOT contain |
 |---|---|---|---|
 | dll2klib | CLR reference dll | CLR declarations → metadata-only KLIB | call binding or CLR physical lowering |
-| kotc | stdlib KLIB + reference KLIBs | source → FIR → BIR, symbol resolution | **any CLR/BCL knowledge** (owners, slots, or physical type tokens) |
+| koltc | stdlib KLIB + reference KLIBs | source → FIR → BIR, symbol resolution | **any CLR/BCL knowledge** (owners, slots, or physical type tokens) |
 | bir2cir | stdlib.ref.dll | BIR → CIR; inline/type-substitute/suspend lowering; consumes `@ClrIntrinsic`/`@ClrTypeAlias`/`@ClrProperty` | passing `@ClrIntrinsic` (or any intrinsic label) into CIR |
 | ilemit | stdlib.rt.dll | CIR → CIL, ilverify-clean | **any Kotlin knowledge** |
 | stdlib (`libraries/stdlib/`) | — | pure-Kotlin `kotlin.*` + `@Clr*` bindings | compiler special-casing on its behalf |
@@ -43,7 +43,7 @@ Binding invariants every finding is judged against:
 1. `@ClrIntrinsic`: sourced from ref.dll → consumed by bir2cir → **never reaches ilemit**.
 2. `kotlin.*` and referenced CLR declarations come from frontend **KLIBs**.
 3. The cardinal rule: a stdlib problem is fixed **stdlib-side**, never by a compiler
-   special-case/denylist/stub. A kotc hardcode that shadows a working stdlib actual is itself a bug.
+   special-case/denylist/stub. A koltc hardcode that shadows a working stdlib actual is itself a bug.
 4. NO compat shims / dual-track paths — legacy code kept "just in case" is a finding, not a courtesy.
 5. Every finding must name the **owning layer** of the violated knowledge. Layer placement is a
    lookup (CLAUDE.md), never an open question in the report.
@@ -53,7 +53,7 @@ Binding invariants every finding is judged against:
 ### Phase 0 — Baseline (mandatory, before any code reading)
 
 1. Record HEAD commit + date. **All file:line citations in the report are pinned to this commit.**
-2. `git status` — note dirty build artifacts (`dotkt-out/` churn is known noise, not a finding
+2. `git status` — note dirty build artifacts (`kolt-out/` churn is known noise, not a finding
    unless the tracking itself is in scope).
 3. Build the stdlib through its canonical scripts before trusting cached artifacts:
    `./scripts/build-stdlib-klib.sh`, `./scripts/build-stdlib-ref.sh --emit`, and
@@ -72,15 +72,15 @@ not-reverified** — with fresh evidence (re-grep or re-run; line numbers drift)
 prior finding forward on faith, and do not let a fixed one silently vanish: the report's
 "修正済みと再確認" table exists for fairness and calibration. In-code comments count as claims to
 re-verify, not evidence — a stale comment has already misled one review (the `toString(radix)`
-"stdlib miscompiles" comment was wrong; the stdlib actual was correct and the kotc special-case
+"stdlib miscompiles" comment was wrong; the stdlib actual was correct and the koltc special-case
 was the bug).
 
 ### Phase 2 — Static passes (per-layer, parallel)
 
-Launch the layer specialists (`dll2klib`, `kotc`, `bir2cir`, `ilemit`, `stdlib` subagent types)
+Launch the layer specialists (`dll2klib`, `koltc`, `bir2cir`, `ilemit`, `stdlib` subagent types)
 in parallel, each with the subagent contract below. Four sub-passes each:
 
-- **Layer purity**: does the layer hold only its own knowledge? kotc: grep for BCL names,
+- **Layer purity**: does the layer hold only its own knowledge? koltc: grep for BCL names,
   `System.`, `get_`/`set_`/`add_`/`remove_` slot construction, `clr:`/`clrg:` emission. ilemit:
   grep for `kotlin.` names and Kotlin-semantics branching. dll2klib: does it limit itself to
   declaration projection, leaving CLR call binding and physical lowering downstream?
@@ -88,18 +88,18 @@ in parallel, each with the subagent contract below. Four sub-passes each:
   (degrade to `Any?`, ungated reflection dispatch, swallowed transform miss) outranks loud-crash
   at equal frequency. The make-it-loud fix is part of the finding.
 - **Dead code**: a CIR/BIR case is dead only after a **producer check across the upstream layers**
-  (grep kotc + bir2cir emit sites; confirm zero producers). Dead code is a real finding here — it
+  (grep koltc + bir2cir emit sites; confirm zero producers). Dead code is a real finding here — it
   misrepresents the true CIR surface and violates the no-compat rule.
 - **Staleness**: comments/docs vs code. A doc-code contradiction is a finding (which side is wrong
   must be established empirically, not assumed).
 
 ### Phase 3 — Empirical behavioral pass (the ship-quality core)
 
-Compile and RUN minimal `.kt` samples via `./scripts/dotkt.sh --run` (options: `--exe`,
+Compile and RUN minimal `.kt` samples via `./scripts/kolt.sh --run` (options: `--exe`,
 `--no-stdlib`, `--retarget`, `--ref <dll>`). The oracle is **real Kotlin/JVM semantics** — run
-`kotlinc` if available, otherwise cite documented Kotlin semantics — never DotKt's own output.
+`kotlinc` if available, otherwise cite documented Kotlin semantics — never Kolt's own output.
 
-- **Check `docs/dotkt-semantics.md` and `docs/user/` first**: a documented, intentional deviation
+- **Check `docs/kolt-semantics.md` and `docs/user/` first**: a documented, intentional deviation
   is NOT a bug (but a doc that contradicts observed behavior is).
 - **Sweep the known-fragile families first** (where past miscompiles clustered): nullable
   primitives + smart-cast unwrap; boxed primitives through generic `T`/`V` (Map get/getOrPut,
@@ -117,7 +117,7 @@ Compile and RUN minimal `.kt` samples via `./scripts/dotkt.sh --run` (options: `
 For every confirmed Phase-3 bug, name the gate that should have caught it. Audit structurally:
 
 - **The self-scoring trap (COV1 pattern)**: samples validated against fixed strings *captured from
-  DotKt's own output* are self-consistent but Kotlin-wrong-forever. Count how many samples the JVM
+  Kolt's own output* are self-consistent but Kotlin-wrong-forever. Count how many samples the JVM
   oracle (`PURE` list in verify-differential) actually covers vs the total; flag the gap.
 - Features marked ✅ in docs with **zero test cases**; dead/unwired fixtures; XFAIL-comment
   contradictions inside the gate scripts.
@@ -151,7 +151,7 @@ the same idiom) — never "this IL looks bad" without a referent.
 
 ## Team & delegation
 
-Use the project layer agents (`dll2klib`, `kotc`, `bir2cir`, `ilemit`, `stdlib`) for Phase 2, and
+Use the project layer agents (`dll2klib`, `koltc`, `bir2cir`, `ilemit`, `stdlib`) for Phase 2, and
 `general-purpose` agents for the cross-cutting roles (behavioral sweeper, coverage auditor,
 IL-quality) in Phases 3–5. Launch independent agents in parallel. Every subagent prompt (English)
 must include:
@@ -174,16 +174,16 @@ must include:
 - **stdlib `TODO()` is filler, not a backlog.** The `@kotlin.clr.ClrIntrinsic` annotation is the
   discriminator: a bound member keeps a filler `TODO()` body that is never emitted.
   `grep TODO | wc` is a false metric.
-- **Reference-KLIB interop in kotc is LEGIT**: `get_Item`/`set_Item` indexers (gated on
+- **Reference-KLIB interop in koltc is LEGIT**: `get_Item`/`set_Item` indexers (gated on
   `clrInteropName != null`), .NET event `add_`/`remove_` accessors, numeric `toInt`/`toLong` →
-  `conv`, primitive `bin`/`un`/`ceq`. Codex has over-reported all of these as kotc layer
+  `conv`, primitive `bin`/`un`/`ceq`. Codex has over-reported all of these as koltc layer
   violations; they are the .NET-interop surface, not `kotlin.*` leakage.
 - **Genuine primitive IL ops stay compiler-lowered** — that is the architecture, not a violation.
 - **`kotlin.clr.*` compiler-intrinsic surface** (e.g. `ClrRef` → `byref:`) is boundary-adjacent by
   design; grade it Low/contextual, not as a hard violation.
 - **A green gate is weak evidence of correctness** (self-scored fixed strings — see Phase 4); a
   red gate under concurrent builds is weak evidence of breakage (see Phase 0.4).
-- **Documented deviations** in `docs/dotkt-semantics.md` are design, not bugs.
+- **Documented deviations** in `docs/kolt-semantics.md` are design, not bugs.
 - **An open GitHub issue** is known-open, not a new finding.
 
 ## Report format (fixed — write in Japanese)

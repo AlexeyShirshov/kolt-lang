@@ -7,7 +7,7 @@
 //
 // What each section pins:
 //
-//   1. A SAFE CALL WHOSE RESULT SLOT USED TO BE `kotlin.Any`. `b?.susp()` is a `cond` that kotc stamps NO type on
+//   1. A SAFE CALL WHOSE RESULT SLOT USED TO BE `kotlin.Any`. `b?.susp()` is a `cond` that koltc stamps NO type on
 //      (the type lives on the two arms — a `nullableWrap`/`nullableNull` pair for a value type). The suspend
 //      lowering carries a conditional's value in a temporary, and typed that temporary `kotlin.Any` whenever the
 //      stamp was absent — so every value-type safe call across a suspension went through a box and an unbox, and a
@@ -39,9 +39,9 @@ import System.Threading.Tasks.Task
 import System.Threading.Tasks.Task1
 import System.Threading.Tasks.TaskCompletionSource1
 import System.Type
-import dotkt.support.blockOn
-import dotkt.support.SuspendTextSource
-import dotkt.support.SuspendTextAncestor
+import kolt.support.blockOn
+import kolt.support.SuspendTextSource
+import kolt.support.SuspendTextAncestor
 
 // A real suspension on every path — a defect that only shows once the outer call genuinely returns
 // COROUTINE_SUSPENDED is invisible without one.
@@ -113,7 +113,7 @@ suspend fun suspendResultTypeValueThroughSafeCall(h: SuspendResultTypeHolder?): 
 // `fun <T> f(x: T): List<T?>` has its `Nullable(T)` erased to `object` on the DECLARATION side — `object` is the
 // only uniform CLR storage carrying a real null for both a reference and a value instantiation of an
 // unconstrained `T` — so the emitted method returns `List<object>`. The CALL site is emitted with `T` already
-// substituted, so kotc stamps `List<Nullable<Int>>`; NullableTvErasureCallRealign realigns the call's result to
+// substituted, so koltc stamps `List<Nullable<Int>>`; NullableTvErasureCallRealign realigns the call's result to
 // the erased form, and must realign the frontend `sty` stamp with it. The two are UNRELATED invariant reified
 // generics (no cast reconciles them), so a slot declared from the pre-erasure stamp is invalid IL, not a
 // diagnosable drop — and a SUSPENSION is what makes such a slot exist. Both compositions:
@@ -174,7 +174,7 @@ suspend fun suspendResultTypeErasedAwaitedTyped(): Int {
 
 // ---- 6. the suspend `fun interface` SAM shim's result type ----------------------------------------------------
 //
-// The shim kotc lifts for a suspend `fun interface` lambda carries `mods.suspend`; `suspendRet` rides alongside
+// The shim koltc lifts for a suspend `fun interface` lambda carries `mods.suspend`; `suspendRet` rides alongside
 // it, and bir2cir's cold registry reads THAT slot. A shim with the modifier but no slot had its awaited values
 // typed `kotlin.Any` — boxed into the state machine and unboxed out of it. These pin the two shapes whose result
 // type is least likely to survive by accident: a GENERIC interface with a NON-Unit result (so the slot is a type
@@ -194,7 +194,7 @@ suspend fun suspendResultTypeApplyOnInt(v: Int, f: SuspendResultTypeSuspendOnInt
 
 // ---- 7. a `.NET`-bound operand's stamp surviving the `clr*` reshape (#304) -------------------------------------
 //
-// bir2cir's NetInteropBinding takes the plain call/read kotc emits by the .NET owner's IDENTITY and reshapes it
+// bir2cir's NetInteropBinding takes the plain call/read koltc emits by the .NET owner's IDENTITY and reshapes it
 // into the CLR vocabulary — `clrStatic`/`clrGenericStatic` for a call on a referenced owner, `clrPropGet` for a
 // `.NET` FIELD read. The reshape changes the node's SHAPE and not what it produces, so its result-type stamps stay
 // true and must travel with it: `bir-common/NodeType.cs` has no derivation arm for ANY `clr*` kind, which makes
@@ -213,12 +213,12 @@ suspend fun suspendResultTypeApplyOnInt(v: Int, f: SuspendResultTypeSuspendOnInt
 //   `clrGenericStatic`) — the kinds the issue names. Both already carried a `sty` the reshape forwarded, so they
 //   pin the shape rather than reproduce the drop.
 //
-// The owner has to be a GENUINE .NET type. A referenced DotKt assembly is deliberately NOT one: NetInteropBinding
+// The owner has to be a GENUINE .NET type. A referenced Kolt assembly is deliberately NOT one: NetInteropBinding
 // leaves a Kotlin-emitted owner on the Kotlin ABI path (only the enum and Comparable seams are admitted), so a
 // cross-module Kotlin callee stays a plain `callStatic` and never reaches the reshape at all — it would look like
 // coverage while asserting nothing about it.
 //
-// The `ret` half of the carry has no Kotlin witness in either direction (kotc's generic .NET-call emitter writes
+// The `ret` half of the carry has no Kotlin witness in either direction (koltc's generic .NET-call emitter writes
 // only `sty`, and its `field` emitter writes `ret` only for a generic owner), so it is pinned structurally instead:
 // tests/ir/lowering/net-interop-reshape-result-stamp.
 //
@@ -311,7 +311,7 @@ class SuspendResultTypePrecedenceTests {
     @TestAttribute
     fun virtualCharSequenceTaskPreservesTheImportedSlot() {
         val source: SuspendTextSource = SuspendStringSource()
-        val bridge = Type.GetType("dotkt.support.SuspendTextSource, DotKt.Tests.CoroutineSupport")!!.GetMethod("readText")!!
+        val bridge = Type.GetType("kolt.support.SuspendTextSource, Kolt.Tests.CoroutineSupport")!!.GetMethod("readText")!!
         check(bridge.ReturnType.GenericTypeArguments[0].IsInterface)
         val gate = TaskCompletionSource1<Int>()
         val task = bridge.Invoke(source, arrayOf<Any?>(gate.Task)) as Task

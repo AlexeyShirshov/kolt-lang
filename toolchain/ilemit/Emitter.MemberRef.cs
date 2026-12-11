@@ -15,8 +15,8 @@
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Text;
-using DotKt.Cir;
-using DotKt.Bir;
+using Kolt.Cir;
+using Kolt.Bir;
 
 sealed partial class Emitter
 {

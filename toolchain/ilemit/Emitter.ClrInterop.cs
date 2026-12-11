@@ -4,8 +4,8 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 using System.Globalization;
 
 // CLR interop emission: @Clr native calls, property/event access, ctor picking, BCL-intrinsic handlers.

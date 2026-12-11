@@ -1,4 +1,4 @@
-using DotKt.Cir;
+using Kolt.Cir;
 
 internal static class CirCorpusTests
 {

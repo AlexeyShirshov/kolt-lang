@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Rule-3 declaration synthesis is the representation boundary of CLR-bound
 // aliases. Calls and declarations share the same owner/receiver policy below.

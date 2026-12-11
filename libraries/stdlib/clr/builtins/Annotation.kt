@@ -17,10 +17,10 @@ package kotlin
  */
 @kotlin.clr.ClrTypeAlias("System.Object")
 @kotlin.clr.ClrValueRepresentation(
-    "DotKt.Runtime.CompilerServices.AnnotationRuntimeKt.annotationMatches",
-    "DotKt.Runtime.CompilerServices.AnnotationRuntimeKt.annotationClassifier",
-    "DotKt.Runtime.CompilerServices.AnnotationRuntimeKt.annotationComponentMatches",
-    "DotKt.Runtime.CompilerServices.KotlinAnnotationMarker",
+    "Kolt.Runtime.CompilerServices.AnnotationRuntimeKt.annotationMatches",
+    "Kolt.Runtime.CompilerServices.AnnotationRuntimeKt.annotationClassifier",
+    "Kolt.Runtime.CompilerServices.AnnotationRuntimeKt.annotationComponentMatches",
+    "Kolt.Runtime.CompilerServices.KotlinAnnotationMarker",
     "",
 )
 public actual interface Annotation

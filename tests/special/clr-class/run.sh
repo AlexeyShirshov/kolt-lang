@@ -45,7 +45,7 @@ emit_and_run() {
     local dir="$1" compile_dll="$2" implementation_dll="$3" expected="$4"
     dotnet "$ILEMIT_DLL" "$dir" Consumer --compile-refs "$(refset_join "$emission_refs" "$compile_dll")" \
         --runtime-refs "$(refset_join "$STDLIB_RT_DLL" "$implementation_dll")" \
-        --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" "$dir/cir/"*.cir.json
+        --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" "$dir/cir/"*.cir.json
     write_runtimeconfig "$dir" Consumer
     cp "$STDLIB_RT_DLL" "$dir"
     if [[ -n "$implementation_dll" ]]; then cp "$implementation_dll" "$dir"; fi

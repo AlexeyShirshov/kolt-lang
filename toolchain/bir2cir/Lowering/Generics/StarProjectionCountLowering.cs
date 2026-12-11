@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Count on a physical raw collection cast binds to System.Collections.ICollection.Count, not a generic
 // IReadOnlyCollection<object> slot. StarProjectionLowering still produces raw IDictionary for Map; Collection

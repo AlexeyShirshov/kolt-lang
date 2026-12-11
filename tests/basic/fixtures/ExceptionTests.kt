@@ -295,7 +295,7 @@ class ExceptionTests {
         assertEquals(2, excHoistLog.size)        // the left operand ran once per call, in its lexical position
     }
 
-    // The hazard is the BLOCK, not kotc's spelling of it. Several lowerings materialise an operand into a MINTED
+    // The hazard is the BLOCK, not koltc's spelling of it. Several lowerings materialise an operand into a MINTED
     // `valueBlock` whose `var` initializer is then the try-valued expression — a range-membership test's bounds
     // here — so the `try` is no longer a direct statement of the block. It still enters a protected region with the
     // enclosing operands on the stack, and the hoist used to look only at the block's top level: an

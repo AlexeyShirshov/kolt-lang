@@ -1,12 +1,12 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Toolchain;
+using Kolt.Toolchain;
 
 static partial class ForeignStarProjectionBinding
 {
@@ -156,7 +156,7 @@ static partial class ForeignStarProjectionBinding
 
     static void CheckScopedProjectedOverloads(Action<bool, string> need)
     {
-        var dir = Directory.CreateTempSubdirectory("dotkt-projected-helper-scope-");
+        var dir = Directory.CreateTempSubdirectory("kolt-projected-helper-scope-");
         try
         {
             var core = typeof(object).Assembly;

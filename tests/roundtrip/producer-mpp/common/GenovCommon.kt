@@ -3,12 +3,12 @@
 // `*CommonKt` shape), with a real body. The reduced kotlinx-atomicfu `atomicArrayOfNulls<T>(size): AtomicArray<T?>`
 // shape: a sole-generic factory living in the COMMON fragment.
 //
-// kotc emits the cross-module generic call as `callStatic ownerType=kotlinx.genovc.GenovCommonKt typeArgs=[…]
+// koltc emits the cross-module generic call as `callStatic ownerType=kotlinx.genovc.GenovCommonKt typeArgs=[…]
 // shapeTypes=[…]` with NO concrete `sig`. bir2cir must promote `shapeTypes`->`sig` so ilemit binds the overload by
 // sig then MakeGenericMethod. The residual: bir2cir's owner-attribution recovers an EMPTY receiver-key from a sig-less
 // generic call, so when the bare fun name is present under MORE THAN ONE file-class owner in the ref index (here
 // `arrOfNulls` also exists in the sibling package's `GenovAltKt`, clr/GenovAlt.kt), the ref index can NOT disambiguate
-// the owner -> the promotion was skipped -> ilemit reported "static method not found". bir2cir now adopts kotc's
+// the owner -> the promotion was skipped -> ilemit reported "static method not found". bir2cir now adopts koltc's
 // reference-KLIB-projected `ownerType` as the owner and promotes even when the ref index can't attribute it.
 package kotlinx.genovc
 

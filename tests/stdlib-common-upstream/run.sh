@@ -5,7 +5,7 @@ ROOT="$(cd -- "$(dirname -- "$0")/../.." && pwd -P)"
 COMMON="$ROOT/libraries/stdlib/common"
 EXPECTED_VERSION="2.4.21"
 MANIFEST="$ROOT/tests/stdlib-common-upstream/upstream-v${EXPECTED_VERSION}.sha256"
-CONFIGURED_VERSION="$(sed -n 's:.*<DotKtKotlinVersion>\([^<]*\)</DotKtKotlinVersion>.*:\1:p' "$ROOT/packaging/DotKt.Versions.props")"
+CONFIGURED_VERSION="$(sed -n 's:.*<KoltKotlinVersion>\([^<]*\)</KoltKotlinVersion>.*:\1:p' "$ROOT/packaging/Kolt.Versions.props")"
 
 [[ "$CONFIGURED_VERSION" == "$EXPECTED_VERSION" ]] || {
 	echo "stdlib-common-upstream: Kotlin version is $CONFIGURED_VERSION, but the checked snapshot is $EXPECTED_VERSION"

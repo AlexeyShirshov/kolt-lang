@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClosureSynthesis
 {
@@ -108,7 +108,7 @@ static partial class ClosureSynthesis
         var nominalFile = new BirFileDeclaration { Fields = new[] { nominalField }, Types = Array.Empty<IBirTypeDeclaration>() };
         Apply(nominalFile, refs, (_, _) => throw new InvalidOperationException("CLR delegate SAM reached the ordinary SAM callback"));
         if (nominalField.Init.Value is not BirSamConversion { E.Value: BirNewClosure normalized }
-            || normalized.SynthClass.IsPresent || normalized.DotktDelegateSlot.Value != action
+            || normalized.SynthClass.IsPresent || normalized.KoltDelegateSlot.Value != action
             || nominalFile.Types.Value is not [BirClassDefinition { Name.Value: "TypedFile.Nominal" }])
             throw new InvalidOperationException("Typed full closure synthesis lost nominal CLR delegate normalization");
         Console.WriteLine("[typed file closures] self-test OK (actual source records, append order/dedup, explicit SAM frame/callback and nominal delegate)");

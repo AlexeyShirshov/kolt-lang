@@ -9,8 +9,8 @@
 // extensions upstream; declaring them as ordinary fields produces the identical
 // wire representation and Kotlin's registered extension parser sees them.
 syntax = "proto2";
-package dotkt.klib;
-option csharp_namespace = "DotKt.Klib.Metadata";
+package kolt.klib;
+option csharp_namespace = "Kolt.Klib.Metadata";
 
 message Header {
   required string module_name = 1;
@@ -195,7 +195,7 @@ message PackageFragment {
   optional bool is_empty = 172;
   optional string fq_name = 173;
   repeated int32 class_name = 174 [packed = true];
-  // DotKt projection extensions. Authority belongs to a qualified-name
+  // Kolt projection extensions. Authority belongs to a qualified-name
   // occurrence, not to the logical class spelling. The packed vector contains
   // (qualified_name_index, assembly_string_index) pairs.
   repeated int32 classifier_authority = 190 [packed = true];

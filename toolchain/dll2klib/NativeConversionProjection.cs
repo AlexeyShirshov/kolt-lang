@@ -1,9 +1,9 @@
 using System.Reflection;
 using System.Reflection.Metadata;
 using System.Text;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
-using KType = DotKt.Klib.Metadata.Type;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
+using KType = Kolt.Klib.Metadata.Type;
 
 internal sealed partial class AssemblyScanner
 {

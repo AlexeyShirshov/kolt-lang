@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // A singleton-class enum has the same Kotlin comparison contract as a native CLR enum. Give it a real
 // compiler-owned comparison face so dispatch works without an impossible System.Enum bound or taking over a
@@ -11,8 +11,8 @@ using DotKt.Cir;
 // The ordinal field comes only from the producer's explicit enum map, never from a physical-name convention.
 static class RichEnumComparisonSynthesis
 {
-    internal const string Face = "DotKt.Runtime.CompilerServices.KotlinEnumComparison";
-    const string RuntimeBase = "DotKt.Runtime.CompilerServices.KotlinEnumComparable";
+    internal const string Face = "Kolt.Runtime.CompilerServices.KotlinEnumComparison";
+    const string RuntimeBase = "Kolt.Runtime.CompilerServices.KotlinEnumComparable";
     internal static BirFileDeclaration Apply(BirFileDeclaration root,
         Func<ReferenceMetadataIndex.RuntimeInstanceSlot> selectComparison, ReferenceMetadataIndex references)
     {

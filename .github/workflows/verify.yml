@@ -32,7 +32,7 @@ permissions:
 env:
   # Match the produced stdlib configuration used by packaging and all verify
   # goals, so consumers reuse the same-SHA prerequisite artifacts.
-  DOTKT_BUILD_CONFIGURATION: Release
+  KOLT_BUILD_CONFIGURATION: Release
 
 on:
   push:
@@ -68,7 +68,7 @@ jobs:
           key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
 
       # Build once rather than making every shard spend 4-6 minutes reproducing identical outputs.
-      # Include Gradle's task state and the complete kotc build outputs: pack-nuget.sh and the MSBuild
+      # Include Gradle's task state and the complete koltc build outputs: pack-nuget.sh and the MSBuild
       # gate deliberately invoke installDist again, and that invocation must remain UP-TO-DATE rather
       # than rebuilding a timestamp-bearing jar and invalidating the stdlib content fingerprints.
       # The archive preserves executable bits; extraction in consumers refreshes output mtimes because
@@ -97,7 +97,7 @@ jobs:
         run: >-
           tar -czf build/ci-prerequisites.tar.gz
           .gradle
-          toolchain/kotc/build
+          toolchain/koltc/build
           build/ilemit-bin
           build/bir2cir-bin
           build/dll2klib-bin
@@ -185,8 +185,8 @@ jobs:
 
       - name: make ${{ matrix.target }}
         env:
-          DOTKT_VERIFY_PREBUILT_FEED: '1'
-          DOTKT_VERIFY_PREBUILT_TOOLS: '1'
+          KOLT_VERIFY_PREBUILT_FEED: '1'
+          KOLT_VERIFY_PREBUILT_TOOLS: '1'
         run: make ${{ matrix.target }}
 
   verify_nunit:
@@ -221,9 +221,9 @@ jobs:
           path: build/nuget-feed
       - name: Build and run NUnit cohort shard
         env:
-          DOTKT_NUNIT_SHARD: ${{ matrix.shard }}
-          DOTKT_VERIFY_PREBUILT_FEED: '1'
-          DOTKT_VERIFY_PREBUILT_TOOLS: '1'
+          KOLT_NUNIT_SHARD: ${{ matrix.shard }}
+          KOLT_VERIFY_PREBUILT_FEED: '1'
+          KOLT_VERIFY_PREBUILT_TOOLS: '1'
         run: make verify-nunit
       - run: python3 tests/ir/ci_corpus.py stage build/ci-corpus-output
       - uses: actions/upload-artifact@v4
@@ -267,7 +267,7 @@ jobs:
       - name: Audit ILVerify once across the complete test and stdlib output
         run: |
           mapfile -t assemblies < build/nunit-ilverify.list
-          bash tests/run-ilverify.sh --audit-baseline build/clr-stdlib-rt/dll/DotKt.Stdlib.dll "${assemblies[@]}"
+          bash tests/run-ilverify.sh --audit-baseline build/clr-stdlib-rt/dll/Kolt.Stdlib.dll "${assemblies[@]}"
       - run: make verify-schema verify-sanity
 
   # Keep the historical `verify` required-check name while exposing each shard's own failure.
@@ -325,5 +325,5 @@ jobs:
       # Keep isolated local-feed restore and every packaged scenario; only package production is shared.
       - name: make verify-packaged-sdk (packaged nupkg resolution)
         env:
-          DOTKT_VERIFY_PREBUILT_FEED: '1'
+          KOLT_VERIFY_PREBUILT_FEED: '1'
         run: make verify-packaged-sdk

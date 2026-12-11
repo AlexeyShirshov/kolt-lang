@@ -1,12 +1,12 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class FunctionValueRepresentation
 {
-    internal const string FunctionRuntime = "DotKt.Runtime.CompilerServices.NominalFunctionKt";
-    const string FunctionSource = "DotKt.Runtime.CompilerServices.KotlinFunctionSource";
-    const string CreateView = "dotktCreateFunctionView";
+    internal const string FunctionRuntime = "Kolt.Runtime.CompilerServices.NominalFunctionKt";
+    const string FunctionSource = "Kolt.Runtime.CompilerServices.KotlinFunctionSource";
+    const string CreateView = "koltCreateFunctionView";
     static readonly TypeNode Int = new TypeNode.Fqn("kotlin.Int");
 
     internal static BirCallStatic RuntimeViewCall(IBirExpression boxed, int? arity, bool bindExternal)
@@ -63,14 +63,14 @@ static partial class FunctionValueRepresentation
             var methods = owner.Methods.OrEmpty().ToList();
             var branches = new List<IBirStatement>();
             var delegateType = new TypeNode.Nullable(references.CompilerRuntimeDeclaration(
-                "DotKt.Runtime.CompilerServices.FunctionDelegate"));
+                "Kolt.Runtime.CompilerServices.FunctionDelegate"));
             foreach (var (edge, target, member, declared, ret, id) in functions)
             {
                 var physical = (TypeNode.Fn)RepresentType(edge, references.IsByRefLikeFqn);
                 var slots = physical.DelegateParams.ToArray();
                 if (slots.Length != declared.Length)
                     throw new InvalidOperationException("Function supertype and invoke parameter counts disagree on " + self.Name);
-                var name = "dotkt$functionView$" + slots.Length;
+                var name = "kolt$functionView$" + slots.Length;
                 var args = slots.Select((s, i) => (IBirExpression)new BirCast { Type = declared[i],
                     E = new BirLocal { Name = "p" + i, Sty = s } }).ToArray();
                 var invoke = new BirCallInstance { OwnerType = target, Method = member, Recv = new BirThis(),
@@ -96,7 +96,7 @@ static partial class FunctionValueRepresentation
             branches.Add(new BirReturn { Value = new BirConstant { Type = delegateType, Value = new BirLiteral.NullLiteral() } });
             var slot = references.CompilerRuntimeInstanceSlot(FunctionSource, CreateView, parameters: 1);
             var contract = slot.Owner;
-            methods.Add(new BirFunctionDeclaration { Name = "dotkt$createFunctionView", Generated = true, Static = false, Virtual = true,
+            methods.Add(new BirFunctionDeclaration { Name = "kolt$createFunctionView", Generated = true, Static = false, Virtual = true,
                 Vis = "private", ClrInterfaceSlotBridge = true,
                 ClrInterfaceImpls = new[] { slot.Bind(new BirMethodImpl { Member = CreateView, Arity = 0,
                     Params = new[] { Int }, Ret = delegateType }) },

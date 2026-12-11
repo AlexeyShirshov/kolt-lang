@@ -4,16 +4,16 @@ import json
 
 def outputs(root, definitions):
     shapes = [shape for shape in definitions.values() if isinstance(shape, dict)
-              and shape.get("x-dotkt-model", {}).get("domain") == "birFloatingLiteral"]
+              and shape.get("x-kolt-model", {}).get("domain") == "birFloatingLiteral"]
     cs = ["// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
-          "#nullable enable", "using System;", "using System.Text.Json.Nodes;", "namespace DotKt.Bir;", ""]
-    kt = ["// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.", "package kotc.bir", ""]
+          "#nullable enable", "using System;", "using System.Text.Json.Nodes;", "namespace Kolt.Bir;", ""]
+    kt = ["// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.", "package koltc.bir", ""]
     for shape in shapes:
         if set(shape["properties"]) != {"encoding", "bits"} or set(shape["required"]) != {"encoding", "bits"}:
             raise ValueError("Floating literal models must account for every schema field")
-        name = shape["x-dotkt-model"]["name"]
+        name = shape["x-kolt-model"]["name"]
         tag = json.dumps(shape["properties"]["encoding"]["const"])
-        width = shape["properties"]["bits"]["x-dotkt-csharp-type"]
+        width = shape["properties"]["bits"]["x-kolt-csharp-type"]
         if width not in {"int", "long"}:
             raise ValueError("Unsupported logical floating literal width")
         cs.extend([f"public sealed record {name}({width} Bits) : BirLiteral", "{",
@@ -27,13 +27,13 @@ def outputs(root, definitions):
                "        if (value.Count != 2 || value[\"bits\"] is not JsonValue bits) throw new FormatException();",
                "        return value[\"encoding\"]?.GetValue<string>() switch", "        {"])
     for shape in shapes:
-        name = shape["x-dotkt-model"]["name"]
+        name = shape["x-kolt-model"]["name"]
         tag = json.dumps(shape["properties"]["encoding"]["const"])
-        width = shape["properties"]["bits"]["x-dotkt-csharp-type"]
+        width = shape["properties"]["bits"]["x-kolt-csharp-type"]
         cs.append(f"            {tag} => new {name}(bits.GetValue<{width}>()),")
     cs.extend(["            _ => throw new FormatException(),", "        };", "    }", "}", ""])
     mp = ["// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
-          "#nullable enable", "using MessagePack;", "namespace DotKt.Bir;", "",
+          "#nullable enable", "using MessagePack;", "namespace Kolt.Bir;", "",
           "public static class BirLiteralMessagePack", "{",
           "    public static BirLiteral Read(ref MessagePackReader reader) => reader.NextMessagePackType switch", "    {",
           "        MessagePackType.Nil => ReadNull(ref reader),",
@@ -57,9 +57,9 @@ def outputs(root, definitions):
           "                default: throw new FormatException();", "            }",
           "        if (!hasBits) throw new FormatException();", "        reader.Depth--;", "        return encoding switch", "        {"]
     for shape in shapes:
-        name = shape["x-dotkt-model"]["name"]
+        name = shape["x-kolt-model"]["name"]
         tag = json.dumps(shape["properties"]["encoding"]["const"])
-        width = shape["properties"]["bits"]["x-dotkt-csharp-type"]
+        width = shape["properties"]["bits"]["x-kolt-csharp-type"]
         mp += [f"            {tag} => new {name}({'checked((int)bits)' if width == 'int' else 'bits'}),"]
     mp += ["            _ => throw new FormatException(),", "        };", "    }", "",
            "    public static void Write(ref MessagePackWriter writer, BirLiteral value, int depth = 0)", "    {",
@@ -71,7 +71,7 @@ def outputs(root, definitions):
            "            case BirLiteral.RealLiteral scalar: writer.Write(scalar.Value); break;",
            "            case BirLiteral.TextLiteral scalar: IrMessagePack.WriteString(ref writer, scalar.Value); break;"]
     for shape in shapes:
-        name = shape["x-dotkt-model"]["name"]
+        name = shape["x-kolt-model"]["name"]
         tag = json.dumps(shape["properties"]["encoding"]["const"])
         mp += [f"            case {name} scalar:",
                "                if (depth >= BirJson.MaxDepth) throw new FormatException();",
@@ -80,4 +80,4 @@ def outputs(root, definitions):
     mp += ["            default: throw new FormatException();", "        }", "    }", "}", ""]
     return {root / "toolchain/bir-common/BirFloatingLiteral.Generated.cs": "\n".join(cs),
             root / "toolchain/bir-common/BirLiteral.MessagePack.Generated.cs": "\n".join(mp),
-            root / "toolchain/kotc/src/main/kotlin/kotc/bir/FloatingLiterals.Generated.kt": "\n".join(kt)}
+            root / "toolchain/koltc/src/main/kotlin/koltc/bir/FloatingLiterals.Generated.kt": "\n".join(kt)}

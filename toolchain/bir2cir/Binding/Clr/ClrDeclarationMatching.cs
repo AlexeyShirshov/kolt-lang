@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Toolchain;
 
 // Declaration matching consumes explicit reference/local-type facts, never a mutable source graph.
 static class ClrDeclarationMatching
@@ -86,7 +86,7 @@ static class ClrDeclarationMatching
     static MethodInfo ResolveNativeKey(ReferenceMetadataIndex refs, Type owner, int? applicationArity,
         bool instance, string key, bool declaredOnly = false)
     {
-        var name = DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyName(key);
+        var name = Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyName(key);
         if (owner == null) throw new InvalidOperationException($"bir2cir: selected native method '{name}' has no resolved declaring owner");
         var flags = BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.NonPublic |
             (instance ? BindingFlags.Instance : BindingFlags.Static);
@@ -235,12 +235,12 @@ static class ClrDeclarationMatching
         return acc;
     }
 
-    // Applicability of a DECLARED arg TypeNode `a` (from kotc's FIR-resolved `sig`) to a candidate OPEN-def param `p`.
+    // Applicability of a DECLARED arg TypeNode `a` (from koltc's FIR-resolved `sig`) to a candidate OPEN-def param `p`.
     // `p` is ALIAS-RESOLVED first (a ref.dll member param typed through a stdlib @ClrTypeAlias is compared/emitted as
     // its BCL twin, matching the lowered arg).
     //   CONCRETE param -> the C#-binder LEAF rule: resolve the arg to an MLC Type, exact-identity or IsAssignableFrom
     //     (so `sbyte[]` binds `Sort(System.Array)`); an UNRESOLVABLE arg (a local/synthetic ref such as
-    //     `dotkt$CharSequence`, or a function-type) binds only `object` (+ an arity-matching delegate param for a function
+    //     `kolt$CharSequence`, or a function-type) binds only `object` (+ an arity-matching delegate param for a function
     //     arg) — the deterministic form of ilemit's former object-steering, never a first-pick.
     //   OPEN param (a type-var, or a constructed generic mentioning one) -> STRUCTURAL match under positional-tv
     //     equality: a class-var param at position i is satisfied by the DECLARED `tv(type,i)` (a method call carries the
@@ -313,7 +313,7 @@ static class ClrDeclarationMatching
                 return MatchKind.No;
             }
             // Some compiler-owned physical types are intentionally not general-purpose ref-resolver inputs
-            // (`dotkt$CharSequence` is the canonical example), but they can still occur verbatim in a referenced
+            // (`kolt$CharSequence` is the canonical example), but they can still occur verbatim in a referenced
             // declaration signature.  Their unresolved TypeNode is exact when its canonical metadata identity is
             // exactly the reflected parameter identity; this is identity comparison, not assignability inference.
             if (a is TypeNode.Fqn unresolved
@@ -471,7 +471,7 @@ static class ClrDeclarationMatching
     static bool SemanticReferenceTwin(Type definition) =>
         definition.Assembly.GetName().Name is { } assembly
         && ManagedReferenceCatalog.PhysicalAssemblyName(assembly) != assembly
-        && ReferenceMetadataReader.IsDotKtEmittedAssembly(definition.Assembly)
+        && ReferenceMetadataReader.IsKoltEmittedAssembly(definition.Assembly)
         && ReferenceMetadataReader.OwnsKotlinAbi(definition);
 
     /// <summary>
@@ -557,7 +557,7 @@ static class ClrDeclarationMatching
     }
 
     internal static Type NullableDef(ReferenceMetadataIndex references) => RefDef(references, "System.Nullable", 1);
-    // This is an internal ABI-resolution probe, not a NetInterop ownership decision. Use ResolveRefType so DotKt
+    // This is an internal ABI-resolution probe, not a NetInterop ownership decision. Use ResolveRefType so Kolt
     // declaration ownership filters cannot hide the CLR root array type while matching `T[]` to Array.Copy(Array,...).
     internal static Type SystemArrayMlc(ReferenceMetadataIndex references) => references.ResolveRefType("System.Array");
 
@@ -654,7 +654,7 @@ static class ClrDeclarationMatching
         var definition = SafeDef(type);
         var family = DelegateFamily(definition);
         if (family == null) return null;
-        var wide = family is "DotKt.Runtime.CompilerServices.KAction" or "DotKt.Runtime.CompilerServices.KFunc";
+        var wide = family is "Kolt.Runtime.CompilerServices.KAction" or "Kolt.Runtime.CompilerServices.KFunc";
         return references.CanonicalDelegateDefinition(definition.FullName, wide) == definition ? family : null;
     }
 
@@ -665,10 +665,10 @@ static class ClrDeclarationMatching
             if (def.Name == "Action" || def.Name.StartsWith("Action`", StringComparison.Ordinal)) return "System.Action";
             if (def.Name.StartsWith("Func`", StringComparison.Ordinal)) return "System.Func";
         }
-        if (def.Namespace == "DotKt.Runtime.CompilerServices")
+        if (def.Namespace == "Kolt.Runtime.CompilerServices")
         {
-            if (def.Name.StartsWith("KAction`", StringComparison.Ordinal)) return "DotKt.Runtime.CompilerServices.KAction";
-            if (def.Name.StartsWith("KFunc`", StringComparison.Ordinal)) return "DotKt.Runtime.CompilerServices.KFunc";
+            if (def.Name.StartsWith("KAction`", StringComparison.Ordinal)) return "Kolt.Runtime.CompilerServices.KAction";
+            if (def.Name.StartsWith("KFunc`", StringComparison.Ordinal)) return "Kolt.Runtime.CompilerServices.KFunc";
         }
         return null;
     }

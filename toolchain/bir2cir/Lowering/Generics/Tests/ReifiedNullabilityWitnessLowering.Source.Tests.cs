@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ReifiedNullabilityWitnessLowering
 {
@@ -246,7 +246,7 @@ static partial class ReifiedNullabilityWitnessLowering
             Helper("reflectedWitnessType", Kotlin("Any"), Kotlin("Boolean")),
             Helper("reflectedType", Kotlin("String"), new TypeNode.Nullable(Kotlin("reflect.KClassifier")),
                 Kotlin("Boolean"), new TypeNode.Array(Kotlin("reflect.KTypeProjection"))));
-        helperFile.FileClass = "DotKt.Runtime.CompilerServices.ReflectedTypeRuntimeKt";
+        helperFile.FileClass = "Kolt.Runtime.CompilerServices.ReflectedTypeRuntimeKt";
         Apply(concreteFiles, NullableWitnessDemand.Collect(concreteFiles, null), refs, null, null,
             new SourceHelperBinder([helperFile], null));
         var reflectiveClosure = (BirNewClosure)((BirReturn)concreteUse.Body.Value[0]).Value.Value;
@@ -329,8 +329,8 @@ static partial class ReifiedNullabilityWitnessLowering
             && lambda.CapValues.Value.Length == 2 && lambda.CapValues.Value[0] == null
             && lambda.Captures.Value[1].Name.Value == Prefix + "0$", "dense suspend positional capture padding and identity");
         SourceCheck(caller.NullableWitnessIndices.Value.SequenceEqual(new[] { 1 })
-            && ((BirFieldGet)test.KotlinTypeWitness.Value).Recv.Value is BirLocal { Name.Value: "dotkt$nullableWitness$0$" }
-            && lambda.CapValues.Value[1] is BirLocal { Name.Value: "dotkt$nullableWitness$1" }, "dense suspend source/type and caller/method index spaces");
+            && ((BirFieldGet)test.KotlinTypeWitness.Value).Recv.Value is BirLocal { Name.Value: "kolt$nullableWitness$0$" }
+            && lambda.CapValues.Value[1] is BirLocal { Name.Value: "kolt$nullableWitness$1" }, "dense suspend source/type and caller/method index spaces");
 
         var sourceTest = SourceTest(new TypeNode.Tv("method", 4));
         var sourceLambda = new BirNewSuspendLambda {
@@ -341,7 +341,7 @@ static partial class ReifiedNullabilityWitnessLowering
         var sourceCaller = SourceMethod("sourceCaller", "witness:source-suspend", new[] { SourceParameter("T") }, SourceReturn(sourceLambda));
         SourceRun(SourceFile(sourceCaller), refs);
         SourceCheck(sourceCaller.NullableWitnessIndices.Value.SequenceEqual(new[] { 0 }) && sourceLambda.Captures.Value.Length == 1
-            && ((BirFieldGet)sourceTest.KotlinTypeWitness.Value).Recv.Value is BirLocal { Name.Value: "dotkt$nullableWitness$0" },
+            && ((BirFieldGet)sourceTest.KotlinTypeWitness.Value).Recv.Value is BirLocal { Name.Value: "kolt$nullableWitness$0" },
             "non-dense suspend uses saved declaration correspondence, not construction index as source identity");
     }
 

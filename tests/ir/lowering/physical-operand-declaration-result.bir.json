@@ -26,18 +26,18 @@
             "rhs": {
               "k": "valueBlock",
               "stmts": [
-                { "k": "var", "name": "dotkt_tryval0", "type": { "t": "fqn", "name": "kotlin.Int" } },
+                { "k": "var", "name": "kolt_tryval0", "type": { "t": "fqn", "name": "kotlin.Int" } },
                 {
                   "k": "try",
                   "body": [
-                    { "k": "setLocal", "name": "dotkt_tryval0",
+                    { "k": "setLocal", "name": "kolt_tryval0",
                       "value": { "k": "const", "type": { "t": "fqn", "name": "kotlin.Int" }, "value": 2 } }
                   ],
                   "catches": [],
                   "finally": []
                 }
               ],
-              "result": { "k": "local", "name": "dotkt_tryval0", "sty": { "t": "fqn", "name": "kotlin.Int" } }
+              "result": { "k": "local", "name": "kolt_tryval0", "sty": { "t": "fqn", "name": "kotlin.Int" } }
             }
           }
         }

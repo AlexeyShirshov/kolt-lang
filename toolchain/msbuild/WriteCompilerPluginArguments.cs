@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.Build.Framework;
 
-namespace DotKt.Build;
+namespace Kolt.Build;
 
 public sealed class WriteCompilerPluginArguments : Microsoft.Build.Utilities.Task
 {

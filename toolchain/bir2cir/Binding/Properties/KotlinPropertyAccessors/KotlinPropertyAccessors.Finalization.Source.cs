@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class KotlinPropertyAccessors
 {
@@ -117,7 +117,7 @@ static partial class KotlinPropertyAccessors
             if (colliding.Length < 2) continue;
             var allocation = colliding.Select(property => (Property: property,
                 HasDeclarationId: HasPropertyDeclarationIdentity(property), ExplicitName: ExplicitPropertyName(property),
-                IsBridge: property.Association.StartsWith("dotkt$bridge$property$", StringComparison.Ordinal))).ToArray();
+                IsBridge: property.Association.StartsWith("kolt$bridge$property$", StringComparison.Ordinal))).ToArray();
             var unidentified = allocation.Where(candidate => !candidate.HasDeclarationId && !candidate.IsBridge).ToArray();
             if (unidentified.Length > 1)
                 throw new InvalidOperationException($"Kotlin properties named '{group.Key.Name}' with physical signature '{group.Key.Signature}' "

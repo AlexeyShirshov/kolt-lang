@@ -68,7 +68,7 @@ class MathTests {
         assertEquals(Int.MAX_VALUE, abs(Int.MAX_VALUE))    // 2147483647
     }
 
-    // il-coerce: coerceAtMost/coerceAtLeast/coerceIn run the pure-Kotlin stdlib bodies (NO kotc System.Math lowering).
+    // il-coerce: coerceAtMost/coerceAtLeast/coerceIn run the pure-Kotlin stdlib bodies (NO koltc System.Math lowering).
     @TestAttribute
     fun clamp() {
         assertEquals(7, 10.coerceAtMost(7))    // 7

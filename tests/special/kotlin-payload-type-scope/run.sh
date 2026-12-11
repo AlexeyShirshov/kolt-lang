@@ -5,7 +5,7 @@ ROOT="$(cd "$HERE/../../.." && pwd)"
 OUT="$ROOT/build/tests-kotlin-payload-type-scope"
 
 for codec in json msgpack; do
-    build=(-c Release -v:q "-p:DotKtBirFormat=$codec" "-p:DotKtCirFormat=$codec")
+    build=(-c Release -v:q "-p:KoltBirFormat=$codec" "-p:KoltCirFormat=$codec")
     producer="$OUT/$codec/producer"
     consumer="$OUT/$codec/consumer"
     dotnet build "$HERE/producer/PayloadProducer.ktproj" "${build[@]}" -o "$producer" \

@@ -1,10 +1,10 @@
 using System;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // VALUE-TYPE PLATFORM SLOT ACCESS COERCION (#11/#501): a reference-KLIB-projected property/field
 // may expose either a bare CLR value slot or a structural Nullable<V> slot. Kotlin platform flexibility and smart
-// casts can feed the opposite representation into it. kotc is .NET-agnostic and emits the source representation; the
-// slot vs source mismatch is a Kotlin<->CLR relation fact, so the coercion belongs HERE, not in kotc/ilemit:
+// casts can feed the opposite representation into it. koltc is .NET-agnostic and emits the source representation; the
+// slot vs source mismatch is a Kotlin<->CLR relation fact, so the coercion belongs HERE, not in koltc/ilemit:
 //   - a `Nullable<V>` source (a genuine Kotlin `Int?`) into a bare value slot -> unwrap it via the existing
 //     `nullableValue` node (ilemit emits `Nullable<V>.get_Value()` — which throws InvalidOperationException at runtime
 //     if the source is dynamically `null`, the faithful "no value to store" outcome for a null-less value slot).

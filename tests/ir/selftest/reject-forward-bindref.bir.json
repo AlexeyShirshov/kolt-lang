@@ -12,16 +12,16 @@
             "type": { "t": "fqn", "name": "kotlin.Int" },
             "bindings": [
               {
-                "id": "dotkt$b0",
+                "id": "kolt$b0",
                 "phase": "arg",
                 "kind": "value",
                 "stable": false,
                 "type": { "t": "fqn", "name": "kotlin.Int" },
                 "role": "argument 'a' of 'f'",
-                "expr": { "k": "bindRef", "id": "dotkt$b1", "sty": { "t": "fqn", "name": "kotlin.Int" } }
+                "expr": { "k": "bindRef", "id": "kolt$b1", "sty": { "t": "fqn", "name": "kotlin.Int" } }
               },
               {
-                "id": "dotkt$b1",
+                "id": "kolt$b1",
                 "phase": "arg",
                 "kind": "value",
                 "stable": false,
@@ -39,8 +39,8 @@
                 { "t": "fqn", "name": "kotlin.Int" }
               ],
               "args": [
-                { "k": "bindRef", "id": "dotkt$b0", "sty": { "t": "fqn", "name": "kotlin.Int" } },
-                { "k": "bindRef", "id": "dotkt$b1", "sty": { "t": "fqn", "name": "kotlin.Int" } }
+                { "k": "bindRef", "id": "kolt$b0", "sty": { "t": "fqn", "name": "kotlin.Int" } },
+                { "k": "bindRef", "id": "kolt$b1", "sty": { "t": "fqn", "name": "kotlin.Int" } }
               ]
             }
           }

@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // .NET EVENT IMPLEMENT/RAISE binding (§4.2/§4.3 of design-clr-event-model.md) — the Kotlin↔CLR relation for a Kotlin
 // class that IMPLEMENTS a CLR interface event (`class ViewModelBase : INotifyPropertyChanged { override val
 // PropertyChanged by clrEvent() }`) or DECLARES a new one (`val clicked: ClrEvent<D> by clrEvent()`). Sibling of the
 // CONSUME pass ClrEventSubscriptionBinding.
 //
-// kotc emits a per-event `clrEventBacking{name, handlerType}` directive (the handler as a
+// koltc emits a per-event `clrEventBacking{name, handlerType}` directive (the handler as a
 // Kotlin function or nominal handler type) in the type's `clrEvents` array, plus three synthesized accessor methods add_/remove_/raise_<E>
 // whose bodies are tagged `clrEventAccessor{kind,eventDeclarationId}`. Imported override edges carry the event's selected
 // add/remove MethodDefs and its declaring application. This pass reads their exact EventDef and

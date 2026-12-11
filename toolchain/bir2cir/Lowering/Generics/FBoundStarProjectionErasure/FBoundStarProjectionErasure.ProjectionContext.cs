@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using DeclarationBinding = CurrentDeclarationBindings.DeclarationBinding;
 
 static partial class FBoundStarProjectionErasure
@@ -473,7 +473,7 @@ static partial class FBoundStarProjectionErasure
             foreach (var (parent, isInterface) in parents)
             {
                 if (parent?.Args == null || isInterface && (parent.DeclarationAssembly == null
-                    ? Preparation.SourceSupertypes.ContainsKey(parent.Name) || References.HasDotKtOwner(parent.Name)
+                    ? Preparation.SourceSupertypes.ContainsKey(parent.Name) || References.HasKoltOwner(parent.Name)
                     : !References.UsesNativeInterfaceSlots(parent))) continue;
                 if (isInterface)
                 {
@@ -801,7 +801,7 @@ static partial class FBoundStarProjectionErasure
                 return local.Kind is "class" or "interface" && local.SourceGeneric && Values.OwnsValueSlots(application.Name)
                     && (!local.NamedLocal || TryExistentialCarrier(application, out _));
             if (IsCapturedInner(application)) return true;
-            if (!References.HasDotKtOwner(application.Name) || !Values.OwnsValueSlots(application.Name)) return false;
+            if (!References.HasKoltOwner(application.Name) || !Values.OwnsValueSlots(application.Name)) return false;
             var physicalOwner = References.TryExactPhysicalTypeName(application.Name, application.Args.Length, out var exact)
                 && exact != null ? exact : application.Name;
             return CanUseCarrier(References.ResolveRefType(physicalOwner,

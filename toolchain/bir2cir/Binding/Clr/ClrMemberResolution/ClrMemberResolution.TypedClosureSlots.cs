@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 static partial class ClrMemberResolution
 {
@@ -8,11 +8,11 @@ static partial class ClrMemberResolution
         bool sourceProjection = false)
     {
         var previous = construction switch {
-            BirNewDelegate value => value.DotktDelegateSlot,
-            BirNewClosure value => value.DotktDelegateSlot,
-            BirNewBoundDelegate value => value.DotktDelegateSlot,
-            BirBoundClrDelegate value => value.DotktDelegateSlot,
-            BirClrStaticDelegate value => value.DotktDelegateSlot,
+            BirNewDelegate value => value.KoltDelegateSlot,
+            BirNewClosure value => value.KoltDelegateSlot,
+            BirNewBoundDelegate value => value.KoltDelegateSlot,
+            BirBoundClrDelegate value => value.KoltDelegateSlot,
+            BirClrStaticDelegate value => value.KoltDelegateSlot,
             _ => default,
         };
         if (construction is not (BirNewDelegate or BirNewClosure or BirNewBoundDelegate
@@ -30,11 +30,11 @@ static partial class ClrMemberResolution
         construction.SourceClrBoundary = sourceSlot is TypeNode.Fqn;
         switch (construction)
         {
-            case BirNewDelegate value: value.DotktDelegateSlot = slot; break;
-            case BirNewClosure value: value.DotktDelegateSlot = slot; break;
-            case BirNewBoundDelegate value: value.DotktDelegateSlot = slot; break;
-            case BirBoundClrDelegate value: value.DotktDelegateSlot = slot; break;
-            case BirClrStaticDelegate value: value.DotktDelegateSlot = slot; break;
+            case BirNewDelegate value: value.KoltDelegateSlot = slot; break;
+            case BirNewClosure value: value.KoltDelegateSlot = slot; break;
+            case BirNewBoundDelegate value: value.KoltDelegateSlot = slot; break;
+            case BirBoundClrDelegate value: value.KoltDelegateSlot = slot; break;
+            case BirClrStaticDelegate value: value.KoltDelegateSlot = slot; break;
         }
         return true;
     }

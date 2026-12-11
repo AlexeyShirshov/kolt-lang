@@ -44,16 +44,16 @@ def allows_null(field, definitions):
 
 
 def model_type(field, definitions, language):
-    if language == "csharp" and "x-dotkt-csharp-type" in field:
-        return field["x-dotkt-csharp-type"]
+    if language == "csharp" and "x-kolt-csharp-type" in field:
+        return field["x-kolt-csharp-type"]
     field = non_null_field(field)
     if "$ref" in field:
         name = field["$ref"].removeprefix("#/$defs/")
-        if language == "csharp" and "x-dotkt-csharp-type" in definitions[name]:
-            return definitions[name]["x-dotkt-csharp-type"]
+        if language == "csharp" and "x-kolt-csharp-type" in definitions[name]:
+            return definitions[name]["x-kolt-csharp-type"]
         if name == "memberRef":
             return "MemberRefNode"
-        return "TypeNode" if name == "type" else definitions[name]["x-dotkt-model"]["name"]
+        return "TypeNode" if name == "type" else definitions[name]["x-kolt-model"]["name"]
     kind = field.get("type", "string" if "enum" in field else
                      "boolean" if isinstance(field.get("const"), bool) else None)
     if kind == "array":
@@ -65,23 +65,23 @@ def model_type(field, definitions, language):
 
 def fields(definition, language):
     return [(name, field) for name, field in definition["properties"].items()
-            if name != "t" and field.get(f"x-dotkt-{language}", True)]
+            if name != "t" and field.get(f"x-kolt-{language}", True)]
 
 
 def type_parameter_models(definitions):
     """Semantic declaration facts; physical-only extensions have no Kotlin producer."""
     definition = definitions["typeParam"]
-    name = definition["x-dotkt-model"]["name"]
+    name = definition["x-kolt-model"]["name"]
     header = "// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py."
     cs_fields = fields(definition, "csharp")
     kt_fields = fields(definition, "kotlin")
-    cs = [header, "#nullable enable", "namespace DotKt.Bir;", "",
+    cs = [header, "#nullable enable", "namespace Kolt.Bir;", "",
           f'public sealed partial record {name}(' + ", ".join(parameter(key, shape, definition, definitions, "csharp")
                                                        for key, shape in cs_fields) + ");", ""]
     # The declaration now owns its semantic fields. This adapter remains only at
     # the frontier to passes whose surrounding declaration graph is still DOM.
     dom = [header, "#nullable enable", "using System;", "using System.Linq;",
-           "using System.Text.Json.Nodes;", "namespace DotKt.Bir;", "",
+           "using System.Text.Json.Nodes;", "namespace Kolt.Bir;", "",
            "// Temporary boundary to not-yet-migrated enclosing declarations.",
            f"public sealed partial record {name}", "{",
            f"    public static {name} Read(JsonNode node)", "    {",
@@ -119,7 +119,7 @@ def type_parameter_models(definitions):
         if optional:
             dom += ["        }"]
     dom += ["        return result;", "    }", "}", ""]
-    kt = [header, "package kotc.bir", "", f"data class {name}(",
+    kt = [header, "package koltc.bir", "", f"data class {name}(",
           ",\n".join("    " + parameter(key, shape, definition, definitions, "kotlin") for key, shape in kt_fields),
           ") : BirValue {", "    fun toJson(): String = buildString { writeJson(this) }",
           "    override fun writeJson(output: StringBuilder) {", "        with(output) {",
@@ -147,7 +147,7 @@ def type_parameter_models(definitions):
     return {
         ROOT / "toolchain/bir-common/TypeParameterDeclaration.Model.Generated.cs": "\n".join(cs),
         ROOT / "toolchain/bir-common/TypeParameterDeclaration.Dom.Generated.cs": "\n".join(dom),
-        ROOT / "toolchain/kotc/src/main/kotlin/kotc/bir/TypeParameterDeclaration.kt": "\n".join(kt),
+        ROOT / "toolchain/koltc/src/main/kotlin/koltc/bir/TypeParameterDeclaration.kt": "\n".join(kt),
     }
 
 
@@ -155,13 +155,13 @@ def parameter(name, field, definition, definitions, language):
     required = name in definition.get("required", [])
     value_type = model_type(field, definitions, language)
     if language == "csharp":
-        display = field.get("x-dotkt-csharp-name", name[0].upper() + name[1:])
+        display = field.get("x-kolt-csharp-name", name[0].upper() + name[1:])
         return f"{value_type}{'' if required else '?'} {display}" + ("" if required else " = null")
     return f"val {name}: {value_type}{'' if required else '?'}" + ("" if required else " = null")
 
 
 def csharp_declaration(definition, definitions, derived):
-    model = definition["x-dotkt-model"]
+    model = definition["x-kolt-model"]
     init_fields = model.get("csharpInit", [])
     all_fields = dict(fields(definition, "csharp"))
     ordered = model.get("csharpParameters", [name for name in all_fields if name not in init_fields])
@@ -185,14 +185,14 @@ def csharp_declaration(definition, definitions, derived):
     for name in init_fields:
         field = all_fields[name]
         value_type = model_type(field, definitions, "csharp")
-        display = field.get("x-dotkt-csharp-name", name[0].upper() + name[1:])
+        display = field.get("x-kolt-csharp-name", name[0].upper() + name[1:])
         optional = name not in definition.get("required", [])
         lines.append(f"        public {value_type}{'?' if optional else ''} {display} {{ get; init; }}")
     return "\n".join([*lines, "    }"])
 
 
 def kotlin_declaration(definition, definitions, derived):
-    model = definition["x-dotkt-model"]
+    model = definition["x-kolt-model"]
     parameters = [parameter(name, field, definition, definitions, "kotlin")
                   for name, field in fields(definition, "kotlin")]
     if not parameters:
@@ -205,7 +205,7 @@ def kotlin_declaration(definition, definitions, derived):
 def wire_fields(definition, language):
     """Required first, then the model's explicit optional-field order."""
     available = dict(fields(definition, language))
-    preferred = definition["x-dotkt-model"].get(f"{language}Parameters", [])
+    preferred = definition["x-kolt-model"].get(f"{language}Parameters", [])
     order = [key for key in preferred if isinstance(key, str) and key in available]
     order += [key for key in available if key not in order]
     required = definition.get("required", [])
@@ -240,7 +240,7 @@ def csharp_constraints(field, expression, nullable=True):
 
 
 def csharp_reader(definition, definitions):
-    model = definition["x-dotkt-model"]
+    model = definition["x-kolt-model"]
     name = model["name"]
     all_fields = fields(definition, "csharp")
     lines = [f"    private static {name} Read{name}Json(ref Utf8JsonReader reader)", "    {",
@@ -288,7 +288,7 @@ def csharp_write_value(field, expression, definitions, indent):
 
 
 def csharp_writer_body(definition, definitions, derived, indent):
-    model = definition["x-dotkt-model"]
+    model = definition["x-kolt-model"]
     lines = []
     if "csharpWriteValidation" in model:
         lines.append(f'{indent}{model["csharpWriteValidation"]};')
@@ -296,12 +296,12 @@ def csharp_writer_body(definition, definitions, derived, indent):
     if derived:
         lines.append(f'{indent}writer.WriteString("t", "{definition["properties"]["t"]["const"]}");')
     for key, field in wire_fields(definition, "csharp"):
-        member = field.get("x-dotkt-csharp-name", key[0].upper() + key[1:])
-        expression = field.get("x-dotkt-csharp-wire-value", f"node.{member}")
+        member = field.get("x-kolt-csharp-name", key[0].upper() + key[1:])
+        expression = field.get("x-kolt-csharp-wire-value", f"node.{member}")
         optional = key not in definition.get("required", [])
         field_indent = indent
         if optional:
-            condition = "{ Length: > 0 }" if field.get("x-dotkt-omit-empty") else "{ }"
+            condition = "{ Length: > 0 }" if field.get("x-kolt-omit-empty") else "{ }"
             lines += [f"{indent}if (({expression}) is {condition} value_{key})", f"{indent}{{"]
             expression = f"value_{key}"
             field_indent += "    "
@@ -317,7 +317,7 @@ def csharp_writer_body(definition, definitions, derived, indent):
 def csharp_json(variants, values, definitions):
     lines = ["// <auto-generated />", "// Source: docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
              "#nullable enable", "using System;", "using System.Collections.Generic;", "using System.Text.Json;",
-             "namespace DotKt.Bir;", "", "public abstract partial record TypeNode", "{",
+             "namespace Kolt.Bir;", "", "public abstract partial record TypeNode", "{",
              "    // Boundary-only streaming codec: no JSON DOM or generic property bag.",
              "    public static TypeNode ReadJson(ref Utf8JsonReader reader)", "    {",
              "        RequireToken(reader, JsonTokenType.StartObject);", "        var probe = reader;",
@@ -326,19 +326,19 @@ def csharp_json(variants, values, definitions):
              "            if (!probe.Read()) throw new FormatException();", '            if (property == "t")',
              "                return probe.GetString() switch", "                {"]
     for definition in variants:
-        lines.append(f'                    "{definition["properties"]["t"]["const"]}" => Read{definition["x-dotkt-model"]["name"]}Json(ref reader),')
+        lines.append(f'                    "{definition["properties"]["t"]["const"]}" => Read{definition["x-kolt-model"]["name"]}Json(ref reader),')
     lines += ["                    _ => throw new FormatException(),", "                };", "            probe.Skip();",
               "        }", "        throw new FormatException();", "    }", "",
               "    public static void WriteJson(Utf8JsonWriter writer, TypeNode type)", "    {", "        switch (type)", "        {"]
     for definition in variants:
-        lines += [f'            case {definition["x-dotkt-model"]["name"]} node:', "            {",
+        lines += [f'            case {definition["x-kolt-model"]["name"]} node:', "            {",
                   *csharp_writer_body(definition, definitions, True, "                "),
                   "                break;", "            }"]
     lines += ["            default: throw new ArgumentException();", "        }", "    }", ""]
     for definition in [*variants, *values]:
         lines += csharp_reader(definition, definitions)
     for definition in values:
-        name = definition["x-dotkt-model"]["name"]
+        name = definition["x-kolt-model"]["name"]
         lines += [f"    private static void Write{name}Json(Utf8JsonWriter writer, {name} node)", "    {",
                   *csharp_writer_body(definition, definitions, False, "        "), "    }", ""]
     for name, element_type, read in [("Type", "TypeNode", "ReadJson(ref reader)"), ("String", "string", "reader.GetString()!"),
@@ -386,11 +386,11 @@ def kotlin_writer_body(definition, derived, indent, definitions):
 
 def kotlin_json(variants, values, definitions):
     lines = ["// Generated from docs/bir-cir.schema.json by scripts/generate-ir-model.py.",
-             "package kotc.bir", "", "internal object TypeNodeJson {",
+             "package koltc.bir", "", "internal object TypeNodeJson {",
              "    fun encode(type: TypeNode): String = buildString { write(type, this) }", "",
              "    fun write(value: TypeNode, sb: StringBuilder) {", "        when (value) {"]
     for definition in variants:
-        model = definition["x-dotkt-model"]
+        model = definition["x-kolt-model"]
         if not model.get("kotlin", True):
             continue
         match = "is " if fields(definition, "kotlin") else ""
@@ -398,7 +398,7 @@ def kotlin_json(variants, values, definitions):
                   *kotlin_writer_body(definition, True, "                ", definitions), "            }"]
     lines += ["        }", "    }", ""]
     for definition in values:
-        name = definition["x-dotkt-model"]["name"]
+        name = definition["x-kolt-model"]["name"]
         lines += [f"    private fun write{name}(value: TypeNode.{name}, sb: StringBuilder) = with(value) {{",
                   *kotlin_writer_body(definition, False, "        ", definitions), "    }", ""]
     lines += [r'''    internal fun writeString(value: String, sb: StringBuilder) {
@@ -426,11 +426,11 @@ def metadata_models(definitions):
     named = definitions["cirNamedAttributeArgument"]
     union = definitions["cirAttributeArgument"]
     variants = [definitions[item["$ref"].removeprefix("#/$defs/")] for item in union["oneOf"]]
-    scalar_names = {definitions[item["$ref"].removeprefix("#/$defs/")]["x-dotkt-model"]["name"]
+    scalar_names = {definitions[item["$ref"].removeprefix("#/$defs/")]["x-kolt-model"]["name"]
                     for item in definitions["cirScalarValue"]["oneOf"]}
     lines = ["// <auto-generated />", "// Source: docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
-             "#nullable enable", "using DotKt.Bir;", "using System.Text.Json.Serialization;",
-             "namespace DotKt.Cir;", ""]
+             "#nullable enable", "using Kolt.Bir;", "using System.Text.Json.Serialization;",
+             "namespace Kolt.Cir;", ""]
 
     def declaration(definition, base=None, indent=""):
         properties = [(key, field) for key, field in definition["properties"].items() if key != "a"]
@@ -446,23 +446,23 @@ def metadata_models(definitions):
                 annotations.append("JsonConverter(typeof(TypeNodeMetadataConverter))")
             parameters.append("[property: " + ", ".join(annotations) + "] " +
                               parameter(key, field, definition, definitions, "csharp"))
-        result = indent + "public sealed partial record " + definition["x-dotkt-model"]["name"]
+        result = indent + "public sealed partial record " + definition["x-kolt-model"]["name"]
         result += "(" + ", ".join(parameters) + ")"
         bases = [base] if base else []
-        if base and definition["x-dotkt-model"]["name"] in scalar_names:
+        if base and definition["x-kolt-model"]["name"] in scalar_names:
             bases.append("IScalarValue")
         return result + (" : " + ", ".join(bases) if bases else "") + ";"
 
     lines += ["[JsonConverter(typeof(AttributeApplicationJsonConverter))]", declaration(root), "", declaration(named), "",
               '[JsonPolymorphic(TypeDiscriminatorPropertyName = "a")]']
     for variant in variants:
-        lines.append(f'[JsonDerivedType(typeof(AttributeArgument.{variant["x-dotkt-model"]["name"]}), "{variant["properties"]["a"]["const"]}")]')
+        lines.append(f'[JsonDerivedType(typeof(AttributeArgument.{variant["x-kolt-model"]["name"]}), "{variant["properties"]["a"]["const"]}")]')
     lines += ["public abstract partial record AttributeArgument", "{"]
     lines += [declaration(variant, "AttributeArgument", "    ") for variant in variants]
     lines += ["}", "", "// Test-only field inventory from the same schema.", "internal static class AttributeWireContract", "{",
               "    internal static readonly (string Tag, string[] Fields)[] Properties =", "    ["]
     for definition in [root, named, *variants]:
-        tag = definition["properties"]["a"]["const"] if "a" in definition["properties"] else definition["x-dotkt-model"]["name"]
+        tag = definition["properties"]["a"]["const"] if "a" in definition["properties"] else definition["x-kolt-model"]["name"]
         keys = ", ".join(json.dumps(key) for key in definition["properties"])
         lines.append(f'        ("{tag}", [{keys}]),')
     return "\n".join([*lines, "    ];", "}", ""])
@@ -471,12 +471,12 @@ def metadata_models(definitions):
 def declaration_models(definitions):
     """Concrete physical declarations; optional fields retain absent/null/value explicitly."""
     selected = {key: definition for key, definition in definitions.items()
-                if isinstance(definition, dict) and definition.get("x-dotkt-model", {}).get("domain") == "cirDeclarations"}
+                if isinstance(definition, dict) and definition.get("x-kolt-model", {}).get("domain") == "cirDeclarations"}
     header = ["// <auto-generated />", "// Source: docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
-              "#nullable enable", "using DotKt.Bir;", "using System.Text.Json.Serialization;", "namespace DotKt.Cir;", ""]
+              "#nullable enable", "using Kolt.Bir;", "using System.Text.Json.Serialization;", "namespace Kolt.Cir;", ""]
     model = header.copy()
     for key, definition in selected.items():
-        name = definition["x-dotkt-model"]["name"]
+        name = definition["x-kolt-model"]["name"]
         if "enum" in definition:
             model += [f"[JsonConverter(typeof(JsonStringEnumConverter<{name}>))]", f"public enum {name}", "{"]
             for item in definition["enum"]:
@@ -484,7 +484,7 @@ def declaration_models(definitions):
                 model += [f'    [JsonStringEnumMemberName("{item}")] {member},']
             model += ["}", ""]
             continue
-        interfaces = definition["x-dotkt-model"].get("interfaces", [])
+        interfaces = definition["x-kolt-model"].get("interfaces", [])
         model += [f"public sealed partial record {name}" + (" : " + ", ".join(interfaces) if interfaces else ""), "{"]
         properties = definition["properties"]
         required = definition.get("required", [])
@@ -508,21 +508,21 @@ def declaration_models(definitions):
         if "properties" not in definition:
             continue
         keys = ", ".join(json.dumps(key) for key in definition["properties"])
-        model += [f'        ("{definition["x-dotkt-model"]["name"]}", [{keys}]),']
+        model += [f'        ("{definition["x-kolt-model"]["name"]}", [{keys}]),']
     model += ["    ];", "    internal static readonly (string Name, string[] Fields)[] NullableProperties =", "    ["]
     for definition in selected.values():
         if "properties" not in definition:
             continue
         keys = ", ".join(json.dumps(key) for key, field in definition["properties"].items()
                          if allows_null(field, definitions))
-        model += [f'        ("{definition["x-dotkt-model"]["name"]}", [{keys}]),']
+        model += [f'        ("{definition["x-kolt-model"]["name"]}", [{keys}]),']
     return "\n".join([*model, "    ];", "}", ""])
 
 
 def declaration_body_rewrite(definitions):
     """Only executable edges are rewritten; metadata/signatures remain frozen facts."""
     declarations = {key: shape for key, shape in definitions.items() if isinstance(shape, dict)
-                    and shape.get("x-dotkt-model", {}).get("domain") == "cirDeclarations"}
+                    and shape.get("x-kolt-model", {}).get("domain") == "cirDeclarations"}
 
     def child(field):
         field = non_null_field(field)
@@ -550,12 +550,12 @@ def declaration_body_rewrite(definitions):
         return f"Rewrite{model_type(field, definitions, 'csharp')}({value}, rewrite)"
 
     lines = ["// <auto-generated />", "// Source: docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
-             "#nullable enable", "using DotKt.Cir;", "", "static class CirBodyRewrite", "{"]
+             "#nullable enable", "using Kolt.Cir;", "", "static class CirBodyRewrite", "{"]
     for shape in declarations.values():
         fields = [(key, value) for key, value in shape.get("properties", {}).items() if child(value)]
         if not fields:
             continue
-        name = shape["x-dotkt-model"]["name"]
+        name = shape["x-kolt-model"]["name"]
         lines += [f"    public static {name} Rewrite{name}({name} value, Func<ICirNode, ICirNode> rewrite) => value with", "    {"]
         for key, field in fields:
             member = key[0].upper() + key[1:]
@@ -570,9 +570,9 @@ def declaration_body_rewrite(definitions):
 def executable_models(definitions):
     """Physical node variants and their executable-only child edges share one schema."""
     nodes = {key: definition for key, definition in definitions.items()
-             if isinstance(definition, dict) and definition.get("x-dotkt-model", {}).get("domain") == "cirExecutable"}
+             if isinstance(definition, dict) and definition.get("x-kolt-model", {}).get("domain") == "cirExecutable"}
     values = {key: definition for key, definition in definitions.items()
-              if isinstance(definition, dict) and definition.get("x-dotkt-model", {}).get("domain") == "cirExecutableValues"}
+              if isinstance(definition, dict) and definition.get("x-kolt-model", {}).get("domain") == "cirExecutableValues"}
     selected = {**values, **nodes}
     union_keys = [item["$ref"].removeprefix("#/$defs/") for item in definitions["cirExecutable"]["oneOf"]]
     if len(union_keys) != len(nodes) or set(union_keys) != nodes.keys():
@@ -583,18 +583,18 @@ def executable_models(definitions):
     for role in ("statement", "expression"):
         role_keys = [item["$ref"].removeprefix("#/$defs/")
                      for item in definitions["cir" + role.capitalize() + "Node"]["oneOf"]]
-        expected = {key for key, definition in nodes.items() if role in definition["x-dotkt-model"]["roles"]}
+        expected = {key for key, definition in nodes.items() if role in definition["x-kolt-model"]["roles"]}
         if len(role_keys) != len(expected) or set(role_keys) != expected:
             raise ValueError(f"CIR {role} union and node roles disagree")
-    if any(not definition["x-dotkt-model"]["roles"] or
-           set(definition["x-dotkt-model"]["roles"]) - {"statement", "expression"} for definition in nodes.values()):
+    if any(not definition["x-kolt-model"]["roles"] or
+           set(definition["x-kolt-model"]["roles"]) - {"statement", "expression"} for definition in nodes.values()):
         raise ValueError("Every CIR executable node must declare its physical roles")
     model = ["// <auto-generated />", "// Source: docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
-             "#nullable enable", "using System.Collections.Generic;", "using DotKt.Bir;",
-             "using System.Text.Json.Serialization;", "namespace DotKt.Cir;", "",
+             "#nullable enable", "using System.Collections.Generic;", "using Kolt.Bir;",
+             "using System.Text.Json.Serialization;", "namespace Kolt.Cir;", "",
              '[JsonPolymorphic(TypeDiscriminatorPropertyName = "k")]']
     for definition in nodes.values():
-        name = definition["x-dotkt-model"]["name"]
+        name = definition["x-kolt-model"]["name"]
         tag = definition["properties"]["k"]["const"]
         model += [f'[JsonDerivedType(typeof({name}), "{tag}")]']
     model += ["public abstract partial record CirNode : ICirNode", "{",
@@ -635,7 +635,7 @@ def executable_models(definitions):
         return f"{value}.Select({item} => {rewrite_child(shape[1], field['items'], item, depth + 1)}).ToArray()"
 
     for key, definition in selected.items():
-        info = definition["x-dotkt-model"]
+        info = definition["x-kolt-model"]
         name = info["name"]
         is_node = key in nodes
         bases = (["CirNode"] + ["ICir" + role.capitalize() for role in info["roles"]]) if is_node else ["ICirChildren"]
@@ -695,13 +695,13 @@ def type_data_equality(variants, values, definitions):
     def comparisons(definition, left="left", right="right"):
         facts = []
         for name, field in fields(definition, "csharp"):
-            display = field.get("x-dotkt-csharp-name", name[0].upper() + name[1:])
+            display = field.get("x-kolt-csharp-name", name[0].upper() + name[1:])
             facts.append(equal(field, left + "." + display, right + "." + display))
         # Projected wire fields such as array rank have additional physical
         # model facts (SZArray versus rank-one MDArray) in their constructor.
-        mapped = {field.get("x-dotkt-csharp-name", name[0].upper() + name[1:])
+        mapped = {field.get("x-kolt-csharp-name", name[0].upper() + name[1:])
                   for name, field in fields(definition, "csharp")}
-        for parameter in definition["x-dotkt-model"].get("csharpParameters", []):
+        for parameter in definition["x-kolt-model"].get("csharpParameters", []):
             if isinstance(parameter, dict) and parameter["name"] not in mapped:
                 facts.append(f"{left}.{parameter['name']} == {right}.{parameter['name']}")
         return " && ".join(facts) or "true"
@@ -710,11 +710,11 @@ def type_data_equality(variants, values, definitions):
              "    internal static bool Equal(TypeNode? left, TypeNode? right)",
              "        => ReferenceEquals(left, right) || (left, right) switch", "        {"]
     for definition in variants:
-        name = definition["x-dotkt-model"]["name"]
+        name = definition["x-kolt-model"]["name"]
         lines += [f"            (TypeNode.{name} a, TypeNode.{name} b) => {comparisons(definition, 'a', 'b')},"]
     lines += ["            _ => false,", "        };", ""]
     for definition in values:
-        name = definition["x-dotkt-model"]["name"]
+        name = definition["x-kolt-model"]["name"]
         lines += [f"    internal static bool Equal(TypeNode.{name}? left, TypeNode.{name}? right)",
                   "        => ReferenceEquals(left, right) || left is not null && right is not null",
                   f"            && {comparisons(definition)};", ""]
@@ -731,7 +731,7 @@ def outputs(schema):
     # Source classifier paths are values carried by an FQN, not an additional TypeNode variant.
     values = [definitions["sourceClassifier"]]
     csharp = ["// <auto-generated />", "// Source: docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
-              "#nullable enable", "namespace DotKt.Bir;", "", "public abstract partial record TypeNode", "{"]
+              "#nullable enable", "namespace Kolt.Bir;", "", "public abstract partial record TypeNode", "{"]
     for definition in variants:
         csharp += [csharp_declaration(definition, definitions, derived=True), ""]
     csharp += [csharp_declaration(definition, definitions, derived=False) for definition in values]
@@ -743,15 +743,15 @@ def outputs(schema):
         keys = ", ".join(json.dumps(key) for key in definition["properties"])
         csharp.append(f'        ("{tag}", [{keys}]),')
     for definition in values:
-        name = definition["x-dotkt-model"]["name"]
+        name = definition["x-kolt-model"]["name"]
         keys = ", ".join(json.dumps(key) for key in definition["properties"])
         csharp.append(f'        ("{name}", [{keys}]),')
     csharp += ["    ];", "}", "", *type_data_equality(variants, values, definitions)]
     kotlin = ["// Generated from docs/bir-cir.schema.json by scripts/generate-ir-model.py.",
               "// Structural model; the boundary codec is generated in TypeNodeJson.kt.",
-              "package kotc.bir", "", "sealed class TypeNode : BirValue {"]
+              "package koltc.bir", "", "sealed class TypeNode : BirValue {"]
     for definition in variants:
-        if definition["x-dotkt-model"].get("kotlin", True):
+        if definition["x-kolt-model"].get("kotlin", True):
             kotlin += [kotlin_declaration(definition, definitions, derived=True), ""]
     kotlin += [kotlin_declaration(definition, definitions, derived=False) for definition in values]
     kotlin += ["", "    override fun writeJson(output: StringBuilder) = TypeNodeJson.write(this, output)",
@@ -776,8 +776,8 @@ def outputs(schema):
         ROOT / "toolchain/cir-common/Attribute.Model.Generated.cs": metadata_models(definitions),
         ROOT / "toolchain/bir-common/TypeNode.Model.Generated.cs": "\n".join(csharp),
         ROOT / "toolchain/bir-common/TypeNode.Json.Generated.cs": csharp_json(variants, values, definitions),
-        ROOT / "toolchain/kotc/src/main/kotlin/kotc/bir/TypeNode.kt": "\n".join(kotlin),
-        ROOT / "toolchain/kotc/src/main/kotlin/kotc/bir/TypeNodeJson.kt": kotlin_json(variants, values, definitions),
+        ROOT / "toolchain/koltc/src/main/kotlin/koltc/bir/TypeNode.kt": "\n".join(kotlin),
+        ROOT / "toolchain/koltc/src/main/kotlin/koltc/bir/TypeNodeJson.kt": kotlin_json(variants, values, definitions),
     }
 
 

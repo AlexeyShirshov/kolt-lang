@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // THE DELEGATE A LAMBDA OR CALLABLE REFERENCE PHYSICALLY CONSTRUCTS.
 //
@@ -54,7 +54,7 @@ static partial class ClrMemberResolution
     // MaterializeDelegateSlots and never written to CIR.
     // Record the selected slot, not adaptation before funcType is final. Later
     // resolution may retarget the operation, so the last selected slot wins.
-    const string DelegateSlotKey = "dotktDelegateSlot";
+    const string DelegateSlotKey = "koltDelegateSlot";
 
     static TypeNode CloseDelegateArgumentSlot(TypeNode parameter, TypeNode[] ownerArgs, TypeNode[] methodArgs)
         => TypedExecutableFrames.SubstituteType(parameter, methodArgs ?? [], methodArgs?.Length ?? 0,
@@ -101,7 +101,7 @@ static partial class ClrMemberResolution
         {
             var selected = local.Methods.Value.Single();
             var localFamily = ClrDeclarationMatching.IsVoidNode(selected.Ret)
-                ? "DotKt.Runtime.CompilerServices.KAction" : "DotKt.Runtime.CompilerServices.KFunc";
+                ? "Kolt.Runtime.CompilerServices.KAction" : "Kolt.Runtime.CompilerServices.KFunc";
             return new TypeNode.Fn(false, Close(selected.Ret),
                 selected.Params.Select(parameter => Close(parameter.Type)).ToArray(), null, localFamily);
         }

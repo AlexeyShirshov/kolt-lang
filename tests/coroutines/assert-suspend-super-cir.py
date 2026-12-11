@@ -25,20 +25,20 @@ types = {item.get("name"): item for item in root.get("types", []) if isinstance(
 targets = {
     "SuspendDispatchSuperPlain_callBase$sm": (
         "SuspendDispatchSuperPlain",
-        "token_dotkt_suspend",
-        "token$dotkt_suspend",
+        "token_kolt_suspend",
+        "token$kolt_suspend",
         0,
     ),
     "SuspendDispatchSuperOverride_token$sm": (
         "SuspendDispatchSuperOverride",
-        "token_dotkt_suspend",
-        "token$dotkt_suspend",
+        "token_kolt_suspend",
+        "token$kolt_suspend",
         0,
     ),
     "SuspendDispatchSuperGeneric_callGeneric$sm": (
         "SuspendDispatchSuperGeneric",
-        "echo_dotkt_suspend",
-        "echo$dotkt_suspend",
+        "echo_kolt_suspend",
+        "echo$kolt_suspend",
         2,
     ),
 }
@@ -52,7 +52,7 @@ for state_machine, (receiver_type, helper_suffix, cold_method, generic_arity) in
         for item in objects(type_node)
         if item.get("k") == "callInstance"
         and isinstance(item.get("method"), str)
-        and item["method"].startswith("dotkt$super$")
+        and item["method"].startswith("kolt$super$")
         and item["method"].endswith(f"${helper_suffix}")
     ]
     if len(helper_calls) != 1:

@@ -5,8 +5,8 @@
 // declaration edge here so ilemit only links the stated reference.
 
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Toolchain;
 
 // Selected declarations and explicit query/type facts produce exact physical references; no graph writes.
 static class ClrMemberReferences

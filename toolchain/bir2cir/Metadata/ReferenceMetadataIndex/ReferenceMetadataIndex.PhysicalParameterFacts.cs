@@ -1,7 +1,7 @@
 using static ReferenceMetadataReader;
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 sealed partial class ReferenceMetadataIndex
 {

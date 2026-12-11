@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
@@ -63,7 +63,7 @@ static partial class AliasHelperHoist
 
         var nativeArray = new TypeNode.Array(new TypeNode.Fqn("Target", [ownerVariable]) { Assembly = "NativeProducer" },
             Rank: 2, SzArray: false);
-        const string liftId = "dotkt-lifted-v1:Facade:lifted";
+        const string liftId = "kolt-lifted-v1:Facade:lifted";
         var target = new BirFunctionDeclaration { Name = "lifted", DeclarationId = liftId, Generated = true,
             SemanticOwner = "kotlin.Array", Static = true,
             TypeParams = new[] { new BirTypeParameter { Name = "T" }, new BirTypeParameter { Name = "R" } },
@@ -150,7 +150,7 @@ static partial class AliasHelperHoist
         const string selectedOwner = "Probe.RelocatedHelper";
         var assembly = new PersistedAssemblyBuilder(new AssemblyName(assemblyName), core);
         assembly.SetCustomAttribute(new(typeof(AssemblyMetadataAttribute).GetConstructor([typeof(string), typeof(string)]),
-            [ReferenceMetadataReader.DotKtAssemblyMarkerKey, ReferenceMetadataReader.DotKtAssemblyMarkerValue]));
+            [ReferenceMetadataReader.KoltAssemblyMarkerKey, ReferenceMetadataReader.KoltAssemblyMarkerValue]));
         var module = assembly.DefineDynamicModule(assemblyName);
         var carrier = module.DefineType(DeclarationIdentityCodec.AttributeName,
             TypeAttributes.Public | TypeAttributes.Sealed, typeof(Attribute));
@@ -184,7 +184,7 @@ static partial class AliasHelperHoist
             throw new InvalidOperationException("Ordinary alias helper did not retain the selected MethodDef rather than its same-shape namesake");
         var call = MemberCallSubstitution.RenderRule3HelperCall(plan,
             [new BirLocal { Name = "receiver" }, new BirLocal { Name = "argument" }], refs);
-        if (call.DeclarationId.HasValue || !call.DotktDeclarationIdentityBound.OrDefault()
+        if (call.DeclarationId.HasValue || !call.KoltDeclarationIdentityBound.OrDefault()
             || call.Method.OrDefault() != "SelectedRead"
             || call.Owner.OrDefault() is not TypeNode.Fqn { Assembly: assemblyName })
             throw new InvalidOperationException("External alias helper was left as an unbound frontend declaration");
@@ -207,7 +207,7 @@ static partial class AliasHelperHoist
 
     sealed class TempDirectoryForAliasTest : IDisposable
     {
-        readonly DirectoryInfo directory = Directory.CreateTempSubdirectory("dotkt-ordinary-alias-helper-");
+        readonly DirectoryInfo directory = Directory.CreateTempSubdirectory("kolt-ordinary-alias-helper-");
         public string Path => directory.FullName;
         public void Dispose() => directory.Delete(recursive: true);
     }

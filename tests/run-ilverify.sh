@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Formal IL verification for the categorized NUnit suites — run ONCE over each DotKt-emitted test
+# Formal IL verification for the categorized NUnit suites — run ONCE over each Kolt-emitted test
 # assembly (not per-case). ilverify checks only the target assembly's own methods; the -r sets are resolution
 # scopes only (the shared framework + the assembly's own output dir, which already holds NUnit/stdlib/producer).
 # Whole-assembly verification replaces the former per-case, per-dll shell invocations.
@@ -47,8 +47,8 @@ declare -A ALLOWED_UNMANAGED_POINTER=()
 # must all match. Generated-name drift is deliberately caught by --audit-baseline.
 declare -A ILVERIFY_SPAN_RETURN=(
 	['NominalFunctionDelegateTests::heapView(int32[])']='forwarded heap-array Span'
-	['NominalFunctionDelegateTests::dotkt:lambda:62([S.P.CoreLib]System.Span`1<int32>)']='input Span identity callback'
-	['NominalFunctionDelegateTests+dotkt$NominalFunctionDelegateTestsKt$Closure183::invoke()']='heap-array Span callback'
+	['NominalFunctionDelegateTests::kolt:lambda:62([S.P.CoreLib]System.Span`1<int32>)']='input Span identity callback'
+	['NominalFunctionDelegateTests+kolt$NominalFunctionDelegateTestsKt$Closure183::invoke()']='heap-array Span callback'
 )
 
 ILV="$(find "$HOME/.dotnet" -name 'ILVerify.dll' 2>/dev/null | head -1)"
@@ -199,7 +199,7 @@ if (( ${#allowed_pointer_keys[@]} )); then
 	mapfile -t allowed_pointer_keys < <(printf '%s\n' "${allowed_pointer_keys[@]}" | LC_ALL=C sort)
 fi
 for key in ${allowed_pointer_keys[@]+"${allowed_pointer_keys[@]}"}; do
-	[[ -v MATCHED_UNMANAGED_POINTER["$key"] ]] && continue
+	[[ -n "${MATCHED_UNMANAGED_POINTER["$key"]+x}" ]] && continue
 	echo "VERIFY FAIL  ilverify-unmanaged-pointer:$key — no matching [UnmanagedPointer] finding"
 	rc=1
 done
@@ -208,7 +208,7 @@ done
 # See the header note on why this audit requires the complete emitted set.
 if (( audit )); then
 	for key in "${!ILVERIFY_SPAN_RETURN[@]}"; do
-		[[ -v MATCHED_SPAN_RETURN["$key"] ]] && continue
+		[[ -n "${MATCHED_SPAN_RETURN["$key"]+x}" ]] && continue
 		echo "FIXED     ilverify-span-return:$key — no matching [ReturnPtrToStack] finding; remove or update the exact verifier-limit entry"
 		rc=1
 	done
@@ -217,7 +217,7 @@ if (( audit )); then
 		mapfile -t audit_keys < <(printf '%s\n' "${audit_keys[@]}" | LC_ALL=C sort)
 	fi
 	for key in ${audit_keys[@]+"${audit_keys[@]}"}; do
-		[[ -v MATCHED_XFAIL["$key"] ]] && continue
+		[[ -n "${MATCHED_XFAIL["$key"]+x}" ]] && continue
 		echo "FIXED     ilverify:$key — fixed; remove it from the xfail list"
 		rc=1
 	done
@@ -226,7 +226,7 @@ if (( audit )); then
 		mapfile -t audit_keys < <(printf '%s\n' "${audit_keys[@]}" | LC_ALL=C sort)
 	fi
 	for key in ${audit_keys[@]+"${audit_keys[@]}"}; do
-		[[ -v MATCHED_UNVERIFIABLE["$key"] ]] && continue
+		[[ -n "${MATCHED_UNVERIFIABLE["$key"]+x}" ]] && continue
 		echo "FIXED     ilverify-unverifiable:$key — no matching [Unverifiable] finding; remove it from the unverifiable list"
 		rc=1
 	done

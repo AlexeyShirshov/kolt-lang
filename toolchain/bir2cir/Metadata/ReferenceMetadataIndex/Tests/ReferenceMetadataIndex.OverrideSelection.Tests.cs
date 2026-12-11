@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed partial class ReferenceMetadataIndex
 {
@@ -12,7 +12,7 @@ sealed partial class ReferenceMetadataIndex
         var core = list.Assembly;
         var index = Build([core.Location, System.Reflection.Assembly.Load("System.Runtime").Location]);
         var scope = core.GetName().Name;
-        var metadata = index._assembliesByName[scope].DotKt;
+        var metadata = index._assembliesByName[scope].Kolt;
         const string aliasName = "Probe.AliasedFace";
         var integer = new TypeNode.Fqn("System.Int32");
         metadata.PhysicalTypeBySemanticName[aliasName] = list.FullName;

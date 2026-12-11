@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Kotlin keeps @PublishedApi declarations source-internal while making them part of the cross-module inline ABI.
 // BIR retains both facts. This CLR-representation boundary consumes the explicit annotation into public TypeDef

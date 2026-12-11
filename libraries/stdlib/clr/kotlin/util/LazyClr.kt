@@ -27,7 +27,7 @@ import kotlin.concurrent.atomics.monitorExit
  *
  * The DCL fast path is memory-safe **because [_value] is `@Volatile`**: on the CLR that lowers to a
  * genuine volatile field (`modreq(IsVolatile)` + `volatile.` prefix — the exact C# `volatile`
- * encoding, see docs/dotkt-semantics.md §4c), giving the fast-path read acquire semantics and the
+ * encoding, see docs/kolt-semantics.md §4c), giving the fast-path read acquire semantics and the
  * publishing write release semantics on weak-memory architectures (ARM). This was previously
  * impossible while `@Volatile` was a no-op, which is why this impl used to always-lock. The critical
  * section can run the user [initializer], which may throw, so the lock is released in a `finally`.

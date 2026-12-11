@@ -5,9 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 public static class DeclarationSelfTest
 {

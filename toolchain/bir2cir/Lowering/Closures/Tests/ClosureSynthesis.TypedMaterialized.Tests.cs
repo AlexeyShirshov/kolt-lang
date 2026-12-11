@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClosureSynthesis
 {
@@ -124,7 +124,7 @@ static partial class ClosureSynthesis
                 value.TypeArgs = new TypeNode[] { lexical };
                 value.SynthClass.Value.Ret = lexical;
                 value.SynthClass.Value.TypeParams = new[] { new BirTypeParameter { Name = "T" } };
-                if (native) value.DotktDelegateSlot = new TypeNode.Fqn("ExactDelegate");
+                if (native) value.KoltDelegateSlot = new TypeNode.Fqn("ExactDelegate");
                 return value;
             }
             var ordinary = Generic("ScalarClosure", false);
@@ -173,7 +173,7 @@ static partial class ClosureSynthesis
             // A nonliteral samConvert remains explicit, while its SAM operand
             // becomes a closure and carries the exact projected delegate slot.
             if (!ReferenceEquals(samStatement.Expr.Value, conversion)
-                || conversion.E.Value is not BirNewClosure normalized || normalized.DotktDelegateSlot.Value != target
+                || conversion.E.Value is not BirNewClosure normalized || normalized.KoltDelegateSlot.Value != target
                 || normalized.FuncType.Value is not TypeNode.Fn { Ret: TypeNode.Fqn { Name: "kotlin.Unit" } }
                 || samResult.Provenance.Single().Ingredients is not BirClosureDefinition)
                 throw new InvalidOperationException("Typed CLR SAM normalization lost its explicit conversion or closure-shaped provenance");
@@ -182,12 +182,12 @@ static partial class ClosureSynthesis
             ApplyMaterialized(file, new[] { new MaterializedOccurrence(
                 new BirGraphSlot(() => (BirGraphValue)literalStatement.Expr.Value,
                     value => literalStatement.Expr = OptionalField<IBirExpression>.Of((IBirExpression)value)), roots[0].Context) }, refs);
-            if (!ReferenceEquals(literalStatement.Expr.Value, literal) || literal.DotktDelegateSlot.Value != target
+            if (!ReferenceEquals(literalStatement.Expr.Value, literal) || literal.KoltDelegateSlot.Value != target
                 || !ClrMemberResolution.MarkDelegateSlot(literal, text, refs, new HashSet<string>()))
                 throw new InvalidOperationException("Typed delegate marking lost literal retargeting or an existing slot");
             var replacementTarget = new TypeNode.Fqn("System.Func`1", new TypeNode[] { text });
             ClrMemberResolution.MarkDelegateSlot(literal, replacementTarget, refs, new HashSet<string>());
-            if (literal.DotktDelegateSlot.Value != replacementTarget)
+            if (literal.KoltDelegateSlot.Value != replacementTarget)
                 throw new InvalidOperationException("Typed delegate marking lost last-writer-wins selection");
 
             var illegal = Closure("TypedMaterialized.IllegalCapture");

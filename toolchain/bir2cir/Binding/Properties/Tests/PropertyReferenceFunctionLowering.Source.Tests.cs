@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class PropertyReferenceFunctionLowering
 {
@@ -50,7 +50,7 @@ static partial class PropertyReferenceFunctionLowering
             returned, arrayVariable, castVariable, nativeStatement, ownerStatement };
         var method = new BirFunctionDeclaration { Name = "make", Ret = function, Body = body,
             Params = new[] { new BirParameter { Name = "argument", Type = integer } } };
-        var occupied = new BirClassDefinition { Name = "dotkt$Owning_File$PropertyFunctionAdapter0" };
+        var occupied = new BirClassDefinition { Name = "kolt$Owning_File$PropertyFunctionAdapter0" };
         var constructor = new BirConstructor { Params = Array.Empty<BirParameter>(), Body = Array.Empty<IBirStatement>(),
             BaseArgs = new IBirExpression[] { Property() }, DelegationSig = new TypeNode[] { function } };
         var hierarchyArguments = new TypeNode[] { new TypeNode.Tv("type", 0) };
@@ -95,7 +95,7 @@ static partial class PropertyReferenceFunctionLowering
         Require(ReferenceEquals(storeSelected.Value.Value, selectedProperty) && namesakeFile.Types.Value.Length == 1,
             "a same-named function field must not adapt the property stored in the selected Any field");
         var synthesized = file.Types.Value.OfType<BirClassDefinition>().Where(t => t.Generated.OrDefault()).ToArray();
-        Require(synthesized.Length == 10 && synthesized[0].Name.Value == "dotkt$Owning_File$PropertyFunctionAdapter1"
+        Require(synthesized.Length == 10 && synthesized[0].Name.Value == "kolt$Owning_File$PropertyFunctionAdapter1"
             && synthesized.Select(t => t.Name.Value).Distinct().Count() == 10, "single adaptation, append order and allocator collision avoidance");
         LocalFieldDefinitions.BindSlots([sibling, file], 0);
         var storageSlots = new HashSet<int>();

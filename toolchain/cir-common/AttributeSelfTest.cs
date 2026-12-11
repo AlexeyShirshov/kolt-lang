@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using A = DotKt.Cir.AttributeArgument;
+using Kolt.Bir;
+using A = Kolt.Cir.AttributeArgument;
 
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 public static class AttributeSelfTest
 {

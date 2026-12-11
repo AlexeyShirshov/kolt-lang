@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClrMemberResolution
 {
@@ -109,16 +109,16 @@ static partial class ClrMemberResolution
         Action Clear, Action<TypeNode> SetType, Action<BirMemberReference> SetConstructor);
 
     static DelegateConstruction Construction(BirGraphValue node) => node switch {
-        BirNewClosure n => new(n.DotktDelegateSlot, n.FuncType.OrDefault(),
-            () => n.DotktDelegateSlot = default, t => n.FuncType = t, c => n.DelegateCtorRef = c),
-        BirNewDelegate n => new(n.DotktDelegateSlot, n.FuncType.OrDefault(),
-            () => n.DotktDelegateSlot = default, t => n.FuncType = t, c => n.DelegateCtorRef = c),
-        BirNewBoundDelegate n => new(n.DotktDelegateSlot, n.FuncType.OrDefault(),
-            () => n.DotktDelegateSlot = default, t => n.FuncType = t, c => n.DelegateCtorRef = c),
-        BirBoundClrDelegate n => new(n.DotktDelegateSlot, n.FuncType.OrDefault(),
-            () => n.DotktDelegateSlot = default, t => n.FuncType = t, c => n.DelegateCtorRef = c),
-        BirClrStaticDelegate n => new(n.DotktDelegateSlot, n.FuncType.OrDefault(),
-            () => n.DotktDelegateSlot = default, t => n.FuncType = t, c => n.DelegateCtorRef = c),
+        BirNewClosure n => new(n.KoltDelegateSlot, n.FuncType.OrDefault(),
+            () => n.KoltDelegateSlot = default, t => n.FuncType = t, c => n.DelegateCtorRef = c),
+        BirNewDelegate n => new(n.KoltDelegateSlot, n.FuncType.OrDefault(),
+            () => n.KoltDelegateSlot = default, t => n.FuncType = t, c => n.DelegateCtorRef = c),
+        BirNewBoundDelegate n => new(n.KoltDelegateSlot, n.FuncType.OrDefault(),
+            () => n.KoltDelegateSlot = default, t => n.FuncType = t, c => n.DelegateCtorRef = c),
+        BirBoundClrDelegate n => new(n.KoltDelegateSlot, n.FuncType.OrDefault(),
+            () => n.KoltDelegateSlot = default, t => n.FuncType = t, c => n.DelegateCtorRef = c),
+        BirClrStaticDelegate n => new(n.KoltDelegateSlot, n.FuncType.OrDefault(),
+            () => n.KoltDelegateSlot = default, t => n.FuncType = t, c => n.DelegateCtorRef = c),
         _ => null,
     };
 }

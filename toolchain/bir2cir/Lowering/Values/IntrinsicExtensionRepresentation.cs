@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // At a trusted intrinsic boundary, the selected CLR declaration owns its signature.
 // Stored generic values cross back to ordinary Kotlin value slots explicitly.

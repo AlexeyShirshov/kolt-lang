@@ -2,7 +2,7 @@
 
 package kotlin.collections
 
-// Kotlin/JVM's unsigned-array value classes implement Collection<U>, while DotKt gives them the same native-array
+// Kotlin/JVM's unsigned-array value classes implement Collection<U>, while Kolt gives them the same native-array
 // representation as the signed primitive arrays. Keep the upstream common generated source untouched and supply the
 // conversions, rendering and explicitly imported extension entry points from this CLR-owned fragment.
 // Query algorithms live in the array members; extension aliases must not lose their existing source surface.
@@ -96,7 +96,7 @@ public operator fun UByteArray.contains(element: UByte): Boolean = this.contains
 public operator fun UShortArray.contains(element: UShort): Boolean = this.contains(element)
 
 // Upstream contentToString delegates to joinToString through the JVM Collection supertype. These internal overloads
-// preserve that source body for DotKt's native unsigned arrays without adding another public Kotlin API.
+// preserve that source body for Kolt's native unsigned arrays without adding another public Kotlin API.
 @ExperimentalUnsignedTypes
 internal fun UIntArray.joinToString(separator: String, prefix: String, postfix: String): String =
     renderUnsignedArray(size, separator, prefix, postfix) { this[it].toString() }

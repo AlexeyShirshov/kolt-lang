@@ -1,6 +1,6 @@
 # Using .NET from Kotlin
 
-DotKt projects referenced assemblies into Kotlin declarations. You call real .NET types directly,
+Kolt projects referenced assemblies into Kotlin declarations. You call real .NET types directly,
 without generating or maintaining a wrapper library.
 
 ## 1. `import` a .NET type — that's the whole mechanism
@@ -55,8 +55,8 @@ fun main() {
 }
 ```
 
-The DotKt compiler enables the required Kotlin analysis feature automatically. Editors must analyze the project with
-DotKt's CLR target configuration; a generic Kotlin LSP does not know the `.ktproj` reference KLIBs or CLR language
+The Kolt compiler enables the required Kotlin analysis feature automatically. Editors must analyze the project with
+Kolt's CLR target configuration; a generic Kotlin LSP does not know the `.ktproj` reference KLIBs or CLR language
 settings and can therefore report false diagnostics for this interop surface.
 
 ## 3. Lambdas, delegates, and events
@@ -191,7 +191,7 @@ The supported explicit string formats are `LPStr`, `LPWStr`, `LPTStr`, and `LPUT
 is input-only: native code must not write through or retain its pointer. `[Out]` does not turn an immutable
 managed string into a writable buffer.
 
-String outputs use the standard CLR marshaller, not a DotKt allocator or custom marshaller. A `String?`
+String outputs use the standard CLR marshaller, not a Kolt allocator or custom marshaller. A `String?`
 return or `ClrRef<String?>` parameter requires explicit encoding through `DllImportAttribute.CharSet`
 (`Ansi`, `Unicode`, or `Auto`) or `MarshalAsAttribute` on that slot. The method CharSet is the available
 Kotlin-source return encoding. Use nullable strings when the native API can produce null:
@@ -218,7 +218,7 @@ old marshalled allocation; an unchanged pointer must not be freed by the callee.
 must not return the same allocation for the runtime to free twice. Never declare a borrowed/static,
 native-owned, or differently allocated pointer as a managed string output: keep `IntPtr`, copy using
 the appropriate `Marshal.PtrToString…` adapter, and explicitly apply the API's release function only
-when required. DotKt does not infer ownership from a name or native library.
+when required. Kolt does not infer ownership from a name or native library.
 
 A by-value `System.Text.StringBuilder` with `[Out]` (and optionally `[In]`) represents a writable,
 call-scoped buffer. Its encoding must be explicit; supported overrides are `LPStr`, `LPWStr`,
@@ -369,10 +369,10 @@ Some BCL types are *also* what a Kotlin stdlib type is bound to (`kotlin.text.St
 
 ## 8. Consuming your Kotlin from C#
 
-A DotKt assembly is plain public IL. A C# project can `<ProjectReference>` a `.ktproj`; Kotlin
+A Kolt assembly is plain public IL. A C# project can `<ProjectReference>` a `.ktproj`; Kotlin
 classes, properties, `suspend` functions (as `Task<T>`), and nullability annotations (`String?`
 → NRT) all surface naturally. Top-level functions live on the `<FileName>Kt` static class.
 
 For the full mapping rules and deliberate deviations, see
 [Kotlin on the CLR — what's different](kotlin-on-clr-differences.md) and the canonical
-[`docs/dotkt-semantics.md`](../dotkt-semantics.md).
+[`docs/kolt-semantics.md`](../kolt-semantics.md).

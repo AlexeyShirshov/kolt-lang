@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 [Flags]
 internal enum CarrierSite
@@ -25,7 +25,7 @@ internal sealed record CompilerCarrier(string Name, ImmutableArray<CarrierArgume
 // a descriptor never decodes BIR or grants an assembly Kotlin ABI ownership.
 internal static class CompilerCarrierCatalog
 {
-    internal const string Namespace = "DotKt.Runtime.CompilerServices.";
+    internal const string Namespace = "Kolt.Runtime.CompilerServices.";
     internal const string TypeAlias = Namespace + "KotlinTypeAliasAttribute";
     internal const string SourceCallable = Namespace + "KotlinSourceCallableAttribute";
     internal const string SourceAnnotations = Namespace + "KotlinSourceAnnotationsAttribute";

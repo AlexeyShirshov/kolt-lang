@@ -11,7 +11,7 @@ def slot_payloads(sites, inspector, role="exact"):
     for owner, key, target, *declaring in sites:
         matches = [attribute for attribute in owner.get(key, [])
                    if attribute.get("attr", {}).get("name") ==
-                   "DotKt.Runtime.CompilerServices.KotlinSlotMetadataAttribute"]
+                   "Kolt.Runtime.CompilerServices.KotlinSlotMetadataAttribute"]
         assert len(matches) <= 1, f"duplicate slot metadata on {target} {owner.get('name')!r}"
         method = owner if target == "Return" else declaring[0] if declaring else None
         attributes.extend((attribute, target, method, owner) for attribute in matches)
@@ -24,7 +24,7 @@ def slot_payloads(sites, inspector, role="exact"):
         if method is not None:
             records = [value for value in method.get("attrs", [])
                        if value.get("attr", {}).get("name") ==
-                       "DotKt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute"]
+                       "Kolt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute"]
             assert len(records) <= 1, "duplicate declaring identity"
             if records:
                 codec, content = records[0]["args"]
@@ -53,7 +53,7 @@ def type_payloads(declarations, inspector=None, facet="representation"):
     requests = []
     for declaration in declarations:
         matches = [a for a in declaration.get("attrs", []) if a.get("attr", {}).get("name") ==
-                   "DotKt.Runtime.CompilerServices.KotlinTypeMetadataAttribute"]
+                   "Kolt.Runtime.CompilerServices.KotlinTypeMetadataAttribute"]
         assert len(matches) <= 1, f"duplicate type metadata on {declaration.get('name')!r}"
         if matches:
             codec, content = matches[0]["args"]
@@ -83,7 +83,7 @@ def member_payloads_in_owners(owners, inspector=None):
 
 def _member_payloads(sites, inspector):
     requests, owners = [], []
-    prefix = "DotKt.Runtime.CompilerServices."
+    prefix = "Kolt.Runtime.CompilerServices."
     for method, owner in sites:
         attributes = method.get("attrs", [])
         members = [a for a in attributes if a["attr"].get("name") == prefix + "KotlinMemberMetadataAttribute"]
@@ -162,6 +162,6 @@ def metadata_record(arguments, inspector=None, declaration=None):
 
 def metadata_attribute(attribute, owner, inspector=None):
     declaration = owner if attribute["attr"]["name"] == (
-        "DotKt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute"
+        "Kolt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute"
     ) else None
     return metadata_record(attribute["args"], inspector, declaration)

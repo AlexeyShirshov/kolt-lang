@@ -1,5 +1,5 @@
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Constructor parameters are free reads in a saved adapter, not names to replace
 // inside a nested declaration's own region. These operations retain that lexical

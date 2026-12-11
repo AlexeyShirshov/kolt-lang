@@ -2,9 +2,9 @@ using System.Text;
 using System.Buffers;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using MessagePack;
 
 static partial class RoundtripMetadata
@@ -81,7 +81,7 @@ static partial class RoundtripMetadata
     static void DeclarationIdentityCodecSelfTest()
     {
         const string digest = "00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f";
-        const string id = "dotkt-declaration-v1:" + digest;
+        const string id = "kolt-declaration-v1:" + digest;
         var encoded = DeclarationIdentityCodec.Encode(new(id));
         var wire = new MessagePackReader(encoded);
         if (wire.ReadMapHeader() != 1 || wire.ReadInt32() != 0 || wire.NextMessagePackType != MessagePackType.Binary
@@ -89,7 +89,7 @@ static partial class RoundtripMetadata
             || !hash.ToArray().SequenceEqual(Convert.FromHexString(digest))
             || DeclarationIdentityCodec.Decode(BirCarrier.MessagePackV1, encoded, 0, constructor: false).Id != id)
             throw new InvalidOperationException("Declaration ID wire format changed the original hash or retained its textual prefix");
-        foreach (var text in new[] { "helper|alias", "dotkt-declaration-v1:" + digest.ToUpperInvariant(), "\ud800" })
+        foreach (var text in new[] { "helper|alias", "kolt-declaration-v1:" + digest.ToUpperInvariant(), "\ud800" })
         {
             var source = new DeclarationIdentityMetadata(text, ConstructorPrimary: false);
             var bytes = DeclarationIdentityCodec.Encode(source);

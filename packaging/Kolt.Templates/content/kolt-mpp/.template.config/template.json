@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Kolt",
+  "classifications": [ "Console", "Kotlin", "Kolt", "Multiplatform" ],
+  "identity": "Kolt.Templates.Mpp",
+  "name": "Kolt Multiplatform Application",
+  "description": "A Kotlin multiplatform (common `expect` + CLR `actual`) application built to .NET via the Kolt.Sdk.Mpp SDK. Ships the global.json the nested-SDK resolver needs, so it builds out of the box.",
+  "shortName": "kolt-mpp",
+  "tags": { "language": "Kotlin", "type": "project" },
+  "sourceName": "KoltApp",
+  "preferNameDirectory": true,
+  "symbols": {
+    "Framework": {
+      "type": "parameter",
+      "description": "The target framework for the project.",
+      "datatype": "choice",
+      "choices": [ { "choice": "net10.0", "description": ".NET 10" } ],
+      "defaultValue": "net10.0",
+      "replaces": "net10.0"
+    }
+  }
+}

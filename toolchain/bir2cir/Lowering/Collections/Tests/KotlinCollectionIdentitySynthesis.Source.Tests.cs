@@ -1,13 +1,13 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class KotlinCollectionIdentitySynthesis
 {
     internal static void SourceSelfTest()
     {
-        var metadata = new ReferenceDotKtMetadata();
-        metadata.DotKtOwners.UnionWith(new[] { Iterable, MutableIterable, Collection, MutableCollection, List, MutableList, Set, MutableSet });
+        var metadata = new ReferenceKoltMetadata();
+        metadata.KoltOwners.UnionWith(new[] { Iterable, MutableIterable, Collection, MutableCollection, List, MutableList, Set, MutableSet });
         var refs = ReferenceMetadataIndex.DefaultDemandTestIndex(metadata);
         var mutableSet = new BirClassDefinition { Name = "MutableSetOwner", Kind = "class",
             Interfaces = new TypeNode[] { new TypeNode.Fqn(MutableSet) } };
@@ -82,8 +82,8 @@ sealed partial class ReferenceMetadataIndex
 {
     internal static ReferenceMetadataIndex BottomCollectionProofTestIndex()
     {
-        var metadata = new ReferenceDotKtMetadata();
-        metadata.DotKtOwners.Add("ReferencedList");
+        var metadata = new ReferenceKoltMetadata();
+        metadata.KoltOwners.Add("ReferencedList");
         var index = DefaultDemandTestIndex(metadata);
         index._physicalTypeBySemanticName["ReferencedList"] = "ReferencedList`1";
         index._referenceTypeShapesByPhysicalOwner["ReferencedList`1"] = new ReferenceTypeShape(1, "class", null,

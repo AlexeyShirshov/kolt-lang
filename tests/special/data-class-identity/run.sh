@@ -23,7 +23,7 @@ for codec in json msgpack; do
     run="$OUT/$codec"
     mkdir -p "$run/bir" "$run/cir" "$run/il" "$run/ref" "$run/runtime-cir" "$run/runtime-il"
     "$KOTC" "$HERE/producer.kt" -no-stdlib -classpath "$FE_KLIB" \
-        -P "plugin:dotkt:bir-format=$codec" -d "$run/bir"
+        -P "plugin:kolt:bir-format=$codec" -d "$run/bir"
     dotnet "$BIR2CIR_DLL" "$run/cir" --compile-refs "$lowering_refs" --cir-format="$codec" \
         "$run/bir/producer.bir.$codec"
     dotnet "$ILEMIT_DLL" "$run/il" DataIdentity --compile-refs "$emission_refs" \
@@ -49,7 +49,7 @@ for codec in json msgpack; do
         dotnet "$inspector" --native-data-identity "$OUT/native/Native.dll" "$run/$view/klib/Native.klib"
         mkdir -p "$run/$view/consumer-bir" "$run/$view/consumer-cir" "$run/$view/consumer-il"
         "$KOTC" "$HERE/consumer.kt" -no-stdlib -classpath "$FE_KLIB$cp_sep$producer_klib" \
-            -P "plugin:dotkt:bir-format=$codec" -d "$run/$view/consumer-bir"
+            -P "plugin:kolt:bir-format=$codec" -d "$run/$view/consumer-bir"
         dotnet "$BIR2CIR_DLL" "$run/$view/consumer-cir" --cir-format="$codec" \
             --compile-refs "$(refset_join "$lowering_refs" "$producer")" "$run/$view/consumer-bir/consumer.bir.$codec"
         if [[ "$codec" == json && "$view" == ref ]]; then
@@ -64,7 +64,7 @@ for codec in json msgpack; do
         dotnet "$ILEMIT_DLL" "$run/$view/consumer-il" DataIdentityConsumer \
             --compile-refs "$(refset_join "$emission_refs" "$producer")" \
             --runtime-refs "$(refset_join "$STDLIB_RT_DLL" "$run/il/DataIdentity.dll")" \
-            --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" "$run/$view/consumer-cir/"*.cir."$codec"
+            --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" "$run/$view/consumer-cir/"*.cir."$codec"
         write_runtimeconfig "$run/$view/consumer-il" DataIdentityConsumer
         dotnet "$inspector" --data-consumer-accessors "$run/$view/consumer-il/DataIdentityConsumer.dll"
         cp "$STDLIB_RT_DLL" "$run/il/DataIdentity.dll" "$run/$view/consumer-il/"

@@ -1,7 +1,7 @@
 // feature fixture — the suspend functional-VALUE / callable-reference / suspend-lambda / interface-member family.
 // Invoking a stored `suspend (...) -> R` value (arity >= 2, the general N-arg cold protocol), a callable
 // reference to a suspend fn, a bare/capturing suspend lambda, and a virtual suspend interface member. Driven by
-// the shared `dotkt.support.blockOn` harness; each former case's `main` + stdout-golden becomes one @TestAttribute
+// the shared `kolt.support.blockOn` harness; each former case's `main` + stdout-golden becomes one @TestAttribute
 // method preserving every value 1:1 (`// <expected>`).
 //
 // Coverage preserved (old case -> method):
@@ -17,7 +17,7 @@
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import System.Threading.Tasks.Task
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // ---- il-suspendval2 ------------------------------------------------------------------------------------------
 suspend fun suspendFunctionValueStoredAdd(a: Int, b: Int): Int = a + b

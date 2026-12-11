@@ -23,5 +23,5 @@ fun main() {
     var value = 9
     NativeMethods.Increment(byref(value))
     check(value == 10)
-    println("DotKt consumes C# P/Invoke: OK")
+    println("Kolt consumes C# P/Invoke: OK")
 }

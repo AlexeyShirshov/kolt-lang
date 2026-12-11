@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // A capturing lambda needs a CLR class with capture fields, a field-initializing
-// constructor and an invoke method. That representation belongs in bir2cir, not kotc.
+// constructor and an invoke method. That representation belongs in bir2cir, not koltc.
 // ClosureSynthesis.Source.cs handles the owning file; TypedMaterialized.cs handles
 // exact newly authored work items. Both consume synthClass ingredients bottom-up
 // and append unique physical types before suspend reconstruction needs them.

@@ -298,7 +298,7 @@ public class BidirectionalTests
         var ctorParam = typeof(BidirectionalNullableCtor).GetConstructors().Single().GetParameters().Single();
         var methodParam = typeof(BidirectionalNullableCtor)
             .GetMethod(nameof(BidirectionalNullableCtor.takeNullable))!.GetParameters().Single();
-        // A nested Kotlin class becomes a real CLR nested type (kotc flattens it into the file's type list with a
+        // A nested Kotlin class becomes a real CLR nested type (koltc flattens it into the file's type list with a
         // `nestedIn` marker); its ctor param must be annotated like any other.
         var nestedCtorParam = typeof(BidirectionalNullableCtor.Nested)
             .GetConstructors().Single().GetParameters().Single();

@@ -11,7 +11,7 @@ cat > "$ws/nuget.config" <<EOF
 <fallbackPackageFolders><clear /></fallbackPackageFolders>
 <packageSources><clear /><add key="local" value="$feed" /></packageSources></configuration>
 EOF
-for spec in "DotKt.Sdk/$version|$kt/App.ktproj" "Microsoft.NET.Sdk|$cs/Control.csproj"; do
+for spec in "Kolt.Sdk/$version|$kt/App.ktproj" "Microsoft.NET.Sdk|$cs/Control.csproj"; do
   sdk="${spec%%|*}"; project="${spec#*|}"
   cat > "$project" <<'EOF'
 <Project Sdk="SDK_PLACEHOLDER"><PropertyGroup>
@@ -50,7 +50,7 @@ inspect() { dotnet "$ws/inspector/ManifestInspector.dll" "$@"; }
 build() {
   local project="$1" stage="$2"; shift 2
   local no_csc=()
-  [[ "$project" != *.ktproj ]] || no_csc=(-p:UseSharedCompilation=false -p:CscToolExe=dotkt-csc-must-not-run)
+  [[ "$project" != *.ktproj ]] || no_csc=(-p:UseSharedCompilation=false -p:CscToolExe=kolt-csc-must-not-run)
   dotnet build "$project" -v:q --nologo "${no_csc[@]}" "$@" > "$ws/$stage.log" 2>&1
 }
 out="bin/Debug/net10.0"; obj="obj/Debug/net10.0"
@@ -64,7 +64,7 @@ pair() {
   inspect --kotlin "$kt/$out/Versioned.dll"
 }
 check() { inspect --managed "$@" "$kt/$out/Versioned.dll"; }
-state() { stat -c '%y' "$kt/$out/Versioned.dll" "$kt/$obj/dotkt-ilemit.stamp" "$kt/$obj/dotkt-emit-options.txt"; }
+state() { stat -c '%y' "$kt/$out/Versioned.dll" "$kt/$obj/kolt-ilemit.stamp" "$kt/$obj/kolt-emit-options.txt"; }
 frontend() { stat -c '%y' "$kt/$obj/bir/.stamp" "$kt/$obj/cir/.stamp"; }
 
 pair default
@@ -154,7 +154,7 @@ build "$kt/App.ktproj" framework-option-noop "${defaults[@]}" "${explicit[@]}" -
 [[ "$front_before" == "$(frontend)" ]] || { echo 'documentation/host options recompiled Kotlin' >&2; exit 1; }
 
 # Separately compiled Kotlin and C# consumers must encode the producer's nonzero AssemblyRef version and run.
-for spec in "DotKt.Sdk/$version|Kotlin consumer|Consumer.ktproj" "Microsoft.NET.Sdk|CSharp consumer|Consumer.csproj"; do
+for spec in "Kolt.Sdk/$version|Kotlin consumer|Consumer.ktproj" "Microsoft.NET.Sdk|CSharp consumer|Consumer.csproj"; do
   sdk="${spec%%|*}"; rest="${spec#*|}"; consumer="$ws/${rest%%|*}"; project="${rest#*|}"
   mkdir "$consumer"
   cat > "$consumer/$project" <<EOF

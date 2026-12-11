@@ -12,7 +12,7 @@
             "type": { "t": "fqn", "name": "kotlin.Int" },
             "bindings": [
               {
-                "id": "dotkt$b0",
+                "id": "kolt$b0",
                 "phase": "recv",
                 "kind": "value",
                 "stable": false,
@@ -21,13 +21,13 @@
                 "expr": { "k": "callStatic", "owner": null, "method": "mk", "sig": [], "args": [] }
               },
               {
-                "id": "dotkt$b1",
+                "id": "kolt$b1",
                 "phase": "default",
                 "kind": "value",
                 "stable": false,
                 "type": { "t": "fqn", "name": "kotlin.Int" },
                 "role": "default of parameter 'a' of 'outer'",
-                "expr": { "k": "bindRef", "id": "dotkt$b0", "sty": { "t": "fqn", "name": "kotlin.Int" } }
+                "expr": { "k": "bindRef", "id": "kolt$b0", "sty": { "t": "fqn", "name": "kotlin.Int" } }
               }
             ],
             "expr": {
@@ -39,7 +39,7 @@
                 { "t": "fqn", "name": "kotlin.Int" }
               ],
               "args": [
-                { "k": "bindRef", "id": "dotkt$b0", "sty": { "t": "fqn", "name": "kotlin.Int" } },
+                { "k": "bindRef", "id": "kolt$b0", "sty": { "t": "fqn", "name": "kotlin.Int" } },
                 {
                   "k": "callEval",
                   "type": { "t": "fqn", "name": "kotlin.Int" },
@@ -51,7 +51,7 @@
                       "stable": false,
                       "type": { "t": "fqn", "name": "kotlin.Int" },
                       "role": "argument 'x' of 'inner'",
-                      "expr": { "k": "bindRef", "id": "dotkt$b1", "sty": { "t": "fqn", "name": "kotlin.Int" } }
+                      "expr": { "k": "bindRef", "id": "kolt$b1", "sty": { "t": "fqn", "name": "kotlin.Int" } }
                     }
                   ],
                   "expr": {

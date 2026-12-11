@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Cir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Cir;
+using Kolt.Bir.Lowering;
 
 static partial class ExternalGenericConstraintValidation
 {

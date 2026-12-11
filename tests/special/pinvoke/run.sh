@@ -21,7 +21,7 @@ CACHE="$ROOT/build/test-package-cache"
 rm -rf "$OUT"
 mkdir -p "$OUT/native" "$OUT/inspector"
 if [[ -d "$CACHE" ]]; then
-	find "$CACHE" -mindepth 1 -maxdepth 1 -type d -iname 'dotkt.*' -exec rm -rf -- {} +
+	find "$CACHE" -mindepth 1 -maxdepth 1 -type d -iname 'kolt.*' -exec rm -rf -- {} +
 fi
 
 # Exec must report the compiler error at quiet verbosity even when its source
@@ -35,11 +35,11 @@ if dotnet build "$ROOT/tests/special/pinvoke/diagnostic/PInvokeDiagnostic.ktproj
     -p:DiagnosticSource="$diagnostic_source" --no-incremental -v:q --nologo >"$OUT/diagnostic.log" 2>&1; then
     die "unsupported P/Invoke unexpectedly compiled"
 fi
-grep -F "error DOTKTPINVOKE001: P/Invoke 'unsupportedCallback' does not support parameter 'callback' of type 'fnptr(System.Int32[,]) -> System.Int32'" "$OUT/diagnostic.log" | \
+grep -F "error KOLTPINVOKE001: P/Invoke 'unsupportedCallback' does not support parameter 'callback' of type 'fnptr(System.Int32[,]) -> System.Int32'" "$OUT/diagnostic.log" | \
     grep -F "$diagnostic_source(7," >/dev/null || { cat "$OUT/diagnostic.log"; die "quiet build lost compiler diagnostic or source"; }
 
 cc -shared -fPIC "$ROOT/tests/special/pinvoke/native/probe.c" \
-	-o "$OUT/native/libdotkt_pinvoke_probe.so"
+	-o "$OUT/native/libkolt_pinvoke_probe.so"
 dotnet build "$ROOT/tests/special/pinvoke/inspector/PInvokeInspector.csproj" \
 	-c Release -o "$OUT/inspector" -v:q --nologo
 dotnet build "$ROOT/tests/special/pinvoke/consumer/PInvokeConsumer.ktproj" \
@@ -52,12 +52,12 @@ dotnet build "$ROOT/tests/special/pinvoke/kotlin-consumes-csharp/PInvokeKotlinCo
 PRODUCER_DLL="$ROOT/tests/special/pinvoke/producer/bin/Release/net10.0/PInvokeProducer.dll"
 PRODUCER_REF="$ROOT/tests/special/pinvoke/producer/obj/Release/net10.0/ref/PInvokeProducer.dll"
 PRODUCER_KLIB="$ROOT/tests/special/pinvoke/consumer/obj/Release/net10.0/klib/PInvokeProducer.klib"
-PRODUCER_KLIB_RSP="$ROOT/tests/special/pinvoke/consumer/obj/Release/net10.0/dotkt-reference-klibs.rsp"
+PRODUCER_KLIB_RSP="$ROOT/tests/special/pinvoke/consumer/obj/Release/net10.0/kolt-reference-klibs.rsp"
 CONSUMER_DLL="$ROOT/tests/special/pinvoke/consumer/bin/Release/net10.0/PInvokeConsumer.dll"
 CSHARP_CONSUMER_DLL="$ROOT/tests/special/pinvoke/csharp-consumer/bin/Release/net10.0/PInvokeCSharpConsumer.dll"
 CSHARP_PRODUCER_KLIB="$ROOT/tests/special/pinvoke/kotlin-consumes-csharp/obj/Release/net10.0/klib/PInvokeCSharpProducer.klib"
 CSHARP_PRODUCER_REF="$ROOT/tests/special/pinvoke/csharp-producer/obj/Release/net10.0/ref/PInvokeCSharpProducer.dll"
-CSHARP_KLIB_RSP="$ROOT/tests/special/pinvoke/kotlin-consumes-csharp/obj/Release/net10.0/dotkt-reference-klibs.rsp"
+CSHARP_KLIB_RSP="$ROOT/tests/special/pinvoke/kotlin-consumes-csharp/obj/Release/net10.0/kolt-reference-klibs.rsp"
 KOTLIN_CSHARP_CONSUMER_DLL="$ROOT/tests/special/pinvoke/kotlin-consumes-csharp/bin/Release/net10.0/PInvokeKotlinConsumesCSharp.dll"
 INSPECTOR="$OUT/inspector/PInvokeInspector.dll"
 for artifact in "$PRODUCER_DLL" "$PRODUCER_REF" "$PRODUCER_KLIB" "$CONSUMER_DLL" "$CSHARP_CONSUMER_DLL" \

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class BottomCollectionNativeViews
 {
@@ -56,7 +56,7 @@ static partial class BottomCollectionNativeViews
 
     internal static ViewTarget? SelectView(ReferenceMetadataIndex refs, IBirExpression value, TypeNode target) =>
         value != null && refs != null && TryTarget(target, out var helper, out var element)
-            && refs.HasDotKtOwner("kotlin.collections.Collection") ? new(target, helper, element) : null;
+            && refs.HasKoltOwner("kotlin.collections.Collection") ? new(target, helper, element) : null;
 
     internal static BirGenericStatic ViewCall(ReferenceMetadataIndex refs, IBirExpression value,
         ViewTarget view, bool safe = false, bool sourceStorage = false, bool crossingCheck = false)
@@ -87,7 +87,7 @@ static partial class BottomCollectionNativeViews
     // or implementing-slot policy is changed.
     internal static void MaterializeNullableCrossings(BirFileDeclaration root, ReferenceMetadataIndex refs)
     {
-        if (!refs.HasDotKtOwner("kotlin.collections.Collection")) return;
+        if (!refs.HasKoltOwner("kotlin.collections.Collection")) return;
         Walk(root);
         void Walk(BirGraphValue node)
         {

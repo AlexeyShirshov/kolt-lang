@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
 # The PACKAGED-SDK gate exercises the shipping nupkg-resolution path — a project that
-# resolves `DotKt.Sdk` / `DotKt.Sdk.Mpp` + the implicit `DotKt.Toolchain` / `DotKt.Stdlib` PackageReferences
+# resolves `Kolt.Sdk` / `Kolt.Sdk.Mpp` + the implicit `Kolt.Toolchain` / `Kolt.Stdlib` PackageReferences
 # from real .nupkgs in a NuGet feed. `tests/msbuild/run.sh` uses the IN-REPO dev entry (eng/KotlinClr.targets,
 # hard-coded tool paths) and never restores a nupkg, so packaging-only bugs slip past it — 0.9.5 shipped
 # broken twice for exactly this reason (#131 stale SDK version, #132 a Library's non-copy-local reference
 # never reaching bir2cir/ilemit). This suite uses the 5 nupkgs from the local feed and drives isolated
 # scenarios through `dotnet build`/`dotnet run` from that feed only:
-#   toolchain-assembly-identity — directly opens the three CLR executables shipped inside DotKt.Toolchain and
-#              requires their assembly, file, and informational versions to match DotKt.Versions.props.
-#   exe      — a plain `Sdk="DotKt.Sdk"` Exe under a punctuation/whitespace-containing path: build + RUN, assert
+#   toolchain-assembly-identity — directly opens the three CLR executables shipped inside Kolt.Toolchain and
+#              requires their assembly, file, and informational versions to match Kolt.Versions.props.
+#   exe      — a plain `Sdk="Kolt.Sdk"` Exe under a punctuation/whitespace-containing path: build + RUN, assert
 #              stdout, and prove each >8191-byte compiler argument set travels through a packaged response file.
 #   incremental-emission — C#-only recompilation retains Kotlin execution/metadata and separate consumers;
 #              true no-op rebuilds preserve DLL timestamps and skip downstream C# compilation.
 #   application-manifest — Windows apphost native manifest parity with C#, build/publish and incremental inputs.
 #   reference-assembly — opt-in SDK reference image used by both Kotlin and C# ProjectReferences.
 #   portable-pdb — Kotlin source maps and matching PE/PDB identity through build, publish, and clean.
-#   multi-target-klib-references — one parallel two-TFM producer plus matching C# and DotKt consumers: preserve
+#   multi-target-klib-references — one parallel two-TFM producer plus matching C# and Kolt consumers: preserve
 #              target-specific references/sources/KLIB ownership, metadata, runtime/IL validity and independent
 #              no-op/deletion behavior; also pin the unsupported-TFM restore diagnostic.
-#   library  — a `Library` that PackageReferences a SECOND DotKt library (packed as its own nupkg) and calls
+#   library  — a `Library` that PackageReferences a SECOND Kolt library (packed as its own nupkg) and calls
 #              into it. A package runtime dll is NOT copy-local for OutputType=Library, so under the old
 #              copy-local-glob targets that reference never reached ilemit -> the emit FAILED (#132-general).
 #              This is the case the gate exists to hold: build succeeds + the emitted dll carries the call.
@@ -31,9 +31,9 @@
 #              Task.Delay; a separately compiled packaged-SDK Kotlin Exe restores and drives both a top-level call
 #              and an overriding cross-module super call, observes return-before-resume, and both emitted assemblies
 #              pass ILVerify (#137, #439).
-#   mpp      — a `Sdk="DotKt.Sdk.Mpp"` multiplatform Exe (common `expect` + clr `actual`): the MPP SDK path
+#   mpp      — a `Sdk="Kolt.Sdk.Mpp"` multiplatform Exe (common `expect` + clr `actual`): the MPP SDK path
 #              end-to-end through nupkg resolution. build + RUN, assert stdout.
-#   template — install DotKt.Templates, scaffold the CLI template, then build + RUN it.
+#   template — install Kolt.Templates, scaffold the CLI template, then build + RUN it.
 #   mpp-template — scaffold the MPP template and verify both SDK pins before build + RUN.
 #
 # Isolation (defeats the cache-masking landmine): every project the cases drive restores through a per-run
@@ -60,22 +60,22 @@ while (( $# )); do
 	esac
 done
 
-# The package version the pack stamps (single-sourced in DotKt.Versions.props). The Sdk="DotKt.Sdk/$VER"
+# The package version the pack stamps (single-sourced in Kolt.Versions.props). The Sdk="Kolt.Sdk/$VER"
 # reference, the second library's PackageReference, and the MPP global.json all pin THIS version, so a
-# version skew between the props and the SDK's embedded DotKtVersion (the #131 class of bug) surfaces here as
+# version skew between the props and the SDK's embedded KoltVersion (the #131 class of bug) surfaces here as
 # a restore failure rather than a silent stale-toolchain pull.
-VER_PREFIX="$(grep -oP '<DotKtVersionPrefix>\K[^<]+' "$ROOT/packaging/DotKt.Versions.props")"
-VER_SUFFIX="$(grep -oP '<DotKtVersionSuffix>\K[^<]*' "$ROOT/packaging/DotKt.Versions.props")"
+VER_PREFIX="$(grep -oP '<KoltVersionPrefix>\K[^<]+' "$ROOT/packaging/Kolt.Versions.props")"
+VER_SUFFIX="$(grep -oP '<KoltVersionSuffix>\K[^<]*' "$ROOT/packaging/Kolt.Versions.props")"
 VER="$VER_PREFIX${VER_SUFFIX:+-$VER_SUFFIX}"
-[[ -n "$VER" ]] || die "could not read DotKtVersionPrefix from packaging/DotKt.Versions.props"
-KOTLIN_VER="$(grep -oP '<DotKtKotlinVersion>\K[^<]+' "$ROOT/packaging/DotKt.Versions.props")"
-[[ -n "$KOTLIN_VER" ]] || die "could not read DotKtKotlinVersion from packaging/DotKt.Versions.props"
+[[ -n "$VER" ]] || die "could not read KoltVersionPrefix from packaging/Kolt.Versions.props"
+KOTLIN_VER="$(grep -oP '<KoltKotlinVersion>\K[^<]+' "$ROOT/packaging/Kolt.Versions.props")"
+[[ -n "$KOTLIN_VER" ]] || die "could not read KoltKotlinVersion from packaging/Kolt.Versions.props"
 FEED="$ROOT/build/nuget-feed"
 
 python3 "$ROOT/tests/packaged-sdk/test_stdlib_build.py"
 
 # 1. CI already packed and checked these inputs. Local runs keep the standalone pack and idempotency check.
-if [[ "${DOTKT_VERIFY_PREBUILT_FEED:-0}" == 1 ]]; then
+if [[ "${KOLT_VERIFY_PREBUILT_FEED:-0}" == 1 ]]; then
 	make -C "$ROOT" verify-prebuilt-feed
 else
 	info "packing 5 nupkgs (version $VER) -> $FEED"
@@ -107,7 +107,7 @@ EOF
 # inside the scratch workspace keeps the gate out of the machine-global store under $HOME, so two worktrees
 # running this gate at once cannot collide over one shared hive — issue #250, which surfaced as
 # ThrowMoreThanOneMatchException / "Could not find the template package containing template ...".
-# The hive is per CASE rather than per run because installing DotKt.Templates into a hive that already carries
+# The hive is per CASE rather than per run because installing Kolt.Templates into a hive that already carries
 # it must not happen: without --force it is a hard error, and WITH --force the engine appends a SECOND
 # registration for the same id so every later scaffold in that hive hits the same ambiguity error. A fresh hive
 # per case needs neither. $WS is wiped at the top of every run, so the hives are disposable and nothing needs
@@ -123,8 +123,8 @@ dotnet_new() { # <hive> <dotnet-new-args>...
 # the package out of the scratch hive and otherwise pass, quietly restoring the cross-worktree race.
 hive_isolated() { # <case-name> <hive> — true iff the install landed the package IN this case's hive
 	local name="$1" hive="$2"
-	if find "$hive" -name "DotKt.Templates.$VER.nupkg" -print -quit 2>/dev/null | grep -q .; then return 0; fi
-	fail "$name" "dotnet new installed outside the scratch template hive" "no DotKt.Templates.$VER.nupkg under ${hive#"$ROOT/"}"
+	if find "$hive" -name "Kolt.Templates.$VER.nupkg" -print -quit 2>/dev/null | grep -q .; then return 0; fi
+	fail "$name" "dotnet new installed outside the scratch template hive" "no Kolt.Templates.$VER.nupkg under ${hive#"$ROOT/"}"
 	return 1
 }
 
@@ -361,12 +361,12 @@ fi
 # ---------------------------------------------------------------------------------------------------------
 # Case: toolchain-assembly-identity — inspect the CLR executables as shipped in the nupkg, not the build-tree
 # copies. Package version and assembly identity are separate metadata surfaces; both are sourced from
-# DotKt.Versions.props and must not drift independently (#677).
+# Kolt.Versions.props and must not drift independently (#677).
 # ---------------------------------------------------------------------------------------------------------
 case_toolchain_assembly_identity() {
 	local d="$WS/toolchain-assembly-identity"; mkdir -p "$d"
-	local nupkg; nupkg="$(find "$FEED" -maxdepth 1 -name "DotKt.Toolchain.$VER.nupkg" | head -1)"
-	[[ -f "$nupkg" ]] || { fail toolchain-assembly-identity "DotKt.Toolchain.$VER.nupkg not packed"; return; }
+	local nupkg; nupkg="$(find "$FEED" -maxdepth 1 -name "Kolt.Toolchain.$VER.nupkg" | head -1)"
+	[[ -f "$nupkg" ]] || { fail toolchain-assembly-identity "Kolt.Toolchain.$VER.nupkg not packed"; return; }
 	if ! have_refcheck; then
 		fail toolchain-assembly-identity "the metadata verdict cannot be taken — refcheck did not build"; return
 	fi
@@ -404,7 +404,7 @@ case_exe() {
 	# every host. The net10.0 reference sets are also long enough to trip cmd.exe when passed inline.
 	local d="$WS/exe O'Brien response-file"; mkdir -p "$d"; cp "$NUGET_CONFIG" "$d/nuget.config"
 	cat > "$d/App.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$VER">
+<Project Sdk="Kolt.Sdk/$VER">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -415,25 +415,25 @@ case_exe() {
   </ItemGroup>
   <!-- Public toolchain-extension contract: the target returns only KLIBs projected from this TFM's resolved
        references. The embedded frontend stdlib remains available through its dedicated property. -->
-  <Target Name="AssertDotKtKlibReferences"
+  <Target Name="AssertKoltKlibReferences"
           BeforeTargets="KotlinCompile"
-          DependsOnTargets="DotKtResolveKlibReferences">
+          DependsOnTargets="KoltResolveKlibReferences">
     <ItemGroup>
-      <_MissingReferenceKlib Include="@(DotKtResolvedKlibReference)" Condition="!Exists('%(FullPath)')" />
-      <_ReferenceWithoutSource Include="@(DotKtResolvedKlibReference)"
+      <_MissingReferenceKlib Include="@(KoltResolvedKlibReference)" Condition="!Exists('%(FullPath)')" />
+      <_ReferenceWithoutSource Include="@(KoltResolvedKlibReference)"
                                Condition="'%(SourceAssembly)' == '' or !Exists('%(SourceAssembly)')" />
-      <_WrongReferenceTfm Include="@(DotKtResolvedKlibReference)"
+      <_WrongReferenceTfm Include="@(KoltResolvedKlibReference)"
                           Condition="'%(TargetFramework)' != '\$(TargetFramework)'" />
-      <_RelativeReferenceKlib Include="@(DotKtResolvedKlibReference)"
+      <_RelativeReferenceKlib Include="@(KoltResolvedKlibReference)"
                               Condition="'%(Identity)' != '%(FullPath)'" />
     </ItemGroup>
-    <Error Condition="'@(DotKtResolvedKlibReference)' == ''" Text="DotKtResolvedKlibReference was not published." />
-    <Error Condition="'@(_MissingReferenceKlib)' != ''" Text="DotKtResolvedKlibReference contains missing files: @(_MissingReferenceKlib)" />
-    <Error Condition="'@(_ReferenceWithoutSource)' != ''" Text="DotKtResolvedKlibReference lost SourceAssembly: @(_ReferenceWithoutSource)" />
-    <Error Condition="'@(_WrongReferenceTfm)' != ''" Text="DotKtResolvedKlibReference has the wrong TargetFramework: @(_WrongReferenceTfm)" />
-    <Error Condition="'@(_RelativeReferenceKlib)' != ''" Text="DotKtResolvedKlibReference identity was not absolute: @(_RelativeReferenceKlib)" />
-    <Error Condition="'\$(DotKtStdlib)' == '' or !Exists('\$(DotKtStdlib)')" Text="DotKtStdlib was not published as a dedicated property." />
-    <Error Condition="'\$(DotKtKotlinVersion)' != '$KOTLIN_VER'" Text="DotKtKotlinVersion was '\$(DotKtKotlinVersion)', expected '$KOTLIN_VER'." />
+    <Error Condition="'@(KoltResolvedKlibReference)' == ''" Text="KoltResolvedKlibReference was not published." />
+    <Error Condition="'@(_MissingReferenceKlib)' != ''" Text="KoltResolvedKlibReference contains missing files: @(_MissingReferenceKlib)" />
+    <Error Condition="'@(_ReferenceWithoutSource)' != ''" Text="KoltResolvedKlibReference lost SourceAssembly: @(_ReferenceWithoutSource)" />
+    <Error Condition="'@(_WrongReferenceTfm)' != ''" Text="KoltResolvedKlibReference has the wrong TargetFramework: @(_WrongReferenceTfm)" />
+    <Error Condition="'@(_RelativeReferenceKlib)' != ''" Text="KoltResolvedKlibReference identity was not absolute: @(_RelativeReferenceKlib)" />
+    <Error Condition="'\$(KoltStdlib)' == '' or !Exists('\$(KoltStdlib)')" Text="KoltStdlib was not published as a dedicated property." />
+    <Error Condition="'\$(KoltKotlinVersion)' != '$KOTLIN_VER'" Text="KoltKotlinVersion was '\$(KoltKotlinVersion)', expected '$KOTLIN_VER'." />
   </Target>
 </Project>
 EOF
@@ -470,7 +470,7 @@ EOF
 	mkdir -p "$d/a" "$d/b" "$d/c"
 	printf '%s\n' 'package a' 'class One { fun value() = "A" }' > "$d/a/Probe.kt"
 	printf '%s\n' 'package b' 'class Two { fun value() = "B" }' > "$d/b/probe.kt"
-	# Where the filesystem permits it, also cover case-only source paths in kotc's response file.
+	# Where the filesystem permits it, also cover case-only source paths in koltc's response file.
 	if [[ ! -e "$d/a/probe.kt" ]]; then mv "$d/b/probe.kt" "$d/a/probe.kt"; fi
 	printf '%s\n' 'package c' 'class Three { fun value() = "C" }' > "$d/c/Probe__2.kt"
 	local expected="packaged exe ok: 5" actual rc=0 manifest_error="" projected_klib=""
@@ -484,26 +484,26 @@ EOF
 	elif [[ -e "$d/obj/Debug/net10.0/bir/KIR@Raw.txt" ]]; then
 		fail exe "compiler generated an unused full IR debug dump"
 	elif ! manifest_error="$(compare_klib_manifest_versions \
-		"$WS/pkgs/dotkt.toolchain/$VER/tools/kotlin-stdlib-clr-frontend.klib" "$projected_klib")"; then
+		"$WS/pkgs/kolt.toolchain/$VER/tools/kolt-stdlib-clr-frontend.klib" "$projected_klib")"; then
 		fail exe "projected KLIB manifest does not match the pinned frontend" "$manifest_error"
-	elif [[ ! -s "$d/obj/Debug/net10.0/dotkt-kotc.rsp" \
-		|| ! -s "$d/obj/Debug/net10.0/dotkt-bir2cir.rsp" \
-		|| ! -s "$d/obj/Debug/net10.0/dotkt-ilemit.rsp" ]]; then
+	elif [[ ! -s "$d/obj/Debug/net10.0/kolt-koltc.rsp" \
+		|| ! -s "$d/obj/Debug/net10.0/kolt-bir2cir.rsp" \
+		|| ! -s "$d/obj/Debug/net10.0/kolt-ilemit.rsp" ]]; then
 		fail exe "packaged compiler pipeline did not materialize all three response files"
-	elif (( $(wc -c < "$d/obj/Debug/net10.0/dotkt-kotc.rsp") <= 8191 \
-		|| $(wc -c < "$d/obj/Debug/net10.0/dotkt-bir2cir.rsp") <= 8191 \
-		|| $(wc -c < "$d/obj/Debug/net10.0/dotkt-ilemit.rsp") <= 8191 )); then
+	elif (( $(wc -c < "$d/obj/Debug/net10.0/kolt-koltc.rsp") <= 8191 \
+		|| $(wc -c < "$d/obj/Debug/net10.0/kolt-bir2cir.rsp") <= 8191 \
+		|| $(wc -c < "$d/obj/Debug/net10.0/kolt-ilemit.rsp") <= 8191 )); then
 		fail exe "a packaged response-file fixture no longer exceeds cmd.exe's 8191-character limit"
-	elif ! grep -qx -- '-classpath' "$d/obj/Debug/net10.0/dotkt-kotc.rsp"; then
-		fail exe "kotc response file did not carry the frontend classpath option"
-	elif ! grep -qx -- '-Xklib-zip-file-accessor-cache-limit=256' "$d/obj/Debug/net10.0/dotkt-kotc.rsp"; then
-		fail exe "kotc response file did not carry the SDK KLIB cache limit"
-	elif ! grep -qx -- '--compile-refs' "$d/obj/Debug/net10.0/dotkt-bir2cir.rsp" \
-		|| ! grep -qx -- '--runtime-refs' "$d/obj/Debug/net10.0/dotkt-ilemit.rsp"; then
+	elif ! grep -qx -- '-classpath' "$d/obj/Debug/net10.0/kolt-koltc.rsp"; then
+		fail exe "koltc response file did not carry the frontend classpath option"
+	elif ! grep -qx -- '-Xklib-zip-file-accessor-cache-limit=256' "$d/obj/Debug/net10.0/kolt-koltc.rsp"; then
+		fail exe "koltc response file did not carry the SDK KLIB cache limit"
+	elif ! grep -qx -- '--compile-refs' "$d/obj/Debug/net10.0/kolt-bir2cir.rsp" \
+		|| ! grep -qx -- '--runtime-refs' "$d/obj/Debug/net10.0/kolt-ilemit.rsp"; then
 		fail exe "back-end response files did not carry the resolved reference sets"
-	elif ! grep -q 'App;Response.kt' "$d/obj/Debug/net10.0/dotkt-kotc.rsp"; then
+	elif ! grep -q 'App;Response.kt' "$d/obj/Debug/net10.0/kolt-koltc.rsp"; then
 		fail exe "packaged response file lost the punctuation-containing source path"
-	elif grep -Eq 'kotc(\.bat)?"? .* -classpath |bir2cir\.dll" .*--compile-refs|ilemit\.dll" .*--(compile|runtime)-refs' "$d/run.build.log"; then
+	elif grep -Eq 'koltc(\.bat)?"? .* -classpath |bir2cir\.dll" .*--compile-refs|ilemit\.dll" .*--(compile|runtime)-refs' "$d/run.build.log"; then
 		fail exe "a packaged compiler tool still received its generated argument set inline"
 	elif [[ "$actual" == "$expected" ]]; then pass exe
 	else fail exe "output mismatch" "$(printf -- '--- expected ---\n%s\n--- actual ---\n%s' "$expected" "$actual")"; fi
@@ -532,7 +532,7 @@ EOF
 		fail multi-target-klib-references "conditional reference build failed" "$(tail -30 "$d/ref-build.log")"; return
 	fi
 	cat > "$d/App.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$VER">
+<Project Sdk="Kolt.Sdk/$VER">
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <TargetFrameworks>net10.0;net10.0-windows</TargetFrameworks>
@@ -549,11 +549,11 @@ EOF
   <ItemGroup>
     <KotlinCompile Remove="Net10Only.kt" Condition="'\$(TargetFramework)' != 'net10.0'" />
     <!-- Consumer fixtures live below this scratch producer directory but are separate projects. -->
-    <KotlinCompile Remove="dotkt-consumer/**/*.kt" />
+    <KotlinCompile Remove="kolt-consumer/**/*.kt" />
   </ItemGroup>
-  <Target Name="AssertDotKtMultiTargetKlibReferences">
+  <Target Name="AssertKoltMultiTargetKlibReferences">
     <!-- Consume TargetOutputs directly so this probe pins the public outer target's Returns contract. -->
-    <CallTarget Targets="DotKtResolveKlibReferences">
+    <CallTarget Targets="KoltResolveKlibReferences">
       <Output TaskParameter="TargetOutputs" ItemName="_ReturnedKlibReference" />
     </CallTarget>
     <ItemGroup>
@@ -575,10 +575,10 @@ EOF
     <Error Condition="'@(_MissingKlib)' != ''" Text="Returned KLIB does not exist: @(_MissingKlib)" />
     <Error Condition="'@(_RelativeKlib)' != ''" Text="Returned KLIB identity was not absolute: @(_RelativeKlib)" />
     <Error Condition="'@(_MissingSourceAssembly)' != ''" Text="Returned item lost SourceAssembly: @(_MissingSourceAssembly)" />
-    <Error Condition="'\$(DotKtStdlib)' == '' or !Exists('\$(DotKtStdlib)')"
-           Text="DotKtStdlib was not published to the outer build as a dedicated property." />
-    <Error Condition="'\$(DotKtStdlibRefAsm)' != ''"
-           Text="TFM-specific toolchain properties leaked into the outer build: DotKtStdlibRefAsm='\$(DotKtStdlibRefAsm)'." />
+    <Error Condition="'\$(KoltStdlib)' == '' or !Exists('\$(KoltStdlib)')"
+           Text="KoltStdlib was not published to the outer build as a dedicated property." />
+    <Error Condition="'\$(KoltStdlibRefAsm)' != ''"
+           Text="TFM-specific toolchain properties leaked into the outer build: KoltStdlibRefAsm='\$(KoltStdlibRefAsm)'." />
     <WriteLinesToFile File="$d/resolved.txt"
                       Lines="@(_ReturnedKlibReference->'%(TargetFramework)|%(RuntimeIdentifier)|%(FullPath)|%(SourceAssembly)')"
                       Overwrite="true" />
@@ -597,7 +597,7 @@ class Net10OnlyApi {
 EOF
 	local unsupported="$d/unsupported"; mkdir -p "$unsupported"
 	cat > "$unsupported/Unsupported.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$VER">
+<Project Sdk="Kolt.Sdk/$VER">
   <PropertyGroup><TargetFramework>net9.0</TargetFramework></PropertyGroup>
 </Project>
 EOF
@@ -605,20 +605,20 @@ EOF
 			>"$unsupported/restore.log" 2>&1; then
 		fail multi-target-klib-references "unsupported target framework unexpectedly restored"; return
 	fi
-	if ! grep -Eq "NU1202: Package DotKt.Stdlib .* is not compatible with net9\\.0.*supports: net10\\.0" \
+	if ! grep -Eq "NU1202: Package Kolt.Stdlib .* is not compatible with net9\\.0.*supports: net10\\.0" \
 			"$unsupported/restore.log"; then
 		fail multi-target-klib-references "unsupported target framework lacked the expected early compatibility diagnostic" \
 			"$(tail -30 "$unsupported/restore.log")"; return
 	fi
 	cat > "$unsupported/OptOut.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$VER">
+<Project Sdk="Kolt.Sdk/$VER">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <KotlinClrStdlibRef>false</KotlinClrStdlibRef>
   </PropertyGroup>
   <!-- Restore through an installed/supported reference pack, then make only the build-time SDK capability fact
-       incompatible. This reaches DotKt's own diagnostic without depending on an online older targeting pack. -->
-  <Target Name="ForceUnsupportedIdentifier" BeforeTargets="DotKtValidateTargetFramework">
+       incompatible. This reaches Kolt's own diagnostic without depending on an online older targeting pack. -->
+  <Target Name="ForceUnsupportedIdentifier" BeforeTargets="KoltValidateTargetFramework">
     <PropertyGroup><TargetFrameworkIdentifier>.NETFramework</TargetFrameworkIdentifier></PropertyGroup>
   </Target>
 </Project>
@@ -630,14 +630,14 @@ EOF
 	fi
 	if dotnet build "$unsupported/OptOut.ktproj" --no-restore -v q --nologo \
 			>"$unsupported/optout-build.log" 2>&1 \
-		|| ! grep -q "DOTKTSDK001" "$unsupported/optout-build.log"; then
+		|| ! grep -q "KOLTSDK001" "$unsupported/optout-build.log"; then
 		fail multi-target-klib-references "SDK-owned unsupported-TFM diagnostic was absent when stdlib was disabled" \
 			"$(tail -30 "$unsupported/optout-build.log")"; return
 	fi
 	if ! dotnet restore "$d/App.ktproj" --configfile "$d/nuget.config" -v q --nologo >"$d/restore.log" 2>&1; then
 		fail multi-target-klib-references "restore failed" "$(tail -30 "$d/restore.log")"; return
 	fi
-	if ! dotnet msbuild "$d/App.ktproj" -t:AssertDotKtMultiTargetKlibReferences -v q --nologo >"$d/resolve.log" 2>&1; then
+	if ! dotnet msbuild "$d/App.ktproj" -t:AssertKoltMultiTargetKlibReferences -v q --nologo >"$d/resolve.log" 2>&1; then
 		fail multi-target-klib-references "outer target failed" "$(tail -40 "$d/resolve.log")"; return
 	fi
 	if [[ ! -s "$d/resolved.txt" ]] \
@@ -730,11 +730,11 @@ EOF
 			"$(tail -50 "$cs/restore.log" "$cs/build.log")"; return
 	fi
 
-	# A DotKt consumer exercises the other direction: each inner build must generate/use the KLIB belonging to the
+	# A Kolt consumer exercises the other direction: each inner build must generate/use the KLIB belonging to the
 	# matching producer assembly. Its conditional source resolves the target-only Kotlin declaration as well.
-	local kt="$d/dotkt-consumer"; mkdir -p "$kt"
-	cat > "$kt/DotKtConsumer.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$VER">
+	local kt="$d/kolt-consumer"; mkdir -p "$kt"
+	cat > "$kt/KoltConsumer.ktproj" <<EOF
+<Project Sdk="Kolt.Sdk/$VER">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFrameworks>net10.0;net10.0-windows</TargetFrameworks>
@@ -753,15 +753,15 @@ EOF
 	cat > "$kt/Net10OnlyConsumer.kt" <<'EOF'
 fun net10OnlyConsumerProbe(): String = Net10OnlyApi().reference()
 EOF
-	if ! dotnet restore "$kt/DotKtConsumer.ktproj" --configfile "$d/nuget.config" -v q --nologo >"$kt/restore.log" 2>&1 \
-		|| ! dotnet build "$kt/DotKtConsumer.ktproj" --no-restore -v q --nologo >"$kt/build.log" 2>&1; then
-		fail multi-target-klib-references "DotKt multi-target consumer failed" \
+	if ! dotnet restore "$kt/KoltConsumer.ktproj" --configfile "$d/nuget.config" -v q --nologo >"$kt/restore.log" 2>&1 \
+		|| ! dotnet build "$kt/KoltConsumer.ktproj" --no-restore -v q --nologo >"$kt/build.log" 2>&1; then
+		fail multi-target-klib-references "Kolt multi-target consumer failed" \
 			"$(tail -n 60 "$kt/restore.log" "$kt/build.log")"; return
 	fi
 	local cs_net10_ref="$cs/obj/Debug/net10.0/producer-reference.txt"
 	local cs_windows_ref="$cs/obj/Debug/net10.0-windows/producer-reference.txt"
-	local kt_net10_rsp="$kt/obj/Debug/net10.0/dotkt-reference-klibs.rsp"
-	local kt_windows_rsp="$kt/obj/Debug/net10.0-windows/dotkt-reference-klibs.rsp"
+	local kt_net10_rsp="$kt/obj/Debug/net10.0/kolt-reference-klibs.rsp"
+	local kt_windows_rsp="$kt/obj/Debug/net10.0-windows/kolt-reference-klibs.rsp"
 	if ! grep -Fxq "$net10_dll" "$cs_net10_ref" \
 		|| ! grep -Fxq "$windows_dll" "$cs_windows_ref" \
 		|| grep -Fxq "$windows_dll" "$cs_net10_ref" \
@@ -775,8 +775,8 @@ EOF
 
 	local cs_net10="$cs/bin/Debug/net10.0/CsConsumer.dll"
 	local cs_windows="$cs/bin/Debug/net10.0-windows/CsConsumer.dll"
-	local kt_net10="$kt/bin/Debug/net10.0/DotKtConsumer.dll"
-	local kt_windows="$kt/bin/Debug/net10.0-windows/DotKtConsumer.dll"
+	local kt_net10="$kt/bin/Debug/net10.0/KoltConsumer.dll"
+	local kt_windows="$kt/bin/Debug/net10.0-windows/KoltConsumer.dll"
 	local output actual
 	for output in "$cs_net10" "$cs_windows" "$kt_net10" "$kt_windows"; do
 		if [[ ! -f "$output" ]]; then
@@ -794,7 +794,7 @@ EOF
 	if ! bash "$ROOT/tests/run-ilverify.sh" "$net10_dll" "$windows_dll" "$kt_net10" "$kt_windows" \
 			>"$d/ilverify.log" 2>&1; then
 		rm -f "$staged_outer_reference"
-		fail multi-target-klib-references "multi-target DotKt assemblies failed ILVerify" \
+		fail multi-target-klib-references "multi-target Kolt assemblies failed ILVerify" \
 			"$(tail -50 "$d/ilverify.log")"; return
 	fi
 	rm -f "$staged_outer_reference"
@@ -844,8 +844,8 @@ EOF
 		fail multi-target-klib-references "target-specific reference deletion rebuild failed" \
 			"$(tail -50 "$d/reference-delete.log")"; return
 	fi
-	if grep -q "OuterOnlyReference" "$net10_obj/dotkt-reference-klibs.rsp" \
-		|| grep -q "OuterOnlyReference" "$net10_obj/dotkt-kotc.rsp"; then
+	if grep -q "OuterOnlyReference" "$net10_obj/kolt-reference-klibs.rsp" \
+		|| grep -q "OuterOnlyReference" "$net10_obj/kolt-koltc.rsp"; then
 		fail multi-target-klib-references "removed reference remained in a frontend input manifest"; return
 	fi
 	if [[ "$(stat -c %y "$net10_bir_stamp")" == "$after_source_net10_bir" \
@@ -878,14 +878,14 @@ EOF
 }
 
 # ---------------------------------------------------------------------------------------------------------
-# Case: library — the #132-general reproducer. A `Library` that PackageReferences a SECOND DotKt library
+# Case: library — the #132-general reproducer. A `Library` that PackageReferences a SECOND Kolt library
 # (packed as its own nupkg) and calls into it. Runtime binding must work even without copying the packages.
 # ---------------------------------------------------------------------------------------------------------
 case_library() {
-	# (a) build the second DotKt library.
+	# (a) build the second Kolt library.
 	local lib="$WS/lib"; mkdir -p "$lib"; cp "$NUGET_CONFIG" "$lib/nuget.config"
-	cat > "$lib/MyDotKtLib.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$VER">
+	cat > "$lib/MyKoltLib.ktproj" <<EOF
+<Project Sdk="Kolt.Sdk/$VER">
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -901,9 +901,9 @@ EOF
 	if ! (cd "$lib" && dotnet build -v q --nologo >"$lib/build.log" 2>&1); then
 		fail library "second-library build failed" "$(tail -20 "$lib/build.log")"; return
 	fi
-	local libdll; libdll="$(find "$lib/bin" -name 'MyDotKtLib.dll' | head -1)"
+	local libdll; libdll="$(find "$lib/bin" -name 'MyKoltLib.dll' | head -1)"
 	[[ -f "$libdll" ]] || { fail library "second-library dll not emitted"; return; }
-	[[ -f "${libdll%/*}/DotKt.Stdlib.dll" ]] || { fail library "default library build stopped copying its runtime dependency"; return; }
+	[[ -f "${libdll%/*}/Kolt.Stdlib.dll" ]] || { fail library "default library build stopped copying its runtime dependency"; return; }
 
 	# (b) pack the emitted dll as a NuGet package into the feed. Build-time only; it lives under $WS, so NuGet's
 	#     upward config walk picks up the isolated nuget.config just like the scenarios do.
@@ -913,7 +913,7 @@ EOF
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <IncludeBuildOutput>false</IncludeBuildOutput>
-    <PackageId>MyDotKtLib</PackageId>
+    <PackageId>MyKoltLib</PackageId>
     <Version>$VER</Version>
     <NoWarn>NU5128;NU5127</NoWarn>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -927,12 +927,12 @@ EOF
 		fail library "packing the second library failed" "$(tail -20 "$pw/pack.log")"; return
 	fi
 	# The consumer restores it fresh into the isolated packages folder (nothing cached there yet).
-	rm -rf "$WS/pkgs/mydotktlib"
+	rm -rf "$WS/pkgs/mykoltlib"
 
 	# (c) the consuming Library — PackageReference into the packed second library.
 	local con="$WS/consumer"; mkdir -p "$con"; cp "$NUGET_CONFIG" "$con/nuget.config"
 	cat > "$con/Consumer.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$VER">
+<Project Sdk="Kolt.Sdk/$VER">
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -940,7 +940,7 @@ EOF
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="MyDotKtLib" Version="$VER" />
+    <PackageReference Include="MyKoltLib" Version="$VER" />
   </ItemGroup>
 </Project>
 EOF
@@ -957,9 +957,9 @@ EOF
 	local condll; condll="$(find "$con/bin" -name 'Consumer.dll' | head -1)"
 	[[ -f "$condll" ]] || { fail library "consumer dll not emitted"; return; }
 	local outdir="${condll%/*}" runtime_refs
-	runtime_refs="$(awk '$0 == "--runtime-refs" { getline; print; exit }' "$con/obj/Debug/net10.0/dotkt-ilemit.rsp")"
-	if [[ "$runtime_refs" != *MyDotKtLib.dll* || "$runtime_refs" != *DotKt.Stdlib.dll* ||
-	      "$runtime_refs" == *DotKt.Private.Stdlib.dll* || -e "$outdir/MyDotKtLib.dll" || -e "$outdir/DotKt.Stdlib.dll" ]]; then
+	runtime_refs="$(awk '$0 == "--runtime-refs" { getline; print; exit }' "$con/obj/Debug/net10.0/kolt-ilemit.rsp")"
+	if [[ "$runtime_refs" != *MyKoltLib.dll* || "$runtime_refs" != *Kolt.Stdlib.dll* ||
+	      "$runtime_refs" == *Kolt.Private.Stdlib.dll* || -e "$outdir/MyKoltLib.dll" || -e "$outdir/Kolt.Stdlib.dll" ]]; then
 		fail library "emit-time runtime references must be independent of output copying" "$runtime_refs"; return
 	fi
 	# Query only asset resolution: both copy policies must select the same single runtime conflict winner.
@@ -967,17 +967,17 @@ EOF
 	mkdir -p "$conflicts/a" "$conflicts/b"
 	cp "$libdll" "$conflicts/a/Equal.dll"; cp "$libdll" "$conflicts/b/Equal.dll"
 	for mode in true false; do
-		if ! (cd "$con" && dotnet msbuild Consumer.ktproj -nologo -t:DotKtResolveReferenceSets \
+		if ! (cd "$con" && dotnet msbuild Consumer.ktproj -nologo -t:KoltResolveReferenceSets \
 			-p:CopyLocalLockFileAssemblies="$mode" -p:ConflictDirectory="$conflicts" \
 			-p:CustomAfterMicrosoftCommonTargets="$ROOT/tests/packaged-sdk/fixtures/EqualRuntimeAssets.targets" \
-			-getItem:_DotKtRuntimeReference > "$conflicts/$mode.json"); then
+			-getItem:_KoltRuntimeReference > "$conflicts/$mode.json"); then
 			fail library "runtime asset resolution failed with copying $mode"; return
 		fi
 	done
 	if ! python3 - "$conflicts" <<'PY'
 import json, pathlib, sys
 def winners(mode):
-    assets = json.loads((pathlib.Path(sys.argv[1]) / (mode + ".json")).read_text())["Items"]["_DotKtRuntimeReference"]
+    assets = json.loads((pathlib.Path(sys.argv[1]) / (mode + ".json")).read_text())["Items"]["_KoltRuntimeReference"]
     return [a["FullPath"] for a in assets if a["Filename"] == "Equal"]
 a, b = winners("true"), winners("false")
 if len(a) != 1 or a != b:
@@ -995,7 +995,7 @@ PY
 
 # ---------------------------------------------------------------------------------------------------------
 # Case: csharp-consumer + nullable-generic-shape (#86) — the C#-VISIBLE surface of the nullable-generic family.
-# Every other gate consumes an emitted DotKt library AS KOTLIN, so it re-imports whatever the compiler emitted and
+# Every other gate consumes an emitted Kolt library AS KOTLIN, so it re-imports whatever the compiler emitted and
 # is blind to the physical signature by construction. A real C# project cannot re-import anything: it binds the CLR
 # signature literally, so it is the only lane that measures what the ABI actually IS. Two independent verdicts over
 # one library, because metadata shape and consumer behavior are distinct contracts:
@@ -1012,7 +1012,7 @@ case_csharp_consumer() {
 	# (a) the Kotlin library: one declaration per nullable-generic POSITION the C# side then binds literally.
 	local lib="$d/lib"; mkdir -p "$lib"
 	cat > "$lib/NgLib.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$VER">
+<Project Sdk="Kolt.Sdk/$VER">
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -1162,13 +1162,13 @@ EOF
 # compilations, both resolved through the freshly packed SDK. The producer's Task.Delay is incomplete when
 # startCoroutine returns to the consumer, so this covers a real cross-assembly suspend/resume rather than the
 # synchronous fast path. The producer is packed as an ordinary NuGet dependency to exercise the same dll2klib
-# re-import and reference-asset path an end user hits. Both DotKt-emitted assemblies must also be ILVerify-clean.
+# re-import and reference-asset path an end user hits. Both Kolt-emitted assemblies must also be ILVerify-clean.
 # ---------------------------------------------------------------------------------------------------------
 case_coroutine_cross_module() {
 	# (a) Build the packaged-SDK Kotlin producer.
 	local lib="$WS/async-lib"; mkdir -p "$lib"; cp "$NUGET_CONFIG" "$lib/nuget.config"
-	cat > "$lib/DotKt.AsyncGate.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$VER">
+	cat > "$lib/Kolt.AsyncGate.ktproj" <<EOF
+<Project Sdk="Kolt.Sdk/$VER">
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -1196,7 +1196,7 @@ EOF
 	if ! (cd "$lib" && dotnet build -v q --nologo >"$lib/build.log" 2>&1); then
 		fail coroutine-cross-module "producer build failed" "$(tail -30 "$lib/build.log")"; return
 	fi
-	local libdll; libdll="$(find "$lib/bin" -name 'DotKt.AsyncGate.dll' | head -1)"
+	local libdll; libdll="$(find "$lib/bin" -name 'Kolt.AsyncGate.dll' | head -1)"
 	[[ -f "$libdll" ]] || { fail coroutine-cross-module "producer dll not emitted"; return; }
 
 	# (b) Put the emitted producer in the same isolated feed as a normal runtime package.
@@ -1206,7 +1206,7 @@ EOF
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <IncludeBuildOutput>false</IncludeBuildOutput>
-    <PackageId>DotKt.AsyncGate</PackageId>
+    <PackageId>Kolt.AsyncGate</PackageId>
     <Version>$VER</Version>
     <NoWarn>NU5128;NU5127</NoWarn>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -1219,19 +1219,19 @@ EOF
 	if ! (cd "$pw" && dotnet pack -o "$FEED" -v q --nologo >"$pw/pack.log" 2>&1); then
 		fail coroutine-cross-module "packing producer failed" "$(tail -30 "$pw/pack.log")"; return
 	fi
-	rm -rf "$WS/pkgs/dotkt.asyncgate"
+	rm -rf "$WS/pkgs/kolt.asyncgate"
 
 	# (c) Compile a separate Kotlin consumer from the packaged SDK and packaged producer.
 	local con="$WS/async-consumer"; mkdir -p "$con"; cp "$NUGET_CONFIG" "$con/nuget.config"
 	cat > "$con/AsyncConsumer.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$VER">
+<Project Sdk="Kolt.Sdk/$VER">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>disable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DotKt.AsyncGate" Version="$VER" />
+    <PackageReference Include="Kolt.AsyncGate" Version="$VER" />
   </ItemGroup>
 </Project>
 EOF
@@ -1329,17 +1329,17 @@ EOF
 }
 
 # ---------------------------------------------------------------------------------------------------------
-# Case: mpp — a packaged MULTIPLATFORM Exe via Sdk="DotKt.Sdk.Mpp" (common `expect` + clr `actual`). The Mpp
-# SDK nests a version-LESS import of the base DotKt.Sdk, whose version the NuGet SDK resolver reads ONLY from
+# Case: mpp — a packaged MULTIPLATFORM Exe via Sdk="Kolt.Sdk.Mpp" (common `expect` + clr `actual`). The Mpp
+# SDK nests a version-LESS import of the base Kolt.Sdk, whose version the NuGet SDK resolver reads ONLY from
 # global.json's msbuild-sdks — so a global.json pinning both is REQUIRED (and part of what this covers).
 # ---------------------------------------------------------------------------------------------------------
 case_mpp() {
 	local d="$WS/mpp"; mkdir -p "$d/common" "$d/clr"; cp "$NUGET_CONFIG" "$d/nuget.config"
 	cat > "$d/global.json" <<EOF
-{ "msbuild-sdks": { "DotKt.Sdk.Mpp": "$VER", "DotKt.Sdk": "$VER" } }
+{ "msbuild-sdks": { "Kolt.Sdk.Mpp": "$VER", "Kolt.Sdk": "$VER" } }
 EOF
 	cat > "$d/App.ktproj" <<'EOF'
-<Project Sdk="DotKt.Sdk.Mpp">
+<Project Sdk="Kolt.Sdk.Mpp">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -1367,8 +1367,8 @@ EOF
 }
 
 # ---------------------------------------------------------------------------------------------------------
-# Case: template — the #53 reproducer. Install the packed DotKt.Templates via `dotnet new install`, scaffold a
-# project with `dotnet new dotkt-cli`, and build+run it from the isolated feed. A stale template Sdk pin (the
+# Case: template — the #53 reproducer. Install the packed Kolt.Templates via `dotnet new install`, scaffold a
+# project with `dotnet new kolt-cli`, and build+run it from the isolated feed. A stale template Sdk pin (the
 # 0.9.5-while-release-is-0.9.6 drift) makes restore pull a version the feed does not carry -> this fails. The
 # generated project file must pin the RELEASE version (proves the pack-time Sdk-version substitution worked).
 # Installed from the exact packed nupkg into this case's own template hive.
@@ -1376,22 +1376,22 @@ EOF
 case_template() {
 	local d="$WS/template"; mkdir -p "$d"
 	local hive="$d/hive"
-	local nupkg; nupkg="$(find "$FEED" -maxdepth 1 -name "DotKt.Templates.$VER.nupkg" | head -1)"
-	[[ -f "$nupkg" ]] || { fail template "DotKt.Templates.$VER.nupkg not packed"; return; }
+	local nupkg; nupkg="$(find "$FEED" -maxdepth 1 -name "Kolt.Templates.$VER.nupkg" | head -1)"
+	[[ -f "$nupkg" ]] || { fail template "Kolt.Templates.$VER.nupkg not packed"; return; }
 	if ! dotnet_new "$hive" install "$nupkg" >"$d/install.log" 2>&1; then
 		fail template "dotnet new install failed" "$(tail -20 "$d/install.log")"; return
 	fi
 	if ! hive_isolated template "$hive"; then return 0; fi
 	local proj="$d/hello"; rm -rf "$proj"
-	if ! dotnet_new "$hive" dotkt-cli -o "$proj" >"$d/new.log" 2>&1; then
-		fail template "dotnet new dotkt-cli failed" "$(tail -20 "$d/new.log")"; return
+	if ! dotnet_new "$hive" kolt-cli -o "$proj" >"$d/new.log" 2>&1; then
+		fail template "dotnet new kolt-cli failed" "$(tail -20 "$d/new.log")"; return
 	fi
 	cp "$NUGET_CONFIG" "$proj/nuget.config"
 	# The scaffolded project must pin the release SDK version (the #53 drift shipped it pinned to a stale one).
-	if ! grep -q "Sdk=\"DotKt.Sdk/$VER\"" "$proj"/*.csproj 2>/dev/null; then
-		fail template "generated project does not pin DotKt.Sdk/$VER" "$(cat "$proj"/*.csproj 2>/dev/null)"; return
+	if ! grep -q "Sdk=\"Kolt.Sdk/$VER\"" "$proj"/*.csproj 2>/dev/null; then
+		fail template "generated project does not pin Kolt.Sdk/$VER" "$(cat "$proj"/*.csproj 2>/dev/null)"; return
 	fi
-	local expected="Hello, World, from DotKt — Kotlin on .NET!" actual rc=0
+	local expected="Hello, World, from Kolt — Kotlin on .NET!" actual rc=0
 	actual="$(run_project "$proj" "$proj/run.err")" || rc=$?
 	if (( rc != 0 )); then fail template "run exit $rc" "$(printf -- '--- expected ---\n%s\n--- stdout ---\n%s\n--- stderr ---\n%s' "$expected" "$actual" "$(tail -30 "$proj/run.err" 2>/dev/null)")"
 	elif [[ "$actual" == "$expected" ]]; then pass template
@@ -1399,9 +1399,9 @@ case_template() {
 }
 
 # ---------------------------------------------------------------------------------------------------------
-# Case: mpp-template — the #133 reproducer. Install DotKt.Templates, scaffold `dotnet new dotkt-mpp`, and
+# Case: mpp-template — the #133 reproducer. Install Kolt.Templates, scaffold `dotnet new kolt-mpp`, and
 # build+run it WITHOUT hand-writing a global.json. The MPP SDK nests a version-LESS import of the base
-# DotKt.Sdk whose version the NuGet resolver reads ONLY from global.json — so before #133 a scaffolded MPP
+# Kolt.Sdk whose version the NuGet resolver reads ONLY from global.json — so before #133 a scaffolded MPP
 # project failed to resolve the nested SDK. The template now ships that global.json (pinning both SDKs to the
 # release version, substituted at pack), so this must build + run out of the box. Distinct from case_mpp
 # (which hand-writes the global.json): this proves the SHIPPED template carries it.
@@ -1409,22 +1409,22 @@ case_template() {
 case_mpp_template() {
 	local d="$WS/mpp-template"; mkdir -p "$d"
 	local hive="$d/hive"
-	local nupkg; nupkg="$(find "$FEED" -maxdepth 1 -name "DotKt.Templates.$VER.nupkg" | head -1)"
-	[[ -f "$nupkg" ]] || { fail mpp-template "DotKt.Templates.$VER.nupkg not packed"; return; }
+	local nupkg; nupkg="$(find "$FEED" -maxdepth 1 -name "Kolt.Templates.$VER.nupkg" | head -1)"
+	[[ -f "$nupkg" ]] || { fail mpp-template "Kolt.Templates.$VER.nupkg not packed"; return; }
 	if ! dotnet_new "$hive" install "$nupkg" >"$d/install.log" 2>&1; then
 		fail mpp-template "dotnet new install failed" "$(tail -20 "$d/install.log")"; return
 	fi
 	if ! hive_isolated mpp-template "$hive"; then return 0; fi
 	local proj="$d/hello-mpp"; rm -rf "$proj"
-	if ! dotnet_new "$hive" dotkt-mpp -o "$proj" >"$d/new.log" 2>&1; then
-		fail mpp-template "dotnet new dotkt-mpp failed" "$(tail -20 "$d/new.log")"; return
+	if ! dotnet_new "$hive" kolt-mpp -o "$proj" >"$d/new.log" 2>&1; then
+		fail mpp-template "dotnet new kolt-mpp failed" "$(tail -20 "$d/new.log")"; return
 	fi
 	cp "$NUGET_CONFIG" "$proj/nuget.config"
 	# The scaffolded MPP project must ship the global.json pinning both SDKs to the release version (the #133 fix).
-	if ! grep -q "\"DotKt.Sdk.Mpp\": \"$VER\"" "$proj/global.json" 2>/dev/null || ! grep -q "\"DotKt.Sdk\": \"$VER\"" "$proj/global.json" 2>/dev/null; then
+	if ! grep -q "\"Kolt.Sdk.Mpp\": \"$VER\"" "$proj/global.json" 2>/dev/null || ! grep -q "\"Kolt.Sdk\": \"$VER\"" "$proj/global.json" 2>/dev/null; then
 		fail mpp-template "scaffolded global.json does not pin both SDKs to $VER" "$(cat "$proj/global.json" 2>/dev/null)"; return
 	fi
-	local expected="Hello, World, from a DotKt multiplatform app on .NET!" actual rc=0
+	local expected="Hello, World, from a Kolt multiplatform app on .NET!" actual rc=0
 	actual="$(run_project "$proj" "$proj/run.err" "" "$WS/sdk10-cli")" || rc=$?
 	if (( rc != 0 )); then fail mpp-template "run exit $rc" "$(printf -- '--- expected ---\n%s\n--- stdout ---\n%s\n--- stderr ---\n%s' "$expected" "$actual" "$(tail -30 "$proj/run.err" 2>/dev/null)")"
 	elif [[ "$actual" == "$expected" ]]; then pass mpp-template
@@ -1436,7 +1436,7 @@ case_mpp_template() {
 selftest() {
 	local d="$WS/selftest"; mkdir -p "$d"; cp "$NUGET_CONFIG" "$d/nuget.config"
 	cat > "$d/App.ktproj" <<EOF
-<Project Sdk="DotKt.Sdk/$VER">
+<Project Sdk="Kolt.Sdk/$VER">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>disable</Nullable></PropertyGroup>
 </Project>
 EOF
@@ -1452,7 +1452,7 @@ selftest
 
 case_incremental_emission() {
 	local d="$WS/incremental-emission"
-	if bash "$ROOT/tests/msbuild/incremental-emission.sh" "$d" "DotKt.Sdk/$VER" "$NUGET_CONFIG" \
+	if bash "$ROOT/tests/msbuild/incremental-emission.sh" "$d" "Kolt.Sdk/$VER" "$NUGET_CONFIG" \
 			>"$WS/incremental-emission.log" 2>&1; then
 		pass incremental-emission
 	else
@@ -1461,7 +1461,7 @@ case_incremental_emission() {
 }
 
 case_carrier_compression() {
-	if bash "$ROOT/tests/msbuild/carrier-compression.sh" "$WS/carrier-compression" "DotKt.Sdk/$VER" "$NUGET_CONFIG" \
+	if bash "$ROOT/tests/msbuild/carrier-compression.sh" "$WS/carrier-compression" "Kolt.Sdk/$VER" "$NUGET_CONFIG" \
 			>"$WS/carrier-compression.log" 2>&1; then
 		pass carrier-compression
 	else

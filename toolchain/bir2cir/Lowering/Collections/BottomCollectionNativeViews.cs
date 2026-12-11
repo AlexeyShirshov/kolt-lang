@@ -1,18 +1,18 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Bottom-element read-only Kotlin declarations have one source identity, not
 // one CLR instantiation for every possible consumer. These physical adapters
 // expose a requested native face without copying or replacing that source.
 static partial class BottomCollectionNativeViews
 {
-    const string Namespace = "DotKt.Runtime.CompilerServices.";
+    const string Namespace = "Kolt.Runtime.CompilerServices.";
     internal const string Runtime = Namespace + "CollectionNativeViews";
     internal const string Capability = Namespace + "KotlinCollectionNativeView";
     internal const string BottomCollection = Namespace + "KotlinBottomCollectionClassifier";
     internal const string BottomList = Namespace + "KotlinBottomListClassifier";
-    internal const string OutputName = "zzz-dotkt-collection-native-views.cir.json";
+    internal const string OutputName = "zzz-kolt-collection-native-views.cir.json";
     const string CollectionView = Namespace + "BottomCollectionNativeView";
     const string ListView = Namespace + "BottomListNativeView";
     const string EnumeratorView = Namespace + "BottomCollectionEnumerator";
@@ -40,7 +40,7 @@ static partial class BottomCollectionNativeViews
     static string ExportId(string role) => DeclarationIdentityBinding.PhysicalOnlyId(Runtime, "view-operation:" + role);
 
     static bool IsRuntimeExport(MemberRefNode reference) =>
-        DotKt.Toolchain.ManagedReferenceCatalog.PhysicalAssemblyName(reference.Assembly) == "DotKt.Stdlib"
+        Kolt.Toolchain.ManagedReferenceCatalog.PhysicalAssemblyName(reference.Assembly) == "Kolt.Stdlib"
         && reference.DeclaringType is TypeNode.Fqn { Name: Runtime, Args: null };
 
     internal static bool TryTarget(TypeNode target, out string helper, out TypeNode element)

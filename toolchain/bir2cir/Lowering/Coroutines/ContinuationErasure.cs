@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // The cold coroutine protocol uses monomorphic Result/Continuation value surfaces where the earlier
 // existential projection has not already supplied its carrier. CLR variance cannot relate value-type
@@ -248,8 +248,8 @@ static partial class ContinuationErasure
         {
             case TypeNode.Fqn f:
                 var compilerType = f.DeclarationAssembly == null
-                    || DotKt.Toolchain.ManagedReferenceCatalog.PhysicalAssemblyName(f.DeclarationAssembly)
-                        == DotKt.Toolchain.ManagedReferenceCatalog.StdlibAssemblyName(metadataBuild: false);
+                    || Kolt.Toolchain.ManagedReferenceCatalog.PhysicalAssemblyName(f.DeclarationAssembly)
+                        == Kolt.Toolchain.ManagedReferenceCatalog.StdlibAssemblyName(metadataBuild: false);
                 if (compilerType && _continuationTypeNames.Contains(f.Name)) return f with { Args = AnyArg };
                 // A trusted inline/default payload can already carry the referenced TypeDef's exact metadata name
                 // (`kotlin.Result`1`) while source-authored slots still use `kotlin.Result`. Both identities come from

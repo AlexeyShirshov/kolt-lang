@@ -1,7 +1,7 @@
 # BIR/CIR specification
 
 > NORMATIVE. This is the single source of truth for the BIR/CIR serialization format. Every layer
-> (kotc emit / bir2cir consume+produce / ilemit consume / dll2klib carrier decoding / [KotlinInline] splice)
+> (koltc emit / bir2cir consume+produce / ilemit consume / dll2klib carrier decoding / [KotlinInline] splice)
 > implements to THIS. Earlier freeze proposals and producer/consumer audits are preserved in Git history.
 > This is a same-toolchain internal ABI, not a compatibility promise across compiler versions.
 > Keep it uniform, self-describing and codec-agnostic. **Types are nodes, not compound string tokens.**
@@ -13,7 +13,7 @@
 The generated C# lowering graph combines the schema's source and physical node
 profiles. Its closed `k` dispatch states each node's executable roles. Fields are
 typed and preserve absence, explicit null, and values while individual passes
-establish their phase-owned facts; it is not a replacement for the kotc output
+establish their phase-owned facts; it is not a replacement for the koltc output
 profile or the final CIR invariants. `sourceProperties` and `loweringProperties`
 on model annotations specify intermediate facts omitted from final physical or
 source-only profiles. `loweringSourceFields` marks deliberate source-vocabulary
@@ -58,10 +58,10 @@ The remaining intermediate DOM projection is still an unfinished migration bound
 
 ### BIR files
 
-`kotc` emits `.bir.json` by default. `-P plugin:dotkt:bir-format=msgpack` selects
+`koltc` emits `.bir.json` by default. `-P plugin:kolt:bir-format=msgpack` selects
 `.bir.msgpack`; `bir-format=json` selects JSON explicitly. The standard Kotlin
 argument parser handles this option in both direct invocations and `@argfiles`.
-SDK projects use `DotKtBirFormat` (`json` by default). Changing this frontend
+SDK projects use `KoltBirFormat` (`json` by default). Changing this frontend
 output choice recompiles Kotlin and replaces the preceding BIR file cohort.
 
 The selected top-level Kotlin `main` declaration carries `entryPoint: true`,
@@ -69,7 +69,7 @@ independently of its CLR name. For a suspend entry point, bir2cir places the
 CIR marker on the synchronous startup method. The PE entry wrapper calls the
 marked method; it does not look up a method named `main`.
 
-Binary files start with the exact ASCII bytes `DOTKT\0BIR\0MSGPACK\0`, followed
+Binary files start with the exact ASCII bytes `KOLT\0BIR\0MSGPACK\0`, followed
 by one MessagePack map. The suffix selects the reader; a binary framing or decode
 failure does not retry JSON. Trailing values are invalid. Both writers use the
 maintained logical schema and construct the same owning typed BIR, without a
@@ -88,11 +88,11 @@ the enclosing file format.
 `bir2cir --cir-format=json` (the default) emits `.cir.json` for inspection.
 `--cir-format=msgpack` emits `.cir.msgpack`, read directly by `ilemit` into the
 same typed declarations and executable records. Its framing is the exact ASCII
-bytes `DOTKT\0CIR\0MSGPACK\0`, followed by one MessagePack value with the schema's
+bytes `KOLT\0CIR\0MSGPACK\0`, followed by one MessagePack value with the schema's
 logical string keys and discriminators. The frame identifies artifact kind and
 codec, not an internal ABI compatibility version. Trailing payloads are invalid.
 The file suffix selects the reader; binary failure never retries JSON.
-SDK projects select the same format with `DotKtCirFormat` (`json` by default).
+SDK projects select the same format with `KoltCirFormat` (`json` by default).
 Changing it reruns lowering and emission without recompiling unchanged Kotlin.
 
 Optional fields preserve absent, explicit null (only where allowed), and value.
@@ -103,7 +103,7 @@ Neither codec reconstructs semantics or changes the physical CIR contract.
 ### File facade ownership
 
 BIR `fileClass` identifies the source file facade group. When the nominal
-facade name coincides with a Kotlin classifier, kotc uses the distinct
+facade name coincides with a Kotlin classifier, koltc uses the distinct
 `<file-facade>:<nominal-name>` owner in the root and its uses. Before capturing
 module scopes, bir2cir assigns that facade group an unused CLR name and
 rewrites its exact owner references, including uses in saved defaults. CLR
@@ -115,7 +115,7 @@ retain the producing assembly when they refer to its facade across DLLs.
 BIR roots carry `typeAliases`, a list of this module's actualized Kotlin alias declarations. An alias-only
 file still produces BIR, but owns no executable file facade. Before any physical representation traversal,
 bir2cir consumes the list and encodes each declaration as an ordinary CIR `assemblyAttrs` application of
-`DotKt.Runtime.CompilerServices.KotlinTypeAliasAttribute(string version, byte[] content)`. Its embedded
+`Kolt.Runtime.CompilerServices.KotlinTypeAliasAttribute(string version, byte[] content)`. Its embedded
 definition is internal, sealed, compiler-generated, and has assembly-only `AttributeUsage` with
 `AllowMultiple=true` and `Inherited=false`. The logical encoding is MessagePack (`bir-msgpack/1`, or
 `bir-msgpack+deflate/1` when the Release emission policy selects compression); decoded content is a MessagePack
@@ -319,11 +319,11 @@ Notes:
   representation changes or erases the type. It is not a physical type or member signature and does not change
   the lowering lookup key `fqn.name`. dll2klib uses the classifier's stated package/class boundary directly.
 - **The three CIR-only ECMA signature carriers** (`ptr`, `mod`, `array.rank`) allow CIR to spell physical shapes
-  that kotc does not own. A §2.2.2 `memberRef` must describe any signature the *target metadata* can declare;
+  that koltc does not own. A §2.2.2 `memberRef` must describe any signature the *target metadata* can declare;
   `ptr` additionally represents ordinary values whose BIR type is the semantic `kotlin.clr.ClrPointer<T>` carrier.
   `mod` also appears in CIR MethodDef parameter/return signatures and their exact local call, MethodImpl,
   property-accessor and event-accessor linkage descriptors. It is not a local-variable storage annotation.
-  kotc MUST omit all three physical nodes, and the validator refuses them in BIR. Dropping them is not neutral:
+  koltc MUST omit all three physical nodes, and the validator refuses them in BIR. Dropping them is not neutral:
   `T*` degrades to the FQN string `"System.Int32*"`, an identity naming no type; `T[,]` and `T[*]` collapse
   onto `T[]`;
   explicit array sizes and lower bounds distinguish physical declaration signatures even when the array values
@@ -331,32 +331,32 @@ Notes:
   and `void V(in DateTime)` becomes indistinguishable from `void V(DateTime)`, since `modreq(InAttribute)` on
   a by-ref parameter is the only thing separating them. Each is a way for two distinct members to look like
   one, which is exactly what a resolved reference must never allow.
-- **No CLR-resolution marker in kotc output.** kotc emits `{t:"fqn",name:"kotlin.Int"}` — the *identity*
+- **No CLR-resolution marker in koltc output.** koltc emits `{t:"fqn",name:"kotlin.Int"}` — the *identity*
   only. bir2cir DERIVES the CLR form (primitive opcode, generic construction, referenced-type resolution).
-  `clr:`/`clrg:`/`@`/shorthand are DELETED; the resolution decision lives below the kotc boundary.
+  `clr:`/`clrg:`/`@`/shorthand are DELETED; the resolution decision lives below the koltc boundary.
 - **`tv` is scope-tagged + positional**, killing the `gp:`-name remap (`CanonSig`/`FindReflectedMethodBySigLoose`
   deleted). `scope:"method"` → the method's own generic params (CLR `!!i`, `GenericMethodParameter`);
   `scope:"type"` → the enclosing TYPE's generic params (CLR `!i`, `GenericTypeParameter`), where `i` is
-  FLATTENED over the nesting chain (a nested generic type repeats its enclosing types' params — kotc computes
+  FLATTENED over the nesting chain (a nested generic type repeats its enclosing types' params — koltc computes
   the flattened type-index, as it already does). The two spaces are DISTINCT on the CLR; a single flat index
   conflating type+method is a Reflection.Emit bug (Codex-confirmed), so `scope` is MANDATORY. bir2cir/ilemit
   map `scope`+`i` straight to `!i` / `!!i`.
 - `fn` subsumes both plain and suspend function types; the H2 position metadata is just an `fn` with
   `suspend:true` in a param/return/field slot — no separate `sfunc:` token, no `BirTokenToMeta`.
-  kotc BIR contains only that Kotlin function shape and MUST omit `clr`. During type lowering bir2cir
+  koltc BIR contains only that Kotlin function shape and MUST omit `clr`. During type lowering bir2cir
   records the `clr` delegate family on the lowered shape: `System.Action` for a void return and arity 0–16,
   `System.Func` for a value return and arity 0–16, otherwise
-  `DotKt.Runtime.CompilerServices.KAction`/`KFunc`. Arity includes an extension receiver.
+  `Kolt.Runtime.CompilerServices.KAction`/`KFunc`. Arity includes an extension receiver.
   A physical CIR slot carries the selected nominal CLR type, not an `fn`. Source metadata may still
   carry `fn` without describing an emitted signature. ilemit never chooses the delegate family.
   The stdlib builds also receive CIR-only `kind:"delegate"` type declarations for the selected wide family.
   Such a declaration carries its exact arity-qualified CLR metadata name, type parameters and variance, `params`,
   and `ret`; ilemit maps that physical declaration to the conventional `MulticastDelegate` `.ctor`/`Invoke`
-  metadata without choosing any Kotlin ABI fact. kotc never emits this declaration kind.
+  metadata without choosing any Kotlin ABI fact. koltc never emits this declaration kind.
   A CIR type-parameter descriptor may additionally carry
   `specialConstraints:["class"|"struct"|"new"|"allowsRefStruct"]` when
   bir2cir copies the exact CLR constraint flags of a referenced classifier onto a C# 14 static-extension grouping
-  and its implementation wrapper. These are physical CLR facts; kotc does not author them, and ilemit stamps them
+  and its implementation wrapper. These are physical CLR facts; koltc does not author them, and ilemit stamps them
   one-to-one alongside the descriptor's structured `constraints`.
   A CIR delegate construction names the applied delegate type in `funcType` and
   selects exactly one constructor: `delegateCtorRef` for an external member or
@@ -397,10 +397,10 @@ Notes:
     decides null-safety per use, exactly as Kotlin treats un-annotated Java. `oblivious` is the CLR/Roslyn term
     for `NullableAttribute`=0, NOT the Kotlin-consumer "platform" name — the node states the .NET metadata's
     actual annotation, not how a consumer treats it.
-  This is ONE tri-state model shared by BIR and META: **kotc BIR emits not-null + nullable + oblivious** —
+  This is ONE tri-state model shared by BIR and META: **koltc BIR emits not-null + nullable + oblivious** —
   `{t:"oblivious"}` IS produced for a platform/flexible type `T!` (`(T..T?)`), i.e. a reference-KLIB-projected
   `[MaybeNull]`/un-annotated .NET member (`ThreadLocal<Int>.Value`, #8). Fir2Ir attaches the
-  `@kotlin.internal.ir.FlexibleNullability` marker onto the flexible IR type (kotc installs the
+  `@kotlin.internal.ir.FlexibleNullability` marker onto the flexible IR type (koltc installs the
   `JvmIrSpecialAnnotationSymbolProvider` — see `ClrCliPipeline`), and `BirEmitterTypes.birType` reads it to emit
   `{t:"oblivious"}` instead of collapsing the flexible type to a plain `{t:"nullable"}`. **bir2cir lowers it to the
   BARE inner** (a value `Int!` → bare `int32`, default `0`; a reference `String!` → a bare NRT-oblivious ref) —
@@ -410,9 +410,9 @@ Notes:
   `oblivious` is a coherent sibling node (each state names itself), NOT a `nullable`-node refinement flag —
   additive per principle 3. **STATUS (#48): FOLDED — landed.** The old duplicate nullability encodings — the type
   wrapper AND the separate decl-level `"nullable":true` / `"retNullable":true` flags — have collapsed onto the Type
-  node: **kotc BIR emits `{t:"nullable","of":T}` UNIFORMLY** for value AND reference AND type-variable `?` (the
+  node: **koltc BIR emits `{t:"nullable","of":T}` UNIFORMLY** for value AND reference AND type-variable `?` (the
   decl-level scalar flags are RETIRED — a type's nullability lives on its Type node, nowhere else). The value-vs-
-  reference split is derived BELOW the kotc boundary, on the tri-state model where `{t:"nullable"}` means
+  reference split is derived BELOW the koltc boundary, on the tri-state model where `{t:"nullable"}` means
   "NRT-annotated nullable" (`NullableAttribute`=2):
   - **bir2cir** (`DeclNullableFlags` → `ReferenceNullableStrip` → `BirTypeLowering`, in that order, all on the
     semantic tree): `DeclNullableFlags` walks each decl slot's Type node and emits the flattened `NullableAttribute`
@@ -467,7 +467,7 @@ change the existing encoder policy. A CIR parameter's optional `default` uses th
 same physical constant vocabulary; BIR defaults remain Kotlin expressions. Inline/default carrier
 contents are opaque bytes here, not recursively lowered executable children.
 
-The schema generates `DotKt.Cir.AttributeApplication`, `NamedAttributeArgument` and the sealed
+The schema generates `Kolt.Cir.AttributeApplication`, `NamedAttributeArgument` and the sealed
 `AttributeArgument` hierarchy. `AttributeJson` reads/writes these at the JSON boundary. Metadata values
 are ordinary typed children of CIR declaration records, not separately reparsed document fragments.
 Field `constant` values use this same physical vocabulary, including an explicit `null` value.
@@ -475,7 +475,7 @@ Field `constant` values use this same physical vocabulary, including an explicit
 ### Physical CIR declarations
 
 The schema's `cirFile`, `cirTypeDeclaration`, `cirMethod`, `cirConstructor`, `cirParameter`, `cirField`,
-`cirProperty` and related definitions generate the concrete `DotKt.Cir` declaration records.
+`cirProperty` and related definitions generate the concrete `Kolt.Cir` declaration records.
 `DeclarationJson` reads/writes these directly. ilemit merges typed file containers and consumes typed
 signatures, constraints, attributes, exact MethodImpl descriptors and accessor associations.
 The physical method flags `static`, `override` and `virtual` are explicit; generic declarations are
@@ -564,7 +564,7 @@ MERGED (same-shape variants → one canonical kind):
 KEPT distinct (NOT synonyms — different semantics): `staticField`≠`clrStaticField`,
 `callInstance`≠`clrInstance`, `field`≠`clrPropGet`, `field`/`setField` (this-asm field) ≠ property accessors.
 
-Companion vocabulary (#275) also stays phase-owned. kotc emits `companionValue` as a BIR-only semantic singleton
+Companion vocabulary (#275) also stays phase-owned. koltc emits `companionValue` as a BIR-only semantic singleton
 access and records `kotlinCompanion:{owner,name,visibility}` on the semantic companion declaration. bir2cir alone
 chooses a nested or hoisted non-generic CLR carrier and eliminates every `companionValue`. A classifier declared
 inside the companion keeps its Kotlin source path and explicit BIR owner. It is emitted under the selected
@@ -578,7 +578,7 @@ the schema gate enforces those phase boundaries:
 `capturedTypeParams` are forbidden in BIR. A CIR `newClrStaticDelegate` must already carry the resolved
 `memberRef` of the method it binds.
 
-Rich Kotlin enums are also phase-owned. kotc records `enumRich:true` on the root `types[]` class declaration beside
+Rich Kotlin enums are also phase-owned. koltc records `enumRich:true` on the root `types[]` class declaration beside
 one exact `richEnum` map: `entries` maps each non-empty Kotlin entry name to its non-empty physical singleton field,
 `name` and `ordinal` name the required fields, and `values` and `valueOf` identify the two generated methods by their
 declaration IDs. The entry map may be empty. The allocated physical method names are read from those definitions.
@@ -590,7 +590,7 @@ Kotlin property accessors follow the same phase ownership (#397). In BIR, each a
 source `propertyName`, an explicit `propertyAccessor` role (`get` or `set`), and a file-local `propertyAssociation`;
 the Property declaration carries the same association plus its `kotlinAccessors` role list. The association is needed
 because properties may be overloaded by context or extension receiver while sharing a source name and accessor role;
-it is limited to linking one Property record to its own accessors and is not a general declaration identity. kotc does
+it is limited to linking one Property record to its own accessors and is not a general declaration identity. koltc does
 not author CLR MethodDef names or Property getter/setter links.
 Property calls continue to use the bare Kotlin property name plus the existing `prop:get|set` role. bir2cir is the
 only layer that projects those facts to physical MethodDef/MethodRef names. CIR Property rows link to exact local
@@ -634,7 +634,7 @@ arguments (including constructor delegation), returns, and a resolved member's p
 caller-facing result. The resolved declaration, constructed owner frame, or lexical slot is the authority for each
 target; ilemit emits the stated cast one-to-one and must not recognize collection families from transient stack types.
 
-Fake-override resolution remains a frontend decision. kotc records a concrete selected declaration on an interface
+Fake-override resolution remains a frontend decision. koltc records a concrete selected declaration on an interface
 fake override as `inheritedImplementation`, and records each default property accessor inherited by a class in
 `inheritedDefaultAccessors` together with its class-frame Kotlin signature. These selected identities include the
 target declaration's method `typeParams`, because equal name/arity/parameter/return shapes may still denote distinct
@@ -674,17 +674,17 @@ frontend-selected default would require a new class-level MethodImpl bridge; tha
 virtually without redispatching to the colliding class method. Supporting that source shape therefore requires either a
 public producer-side trampoline or a dedicated compilation refusal. bir2cir performs that refusal when a colliding
 ordinary MethodDef requires a bridge but the frontend-selected external implementation has no public concrete call
-target. It must not be "fixed" by selecting a different default from names or hierarchy. DotKt-produced interfaces do not have this limitation because their public source
+target. It must not be "fixed" by selecting a different default from names or hierarchy. Kolt-produced interfaces do not have this limitation because their public source
 accessor remains callable while the private exact bridge supplies only the declaration-side MethodImpl identity.
 
 `@kotlin.clr.ClrName("physicalName")` is the canonical source instruction for an independently allocatable function,
-getter, or setter; `@kotlin.jvm.JvmName` is accepted as a compatibility alias. kotc carries the selected constant
+getter, or setter; `@kotlin.jvm.JvmName` is accepted as a compatibility alias. koltc carries the selected constant
 string as BIR-only `explicitClrName`. Identical values coalesce; malformed arguments or different values on the same
 declaration are errors. bir2cir applies that fact only after CLR type lowering and consumes it before CIR. An explicit
 name always applies, even without a collision. Open/override class families are rejected until the frontend can
 supply one slot-wide naming decision rather than letting bir2cir infer propagation from hierarchy or names. A
 concrete interface member carrying an explicit name is independently allocatable because it owns a default-interface
-MethodDef; kotc gives that explicitly named declaration an identity, and bir2cir binds each separately named derived
+MethodDef; koltc gives that explicitly named declaration an identity, and bir2cir binds each separately named derived
 implementation to the exact renamed interface slot with a MethodImpl rather than propagating the name by inference.
 Each BIR `overrides` edge to such a declaration carries its exact `declarationId`; synthesized cold and existential
 slots retain derived physical-only identities which bir2cir normalizes back to that source ID before accepting an
@@ -692,7 +692,7 @@ implementation. Owner, source member, kind, and arity remain semantic routing fa
 identity.
 For an ordinary field-backed top-level property, an explicit accessor name makes that accessor a MethodDef-backed
 surface even when its Kotlin body is default. A field-backed companion extension remains a bir2cir-owned physical
-representation: kotc carries the getter/setter name and declaration identity as paired BIR field facts, and bir2cir
+representation: koltc carries the getter/setter name and declaration identity as paired BIR field facts, and bir2cir
 transfers them to the synthesized accessor MethodDefs. None of those hand-off facts survive in CIR.
 
 The final MethodDef identity is declaring type, physical name, method generic arity, lowered parameter vector,
@@ -708,7 +708,7 @@ Generic-parameter scope and index remain part of the lowered parameter vector: `
 MethodDef signature elements even if a constructed owner later supplies equal concrete arguments for two slots.
 Compiler-generated physical artifacts may use documented role-based unspeakable names and deterministic suffixes,
 but collision suffixes do not contain the compiler product name and no consumer may reconstruct a missing fact from
-an old `$dotkt$<hash>` spelling.
+an old `$kolt$<hash>` spelling.
 
 Whenever the physical name differs from the Kotlin source name, bir2cir records the exact source identity in the
 origin in the trusted `KotlinMemberMetadata` on that MethodDef. An explicit MethodImpl bridge carries the same identity so
@@ -760,7 +760,7 @@ event declaration rather than treating the intermediate getter's owner as a new 
 
 Control flow: the structured `for*` family and the CFG `label`/`brIf`/`goto` while-family coexist
 (mid-migration, audit D8) — the freeze picks the CFG form as canonical for lowered output; the structured
-`for*` may remain as a kotc-emit sugar that bir2cir lowers. [finalize in impl]
+`for*` may remain as a koltc-emit sugar that bir2cir lowers. [finalize in impl]
 
 Every executable CIR `break`, `continue`, `goto`, and `brIf` states a mandatory Boolean `leave` fact.
 Structured loops and their `break`/`continue` edges carry the same exact integer `loopId`; bir2cir consumes
@@ -792,7 +792,7 @@ additive (a new modifier = a new key). No comma strings, no `Contains`/`StartsWi
 - Param flags: `noinline`, `crossinline`, `vararg`.
 - **Visibility is NOT a mod** (it is an enum, not a boolean): a separate
   `"vis": "public"|"private"|"protected"|"internal"|"protectedInternal"`. `protectedInternal` is CIR-only:
-  bir2cir authors it when lifted code needs the CLR `FamORAssem` accessibility; kotc never emits it.
+  bir2cir authors it when lifted code needs the CLR `FamORAssem` accessibility; koltc never emits it.
 - **Modifier semantics that drive lowering stay first-class** where a consumer keys on them (e.g. `suspend`
   already gates cold-lowering) — `mods.suspend` is the single source; a redundant top-level `suspend` field is removed.
   `suspend` is also the one modifier that is **BIR-only**: bir2cir consumes it (the cold lowering, then the
@@ -812,7 +812,7 @@ identity operands receive explicit object conversions and the operator becomes
 `==`. The semantic `===` operator must not survive into emitted CIR; ilemit does
 not choose boxing or infer identity semantics from operand types. Homogeneous
 comparisons retain the documented physical comparison contract (§5a-bis in
-`dotkt-semantics.md`).
+`kolt-semantics.md`).
 
 Mixed numeric `binOp` operands receive explicit `conv` nodes in bir2cir once their
 physical types are final; ilemit does not select or widen operand types. Small
@@ -828,7 +828,7 @@ Audit-confirmed drift: the "a type" concept is spelled `type`/`retType`/`ret`/`e
 Unlike `Type` (§1), node kinds CANNOT be collapsed to one shared model — there are ~95 distinct shapes. So
 node-format stability is achieved DECLARATIVELY, in three parts:
 0. **Casing convention** — every `k` value AND every field name is **lowerCamelCase**, uniformly. Audit
-   (89 kotc `k` values): no snake_case/UpperCamel/dotted (good), but flattened abbreviations HIDE case
+   (89 koltc `k` values): no snake_case/UpperCamel/dotted (good), but flattened abbreviations HIDE case
    boundaries inconsistently — `isinst`/`isinstRef` spell "instance" as `inst` while `callInstance` uses
    `Instance`. **APPLIED policy (m5 batch-1, landed): de-abbreviate** — `isinst`→`isInst`, `isinstRef`→`isInstRef`,
    `bin`→`binOp`, `un`→`unaryOp`. No short-operator exception is used; every `k` value is spelled-out lowerCamel.
@@ -1006,7 +1006,7 @@ this extra binding path.
 For calls to imported CLR methods whose parameters project to Kotlin function types, the Kotlin
 signature alone need not distinguish the native declarations: a delegate returning a Unit value
 and one returning void may project to the same function type. dll2klib records the open CLR
-method declaration key, and kotc passes it through as `nativeMethodKey` without changing the
+method declaration key, and koltc passes it through as `nativeMethodKey` without changing the
 Kotlin function signature. If an omitted argument belongs to a different native declaration,
 `defaultNativeMethodKey` identifies that provider, not the override to invoke. bir2cir reads
 defaults from the provider, binds the selected call target, and adapts the argument to its
@@ -1018,7 +1018,7 @@ constructors additionally carry `declarationId`; their selected construction and
 `constructorDeclarationId` and `delegationDeclarationId`. These current declaration identities select the physical
 constructor even when ordinary value erasure collapses its parameter vector. Signature-only CLR declarations retain
 their exact native descriptors. For a projected CLR constructor, dll2klib records the open CLR parameter signature
-as a declaration key. kotc forwards it as `constructorNativeKey` on direct construction and projected CLR
+as a declaration key. koltc forwards it as `constructorNativeKey` on direct construction and projected CLR
 annotation applications, or `delegationNativeKey`
 on a base call. bir2cir binds the constructor reference using that key on the selected owner, even when a
 nested type in the projected signature has fewer Kotlin arguments than CLR slots. Optional constants
@@ -1096,8 +1096,8 @@ Newly lifted callables use the emitter's same logical module domain plus
 their source file coordinate and a file-local allocation ordinal, hashed
 independently of their generated CLR name. The declaration and its delegate
 operand share the same allocated ID.
-A direct `kotc` invocation that supplies BIR for an independently linkable
-assembly sets the process environment variable `DOTKT_DECLARATION_MODULE`
+A direct `koltc` invocation that supplies BIR for an independently linkable
+assembly sets the process environment variable `KOLT_DECLARATION_MODULE`
 to its target name.
 
 ### 2.3 `@ClrProperty(access:Int)` bitmask → structured flags (no encoded int)
@@ -1109,7 +1109,7 @@ BCL method, not an encoded structure — but its target should resolve through t
 
 ### 2.4 Synthetic type/name generation — collision-free + documented (no lossy regex-mangle)
 Synthetic CLR type names are built by **lossy regex-mangle** of a type FQN
-(`"<>dotkt_ClrH_" + Regex.Replace(fqn, "[^A-Za-z0-9]", "_")` and peers). The abbreviation zoo — `ClrH`
+(`"<>kolt_ClrH_" + Regex.Replace(fqn, "[^A-Za-z0-9]", "_")` and peers). The abbreviation zoo — `ClrH`
 (CLR helper), `K*` (`KIterator`/`KIterable`/`KProperty` Kotlin synthetics), `RW`/`RO` (read-write/read-only
 property), `tryval` (try-expr temp), `obj` (object-expr) — encodes a TYPE into a NAME
 lossily: `kotlin.Char` and a hypothetical `kotlin$Char` collide (both → `kotlin_Char`), and it is not
@@ -1152,7 +1152,7 @@ Every identifier in the serialization vocabulary is **lowerCamelCase**, uniforml
 **Why it exists.** A Kotlin call evaluates its receiver, then each supplied argument, then the callee's omitted
 defaults — each exactly once, however many emitted positions read it. On the CLR the readers are not one position: a
 same-module default splices an earlier value, and an imported default (including a generated data-class `copy` default)
-uses a `[DotKt.Runtime.CompilerServices.KotlinDefaultAttribute]` carrier to bind `{defaultArgReceiver kind}` / `{defaultArgParam n}` to the call's own
+uses a `[Kolt.Runtime.CompilerServices.KotlinDefaultAttribute]` carrier to bind `{defaultArgReceiver kind}` / `{defaultArgParam n}` to the call's own
 values. While a call
 was represented TWICE — as expressions substituted into those readers, and as independently hoisted `var`s sorted
 ahead of the call — an illegal storage answer forced one of the two to be abandoned, and **no point in that design
@@ -1165,7 +1165,7 @@ The plan replaces the two representations with one.
 
 ```json
 {"k":"callEval","type":<Type>,"bindings":[<binding>…],"expr":<the call node>}
-{"k":"bindRef","id":"dotkt$b3","sty":<Type>}
+{"k":"bindRef","id":"kolt$b3","sty":<Type>}
 ```
 
 A binding is a plain object (not a `{k}` node):
@@ -1218,7 +1218,7 @@ values are:
 **Deferred mutable captures.** An `inlineLambda.captures` descriptor for a mutable local not already represented by
 shared storage carries `sharedCellType`, a structured type referencing its `refTypes` declaration in the current
 generic frame. A local function's leading capture parameter carries the same fact when it forwards that location.
-kotc reuses a cell declaration for the same capture shape within one file. A module-wide ordinal distinguishes
+koltc reuses a cell declaration for the same capture shape within one file. A module-wide ordinal distinguishes
 local allocations, while a fingerprint of the originating file's package, basename and capture shape
 keeps a published inline body's cells distinct from unrelated consumer cells. The facade is not a file identity.
 An inline capture also carries `sharedCellTypeParams`, the cell's complete generic declarations in the cell's own
@@ -1272,7 +1272,7 @@ position** — a binding's own `expr` sees only the bindings ahead of it in its 
 `scripts/verify-schema.py` checks it structurally on BIR; a `bindRef` naming nothing would otherwise survive to the
 pass's terminal chokepoint with no way back to the producer that emitted it.
 
-**Id namespaces.** kotc mints `dotkt$bN`; bir2cir mints `cir$bN`, both from their own counters, and `$` is not
+**Id namespaces.** koltc mints `kolt$bN`; bir2cir mints `cir$bN`, both from their own counters, and `$` is not
 writable in a plain Kotlin identifier, so neither can alias a user name or the other's. An id is unique only within
 its PRODUCER, which matters at the two points where a plan is CLONED into another document — an inline
 `[KotlinInline]` body spliced at a call site, a `@KotlinDefault` carrier materialised into a reserved binding. Both
@@ -1288,7 +1288,7 @@ declaration as `delegationBindings`, an array of the same bindings; `thisArgs`/`
 During an inner constructor's delegation, enclosing-instance reads start from its supplied enclosing-instance
 parameter, not from the new object's still-uninitialized capture field. This applies to every enclosing receiver
 in a nested chain. After delegation, instance initializers and ordinary bodies use the field-rooted receiver chain.
-kotc authors these Kotlin receiver facts; later stages do not reconstruct initialization-phase semantics.
+koltc authors these Kotlin receiver facts; later stages do not reconstruct initialization-phase semantics.
 
 **Default representation entry.** Imported default expressions are source-vocabulary graphs, even when their
 carrier is attached to an already-physical referenced declaration. Materialize omitted defaults before nullable
@@ -1344,9 +1344,9 @@ and is the ONLY consumer of the vocabulary:
 It decides NOTHING about storage. A `var` here is a request for a scoped local; whether a coroutine state machine may
 keep it in the frame or must promote it to an instance field — and whether the CLR admits the type at all — is
 `SuspendColdLowering`'s single decision, from liveness at state-machine construction
-(`docs/dotkt-semantics.md` §4d/§7).
+(`docs/kolt-semantics.md` §4d/§7).
 
-**A SECOND producer, for a second reason: suspension order.** kotc emits a plan where a value can acquire a second
+**A SECOND producer, for a second reason: suspension order.** koltc emits a plan where a value can acquire a second
 READER. bir2cir's suspend lowering emits one where a value must be evaluated on a particular SIDE of a suspension, which
 is a different question with the same answer. Its owning stage 0 (`SuspendOperandPlan.Source.cs`, invoked once across
 all roots by `SuspendColdLowering.ApplyNamedSource` through `SuspendModuleContext.PrepareStage0`) runs after slot
@@ -1430,14 +1430,14 @@ referenced declaration and select the cross-module access mechanism. Carrying de
 receiver bindings before rendering the constructor body or subsequent members.
 
 ## 3. Labels & naming (conventions consumed as opaque strings)
-- SM / coroutine method names: `<name>$dotkt_suspend` (cold entry), `<name>$sm` (state machine class) —
+- SM / coroutine method names: `<name>$kolt_suspend` (cold entry), `<name>$sm` (state machine class) —
   chosen by bir2cir, opaque to ilemit. Resume labels: integer CFG `id`s (ilemit consumes only `label`/
   `goto`/`brIf` with int ids; no textual resume-label vocabulary).
-- Synthetic types `<>dotkt_*`; capture fields `__outer`/`$this`/`__self`; temp vars via a fresh counter.
+- Synthetic types `<>kolt_*`; capture fields `__outer`/`$this`/`__self`; temp vars via a fresh counter.
 
 ## 4. Shared helper API (single-source — the anti-drift linchpin)
 
-The `type` union and its `x-dotkt-model` annotations in `bir-cir.schema.json` own the structural
+The `type` union and its `x-kolt-model` annotations in `bir-cir.schema.json` own the structural
 type declarations and boundary codecs. `scripts/generate-ir-model.py` emits the C# partial records,
 streaming JSON reader/writer and Kotlin sealed hierarchy/JSON writer; `--check` verifies checked-in
 generated files without rewriting them. Model annotations
@@ -1465,25 +1465,25 @@ replace expression/declaration DOM manipulation or implement the binary transpor
 
 ONE type read/write per language, used by EVERY site. No other code parses/builds a `Type`.
 
-**Kotlin (kotc)** — `kotc.bir.TypeNode` (sealed) + `TypeNode.toJson()`.
+**Kotlin (koltc)** — `koltc.bir.TypeNode` (sealed) + `TypeNode.toJson()`.
 `birType(IrType): TypeNode` produces the node; nothing emits a type string.
 
-**C# (bir2cir / ilemit / dll2klib)** — the shared, generated `DotKt.Bir.TypeNode` record hierarchy plus
+**C# (bir2cir / ilemit / dll2klib)** — the shared, generated `Kolt.Bir.TypeNode` record hierarchy plus
 `ReadJson(ref Utf8JsonReader)` / `WriteJson(Utf8JsonWriter, TypeNode)` boundary codecs linked into all three
 tools. `Parse(string)` and `ToJson(TypeNode)` use these codecs directly, without constructing a JSON DOM.
 The `Read(JsonElement)` / `Read(JsonNode?)` / `Write(TypeNode)` DOM adapters remain for passes and consumers
 not yet migrated to typed documents; they are not a serialization/reparse handoff between typed passes.
-Physical CLR fields and variants belong only to the C# model: `Fn.Clr` is absent in kotc
+Physical CLR fields and variants belong only to the C# model: `Fn.Clr` is absent in koltc
 BIR and required on ilemit-facing function types; ranked arrays, pointers, function pointers and signature
 modifiers retain the exact phase contracts in §1. Serialized types are read only through `TypeNode`; internal CLR identity lookup and
 signature-key canonicalization consume the resulting nodes rather than parsing wire-format strings.
 
-## 5b. Reference declarations (dll2klib → kotc)
+## 5b. Reference declarations (dll2klib → koltc)
 
 `dll2klib` projects one reference assembly to one packed metadata KLIB. The
 [declaration-scope extension](design-dll2klib.md#klib-representation) keeps
 already-bound type references distinct when assemblies export the same Kotlin
-spelling. `kotc` restores the scope at deserialization, independently of source
+spelling. `koltc` restores the scope at deserialization, independently of source
 name lookup and visibility. Physical CLR ownership on a projected declaration
 is carried by `kotlin.clr.ClrExternal` and forwarded into BIR without
 reinterpretation.
@@ -1535,17 +1535,17 @@ selected encoding on read. Round-trip tests exercise consumed carriers end-to-en
 structured IR where it appears in the emitted corpus; it does not unpack and revalidate each assembly
 attribute's encoded body.
 
-**Residual string type slots structuralized to land the enforcer clean** (bir2cir/kotc were still injecting a few
+**Residual string type slots structuralized to land the enforcer clean** (bir2cir/koltc were still injecting a few
 bare-FQN strings the wire format forbids):
 - `to` is deliberately shared: under `k:"conv"` it is a structured target type; under `k:"for"`/`k:"forRange"` it
   is a range endpoint expression. The parent `k`, never the child's value shape or global key uniqueness, owns the role.
-- Synthetic `<>dotkt_KProperty` interface refs (kotc `synthDelegate`/`kPropertyDefs`) — `str(iface)`/literal → `fqnJson`.
+- Synthetic `<>kolt_KProperty` interface refs (koltc `synthDelegate`/`kPropertyDefs`) — `str(iface)`/literal → `fqnJson`.
 - `newSuspendLambda`'s `typeParams` is one complete declaration frame (name, variance, reification and bounds),
   not a type-usage slot or a second name-only view. A DISTINCT `typeArgs` (a type-USAGE list) is the SM **construction channel** (#75
   Batch B, 2A): each generic `newSuspendLambda` carries the ORIGINAL enclosing type for every dense SM parameter, so
   `SuspendLambdaLowering` instantiates `new smName<typeArgs…>(…)` without interpreting a declaration position in the
   enclosing generic frame. Omission on a generic node is malformed internal ABI; only a non-generic node may omit the
-  list. kotc gives source suspend-lambda captures compiler-owned, source-unspellable storage names. Every capture name
+  list. koltc gives source suspend-lambda captures compiler-owned, source-unspellable storage names. Every capture name
   is unique and disjoint from the lambda's parameter names, including a carrier materialized by bir2cir. The enclosing
   dispatch receiver, when captured, is identified by `outer:true`; bir2cir consumes that explicit marker when routing
   body `this` and construction values and never infers the receiver role from a storage spelling. The optional
@@ -1564,12 +1564,12 @@ bare-FQN strings the wire format forbids):
 The OWNER-FQN and SIG-KEY string islands (§2.2.1) are deliberately OUT of scope — they are not document type slots
 (owner is its own slot kind; the sig-key is a transient reflection-comparison key), so `STR_OK` allow-lists the
 narrow owner/member-name keys and the validator never flags them. As of #48, `ownerType` is NO LONGER one of those
-keys: kotc emits EVERY owner slot (`owner`/`ownerType`) as a structured `{t:"fqn",…}` node (the last bare-string
+keys: koltc emits EVERY owner slot (`owner`/`ownerType`) as a structured `{t:"fqn",…}` node (the last bare-string
 sites — top-level file-class calls, `__mref` interop forwarders, class-delegation forwarders — now use `fqnJson`),
 so `ownerType` is removed from `STR_OK` and the owner-FQN island survives ONLY as ilemit's private in-assembly
 `_types` string-keyed lookup, never on the wire.
 
-**`sty` — the frontend static-type stamp (#122, BIR-only transient).** kotc stamps the instantiated `node.type` as a
+**`sty` — the frontend static-type stamp (#122, BIR-only transient).** koltc stamps the instantiated `node.type` as a
 structured `{t:…}` `sty` slot on every value node (`local`/`callStatic`/`callInstance`/`field`/`lateinitGet`/
 `staticField`) at its `expr()` chokepoint, so bir2cir's `StaticType` CONSUMES the frontend-resolved operand type
 instead of re-resolving a callee return against the ref.dll. bir2cir carries it across the passes that synthesize
@@ -1577,7 +1577,7 @@ new nodes (MemberCallSubstitution / NetInteropBinding stamp `sty` onto the clr* 
 `BirTypeLowering` before CIR — like `overrides`, it is bir2cir-internal metadata, never reaches CIR/ilemit. Its
 VALUE is a `{t:…}` node, so `verify-schema` validates it as a type node with no `STR_OK` entry. The
 primitive-shorthand LEAF vocabulary (`int`/`void`/`object`) inside a structured `fqn.name` stays a sanctioned
-below-kotc CLR-resolution form (ilemit normalizes toward it via `PrimShorthandName`), NOT a value-slot string.
+below-koltc CLR-resolution form (ilemit normalizes toward it via `PrimShorthandName`), NOT a value-slot string.
 
 **One deriver, two layers.** *What type does this node produce* is answered in ONE place per fact. `bir-common/
 NodeType.cs` owns the NODE-LOCAL answer — a stamp, then whatever slot the kind carries its own result type in,
@@ -1593,7 +1593,7 @@ compile accepted source.
 inherited by every reader (#199). `sty` is the frontend's INSTANTIATED type, stamped per CALL SITE, so where it
 exists it is the precise answer. `ret` is emitted only when the callee or its owner is GENERIC — exactly where it
 may name the UNinstantiated declared type — so reading it first typed a generic-owner call by its declaration
-instead of by its use. `dynRet` is last: on a kotc-emitted `callInstance` it duplicates the instantiated type, and
+instead of by its use. `dynRet` is last: on a koltc-emitted `callInstance` it duplicates the instantiated type, and
 a bir2cir synthesizer that stamps only `dynRet` means it. No reader restates this order; a second copy is how the
 four variants that preceded this paragraph came to disagree.
 
@@ -1622,7 +1622,7 @@ keeping (`ret` would answer the same, so nothing is gained by dropping), while a
 changes the result must not leave a semantic stamp that downstream trusts first. For constructed member returns,
 exact equality with `sty` is also the slot-level closed-frame marker: an equal `ret`/`dynRet` already belongs to the
 caller frame and is not substituted again; a distinct callee-relative result is closed through the constructed owner.
-Any bir2cir synthesizer that authors a caller-frame result must carry that exact `sty`, just as kotc does; the
+Any bir2cir synthesizer that authors a caller-frame result must carry that exact `sty`, just as koltc does; the
 inherited-class/interface forwarding bridge is one such producer. This makes caller-closed calls stable across source
 admission and construction-boundary normalization without adding a third `tv` scope. `DropStampIfStale` asks
 `IrSanity.StampAgrees`, the same relation the check refutes with, so a pass and the chokepoint cannot answer the
@@ -1633,6 +1633,6 @@ the intended outcome and not a gap. The chokepoint is for the pass that has not 
 local, a plan binding — with an underivable type is a REFUSAL that names the shape, not a box: `kotlin.Any` hides
 a type the CLR would refuse and converts an earlier layer's dropped stamp into a runtime unbox fault. The
 `kotlin.Any` occurrences that remain are ABI, not fallback (the cold entry's `Any?` return, `Continuation<Any>`,
-`Result<Any?>`); `docs/dotkt-semantics.md` §7b holds the site-by-site triage. The refusals cannot fire on the BIR
+`Result<Any?>`); `docs/kolt-semantics.md` §7b holds the site-by-site triage. The refusals cannot fire on the BIR
 the frontend produces, which is why they are witnessed by synthetic documents under `tests/ir/lowering/reject-*`
 rather than by Kotlin source.

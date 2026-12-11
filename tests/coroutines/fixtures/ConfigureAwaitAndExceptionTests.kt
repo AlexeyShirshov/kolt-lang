@@ -1,7 +1,7 @@
 // .NET Task await / ConfigureAwait / cross-suspension-exception battery (feature fixture). The reference-KLIB-projected
 // `Task.await()` extension is lowered by bir2cir (SuspendColdLowering.EmitAwaitPoint) into the cold-core awaiter
 // dance; `captureContext = false` selects the ConfiguredTaskAwaitable awaiter. Driven by the shared
-// `dotkt.support.blockOn` harness. Each old `main` + stdout golden becomes one @TestAttribute method (1:1 values).
+// `kolt.support.blockOn` harness. Each old `main` + stdout golden becomes one @TestAttribute method (1:1 values).
 //
 // Coverage preserved (old case -> method):
 //   il-cobuild     -> coBuild_realTaskDelayAwait               (P4: two genuine Task.Delay().await() suspensions)
@@ -12,7 +12,7 @@ import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import System.Threading.Tasks.Task
 import System.InvalidOperationException
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // ---- il-cobuild: real .NET async suspensions over the P4 await lowering -------------------------------------
 suspend fun configureAwaitTaskDelayCompute(n: Int): Int {

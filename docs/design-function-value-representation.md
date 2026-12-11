@@ -26,7 +26,7 @@ Arities 0–16 use BCL `Func` carriers. Arities 17–22 use the stdlib's canonic
 its accompanying `KAction` definitions remain part of the compiler-owned wide-delegate surface.
 An extension or context receiver counts toward the arity. Non-suspend arities above 22 are currently
 refused by `bir2cir`; suspend function values use object state-machine carriers and have no delegate
-arity limit. See [dotkt-semantics.md §8e-bis](dotkt-semantics.md#8e-bis-ordinary-kotlin-function-values-use-identity-preserving-delegate-carriers).
+arity limit. See [kolt-semantics.md §8e-bis](kolt-semantics.md#8e-bis-ordinary-kotlin-function-values-use-identity-preserving-delegate-carriers).
 
 ## Native CLR delegate boundary
 
@@ -44,11 +44,11 @@ an explicit SAM constructor selects the delegate type.
 A literal bound directly to a native callback keeps its exact signature, including Span parameters
 and byref-like results. Stored ordinary function operands enter their carrier representation before
 SAM adaptation. Erasing native Span slots to `object` would require illegal boxing and is not valid.
-See [dotkt-semantics.md §8e](dotkt-semantics.md#8e-a-net-delegate-is-a-nominal-kotlin-fun-interface).
+See [kolt-semantics.md §8e](kolt-semantics.md#8e-a-net-delegate-is-a-nominal-kotlin-fun-interface).
 
 ## Metadata and layer ownership
 
-`kotc` preserves source function types. `bir2cir` selects carriers and adapters and records the original
+`koltc` preserves source function types. `bir2cir` selects carriers and adapters and records the original
 function-containing declaration slots in `KotlinSlotMetadata` before changing their representation.
 `ilemit` emits concrete CIR only. `dll2klib` restores the source signatures from the metadata, including
 nested/nullable functions, receiver/context functions, and generic containers. Inline and default

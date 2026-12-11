@@ -2,10 +2,10 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
+using Kolt.Toolchain;
 
 static partial class ClrMemberResolution
 {
@@ -15,7 +15,7 @@ static partial class ClrMemberResolution
         { if (!value) throw new InvalidOperationException("Native storage binding: " + reason); }
         static TypeNode.Fqn Type(string name, params TypeNode[] arguments)
             => new(name, arguments.Length == 0 ? null : arguments);
-        static string Key(PEReader pe, MethodInfo method) => DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(
+        static string Key(PEReader pe, MethodInfo method) => Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(
             pe.GetMetadataReader(), MetadataTokens.MethodDefinitionHandle(method.MetadataToken & 0xffffff));
         static void Reject(Action action)
         {
@@ -155,7 +155,7 @@ static partial class ClrMemberResolution
             NetInteropBinding.Apply(Document(new BirExpressionStatement { Expr = delegateWrite }), references);
             Resolve(delegateWrite);
             Need(ReferenceEquals(delegateWrite.Value.Value, delegateValue)
-                && delegateValue.DotktDelegateSlot.Value is TypeNode.Fqn { Name: "System.Threading.ThreadStart" },
+                && delegateValue.KoltDelegateSlot.Value is TypeNode.Fqn { Name: "System.Threading.ThreadStart" },
                 "generic written delegate slot did not use the actual closed owner frame and actual construction");
             localTypes.Add("System.String");
             var stale = new BirFieldGet { OwnerType = text, Name = "private-local-storage" };
@@ -268,7 +268,7 @@ static partial class ClrMemberResolution
                 (RestrictedEventCall(new BirEventRemove { Type = eventOwner, Event = "DisplayOnly", Recv = eventReceiver, Handler = handler,
                     NativeDeclaringOwner = eventDeclaration, NativeMethodKey = Key(eventPe, protectedEvent.GetRemoveMethod(true)) }, eventRefs), "remove_Changed"),
             })
-                Need(call is BirCallInstance instance && instance.DotktDeclarationIdentityBound.OrDefault()
+                Need(call is BirCallInstance instance && instance.KoltDeclarationIdentityBound.OrDefault()
                     && instance.MemberRef.OrDefault() is { } selected
                     && selected.Assembly.Value == eventScope && selected.Name.Value == name
                     && selected.DeclaringType.Value is TypeNode.Fqn {
@@ -332,7 +332,7 @@ static partial class ClrMemberResolution
             boundWrite.Name = "not-looked-up";
             Apply(boundWrite, eventRefs, localTypes);
             Need(ReferenceEquals(boundWrite.MemberRef.Value, setterReference)
-                && ReferenceEquals(boundWrite.Value.Value, callback) && callback.DotktDelegateSlot.Value == writeValue.WrittenSlot,
+                && ReferenceEquals(boundWrite.Value.Value, callback) && callback.KoltDelegateSlot.Value == writeValue.WrittenSlot,
                 "consuming a selected setter lost its closed delegate slot");
             Console.WriteLine("[native storage binding] self-test OK (properties, fields, events, exact overrides, presence and owning operands)");
         }

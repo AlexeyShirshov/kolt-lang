@@ -2,9 +2,9 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static byte[] Write(BirGraphValue graph)
 {
@@ -358,11 +358,11 @@ var phaseFacts = new BirFileDeclaration {
         new BirExpressionStatement { Expr = new BirLocal { Name = "logical", Sty = frame } },
         new BirExpressionStatement { Expr = new BirObjectMethod { Sty = frame } },
         new BirExpressionStatement { Expr = new BirThis { Outer = true } },
-        new BirExpressionStatement { Expr = new BirNewClosure { DotktDelegateSlot = frame } },
-        new BirExpressionStatement { Expr = new BirNewDelegate { DotktDelegateSlot = frame } },
-        new BirExpressionStatement { Expr = new BirNewBoundDelegate { DotktDelegateSlot = frame } },
-        new BirExpressionStatement { Expr = new BirBoundClrDelegate { DotktDelegateSlot = frame } },
-        new BirExpressionStatement { Expr = new BirClrStaticDelegate { DotktDelegateSlot = frame } },
+        new BirExpressionStatement { Expr = new BirNewClosure { KoltDelegateSlot = frame } },
+        new BirExpressionStatement { Expr = new BirNewDelegate { KoltDelegateSlot = frame } },
+        new BirExpressionStatement { Expr = new BirNewBoundDelegate { KoltDelegateSlot = frame } },
+        new BirExpressionStatement { Expr = new BirBoundClrDelegate { KoltDelegateSlot = frame } },
+        new BirExpressionStatement { Expr = new BirClrStaticDelegate { KoltDelegateSlot = frame } },
         new BirExpressionStatement { Expr = new BirNewSuspendLambda {
             Captures = new[] { new BirCaptureDescriptor {
                 Name = "value", Type = new TypeNode.Fqn("object"), KotlinType = frame,
@@ -491,9 +491,9 @@ static class LogicalBirValue
     static readonly HashSet<string> FrozenTypeFields = JsonNode.Parse(File.ReadAllText("docs/bir-cir.schema.json"))!["$defs"]!
         .AsObject().SelectMany(definition => new[] {
             definition.Value?["properties"] as JsonObject,
-            definition.Value?["x-dotkt-model"]?["loweringProperties"] as JsonObject,
+            definition.Value?["x-kolt-model"]?["loweringProperties"] as JsonObject,
         }).Where(properties => properties != null).SelectMany(properties => properties!)
-        .Where(property => property.Value is JsonObject field && field["x-dotkt-kotlin-json-type"]?.GetValue<bool>() == true)
+        .Where(property => property.Value is JsonObject field && field["x-kolt-kotlin-json-type"]?.GetValue<bool>() == true)
         .Select(property => property.Key).ToHashSet(StringComparer.Ordinal);
 
     internal static bool Equal(JsonNode? before, JsonNode? after, string? field = null)

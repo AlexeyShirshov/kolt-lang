@@ -74,16 +74,16 @@ static class MetadataDeclaredMembersTests
         var coreConstructor = typeof(List<>).GetConstructors().Single(c =>
             c.GetParameters() is [{ ParameterType.IsGenericType: true }]);
         var importedConstructor = typeof(SequenceConstructor<>).GetConstructors().Single();
-        using (var refs = new ReferenceMetadataUniverse(DotKt.Toolchain.ManagedReferenceCatalog.Create(
+        using (var refs = new ReferenceMetadataUniverse(Kolt.Toolchain.ManagedReferenceCatalog.Create(
             new[] { typeof(object).Assembly.Location, Assembly.Load("System.Runtime").Location }, "constructor-forwarder-test")))
         {
-            string Key(ConstructorInfo ctor) => DotKt.Toolchain.RawSignatureTypeProvider<object>.ConstructorKey(
+            string Key(ConstructorInfo ctor) => Kolt.Toolchain.RawSignatureTypeProvider<object>.ConstructorKey(
                 refs.ModuleMetadata(ctor.Module), (MethodDefinitionHandle)MetadataTokens.Handle(ctor.MetadataToken));
             var coreKey = Key(coreConstructor);
             var importedKey = Key(importedConstructor);
-            if (coreKey == importedKey || !DotKt.Toolchain.RawSignatureTypeProvider<object>.SameDeclaration(
+            if (coreKey == importedKey || !Kolt.Toolchain.RawSignatureTypeProvider<object>.SameDeclaration(
                     coreKey, importedKey, refs.SameDefinition)
-                || DotKt.Toolchain.RawSignatureTypeProvider<object>.SameDeclaration(coreKey, importedKey, (_, _, _) => false))
+                || Kolt.Toolchain.RawSignatureTypeProvider<object>.SameDeclaration(coreKey, importedKey, (_, _, _) => false))
                 throw new Exception("constructor signature identity did not follow exactly the resolved nominal type");
         }
         MalformedEnumeration(paths);
@@ -121,7 +121,7 @@ static class MetadataDeclaredMembersTests
         var image = new BlobBuilder();
         new ManagedPEBuilder(new PEHeaderBuilder(), new MetadataRootBuilder(metadata),
             new BlobBuilder(), flags: CorFlags.ILOnly).Serialize(image);
-        var path = Path.Combine(Path.GetTempPath(), $"dotkt-declared-readers-{Guid.NewGuid():N}.dll");
+        var path = Path.Combine(Path.GetTempPath(), $"kolt-declared-readers-{Guid.NewGuid():N}.dll");
         try
         {
             var bytes = image.ToArray();

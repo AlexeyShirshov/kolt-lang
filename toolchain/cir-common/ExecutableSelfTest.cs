@@ -2,9 +2,9 @@
 using System;
 using System.Linq;
 using System.Text.Json;
-using DotKt.Bir;
+using Kolt.Bir;
 
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 public static class ExecutableSelfTest
 {

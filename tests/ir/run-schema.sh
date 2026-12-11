@@ -34,8 +34,8 @@ PY="${PYTHON:-python3}"
 "$PY" tests/ir/test-generic-receiver-schema.py || exit 1
 "$PY" tests/ir/test-external-member-schema.py || exit 1
 "$PY" tests/ir/test-valueblock-schema.py || exit 1
-./gradlew -q :kotc:test --tests kotc.bir.TypeNodeTest --tests kotc.bir.SourceMetadataTest \
-    --tests kotc.bir.TypeParameterDeclarationTest --tests kotc.pipeline.BirFileConfigurationTest || exit 1
+./gradlew -q :koltc:test --tests koltc.bir.TypeNodeTest --tests koltc.bir.SourceMetadataTest \
+    --tests koltc.bir.TypeParameterDeclarationTest --tests koltc.pipeline.BirFileConfigurationTest || exit 1
 "$PY" tests/ir/check-type-model-coverage.py || exit 1
 "$PY" tests/ir/check-source-metadata-coverage.py || exit 1
 
@@ -52,7 +52,7 @@ else
 fi
 
 # Accepted direct-lowering fixtures are authored BIR too. Include them in the #397 boundary lane so a fixture cannot
-# carry a forbidden physical Property link merely because it bypasses kotc's emitted obj directories. Deliberate
+# carry a forbidden physical Property link merely because it bypasses koltc's emitted obj directories. Deliberate
 # reject-* malformed inputs remain owned by run-lowering.sh and are not candidates for this positive contract.
 property_globs=("${globs[@]}")
 for file in tests/ir/lowering/*.bir.json; do
@@ -82,10 +82,10 @@ if ! dotnet "$BIR2CIR_DLL" --selftest; then
 fi
 probe_refs="$(source scripts/lib.sh; need_dotnet_reference_sets; refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_REF_DLL" "$STDLIB_RT_DLL")" || exit 1
 if ! dotnet run --project tests/ir/type-codec/Probe.csproj --no-launch-profile \
-    -p:DotKtBir2CirPath="$ROOT/$BIR2CIR_DLL" -p:DotKtDll2KlibDirectory="$ROOT/$DLL2KLIB_DIR" -- \
-    "$ROOT/toolchain/kotc/build/test-results/test/TEST-kotc.bir.TypeNodeTest.xml" \
-    "$ROOT/toolchain/kotc/build/test-results/test/TEST-kotc.bir.SourceMetadataTest.xml" \
-    "$ROOT/toolchain/kotc/build/test-results/test/TEST-kotc.bir.TypeParameterDeclarationTest.xml" "$probe_refs" \
+    -p:KoltBir2CirPath="$ROOT/$BIR2CIR_DLL" -p:KoltDll2KlibDirectory="$ROOT/$DLL2KLIB_DIR" -- \
+    "$ROOT/toolchain/koltc/build/test-results/test/TEST-koltc.bir.TypeNodeTest.xml" \
+    "$ROOT/toolchain/koltc/build/test-results/test/TEST-koltc.bir.SourceMetadataTest.xml" \
+    "$ROOT/toolchain/koltc/build/test-results/test/TEST-koltc.bir.TypeParameterDeclarationTest.xml" "$probe_refs" \
     "${cir_codec_args[@]}"; then
   echo "SCHEMA GATE: RED (cross-language type/source metadata codecs)"; exit 1
 fi
@@ -98,8 +98,8 @@ if [ $# -eq 0 ]; then
   bir_graph_args=("$bir_graph_manifest" "$cir_codec_manifest")
 fi
 if ! dotnet run --project tests/ir/bir-graph/Probe.csproj --no-launch-profile \
-    -p:DotKtBir2CirPath="$ROOT/$BIR2CIR_DLL" -- \
-    "$ROOT/toolchain/kotc/build/test-results/test/TEST-kotc.bir.TypeNodeTest.xml" "${bir_graph_args[@]}"; then
+    -p:KoltBir2CirPath="$ROOT/$BIR2CIR_DLL" -- \
+    "$ROOT/toolchain/koltc/build/test-results/test/TEST-koltc.bir.TypeNodeTest.xml" "${bir_graph_args[@]}"; then
   echo "SCHEMA GATE: RED (owning BIR graph)"; exit 1
 fi
 
@@ -108,7 +108,7 @@ fi
 # refuse, with the message its `.expected` file names; each `accept-*` is the legitimate shape next door, so a
 # validator that refused everything fails here too. Two fixture sets, because the phase decides which document
 # a shape is illegal in: tests/ir/selftest/*.bir.json (the §2.7 NESTING RULE, and the CIR-only vocabulary that
-# must not appear in kotc BIR) and tests/ir/selftest-schema/*.cir.json (the resolved #370 memberRef, whose
+# must not appear in koltc BIR) and tests/ir/selftest-schema/*.cir.json (the resolved #370 memberRef, whose
 # well-formed shape only exists in CIR). The sanity gate owns tests/ir/selftest/*.cir.json — a different
 # validator — which is why the schema lane's CIR fixtures live in their own directory.
 echo "== verify-schema: self-test (the checks with no natural negative in the corpus) =="

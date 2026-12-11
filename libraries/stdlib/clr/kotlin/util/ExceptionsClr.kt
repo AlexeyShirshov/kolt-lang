@@ -12,7 +12,7 @@
 
 package kotlin
 
-import DotKt.Runtime.CompilerServices.kotlinValueDescription
+import Kolt.Runtime.CompilerServices.kotlinValueDescription
 
 // --- @Clr BCL primitives ----------------------------------------------------------------------
 // The standard error stream is System.Console.Error (a static TextWriter property getter).

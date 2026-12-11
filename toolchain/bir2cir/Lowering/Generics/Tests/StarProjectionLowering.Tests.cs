@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using System.Reflection;
 using System.Reflection.Emit;
 
@@ -8,12 +8,12 @@ static partial class StarProjectionLowering
 {
     internal static void SourceSelfTest()
     {
-        var directory = Directory.CreateTempSubdirectory("dotkt-star-helper-");
+        var directory = Directory.CreateTempSubdirectory("kolt-star-helper-");
         try
         {
-            var path = Path.Combine(directory.FullName, "DotKt.Stdlib.dll");
-            var assembly = new PersistedAssemblyBuilder(new AssemblyName("DotKt.Stdlib"), typeof(object).Assembly);
-            var module = assembly.DefineDynamicModule("DotKt.Stdlib");
+            var path = Path.Combine(directory.FullName, "Kolt.Stdlib.dll");
+            var assembly = new PersistedAssemblyBuilder(new AssemblyName("Kolt.Stdlib"), typeof(object).Assembly);
+            var module = assembly.DefineDynamicModule("Kolt.Stdlib");
             module.DefineType("CompilerRecipe", TypeAttributes.Public).CreateType();
             foreach (var name in new[] { "Collection", "List", "Iterable", "MutableIterable", "Set" })
             {
@@ -76,16 +76,16 @@ static partial class StarProjectionLowering
             "static collection operations must preserve owner records and bind the exact helper with its family/preference operands");
         Check(testCall.Method.Value == "starProjectionKotlinNullableCollectionIsInstance"
             && testCall.Args.Value[0] is BirCallStatic { Method.Value: "testEffect" }
-            && castCall.Method.Value == "starProjectionKotlinNullableCollectionCast" && castCall.DotktProjectedCollection.Value
+            && castCall.Method.Value == "starProjectionKotlinNullableCollectionCast" && castCall.KoltProjectedCollection.Value
             && concreteResult.Type.Value == concreteTarget && concreteResult.E.Value is BirCallStatic { Method.Value: "starProjectionKotlinCollectionSafeCast" }
-            && ReferenceEquals(At(4), iterableCast) && iterableCast.DotktProjectedCollection.Value
+            && ReferenceEquals(At(4), iterableCast) && iterableCast.KoltProjectedCollection.Value
             && iterableCast.Type.Value is TypeNode.Fqn { Name: "System.Collections.IEnumerable", Args: null },
             "nullable classifiers, concrete Any applications and raw Iterable facade provenance must remain distinct");
         Check(iterator.Method.Value == "clrMutableIteratorErased" && iterator.DeclarationId.OrDefault() == "selected-mutable-iterator"
             && iterator.Args.Value[0] is BirCast rawCast
             && rawCast.Type.Value is TypeNode.Fqn { Name: "System.Collections.IEnumerable" }
             && rawCast.E.Value is BirCallStatic { Method.Value: "iteratorEffect" }
-            && !rawCast.DotktProjectedCollection.IsPresent && UsedRuntimeFallback,
+            && !rawCast.KoltProjectedCollection.IsPresent && UsedRuntimeFallback,
             "mutable Iterable dispatch must preserve its observable raw cast and original receiver effect");
         Check(At(6) is BirCallStatic { Method.Value: "starProjectionKotlinCollectionIsInstance" } nonNullable
             && nonNullable.Args.Value[0] is BirCallStatic { Method.Value: "nonNullableEffect" },
@@ -150,10 +150,10 @@ sealed partial class ReferenceMetadataIndex
         var any = new TypeNode.Fqn("kotlin.Any");
         var preference = new TypeNode.Nullable(new TypeNode.Fqn("object"));
         var integer = new TypeNode.Fqn("kotlin.Int");
-        index._membersByOwner["DotKt.Runtime.CompilerServices.StarProjectionRuntimeKt"] = new List<MemberBinding> {
-            new("DotKt.Runtime.CompilerServices.StarProjectionRuntimeKt", "projectedViewCountErased", 3, null, false, true,
+        index._membersByOwner["Kolt.Runtime.CompilerServices.StarProjectionRuntimeKt"] = new List<MemberBinding> {
+            new("Kolt.Runtime.CompilerServices.StarProjectionRuntimeKt", "projectedViewCountErased", 3, null, false, true,
                 ParamTypeNodes: new TypeNode[] { any, preference, integer }, DeclarationId: "selected-count")
-                { DeclaringReference = compiler with { MetadataName = "DotKt.Runtime.CompilerServices.StarProjectionRuntimeKt" } },
+                { DeclaringReference = compiler with { MetadataName = "Kolt.Runtime.CompilerServices.StarProjectionRuntimeKt" } },
         };
         var plan = MemberCallSubstitution.SelectStaticCollectionOperation("contains", null, 1, true,
             new TypeNode.Fqn("kotlin.collections.Collection"), new TypeNode.Fqn("object"), null);

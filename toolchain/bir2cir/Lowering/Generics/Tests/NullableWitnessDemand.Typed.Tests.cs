@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed partial class NullableWitnessDemand
 {
@@ -106,7 +106,7 @@ sealed partial class NullableWitnessDemand
         var ownerDefault = new BirIsInstance {
             Type = new TypeNode.Tv("type", 0), E = new BirDefaultParameter { Idx = 0 },
         };
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         metadata.KotlinDefaultsByDeclarationId["external-static"] = new Dictionary<int, IBirExpression> {
             [1] = ownerDefault,
             [2] = new BirEnumValue { Type = enumType, Entry = "One", PhysicalValue = "1" },

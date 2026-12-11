@@ -23,7 +23,7 @@
             "type": { "t": "fqn", "name": "kotlin.Int" },
             "bindings": [
               {
-                "id": "dotkt$b0",
+                "id": "kolt$b0",
                 "phase": "recv",
                 "kind": "value",
                 "stable": false,

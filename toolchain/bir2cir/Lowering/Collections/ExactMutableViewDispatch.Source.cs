@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ExactMutableViewDispatch
 {
@@ -85,7 +85,7 @@ static partial class ExactMutableViewDispatch
         internal override IBirExpression NonNull(IBirExpression value) => new BirBinaryOperation { Op = "!=", Lhs = E(value),
             Rhs = E(new BirConstant { Type = new TypeNode.Nullable(Copy(Any)), Value = new BirLiteral.NullLiteral() }) };
         internal override IBirExpression Eligible(IBirExpression receiver, TypeNode.Fqn view, int family)
-            => LocalRuntimeStaticCalls.KotlinCall("DotKt.Runtime.CompilerServices.ExactMutableViewCacheKt",
+            => LocalRuntimeStaticCalls.KotlinCall("Kolt.Runtime.CompilerServices.ExactMutableViewCacheKt",
                 "canUseExactMutableView", new TypeNode.Fn(false, Bool, [Any, Any, KotlinInt]),
                 new TypeNode.Fqn("System.Boolean"), [Object, Object, new TypeNode.Fqn("System.Int32")],
                 receiver, new BirClassReference { Type = Copy(view) },

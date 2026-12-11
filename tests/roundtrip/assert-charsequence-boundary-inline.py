@@ -19,7 +19,7 @@ paths = sys.argv[2:] if polymorphic else sys.argv[1:]
 producer, bir, cir = [json.loads(Path(path).read_text()) for path in paths[:3]]
 method, = [method for method in producer["methods"] if method.get("name") == "inlineSequenceIndex"]
 attribute, = [attribute for attribute in method.get("attrs", [])
-              if attribute.get("attr", {}).get("name") == "DotKt.Runtime.CompilerServices.KotlinInlineAttribute"]
+              if attribute.get("attr", {}).get("name") == "Kolt.Runtime.CompilerServices.KotlinInlineAttribute"]
 payload = executable_payload(attribute, paths[3])
 assert payload.get("body"), "missing producer inline body"
 assert any(node.get("k") == "callInline" and node.get("callee", {}).get("name", "").endswith(".inlineSequenceIndex")
@@ -33,12 +33,12 @@ if polymorphic:
     nodes = list(walk(consumer_method["body"]))
     locals_by_name = {node["name"]: node["type"] for node in nodes if node.get("k") == "var"}
     calls = [node for node in nodes if node.get("k") == "callInstance"
-             and node.get("memberRef", {}).get("assembly") == "DotKt.Stdlib"
-             and node["memberRef"].get("declaringType") == {"t": "fqn", "name": "dotkt$CharSequence"}]
+             and node.get("memberRef", {}).get("assembly") == "Kolt.Stdlib"
+             and node["memberRef"].get("declaringType") == {"t": "fqn", "name": "kolt$CharSequence"}]
     for name in ("get_length", "get"):
         selected = [node for node in calls if node["memberRef"].get("name") == name]
         assert any(node.get("recv", {}).get("k") == "new"
-                   and node["recv"].get("type") == {"t": "fqn", "name": "dotkt$StringCharSequence"}
+                   and node["recv"].get("type") == {"t": "fqn", "name": "kolt$StringCharSequence"}
                    and node["recv"].get("argTypes") == [{"t": "fqn", "name": "System.String"}]
                    and len(node["recv"].get("args", [])) == 1
                    and node["recv"]["args"][0].get("k") == "local"

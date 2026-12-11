@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class SuspendColdLowering
 {
@@ -32,14 +32,14 @@ static partial class SuspendColdLowering
     internal sealed partial class SourceFunGen
     {
         const string ThisField = "$this";
-        const string StateLabelField = "dotkt$sm$label";
-        const string CompletionParameter = "dotkt$sm$completion";
-        const string ResumeResultParameter = "dotkt$sm$result";
-        const string StateMachineLocal = "dotkt$sm$instance";
-        const string TaskCompletionSourceLocal = "dotkt$sm$tcs";
-        const string RootContinuationLocal = "dotkt$sm$root";
-        const string BridgeResultLocal = "dotkt$sm$bridgeResult";
-        const string BridgeExceptionLocal = "dotkt$sm$exception";
+        const string StateLabelField = "kolt$sm$label";
+        const string CompletionParameter = "kolt$sm$completion";
+        const string ResumeResultParameter = "kolt$sm$result";
+        const string StateMachineLocal = "kolt$sm$instance";
+        const string TaskCompletionSourceLocal = "kolt$sm$tcs";
+        const string RootContinuationLocal = "kolt$sm$root";
+        const string BridgeResultLocal = "kolt$sm$bridgeResult";
+        const string BridgeExceptionLocal = "kolt$sm$exception";
         const string SuspendingField = "$suspending";
         const string ActionFqn = "System.Action";
 
@@ -117,7 +117,7 @@ static partial class SuspendColdLowering
                 _memberOverride = _isMember && _m.Override.OrDefault();
                 _memberVirtual = _isMember && _m.Virtual.OrDefault();
                 _smType = (_ownerClass ?? _fileClass) + "_" + _name + named.StateMachineSuffix + "$sm";
-                _coldName = (_explicitClrName ?? _name) + "$dotkt_suspend";
+                _coldName = (_explicitClrName ?? _name) + "$kolt_suspend";
                 var suspendReturn = _m.SuspendRet.OrDefault();
                 _resultNullableGeneric = _m.NullableGenericSuspendRet.OrDefault() ?? _m.NullableGenericRet.OrDefault();
                 _logicalSuspendResult = _m.SuspendResult.OrDefault()

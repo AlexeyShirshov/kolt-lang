@@ -1952,7 +1952,7 @@ public actual class Float private constructor() : Number(), Comparable<Float> {
     public actual override fun equals(other: Any?): Boolean
 
     // hashCode is intentionally NOT declared here (#168): like Int/Long, Float inherits the kotlin.Any universal
-    // method, so a `.hashCode()` call routes through kotc's universal-method path to the CLR-native
+    // method, so a `.hashCode()` call routes through koltc's universal-method path to the CLR-native
     // System.Single.GetHashCode. The Kotlin contract needs only within-run + equals-consistency, not a specific
     // bit-based value; .NET Core 3+ normalizes all NaNs to one hash and both zeros together, so it is
     // equals-consistent with Kotlin's total-order structural equality (clrFloatEquals) — the legal -0.0f/+0.0f
@@ -2302,7 +2302,7 @@ public actual class Double private constructor() : Number(), Comparable<Double> 
     public actual override fun equals(other: Any?): Boolean
 
     // hashCode is intentionally NOT declared here (#168): like Int/Long, Double inherits the kotlin.Any universal
-    // method, so a `.hashCode()` call routes through kotc's universal-method path to the CLR-native
+    // method, so a `.hashCode()` call routes through koltc's universal-method path to the CLR-native
     // System.Double.GetHashCode. The Kotlin contract needs only within-run + equals-consistency, not a specific
     // bit-based value; .NET Core 3+ normalizes all NaNs to one hash and both zeros together, so it is
     // equals-consistent with Kotlin's total-order structural equality (clrDoubleEquals) — the legal -0.0/+0.0

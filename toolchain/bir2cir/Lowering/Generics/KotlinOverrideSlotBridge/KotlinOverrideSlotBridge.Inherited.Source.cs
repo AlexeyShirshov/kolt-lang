@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using Def = SupertypeGraph.Def;
 
 static partial class KotlinOverrideSlotBridge
@@ -42,7 +42,7 @@ static partial class KotlinOverrideSlotBridge
         internal OptionalField<TypeNode> RetKotlinType { get; set; }
         internal OptionalField<int[]> RetNullableFlags { get; set; }
         internal OptionalField<TypeNode> SuspendResult { get; set; }
-        internal OptionalField<bool> DotktValueReturn { get; set; }
+        internal OptionalField<bool> KoltValueReturn { get; set; }
         internal OptionalField<bool> Static { get; set; }
         internal OptionalField<bool> Abstract { get; set; }
         internal OptionalField<string> Vis { get; set; }
@@ -65,7 +65,7 @@ static partial class KotlinOverrideSlotBridge
             PropertyName = value.PropertyName, PropertyAccessor = value.PropertyAccessor, PropertyAssociation = value.PropertyAssociation,
             NullableRepresentationFrame = value.NullableRepresentationFrame, MethodTypeParameterBoundsPre = value.MethodTypeParameterBoundsPre,
             NullableGenericRet = value.NullableGenericRet, RetKotlinType = value.RetKotlinType, RetNullableFlags = value.RetNullableFlags,
-            SuspendResult = value.SuspendResult, DotktValueReturn = value.DotktValueReturn, Static = value.Static,
+            SuspendResult = value.SuspendResult, KoltValueReturn = value.KoltValueReturn, Static = value.Static,
             Abstract = value.Abstract, Vis = value.Vis, KotlinSourceMember = value.KotlinSourceMember,
             ExistentialSourceMember = value.ExistentialSourceMember, PhysicalSlotBridge = value.PhysicalSlotBridge,
             SuspendSourceParameters = value.SuspendSourceParams, SuspendSourceReturn = value.SuspendSourceRet,
@@ -333,7 +333,7 @@ static partial class KotlinOverrideSlotBridge
                         header.Params.Value[index].Type = physicalParams[index];
                         if (nullableFlags?[index] is { } flags) header.Params.Value[index].NullableFlags = flags.Select(flag => (int)flag).ToArray();
                     }
-                    if (returnsValue && IsUnitValueSlot(physicalRet)) header.DotktValueReturn = true;
+                    if (returnsValue && IsUnitValueSlot(physicalRet)) header.KoltValueReturn = true;
                     result.Add(new(callOwner, header, fact.Source, fact.Header.Overrides.OrEmpty(), defaults,
                         signature, declarationId, queryBounds?.Select(type => type == null ? null : SupertypeGraph.SubstOwnerTvs(type, args)).ToArray(),
                         physicalParams.Select((type, index) => kotlinParameters?[index] is {} semantic

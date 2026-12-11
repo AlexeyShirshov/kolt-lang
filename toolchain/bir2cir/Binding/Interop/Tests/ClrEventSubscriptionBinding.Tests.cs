@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClrEventSubscriptionBinding
 {
@@ -112,15 +112,15 @@ static partial class ClrEventSubscriptionBinding
 
         var built = ClosureSynthesis.ApplyMaterialized(file, roots, refs);
         Require(built.AppendedTypes.Select(type => type.Name.Value).SequenceEqual(new[] {
-            "dotkt$Subscriptions$EventAdd0", "dotkt$Subscriptions$EventRemove0",
-            "dotkt$Subscriptions$EventAdd1", "dotkt$Subscriptions$EventRemove1",
-            "dotkt$Subscriptions$EventAdd2", "dotkt$Subscriptions$EventRemove2",
+            "kolt$Subscriptions$EventAdd0", "kolt$Subscriptions$EventRemove0",
+            "kolt$Subscriptions$EventAdd1", "kolt$Subscriptions$EventRemove1",
+            "kolt$Subscriptions$EventAdd2", "kolt$Subscriptions$EventRemove2",
         }), "non-overlapping frontier lost nested callbacks or changed their bottom-up append order");
         var remainingIngredients = 0;
         file.Visit(node => { if (node is BirNewClosure { SynthClass.IsPresent: true }) remainingIngredients++; });
         Require(remainingIngredients == 0, "nested callback ingredients survived materialized closure synthesis");
 
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         var frame = new NullableRepresentationFrame(1, Array.Empty<int>(), new[] { 1, 0 }, storageIndices: new[] { 0 });
         metadata.NullableFrames["kotlin.clr.ClrEvent"] = frame;
         var physicalRefs = ReferenceMetadataIndex.DefaultDemandTestIndex(metadata);

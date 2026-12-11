@@ -19,11 +19,11 @@ The layers exist so that no layer has to guess. These are contracts, not prefere
 breaks one is wrong even when the tests pass, and "it works" is not a defence.
 
 They still sit below your instructions. If you tell me to break one for a specific change — most often the
-source-compatibility principle, when a dotkt-side source break is worth it — that is the decision, and I do
+source-compatibility principle, when a kolt-side source break is worth it — that is the decision, and I do
 it without relitigating; I will say what it breaks, not argue the principle back at you. What is out of
 bounds is *me* deciding a principle doesn't apply this time.
 
-- **kotc projects Kotlin IR into BIR in Kotlin vocabulary.** It carries Kotlin identities and frontend facts
+- **koltc projects Kotlin IR into BIR in Kotlin vocabulary.** It carries Kotlin identities and frontend facts
   across. It decides no CLR member, owner, or call shape.
 - **bir2cir fixes the physical CLR representation of Kotlin meaning.** Every "what does this Kotlin thing
   become on the CLR" decision is made here, and only here.
@@ -88,7 +88,7 @@ bug; the only legitimate throw is an assert that cannot fire on valid IR.
   JVM is a reader reference, not a compat target — "matches JVM" is not an argument. Honor the Kotlin
   spec/KDoc contract; where Kotlin leaves something unspecified, take the CLR-native form; deviate from the
   contract only where interop consistency clearly outweighs it. Record deviations in
-  `docs/dotkt-semantics.md`.
+  `docs/kolt-semantics.md`.
 - Break internal shapes freely, per the source-compatibility principle above: a redesign that costs more now
   beats a shape you would regret, and nothing has shipped as 1.0.0 to hold you back. No compat shims and no
   dual-track paths — when you replace something, delete what it replaced in the same change rather than
@@ -136,7 +136,7 @@ Not a single `gradle build` — a multi-stage native pipeline. Don't guess these
 | Final gate for behavior-affecting changes | Complete CI full gate on the final PR head; see `docs/agent-workflow.md` |
 | Optional local full-gate equivalent / diagnosis | `make verify` |
 | Compiler behavior only (NUnit, ILVerify and negative compilation) | `make verify-tests` |
-| Compile and run one file | `./scripts/dotkt.sh --run path/to/Foo.kt` |
+| Compile and run one file | `./scripts/kolt.sh --run path/to/Foo.kt` |
 | The CLR stdlib: frontend KLIB, then reference dll, then runtime dll | `make stdlib` |
 
 Validation cadence is part of the review contract in `AGENTS.md`: iterate with the narrowest focused check,
@@ -161,7 +161,7 @@ procedure in `docs/kotlin-frontend-bump-playbook.md`).
 
 ## Layers
 
-The three principles above fix kotc, bir2cir and ilemit. `dll2klib` projects each resolved .NET reference assembly
+The three principles above fix koltc, bir2cir and ilemit. `dll2klib` projects each resolved .NET reference assembly
 into a standard metadata-only KLIB. `docs/architecture.md` owns the full table, including which reference artifact
 each stage reads; raw ilemit output is already consumable by ordinary CLR tooling.
 
@@ -171,7 +171,7 @@ interest: move it toward the boundary when you touch it, never entrench it.
 
 Two invariants that are easy to violate by accident:
 
-- `kotlin.*` comes from the dedicated frontend KLIB on kotc's `-classpath`. dll2klib ignores the CLR
+- `kotlin.*` comes from the dedicated frontend KLIB on koltc's `-classpath`. dll2klib ignores the CLR
   stdlib twins, so a projected copy cannot collide with that authoritative Kotlin surface.
 - Every resolved non-stdlib reference assembly is projected independently and completely. Source imports do
   not select the projected type set, and reference KLIBs do not embed assembly dependency graphs.
@@ -192,6 +192,6 @@ Source analysis uses the Kotlin PSI, not regex.
 |---|---|
 | pick up work | the GitHub issue tracker |
 | change the backend pipeline or a layer boundary | `docs/architecture.md` |
-| ask how Kotlin maps to the CLR, or why it differs | `docs/dotkt-semantics.md` |
-| record a new behavioral difference | write it into `docs/dotkt-semantics.md` |
+| ask how Kotlin maps to the CLR, or why it differs | `docs/kolt-semantics.md` |
+| record a new behavioral difference | write it into `docs/kolt-semantics.md` |
 | log a fix | `CHANGELOG.md`, under `## Unreleased` |

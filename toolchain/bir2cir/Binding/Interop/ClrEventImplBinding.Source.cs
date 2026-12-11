@@ -1,7 +1,7 @@
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClrEventImplBinding
 {
@@ -36,7 +36,7 @@ static partial class ClrEventImplBinding
             var remove = FindAccessor(methods, declarationId, "remove");
             var raise = FindAccessor(methods, declarationId, "raise");
             if (add == null || remove == null || raise == null)
-                throw new InvalidOperationException($"bir2cir: clrEvent '{name}' is missing a synthesized add/remove/raise accessor — kotc synthesis defect");
+                throw new InvalidOperationException($"bir2cir: clrEvent '{name}' is missing a synthesized add/remove/raise accessor — koltc synthesis defect");
             var classOwner = backing.ClassOverrideOwner.OrDefault() as TypeNode.Fqn;
             var openEvent = backing.Modality.OrDefault() switch {
                 "open" => true, "final" => false,
@@ -130,7 +130,7 @@ static partial class ClrEventImplBinding
             var add = FindAccessor(methods, declarationId, "add");
             var remove = FindAccessor(methods, declarationId, "remove");
             if (add == null || remove == null)
-                throw new InvalidOperationException($"bir2cir: delegated clrEvent '{name}' is missing a synthesized add/remove forwarder — kotc synthesis defect");
+                throw new InvalidOperationException($"bir2cir: delegated clrEvent '{name}' is missing a synthesized add/remove forwarder — koltc synthesis defect");
             var binding = forwarder.NativeEvent.OrDefault();
             var owner = forwarder.OwnerType.OrDefault();
             var declaring = binding == null ? null : ApplySelectedEventOwner(owner, binding);

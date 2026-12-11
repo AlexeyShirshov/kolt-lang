@@ -1,7 +1,7 @@
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Consume an imported iteration view. In particular, finding IEnumerable on
 // the receiver is not evidence that that interface supplied iterator().
@@ -224,7 +224,7 @@ static class ProjectedNativeIterator
                 parameters[boxed].SpecialConstraints.OrEmpty().Contains("allowsRefStruct"))
                 parameters[boxed].SpecialConstraints = parameters[boxed].SpecialConstraints.OrEmpty()
                     .Where(constraint => constraint != "allowsRefStruct").ToArray();
-            var name = "dotkt$StructuralIterator$" + (adapters.Count + 1);
+            var name = "kolt$StructuralIterator$" + (adapters.Count + 1);
             adapter = Adapter(name, parameters, openArgs, open, refs);
             adapters.Add(key, adapter);
             generated.Add(adapter);

@@ -8,7 +8,7 @@ namespace roundtrip.consumer
     internal class NativeLiteralShadow<T> { }
 }
 
-namespace DotKt.Runtime.CompilerServices
+namespace Kolt.Runtime.CompilerServices
 {
     // Captured calls in the consumer must bind to the selected stdlib.
     public static class StarProjectionRuntimeKt { }

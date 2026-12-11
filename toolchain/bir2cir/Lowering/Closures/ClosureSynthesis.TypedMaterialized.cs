@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClosureSynthesis
 {
@@ -214,7 +214,7 @@ static partial class ClosureSynthesis
 
     static BirClassDefinition BuildClosureClass(BirClosureDefinition source, ReferenceMetadataIndex references)
     {
-        const string runtimeBase = "DotKt.Runtime.CompilerServices.KotlinClosureTarget";
+        const string runtimeBase = "Kolt.Runtime.CompilerServices.KotlinClosureTarget";
         var selectedBase = references?.CompilerRuntimeConstructor(runtimeBase) ?? (new TypeNode.Fqn(runtimeBase), null);
         var parameters = source.TypeParams.OrEmpty();
         var self = new TypeNode.Fqn(source.Name.OrDefault(), parameters.Length == 0 ? null

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Physical method formals remain in their own binder (!!i). An enclosing !i
 // in a constraint must still be substituted from the selected declaring owner.

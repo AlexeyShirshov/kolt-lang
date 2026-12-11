@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ExactMutableViewDispatch
 {
@@ -73,7 +73,7 @@ static partial class ExactMutableViewDispatch
                     && native.Then.Value is BirConditional alternatives && alternatives.Type.Value == Bool
                     && alternatives.Cond.Value is BirIsInstance set && set.Type.Value == view
                     && BooleanConstant(alternatives.Then.Value, true)
-                    && alternatives.Else.Value is BirIsInstance classifier && classifier.Type.Value is TypeNode.Fqn { Name: "DotKt.Runtime.CompilerServices.KotlinMutableSetClassifier" },
+                    && alternatives.Else.Value is BirIsInstance classifier && classifier.Type.Value is TypeNode.Fqn { Name: "Kolt.Runtime.CompilerServices.KotlinMutableSetClassifier" },
                     "mutable-set native alternatives lost their conditional AND/OR ordering");
             }
             IBirExpression condition, direct, fallback;

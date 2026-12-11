@@ -1,5 +1,5 @@
 // The INLINE call's evaluation plan, under suspension — where the semantic layer (docs/bir-cir-spec.md §2.7) meets
-// the physical one (docs/dotkt-semantics.md §7.1). A plan binding is a request for a scoped local; whether the state
+// the physical one (docs/kolt-semantics.md §7.1). A plan binding is a request for a scoped local; whether the state
 // machine can keep it in the frame or must promote it to an instance field is decided ~300 passes later from
 // liveness, and that decision needs a TYPE for every slot it mints.
 //
@@ -15,7 +15,7 @@
 // interleaved side effects, exactly as in SuspendEvaluationOrderTests. Top-level names carry the `inlineSuspendPlan` prefix.
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 val inlineSuspendPlanLog = mutableListOf<String>()
 

@@ -2,7 +2,7 @@
 using System.Globalization;
 using System.Reflection.Metadata;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 // A fixed argument may be shared with Kotlin only when its CLR signature and
 // value identify the same Kotlin constant without any other declaration facts.
@@ -162,7 +162,7 @@ internal static class NativeAnnotationValues
             type += "Array";
             dimensions--;
         }
-        return new(false, new("kotlin", [], type, "DotKt.Stdlib"), dimensions);
+        return new(false, new("kotlin", [], type, "Kolt.Stdlib"), dimensions);
     }
 
     internal static bool IsSimpleMetadataPath(SourceClassifier classifier) =>

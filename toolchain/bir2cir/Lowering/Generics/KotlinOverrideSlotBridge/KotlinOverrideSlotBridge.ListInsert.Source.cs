@@ -1,11 +1,11 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class KotlinOverrideSlotBridge
 {
-    const string InsertContract = "DotKt.Runtime.CompilerServices.KotlinListInsertSource";
-    const string TryInsertMember = "dotktTrySourceInsert";
+    const string InsertContract = "Kolt.Runtime.CompilerServices.KotlinListInsertSource";
+    const string TryInsertMember = "koltTrySourceInsert";
     static readonly TypeNode InsertIndex = new TypeNode.Fqn("System.Int32"),
         InsertElement = new TypeNode.Fqn("System.Object"),
         InsertResult = new TypeNode.Fqn("System.Boolean");
@@ -43,9 +43,9 @@ static partial class KotlinOverrideSlotBridge
             selected ??= context.References.CompilerRuntimeInstanceSlot(InsertContract, TryInsertMember, parameters: 3);
             var (signature, result) = selected.Signature(
                 context.Index.Declarations.GetValueOrDefault(InsertContract)?.Methods.OrEmpty() ?? []);
-            var name = "dotkt$trySourceInsert";
+            var name = "kolt$trySourceInsert";
             for (var suffix = 0; owner.Methods.OrEmpty().Any(method => method.Name.OrDefault() == name); suffix++)
-                name = "dotkt$trySourceInsert$" + suffix;
+                name = "kolt$trySourceInsert$" + suffix;
             if (signature is not { Length: 3 } || result == null)
                 throw new InvalidOperationException("Kotlin indexed insertion contract has no declaration signature");
             // Own the source call before the normal type and declaration-ID

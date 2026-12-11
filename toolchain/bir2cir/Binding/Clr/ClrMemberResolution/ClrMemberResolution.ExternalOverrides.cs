@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // DECLARATION-SIDE external class override binding. A reference-KLIB-projected CLR base member normally survives Fir2Ir
-// through `overriddenSymbols`; kotc then emits `override:true` + its pure-Kotlin `overrides` closure, and
+// through `overriddenSymbols`; koltc then emits `override:true` + its pure-Kotlin `overrides` closure, and
 // DeclarationRename confirms the external slot. Fir2Ir can, however, lose that edge when two projected parameter
 // classifiers share a simple name in different namespaces (InjfqnAaa.Args / InjfqnBbb.Args): the BIR still carries the
 // correct resolved FQNs, but the method arrives as a virtual NewSlot and silently hides the CLR base virtual.
@@ -28,7 +28,7 @@ static partial class ClrMemberResolution
                 || !type.Methods.HasValue)
                 continue;
 
-            // ResolveNetType intentionally excludes DotKt-authored dependencies and local types. Their Kotlin override
+            // ResolveNetType intentionally excludes Kolt-authored dependencies and local types. Their Kotlin override
             // edges must already be present in BIR; this fallback is only for CLR classes loaded from reference KLIBs.
             var baseType = refs.ResolveNetType(baseNode);
             if (baseType == null || !baseType.IsClass) continue;

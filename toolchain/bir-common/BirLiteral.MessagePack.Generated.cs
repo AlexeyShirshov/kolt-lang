@@ -1,7 +1,7 @@
 // Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.
 #nullable enable
 using MessagePack;
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public static class BirLiteralMessagePack
 {

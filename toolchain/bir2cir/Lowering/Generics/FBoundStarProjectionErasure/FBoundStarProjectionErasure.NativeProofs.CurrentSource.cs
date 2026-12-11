@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 using DeclarationBinding = CurrentDeclarationBindings.DeclarationBinding;
 
 static partial class FBoundStarProjectionErasure

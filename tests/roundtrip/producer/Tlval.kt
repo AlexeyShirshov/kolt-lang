@@ -1,5 +1,5 @@
 // Migrated verify-roundtrip.sh section `roundtrip-toplevel-val` (#195) — the library half.
-// A bare top-level `val greeting = "hi"` with NO custom accessor compiles (kotc) to a plain Public|Static
+// A bare top-level `val greeting = "hi"` with NO custom accessor compiles (koltc) to a plain Public|Static
 // FIELD on the file class (`roundtrip.tlval.TlvalKt`), with NO get_/set_ accessor (only backing-field-LESS
 // props — extension/computed — get accessors). dll2klib uses the built DLL's file-facade role to project
 // each field as a package member, so `import roundtrip.tlval.greeting` resolves against the field directly.

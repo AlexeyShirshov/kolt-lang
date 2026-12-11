@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // A Kotlin property reference is simultaneously a KProperty value and a FunctionN value. BIR keeps that meaning as
 // an ordinary generated KProperty construction plus the transient `propertyFunction.iface` fact. A CLR delegate is
 // not an interface and the generated KProperty class cannot physically implement it, so a construction or typed
 // KProperty value that fills a function-typed SLOT needs a forwarding closure. That representation decision belongs
-// here, never in kotc.
+// here, never in koltc.
 //
 // The rule is structural over slots, not syntax sites. A slot is a field/local initializer or write, a return, a
 // call/constructor/delegate argument, an array initializer/write (including vararg packs), or either arm of a value

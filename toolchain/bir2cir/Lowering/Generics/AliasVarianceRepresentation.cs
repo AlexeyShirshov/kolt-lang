@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Kotlin declaration-site variance includes value-type arguments; CLR interface variance does not.
 // Kotlin collection interface casts also erase their element arguments, even for invariant mutable interfaces.

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClrMemberResolution
 {
@@ -25,7 +25,7 @@ static partial class ClrMemberResolution
                 DelegationSig = new TypeNode[] { new TypeNode.Fqn("System.Collections.Generic.IEnumerable", new TypeNode[] { variable }) } };
             var natural = new TypeNode.Fn(false, new TypeNode.Fqn("void"), []);
             var delegateConstructor = new BirMemberReference { Name = ".ctor", DeclaringType = new TypeNode.Fqn("System.Action") };
-            var closure = new BirNewDelegate { FuncType = natural, DotktDelegateSlot = new TypeNode.Fqn("System.Threading.ThreadStart"),
+            var closure = new BirNewDelegate { FuncType = natural, KoltDelegateSlot = new TypeNode.Fqn("System.Threading.ThreadStart"),
                 DelegateCtorRef = delegateConstructor };
             var task = new BirConstructor { BaseArgs = new IBirExpression[] { closure },
                 DelegationSig = new TypeNode[] { new TypeNode.Fqn("System.Action") } };
@@ -60,12 +60,12 @@ static partial class ClrMemberResolution
             Check(((TypeNode.Fqn)listReference.DeclaringType.Value).Args.Single() == callerVariable
                 && ((TypeNode.Fqn)listReference.ParameterTypes.Value.Single()).Args.Single() == variable,
                 "selection and MemberRef parameters must remain open while the declaring owner uses the caller frame");
-            Check(closure.DotktDelegateSlot.Value is TypeNode.Fqn { Name: "System.Action" }
+            Check(closure.KoltDelegateSlot.Value is TypeNode.Fqn { Name: "System.Action" }
                 && ReferenceEquals(closure.FuncType.Value, natural) && ReferenceEquals(closure.DelegateCtorRef.Value, delegateConstructor)
-                && genericClosure.DotktDelegateSlot.Value is TypeNode.Fqn { Name: "System.Func`1", Args.Length: 1 } slot
+                && genericClosure.KoltDelegateSlot.Value is TypeNode.Fqn { Name: "System.Func`1", Args.Length: 1 } slot
                 && slot.Args[0] == callerVariable,
                 $"the exact delegate target must close the base frame and win without modifying natural shape or constructor reference: "
-                + $"non-generic={closure.DotktDelegateSlot.OrDefault()}, generic={genericClosure.DotktDelegateSlot.OrDefault()}, "
+                + $"non-generic={closure.KoltDelegateSlot.OrDefault()}, generic={genericClosure.KoltDelegateSlot.OrDefault()}, "
                 + $"natural={ReferenceEquals(closure.FuncType.Value, natural)}, ctor={ReferenceEquals(closure.DelegateCtorRef.Value, delegateConstructor)}");
             Check(ReferenceEquals(thisDelegation.BaseCtorRef.Value, previous) && thisDelegation.DelegationDeclarationId.Value == "this-delegation"
                 && ReferenceEquals(local.BaseCtorRef.Value, previous) && local.DelegationDeclarationId.Value == "local-delegation"

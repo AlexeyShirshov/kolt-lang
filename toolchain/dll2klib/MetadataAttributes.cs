@@ -6,12 +6,12 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Text.Json;
-using DotKt.Bir;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Toolchain;
 
 internal sealed class MetadataAttributes
 {
-    internal const string DotKtNs = CompilerCarrierCatalog.Namespace;
+    internal const string KoltNs = CompilerCarrierCatalog.Namespace;
     internal const string Nullable = "System.Runtime.CompilerServices.NullableAttribute";
     internal const string NullableContext = "System.Runtime.CompilerServices.NullableContextAttribute";
     internal const string MaybeNull = "System.Diagnostics.CodeAnalysis.MaybeNullAttribute";
@@ -22,7 +22,7 @@ internal sealed class MetadataAttributes
     internal const string KotlinCompanionInstance = CompilerCarrierCatalog.CompanionInstance;
 
     private readonly MetadataReader _md;
-    private readonly bool _dotKtAssembly;
+    private readonly bool _koltAssembly;
     private readonly bool _standardLibrary;
     private readonly Dictionary<string, TypeDefinitionHandle> _trustedCarriers = new(StringComparer.Ordinal);
     private readonly Dictionary<TypeDefinitionHandle, CompilerCarrier> _trustedCarrierDefinitions = new();
@@ -45,16 +45,16 @@ internal sealed class MetadataAttributes
         _companions = new(IndexCompanionAssociations);
         _richEnums = new(IndexRichEnums);
         _carrierAdmissions = new(CheckCarrierAdmissions);
-        _dotKtAssembly = HasAssemblyMarker();
+        _koltAssembly = HasAssemblyMarker();
         _standardLibrary = HasStandardLibraryMarker();
-        if (_dotKtAssembly)
+        if (_koltAssembly)
         {
             foreach (var handle in md.TypeDefinitions)
             {
                 var def = md.GetTypeDefinition(handle);
                 var name = FullName(def.Namespace, def.Name);
                 if (CompilerCarrierCatalog.Find(name) is { } carrier && def.GetDeclaringType().IsNil &&
-                    _md.StringComparer.Equals(def.Namespace, DotKtNs[..^1]) &&
+                    _md.StringComparer.Equals(def.Namespace, KoltNs[..^1]) &&
                     HasFrameworkCompilerGenerated(handle))
                 {
                     if (!_trustedCarriers.TryAdd(name, handle))
@@ -65,15 +65,15 @@ internal sealed class MetadataAttributes
         }
     }
 
-    public bool IsDotKtAssembly => _dotKtAssembly;
+    public bool IsKoltAssembly => _koltAssembly;
 
     public bool IsStandardLibrary => _standardLibrary;
     // The two CLR stdlib twins share the compiler-supplied KLIB authority.
-    internal const string StdlibClassifierAssembly = "DotKt.Stdlib";
+    internal const string StdlibClassifierAssembly = "Kolt.Stdlib";
     internal string? ClassifierAssembly => !_md.IsAssembly ? null
         : _standardLibrary ? StdlibClassifierAssembly : _md.GetString(_md.GetAssemblyDefinition().Name);
 
-    public bool OwnsKotlinAbi(TypeDefinitionHandle owner) => IsDotKtAssembly
+    public bool OwnsKotlinAbi(TypeDefinitionHandle owner) => IsKoltAssembly
         && TypeFacts(owner) is { } facts && (facts.Role is KotlinTypeRole.Authored or KotlinTypeRole.Implementation
             or KotlinTypeRole.FileFacade || facts.HasFlag(KotlinTypeFlags.ConstructedDispatch) ||
             facts.Representation is not null || facts.Companion is not null || facts.Statics is not null);
@@ -469,7 +469,7 @@ internal sealed class MetadataAttributes
 
     public Attr? Find(EntityHandle owner, string name, bool requireTrust = true)
     {
-        if (owner.IsNil || (requireTrust && name.StartsWith(DotKtNs, StringComparison.Ordinal) &&
+        if (owner.IsNil || (requireTrust && name.StartsWith(KoltNs, StringComparison.Ordinal) &&
             !DefinesTrustedCarrier(name))) return null;
         return All(_md.GetCustomAttributes(owner), name, requireTrust).FirstOrDefault();
     }
@@ -982,7 +982,7 @@ internal sealed class MetadataAttributes
     }
 
     private bool HasAssemblyMarker() =>
-        HasAssemblyMetadata("DotKt.Compiler", "metadata-v1", type =>
+        HasAssemblyMetadata("Kolt.Compiler", "metadata-v1", type =>
             type.Kind == HandleKind.TypeReference &&
             _md.GetTypeReference((TypeReferenceHandle)type).ResolutionScope is { Kind: HandleKind.AssemblyReference } scope &&
             IsAssemblyMarkerScope(_md.GetAssemblyReference((AssemblyReferenceHandle)scope).GetAssemblyName()));
@@ -1003,7 +1003,7 @@ internal sealed class MetadataAttributes
     }
 
     internal bool HasStandardLibraryMarker(Func<EntityHandle, bool>? markerType = null) =>
-        HasAssemblyMetadata("DotKt.LibraryKind", "stdlib", markerType);
+        HasAssemblyMetadata("Kolt.LibraryKind", "stdlib", markerType);
 
     private bool HasAssemblyMetadata(string key, string value, Func<EntityHandle, bool>? markerType = null)
     {
@@ -1020,7 +1020,7 @@ internal sealed class MetadataAttributes
             var ca = _md.GetCustomAttribute(handle);
             if (AttributeTypeName(ca.Constructor) != expectedName) continue;
             if (markerType != null && !markerType(AttributeType(ca.Constructor))) continue;
-            if (requireTrust && expectedName.StartsWith(DotKtNs, StringComparison.Ordinal) &&
+            if (requireTrust && expectedName.StartsWith(KoltNs, StringComparison.Ordinal) &&
                 !IsExactTrustedCarrier(ca, expectedName)) continue;
             Attr? decoded = null;
             try { decoded = Decode(expectedName, ca.Value); }
@@ -1077,7 +1077,7 @@ internal sealed class MetadataAttributes
         if (handle.Kind != HandleKind.TypeReference) return default;
         var reference = _md.GetTypeReference((TypeReferenceHandle)handle);
         if (reference.ResolutionScope.Kind != HandleKind.ModuleDefinition ||
-            !_md.StringComparer.Equals(reference.Namespace, DotKtNs[..^1]) ||
+            !_md.StringComparer.Equals(reference.Namespace, KoltNs[..^1]) ||
             !_trustedCarriers.TryGetValue(FullName(reference.Namespace, reference.Name), out var local))
             return default;
         if (MetadataTokens.GetRowNumber(reference.ResolutionScope) != 1)

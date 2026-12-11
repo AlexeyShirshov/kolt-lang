@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using static KotlinRuntimeTypeWitness;
 
 static partial class KotlinCollectionClassifierLowering
@@ -28,7 +28,7 @@ static partial class KotlinCollectionClassifierLowering
             new BirExpressionStatement { Expr = test }, new BirExpressionStatement { Expr = safe },
         };
         var method = new BirFunctionDeclaration { Name = "probe", TypeParams = new[] { new BirTypeParameter { Name = "T" } }, Body = body };
-        var root = new BirFileDeclaration { Fields = new[] { new BirFieldDeclaration { Name = "dotkt$collectionClassifier$value$0" } }, Methods = new[] { method } };
+        var root = new BirFileDeclaration { Fields = new[] { new BirFieldDeclaration { Name = "kolt$collectionClassifier$value$0" } }, Methods = new[] { method } };
         Apply(root, refs, externalRuntime: true);
         Check(ReferenceEquals(method.Body.Value, body) && ordinary.ReifiedTypeOperand.Value == false && !plain.ReifiedTypeOperand.IsPresent
             && ReferenceEquals(((BirExpressionStatement)body[0]).Expr.Value, ordinary) && ReferenceEquals(((BirExpressionStatement)body[1]).Expr.Value, array),
@@ -37,7 +37,7 @@ static partial class KotlinCollectionClassifierLowering
         var lastStorage = (BirCallStatic)candidate.Args.Value[0];
         var firstStorage = (BirCallStatic)lastStorage.Args.Value[0];
         Check(candidate.Method.Value == CastCandidate && candidate.Args.Value.Length == 11 && candidate.Sig.Value.Length == 11
-            && candidate.MemberRef.Value.Assembly.Value == "DotKt.Stdlib"
+            && candidate.MemberRef.Value.Assembly.Value == "Kolt.Stdlib"
             && candidate.MemberRef.Value.ParameterTypes.Value.SequenceEqual(candidate.Sig.Value)
             && ((TypeNode.Fqn)((BirClassReference)lastStorage.Args.Value[2]).Type.Value).Name == "Storage.Second"
             && ((TypeNode.Fqn)((BirClassReference)firstStorage.Args.Value[2]).Type.Value).Name == "Storage.First"
@@ -46,8 +46,8 @@ static partial class KotlinCollectionClassifierLowering
             "cast candidate nesting must preserve storage order, original effect and opaque physical nullability");
         var testBlock = (BirValueBlock)((BirExpressionStatement)body[4]).Expr.Value;
         var safeBlock = (BirValueBlock)((BirExpressionStatement)body[5]).Expr.Value;
-        Check(((BirVariable)testBlock.Stmts.Value[0]).Name.Value == "dotkt$collectionClassifier$value$1"
-            && ((BirVariable)safeBlock.Stmts.Value[0]).Name.Value == "dotkt$collectionClassifier$value$2"
+        Check(((BirVariable)testBlock.Stmts.Value[0]).Name.Value == "kolt$collectionClassifier$value$1"
+            && ((BirVariable)safeBlock.Stmts.Value[0]).Name.Value == "kolt$collectionClassifier$value$2"
             && ((BirConditional)safeBlock.Result.Value).Type.Value == new TypeNode.Fqn("object"),
             "test allocators must avoid names and nullable generic safe casts must use boxed result storage");
         var nodes = new List<BirGraphValue>(); root.Visit(nodes.Add);

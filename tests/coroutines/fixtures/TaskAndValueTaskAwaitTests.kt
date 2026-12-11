@@ -4,7 +4,7 @@
 // stdout-golden becomes one @TestAttribute method preserving every value 1:1 (`// <expected>`).
 //
 // Coverage preserved (old case -> method):
-//   il-taskfam    -> taskfam_sameNameArityFamily         (docs/dotkt-semantics.md §8d: Task`` / Task`1` coexist)
+//   il-taskfam    -> taskfam_sameNameArityFamily         (docs/kolt-semantics.md §8d: Task`` / Task`1` coexist)
 //   il-valueawait -> valueawait_valueTaskAwaiterFastPath  (#10: ValueTaskAwaiter<T> sync fast path, no .AsTask())
 //
 // (il-extawait — the extension-GetAwaiter await case that ships a C# runtime.cs (MyLib.MyOp) — is NOT migrated
@@ -19,7 +19,7 @@ import System.Threading.Tasks.Task
 import System.Threading.Tasks.Task1
 import System.Threading.Tasks.TaskCompletionSource1
 import System.Threading.Tasks.ValueTask1
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // ---- il-valueawait -------------------------------------------------------------------------------------------
 suspend fun taskAwaitValueTaskAwait(): Int {

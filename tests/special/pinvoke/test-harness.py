@@ -13,14 +13,14 @@ ROOT = Path(__file__).resolve().parents[3]
 
 class PInvokeHarnessTests(unittest.TestCase):
     def test_cleanup_failure_is_not_suppressed(self):
-        with tempfile.TemporaryDirectory(prefix="dotkt-pinvoke-harness-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="kolt-pinvoke-harness-") as temporary:
             root = Path(temporary) / "repo with spaces"
             script = root / "tests/special/pinvoke/run.sh"
             script.parent.mkdir(parents=True)
             shutil.copy2(ROOT / "tests/special/pinvoke/run.sh", script)
             (root / "scripts").mkdir()
             shutil.copy2(ROOT / "scripts/lib.sh", root / "scripts/lib.sh")
-            (root / "build/test-package-cache/dotkt.sdk").mkdir(parents=True)
+            (root / "build/test-package-cache/kolt.sdk").mkdir(parents=True)
             tools = root / "bin"
             tools.mkdir()
             for name, contents in {

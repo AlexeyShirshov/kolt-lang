@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Native binding consumes the already-physical owner and carried declaration
 // descriptors. ClrDeclarationMatching owns scalar declaration/type matching;
@@ -14,7 +14,7 @@ using DotKt.Bir;
 // queries use the index's name view without a physical-local override.
 static partial class ClrMemberResolution
 {
-    const string DeclarationIdentityBoundKey = "dotktDeclarationIdentityBound";
+    const string DeclarationIdentityBoundKey = "koltDeclarationIdentityBound";
 
     // Proof demand and final MemberRef emission consume the same frontend-selected open descriptor. A lone
     // same-name/arity MethodDef without that exact descriptor is never a selected declaration.

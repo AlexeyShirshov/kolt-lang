@@ -1,6 +1,6 @@
 # Kotlin frontend bump playbook (version-independent)
 
-> How to bump the pinned Kotlin frontend (kotc reuses the stock Kotlin Configuration→FIR→Fir2Ir; the backend is
+> How to bump the pinned Kotlin frontend (koltc reuses the stock Kotlin Configuration→FIR→Fir2Ir; the backend is
 > ours). **The 2.4.0 bump was this playbook's TestFlight** — the first real exercise that validated these steps;
 > its detailed execution record remains in Git history. For the next bump (e.g. 2.5.0), re-run the 7 steps
 > below — the steps are version-independent; only the delta is version-specific.
@@ -15,13 +15,13 @@ needs an extra artifact / vendoring — the plan changes. (2.4.0: bundled, 38 cl
 ### 1. Scope against the upstream tag — NOT from memory (the highest-leverage step)
 Point `upstream/` at the target release tag (`git --git-dir=upstream/.git`; note `vX` and `build-X-*` can co-locate on
 one commit). **Read the real vX source** (a read-only `Plan`/`Explore` fan-out is the cheap way) and produce: (a) the
-**CERTAIN-BREAKS** list — every internal/unstable API kotc uses that renamed/reshaped, with file:line; (b) the
+**CERTAIN-BREAKS** list — every internal/unstable API koltc uses that renamed/reshaped, with file:line; (b) the
 **behavioral watch-list** — changes that *compile* but could silently miscompile. This front-loads the reasoning; the
 rest is mostly mechanical. A source-verified delta beats speculation — 2.4.0 had ~9 certain breaks in ~5 pipeline
 files, all found this way.
 
 ### 2. Bump the dependencies (minutes)
-- `toolchain/kotc/build.gradle.kts` (kotlin plugin + `kotlin-compiler-embeddable`).
+- `toolchain/koltc/build.gradle.kts` (kotlin plugin + `kotlin-compiler-embeddable`).
 - Any test fixture or packaged metadata that embeds the Kotlin compiler version.
 - `upstream/` checkout at the tag; the doc/pin references (step 7).
 
@@ -34,13 +34,13 @@ reference-KLIB loading →
 ### 4. The metadata-klib serializer — the ONE recurring gating risk
 The const-value serializer is where a bump gets *stuck*, not just delayed. Kotlin keeps evolving how const values bake
 into the metadata klib (2.4.0 deleted `constValueProvider`/the IR fallback). **Prefer adopting upstream's own
-serializer** (2.4.0: `fir/pipeline/Fir2KlibMetadataSerializer.kt` — the HMPP/actualization-aware one kotc hand-rolled)
+serializer** (2.4.0: `fir/pipeline/Fir2KlibMetadataSerializer.kt` — the HMPP/actualization-aware one koltc hand-rolled)
 over hand-patching. Then **EMPIRICALLY verify const baking**: rebuild the klib, compile an app using `Int.MIN_VALUE`,
 `Double.POSITIVE_INFINITY` (the historical failures), run it. If they vanish → a real design problem: root-cause it
 holistically, do not patch the symptom. Do NOT trust the gate to find this indirectly — check the klib directly.
 
 ### 5. Fragile watch-points — verify empirically, never assume "unchanged"
-kotc pokes several **internal/unstable FIR surfaces**; a bump can silently break any of them:
+koltc pokes several **internal/unstable FIR surfaces**; a bump can silently break any of them:
 - Keep `JvmIrSpecialAnnotationSymbolProvider` and `JvmIrTypeSystemContext` paired: platform-nullability
   annotations must participate in IR override matching, not be treated as rigid nullable upper bounds.
 - **CLR intrinsic declarations** (`libraries/stdlib/clr/kotlin/clr/CompilerIntrinsics.kt`) — verify that the frontend
@@ -52,9 +52,9 @@ kotc pokes several **internal/unstable FIR surfaces**; a bump can silently break
   instead of *overwriting*; the `kotlin.jvm.*` install silently no-op'd. Fixed by forcing the flat-overwrite overload.
 - **language tightening breaks TEST SAMPLES, not the compiler** — 2.4.0 made a statically-false `is` check an error
   (`5 is Collection<*>`); fix the *sample* (use an `Any` operand), never special-case the compiler (cardinal rule).
-- **@-annotation materialization** — 2.4.0 stopped materializing `@JvmInline` in non-JVM sessions; kotc had to carry
+- **@-annotation materialization** — 2.4.0 stopped materializing `@JvmInline` in non-JVM sessions; koltc had to carry
   the value-class fact via `mods.value` + the `Value` flag in `[KotlinTypeMetadata]`. New bumps may drop
-  other `expect`/`OptionalExpectation` annotations kotc relied on — re-check what the IR still carries.
+  other `expect`/`OptionalExpectation` annotations koltc relied on — re-check what the IR still carries.
 
 ### 6. Gate to the PRE-BUMP baseline = behavior-preserving
 The compiler half is done when `make verify` returns to the pre-bump result with no lost or disabled tests.

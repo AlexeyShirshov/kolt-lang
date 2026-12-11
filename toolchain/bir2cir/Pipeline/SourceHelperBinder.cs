@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Only declaration facts cross this boundary. Helper selection and argument
 // canonicalization are shared by owning source producers and remaining DOM

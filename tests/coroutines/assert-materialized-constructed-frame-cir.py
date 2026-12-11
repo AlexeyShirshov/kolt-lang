@@ -60,7 +60,7 @@ for state_machine_name, box_name, expected in (
     frame = [parameter["name"] for parameter in
              state_machine.get("capturedTypeParams", []) + state_machine.get("typeParams", [])]
     # Both enclosing owners store T and construct a Kotlin list with T elements.
-    if frame != ["dotkt$outer0", "dotkt$outer1", "dotkt$outer2"]:
+    if frame != ["kolt$outer0", "kolt$outer1", "kolt$outer2"]:
         raise SystemExit(
             f"CIR: {state_machine_name} does not capture its enclosing owner's native/storage/element frame: {frame}"
         )

@@ -56,14 +56,14 @@ operations = {"enumValue", "enumOrdinal", "enumName", "enumParse"}
 stdlib_operations = [node for node in walk(read(sys.argv[2]))
                      if node.get("k") in operations and node.get("type", {}).get("name") == stdlib_owner]
 assert {node["k"] for node in stdlib_operations} == operations, "missing stdlib enum operations in BIR"
-assert all(node["type"].get("kotlinAssembly") == "DotKt.Stdlib" for node in stdlib_operations), \
+assert all(node["type"].get("kotlinAssembly") == "Kolt.Stdlib" for node in stdlib_operations), \
     "a source-built KLIB enum operation lost its selected declaration scope"
 stdlib_operands = [ref for node in walk(read(sys.argv[3]))
                    for ref in [node.get("memberRef") or node.get("fieldRef") or {}]
                    if ref.get("declaringType", {}).get("name") == stdlib_owner]
 assert {("field", "__ordinal"), ("field", "__name"), ("method", "valueOf"), ("method", "values")}.issubset(
     (ref.get("kind"), ref.get("name")) for ref in stdlib_operands), "missing selected stdlib enum operands in CIR"
-assert all(ref.get("assembly") == "DotKt.Stdlib" for ref in stdlib_operands), \
+assert all(ref.get("assembly") == "Kolt.Stdlib" for ref in stdlib_operands), \
     "a stdlib enum operand lost its exact producer reference"
 assert not any(node.get("k") == "enumValues" and node.get("type", {}).get("name") == stdlib_owner
                for node in walk(read(sys.argv[3]))), "a rich stdlib enum fell back to CLR enum reflection"

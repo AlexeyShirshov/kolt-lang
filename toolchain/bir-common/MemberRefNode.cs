@@ -21,7 +21,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 /// <summary>
 /// A complete, already-resolved reference to a member of another assembly.

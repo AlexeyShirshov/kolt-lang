@@ -10,6 +10,6 @@ package kotlin.clr
 // CLR array. bir2cir reads this marker off the REFERENCE assembly and emits `{k:newArray}` (from the vararg elements) for
 // `kind` = "vararg", or `{k:newArraySized}` (from the `size` argument) for `kind` = "sized" (`arrayOfNulls`). The element
 // type comes from `typeArgs[0]` (the generic `arrayOf<T>`/`arrayOfNulls<T>`) or the vararg element type (the concrete
-// `intArrayOf`/... primitive factories). Replaces kotc's retired ARRAY_FACTORY_NAMES recognition.
+// `intArrayOf`/... primitive factories). Replaces koltc's retired ARRAY_FACTORY_NAMES recognition.
 @Target(AnnotationTarget.FUNCTION)
 public annotation class ClrArrayFactory(val kind: String)

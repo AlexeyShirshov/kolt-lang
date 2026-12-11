@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // A Kotlin companion-block static on G<T> is one logical declaration, while CLR static storage and .cctors on G<T>
 // exist once per constructed type. Put the declarations on one non-generic compiler carrier and bind every use to it.
@@ -9,9 +9,9 @@ using DotKt.Bir;
 // exposing the physical implementation class. No representative type argument or generic-constraint guess exists.
 static partial class GenericStaticOwnerBinding
 {
-    internal const string Marker = "$dotkt_statics";
-    const string CarrierInitMarker = "dotkt$initialized";
-    const string OwnerInitTrigger = "dotkt$staticInit";
+    internal const string Marker = "$kolt_statics";
+    const string CarrierInitMarker = "kolt$initialized";
+    const string OwnerInitTrigger = "kolt$staticInit";
 
     static TypeNode.Fqn SelectCarrier(TypeNode type, string kind, IReadOnlyDictionary<string, string> local,
         IReadOnlySet<string> localGenericOwners, ReferenceMetadataIndex refs)
@@ -27,7 +27,7 @@ static partial class GenericStaticOwnerBinding
         if (!localGenericOwners.Contains(bare) && (refs.TryGenericStaticCarrier(owner, out var referenced)
             || refs.TryDeclaredGenericStaticCarrier(owner, out referenced))) return referenced;
         // Native event owners are closed later by NetInteropBinding.
-        if (kind is "clrEventGet" or "clrEventRaise" && !localGenericOwners.Contains(bare) && !refs.HasDotKtOwner(bare)) return null;
+        if (kind is "clrEventGet" or "clrEventRaise" && !localGenericOwners.Contains(bare) && !refs.HasKoltOwner(bare)) return null;
         if (owner.Args == null && (localGenericOwners.Contains(bare) || refs.OwnerArity(bare) > 0))
             throw new InvalidOperationException($"static access to generic owner '{bare}' has no constructed type or explicit non-generic carrier");
         return null;

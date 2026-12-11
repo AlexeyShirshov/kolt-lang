@@ -2,8 +2,8 @@
 
 package kotlin.collections
 
-import DotKt.Runtime.CompilerServices.kotlinEquals
-import DotKt.Runtime.CompilerServices.kotlinHashCode
+import Kolt.Runtime.CompilerServices.kotlinEquals
+import Kolt.Runtime.CompilerServices.kotlinHashCode
 
 /** Hash storage accepts null through a non-null internal key, never an externally visible sentinel. */
 private class ClrMapKey(val value: Any?) {
@@ -164,7 +164,7 @@ public actual class HashMap<K, V> private constructor(private val core: ClrMapCo
     actual override val keys: MutableSet<K> get() = super.keys
     actual override val values: MutableCollection<V> get() = super.values
     actual override val entries: MutableSet<MutableMap.MutableEntry<K, V>> = ClrMapEntries<K, V>(core) as MutableSet<MutableMap.MutableEntry<K, V>>
-    override fun equals(other: Any?): Boolean = DotKt.Runtime.CompilerServices.structuralEquals(this, other, 2)
+    override fun equals(other: Any?): Boolean = Kolt.Runtime.CompilerServices.structuralEquals(this, other, 2)
     override fun toString(): String = clrMapString(this, core)
 }
 
@@ -186,6 +186,6 @@ public actual class LinkedHashMap<K, V> private constructor(private val core: Cl
     actual override val keys: MutableSet<K> get() = super.keys
     actual override val values: MutableCollection<V> get() = super.values
     actual override val entries: MutableSet<MutableMap.MutableEntry<K, V>> = ClrMapEntries<K, V>(core) as MutableSet<MutableMap.MutableEntry<K, V>>
-    override fun equals(other: Any?): Boolean = DotKt.Runtime.CompilerServices.structuralEquals(this, other, 2)
+    override fun equals(other: Any?): Boolean = Kolt.Runtime.CompilerServices.structuralEquals(this, other, 2)
     override fun toString(): String = clrMapString(this, core)
 }

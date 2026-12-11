@@ -4,7 +4,7 @@
 // design §3), asserting the same golden 1:1 as ClassicAssert value asserts (`// <expected>` trailing comments).
 //
 // Migrated cases (9 -> 9 @TestAttribute methods; the golden was the .ktproj's printed stdout):
-//   dotktpkg     <- ktproj-dotktpkg     (#26)  retired dotkt.* reservation + cross-module captured local
+//   koltpkg     <- ktproj-koltpkg     (#26)  retired kolt.* reservation + cross-module captured local
 //   genmember    <- ktproj-genmember    (#33)  cross-module generic member whose return is an OPEN owner tv
 //   genov        <- ktproj-genov        (#25)  cross-module generic top-level fn in a same-name overload set
 //   genq         <- ktproj-genq         (#18)  generic Holder<T?> nested-nullable-generic round-trip
@@ -31,9 +31,9 @@
 // two `Arr<T>` (kotlinx.genov.Arr in RoundtripProducer + kotlinx.genovc.Arr in RoundtripProducerMpp — #199-③, a
 // generic factory RETURN across dlls) and `Ext.Widget` vs `Inherit.Widget` (#199-② in tests/interop). Each binds to
 // the correct type only because dll2klib no longer drops the namespace. The cases test the #-numbered semantics.
-import dotkt.foo.bar.state
-import dotkt.foo.bar.register
-import dotkt.foo.bar.fire
+import kolt.foo.bar.state
+import kolt.foo.bar.register
+import kolt.foo.bar.fire
 import p2.pair2
 import p2.wrap
 import kotlinx.genov.atomic
@@ -274,10 +274,10 @@ private fun <T> composedReferencedExistentialUpcast(value: Any): Any =
     (value as ReferencedExistentialFusibleFlow<T>) as ReferencedExistentialFlow<T>
 
 class CrossModuleCaptureTests {
-    // ktproj-dotktpkg (#26 follow-up): a `dotkt.foo.bar` cross-module local captured in a lambda,
+    // ktproj-koltpkg (#26 follow-up): a `kolt.foo.bar` cross-module local captured in a lambda,
     // stored as a delegate, fired later — the captured `Signal<Int>` must survive (not read back NULL/NRE).
     @TestAttribute
-    fun capturedSignalInDotktPackage() {
+    fun capturedSignalInKoltPackage() {
         val c = state(0)                          // cross-module Signal<Int>
         register { c.value = c.value + 1 }        // capture c in a lambda stored as a delegate
         fire()
@@ -881,7 +881,7 @@ class MultiplatformMetadataTests {
 
     // ktproj-genov-common (#25 residual): a generic factory in the MPP producer's COMMON fragment (file class
     // GenovCommonKt); the bare name arrOfNulls also lives under GenovAltKt, so bir2cir must promote shapeTypes->sig
-    // via kotc's external ownerType even when the by-name ref index can't disambiguate the owner.
+    // via koltc's external ownerType even when the by-name ref index can't disambiguate the owner.
     @TestAttribute
     fun commonFragmentGenericFactoryRoundTrip() {
         ClassicAssert.AreEqual(3, arrOfNulls<String>(3).size)  // 3  common-fragment generic factory
@@ -918,7 +918,7 @@ class SuspendMetadataRoundtripTests {
         ClassicAssert.AreEqual(42, runCrossModuleSuspend { CompanionSuspendApi.compute(41) })
     }
 
-    // #67 residual: a DotKt member re-imported from a ProjectReference remains a suspend declaration. Its callable
+    // #67 residual: a Kolt member re-imported from a ProjectReference remains a suspend declaration. Its callable
     // reference must target that member's cold entry through the same newSuspendLambda adapter used in-module.
     @TestAttribute
     fun referencedSuspendMemberCallableReferencesRun() {

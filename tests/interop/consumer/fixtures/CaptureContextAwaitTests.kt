@@ -23,7 +23,7 @@ import CaptureAwaitable.Pair
 import CaptureAwaitable.RefTickApi
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // ---- 1. permuted configured type ------------------------------------------------------------------------------
 private suspend fun capPermuted(a: Int, b: String, synchronous: Boolean, capture: Boolean): Int =

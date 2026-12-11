@@ -4,8 +4,8 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
 // EmitExpr: the BIR expression -> CIL evaluator (returns the .NET Type left on the stack).
 sealed partial class Emitter
@@ -17,7 +17,7 @@ sealed partial class Emitter
     // produced an opaque NullReferenceException whenever the runtime type had no method of that name (the ordinary
     // case for a BCL-backed collection). Every producer of that path is gone: the Kotlin collection members with no
     // BCL slot now have a physical representation authored in bir2cir — the ClrCollectionDefaults dispatchers plus a
-    // real DotKt.Runtime.CompilerServices.Kotlin*Slots interface slot on each implementer — so a member ilemit cannot
+    // real Kolt.Runtime.CompilerServices.Kotlin*Slots interface slot on each implementer — so a member ilemit cannot
     // link is an upstream drop and must fail loudly.
 
     Type EmitExpr(ICirExpression expression)

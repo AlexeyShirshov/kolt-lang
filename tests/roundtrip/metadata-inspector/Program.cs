@@ -6,12 +6,12 @@ using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
 
 const string Ns = "roundtrip.dispatchsurface.";
-const string EnumRuntimeApi = "DotKt.Runtime.CompilerServices.KotlinEnumRuntimeApiAttribute";
-const string BasicEnumAttribute = "DotKt.Runtime.CompilerServices.KotlinBasicEnumAttribute";
+const string EnumRuntimeApi = "Kolt.Runtime.CompilerServices.KotlinEnumRuntimeApiAttribute";
+const string BasicEnumAttribute = "Kolt.Runtime.CompilerServices.KotlinBasicEnumAttribute";
 // Kotlin 2.4 metadata Flags.IS_STATIC_FUNCTION.
 const int IsStaticFunctionFlag = 1 << 18;
 const int IsOperatorFunctionFlag = 1 << 8;
@@ -74,7 +74,7 @@ if (args is ["--klib-function-roles", var rolesDll, var rolesKlib, var inherited
     Console.WriteLine("Function type roles roundtrip once at each checked Kotlin type position: OK");
     return;
 
-    void Check(string name, Func<Function, DotKt.Klib.Metadata.Type> select, bool receiver, int contexts)
+    void Check(string name, Func<Function, Kolt.Klib.Metadata.Type> select, bool receiver, int contexts)
     {
         var (fragment, function) = fragments.Where(f => f.Package != null)
             .SelectMany(f => f.Package.Function.Select(fn => (Fragment: f, Function: fn)))
@@ -82,7 +82,7 @@ if (args is ["--klib-function-roles", var rolesDll, var rolesKlib, var inherited
         CheckRoles(fragment, select(function), receiver, contexts, name);
     }
 
-    static void CheckRoles(PackageFragment fragment, DotKt.Klib.Metadata.Type type, bool receiver, int contexts, string position)
+    static void CheckRoles(PackageFragment fragment, Kolt.Klib.Metadata.Type type, bool receiver, int contexts, string position)
     {
         var receivers = type.TypeAnnotation.Count(a => QualifiedName(fragment, a.Id) == "kotlin.ExtensionFunctionType");
         Require(receivers == (receiver ? 1 : 0), $"{position}: unexpected extension-receiver annotation count {receivers}");
@@ -191,7 +191,7 @@ static void VerifyClassOnlyCarriers(string assembly)
         if (constructor.Kind == HandleKind.MethodDefinition)
             applications.Add(metadata.GetMethodDefinition((MethodDefinitionHandle)constructor).GetDeclaringType());
     }
-    var compilerNamespace = "DotKt.Runtime.CompilerServices";
+    var compilerNamespace = "Kolt.Runtime.CompilerServices";
     var carriers = metadata.TypeDefinitions.Where(handle =>
         metadata.StringComparer.Equals(metadata.GetTypeDefinition(handle).Namespace, compilerNamespace)).ToArray();
     Require(carriers.Length != 0 && carriers.All(applications.Contains),
@@ -625,7 +625,7 @@ if (args is ["--closed-kotlin-slots", var closedSlotKlib])
     Console.WriteLine("Inherited Kotlin slots are closed in the selected interface frame: OK");
     return;
 
-    bool IsString(DotKt.Klib.Metadata.Type type) => type is { HasClassName: true } &&
+    bool IsString(Kolt.Klib.Metadata.Type type) => type is { HasClassName: true } &&
         QualifiedName(fragment, type.ClassName) == "kotlin.String";
 }
 
@@ -845,16 +845,16 @@ static void VerifyDefaultWitnessContract(string producerPath, string consumerPat
     });
     Check(consumerPath, "roundtriptests.defaultwitness.DefaultWitnessDemandTestsKt", new()
     {
-        ["ordinaryForward"] = new[] { "item", "dotkt$nullableWitness$0" },
-        ["transitiveForward"] = new[] { "item", "dotkt$nullableWitness$0" },
-        ["secondForward"] = new[] { "item", "dotkt$nullableWitness$1" },
+        ["ordinaryForward"] = new[] { "item", "kolt$nullableWitness$0" },
+        ["transitiveForward"] = new[] { "item", "kolt$nullableWitness$0" },
+        ["secondForward"] = new[] { "item", "kolt$nullableWitness$1" },
         ["explicitForward"] = new[] { "item" },
-        ["nullForward"] = new[] { "dotkt$nullableWitness$0" },
-        ["inlineMixedForward"] = new[] { "dotkt$nullableWitness$0" },
+        ["nullForward"] = new[] { "kolt$nullableWitness$0" },
+        ["inlineMixedForward"] = new[] { "kolt$nullableWitness$0" },
         ["inlineExplicitForward"] = Array.Empty<string>(),
-        ["inlineExtensionForward"] = new[] { "item", "dotkt$nullableWitness$0" },
-        ["inlineLiftedForward"] = new[] { "dotkt$nullableWitness$0" },
-        ["localInlineForward"] = new[] { "dotkt$nullableWitness$0" },
+        ["inlineExtensionForward"] = new[] { "item", "kolt$nullableWitness$0" },
+        ["inlineLiftedForward"] = new[] { "kolt$nullableWitness$0" },
+        ["localInlineForward"] = new[] { "kolt$nullableWitness$0" },
     });
 }
 
@@ -1015,7 +1015,7 @@ static void VerifyUnsignedArrayIdentities(string referencePath, string runtimePa
 static void VerifySuspendInlineDeclarations(string dllPath, string path)
 {
     const string package = "roundtrip.suspendinlineactions";
-    const string inlineAttribute = "DotKt.Runtime.CompilerServices.KotlinInlineAttribute";
+    const string inlineAttribute = "Kolt.Runtime.CompilerServices.KotlinInlineAttribute";
     using var dll = File.OpenRead(dllPath);
     using var pe = new PEReader(dll);
     var md = pe.GetMetadataReader();
@@ -1027,7 +1027,7 @@ static void VerifySuspendInlineDeclarations(string dllPath, string path)
         var type = md.TypeDefinitions.Single(handle => DefinitionName(md, handle) == package + "." + owner);
         var methods = md.GetTypeDefinition(type).GetMethods();
         var hot = methods.Single(handle => md.GetString(md.GetMethodDefinition(handle).Name) == name);
-        var cold = methods.Single(handle => md.GetString(md.GetMethodDefinition(handle).Name) == name + "$dotkt_suspend");
+        var cold = methods.Single(handle => md.GetString(md.GetMethodDefinition(handle).Name) == name + "$kolt_suspend");
         Require(HasMethodAttribute(md, hot, inlineAttribute), $"{owner}.{name} lost its inline carrier");
         Require(!HasMethodAttribute(md, cold, inlineAttribute), $"{owner}.{name} cold entry became a second inline declaration");
         using var payload = DecodeCarrierDocument(md, md.GetMethodDefinition(hot).GetCustomAttributes(), inlineAttribute);
@@ -1302,7 +1302,7 @@ static void VerifyKlibEventProperties(string assembly, string klib, string class
         foreach (var role in new[] { "add", "remove", "raise" })
         {
             var expectedMethod = methods[role + "_" + name].Single();
-            var expected = DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(md, expectedMethod);
+            var expected = Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKey(md, expectedMethod);
             var argument = annotation.Argument.Single(value => String(fragment, value.NameId) == role + "Key");
             Require(argument.Value.HasStringValue && String(fragment, argument.Value.StringValue) == expected,
                 $"{className}.{name} did not retain its selected {role} accessor");
@@ -1586,7 +1586,7 @@ static void VerifyInnerSourceParameters(string path)
                 && argumentType.Nullable, "Marked bound must retain Int?");
         else
         {
-            Require(arg.Projection == DotKt.Klib.Metadata.Type.Types.Argument.Types.Projection.Out,
+            Require(arg.Projection == Kolt.Klib.Metadata.Type.Types.Argument.Types.Projection.Out,
                 suffix + " must retain its use-site out projection");
             Require(suffix == "Dependent"
                 ? argumentType.HasTypeParameter && argumentType.TypeParameter == second.Id
@@ -1818,13 +1818,13 @@ static void VerifyCovariantPropertyBridge(string producerPath)
 // row would still enumerate correctly from Kotlin while breaking what the assembly promises .NET consumers.
 static void VerifyReverseEnumeratorBridge(string producerPath)
 {
-    const string adapter = "dotkt$EnumeratorOverKotlinIterator`1";
+    const string adapter = "kolt$EnumeratorOverKotlinIterator`1";
     const string enumerableT = "System.Collections.Generic.IEnumerable`1";
     const string enumerable = "System.Collections.IEnumerable";
     const string enumeratorT = "System.Collections.Generic.IEnumerator`1";
     const string enumerator = "System.Collections.IEnumerator";
     const string disposable = "System.IDisposable";
-    const string erasedEnumerator = "DotKt.Runtime.CompilerServices.KotlinErasedEnumerator";
+    const string erasedEnumerator = "Kolt.Runtime.CompilerServices.KotlinErasedEnumerator";
     using var stream = File.OpenRead(producerPath);
     using var pe = new PEReader(stream);
     var md = pe.GetMetadataReader();
@@ -1853,7 +1853,7 @@ static void VerifyReverseEnumeratorBridge(string producerPath)
     RequireMethodImpls(adapters[0], adapter, new[]
     {
         (enumerator, "MoveNext"), (enumeratorT, "get_Current"), (enumerator, "get_Current"),
-        (enumerator, "Reset"), (disposable, "Dispose"), (erasedEnumerator, "dotktCurrentValue"),
+        (enumerator, "Reset"), (disposable, "Dispose"), (erasedEnumerator, "koltCurrentValue"),
     });
 
     // The implementer's two halves. `TrackedBag` is the cross-module fixture; its `iterator()` is Kotlin's only
@@ -1861,7 +1861,7 @@ static void VerifyReverseEnumeratorBridge(string producerPath)
     var bagHandle = md.TypeDefinitions.Single(handle =>
         StripArities(TypeName(md, handle)) == "roundtrip.collslots.TrackedBag");
     var bag = md.GetTypeDefinition(bagHandle);
-    foreach (var name in new[] { "GetEnumerator", "dotkt$NonGenericGetEnumerator" })
+    foreach (var name in new[] { "GetEnumerator", "kolt$NonGenericGetEnumerator" })
         Require(bag.GetMethods().Any(handle => md.GetString(md.GetMethodDefinition(handle).Name) == name),
             $"'TrackedBag' is missing the synthesized '{name}'");
     RequireMethodImpls(bagHandle, "TrackedBag", new[]
@@ -1947,13 +1947,13 @@ static void VerifyOwnershipLayerBoundary(string birPath, string cirPath)
             Text(richEntry["field"]) == "FIRST" && Text(richFact["name"]) == "__name" &&
             Text(richFact["ordinal"]) == "__ordinal" && SelectsGeneratedApi(richFact, "values", 0) &&
             SelectsGeneratedApi(richFact, "valueOf", 1),
-        "kotc did not identify the rich-enum fields and generated API declarations");
+        "koltc did not identify the rich-enum fields and generated API declarations");
     var birOwnedTypes = Types(bir).OfType<JsonObject>()
         .Where(t => Text(t["semanticOwner"]) is not null)
         .ToArray();
     Require(birOwnedTypes.Length >= 5, "ownership fixture has an incomplete semantic child set");
     Require(birOwnedTypes.All(t => t["nestedIn"] is null),
-        "kotc BIR chose a CLR nested representation instead of carrying semantic ownership");
+        "koltc BIR chose a CLR nested representation instead of carrying semantic ownership");
 
     var cirTypes = Types(cir).OfType<JsonObject>()
         .ToDictionary(t => Text(t["name"])!, StringComparer.Ordinal);
@@ -1994,15 +1994,15 @@ static void VerifyOwnershipLayerBoundary(string birPath, string cirPath)
         .ToArray();
     Require(birLocalDeclarations.Length >= 5, "ownership fixture has no lexical local-function declarations");
     Require((bir["methods"] as JsonArray ?? []).OfType<JsonObject>()
-            .All(method => !Text(method["name"])!.StartsWith("dotkt$local", StringComparison.Ordinal)),
-        "kotc flattened a local function onto the file facade");
+            .All(method => !Text(method["name"])!.StartsWith("kolt$local", StringComparison.Ordinal)),
+        "koltc flattened a local function onto the file facade");
     var declarationIds = birLocalDeclarations.Select(local => Text(local["id"])!).ToArray();
     Require(declarationIds.Distinct(StringComparer.Ordinal).Count() == declarationIds.Length,
         "BIR local-function declaration ids are not unique within the file");
     Require(birLocalDeclarations.All(local => local["decl"] is JsonObject declaration
             && Text(declaration["sourceName"]) is not null
             && declaration["name"] is null && declaration["semanticOwner"] is null),
-        "kotc chose a CLR method name or physical owner for a lexical local function");
+        "koltc chose a CLR method name or physical owner for a lexical local function");
     var localUses = Objects(bir)
         .Where(node => Text(node["k"]) is "callLocal" or "localFunRef")
         .ToArray();
@@ -2015,10 +2015,10 @@ static void VerifyOwnershipLayerBoundary(string birPath, string cirPath)
     var physicalLocalMethods = (cir["methods"] as JsonArray ?? []).OfType<JsonObject>()
         .Concat(cirTypes.Values.SelectMany(type =>
             (type["methods"] as JsonArray ?? []).OfType<JsonObject>()))
-        .Where(method => Text(method["name"])?.StartsWith("dotkt$local", StringComparison.Ordinal) == true)
+        .Where(method => Text(method["name"])?.StartsWith("kolt$local", StringComparison.Ordinal) == true)
         .ToArray();
     var primaryLocalMethods = physicalLocalMethods
-        .Where(method => !Text(method["name"])!.EndsWith("$dotkt_suspend", StringComparison.Ordinal))
+        .Where(method => !Text(method["name"])!.EndsWith("$kolt_suspend", StringComparison.Ordinal))
         .ToArray();
     Require(primaryLocalMethods.Length == birLocalDeclarations.Length,
         "bir2cir did not materialize exactly one primary CLR MethodDef per lexical local function");
@@ -2130,7 +2130,7 @@ static void VerifyOwnershipDll(string path)
         .ToArray();
     Require(shadowParameters.Length == 4 && shadowParameters.Distinct(StringComparer.Ordinal).Count() == 4,
         "shadowed inner type-parameter names collapsed distinct CLR generic slots");
-    Require(shadowParameters[0].StartsWith("dotkt$outer", StringComparison.Ordinal),
+    Require(shadowParameters[0].StartsWith("kolt$outer", StringComparison.Ordinal),
         "captured outer generic slot does not use its compiler-owned physical name");
     Require(ownerChildren.Count(h => HasAttribute(md, h,
             "System.Runtime.CompilerServices.CompilerGeneratedAttribute")) >= 2,
@@ -2181,7 +2181,7 @@ static void VerifyOwnershipDll(string path)
     Require((secretGetter.Attributes & MethodAttributes.MemberAccessMask) == MethodAttributes.Private,
         "default carrier widened PrivateDefaultOwner.get_secret");
     Require(!privateDefaultMethods.Any(method =>
-            md.GetString(method.Name).StartsWith("dotkt$access$", StringComparison.Ordinal)),
+            md.GetString(method.Name).StartsWith("kolt$access$", StringComparison.Ordinal)),
         "producer still exposes a compatibility access bridge for a private default");
 
     var nonconstFacade = md.TypeDefinitions.Single(h => DefinitionName(md, h) == "roundtrip.nc.NonconstKt");
@@ -2277,7 +2277,7 @@ static void VerifyUnsafeAccessorDll(string path, string producerPath)
         "source-associated callable should not acquire a second caller-side accessor");
 
     var holderMethods = md.TypeDefinitions
-        .Where(handle => DefinitionName(md, handle).StartsWith("dotkt$unsafe$holder$", StringComparison.Ordinal))
+        .Where(handle => DefinitionName(md, handle).StartsWith("kolt$unsafe$holder$", StringComparison.Ordinal))
         .Select(handle => md.GetTypeDefinition(handle).GetMethods().ToArray())
         .ToArray();
     // Follow the selected getter's explicit state edge, not the query helper's generated spelling.
@@ -2479,7 +2479,7 @@ static void VerifyDll(string path)
             $"explicit Kotlin enum field {name} has physical constant {value}");
         var order = field.GetCustomAttributes().Select(md.GetCustomAttribute)
             .Single(attribute => AttributeName(md, attribute) ==
-                "DotKt.Runtime.CompilerServices.KotlinBasicEnumOrdinalAttribute");
+                "Kolt.Runtime.CompilerServices.KotlinBasicEnumOrdinalAttribute");
         var blob = md.GetBlobReader(order.Value);
         Require(blob.ReadUInt16() == 1 && blob.ReadInt32() == ordinal && blob.ReadUInt16() == 0 && blob.RemainingBytes == 0,
             $"explicit Kotlin enum field {name} lost its source ordinal {ordinal}");
@@ -2688,10 +2688,10 @@ static void VerifyKlib(string path)
     using (var input = archive.GetEntry("default/linkdata/package_roundtrip.utf16literals/0_utf16literals.knm")!.Open())
     {
         var literals = PackageFragment.Parser.ParseFrom(input);
-        void StoredString(IEnumerable<DotKt.Klib.Metadata.Property> properties, string name, byte[] utf16LE)
+        void StoredString(IEnumerable<Kolt.Klib.Metadata.Property> properties, string name, byte[] utf16LE)
         {
             var value = properties.Single(p => String(literals, p.Name) == name && p.CompileTimeValue != null).CompileTimeValue;
-            Require(value.Type == DotKt.Klib.Metadata.Annotation.Types.Argument.Types.Value.Types.Type.String
+            Require(value.Type == Kolt.Klib.Metadata.Annotation.Types.Argument.Types.Value.Types.Type.String
                 && value.HasStringValue && String(literals, value.StringValue) == Convert.ToBase64String(utf16LE)
                 && literals.Strings.String[^1].Split(',').Contains(value.StringValue.ToString(System.Globalization.CultureInfo.InvariantCulture)),
                 name + " is not a STRING referencing its encoded UTF-16 row");
@@ -2727,7 +2727,7 @@ static void VerifyKlib(string path)
     VerifyCompanion(fragment, Ns + "ProtectedCompanionHost", "Shield", ["marker", "suspendMarker"], expectProtected: true);
     VerifyCompanion(fragment, Ns + "GenericSecretHost", "Companion", ["open", "peek", "suspendPeek"]);
     VerifyCompanion(fragment, Ns + "NestedGenericCompanionOwners.Inner", "Key", ["marker"]);
-    VerifyCompanion(fragment, Ns + "StarProjectedCompanionHost", "dotkt_star", ["marker"]);
+    VerifyCompanion(fragment, Ns + "StarProjectedCompanionHost", "kolt_star", ["marker"]);
     VerifyCompanion(fragment, Ns + "LateinitGenericCompanionHost", "Companion", ["fill"]);
     VerifyCompanion(fragment, Ns + "ProviderDelegateCompanionHost", "Companion", ["bump", "updatePrivateProvider"]);
     Require(fragment.Package.Property.Count(p => String(fragment, p.Name) == "roundtripDelegatedCounter") == 1,
@@ -2875,7 +2875,7 @@ static void VerifyKlib(string path)
             p.StartsWith('$') || p.Contains(HoistedMarker, StringComparison.Ordinal))),
         "reserved physical companion carrier leaked into Kotlin metadata");
     Require(!statics.Class.Any(c => QualifiedName(statics, c.FqName)
-            .Contains("$dotkt_statics", StringComparison.Ordinal)),
+            .Contains("$kolt_statics", StringComparison.Ordinal)),
         "generic-static implementation carrier leaked into Kotlin metadata");
     Require(!fragment.Class.Any(c => QualifiedName(fragment, c.FqName).Contains("$sm", StringComparison.Ordinal)),
         "compiler-generated suspend state-machine type leaked into Kotlin metadata");
@@ -2926,12 +2926,12 @@ static void VerifyKlib(string path)
         "rich enum lost its source interface supertype");
     Require(!ownership.Class.Any(c =>
             QualifiedName(ownership, c.FqName).Split('.').Any(p =>
-                p.StartsWith("dotkt$", StringComparison.Ordinal) ||
+                p.StartsWith("kolt$", StringComparison.Ordinal) ||
                 p.StartsWith("<>", StringComparison.Ordinal))),
         "nested compiler-generated implementation type leaked into Kotlin metadata");
     Require(!ownership.Package.Function
             .Concat(ownership.Class.SelectMany(c => c.Function))
-            .Any(function => String(ownership, function.Name).StartsWith("dotkt$local", StringComparison.Ordinal)),
+            .Any(function => String(ownership, function.Name).StartsWith("kolt$local", StringComparison.Ordinal)),
         "compiler-generated local function leaked into Kotlin metadata");
     Require(!ownership.Class.SelectMany(c => c.Property)
             .Any(property => String(ownership, property.Name) == "__outer"),
@@ -3015,7 +3015,7 @@ static void VerifyTransitiveValueTypeInnerBounds(PackageFragment fragment, strin
 
 static bool HasClassifierBound(
     PackageFragment fragment,
-    DotKt.Klib.Metadata.TypeParameter parameter,
+    Kolt.Klib.Metadata.TypeParameter parameter,
     string classifier,
     int? argumentTypeParameter = null) =>
     parameter.UpperBound.Any(bound =>
@@ -3058,7 +3058,7 @@ static void VerifyConstructorKinds(string path, bool native)
     using var archive = ZipFile.OpenRead(path);
     var fragments = archive.Entries.Where(entry => entry.FullName.EndsWith(".knm", StringComparison.Ordinal))
         .Select(entry => { using var stream = entry.Open(); return PackageFragment.Parser.ParseFrom(stream); }).ToArray();
-    DotKt.Klib.Metadata.Class Find(string name) => fragments.SelectMany(fragment => fragment.Class
+    Kolt.Klib.Metadata.Class Find(string name) => fragments.SelectMany(fragment => fragment.Class
         .Where(type => QualifiedName(fragment, type.FqName) == name)).Single();
     static bool Secondary(Constructor constructor) => (constructor.Flags & (1 << 4)) != 0;
     if (native)
@@ -3088,7 +3088,7 @@ static void VerifyConstructorKinds(string path, bool native)
         "Kotlin annotation lost its primary constructor model");
 }
 
-static DotKt.Klib.Metadata.Class Class(PackageFragment fragment, string fqName) =>
+static Kolt.Klib.Metadata.Class Class(PackageFragment fragment, string fqName) =>
     fragment.Class.Single(c => QualifiedName(fragment, c.FqName) == fqName);
 
 static string QualifiedName(PackageFragment fragment, int id)
@@ -3276,7 +3276,7 @@ static JsonDocument DecodeCarrierDocument(
     MetadataReader md, CustomAttributeHandleCollection handles, string attributeName)
 {
     var (version, payload) = CarrierPayload(md, handles, attributeName);
-    if (attributeName == "DotKt.Runtime.CompilerServices.KotlinInlineAttribute")
+    if (attributeName == "Kolt.Runtime.CompilerServices.KotlinInlineAttribute")
         Require(version == BirCarrier.MessagePackV1, "executable inline carrier is not MessagePack");
     return DecodeCarrierContent(version, payload);
 }

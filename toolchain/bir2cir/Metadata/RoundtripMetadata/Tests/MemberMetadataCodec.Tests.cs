@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 using MessagePack;
 
 static class MemberMetadataCodecTests
@@ -6,7 +6,7 @@ static class MemberMetadataCodecTests
     internal static void Run()
     {
         var variable = new TypeNode.Tv("method", 1);
-        var id = "dotkt-declaration-v1:" + new string('a', 64);
+        var id = "kolt-declaration-v1:" + new string('a', 64);
         var identity = new DeclarationIdentityMetadata(id, DistinctName: "source",
             Signature: new DeclarationIdentitySignature([], variable));
         const MemberMetadataTarget method = MemberMetadataTarget.Method;

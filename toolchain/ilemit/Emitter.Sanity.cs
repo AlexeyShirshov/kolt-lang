@@ -1,6 +1,6 @@
 // AUTO-SPLIT companion to Program.cs — part of the `Emitter` partial class (see Program.cs for the overview).
 using System.Text.Json;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // #84 Phase 4 — the IR SANITY gate. #112 Phase 4 MOVED the invariant LOGIC to the shared bir-common IrSanity so
 // BOTH bir2cir (on the CIR it produces) and ilemit (here, at the head of EmitAssembly) run the SAME checks; this
@@ -20,7 +20,7 @@ sealed partial class Emitter
     // Run the shared sanity invariants over every method/ctor/static-field-initializer in the CIR, before any emit.
     // Every check is intra-declaration and needs no Reflection.Emit state, so fail-before-any-work is the cleanest
     // contract. Re-throw the layer-agnostic IrSanityException as ilemit's CirSanityException for the Main catch.
-    void CheckCir(List<DotKt.Cir.CirFileDeclaration> files)
+    void CheckCir(List<Kolt.Cir.CirFileDeclaration> files)
     {
         try { IrSanity.Check(files); }
         catch (IrSanityException ex) { throw new CirSanityException(ex.Decl, ex.Message); }

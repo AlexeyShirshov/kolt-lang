@@ -10,7 +10,7 @@ plugins {
 	id("org.gradle.toolchains.foojay-resolver-convention") version "0.8.0"
 }
 
-rootProject.name = "kotlin-net"
+rootProject.name = "kolt-lang"
 
-include(":kotc")
-project(":kotc").projectDir = file("toolchain/kotc")
+include(":koltc")
+project(":koltc").projectDir = file("toolchain/koltc")

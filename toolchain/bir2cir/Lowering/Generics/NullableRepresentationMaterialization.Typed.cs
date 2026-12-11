@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using OwnerView = NullableRepresentationViews.Owner;
 using MethodView = NullableRepresentationViews.Method;
 

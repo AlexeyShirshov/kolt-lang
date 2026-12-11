@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Kotlin Comparable admits both a generic CLR comparison implementation and native CLR enums,
 // which only implement non-generic IComparable. A CLR generic constraint cannot express that union.
@@ -43,7 +43,7 @@ static class ComparableRepresentationLowering
             var owner = root.FileClass.Value;
             var input = root.Methods.HasValue ? root : root with { Methods = Array.Empty<BirFunctionDeclaration>() };
             var helperName = helperNames[owner];
-            var identity = "dotkt-comparable-dispatch:" + owner + ":" + helperName;
+            var identity = "kolt-comparable-dispatch:" + owner + ":" + helperName;
             var used = false;
             BirGraphValue Rewrite(BirGraphValue node)
             {
@@ -112,7 +112,7 @@ static class ComparableRepresentationLowering
             Type = owner, Method = "CompareTo", Recv = Convert(owner, Read("receiver")),
             ArgTypes = new[] { argument }, Args = new IBirExpression[] { Convert(argument, Read("other")) }, Ret = Result,
         };
-        BirCallStatic CompareNativeEnum() => LocalRuntimeStaticCalls.KotlinCall("DotKt.Runtime.CompilerServices.EnumRuntimeKt",
+        BirCallStatic CompareNativeEnum() => LocalRuntimeStaticCalls.KotlinCall("Kolt.Runtime.CompilerServices.EnumRuntimeKt",
             "kotlinEnumCompareTo", NativeEnumComparison, NativeResult, [NativeObject, NativeObject],
             Convert(Object, Read("receiver")), Convert(Object, Read("other")));
         BirCallStatic CompareErased() => LocalRuntimeStaticCalls.KotlinCall("kotlin.comparisons.ComparisonsKt",
@@ -351,7 +351,7 @@ static class ComparableRepresentationLowering
             || BirTypeLowering.ProjectedAliasHasReifiedGenericHead("kotlin.Enum", "System.Object",
                 new TypeNode[] { new TypeNode.Star() }, new BirTypeLowering.PhysicalTypeContext(null))
             || Text(enumBridge["body"][0]["value"]["lhs"]["name"]) != "selectedOrdinalField"
-            || TypeJson.OwnerName(enumRoot["types"][0]["base"]) != "DotKt.Runtime.CompilerServices.KotlinEnumComparable"
+            || TypeJson.OwnerName(enumRoot["types"][0]["base"]) != "Kolt.Runtime.CompilerServices.KotlinEnumComparable"
             || enumRoot["types"][0]["ctors"][0]["baseArgs"] is not JsonArray { Count: 0 }
             || enumRoot["types"][0]["ctors"][0]["delegationSig"] is not JsonArray { Count: 0 }
             || enumRoot["types"][0]["ctors"][0].AsObject().ContainsKey("delegationDeclarationId")

@@ -4,7 +4,7 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
-using DotKt.Cir;
+using Kolt.Cir;
 
 // EmitStmt: the BIR statement -> CIL emitter (control flow, locals, loops, returns).
 sealed partial class Emitter

@@ -4,9 +4,9 @@
 using System;
 using System.Buffers;
 using System.Collections.Generic;
-using DotKt.Bir;
+using Kolt.Bir;
 using MessagePack;
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public static class TypeNodeMessagePack
 {
@@ -875,13 +875,13 @@ public static class TypeNodeMessagePack
     private static string Read_value26(ref MessagePackReader reader)
     {
         var value = IrMessagePack.ReadString(ref reader);
-        if (value is not ("System.Func" or "System.Action" or "DotKt.Runtime.CompilerServices.KFunc" or "DotKt.Runtime.CompilerServices.KAction")) throw new FormatException();
+        if (value is not ("System.Func" or "System.Action" or "Kolt.Runtime.CompilerServices.KFunc" or "Kolt.Runtime.CompilerServices.KAction")) throw new FormatException();
         return value;
     }
 
     private static void Write_value26(ref MessagePackWriter writer, string node, int depth)
     {
-        if (node is not ("System.Func" or "System.Action" or "DotKt.Runtime.CompilerServices.KFunc" or "DotKt.Runtime.CompilerServices.KAction")) throw new FormatException();
+        if (node is not ("System.Func" or "System.Action" or "Kolt.Runtime.CompilerServices.KFunc" or "Kolt.Runtime.CompilerServices.KAction")) throw new FormatException();
         IrMessagePack.WriteString(ref writer, node);
     }
 

@@ -1,4 +1,4 @@
-global using RawSignatureTypeProvider = DotKt.Toolchain.RawSignatureTypeProvider<GenericContext>;
+global using RawSignatureTypeProvider = Kolt.Toolchain.RawSignatureTypeProvider<GenericContext>;
 using System.Collections.Concurrent;
 using System.Collections.Immutable;
 using System.Globalization;
@@ -8,10 +8,10 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
 using Google.Protobuf;
-using KType = DotKt.Klib.Metadata.Type;
+using KType = Kolt.Klib.Metadata.Type;
 
 internal sealed record Dll2KlibProjectionState(
     int Version,
@@ -358,7 +358,7 @@ internal static class Program
             "ir_signature_versions=1,2\n" +
             "metadata_version=2.4.0\n" +
             $"unique_name={uniqueName}\n" +
-            "dotkt_clr_projection=true\n" +
+            "kolt_clr_projection=true\n" +
             (hasEncodedStringTables ? $"{KlibStringTables.ManifestProperty}={KlibStringTables.Codec}\n" : ""));
 
     private sealed record InputMetadata(
@@ -664,8 +664,8 @@ internal sealed class DelegateReferenceCatalog
         isStandardLibrary && IsCanonicalWideFunctionDelegate(metadataName);
 
     internal static bool IsCanonicalWideFunctionDelegate(string name) =>
-        IsArityQualifiedFamily(name, "DotKt.Runtime.CompilerServices.KAction", 17, 22) ||
-        IsArityQualifiedFamily(name, "DotKt.Runtime.CompilerServices.KFunc", 18, 23);
+        IsArityQualifiedFamily(name, "Kolt.Runtime.CompilerServices.KAction", 17, 22) ||
+        IsArityQualifiedFamily(name, "Kolt.Runtime.CompilerServices.KFunc", 18, 23);
 
     private static bool IsArityQualifiedFamily(string name, string family, int minimum, int maximum)
     {
@@ -770,7 +770,7 @@ internal sealed class InnerReferenceCatalog
             var path = assembly.Path;
             var md = assembly.Reader;
             var attrs = new MetadataAttributes(md);
-            if (!attrs.IsDotKtAssembly) continue;
+            if (!attrs.IsKoltAssembly) continue;
             var assemblyIdentity = AssemblyIdentity(md);
             foreach (var handle in md.TypeDefinitions)
             {
@@ -1359,7 +1359,7 @@ internal sealed partial class AssemblyScanner : IDisposable
         var semanticTypes = semanticTypeRows
             .GroupBy(x => (x.Name, x.Arity))
             .ToDictionary(g => g.Key, g => g.Select(x => x.Handle).ToArray());
-        if (_attrs.IsDotKtAssembly)
+        if (_attrs.IsKoltAssembly)
         {
             foreach (var handle in md.TypeDefinitions)
             {
@@ -1854,7 +1854,7 @@ internal sealed partial class AssemblyScanner : IDisposable
             // Compiler implementation methods (local functions, state-machine helpers, bridges) are executable CLR
             // details, not Kotlin declarations. Their MethodDefs stay in the assembly but never re-enter the source
             // API on round-trip.
-            if (_attrs.IsDotKtAssembly && _attrs.Has(methodHandle,
+            if (_attrs.IsKoltAssembly && _attrs.Has(methodHandle,
                     "System.Runtime.CompilerServices.CompilerGeneratedAttribute", requireTrust: false))
                 continue;
             if (!IsPublicOrProtected(method.Attributes)) continue;
@@ -1959,7 +1959,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                             $"suspend MethodDef '{_md.GetString(method.Name)}' has no trusted logical-result carrier")
                     : null;
                 var sourceMethodName = _attrs.KotlinSourceMethodName(methodHandle);
-                var isComparableSlot = _attrs.IsDotKtAssembly &&
+                var isComparableSlot = _attrs.IsKoltAssembly &&
                     name == "CompareTo" &&
                     sig.ParameterTypes.Length == 1 &&
                     IsSelfType(sig.ParameterTypes[0], result.FqName);
@@ -1988,7 +1988,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                     ApplySourceFunctionPriority(function, kotlinFlags, names);
                     // A C# extension MethodDef has two CLR meanings: it remains an ordinary callable static member of
                     // its declaring class, while ReadCSharpExtensions separately publishes the namespace-scoped Kotlin
-                    // extension view. Do not turn this class member into a second extension declaration. DotKt member
+                    // extension view. Do not turn this class member into a second extension declaration. Kolt member
                     // extensions carry a compiler-owned receiver-role marker and are still restored here.
                     PromoteReceiver(methodHandle, method, function, recognizeClrExtension: false);
                     AddMethodTypeParameters(methodHandle, method, function, names, signatures, context,
@@ -2009,7 +2009,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                 result.Function.Add(function);
                 var projected = new ProjectedFunction(methodHandle, function, PhysicalParameterKeys(method, context));
                 projectedFunctions.Add(projected);
-                if (operatorPackage != null && !_attrs.IsDotKtAssembly &&
+                if (operatorPackage != null && !_attrs.IsKoltAssembly &&
                     (method.Attributes & (MethodAttributes.MemberAccessMask | MethodAttributes.Static |
                         MethodAttributes.SpecialName)) == (MethodAttributes.Public | MethodAttributes.Static |
                         MethodAttributes.SpecialName) && IsExplicitOperatorMethod(clrMethodName, method.Attributes))
@@ -2082,7 +2082,7 @@ internal sealed partial class AssemblyScanner : IDisposable
             var getter = accessors.Getter.IsNil ? default(MethodDefinition?) : _md.GetMethodDefinition(accessors.Getter);
             var setter = accessors.Setter.IsNil ? default(MethodDefinition?) : _md.GetMethodDefinition(accessors.Setter);
             if (getter is not { } getMethod && setter is not { } setMethod) continue;
-            // A DotKt member extension/context property is already projected below from this exact MethodSemantics
+            // A Kolt member extension/context property is already projected below from this exact MethodSemantics
             // association. Treating its indexed CLR Property signature as a C# indexer as well invents operator
             // get/set declarations and can collide with a real Kotlin operator on the same class.
             var representativeHandle = accessors.Getter.IsNil ? accessors.Setter : accessors.Getter;
@@ -2260,11 +2260,11 @@ internal sealed partial class AssemblyScanner : IDisposable
                 continue;
             var bodyHandle = (MethodDefinitionHandle)implementation.MethodBody;
             var body = _md.GetMethodDefinition(bodyHandle);
-            // A DotKt-generated MethodImpl adapter fills a physical slot for an existing Kotlin declaration,
+            // A Kolt-generated MethodImpl adapter fills a physical slot for an existing Kotlin declaration,
             // possibly inherited from a base class. Re-projecting the interface signature here would introduce
             // a second, wider source member and hide that inherited declaration. Apply the same provenance
             // rule as the ordinary MethodDef projection; foreign explicit implementations still surface below.
-            if (_attrs.IsDotKtAssembly && _attrs.Has(bodyHandle,
+            if (_attrs.IsKoltAssembly && _attrs.Has(bodyHandle,
                     "System.Runtime.CompilerServices.CompilerGeneratedAttribute",
                     requireTrust: false))
                 continue;
@@ -2299,7 +2299,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                 // metadata is the exact-return bridge for an already-projected public override. The ordinary non-suspend
                 // private MethodImpl path remains intact for interfaces whose hidden implementation must be surfaced as
                 // a fake override (#451).
-                if (declarationAttrs.IsDotKtAssembly && declarationAttrs.Has(
+                if (declarationAttrs.IsKoltAssembly && declarationAttrs.Has(
                         declarationHandle,
                         "System.Runtime.CompilerServices.CompilerGeneratedAttribute",
                         requireTrust: false))
@@ -2528,7 +2528,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                     projectedProperty.SetterFlags = Flags.Accessor(
                         MethodAttributes.Public | (inheritedSetter.IsAbstract ? MethodAttributes.Abstract : 0));
             }
-            if (!_attrs.IsDotKtAssembly)
+            if (!_attrs.IsKoltAssembly)
             {
                 if (pair.Getter is { } selectedGetter)
                     AttachAccessorKey(projectedProperty, names, handle, selectedGetter.Reader, selectedGetter.Declaration,
@@ -2692,7 +2692,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                 eventAttributes |= MethodAttributes.Abstract;
             var physicalHandler = signatures.DecodeEntity(ev.Type, typeContext, platform: false);
             var handler = physicalHandler;
-            if (_attrs.IsDotKtAssembly)
+            if (_attrs.IsKoltAssembly)
             {
                 // The Event row owns the native delegate identity; the accessor parameter carries Kotlin's H.
                 var parameter = accessor.GetParameters().FirstOrDefault(parameterHandle =>
@@ -2718,7 +2718,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                     (accessor.Attributes & MethodAttributes.Static) != 0)),
             };
             projectedEvent.PropertyAnnotation.Add(EventDeclarationAnnotation(names, _md, eventAccessors,
-                allowRaise: _attrs.IsDotKtAssembly));
+                allowRaise: _attrs.IsKoltAssembly));
             result.Property.Add(projectedEvent);
             propertyNames.Add(_md.GetString(ev.Name));
         }
@@ -3322,7 +3322,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                         Flags.Accessor(reader.GetMethodDefinition(accessors.Setter).Attributes));
                 // This is a new CLR view on the derived class, not a new Kotlin
                 // declaration. Its accessor is the MethodDef already selected above,
-                // whether the base assembly was built by DotKt or another compiler.
+                // whether the base assembly was built by Kolt or another compiler.
                 if (!accessors.Getter.IsNil)
                     AttachAccessorKey(projected, names, projectionOwner, reader, accessors.Getter, setter: false, nativeOwner);
                 if (canWrite)
@@ -3368,7 +3368,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                 if (!IsPublicOrProtected(method.Attributes) || (method.Attributes & MethodAttributes.Static) != 0) continue;
                 var handler = decoder.DecodeEntity(declaration.Type, context, platform: false);
                 if (TypeKey(SubstituteTypeParameters(handler, arguments)) != TypeKey(eventHandler)) continue;
-                if (decoder.Attributes.IsDotKtAssembly)
+                if (decoder.Attributes.IsKoltAssembly)
                     handler = ProjectInheritedType(reader, method.GetParameters().FirstOrDefault(handle =>
                         reader.GetParameter(handle).SequenceNumber == 1), handler, accessor, decoder);
                 var eventType = decoder.NamedType("kotlin.clr.ClrEvent");
@@ -3382,7 +3382,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                         Flags.Property(method.Attributes, canWrite: false, isStatic: false)),
                 };
                 projected.PropertyAnnotation.Add(EventDeclarationAnnotation(names, reader, accessors, nativeOwner,
-                    allowRaise: decoder.Attributes.IsDotKtAssembly));
+                    allowRaise: decoder.Attributes.IsKoltAssembly));
                 return projected;
             }
         }
@@ -4382,7 +4382,7 @@ internal sealed partial class AssemblyScanner : IDisposable
     // collapsed-delegate-type substitution hiding here.
     //
     // This is intentionally a CLOSED outer-nullability rule. It never widens a parameter, never looks through nested
-    // variance/platform types, and never applies to a DotKt assembly (whose original Kotlin overload semantics must
+    // variance/platform types, and never applies to a Kolt assembly (whose original Kotlin overload semantics must
     // round-trip unchanged). See #367.
     private void AddNrtParamsOverloadBridges(
         IReadOnlyList<ProjectedFunction> methods,
@@ -4744,7 +4744,7 @@ internal sealed partial class AssemblyScanner : IDisposable
             KType? awaitResult = null;
             var hasAwaitResult = isGetAwaiter &&
                 TryAwaitResult(methodHandle, sig.ReturnType, names, signatures, out awaitResult);
-            if (isGetAwaiter && Environment.GetEnvironmentVariable("DOTKT_DLL2KLIB_DEBUG_AWAIT") == "1")
+            if (isGetAwaiter && Environment.GetEnvironmentVariable("KOLT_DLL2KLIB_DEBUG_AWAIT") == "1")
                 Console.Error.WriteLine(
                     $"dll2klib: await extension {MetadataTypeName(owner)}.{_md.GetString(method.Name)} " +
                     $"params={sig.ParameterTypes.Length} recv={(function.ReceiverType is null ? "no" : "yes")} " +
@@ -4774,7 +4774,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                         signatures);
             }
         }
-        if (!_attrs.IsDotKtAssembly)
+        if (!_attrs.IsKoltAssembly)
             AddNrtParamsOverloadBridges(projectedFunctions, package.Function, names);
     }
 
@@ -4951,7 +4951,7 @@ internal sealed partial class AssemblyScanner : IDisposable
             context);
         if (!eraseBlockArguments)
             return RebindCSharp14BlockParameters(receiver, blockArity);
-        // DotKt's associated classifier is intentionally bare (`companion fun G.foo`, never `G<T>.foo`). The
+        // Kolt's associated classifier is intentionally bare (`companion fun G.foo`, never `G<T>.foo`). The
         // receiver block exists solely so C# can close the standard wrapper from `G<string>.foo()`; it is not a
         // Kotlin callable type-parameter declaration and must not leak an unbound 10000+i id into KLIB.
         receiver.Argument.Clear();
@@ -5059,7 +5059,7 @@ internal sealed partial class AssemblyScanner : IDisposable
             var childDef = _md.GetTypeDefinition(childHandle);
             // Generated implementation types are not source classifiers. An internal source
             // declaration may itself have a user-authored CompilerGenerated attribute.
-            var generated = _attrs.IsDotKtAssembly && _attrs.Has(childHandle,
+            var generated = _attrs.IsKoltAssembly && _attrs.Has(childHandle,
                 "System.Runtime.CompilerServices.CompilerGeneratedAttribute", requireTrust: false);
             if (!_hiddenAnnotationDependencies.ContainsKey(childHandle) &&
                 (!PublicTypeCatalog.HasProjectedVisibility(_md, childHandle) ||
@@ -5303,7 +5303,7 @@ internal sealed partial class AssemblyScanner : IDisposable
             {
                 projected.ReceiverType = propCompanion.Receiver;
             }
-            else if (!_attrs.IsDotKtAssembly && sig.ParameterTypes.Length != 0)
+            else if (!_attrs.IsKoltAssembly && sig.ParameterTypes.Length != 0)
             {
                 var receiverHandle = method.GetParameters()
                     .Select(h => (Handle: h, Row: _md.GetParameter(h)))
@@ -5373,7 +5373,7 @@ internal sealed partial class AssemblyScanner : IDisposable
         TypeDefinition def,
         bool requireStatic = false)
     {
-        if (!_attrs.IsDotKtAssembly) return new(StringComparer.Ordinal);
+        if (!_attrs.IsKoltAssembly) return new(StringComparer.Ordinal);
         var fields = def.GetFields()
             .Select(h => _md.GetString(_md.GetFieldDefinition(h).Name))
             .ToHashSet(StringComparer.Ordinal);
@@ -5898,7 +5898,7 @@ internal sealed partial class AssemblyScanner : IDisposable
                 .Select(handle => _md.GetEventDefinition(handle).GetAccessors())
                 .Single(accessors => PublishedEventAdderId(accessors.Adder) == adderId);
             projected.PropertyAnnotation.Add(EventDeclarationAnnotation(names, _md,
-                eventAccessors, allowRaise: _attrs.IsDotKtAssembly));
+                eventAccessors, allowRaise: _attrs.IsKoltAssembly));
         }
         AddEventAssociation(property);
         var getterIdentity = KlibCallableIdentity(getterHandle);
@@ -6014,7 +6014,7 @@ internal sealed partial class AssemblyScanner : IDisposable
     private Annotation ClrExternalFacadeAnnotation(NameTable names, TypeDefinitionHandle owner)
     {
         var annotation = ClrExternalAnnotation(names, owner);
-        if (_md.IsAssembly && _attrs.IsDotKtAssembly)
+        if (_md.IsAssembly && _attrs.IsKoltAssembly)
             AddStringAnnotationArgument(annotation, names, "kotlinAssembly", AssemblySimpleName(_md));
         return annotation;
     }
@@ -6215,7 +6215,7 @@ internal sealed partial class AssemblyScanner : IDisposable
     private void AttachInheritedMethodKey(Function function, NameTable names, TypeDefinitionHandle owner,
         InheritedDefaultImplementation inherited)
     {
-        if (!_attrs.IsDotKtAssembly)
+        if (!_attrs.IsKoltAssembly)
             RecordProjectedMethod(ExternalMethodBinding(function, names, owner), names,
                 inherited.Reader, inherited.Declaration, inherited.NativeOwner);
     }
@@ -6754,7 +6754,7 @@ internal sealed partial class AssemblyScanner : IDisposable
             { Exact: not null } => result,
             // These carriers own the function/nested-generic shape while the
             // declaration slot's NRT byte owns its outer nullability. For
-            // DotKt, a missing NRT byte is handled above as Kotlin non-null.
+            // Kolt, a missing NRT byte is handled above as Kotlin non-null.
             { SuspendFunction: not null } or { Erased: not null }
                 => signatures.ApplyOuterNullability(result, bytes, contextByte),
             _ when outerNullabilityOnly => (argumentSignatures ?? signatures).ApplyOuterNullability(result, bytes, contextByte, valueOwnerParameters),
@@ -7440,7 +7440,7 @@ internal sealed record SignatureDecoderSeeds(
     }
     // The Kotlin primitives, plus `kotlin.Unit`: Unit is physically a CLR class, but it is also the name ECMA `void`
     // decodes to, so it holds no NRT byte and takes no annotation. bir2cir's [NullableFlags] writer implements the
-    // same rule from the other side. This intentional DotKt deviation is recorded in docs/dotkt-semantics.md § 9.
+    // same rule from the other side. This intentional Kolt deviation is recorded in docs/kolt-semantics.md § 9.
     private static readonly string[] BuiltInNoNrtTypeNames =
     [
         "kotlin.Unit", "kotlin.Boolean", "kotlin.Char", "kotlin.Byte", "kotlin.UByte",
@@ -7665,7 +7665,7 @@ internal sealed partial class SignatureDecoder : ISignatureTypeProvider<KType, G
     // by GetTypeFromDefinition/Reference so GetGenericInstantiation can consume, rather than leak, those physical
     // capture arguments into the semantic KLIB type.
     private readonly HashSet<KType> _semanticCompanionTypes = new(ReferenceEqualityComparer.Instance);
-    // A trusted DotKt inner TypeDef re-declares its enclosing CLR generic slots as a leading physical prefix. They are
+    // A trusted Kolt inner TypeDef re-declares its enclosing CLR generic slots as a leading physical prefix. They are
     // not Kotlin type arguments of the inner classifier; consume that prefix when a signature constructs the type.
     private readonly Dictionary<KType, int[]> _semanticInnerTypes = new(ReferenceEqualityComparer.Instance);
     private readonly Dictionary<KType, NullableRepresentationFrame> _nullableTypeFrames = new(ReferenceEqualityComparer.Instance);
@@ -7711,7 +7711,7 @@ internal sealed partial class SignatureDecoder : ISignatureTypeProvider<KType, G
             association => association.Value.Facts.Owner + ".<companion:" + association.Value.Facts.Name + ">",
             association => DefinitionKotlinClassName(md, association.Key),
             StringComparer.Ordinal);
-        _restoreKotlinCollections = kotlinAbi ?? attrs.IsDotKtAssembly;
+        _restoreKotlinCollections = kotlinAbi ?? attrs.IsKoltAssembly;
     }
 
     internal MetadataAttributes Attributes => _attrs;
@@ -8114,11 +8114,11 @@ internal sealed partial class SignatureDecoder : ISignatureTypeProvider<KType, G
     public bool IsKotlinComparable(KType type) =>
         type.HasClassName && _names.ClassName(type.ClassName) == "kotlin.Comparable";
 
-    // True for a type in the compiler's reserved `DotKt.Runtime.CompilerServices` namespace: a physical slot carrier
+    // True for a type in the compiler's reserved `Kolt.Runtime.CompilerServices` namespace: a physical slot carrier
     // bir2cir attaches to an emitted TypeDef, never part of the Kotlin surface a consumer resolves against.
     public bool IsCompilerOwnedSlotCarrier(KType type) =>
         type.HasClassName && _names.ClassName(type.ClassName) is string fqn
-        && fqn.StartsWith(MetadataAttributes.DotKtNs, System.StringComparison.Ordinal);
+        && fqn.StartsWith(MetadataAttributes.KoltNs, System.StringComparison.Ordinal);
 
     public KType? ArrayElement(KType array)
     {
@@ -8239,7 +8239,7 @@ internal sealed partial class SignatureDecoder : ISignatureTypeProvider<KType, G
     public KType AsPlatform(KType source)
     {
         var lower = AsNonNull(source);
-        lower.FlexibleTypeCapabilitiesId = _names.String("dotkt.clr.PlatformType");
+        lower.FlexibleTypeCapabilitiesId = _names.String("kolt.clr.PlatformType");
         lower.FlexibleUpperBound = AsNullable(lower);
         lower.FlexibleUpperBound.ClearFlexibleTypeCapabilitiesId();
         lower.FlexibleUpperBound.FlexibleUpperBound = null;
@@ -8553,14 +8553,14 @@ internal sealed partial class SignatureDecoder : ISignatureTypeProvider<KType, G
     private KType Platform(string fqName)
     {
         var lower = Named(fqName);
-        lower.FlexibleTypeCapabilitiesId = _names.String("dotkt.clr.PlatformType");
+        lower.FlexibleTypeCapabilitiesId = _names.String("kolt.clr.PlatformType");
         lower.FlexibleUpperBound = Named(fqName, nullable: true);
         return lower;
     }
     private KType Platform(int className)
     {
         var lower = Named(className);
-        lower.FlexibleTypeCapabilitiesId = _names.String("dotkt.clr.PlatformType");
+        lower.FlexibleTypeCapabilitiesId = _names.String("kolt.clr.PlatformType");
         lower.FlexibleUpperBound = Named(className, nullable: true);
         return lower;
     }

@@ -21,7 +21,7 @@ def objects(node):
 
 def identity(method):
     matches = [a for a in method.get("attrs", [])
-               if a["attr"].get("name") == "DotKt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute"]
+               if a["attr"].get("name") == "Kolt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute"]
     assert len(matches) == 1, (method["name"], len(matches))
     return metadata_attribute(matches[0], method, sys.argv[2])["id"]
 
@@ -43,12 +43,12 @@ for owner_name, source_bound in (
     ("OwnerSuspendAnimalSink", {"t": "fqn", "name": "OwnerSuspendAnimal", "producerRelative": True}),
 ):
     methods = {m["name"]: m for m in types[owner_name]["methods"]}
-    for name in ("render", "render$dotkt_suspend"):
+    for name in ("render", "render$kolt_suspend"):
         assert methods[name]["typeParams"][0].get("constraints", []) == [], (owner_name, name)
     assert members[id(methods["render"])]["bounds"] == {"0": [source_bound]}, owner_name
 
 owner = types["OwnerSuspendSink"]
-cold = next(m for m in owner["methods"] if m["name"] == "render$dotkt_suspend")
+cold = next(m for m in owner["methods"] if m["name"] == "render$kolt_suspend")
 assert len(cold["typeParams"]) == 2 and cold["params"][0]["type"] == {"t": "fqn", "name": "object"}, cold
 
 
@@ -83,7 +83,7 @@ for name in ("render", "echo"):
     }]
     assert len(task_slots) == 1, (name, task_slots)
     task = task_slots[0]
-    cold = next(m for m in slots if m["name"] == task["name"] + "$dotkt_suspend")
+    cold = next(m for m in slots if m["name"] == task["name"] + "$kolt_suspend")
     assert task["typeParams"] == cold["typeParams"], name
     assert len(cold["params"]) == len(task["params"]) + 1, name
     logical_result = members[id(task)]["suspendResult"]

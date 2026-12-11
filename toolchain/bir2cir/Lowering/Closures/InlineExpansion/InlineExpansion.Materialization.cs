@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed partial class InlineExpansion
 {
@@ -18,7 +18,7 @@ sealed partial class InlineExpansion
         if (function.Suspend) return MaterializeSuspendCarrier(carrier, function, work, prefixStatements);
 
         var identity = Pass.NextSpliceIdentity();
-        var className = "dotkt$inlmat" + identity + "$Closure";
+        var className = "kolt$inlmat" + identity + "$Closure";
         var invoke = CarrierInvokeBody(work, function.Ret);
         if (HasUnmaterializableNested(invoke)) return InlineMaterialization.Refused("MC:unmaterializable-nested");
         var fields = new List<BirCaptureDescriptor>();

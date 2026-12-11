@@ -15,7 +15,7 @@ need_stdlib_rt
 OUT="$ROOT/build/tests-dev-wrapper-references"
 mkdir -p "$OUT"
 fixtures="$ROOT/tests/special/dll2klib-e2e/wrapper"
-driver="$ROOT/scripts/dotkt.sh"
+driver="$ROOT/scripts/kolt.sh"
 
 # The enum exposes a runtime-owned interface, so projecting its consumer needs
 # the implicit stdlib in the resolver catalog, without adding duplicate KLIBs.

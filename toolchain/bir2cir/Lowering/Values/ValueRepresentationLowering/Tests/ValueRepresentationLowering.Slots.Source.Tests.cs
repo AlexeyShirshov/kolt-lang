@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed partial class ValueRepresentationLowering
 {
@@ -40,7 +40,7 @@ sealed partial class ValueRepresentationLowering
             var root = new BirFileDeclaration { FileClass = "Helpers", Types = new IBirTypeDeclaration[] { alias, child, abs, descendant },
                 Methods = new[] { Helper("matches", new TypeNode.Nullable(new TypeNode.Fqn("kotlin.Any")), new TypeNode.Fqn("kotlin.String")),
                     Helper("classifier", new TypeNode.Fqn("kotlin.String")),
-                    Helper("component", new TypeNode.Fqn("DotKt.Runtime.CompilerServices.StarProjectionType")),
+                    Helper("component", new TypeNode.Fqn("Kolt.Runtime.CompilerServices.StarProjectionType")),
                     Helper("convert", new TypeNode.Fqn("kotlin.Any")) } };
             var policy = new ValueRepresentationSourcePolicy(new[] { root }, null, reference);
             return (root, alias, child, descendant, abs, placeholder, property,

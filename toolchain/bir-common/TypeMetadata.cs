@@ -6,7 +6,7 @@ using System.IO;
 using System.Linq;
 using MessagePack;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 internal enum KotlinTypeRole { None = 0, Authored = 1, Implementation = 2, FileFacade = 3 }
 
@@ -70,7 +70,7 @@ internal sealed record RichEnumEntryMetadata(string Name, string? Field = null)
 
 internal static class TypeMetadataCodec
 {
-    internal const string AttributeName = "DotKt.Runtime.CompilerServices.KotlinTypeMetadataAttribute";
+    internal const string AttributeName = "Kolt.Runtime.CompilerServices.KotlinTypeMetadataAttribute";
     private const int Role = 0, Flags = 1, Visibility = 2, InnerCaptured = 3, Representation = 4, Hierarchy = 5;
     private const int Companion = 6, Statics = 7, ManagedReference = 8, RichEntries = 9;
     private const int SingletonField = 10;

@@ -1,6 +1,6 @@
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
-import dotkt.support.blockOn
+import kolt.support.blockOn
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
@@ -84,7 +84,7 @@ suspend fun <T : Comparable<T>> constrainedSuspendCompareAcrossSuspension(a: T, 
     return a.compareTo(b)
 }
 
-// A use-site projection in a generic constraint must survive kotc -> BIR so bir2cir can choose an existential
+// A use-site projection in a generic constraint must survive koltc -> BIR so bir2cir can choose an existential
 // physical representation. Erasing `in K`/`in T` to invariant arguments makes the moved state-machine constraint
 // `M : MutableMap<K, T>`, which rejects a valid wider destination because IDictionary<K, T> is invariant.
 suspend fun <T, K, M : MutableMap<in K, in T>> constrainedSuspendPutProjected(

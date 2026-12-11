@@ -4,9 +4,9 @@ import json
 
 def outputs(root, definitions):
     selected = [shape for shape in definitions.values() if isinstance(shape, dict)
-                and shape.get("x-dotkt-model", {}).get("domain") in {"birCore", "birCoreValues"}]
+                and shape.get("x-kolt-model", {}).get("domain") in {"birCore", "birCoreValues"}]
     lines = ["// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
-             "package kotc.bir", ""]
+             "package koltc.bir", ""]
 
     def nullable(field):
         return (isinstance(field.get("type"), list) and "null" in field["type"]
@@ -27,11 +27,11 @@ def outputs(root, definitions):
 
     def shape_type(field):
         field = non_null(field)
-        if field.get("x-dotkt-kotlin-json-type"):
+        if field.get("x-kolt-kotlin-json-type"):
             return "TypeNode"
         if "$ref" in field:
             ref = field["$ref"].removeprefix("#/$defs/")
-            return "TypeNode" if ref == "type" else definitions[ref]["x-dotkt-model"]["name"]
+            return "TypeNode" if ref == "type" else definitions[ref]["x-kolt-model"]["name"]
         if field.get("type") == "array":
             item = field["items"]
             return "List<" + shape_type(item) + ("?" if nullable(item) else "") + ">"
@@ -44,7 +44,7 @@ def outputs(root, definitions):
         if nullable(field):
             return [indent + f'if ({value} == null) output.append("null")', indent + "else {",
                     *write(non_null(field), value, indent + "    ", depth), indent + "}"]
-        if field.get("x-dotkt-kotlin-json-type"):
+        if field.get("x-kolt-kotlin-json-type"):
             return [indent + f"TypeNodeJson.writeString({value}.toJson(), output)"]
         if "$ref" in field:
             return [indent + f"{value}.writeJson(output)"]
@@ -61,7 +61,7 @@ def outputs(root, definitions):
 
     tags = set()
     for shape in selected:
-        info = shape["x-dotkt-model"]
+        info = shape["x-kolt-model"]
         is_node = info["domain"] == "birCore"
         fields = [(key, field) for key, field in shape["properties"].items() if key != "k" or not is_node]
         required = set(shape["required"])
@@ -79,7 +79,7 @@ def outputs(root, definitions):
             if key in required and "const" in field:
                 continue
             optional = key not in required
-            name = field.get("x-dotkt-kotlin-name", key)
+            name = field.get("x-kolt-kotlin-name", key)
             value_type = shape_type(field)
             if optional and nullable(field):
                 value_type = f"BirField<{value_type}>"
@@ -101,7 +101,7 @@ def outputs(root, definitions):
             lines += ["        var hasField = false"]
         for index, (key, field) in enumerate(fields):
             optional = key not in required
-            name = field.get("x-dotkt-kotlin-name", key)
+            name = field.get("x-kolt-kotlin-name", key)
             prefix = ("," if is_node or index else "") + json.dumps(key) + ":"
             append_key = ("output.append(" + json.dumps(prefix) + ")" if is_node else
                           "if (hasField) output.append(','); hasField = true; output.append(" +
@@ -123,4 +123,4 @@ def outputs(root, definitions):
             else:
                 lines += ["        " + append_key, *write(field, name, "        ")]
         lines += ["        output.append('}')", "    }", "}", ""]
-    return {root / "toolchain/kotc/src/main/kotlin/kotc/bir/BirCore.Generated.kt": "\n".join(lines)}
+    return {root / "toolchain/koltc/src/main/kotlin/koltc/bir/BirCore.Generated.kt": "\n".join(lines)}

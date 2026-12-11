@@ -1,11 +1,11 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // THE ARRAY-CREATION HALF OF `Array<X?>` IS `object[]` (#86 D2).
 //
 // The declaration axis (NullableGenericErasure) makes every `Array<X?>` SLOT `object[]` when `X` may be a value type —
 // an open `Tv` or a value `Fqn`. An array CREATION that fills such a slot states its element type on its own `elem`,
-// and kotc writes there whatever the source said: `arrayOf(1, 2, 3)` assigned to an `Array<Int?>` carries the NON-null
+// and koltc writes there whatever the source said: `arrayOf(1, 2, 3)` assigned to an `Array<Int?>` carries the NON-null
 // `kotlin.Int`, and `Array<Int?>(n) { null }` does too. Neither is a `Nullable(...)` the erasure sweep could see, so
 // the creation would allocate an `int32[]` under an `object[]` slot — a `stelem` of a boxed element into a 4-byte slot,
 // which is memory corruption rather than a type error.

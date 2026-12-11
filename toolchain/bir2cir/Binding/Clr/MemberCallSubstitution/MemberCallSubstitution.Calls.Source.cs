@@ -1,7 +1,7 @@
 using System.IO;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class MemberCallSubstitution
 {
@@ -561,7 +561,7 @@ static partial class MemberCallSubstitution
             // (including nullability). MemberRef already owns the CLR signature.
             call._resolvedMethodTypeParams = ClrMemberResolution.NativeResolvedMethodTypeParameters(helper, call.TypeArgs.OrEmpty().Length);
             ClrMemberResolution.StampNativeDelegateArgumentTargets(null, refs, operands, call.TypeArgs.OrEmpty(), helper, []);
-            call.DotktDeclarationIdentityBound = true;
+            call.KoltDeclarationIdentityBound = true;
         }
         return call;
     }
@@ -635,7 +635,7 @@ static partial class MemberCallSubstitution
         if (types == null || values == null) return;
         for (var index = 0; index < types.Length && index < values.Length; index++)
             if ((UnwrapNullableOblivious(types[index]) as TypeNode.Fqn)?.Name is { } name
-                && name.Contains("dotkt$CharSequence", StringComparison.Ordinal) && values[index] != null)
+                && name.Contains("kolt$CharSequence", StringComparison.Ordinal) && values[index] != null)
             {
                 values[index] = CharSeqStringLowering.Snapshot(CloneCallExpression(values[index]));
                 types[index] = new TypeNode.Fqn("kotlin.String");

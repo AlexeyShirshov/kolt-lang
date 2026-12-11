@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Raw inline/default bodies and source snapshots cross an assembly boundary.
 // After placement, bind their classifiers to the producer's exact selected

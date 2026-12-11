@@ -12,9 +12,9 @@
 // land without waiting on the intrinsic-binding programme.
 
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Toolchain;
 
 static partial class ClrMemberResolution
 {
@@ -187,7 +187,7 @@ static partial class ClrMemberResolution
             if (wantedShape != null)
             {
                 var declaredTypeParams = method.GetGenericArguments()
-                    .Select(gp => ReferenceMetadataReader.GenericParamDeclaration(gp, native: !refs.HasDotKtOwner(physicalOwner.Name))).ToArray();
+                    .Select(gp => ReferenceMetadataReader.GenericParamDeclaration(gp, native: !refs.HasKoltOwner(physicalOwner.Name))).ToArray();
                 if (KotlinOverrideSlotBridge.MethodTypeParameterShapeKey(declaredTypeParams, selectionArgs, refs.WitnessConstraintKey)
                     != wantedShape)
                     continue;

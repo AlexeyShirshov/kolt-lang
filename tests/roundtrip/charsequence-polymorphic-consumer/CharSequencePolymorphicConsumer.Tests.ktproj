@@ -1,6 +1,6 @@
 <!-- This consumer needs its own assembly: a local CharSequence implementer retains the
      polymorphic interface assembly-wide, unlike the existing pure-String consumer. -->
-<Project Sdk="DotKt.Sdk">
+<Project Sdk="Kolt.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <IsTestProject>true</IsTestProject>

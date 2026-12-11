@@ -1,11 +1,11 @@
-namespace DotKt.Runtime.CompilerServices
+namespace Kolt.Runtime.CompilerServices
 {
     public sealed class KotlinBasicEnumAttribute : System.Attribute { }
 }
 
 namespace EnumCarrierLookalike
 {
-    [DotKt.Runtime.CompilerServices.KotlinBasicEnum]
+    [Kolt.Runtime.CompilerServices.KotlinBasicEnum]
     public enum Code { First = 103, Negative = -7 }
 
     public static class Api

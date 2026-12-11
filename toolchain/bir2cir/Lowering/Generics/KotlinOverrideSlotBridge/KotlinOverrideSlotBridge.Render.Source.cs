@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class KotlinOverrideSlotBridge
 {
@@ -95,7 +95,7 @@ static partial class KotlinOverrideSlotBridge
             call.OwnerType = ClrMemberResolution.ExactDeclaringOwner(nativeReference);
             call.Method = nativeReference.Name;
             call.MemberRef = BirMemberReference.FromPhysical(nativeReference);
-            call.DotktDeclarationIdentityBound = true;
+            call.KoltDeclarationIdentityBound = true;
         }
         // The owner application can still change in carrier lowering.
         // Carry the selected declaration to the final physical binder.
@@ -144,7 +144,7 @@ static partial class KotlinOverrideSlotBridge
         // entry point and its forwarding conversions in that frame, including DIM repairs.
         if (physicalImplementation) method._physicalDeclarationSignature = true;
         if (owner.Kind.OrDefault() == "interface") method.ClrInterfaceSlotBridge = true;
-        if (unitValueReturn) method.DotktValueReturn = true;
+        if (unitValueReturn) method.KoltValueReturn = true;
         if (suspend)
         {
             method.Mods = new BirModifiers { Suspend = true };

@@ -1,7 +1,7 @@
 // R1 (#90) cold-entry DISPATCH battery (feature fixture): abstract-class, base-inherited, subtype-interface, generic-
 // interface-DIM, and static/companion suspend members — the "every super-declared suspend member has a virtual cold
 // entry by unconditional declaration" family. Each old `main` + stdout golden becomes one @TestAttribute method
-// driven by the shared `dotkt.support.blockOn` cold-core harness (every suspension completes synchronously).
+// driven by the shared `kolt.support.blockOn` cold-core harness (every suspension completes synchronously).
 //
 // Coverage preserved (old case -> method):
 //   il-coldabstract      -> coldAbstract_abstractClassSuspendVtable  (BUG 3: abstract cold entry + Task bridge, virtual dispatch)
@@ -14,7 +14,7 @@
 // Top-level names are family-prefixed (`suspendDispatchAbstract`/`suspendDispatchBase`/`suspendDispatchSubtype`/`suspendDispatchDefaultInterface`/`suspendDispatchStaticMember`).
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // ---- il-coldabstract: an abstract-class suspend member round-trips its full vtable shape ---------------------
 abstract class SuspendDispatchAbstractBase { abstract suspend fun poll(): Int }
@@ -90,7 +90,7 @@ suspend fun suspendDispatchStaticMemberBump(x: Int): Int = x + 1
 class SuspendDispatchStaticMemberCalc {
     companion object {
         // A companion suspend member -> a STATIC cold entry on SuspendDispatchStaticMemberCalc (M3): emitted + ilverify-verified as a
-        // DECLARATION (the same-assembly companion-call fact is a kotc gap, so it is not driven at runtime here).
+        // DECLARATION (the same-assembly companion-call fact is a koltc gap, so it is not driven at runtime here).
         suspend fun compute(): Int = suspendDispatchStaticMemberBump(41)
     }
 }

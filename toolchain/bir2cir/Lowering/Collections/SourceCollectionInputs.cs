@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Capture once before semantic helper producers rewrite expressions. This is a
 // module-fact handoff, not a second graph or a postponed DOM index over new code.

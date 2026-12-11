@@ -5,7 +5,7 @@ for binding layers and the special stdlib artifacts.
 
 ## 1. The model — one compilation, two source kinds, one dll
 
-DotKt is a **single-target** toolchain: the CLR is the only platform. Kotlin Multiplatform (MPP) on DotKt is therefore
+Kolt is a **single-target** toolchain: the CLR is the only platform. Kotlin Multiplatform (MPP) on Kolt is therefore
 NOT "compile once per target and ship an expect-only klib for downstream targets to actualize." It is one compilation of
 one project that happens to hold **two kinds of source**:
 
@@ -13,7 +13,7 @@ one project that happens to hold **two kinds of source**:
 - **actual** — the default `.kt` glob = **the sole CLR platform implementation**: the `actual` declarations that satisfy
   the `expect` contracts, plus ordinary platform code and the entry point.
 
-These lower through **one** kotc invocation to **one fully-actualized dll**. There is no second target, no per-target
+These lower through **one** koltc invocation to **one fully-actualized dll**. There is no second target, no per-target
 artifact, no klib to hand off.
 
 **Authorship of common is irrelevant.** The common set may be the project's own `expect`/platform-agnostic code, OR the
@@ -30,7 +30,7 @@ files carry the `actual`s" — a source-set tag, not a compilation boundary or a
 
 ## 2. The mechanism — `metadataCompilationMode = !hasCommonSources`
 
-The whole feature is one parameterized literal in kotc's app frontend.
+The whole feature is one parameterized literal in koltc's app frontend.
 
 The stock public API `prepareMetadataSessions` hardcodes `metadataCompilationMode = true`, which forces
 `SessionConstructionUtils.prepareSessions` down its `createSingleSession` branch. In that branch common + platform
@@ -55,7 +55,7 @@ metadataCompilationMode = !hasCommonSources
   Since `-Xmulti-platform` is always on and no `-Xfragments`/HMPP structure is passed, the legacy-MPP split runs: a
   common module + a platform module that depends on it, so `expect`/`actual` match across the module boundary.
 
-The relevant flags on the kotc invocation are `-Xmulti-platform -Xexpect-actual-classes -Xcommon-sources="<CSV>"`. All
+The relevant flags on the koltc invocation are `-Xmulti-platform -Xexpect-actual-classes -Xcommon-sources="<CSV>"`. All
 sources are still passed **positionally**; `-Xcommon-sources` only *tags which of them are common*.
 
 Downstream is unchanged: the multi-session Fir2Ir actualization + BIR emit already handle a two-session frontend — the
@@ -69,20 +69,20 @@ expect-only KLIB for consumers to actualize again.
 
 ### Reference assembly versus stdlib binding metadata
 
-`DotKt.Private.Stdlib.dll` exists to solve the stdlib's *dual-representation boundary*: the stdlib types
+`Kolt.Private.Stdlib.dll` exists to solve the stdlib's *dual-representation boundary*: the stdlib types
 must present a pure-Kotlin compile-time face (`List : Collection : Iterable`, `kotlin.Char : Comparable`) AND a
 BCL-bound runtime face (`IReadOnlyList`, `System.Char`). The ref.dll is the pure-Kotlin **metadata surface** carrying
 `@ClrTypeAlias`/`@ClrIntrinsic` labels that **bir2cir substitutes at app-emit time**
 (see [architecture.md](architecture.md)).
 
 A user library has no such bootstrap binding assembly. Starting with 0.9.20, the MPP SDK
-inherits the `ProduceReferenceAssembly` setting from `DotKt.Sdk`. Set it to `true` to emit a
+inherits the `ProduceReferenceAssembly` setting from `Kolt.Sdk`. Set it to `true` to emit a
 declaration-only CLR reference assembly.
 This optional image preserves the actualized signatures and Kotlin metadata for consumers,
 but never replaces the runtime DLL. See [SDK build outputs](user/getting-started.md#reference-assemblies-and-native-resources).
 
 ### No emitted frontend klib
-The stdlib ships a frontend klib (`kotlin-stdlib-clr-frontend.klib`) because kotc needs a common/metadata `-classpath`
+The stdlib ships a frontend klib (`kolt-stdlib-clr-frontend.klib`) because koltc needs a common/metadata `-classpath`
 input carrying the actualized stdlib's `expect`/`@Clr*` metadata to compile *apps against it*. A user MPP library needs
 no such emitted klib because **expect/actual is a within-library contract**: every CLR artifact a user library produces
 is **fully actualized** — there is NO "this library ships unresolved `expect`s for another library to actualize" case on
@@ -90,44 +90,44 @@ a single-target toolchain. Library→library dependencies resolve **dll→dll** 
 and ordinary .NET API metadata (the path exercised by the roundtrip producer/consumer tests), not through a shared
 expect-only klib.
 
-User MPP projects share the normal DotKt/.NET implementation and reference assembly paths.
+User MPP projects share the normal Kolt/.NET implementation and reference assembly paths.
 The separate stdlib binding assembly and frontend KLIB remain stdlib-bootstrap artifacts.
 
 ## 4. The packaging — shared targets and composition SDK
 
 The MPP source-set split is opt-in via a property on the shared build
-pipeline, `packaging/DotKt.Toolchain/build/DotKt.Toolchain.targets`:
+pipeline, `packaging/Kolt.Toolchain/build/Kolt.Toolchain.targets`:
 
 ```xml
 <PropertyGroup>
-  <DotKtMultiplatform>true</DotKtMultiplatform>
+  <KoltMultiplatform>true</KoltMultiplatform>
 </PropertyGroup>
 ```
 
-When set, the shared targets glob `common/**/*.kt` into the `DotKtCommon` item (Kotlin's `commonMain` convention; a
-project may instead list them explicitly via `<DotKtCommon Include="..."/>`, which takes precedence), and — only when
-`DotKtCommon` is non-empty — append `-Xmulti-platform -Xexpect-actual-classes -Xcommon-sources="<CSV>"` to the compile.
-With no `DotKtCommon` items, the MPP flags are not added. The roundtrip and packaged-SDK gates cover
+When set, the shared targets glob `common/**/*.kt` into the `KoltCommon` item (Kotlin's `commonMain` convention; a
+project may instead list them explicitly via `<KoltCommon Include="..."/>`, which takes precedence), and — only when
+`KoltCommon` is non-empty — append `-Xmulti-platform -Xexpect-actual-classes -Xcommon-sources="<CSV>"` to the compile.
+With no `KoltCommon` items, the MPP flags are not added. The roundtrip and packaged-SDK gates cover
 both the ordinary and MPP source paths.
 
-The distinct `DotKt.Sdk.Mpp` SDK selected with
-`<Project Sdk="DotKt.Sdk.Mpp">` imports the base `DotKt.Sdk` and layers MPP on top, setting
-`DotKtMultiplatform=true` — the same composition relationship Microsoft ships between `Microsoft.NET.Sdk` and
+The distinct `Kolt.Sdk.Mpp` SDK selected with
+`<Project Sdk="Kolt.Sdk.Mpp">` imports the base `Kolt.Sdk` and layers MPP on top, setting
+`KoltMultiplatform=true` — the same composition relationship Microsoft ships between `Microsoft.NET.Sdk` and
 `Microsoft.NET.Sdk.Web`. See §5 for the SDK's structure and its verification.
 
-## 5. Distinct `DotKt.Sdk.Mpp` SDK
+## 5. Distinct `Kolt.Sdk.Mpp` SDK
 
-`packaging/DotKt.Sdk.Mpp/` is a **thin composition SDK**: `Sdk="DotKt.Sdk.Mpp"` == `Sdk="DotKt.Sdk"` + MPP on. Four
+`packaging/Kolt.Sdk.Mpp/` is a **thin composition SDK**: `Sdk="Kolt.Sdk.Mpp"` == `Sdk="Kolt.Sdk"` + MPP on. Four
 small files, mirroring the base SDK's layout:
 
-- `Sdk/Sdk.props` — sets `<DotKtMultiplatform>true</DotKtMultiplatform>` (its whole value-add) and `<Import
-  Project="Sdk.props" Sdk="DotKt.Sdk" />` to inherit all the kt→BIR→CIL orchestration + implicit Toolchain/Stdlib refs.
-  It also defaults `$(DotKtVersion)` **before** importing the base, so the base's implicit `DotKt.Toolchain`/`DotKt.Stdlib`
+- `Sdk/Sdk.props` — sets `<KoltMultiplatform>true</KoltMultiplatform>` (its whole value-add) and `<Import
+  Project="Sdk.props" Sdk="Kolt.Sdk" />` to inherit all the kt→BIR→CIL orchestration + implicit Toolchain/Stdlib refs.
+  It also defaults `$(KoltVersion)` **before** importing the base, so the base's implicit `Kolt.Toolchain`/`Kolt.Stdlib`
   PackageReferences resolve at the same release version. The release pack checks that the SDK defaults agree.
-- `Sdk/Sdk.targets` — `<Import Project="Sdk.targets" Sdk="DotKt.Sdk" />`.
-- `DotKt.Sdk.Mpp.nuspec` — `packageType MSBuildSdk`, packs `Sdk/**`, and declares a **hard `<dependency>` on
-  `DotKt.Sdk`** (same version) so restore fetches the base package.
-- `DotKt.Sdk.Mpp.pack.csproj` — mirrors the base's pack project (version single-sourced from `DotKt.Versions.props`).
+- `Sdk/Sdk.targets` — `<Import Project="Sdk.targets" Sdk="Kolt.Sdk" />`.
+- `Kolt.Sdk.Mpp.nuspec` — `packageType MSBuildSdk`, packs `Sdk/**`, and declares a **hard `<dependency>` on
+  `Kolt.Sdk`** (same version) so restore fetches the base package.
+- `Kolt.Sdk.Mpp.pack.csproj` — mirrors the base's pack project (version single-sourced from `Kolt.Versions.props`).
 
 `scripts/pack-nuget.sh` packs it as the **fifth** package into `build/nuget-feed`.
 
@@ -138,21 +138,21 @@ small files, mirroring the base SDK's layout:
 uses):
 
 ```json
-{ "msbuild-sdks": { "DotKt.Sdk.Mpp": "x.y.z", "DotKt.Sdk": "x.y.z" } }
+{ "msbuild-sdks": { "Kolt.Sdk.Mpp": "x.y.z", "Kolt.Sdk": "x.y.z" } }
 ```
 
 **Automated coverage:** `tests/packaged-sdk/run.sh` is the standing local-feed-restore gate. It
 packs the 5 nupkgs to `build/nuget-feed` and, from that feed only (isolated `globalPackagesFolder` + a local-only
-`nuget.config`, so a stale published version can't mask the fresh pack), builds `Sdk="DotKt.Sdk.Mpp"` (transitively
-`Sdk="DotKt.Sdk"`, pinned via `global.json`) with a `common/` `expect` + `clr/` `actual`+entry — **restores → builds →
-runs → asserts `Hello from the CLR actual`** — alongside a plain `Sdk="DotKt.Sdk"` Exe and a Library that
-PackageReferences a second DotKt library. The MPP template case also checks the two SDK pins.
+`nuget.config`, so a stale published version can't mask the fresh pack), builds `Sdk="Kolt.Sdk.Mpp"` (transitively
+`Sdk="Kolt.Sdk"`, pinned via `global.json`) with a `common/` `expect` + `clr/` `actual`+entry — **restores → builds →
+runs → asserts `Hello from the CLR actual`** — alongside a plain `Sdk="Kolt.Sdk"` Exe and a Library that
+PackageReferences a second Kolt library. The MPP template case also checks the two SDK pins.
 The property-gated slice (`tests/roundtrip/producer-mpp/`) exercises cross-assembly consumption.
 
 ## 6. First real consumer — the kotlinx.coroutines port
 
-The dotktx.coroutines port compiles upstream kotlinx.coroutines' `commonMain` sources together
-with CLR actuals into the `dotktx.coroutines` implementation DLL. It uses the
+The koltx.coroutines port compiles upstream kotlinx.coroutines' `commonMain` sources together
+with CLR actuals into the `koltx.coroutines` implementation DLL. It uses the
 [same continuation core and Task bridge](design-coroutine-cold-core-task-bridge.md) as ordinary
 Kotlin suspend code.
 

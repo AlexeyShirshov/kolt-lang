@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
-// OBJECT-SLOT RENAME (#73 M5): restore the System.Object BCL slot spellings that kotc stopped emitting. kotc is now
+// OBJECT-SLOT RENAME (#73 M5): restore the System.Object BCL slot spellings that koltc stopped emitting. koltc is now
 // .NET-agnostic about the three universal `kotlin.Any` methods — it emits the KOTLIN names (`toString`/`hashCode`/
 // `equals`) plus pure-Kotlin FACTS: `objectOverride:true` on a method DECLARATION that overrides one of them, and
 // `anySlot:true` on a CALL node (callInstance/callStatic/newBoundClrDelegate/newBoundDelegate) whose callee is such an

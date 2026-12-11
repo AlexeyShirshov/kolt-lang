@@ -11,7 +11,7 @@
 // Hence: every emitted type naming a mutable collection face also declares its read-only sibling. `IReadOnlyList<T>`
 // already derives from `IReadOnlyCollection<T>`, so the list face needs only the former.
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public static class CollectionViewFaces
 {

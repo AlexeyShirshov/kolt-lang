@@ -22,11 +22,11 @@ public actual open class Throwable actual constructor(
     cause: Throwable?
 ) {
     @kotlin.clr.ClrValueMember(
-        "DotKt.Runtime.CompilerServices.ThrowableRuntimeKt.throwableCause",
-        "DotKt.Runtime.CompilerServices.ThrowableSlots.dotktCause",
+        "Kolt.Runtime.CompilerServices.ThrowableRuntimeKt.throwableCause",
+        "Kolt.Runtime.CompilerServices.ThrowableSlots.koltCause",
     )
     public open actual val cause: Throwable?
-        get() = DotKt.Runtime.CompilerServices.nativeThrowableCause(this)
+        get() = Kolt.Runtime.CompilerServices.nativeThrowableCause(this)
 
     public actual constructor(message: String?) : this(message, null)
 

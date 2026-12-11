@@ -2,7 +2,7 @@
 using System.Reflection;
 using ReflectionTypeName = System.Reflection.Metadata.TypeName;
 
-namespace DotKt.Toolchain;
+namespace Kolt.Toolchain;
 
 internal static class ExactReferenceTypeName
 {

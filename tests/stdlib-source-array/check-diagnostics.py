@@ -9,6 +9,6 @@ expected = ("type argument is not within its bounds", "value class cannot extend
 assert len(errors) == len(expected), errors
 for marker in expected:
     assert sum(marker in error for error in errors) == 1, (marker, errors)
-assert output.count("kotc finished: COMPILATION_ERROR") == 1, output
+assert output.count("koltc finished: COMPILATION_ERROR") == 1, output
 assert "INTERNAL_ERROR" not in output, output
 print("source-array diagnostic components reject invalid types, declarations, expressions and control flow: OK")

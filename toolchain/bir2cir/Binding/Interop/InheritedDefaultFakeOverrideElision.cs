@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Consume the frontend-selected inherited implementation, never rediscover it
 // from ancestor bodies, CLR metadata or an allocated physical member spelling.

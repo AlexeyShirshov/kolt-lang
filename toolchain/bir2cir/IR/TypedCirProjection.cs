@@ -1,9 +1,9 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using System.Globalization;
 using System.Runtime.InteropServices;
-using A = DotKt.Cir.AttributeArgument;
+using A = Kolt.Cir.AttributeArgument;
 
 // The physical projection consumes an owning lowering graph. No JSON objects or
 // text participate here; exact binding facts and opaque carrier bytes pass through.

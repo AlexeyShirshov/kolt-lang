@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // One compilation owns declaration/temporary identities across construction and value-flow consumers.
 // Consumers retain their own per-file caches and publish the returned declaration as before.
@@ -11,8 +11,8 @@ sealed partial class PhysicalDelegateDeclarations
     readonly HashSet<string> nativeResultTargets = new(StringComparer.Ordinal);
     internal bool PublishesResult(string name) => nativeResultTargets.Contains(name);
 
-    internal string FreshValueTemporary() => $"dotkt$unitDelegateValue{nextValue++}";
-    internal string FreshAdapterName(string scope, string role) => $"dotkt${scope}${role}{nextAdapter++}";
+    internal string FreshValueTemporary() => $"kolt$unitDelegateValue{nextValue++}";
+    internal string FreshAdapterName(string scope, string role) => $"kolt${scope}${role}{nextAdapter++}";
 
     internal BirClassDefinition CreateAdapter(IReadOnlySet<string> localTypes, string scope, ClrMemberResolution.DelegateAdapterPlan plan,
         ReferenceMetadataIndex references, Func<IBirExpression> unitValue,
@@ -93,9 +93,9 @@ sealed partial class PhysicalDelegateDeclarations
         {
             nativeResultTargets.Add(name);
             declaration.Interfaces = new TypeNode[] { references.CompilerRuntimePhysicalDeclaration(
-                "DotKt.Runtime.CompilerServices.KotlinCallbackEntry") };
+                "Kolt.Runtime.CompilerServices.KotlinCallbackEntry") };
             declaration.Methods = new[] { invoke, new BirFunctionDeclaration {
-                Name = "dotktKotlinEntry", Vis = "public", Virtual = true, ClrFinal = true,
+                Name = "koltKotlinEntry", Vis = "public", Virtual = true, ClrFinal = true,
                 Params = Array.Empty<BirParameter>(), Ret = new TypeNode.Fqn("System.Object"),
                 Body = new IBirStatement[] { new BirReturn { Value = (BirFieldGet)receiver.DeepClone() } }, BodyTerminates = true,
             } };

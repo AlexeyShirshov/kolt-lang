@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
 // A variance query needs declaration signatures, not executable bodies or an owning IR graph.
 // Keep its snapshot separate from the mutable declarations whose physical flags will be changed.

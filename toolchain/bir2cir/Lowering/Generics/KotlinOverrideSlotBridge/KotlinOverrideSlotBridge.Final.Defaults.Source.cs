@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using Def = SupertypeGraph.Def;
 
 static partial class KotlinOverrideSlotBridge
@@ -81,7 +81,7 @@ static partial class KotlinOverrideSlotBridge
                     ? refs.TrySelectedInheritedNativeDeclaration(spec,implementation.Member.Value,key,out selected)
                     : selectedId != null && spec.DeclarationAssembly != null
                     ? refs.TrySelectedInheritedKotlinDeclaration(spec,selectedId,out selected)
-                    : selectedId != null && refs.HasDotKtOwner(spec.Name)
+                    : selectedId != null && refs.HasKoltOwner(spec.Name)
                     ? refs.TrySelectedSourceOverrideDeclaration(spec,implementation.Member.Value,arity,fact.Params.Value,
                         selectedArguments,SemanticMethodTypeParameters(implementation),semanticArguments,false,out selected,
                         selectedDeclarationId:selectedId)
@@ -288,7 +288,7 @@ static partial class KotlinOverrideSlotBridge
                 var dispatch=virtualCall && !(property && HasFinalSourceCollision(definition,declaration,member,
                     descriptor.Arity.Value,sourceParameters,result,context,true));
                 bridge=BuildBridgeSource(declaration,header,slotParameters,slotReturn,
-                    $"dotkt${(property ? "$dimprop" : "$dimmethod")}${SafeName(name)}${ordinal++}",
+                    $"kolt${(property ? "$dimprop" : "$dimmethod")}${SafeName(name)}${ordinal++}",
                     context.IsValue,context.References,callOwner,dispatch,member,physicalImplementation:true,
                     declarationSignature:callSignature,nativeReference:callReference);
                 if (!property) RoundtripMetadata.AddSourceMethodIdentity(bridge,name);

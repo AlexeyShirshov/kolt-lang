@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 internal sealed record LocalRuntimeStaticSlot(TypeNode.Fqn Owner, string Name, TypeNode[] Parameters, TypeNode Return,
     bool RequireLocal, TypeNode.Fn ReferenceSignature = null, int GenericArity = 0);
@@ -42,10 +42,10 @@ static partial class LocalRuntimeStaticCalls
     static void SetExternal(BirCallStatic call)
     {
         var slot = RequireUnbound(call);
-        call.MemberRef = new BirMemberReference { Assembly = "DotKt.Stdlib", Kind = "method", DeclaringType = slot.Owner,
+        call.MemberRef = new BirMemberReference { Assembly = "Kolt.Stdlib", Kind = "method", DeclaringType = slot.Owner,
             Name = slot.Name, GenericArity = slot.GenericArity, CallingConvention = "static",
-            ParameterTypes = slot.Parameters.Select(type => BindSignatureScope(type, "DotKt.Stdlib")).ToArray(),
-            ReturnType = BindSignatureScope(slot.Return, "DotKt.Stdlib") };
+            ParameterTypes = slot.Parameters.Select(type => BindSignatureScope(type, "Kolt.Stdlib")).ToArray(),
+            ReturnType = BindSignatureScope(slot.Return, "Kolt.Stdlib") };
         call.RuntimeStaticSlot = null;
     }
 

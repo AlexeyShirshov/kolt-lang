@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // The static factory's primary formals have the exact owner's physical order.
 // Facets follow in entry order; their bounds are expressed in that owner binder.

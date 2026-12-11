@@ -1,4 +1,4 @@
-package DotKt.Runtime.CompilerServices
+package Kolt.Runtime.CompilerServices
 
 // User declarations with the same names must not replace stdlib types.
 class KotlinClosureTarget(val label: String)

@@ -27,7 +27,7 @@ There are two different meanings that must not be collapsed:
 The shared core should be a standard Kotlin-style coroutine:
 
 ```text
-f$dotkt_suspend(args..., completion: Continuation<T>): Any?
+f$kolt_suspend(args..., completion: Continuation<T>): Any?
 ```
 
 It returns either:
@@ -49,7 +49,7 @@ emit two conceptual methods.
 ### Kotlin/coroutine body
 
 ```text
-f$dotkt_suspend(x: Int, completion: Continuation<String>): Any?
+f$kolt_suspend(x: Int, completion: Continuation<String>): Any?
 ```
 
 This is the real coroutine body. Kotlin-to-Kotlin suspend calls target this shape directly. They should not allocate a
@@ -63,7 +63,7 @@ F(x: Int): Task<String>
 
 This is the public CLR ABI promised by `coroutine-abi.md`: C# and F# callers see a normal hot `Task`.
 
-The bridge is equivalent to `future { f$dotkt_suspend(...) }`, but codegen should use a direct bridge instead of
+The bridge is equivalent to `future { f$kolt_suspend(...) }`, but codegen should use a direct bridge instead of
 allocating a suspend lambda:
 
 ```text
@@ -72,7 +72,7 @@ public Task<T> F(args...) {
   root = new RootContinuation<T>(tcs)
 
   try {
-    r = f$dotkt_suspend(args..., root)
+    r = f$kolt_suspend(args..., root)
     if (r !== COROUTINE_SUSPENDED) complete tcs with r
   } catch (e) {
     complete tcs with exception e
@@ -90,7 +90,7 @@ Later optimization can avoid `TaskCompletionSource<T>` on synchronous completion
 Within Kotlin-generated code, a suspend call should lower to:
 
 ```text
-callee$dotkt_suspend(args..., callerContinuation)
+callee$kolt_suspend(args..., callerContinuation)
 ```
 
 not:
@@ -153,7 +153,7 @@ dll2klib
   Projects a metadata-only @ClrAwaitBridge suspend declaration directly onto each conforming
   awaitable in its reference KLIB.
 
-kotc
+koltc
   Resolves that ordinary KLIB declaration and preserves the await marker as a BIR fact.
 
 bir2cir
@@ -196,7 +196,7 @@ The real Kotlin stdlib implements this through `SequenceBuilderIterator`, which 
 and the completion `Continuation<Unit>`. `yield(value)` stores the value, saves the current continuation, and returns
 `COROUTINE_SUSPENDED`.
 
-That means DotKt should not infer "this receiver scope means `IEnumerable<T>`" as a general rule. The better model is:
+That means Kolt should not infer "this receiver scope means `IEnumerable<T>`" as a general rule. The better model is:
 
 ```text
 shared coroutine core
@@ -241,7 +241,7 @@ Func<P..., Task<T>> wrapper =
     root = new RootContinuation<T>(tcs)
 
     try {
-      r = lambda$dotkt_suspend(args..., root)
+      r = lambda$kolt_suspend(args..., root)
       if (r !== COROUTINE_SUSPENDED) complete tcs with r
     } catch (e) {
       complete tcs with exception e
@@ -307,7 +307,7 @@ is not identity; it inserts a Task bridge in one direction and an await bridge i
 Target layering:
 
 ```text
-kotc:
+koltc:
   - produce BIR from Kotlin source
   - preserve suspend/restricted-suspend/call facts
   - do not emit CLR Task bridges
@@ -354,7 +354,7 @@ ilemit:
    Func<..., Task<T>> -> suspend lambda
    ```
 
-6. Move `sequenceNew`-like frontend lowering out of kotc. Either:
+6. Move `sequenceNew`-like frontend lowering out of koltc. Either:
    - compile the real stdlib `SequenceBuilderIterator` against the shared coroutine core, or
    - temporarily lower known `kotlin.sequences.sequence` / `iterator` builders in bir2cir to an iterator sink.
 
@@ -381,10 +381,10 @@ GitHub Issues.
 
 ```text
 suspend fun f(x: Int): String        (in class C / top-level file class FKt)
-  ── cold entry:  public static/instance  object f$dotkt_suspend(int x, Continuation<object> dotkt$sm$completion)
+  ── cold entry:  public static/instance  object f$kolt_suspend(int x, Continuation<object> kolt$sm$completion)
   ── SM class:    internal sealed  class <owner>_f$sm : kotlin.coroutines.clr.internal.ContinuationImpl
-                    fields: int dotkt$sm$label; <spilled params/locals>; object result-plumbing via base
-                    method: object invokeSuspend(object dotkt$sm$result)   // state dispatch: label/brIf/goto
+                    fields: int kolt$sm$label; <spilled params/locals>; object result-plumbing via base
+                    method: object invokeSuspend(object kolt$sm$result)   // state dispatch: label/brIf/goto
   ── public bridge: Task<string> f(int x)                          // KotlinMemberMetadata records Suspend here
 ```
 
@@ -403,7 +403,7 @@ suspend fun f(x: Int): String        (in class C / top-level file class FKt)
 
 ### Cross-assembly cold-call ABI
 
-- The cold entry is a PUBLIC method named `<kotlinName>$dotkt_suspend`, emitted next to the bridge
+- The cold entry is a PUBLIC method named `<kotlinName>$kolt_suspend`, emitted next to the bridge
   (same owner type; file-class for top-level). The name convention IS the linkage — no extra
   attribute. A consumer resolves it from the callee assembly via the already-scanned
   `MemberBinding.Suspend` flag + the convention (bir2cir rewrites the call site).
@@ -427,7 +427,7 @@ they are not compiler-provided `kotlin.clr` declarations.
   regions are normalized into resumable flat routes before state-machine segmentation, for both
   named suspend functions and suspend lambdas. Coverage: `tests/coroutines/fixtures/SuspendTryLoweringTests.kt`
   and `tests/coroutines/fixtures/ProtectedSuspendLoopTransferTests.kt`.
-- `suspendCancellableCoroutine` is supplied by the separate `dotktx.coroutines` library, not by the
+- `suspendCancellableCoroutine` is supplied by the separate `koltx.coroutines` library, not by the
   compiler-provided stdlib. Plain `suspendCoroutine` works E2E, INCLUDING
   cross-module (F2, 2026-07-05): our compiler does not inline `@InlineOnly` cross-module, so an APP's
   `suspendCoroutine { … }` reaches bir2cir un-inlined (a plain `callStatic suspendCoroutine(<closure>)`,
@@ -447,7 +447,7 @@ they are not compiler-provided `kotlin.clr` declarations.
   captured SynchronizationContext or inline fallback applies. Coverage:
   `tests/coroutines/fixtures/CoroutineContextInterceptionTests.kt`.
 - `CancellationToken` is not an implicit suspend parameter. Job/structured-concurrency APIs are supplied
-  by the separate `dotktx.coroutines` CLR port. These library boundaries do not disable interception.
+  by the separate `koltx.coroutines` CLR port. These library boundaries do not disable interception.
 
 ### Supersession notes
 
@@ -459,25 +459,25 @@ they are not compiler-provided `kotlin.clr` declarations.
 
 - The standard library owns the Kotlin continuation protocol and its reusable cold-core bases.
 - `dll2klib` recognizes the CLR awaitable pattern and projects metadata-only `await` declarations into reference KLIBs.
-- `kotc` resolves those declarations normally and preserves only Kotlin suspend semantics plus the await marker in BIR.
+- `koltc` resolves those declarations normally and preserves only Kotlin suspend semantics plus the await marker in BIR.
 - `bir2cir` owns both physical directions at the CLR boundary: awaiter calls for `.await()` and the public
   `Task`/`Task<T>` bridge for exported suspend functions. It resolves the BCL Task family from compile-reference
   metadata and synthesizes a module-private root continuation backed by `TaskCompletionSource<T>`.
 - `ilemit` emits the resulting CIR without reconstructing coroutine or Task semantics.
 
 ### P2 → P3 handoff bugs (verified, must fix in P3)
-1. **kotc `override val context` getter not marked override.** The cold-core `ContinuationImpl.get_context`
+1. **koltc `override val context` getter not marked override.** The cold-core `ContinuationImpl.get_context`
    (and `RestrictedContinuationImpl`) emit as `virtual:true` NewSlot rather than filling
    `BaseContinuationImpl`'s abstract `get_context` slot → a concrete SM subclass would TypeLoad-fail. P2 worked
-   around it by re-overriding `get_context` in each synthesized SM; the ROOT cause is kotc not stamping the
-   `override` getter as an override. Fix in kotc (P3), then drop the SM-side workaround.
+   around it by re-overriding `get_context` in each synthesized SM; the ROOT cause is koltc not stamping the
+   `override` getter as an override. Fix in koltc (P3), then drop the SM-side workaround.
 2. **ilemit `coSuspendedSentinel` dead node** (`Emitter.Expressions.cs:72-73`) references a non-existent
    `IntrinsicsKt.COROUTINE_SUSPENDED` *field* — the real symbol is the property getter
    `get_COROUTINE_SUSPENDED()` (P2 references the getter directly, bypassing the node). Delete in P6.
 
 ## 13. Library builders and the compiler test harness
 
-`runBlocking`, `delay`, `launch`, and `async` belong to the separate `dotktx.coroutines` port of
+`runBlocking`, `delay`, `launch`, and `async` belong to the separate `koltx.coroutines` port of
 kotlinx.coroutines. They are ordinary library APIs over the continuation core, cancellation, and dispatchers;
 the compiler does not provide `kotlin.clr.blockOn` or `kotlin.clr.delay`.
 
@@ -503,7 +503,7 @@ rewrite). Kotlin/JVM parity is the opposite model: EVERY `suspend fun` (abstract
 UNCONDITIONALLY compiles to the continuation-passing form.
 
 **R1 replaces the eligibility FILTER with a CLASSIFIER.** Every suspend member declared in the compilation
-gets a cold-entry slot `<name>$dotkt_suspend(params…, Continuation<Any?>): Any?` + a lockstep Task bridge
+gets a cold-entry slot `<name>$kolt_suspend(params…, Continuation<Any?>): Any?` + a lockstep Task bridge
 UNCONDITIONALLY. The classifier assigns each admitted member one of three shapes:
 
 | Classification | Shape emitted |
@@ -545,20 +545,20 @@ An app build has no such residue, and a survivor there is refused in bir2cir.
 - **Suspend lambdas use the same classifier (#125).** A non-segmentable `newSuspendLambda` still becomes a valid
   `SuspendLambda` state machine with the normal capture/create protocol, but its `invokeSuspend` body throws the same
   explanatory `NotSupportedException` at invocation. It never embeds an unsegmented `suspendCall` in emitted IL.
-- **M3 (static/companion members) enter the classifier.** kotc promotes a `companion object` suspend fun to a
+- **M3 (static/companion members) enter the classifier.** koltc promotes a `companion object` suspend fun to a
   `static` method on the outer class; its cold entry/bridge stay static (no `$this`), the SM is top-level-shaped,
   and the bridge's cold call targets the enclosing class owner (not `owner:null` = the file class).
 
 **R1b — the cross-assembly `clr*` existence guard (#100).** A `clr*` suspend call is rewritten to the cold
-entry on the REFERENCED owner. bir2cir reads the ref.dll (`DotKt.Private.Stdlib.dll`), which carries the
+entry on the REFERENCED owner. bir2cir reads the ref.dll (`Kolt.Private.Stdlib.dll`), which carries the
 `Suspend` flag in `[KotlinMemberMetadata]` (`MemberBinding.Suspend`) on the Kotlin surface member. The R1b existence
 check consults that SUSPEND FLAG through the referenced owner's reflected hierarchy
-(`HasSuspendMemberInHierarchy`) rather than probing for a literal `$dotkt_suspend` method: the flag is the
+(`HasSuspendMemberInHierarchy`) rather than probing for a literal `$kolt_suspend` method: the flag is the
 declared Kotlin fact, while the cold entry's presence in a particular referenced artifact is a property of how
 that artifact was produced. Flag present ⇒ the cold ABI exists by R1's invariant ⇒ rewrite. Flag ABSENT ⇒ a hard,
 actionable bir2cir error (the referenced assembly predates the cold ABI or is a hand-written .NET assembly) —
 no dual-track fallback. The `await` marker and `suspendCoroutine*` intrinsics are intercepted upstream and
 never reach the guard. NB the flag check proves "a suspend member of an assembly", not "an assembly built
-post-cold-ABI"; a stale third-party DotKt dll (flag present, no cold entry) would pass the guard and fail
+post-cold-ABI"; a stale third-party Kolt dll (flag present, no cold entry) would pass the guard and fail
 downstream — safe for the stdlib (ref/rt ship in lockstep), a 0.9.8 assembly-level ABI-version attribute if
 third-party staleness ever matters.

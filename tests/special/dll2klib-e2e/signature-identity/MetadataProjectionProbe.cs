@@ -142,7 +142,7 @@ internal static class MetadataProjectionProbe
 
     private sealed class ProtocolFixture : IDisposable
     {
-        private readonly DirectoryInfo directory = Directory.CreateTempSubdirectory("dotkt-protocol-provider-");
+        private readonly DirectoryInfo directory = Directory.CreateTempSubdirectory("kolt-protocol-provider-");
         public string BindingPath => Path.Combine(directory.FullName, "Binding.dll");
         public string NamesakePath => Path.Combine(directory.FullName, "Namesake.dll");
 
@@ -286,7 +286,7 @@ internal static class MetadataProjectionProbe
         var firstMethod = MetadataTokens.MethodDefinitionHandle(1);
         var afterConstructor = MetadataTokens.MethodDefinitionHandle(2);
         md.AddTypeDefinition(0, default, S("<Module>"), default, firstField, firstMethod);
-        var attribute = md.AddTypeDefinition(TypeAttributes.Public, S("DotKt.Runtime.CompilerServices"),
+        var attribute = md.AddTypeDefinition(TypeAttributes.Public, S("Kolt.Runtime.CompilerServices"),
             S("KotlinTypeMetadataAttribute"), default, firstField, firstMethod);
         var semantic = md.AddTypeDefinition(TypeAttributes.Public, S("Fixture"), S("Owner`1"),
             default, firstField, afterConstructor);
@@ -301,21 +301,21 @@ internal static class MetadataProjectionProbe
             0x20, 2, 1, 0x0e, 0x0e);
         var nullableCtor = Ctor(md.AddTypeReference(runtime, S(nullableNamespace), S("NullableAttribute")),
             0x20, 1, 1, 0x05);
-        var foreignCtor = Ctor(md.AddTypeReference(runtime, S("DotKt.Runtime.CompilerServices"),
+        var foreignCtor = Ctor(md.AddTypeReference(runtime, S("Kolt.Runtime.CompilerServices"),
             S("KotlinTypeMetadataAttribute")), 0x20, 2, 1, 0x0e, 0x1d, 0x05);
         var carrierCtor = md.AddMethodDefinition(MethodAttributes.Public | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName,
             MethodImplAttributes.Runtime, S(".ctor"), B(0x20, 2, 1, 0x0e, 0x1d, 0x05), 0, MetadataTokens.ParameterHandle(1));
         if (compiler)
             md.AddCustomAttribute(assembly, metadataCtor, Blob(blob =>
             {
-                Text(blob, "DotKt.Compiler");
+                Text(blob, "Kolt.Compiler");
                 Text(blob, "metadata-v1");
             }));
         if (generated) md.AddCustomAttribute(attribute, generatedCtor, B(1, 0, 0, 0));
         md.AddCustomAttribute(semantic, nullableCtor, B(0));
         md.AddCustomAttribute(semantic, nullableCtor, B(1, 0, 2, 0, 0));
         md.AddCustomAttribute(physical, foreignCtor, B(0));
-        var carrier = tool.GetType("DotKt.Bir.BirCarrier", true)!;
+        var carrier = tool.GetType("Kolt.Bir.BirCarrier", true)!;
         var version = (string)carrier.GetField("MessagePackV1")!.GetRawConstantValue()!;
         var content = new ArrayBufferWriter<byte>();
         var writer = new MessagePack.MessagePackWriter(content);

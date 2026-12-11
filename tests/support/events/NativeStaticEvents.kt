@@ -1,4 +1,4 @@
-package dotkt.support.events
+package kolt.support.events
 
 import kotlin.clr.ClrEvent
 import kotlin.clr.ClrEventPolicy

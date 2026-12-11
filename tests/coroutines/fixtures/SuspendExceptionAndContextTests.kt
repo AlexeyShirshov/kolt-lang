@@ -2,7 +2,7 @@
 // and the current-continuation `coroutineContext` read. (The inline-splice-heavy suspendnestedcapture and the
 // inline-forEach suspendloop are each in their OWN file-class — SuspendContextNestedCaptureTests / SuspendContextSuspendLoopTests — because
 // bir2cir's inline-splice spilling mis-associates carrier locals when heavy inline cases share a file-class.) Driven by
-// the shared `dotkt.support.blockOn` harness; each former case's `main` + golden -> one @TestAttribute method (1:1).
+// the shared `kolt.support.blockOn` harness; each former case's `main` + golden -> one @TestAttribute method (1:1).
 //
 // Coverage preserved (old case -> method):
 //   il-suspendcatch   -> suspendcatch_hoistedSuspendingCatch   (#78 Defect B: two-level dispatch + multi-catch)
@@ -19,7 +19,7 @@ import System.Threading.ThreadStart
 import kotlin.coroutines.coroutineContext
 import kotlin.coroutines.suspendCoroutine
 import kotlin.coroutines.resume
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // ---- il-suspendcatch -----------------------------------------------------------------------------------------
 suspend fun suspendContextCatchMayFail(x: Int): Int {

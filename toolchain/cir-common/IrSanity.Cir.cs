@@ -1,6 +1,6 @@
-using DotKt.Cir;
+using Kolt.Cir;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 // Physical declarations and executable children are checked directly. Source-only
 // suspension/stamp fields cannot inhabit this graph; the source checker owns them.

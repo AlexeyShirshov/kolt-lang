@@ -3,7 +3,7 @@
 // callee's body is then free to read one of them N times, zero times, inside a loop or inside a closure without
 // changing any of that. This battery locks all of it (docs/bir-cir-spec.md §2.7, granularity trigger (d)).
 //
-// The engine under test: kotc emits a call-evaluation plan for a `callInline`, bir2cir's InlineSplice consumes the
+// The engine under test: koltc emits a call-evaluation plan for a `callInline`, bir2cir's InlineSplice consumes the
 // bindings instead of minting a temp per parameter, and CallEvalLowering decides the physical form once. The
 // regressions these pin, in the order the methods appear:
 //   * order — binding a parameter per SLOT ran a filled default before a supplied argument sitting to its right;

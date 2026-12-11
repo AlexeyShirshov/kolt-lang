@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class LocalFunctionLowering
 {
@@ -43,7 +43,7 @@ static partial class LocalFunctionLowering
             || !ReferenceEquals(file.Methods.Value[2], recursive) || !ReferenceEquals(borrowed.Params.Value[0], parameter)
             || !ReferenceEquals(caller.Body.Value[0], callerVariable) || caller.Body.Value.Length != 3
             || !projected.SequenceEqual(new[] { borrowed, recursive })
-            || borrowed.Name.Value != "dotkt$local0_borrowed" || recursive.Name.Value != "dotkt$local1_recursive"
+            || borrowed.Name.Value != "kolt$local0_borrowed" || recursive.Name.Value != "kolt$local1_recursive"
             || borrowed.SourceName.IsPresent || borrowed.DeclarationSourceName.Value != "borrowed"
             || parameter.Type.Value is not TypeNode.ByRef { Of: TypeNode.Fqn { Name: "kotlin.Int" } }
             || ((BirExpressionStatement)borrowed.Body.Value[0]).Expr.Value is not BirByRefStore

@@ -3,7 +3,7 @@ using System.IO;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 using MessagePack;
 
 internal static class MessagePackBoundaryTests

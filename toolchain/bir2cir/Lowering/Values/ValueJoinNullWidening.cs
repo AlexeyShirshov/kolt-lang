@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // A VALUE-POSITION JOIN THAT ONE BRANCH LEAVES NULL (#86 §3).
 //
@@ -16,7 +16,7 @@ using DotKt.Cir;
 // join widens to `Nullable<V>`. A REFERENCE join does not: a reference holds null already.
 //
 // THE FACT IS THE FRONTEND'S AND THE DECISION IS THIS LAYER'S, and the split is not cosmetic — it is what makes the
-// rule addressable at all. kotc stamps `joinNullBranch` on the declaration it MINTS for the join (the `try`'s temp,
+// rule addressable at all. koltc stamps `joinNullBranch` on the declaration it MINTS for the join (the `try`'s temp,
 // each `cond` of a `when` chain), which is a statement about that join and nothing else. An earlier version of this
 // pass instead recognized the join by its emitted SHAPE — a `var` next to a `try` inside a `valueBlock` — and that
 // shape is not unique to a join: an ordinary `var x: Int = 5` written before a `try` in an expression-position block
@@ -27,7 +27,7 @@ using DotKt.Cir;
 //
 // The value-ness question is this layer's for the same reason every other erasure decision is: it asks the
 // struct-ness ORACLE, so a `value class` or a BCL struct join is covered by the rule that covers `Int`, where the
-// former hardcoded primitive/unsigned list in kotc covered neither.
+// former hardcoded primitive/unsigned list in koltc covered neither.
 static class ValueJoinNullWidening
 {
     public static void Apply(BirGraphValue root, ValueTypeOracle isValue)

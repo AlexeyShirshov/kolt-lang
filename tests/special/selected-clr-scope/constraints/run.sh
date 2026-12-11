@@ -11,8 +11,8 @@ dotnet "$DLL2KLIB_DLL" --out "$output/klibs" \
     @<(printf '%s\n' "$public" "$shadow" "$STDLIB_REF_DLL" "$STDLIB_RT_DLL" "${FRAMEWORK_COMPILE_REF_PATHS[@]}")
 classpath="$FE_KLIB"
 for klib in "$output/klibs/"*.klib; do classpath+=":$klib"; done
-DOTKT_DECLARATION_MODULE=SelectedConstraints "$KOTC" -no-stdlib -module-name SelectedConstraints \
-    -classpath "$classpath" -d "$output/bir" -P plugin:dotkt:bir-format=json "$fixture/Accepted.kt" "$fixture/Rejected.kt"
+KOLT_DECLARATION_MODULE=SelectedConstraints "$KOTC" -no-stdlib -module-name SelectedConstraints \
+    -classpath "$classpath" -d "$output/bir" -P plugin:kolt:bir-format=json "$fixture/Accepted.kt" "$fixture/Rejected.kt"
 base=$(refset_join "$STDLIB_REF_DLL" "$STDLIB_RT_DLL" "$FRAMEWORK_COMPILE_REFS")
 for order in public-first shadow-first; do
     if [[ "$order" == public-first ]]; then refs=$(refset_join "$base" "$public" "$shadow")

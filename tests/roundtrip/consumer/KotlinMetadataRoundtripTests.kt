@@ -1,5 +1,5 @@
 // Round-trip consumer battery — consumes the producer's public API through the RE-IMPORTED dll (dll2klib
-// restored the Kotlin nature from DotKt.Metadata) and asserts each Kotlin-only shape survived the emit ->
+// restored the Kotlin nature from Kolt.Metadata) and asserts each Kotlin-only shape survived the emit ->
 // re-import round-trip. NONE of the producer's source is in this compilation — every `roundtrip.*` symbol
 // resolves from the built RoundtripProducer.dll (the DLL-not-source invariant, design §3).
 //
@@ -58,7 +58,7 @@ import roundtrip.nrt.takeNonNull
 import roundtrip.nrt.retNullable
 import roundtrip.nrt.takeNullable
 import roundtrip.nrt.retNullableInt
-import roundtrip.nrt.dotKtParamsChoice
+import roundtrip.nrt.koltParamsChoice
 import roundtrip.nrt.UnitAheadHolder
 import roundtrip.nrt.NullableCtorHolder
 import roundtrip.nrt.NullableValueCtor
@@ -168,7 +168,7 @@ import roundtrip.genclash.b.Cell as CellB
 import roundtrip.genclash.a.cellA
 import roundtrip.genclash.b.cellB
 // Context parameters (kotlin 2.4 needs no opt-in for them): the producer's `roundtrip.ctxparams` declarations are
-// consumed here THROUGH THE DLL, so this is the metadata half of the rule — kotc marks each context slot in the
+// consumed here THROUGH THE DLL, so this is the metadata half of the rule — koltc marks each context slot in the
 // emitted parameter list, bir2cir turns the mark into a `[KotlinContextParameter]` marker, and dll2klib restores
 // the parameter AS a context parameter. Without the round-trip the same physical method surfaces as a plain leading
 // value parameter, and `with(Scale(10)) { scaled(5) }` stops resolving at the module boundary (`scaled(scale, 5)`
@@ -486,10 +486,10 @@ class KotlinApiShapeRoundtripTests {
         ClassicAssert.AreEqual(5, takeNullable("hello"))           // 5   nullable param with a non-null arg
         ClassicAssert.AreEqual(-1, retNullableInt(false) ?: -1)    // -1  value Nullable<int> — the null (HasValue=false) branch
         ClassicAssert.AreEqual(1, retNullableInt(true) ?: -1)      // 1   value Nullable<int> — the value branch
-        ClassicAssert.AreEqual("params:0", dotKtParamsChoice("x")) // DotKt-origin family keeps Kotlin's vararg choice
+        ClassicAssert.AreEqual("params:0", koltParamsChoice("x")) // Kolt-origin family keeps Kotlin's vararg choice
         val maybe: String? = "n"
-        ClassicAssert.AreEqual("fixed:n", dotKtParamsChoice(maybe))
-        ClassicAssert.AreEqual("params:1", dotKtParamsChoice("x", 1))
+        ClassicAssert.AreEqual("fixed:n", koltParamsChoice(maybe))
+        ClassicAssert.AreEqual("params:1", koltParamsChoice("x", 1))
         // A `Unit` node AHEAD of the nullable one in the SAME slot: `Unit` holds no byte in the flattened array, so
         // writing one for it would shift the `String?` onto Unit's and re-import the pair as `Pair<Unit!, String>` —
         // and then the `null` here would not compile.
@@ -533,7 +533,7 @@ class KotlinApiShapeRoundtripTests {
         ClassicAssert.AreEqual(5, (Money(2) combine Money(3)).cents) // 5   infix restored
     }
 
-    // roundtrip-generic-operator (#133): a Kotlin operator get/set on a generic DotKt type resolves cross-module.
+    // roundtrip-generic-operator (#133): a Kotlin operator get/set on a generic Kolt type resolves cross-module.
     @TestAttribute
     fun genericOperatorGetSet() {
         val r = Arr(arrayOf("a", "b"))

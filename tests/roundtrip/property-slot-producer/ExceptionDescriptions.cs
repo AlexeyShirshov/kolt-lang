@@ -2,7 +2,7 @@ using System;
 using System.Reflection;
 using System.Reflection.Emit;
 
-namespace DotKt.Tests.Suppression;
+namespace Kolt.Tests.Suppression;
 
 public class NativeCustomDescription : Exception
 {

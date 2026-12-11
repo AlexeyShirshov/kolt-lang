@@ -1,10 +1,10 @@
 using System;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
-// A dll2klib-synthesized CLR [Flags] member is a metadata-only Kotlin declaration. kotc carries the exact selected
+// A dll2klib-synthesized CLR [Flags] member is a metadata-only Kotlin declaration. koltc carries the exact selected
 // declaration's ClrFlagsOperation role; this pass consumes that source meaning and resolves the target enum's concrete
 // CLR width. No fabricated MethodDef call survives. enumBits states that an explicitly converted integral expression
 // inhabits the named enum slot, leaving ilemit only the one-to-one conv/bit/comparison emission.

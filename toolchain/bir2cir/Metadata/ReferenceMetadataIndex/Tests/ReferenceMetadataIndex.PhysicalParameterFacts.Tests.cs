@@ -1,7 +1,7 @@
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed partial class ReferenceMetadataIndex
 {
@@ -34,7 +34,7 @@ sealed partial class ReferenceMetadataIndex
         var frame = new NullableRepresentationFrame(1, new[] { 0 });
         var sourceRows = new[] { new BirTypeParameter { Name = "Source", Variance = "out" },
             new BirTypeParameter { Name = "Nullable" } };
-        index._dotKtOwners.Add(logicalOwner);
+        index._koltOwners.Add(logicalOwner);
         index._physicalTypeBySemanticName[logicalOwner] = "System.Collections.Generic.Dictionary`2";
         index._ownerArity[logicalOwner] = frame.PhysicalArity;
         index._ownerTypeParamDeclarations[logicalOwner] = Array.AsReadOnly(sourceRows);
@@ -52,7 +52,7 @@ sealed partial class ReferenceMetadataIndex
         var repeated = index.PhysicalOwnerTypeParametersInPhysicalFrame(logicalOwner);
         Require(repeated[0].Name.Value == reflectedOwner[0].Name && !ReferenceEquals(repeated[0], physical[0])
             && source[0].Name.Value == "Source", "physical owner queries share mutable records or source facts");
-        index._dotKtOwners.Add("System.Collections.Generic.List");
+        index._koltOwners.Add("System.Collections.Generic.List");
         Require(index.PhysicalOwnerTypeParametersInPhysicalFrame("System.Collections.Generic.List`1") == null,
             "an unadmitted Kotlin implementation acquired reflected proof rows");
         index.SetLocalEmittedTypes(new HashSet<string> { logicalOwner });

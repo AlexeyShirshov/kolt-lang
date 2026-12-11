@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Bind source-native member identities to their CLR representation on owning
 // records. The owning adapter and scalar selection policy live in partials;
@@ -20,9 +20,9 @@ static partial class NetInteropBinding
     {
         if (ownerType is not TypeNode.Fqn { Args: null } owner ||
             netType == null || !netType.IsGenericTypeDefinition)
-            return DotKt.Bir.Lowering.BirGraphValue.CopyType(ownerType);
+            return Kolt.Bir.Lowering.BirGraphValue.CopyType(ownerType);
         var arity = netType.GetGenericArguments().Length;
-        if (arity == 0) return DotKt.Bir.Lowering.BirGraphValue.CopyType(ownerType);
+        if (arity == 0) return Kolt.Bir.Lowering.BirGraphValue.CopyType(ownerType);
         return owner with { Args = Enumerable.Repeat<TypeNode>(new TypeNode.Fqn("kotlin.Any"), arity).ToArray() };
     }
 
@@ -67,7 +67,7 @@ static partial class NetInteropBinding
     // semantics rather than the plain property-accessor path. IsEnum is available on a MetadataLoadContext type.
     static bool IsNetEnum(Type type) { try { return type.IsEnum; } catch { return false; } }
 
-    // The .NET DEFAULT INDEXED PROPERTY's `get_`/`set_` accessor slot name (A2 step 4). kotc's old hardcode was always
+    // The .NET DEFAULT INDEXED PROPERTY's `get_`/`set_` accessor slot name (A2 step 4). koltc's old hardcode was always
     // `get_Item`/`set_Item`; reflecting the type's `DefaultMemberAttribute` (which `[IndexerName("X")]` sets) honors a
     // custom-named indexer (e.g. `get_Chars`). A declared (possibly inherited) default restricts this lookup to
     // that property's overloads, just as it restricts DLL -> KLIB operator projection.
@@ -101,7 +101,7 @@ static partial class NetInteropBinding
     }
 
     // True iff the .NET type (or a base/interface) declares a NON-indexed property OR a field of this name — the two
-    // members kotc's clrPropGet/clrPropSet covers (a property accessor, or a static/instance field read as ldsfld/ldfld).
+    // members koltc's clrPropGet/clrPropSet covers (a property accessor, or a static/instance field read as ldsfld/ldfld).
     // An INDEXER (an indexed property, e.g. "Item") is excluded (it stays a plain get_Item/set_Item method call).
     internal static bool MemberIsPropertyOrField(Type type, string name)
     {

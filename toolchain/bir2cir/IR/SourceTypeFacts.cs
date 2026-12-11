@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // Declaration-owned source types, before physical representation changes them.
 // Text is emitted only at the frozen metadata leaf's codec boundary.

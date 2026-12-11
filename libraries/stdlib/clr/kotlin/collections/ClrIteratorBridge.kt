@@ -6,7 +6,7 @@
 // iterated via this adapter yields its elements). The REVERSE direction — a Kotlin Iterable implementor owing the CLR a
 // GetEnumerator — cannot be written in Kotlin at all (IEnumerator<T> and the non-generic IEnumerator declare two
 // `Current` slots differing only in return type), so bir2cir authors it as CIR: the compiler-owned
-// `dotkt$EnumeratorOverKotlinIterator<T>` adapter plus both GetEnumerator halves on each implementer.
+// `kolt$EnumeratorOverKotlinIterator<T>` adapter plus both GetEnumerator halves on each implementer.
 
 package kotlin.collections
 

@@ -5,7 +5,7 @@ using System.IO;
 using System.Reflection.Metadata;
 using MessagePack;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 internal enum DeclarationSlotRole { Ordinary = 0, ExtensionReceiver = 1, ContextParameter = 2 }
 internal enum SlotMetadataTarget { Parameter, Return, Field, Property }
@@ -51,7 +51,7 @@ internal sealed record SlotMetadata(
 
 internal static class SlotMetadataCodec
 {
-    internal const string AttributeName = "DotKt.Runtime.CompilerServices.KotlinSlotMetadataAttribute";
+    internal const string AttributeName = "Kolt.Runtime.CompilerServices.KotlinSlotMetadataAttribute";
     internal const int CodecArgument = 0;
     private const int Role = 0, Nodes = 1, Exact = 2, SuspendFunction = 3, Erased = 4,
         ContextCount = 5, Bottom = 6, ReceiverFunction = 7;

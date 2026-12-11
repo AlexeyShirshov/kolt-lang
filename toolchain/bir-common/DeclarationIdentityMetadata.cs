@@ -6,7 +6,7 @@ using System.IO;
 using System.Linq;
 using MessagePack;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 internal sealed record DeclarationIdentityMetadata(
     string Id,
@@ -24,9 +24,9 @@ internal sealed record DeclarationIdentitySignature(TypeNode[] Parameters, TypeN
 
 internal static class DeclarationIdentityCodec
 {
-    internal const string AttributeName = "DotKt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute";
+    internal const string AttributeName = "Kolt.Runtime.CompilerServices.KotlinDeclarationIdentityAttribute";
     internal const int CodecArgument = 0;
-    private const string HashPrefix = "dotkt-declaration-v1:";
+    private const string HashPrefix = "kolt-declaration-v1:";
 
     internal static byte[] Encode(DeclarationIdentityMetadata value) => BirCarrier.EncodeMetadata(value, Write);
 

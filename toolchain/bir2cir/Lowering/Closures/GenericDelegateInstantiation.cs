@@ -1,14 +1,14 @@
 using System.Collections.Immutable;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // bir2cir — GenericDelegateInstantiation (#191): a delegated property backed by a GENERIC user delegate
 // (`var x by D<T>(…)`, whose `operator fun getValue(…): T` / `setValue(…, nv: T)` are generic over T)
 // miscompiles — BadImageFormatException at load / ilverify `found 'string' expected '!0'`.
 //
-// kotc emits the delegate's `getValue`/`setValue` dispatch with the delegate class's BARE FQN identity as the
-// `ownerType` (`"D"`, no type args — the kotc-purity contract: it names the type, bir2cir derives the CLR
+// koltc emits the delegate's `getValue`/`setValue` dispatch with the delegate class's BARE FQN identity as the
+// `ownerType` (`"D"`, no type args — the koltc-purity contract: it names the type, bir2cir derives the CLR
 // resolution) while the backing `$delegate` field/local carries the CONCRETE instantiation `D<String>`. With a
 // bare open owner ilemit builds the method reference against the OPEN generic `D`1` (getValue returns `!0`,
 // setValue takes `!0`), but the receiver on the stack is the constructed `D`1<string>` — ECMA-335 §II.9.8: the
@@ -105,7 +105,7 @@ static partial class GenericDelegateInstantiation
         if (!call.Method.HasValue || !Accessors.Contains(call.Method.Value) || !call.Recv.HasValue) return;
         var recv = call.Recv.Value;
         // (a) The `$delegate` field itself, when the ENCLOSING class is generic (`class C<T> { var x by D(…) }`
-        //     accessed as `c.x` from outside): kotc emits the field read with a BARE owner (`C`, no args) while the
+        //     accessed as `c.x` from outside): koltc emits the field read with a BARE owner (`C`, no args) while the
         //     receiver is the constructed `C<String>`. A bare field owner loads the OPEN field type (`D<!0>`),
         //     mismatching the constructed-`D<String>` getValue call below. Instantiate the field owner from its own
         //     receiver so the load yields `D<String>`.

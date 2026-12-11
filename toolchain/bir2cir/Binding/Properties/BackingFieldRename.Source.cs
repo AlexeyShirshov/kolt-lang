@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class BackingFieldRename
 {
@@ -52,7 +52,7 @@ static partial class BackingFieldRename
                     .Select(field => field.Name.OrDefault()).ToHashSet(StringComparer.Ordinal);
                 if (occupied.Contains(singleton.Name.Value))
                 {
-                    const string stem = "dotkt$object";
+                    const string stem = "kolt$object";
                     var label = stem;
                     for (var ordinal = 1; occupied.Contains(label); ordinal++) label = $"{stem}${ordinal}";
                     singleton.Name = label;

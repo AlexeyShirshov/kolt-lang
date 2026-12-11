@@ -253,9 +253,9 @@ private class LinkedHashSetKey(val value: Any?) {
 // GetEnumerator bridge wraps iterator() — the SAME machinery AbstractMutableSet/ClrMatchGroupCollection rely on.
 @SinceKotlin("1.1")
 public actual class LinkedHashSet<E> : MutableSet<E> {
-    override fun equals(other: Any?): Boolean = DotKt.Runtime.CompilerServices.structuralEquals(this, other, 1)
-    override fun hashCode(): Int = DotKt.Runtime.CompilerServices.structuralHash(this, 1)
-    override fun toString(): String = DotKt.Runtime.CompilerServices.defaultKotlinCollectionDescription(this)
+    override fun equals(other: Any?): Boolean = Kolt.Runtime.CompilerServices.structuralEquals(this, other, 1)
+    override fun hashCode(): Int = Kolt.Runtime.CompilerServices.structuralHash(this, 1)
+    override fun toString(): String = Kolt.Runtime.CompilerServices.defaultKotlinCollectionDescription(this)
 
     // Values retain the original elements in insertion order; these private keys use
     // the same Kotlin equality/hash semantics as set operations.

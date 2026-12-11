@@ -1,13 +1,13 @@
 using System;
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
-// REFERENCE-build body squashing. The pure-Kotlin reference stdlib (DotKt.Private.Stdlib.dll) is a METADATA-ONLY
+// REFERENCE-build body squashing. The pure-Kotlin reference stdlib (Kolt.Private.Stdlib.dll) is a METADATA-ONLY
 // surface: every declaration keeps its full signature/type/supertype/generic/attribute metadata, but its BODY is
 // replaced with a single `throw NotImplementedException()` statement. The ref dll is never executed (it is loaded
 // compile-time only and substituted away at app-emit), so a thrown stub is the correct, minimal body.
 //
-// WHY this is a prerequisite for kotc emitting bare `kotlin.Int`: in the reference build bir2cir keeps `kotlin.*`
+// WHY this is a prerequisite for koltc emitting bare `kotlin.Int`: in the reference build bir2cir keeps `kotlin.*`
 // primitive tokens VERBATIM (they are not lowered to the CLR primitive). If a real method body were emitted, IL
 // operating on such a bare-value `kotlin.Int` (arithmetic / box / conv) would have no valid CLR primitive to act
 // on. Squashing every body to a throw guarantees no such IL is ever produced — the signature carries `kotlin.Int`

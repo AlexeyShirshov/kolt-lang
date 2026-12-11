@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class TypedPhysicalValueCoercion
 {
@@ -45,7 +45,7 @@ static partial class TypedPhysicalValueCoercion
             || witness != enumerable
             || !ReferenceEquals(input.E.Value, source))
             throw new InvalidOperationException("Selected copy did not MOVE the source into the exact physical element witness");
-        if (document.Types.OrEmpty().Length != 0 || prepared.MemberRef.Value.Assembly.Value != "DotKt.Stdlib")
+        if (document.Types.OrEmpty().Length != 0 || prepared.MemberRef.Value.Assembly.Value != "Kolt.Stdlib")
             throw new InvalidOperationException("Collection copy bypassed the shared runtime cursor selection or fabricated a local source facade");
         _ = new TypedCirProjection(new HashSet<string>(),
             new BirTypeLowering.PhysicalTypeContext(null)).ProjectCirFileDeclaration(document);

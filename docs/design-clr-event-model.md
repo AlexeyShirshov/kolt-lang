@@ -3,7 +3,7 @@
 Status: implemented event declaration/raise/delegation model (#187, #113, #186), extended by #216
 with retained consumer handles and #188 with explicit custom storage/dispatch policies.
 
-DotKt supports consuming, implementing, raising, and class-delegating CLR events. The declaration path provides
+Kolt supports consuming, implementing, raising, and class-delegating CLR events. The declaration path provides
 the accessor slots required by CLR interfaces; the value path lets ordinary Kotlin code retain a subscription
 source without depending on a compiler-recognized adapter name. For example, the MVVM declaration/raise path is:
 
@@ -22,7 +22,7 @@ fun <T> ViewModelBase.viewModelProperty(initial: T) = ViewModelProperty(this, in
 class PersonViewModel : ViewModelBase() { val name by viewModelProperty("John Doe") }
 ```
 
-Related reading: `docs/dotkt-semantics.md` §8d (the consume side + the raise deviation this note
+Related reading: `docs/kolt-semantics.md` §8d (the consume side + the raise deviation this note
 adds), the layer table in `docs/architecture.md` §0, and the existing consume pass
 `toolchain/bir2cir/Binding/Interop/ClrEventSubscriptionBinding.Materialization.cs`.
 
@@ -44,7 +44,7 @@ against the spec PDF):
   implements an interface declaring `event Action E` loads iff it supplies **virtual method
   implementations for the interface's `add_E`/`remove_E` slots** (name/signature match to a public
   virtual, or an explicit `MethodImpl`). The `.event` directive on the implementing type is
-  **optional** for loading; its absence is exactly why kotc's silent emit fails — the accessors are
+  **optional** for loading; its absence is exactly why koltc's silent emit fails — the accessors are
   missing, not the `.event` row. **We emit both** (accessors for correctness, `.event` for a clean
   reflectable type).
 - **`raise_`/`.fire` is never required by the runtime.** Event invocation is ordinary code invoking
@@ -108,7 +108,7 @@ The stdlib acquires no kotlinx.coroutines dependency and no special `asFlow` pat
 
 ## 3. Event declaration identity is not a handle-valued property
 
-dll2klib marks projected event properties with compiler-owned `ClrEventDeclaration`. kotc follows that role
+dll2klib marks projected event properties with compiler-owned `ClrEventDeclaration`. koltc follows that role
 through overrides and delegation, and recognizes a local `by clrEvent()` initializer as an event declaration.
 The return type alone is not a declaration role: `class Box<H>(var event: ClrEvent<H>)` must retain its ordinary
 field, getter and setter rather than synthesize another native event.
@@ -146,7 +146,7 @@ event nor its backing storage is widened. Public events retain their direct acce
 
 ### 4.1 CONSUME — retained handles
 
-kotc projects event declaration identity, the source expression and H, with no access-mode restriction on the
+koltc projects event declaration identity, the source expression and H, with no access-mode restriction on the
 read. Ordinary `subscribe` calls use normal Kotlin call emission, including ordinary declaration identity and
 generic signatures.
 
@@ -172,11 +172,11 @@ slot is the carrier's implementation of that selected accessor; it is not a call
 ### 4.2 IMPLEMENT — `override val E by clrEvent()` (field-like event)
 
 The member obligation (§3) plus the `clrEvent()` marker (§5) triggers synthesis of a field-like event.
-Layer split mirrors the consume path (kotc declares + wires overrides; bir2cir supplies the CLR
+Layer split mirrors the consume path (koltc declares + wires overrides; bir2cir supplies the CLR
 relation; ilemit emits pure CLR codegen):
 
-- **kotc** (`BirEmitter*`): on the implementing type, emit
-  1. a backing field member `clrEventBacking{name:"<E>", static:<Boolean>, handlerType:<Kotlin fn type>}` (kotc does not
+- **koltc** (`BirEmitter*`): on the implementing type, emit
+  1. a backing field member `clrEventBacking{name:"<E>", static:<Boolean>, handlerType:<Kotlin fn type>}` (koltc does not
      name `MulticastDelegate` — it carries the *handler Kotlin function type*; bir2cir resolves the
      concrete delegate). The backing also carries the source `modality`. A local class override
      references its backing recipe by the event declaration ID and constructed declaring supertype;
@@ -218,7 +218,7 @@ explicit static CIR directive: `ldsfld`/`ldsflda` and parameter offsets without 
 
 ### 4.3 RAISE — `vm.E.invoke(sender, args)`
 
-- **kotc**: `invoke` resolved on `kotlin.clr.ClrEvent<T>` (`operator fun invoke`) whose
+- **koltc**: `invoke` resolved on `kotlin.clr.ClrEvent<T>` (`operator fun invoke`) whose
   receiver is a `clrEventGet` → a dedicated dialect node `clrEventRaise{type,event,static,super,recv,args}`
   (parallel to `clrEventGet`; emitted in `BirEmitterCalls.kt`). This declaration-bound raise does not
   construct a consumer handle. Because raise is `operator fun invoke`, **`vm.E.invoke(s, a)` and `vm.E(s, a)` desugar
@@ -242,7 +242,7 @@ explicit static CIR directive: `ldsfld`/`ldsflda` and parameter offsets without 
 
 ### 4.4 DELEGATION — `class A : B by c` (#186)
 
-A third IMPLEMENT flavor: forwarding, not field-like. For a delegated CLR interface event, kotc
+A third IMPLEMENT flavor: forwarding, not field-like. For a delegated CLR interface event, koltc
 synthesizes `add_<E>`/`remove_<E>` declaration shells plus a `clrEventForwarders` fact containing the
 frontend-resolved delegated receiver expression and overridden event slot. bir2cir resolves that slot's
 concrete delegate type, writes forwarding `clrEventAdd`/`clrEventRemove` bodies against `$$delegate_0`
@@ -260,7 +260,7 @@ the **same concrete delegate instance** to `c`. The declaration and use may live
 ## 5. Decision 3 — the `clrEvent()` intrinsic contract
 
 `clrEvent()` is the author-written marker meaning "**synthesize the field-like event impl here**". It
-is declared by the CLR stdlib beside `byref`/`stackBuffer` and recognized by kotc as a top-level intrinsic:
+is declared by the CLR stdlib beside `byref`/`stackBuffer` and recognized by koltc as a top-level intrinsic:
 
 ```kotlin
 package kotlin.clr
@@ -270,15 +270,15 @@ fun clrEvent(): ClrEvent<Nothing>        // covariant handle; the returned value
 **Shape — a recognized property delegate, not a real one.** `override val E by clrEvent()` must
 typecheck under Kotlin's delegate convention, so `ClrEvent<T>` carries an
 `operator fun getValue(r: Any?, p: KProperty<*>): ClrEvent<T>` (§3). But no `getValue` is ever called:
-kotc **recognizes** that the property's delegate initializer is a call to `kotlin.clr.clrEvent` and,
+koltc **recognizes** that the property's delegate initializer is a call to `kotlin.clr.clrEvent` and,
 instead of emitting a delegated property + `getValue`, **synthesizes the event impl** of §4.2. This is
-a pure kotc intrinsic (like `byref`) — the `clrEvent()` call and the `ClrEvent<T>` delegate are
+a pure koltc intrinsic (like `byref`) — the `clrEvent()` call and the `ClrEvent<T>` delegate are
 consumed, never emitted. This declaration marker is separate from materializing an event read.
 
 **Detection — "direct implementation where the base does NOT already satisfy the slot".** Three cases,
 one rule:
 
-| Case | Base supplies `add_/remove_`? | Author writes `by clrEvent()`? | kotc action |
+| Case | Base supplies `add_/remove_`? | Author writes `by clrEvent()`? | koltc action |
 |------|-------------------------------|-------------------------------|-------------|
 | `class ViewModelBase : INotifyPropertyChanged` (override an interface slot) | no (interface only) | **yes** (obligation forces it, §3) | **SYNTHESIZE** field-like (§4.2), handler type from the interface slot |
 | `val clicked: ClrEvent<D> by clrEvent()` (declare a NEW event, no `override`) | n/a — brand-new member | **yes** | **SYNTHESIZE** field-like (§4.2), handler type `D` from the **explicit `ClrEvent<D>`** annotation |
@@ -288,15 +288,15 @@ one rule:
 **`val`-only — `var E by clrEvent()` is a hard error.** An event is a read-only handle (you
 subscribe/unsubscribe/raise, never reassign). `ClrEvent<T>` provides only `operator fun getValue`, no
 `setValue`, so `var E by clrEvent()` already fails Kotlin's delegate convention ("missing `setValue`");
-kotc additionally emits a **specific diagnostic** ("an event must be declared `val`, not `var`") when
+koltc additionally emits a **specific diagnostic** ("an event must be declared `val`, not `var`") when
 it recognizes `var … by clrEvent()`, so the message points at the real constraint instead of the
 generic delegate error.
 
-**New-event handler type is explicit.** For an override (`override val E by clrEvent()`), kotc reads
+**New-event handler type is explicit.** For an override (`override val E by clrEvent()`), koltc reads
 the handler function type off the overridden interface slot (frontend-resolved; bir2cir maps it to the
 concrete delegate). For a **new** declaration there is no slot to infer from, so the author annotates
 `ClrEvent<D>` explicitly (`val clicked: ClrEvent<Action> by clrEvent()`);
-kotc carries `D` as the handler Kotlin function type and bir2cir resolves/synthesizes the concrete
+koltc carries `D` as the handler Kotlin function type and bir2cir resolves/synthesizes the concrete
 delegate. A bare `val clicked by clrEvent()` with no inferable `T` is a diagnostic ("cannot infer the
 event handler type; annotate `ClrEvent<…>`").
 
@@ -338,7 +338,7 @@ restrict consuming static events imported from CLR libraries.
 Top-level native event declarations are likewise diagnosed rather than silently emitted as ordinary
 delegated properties. An ordinary `val handle by policy` remains supported at top level.
 
-kotc retains the real Kotlin delegate field and its original initializer, including source order and
+koltc retains the real Kotlin delegate field and its original initializer, including source order and
 single evaluation. `clrEventBacking.policyField` explicitly identifies that declaration. bir2cir
 resolves the native delegate and creates ordinary calls to the policy using the field's actual
 generic frame. It emits the same `.event` row and interface slots as a field-like event, but no
@@ -359,30 +359,30 @@ convention, a consequence of C# lowering a field-like event to a **private** bac
 plus a name-as-field shorthand scoped to the declaring class. **The CLR imposes no such restriction:**
 ECMA-335 has a first-class `Fire` MethodSemantics slot (§1, `0x0020`) for the raise accessor, and
 accessor *accessibility* is emitter-controlled — a public raise method is entirely spec-legal (VB.NET's
-`RaiseEvent` uses exactly such a Fire method). So DotKt exposing raise is **not a broken CLR rule**; it
+`RaiseEvent` uses exactly such a Fire method). So Kolt exposing raise is **not a broken CLR rule**; it
 is choosing an accessibility C# declines to expose. The user's MVVM pattern raises
 `vm.PropertyChanged.invoke(vm, args)` from **outside** — inside `ViewModelProperty.setValue`, a
-*different* type. DotKt **relaxes the C# convention** for event declarations. Concretely (§4.2/§4.3), the synthesized
+*different* type. Kolt **relaxes the C# convention** for event declarations. Concretely (§4.2/§4.3), the synthesized
 `raise_<E>` accessor retains the event's visibility (the `.event`'s `.fire`), and declaration-bound
 `vm.E.invoke(...)` lowers to it. A public event therefore exposes a public raiser; private, protected,
 and internal events keep their corresponding access restrictions. The operation is not available on an
 arbitrary saved handle. Thus a public `vm.PropertyChanged.invoke(...)` from another type is legal
 and simply calls `vm.raise_PropertyChanged(...)`.
 
-This passes all three conditions of the acceptance test (`docs/dotkt-semantics.md`): **consistent** (consumer handles
+This passes all three conditions of the acceptance test (`docs/kolt-semantics.md`): **consistent** (consumer handles
 subscribe; event declarations may raise), **documented** (§8d + this note), and
 **convincingly explainable** (it is exactly the general-purpose event pattern .NET libraries hand-roll
-with a `protected virtual void OnPropertyChanged(...)` raiser — DotKt makes the raiser a first-class
+with a `protected virtual void OnPropertyChanged(...)` raiser — Kolt makes the raiser a first-class
 part of the event handle rather than boilerplate the author must write, which is what enables the
 `ViewModelProperty` delegate pattern to raise a base class's event). Recorded as an interop-first
-deviation in `docs/dotkt-semantics.md` §8d. (A *consumed* foreign event has no synthesized `raise_` and
+deviation in `docs/kolt-semantics.md` §8d. (A *consumed* foreign event has no synthesized `raise_` and
 `invoke` on it stays an error — you still cannot raise someone else's event; the deviation is scoped to
 Kotlin-declared events.)
 
 > Interop note: the `raise_<E>` accessor is linked to the `.event` as its `.fire` (§1), so a **C#**
 > consumer sees it hidden behind the event abstraction (like `add_/remove_`, C# won't let you call
 > `raise_E` by name) — harmless, because raising *another* assembly's event is not a real cross-language
-> use case, and DotKt's own `handle.invoke(...)` lowers **directly** to the accessor regardless of C#'s
+> use case, and Kolt's own `handle.invoke(...)` lowers **directly** to the accessor regardless of C#'s
 > accessor-hiding. The public accessibility matters for the in-language raise-from-outside (the
 > `ViewModelProperty` delegate raising the ViewModel's event), which is the pattern this enables.
 
@@ -446,11 +446,11 @@ already passes via the consume path and stays a control.
 
 ## 8. Invariants this respects
 
-- **kotc reads no CLR metadata.** kotc carries the Kotlin handler type and the selected declaration.
+- **koltc reads no CLR metadata.** koltc carries the Kotlin handler type and the selected declaration.
   For projected CLR slots, the selected accessor keys come from the reference KLIB; bir2cir reads the
   referenced declaration to determine the concrete delegate and MethodImpls. The
   `.NET event` vocabulary (`clrEventGet`/`clrEventRaise`/`clrEvent()`) is reference-KLIB-projected CLR-only
-  vocab kotc lowers as dialect — the sanctioned exception (like `byref`/`ClrRef<T>`), not a metadata read.
+  vocab koltc lowers as dialect — the sanctioned exception (like `byref`/`ClrRef<T>`), not a metadata read.
 - **bir2cir owns the Kotlin↔CLR relation.** All delegate-type resolution, accessor-slot naming, CAS
   vs. forward body choice, and the raise binding live in bir2cir — the one layer that reads ref.dll.
 - **ilemit knows no Kotlin.** It emits the CAS loop / `.event` / `MethodImpl` from a resolved CIR

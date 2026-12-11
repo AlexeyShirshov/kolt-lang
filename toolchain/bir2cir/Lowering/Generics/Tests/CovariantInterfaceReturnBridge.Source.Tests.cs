@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CovariantInterfaceReturnBridge
 {
@@ -54,7 +54,7 @@ static partial class CovariantInterfaceReturnBridge
             && ReferenceEquals(owner.Methods.Value[0], implementation) && implementation.StructurallyEquals(originalSnapshot)
             && ReferenceEquals(implementation.Params.Value, originalParameterVector) && ReferenceEquals(implementation.TypeParams.Value, originalFrame),
             "narrow source declaration, frame or owning type inventory changed");
-        Require(generated.Name.Value == "dotkt$covar$map$0" && generated.Vis.Value == "private" && generated.Virtual.Value
+        Require(generated.Name.Value == "kolt$covar$map$0" && generated.Vis.Value == "private" && generated.Virtual.Value
             && generated.Generated.Value && !generated.Static.Value && !generated.Override.Value && !generated.Abstract.Value
             && !generated.ObjectOverride.Value && generated.PhysicalSlotBridge.Value && !generated.ClrInterfaceSlotBridge.IsPresent
             && generated.Params.Value.Single().Type.Value == methodVariable && generated.Ret.Value == Box(broad)

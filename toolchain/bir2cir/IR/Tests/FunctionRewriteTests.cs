@@ -1,5 +1,5 @@
 using System;
-using DotKt.Bir;
+using Kolt.Bir;
 
 static class FunctionRewriteTests
 {

@@ -2,14 +2,14 @@
 
 package kotlin.collections
 
-import DotKt.Runtime.CompilerServices.StarProjectionType
-import DotKt.Runtime.CompilerServices.StarProjectionMethod
-import DotKt.Runtime.CompilerServices.StarProjectionInvocationException
-import DotKt.Runtime.CompilerServices.starProjectionRuntimeType
-import DotKt.Runtime.CompilerServices.starProjectionTypeAcceptsNull
-import DotKt.Runtime.CompilerServices.erasedProjectedMethod
-import DotKt.Runtime.CompilerServices.projectedFamilyEnumerator
-import DotKt.Runtime.CompilerServices.projectedParentCollectionCount
+import Kolt.Runtime.CompilerServices.StarProjectionType
+import Kolt.Runtime.CompilerServices.StarProjectionMethod
+import Kolt.Runtime.CompilerServices.StarProjectionInvocationException
+import Kolt.Runtime.CompilerServices.starProjectionRuntimeType
+import Kolt.Runtime.CompilerServices.starProjectionTypeAcceptsNull
+import Kolt.Runtime.CompilerServices.erasedProjectedMethod
+import Kolt.Runtime.CompilerServices.projectedFamilyEnumerator
+import Kolt.Runtime.CompilerServices.projectedParentCollectionCount
 
 @kotlin.clr.ClrTypeAlias("System.IDisposable")
 private interface ClrMapDisposable {

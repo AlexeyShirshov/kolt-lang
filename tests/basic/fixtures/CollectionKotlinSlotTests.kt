@@ -8,7 +8,7 @@
 // silently bypassed a Kotlin implementer's override. The contract now is:
 //
 //   * every call goes to a `kotlin.collections.ClrCollectionDefaults` dispatcher;
-//   * a Kotlin implementer carries `DotKt.Runtime.CompilerServices.KotlinMutableIteratorSlots` /
+//   * a Kotlin implementer carries `Kolt.Runtime.CompilerServices.KotlinMutableIteratorSlots` /
 //     `KotlinMutableCollectionSlots` / `KotlinMutableListSlots` with an exact MethodImpl per member, so its OVERRIDE
 //     is reached by virtual dispatch;
 //   * a BCL-backed receiver runs the default, written only over slots that physically exist.
@@ -412,7 +412,7 @@ class CollectionKotlinSlotTests {
     // ---- self-aliasing: the receiver IS the argument -------------------------------------------------------------
     // Kotlin's KDoc does not name these forms, so the compiler fixes them: each default snapshots before mutating,
     // which gives the same answers as the reference implementation on the JVM rather than throwing out of an
-    // invalidated BCL enumerator. Recorded in docs/dotkt-semantics.md.
+    // invalidated BCL enumerator. Recorded in docs/kolt-semantics.md.
 
     @TestAttribute
     fun selfAliasingIsDefined() {

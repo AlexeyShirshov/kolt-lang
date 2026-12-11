@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Preserved Kotlin call descriptors for ONE module, captured before erasure.
 // This owner can write only its snapshot token on calls; it does not select
@@ -14,8 +14,8 @@ sealed partial class ReferencedCallSignatures : IDisposable
     internal void Capture(BirGraphValue node)
     {
         if (node is IBirExecutablePayload) return;
-        if (node is BirCallStatic { Sig.HasValue: true } call && !call.DotktKotlinSigId.HasValue)
-            call.DotktKotlinSigId = Remember(call.Sig.Value);
+        if (node is BirCallStatic { Sig.HasValue: true } call && !call.KoltKotlinSigId.HasValue)
+            call.KoltKotlinSigId = Remember(call.Sig.Value);
         node.VisitChildren(Capture);
     }
 
@@ -26,20 +26,20 @@ sealed partial class ReferencedCallSignatures : IDisposable
         return id;
     }
 
-    internal TypeNode[] Read(BirCallStatic call) => call.DotktKotlinSigId.HasValue
-        ? snapshots.GetValueOrDefault(call.DotktKotlinSigId.Value) : null;
+    internal TypeNode[] Read(BirCallStatic call) => call.KoltKotlinSigId.HasValue
+        ? snapshots.GetValueOrDefault(call.KoltKotlinSigId.Value) : null;
 
     // Cold lowering gets this capability, not access to the table or resolver.
     internal void ProjectColdCall(BirCallStatic source, BirCallStatic target, TypeNode completion)
     {
-        if (source.DotktKotlinSigId.HasValue && snapshots.TryGetValue(source.DotktKotlinSigId.Value, out var signature))
-            target.DotktKotlinSigId = Remember(signature.Append(completion));
+        if (source.KoltKotlinSigId.HasValue && snapshots.TryGetValue(source.KoltKotlinSigId.Value, out var signature))
+            target.KoltKotlinSigId = Remember(signature.Append(completion));
     }
 
     internal void ReleaseMarkers(BirGraphValue node)
     {
         if (node is IBirExecutablePayload) return;
-        if (node is BirCallStatic call) call.DotktKotlinSigId = default;
+        if (node is BirCallStatic call) call.KoltKotlinSigId = default;
         node.VisitChildren(ReleaseMarkers);
     }
 

@@ -2,7 +2,7 @@ using System;
 using NUnit.Framework;
 using roundtrip.castcontract;
 
-namespace DotKt.Tests.Bidirectional;
+namespace Kolt.Tests.Bidirectional;
 
 public class ClassCastExceptionContractTests
 {

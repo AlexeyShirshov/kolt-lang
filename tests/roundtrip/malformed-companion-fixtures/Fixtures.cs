@@ -2,9 +2,9 @@ using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-[assembly: AssemblyMetadata("DotKt.Compiler", "metadata-v1")]
+[assembly: AssemblyMetadata("Kolt.Compiler", "metadata-v1")]
 
-namespace DotKt.Runtime.CompilerServices
+namespace Kolt.Runtime.CompilerServices
 {
     [CompilerGenerated]
     public sealed class KotlinTypeMetadataAttribute(string codec, byte[] content) : Attribute
@@ -51,14 +51,14 @@ namespace DotKt.Runtime.CompilerServices
 namespace Fixture
 {
 #if COMPANION_EXTENSION_WRONG_TARGET
-    [DotKt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
+    [Kolt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
             128
         })]
     public sealed class WrongCompanionExtensionTarget;
 #elif COMPANION_EXTENSION_PROPERTY_TARGET
     public sealed class WrongCompanionExtensionPropertyTarget
     {
-        [DotKt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
+        [Kolt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
             128
         })]
         public static int Value => 1;
@@ -66,10 +66,10 @@ namespace Fixture
 #elif SPECIAL_NAME_COMPANION_EXTENSION || NAMED_ARGUMENT_COMPANION_EXTENSION
     public sealed class Owner;
 
-    [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
+    [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
     public sealed class FileFacade
     {
-        [DotKt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
+        [Kolt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
 #if SPECIAL_NAME_COMPANION_EXTENSION
             129,8,131,168,114,101,99,101,105,118,101,114,130,161,116,163,102,113,110,164,110,97,
             109,101,173,70,105,120,116,117,114,101,46,79,119,110,101,114,164,110,97,109,
@@ -93,7 +93,7 @@ namespace Fixture
 #elif NON_FILE_COMPANION_EXTENSION_METHOD
     public sealed class Owner
     {
-        [DotKt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
+        [Kolt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
             129,8,131,168,114,101,99,101,105,118,101,114,130,161,116,163,102,113,110,164,110,97,
             109,101,173,70,105,120,116,117,114,101,46,79,119,110,101,114,164,110,97,109,
             101,163,98,97,100,164,107,105,110,100,168,102,117,110,99,116,105,111,110
@@ -103,10 +103,10 @@ namespace Fixture
 #elif CONSTRUCTOR_COMPANION_EXTENSION || STATIC_CONSTRUCTOR_COMPANION_EXTENSION
     public sealed class Owner;
 
-    [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
+    [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
     public sealed class FileFacade
     {
-        [DotKt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
+        [Kolt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
             129,8,131,168,114,101,99,101,105,118,101,114,130,161,116,163,102,113,110,164,110,97,
             109,101,173,70,105,120,116,117,114,101,46,79,119,110,101,114,164,110,97,109,
             101,163,98,97,100,164,107,105,110,100,168,102,117,110,99,116,105,111,110
@@ -120,10 +120,10 @@ namespace Fixture
 #elif PARAMETERIZED_COMPANION_EXTENSION
     public sealed class Owner;
 
-    [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
+    [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
     public sealed class FileFacade
     {
-        [DotKt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
+        [Kolt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
             129,8,131,168,114,101,99,101,105,118,101,114,131,161,116,163,102,113,110,164,110,97,
             109,101,173,70,105,120,116,117,114,101,46,79,119,110,101,114,164,97,114,103,
             115,145,130,161,116,163,102,113,110,164,110,97,109,101,173,107,111,116,108,105,
@@ -135,16 +135,16 @@ namespace Fixture
 #elif DETACHED_PARTIAL_PROPERTY_MEMBER
     public sealed class Owner
     {
-        [DotKt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
+        [Kolt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
             0x81, 0x05, 0x81, 0xa4, (byte)'n', (byte)'a', (byte)'m', (byte)'e', 0xa1, (byte)'p'
         })]
         private static int Detached() => 1;
     }
 #elif MALFORMED_PRIVATE_COMPANION_EXTENSION
-    [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
+    [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
     public sealed class FileFacade
     {
-        [DotKt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
+        [Kolt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
             128
         })]
         private static int Bad() => 1;
@@ -152,10 +152,10 @@ namespace Fixture
 #elif INSTANCE_COMPANION_EXTENSION_METHOD
     public sealed class Owner;
 
-    [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
+    [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
     public sealed class FileFacade
     {
-        [DotKt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
+        [Kolt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
             129,8,131,168,114,101,99,101,105,118,101,114,130,161,116,163,102,113,110,164,110,97,
             109,101,173,70,105,120,116,117,114,101,46,79,119,110,101,114,164,110,97,109,
             101,163,98,97,100,164,107,105,110,100,168,102,117,110,99,116,105,111,110
@@ -165,10 +165,10 @@ namespace Fixture
 #elif INSTANCE_COMPANION_EXTENSION_FIELD
     public sealed class Owner;
 
-    [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
+    [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] { 0x81, 0, 3 })]
     public sealed class FileFacade
     {
-        [DotKt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
+        [Kolt.Runtime.CompilerServices.KotlinMemberMetadata("bir-msgpack/1", new byte[] {
             129,8,131,168,114,101,99,101,105,118,101,114,130,161,116,163,102,113,110,164,110,97,
             109,101,173,70,105,120,116,117,114,101,46,79,119,110,101,114,164,110,97,109,
             101,163,98,97,100,164,107,105,110,100,165,102,105,101,108,100
@@ -184,12 +184,12 @@ namespace Fixture
 
     [CompilerGenerated]
 #if EXTRA_STATIC_CARRIER_PAYLOAD
-    [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
+    [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
         129, 7, 130, 165, 111, 119, 110, 101, 114, 179, 70, 105, 120, 116, 117, 114, 101, 46, 83, 116, 97, 116,
         105, 99, 79, 119, 110, 101, 114, 170, 117, 110, 101, 120, 112, 101, 99, 116, 101, 100, 195
     })]
 #else
-    [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
+    [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
         129, 7, 129, 165, 111, 119, 110, 101, 114, 179, 70, 105, 120, 116, 117, 114, 101, 46, 83, 116, 97, 116,
         105, 99, 79, 119, 110, 101, 114
     })]
@@ -206,10 +206,10 @@ namespace Fixture
 #endif
 #elif GENERIC_OWNER_NESTED_CARRIER
     // A generic owner cannot host the single Kotlin companion singleton.
-    [DotKt.Runtime.CompilerServices.KotlinCompanionInstance(typeof(GenericOwner<>.Carrier))]
+    [Kolt.Runtime.CompilerServices.KotlinCompanionInstance(typeof(GenericOwner<>.Carrier))]
     public class GenericOwner<T>
     {
-        [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
+        [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
             130, 1, 2, 6, 131, 165, 111, 119, 110, 101, 114, 180, 70, 105, 120, 116, 117, 114, 101, 46, 71, 101,
             110, 101, 114, 105, 99, 79, 119, 110, 101, 114, 164, 110, 97, 109, 101, 169, 67, 111, 109, 112, 97, 110,
             105, 111, 110, 170, 118, 105, 115, 105, 98, 105, 108, 105, 116, 121, 166, 112, 117, 98, 108, 105, 99
@@ -221,11 +221,11 @@ namespace Fixture
     }
 #elif DUPLICATE_COMPANION_LINK
     // A source-private claim must still be validated before projection filters it.
-    [DotKt.Runtime.CompilerServices.KotlinCompanionInstance(typeof(Carrier))]
+    [Kolt.Runtime.CompilerServices.KotlinCompanionInstance(typeof(Carrier))]
     public class Owner<T>;
-    [DotKt.Runtime.CompilerServices.KotlinCompanionInstance(typeof(Carrier))]
+    [Kolt.Runtime.CompilerServices.KotlinCompanionInstance(typeof(Carrier))]
     public class OtherOwner<T>;
-    [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
+    [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
         130, 1, 2, 6, 131, 165, 111, 119, 110, 101, 114, 173, 70, 105, 120, 116, 117, 114, 101, 46, 79, 119,
         110, 101, 114, 164, 110, 97, 109, 101, 169, 67, 111, 109, 112, 97, 110, 105, 111, 110, 170, 118, 105, 115,
         105, 98, 105, 108, 105, 116, 121, 167, 112, 114, 105, 118, 97, 116, 101
@@ -235,13 +235,13 @@ namespace Fixture
         public static readonly Carrier XINSTANCE = new();
     }
 #elif RICH_ENUM_ORDER
-    [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
+    [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
         0x81, 9, 0x92,
         0x82, 0xa4, (byte)'n', (byte)'a', (byte)'m', (byte)'e', 0xa6, (byte)'S', (byte)'E', (byte)'C', (byte)'O', (byte)'N', (byte)'D',
         0xa5, (byte)'f', (byte)'i', (byte)'e', (byte)'l', (byte)'d', 0xa7, (byte)'S', (byte)'l', (byte)'o', (byte)'t', (byte)'T', (byte)'w', (byte)'o',
         0x81, 0xa4, (byte)'n', (byte)'a', (byte)'m', (byte)'e', 0xa5, (byte)'F', (byte)'I', (byte)'R', (byte)'S', (byte)'T',
     })]
-    [DotKt.Runtime.CompilerServices.KotlinEnumRuntimeApi("CaseName", "CaseIndex", "Cases", "ParseCase")]
+    [Kolt.Runtime.CompilerServices.KotlinEnumRuntimeApi("CaseName", "CaseIndex", "Cases", "ParseCase")]
     public sealed class OrderedRichEnum
     {
         // The physical order intentionally differs from Kotlin's order.
@@ -258,7 +258,7 @@ namespace Fixture
 #elif RICH_ENUM_MISSING_FIELD || RICH_ENUM_GENERIC_API || RICH_ENUM_MISSING_API || RICH_ENUM_MISSING_ENTRIES
     // A valid envelope can still name a missing or incompatible physical declaration.
 #if !RICH_ENUM_MISSING_ENTRIES
-    [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
+    [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
         0x81, 9, 0x91,
 #if RICH_ENUM_MISSING_FIELD
         0x82, 0xa4, (byte)'n', (byte)'a', (byte)'m', (byte)'e', 0xa5, (byte)'F', (byte)'I', (byte)'R', (byte)'S', (byte)'T',
@@ -269,7 +269,7 @@ namespace Fixture
     })]
 #endif
 #if !RICH_ENUM_MISSING_API
-    [DotKt.Runtime.CompilerServices.KotlinEnumRuntimeApi("__name", "__ordinal", "values", "valueOf")]
+    [Kolt.Runtime.CompilerServices.KotlinEnumRuntimeApi("__name", "__ordinal", "values", "valueOf")]
 #endif
     public class RichEnum
     {
@@ -288,14 +288,14 @@ namespace Fixture
     }
 #else
 #if WRONG_COMPANION_OWNER
-    [DotKt.Runtime.CompilerServices.KotlinCompanionInstance(typeof(Owner.Carrier))]
+    [Kolt.Runtime.CompilerServices.KotlinCompanionInstance(typeof(Owner.Carrier))]
     public class OtherOwner;
 #elif !MISSING_COMPANION_LINK
-    [DotKt.Runtime.CompilerServices.KotlinCompanionInstance(typeof(Owner.Carrier))]
+    [Kolt.Runtime.CompilerServices.KotlinCompanionInstance(typeof(Owner.Carrier))]
 #endif
     public class Owner
     {
-        [DotKt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
+        [Kolt.Runtime.CompilerServices.KotlinTypeMetadata("bir-msgpack/1", new byte[] {
             130, 1, 2, 6, 131, 165, 111, 119, 110, 101, 114, 173, 70, 105, 120, 116, 117, 114, 101, 46, 79, 119,
             110, 101, 114, 164, 110, 97, 109, 101, 169, 67, 111, 109, 112, 97, 110, 105, 111, 110, 170, 118, 105, 115,
             105, 98, 105, 108, 105, 116, 121, 166, 112, 117, 98, 108, 105, 99

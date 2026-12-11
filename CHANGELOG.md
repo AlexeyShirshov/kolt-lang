@@ -5,6 +5,7 @@ Kotlin compiler version as SemVer build metadata (e.g. `0.9.1+kotlin-2.2.0`).
 
 ## Unreleased
 
+- Kolt identity (#1): the public surface is renamed from DotKt to Kolt — packages `Kolt.Sdk`/`Kolt.Sdk.Mpp`/`Kolt.Toolchain`/`Kolt.Stdlib`/`Kolt.Templates` at version `0.1.0`, shipped assemblies `Kolt.Stdlib.dll`/`Kolt.Private.Stdlib.dll`/`Kolt.Build.dll`, the `Kolt.Runtime.CompilerServices` carrier namespace, `Kolt*` MSBuild properties/targets, `KOLT_*` environment variables, the `kolt` driver script and `koltc` frontend compiler, and `kolt-cli`/`kolt-mpp` templates. User projects may use the `.kolt` extension (templates now generate `Program.kolt`); DotKt-produced packages and artifacts are unsupported. See `docs/kolt/naming.md`.
 - Kolt foundation (#3): the inherited release workflow can no longer publish on a tag — it is a dispatch-only stub that always fails until a separate Kolt release configuration exists; the verify workflow token is reduced to read-only permissions. Baseline pins, commands and CI lanes are documented in `docs/kolt/baseline-build.md`.
 - Preserve the selected property accessor across assemblies, including in generated data-class `copy` defaults (#2390).
 - Preserve the declared CLR provider and generic application of Kotlin stdlib aliases when other references define same-named types (#2390).

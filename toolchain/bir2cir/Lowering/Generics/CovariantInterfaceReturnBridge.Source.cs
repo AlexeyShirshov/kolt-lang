@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CovariantInterfaceReturnBridge
 {
@@ -101,7 +101,7 @@ static partial class CovariantInterfaceReturnBridge
                 var slotReturnOriginal = SourceReturn(slot);
                 var slotReturn = slotReturnOriginal == null ? null : SupertypeGraph.SubstOwnerTvs(slotReturnOriginal, arguments);
                 if (slotParameters.Any(type => type == null) || slotReturn == null) continue;
-                var valueReturn = IsUnit(slotReturn) && (!IsUnit(slotReturnOriginal) || slot.DotktValueReturn.OrDefault());
+                var valueReturn = IsUnit(slotReturn) && (!IsUnit(slotReturnOriginal) || slot.KoltValueReturn.OrDefault());
                 KotlinPropertyAccessors.TryIdentity(slot, out var property, out var accessor);
                 var candidates = owner.Methods.Where(method => !method.Static.OrDefault()
                     && !(owner.Kind == "interface" && method.Abstract.OrDefault()) && !method.PhysicalSlotBridge.OrDefault()
@@ -130,7 +130,7 @@ static partial class CovariantInterfaceReturnBridge
                     var logicalResult = suspend ? SupertypeGraph.SubstOwnerTvs(slot.SuspendResult.OrDefault()
                         ?? throw new InvalidOperationException($"suspend declaration '{slot.Name.OrDefault()}' has no preserved logical result"), arguments) : null;
                     bridge = BuildSourceBridge(owner, implementation, slotParameters, slotReturn, logicalResult,
-                        $"dotkt$covar${SafeName(slot.Name.Value)}${ordinal++}", valueReturn, signature);
+                        $"kolt$covar${SafeName(slot.Name.Value)}${ordinal++}", valueReturn, signature);
                     bridges[key] = bridge;
                     PublishSourceBridge(owner, bridge, onMaterialized);
                     AssociateSourceProperty(owner, bridge, implementation, property, accessor, slotParameters, slotReturn);
@@ -196,7 +196,7 @@ static partial class CovariantInterfaceReturnBridge
                 if (semanticOwner.Assembly != null && edge.NativeMethodKey.HasValue) continue;
                 // Native metadata MethodImpls have no forwarding body; the final slot pass binds
                 // them in the emitted owner's frame, including a covariant return.
-                if (metadataBuild && !refs.HasDotKtOwner(semanticOwner.Name)) continue;
+                if (metadataBuild && !refs.HasKoltOwner(semanticOwner.Name)) continue;
                 var sourceMember = edge.Member.Value;
                 var ownerArguments = semanticOwner.Args ?? Array.Empty<TypeNode>();
                 var projectedOwner = BirTypeLowering.LowerPhysicalType(mapping.Value.Slot(semanticOwner),
@@ -318,7 +318,7 @@ static partial class CovariantInterfaceReturnBridge
                 if (!bridges.TryGetValue(key, out var bridge))
                 {
                     bridge = BuildSourceBridge(owner, implementation, slotSignature, slotReturn, logicalResult,
-                        $"dotkt$covar${SafeName(implementation.Name.Value)}${ordinal++}", valueReturn);
+                        $"kolt$covar${SafeName(implementation.Name.Value)}${ordinal++}", valueReturn);
                     bridges[key] = bridge;
                     PublishSourceBridge(owner, bridge, onMaterialized);
                     AssociateSourceProperty(owner, bridge, implementation, accessor == null ? null : sourceMember, accessor, slotParameters, slotReturn);
@@ -380,7 +380,7 @@ static partial class CovariantInterfaceReturnBridge
             Attrs = Array.Empty<BirAttribute>(), PhysicalSlotBridge = true,
             OverrideAdapterGroup = new KotlinOverrideSlotBridge.OverrideAdapterOrigin(implementation.DeclarationId.OrDefault()),
             ClrInterfaceImpls = Array.Empty<BirMethodImpl>() };
-        if (valueReturn) bridge.DotktValueReturn = true;
+        if (valueReturn) bridge.KoltValueReturn = true;
         if (owner.Kind == "interface") bridge.ClrInterfaceSlotBridge = true;
         if (SourceSuspend(implementation))
         {
@@ -399,7 +399,7 @@ static partial class CovariantInterfaceReturnBridge
     {
         var descriptor = new BirMethodImpl { Owner = BirGraphValue.CopyType(owner), Member = member, Arity = arity,
             Params = parameters.Select(BirGraphValue.CopyType).ToArray(), Ret = BirGraphValue.CopyType(result) };
-        if (valueReturn) descriptor.DotktValueReturn = true;
+        if (valueReturn) descriptor.KoltValueReturn = true;
         if (typeParameters != null) descriptor.TypeParams = typeParameters.Select(parameter => (BirTypeParameter)parameter.DeepClone()).ToArray();
         return descriptor;
     }

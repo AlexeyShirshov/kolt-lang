@@ -1,10 +1,10 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ReverseEnumeratorBridgeSynthesis
 {
-    const string NativeCursorName = "dotkt$EnumeratorOverNativeCursor";
+    const string NativeCursorName = "kolt$EnumeratorOverNativeCursor";
 
     // Variant Kotlin enumerators can retain a CLR value-type element behind an object slot.
     // Preserve the cursor (including its position) when its exact CLR view already exists.
@@ -12,7 +12,7 @@ static partial class ReverseEnumeratorBridgeSynthesis
         ReferenceMetadataIndex refs)
     {
         demand();
-        const string name = "dotkt$cursorValue";
+        const string name = "kolt$cursorValue";
         BirLocal Local() => new() { Name = name };
         var raw = ClrMemberResolution.CompilerCoreInterfaceOwner(refs, new TypeNode.Fqn(IEnumerator));
         var obj = new TypeNode.Fqn("System.Object");

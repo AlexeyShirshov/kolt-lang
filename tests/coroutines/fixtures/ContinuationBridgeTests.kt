@@ -1,6 +1,6 @@
 // Cold-core suspend battery — migrates the `suspendCoroutine{}`-shaped and Unit-Task-bridge coroutine cases
 // onto the in-process NUnit suite. These exercise the CLR cold Continuation state machine directly (no genuine
-// .NET Task await — the sync-completion path), driven by the shared `dotkt.support.blockOn` harness. Each old
+// .NET Task await — the sync-completion path), driven by the shared `kolt.support.blockOn` harness. Each old
 // case's `main` + stdout-golden becomes one @TestAttribute method preserving every asserted value 1:1 (see the
 // `// <expected>` comments).
 //
@@ -28,7 +28,7 @@ import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import System.Threading.Tasks.Task
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // il-suspendco: a synchronous resume — the block resumes immediately with 42 (never actually suspends).
 suspend fun synchronousContinuationResume(): Int = suspendCoroutine { it.resume(42) }
@@ -135,7 +135,7 @@ suspend fun unitContinuationGreet(): Unit {
 
 // #636: every normal exit of the physical object-returning cold entry must materialize its null Unit result.
 // An explicit bare return used to reach a bare `ret`, and a Unit value returned from an Any?-returning intrinsic
-// block used to lose that value because kotc looked at the value type instead of the return target type.
+// block used to lose that value because koltc looked at the value type instead of the return target type.
 private interface UnitContinuationEmptyContract636 {
     suspend fun collect(): Unit
 }

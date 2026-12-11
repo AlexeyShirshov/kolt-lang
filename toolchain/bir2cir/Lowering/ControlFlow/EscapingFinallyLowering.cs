@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Temporary boundary for the unswitched pre-suspend body owner. There is one
 // typed cleanup policy shared with final physical admission, not two algorithms.

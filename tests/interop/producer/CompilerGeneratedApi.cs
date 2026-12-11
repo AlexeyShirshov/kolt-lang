@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace CompilerGeneratedApi;
 
-// CompilerGenerated is an implementation boundary only for trusted DotKt output. Other CLR producers may expose
+// CompilerGenerated is an implementation boundary only for trusted Kolt output. Other CLR producers may expose
 // public generated declarations as real API (records are a common example), and dll2klib must preserve that surface.
 public sealed class Surface
 {

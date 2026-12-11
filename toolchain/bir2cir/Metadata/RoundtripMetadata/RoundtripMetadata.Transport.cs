@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Cir;
-using A = DotKt.Cir.AttributeArgument;
+using Kolt.Bir;
+using Kolt.Cir;
+using A = Kolt.Cir.AttributeArgument;
 
 static partial class RoundtripMetadata
 {

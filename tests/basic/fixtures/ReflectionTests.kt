@@ -7,7 +7,7 @@
 //
 // Top-level class names are unique within this single battery assembly (Refl* prefix); every method body is
 // self-contained. The genuinely-dynamic `x::class` (open/interface static type) is NOT covered here — its run-time
-// CLR->Kotlin reversal is a sequenced stdlib follow-up (docs/dotkt-semantics.md §5g).
+// CLR->Kotlin reversal is a sequenced stdlib follow-up (docs/kolt-semantics.md §5g).
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 

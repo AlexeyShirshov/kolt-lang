@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
 // #220 — materialize the CLR declarations selected by BirTypeLowering for Kotlin function arities 17..22.
 // The family is part of the stdlib ABI, so bir2cir (the Kotlin-semantics -> CLR-representation owner) authors
@@ -7,10 +7,10 @@ using DotKt.Cir;
 // names, generic variance, parameter vector, or return position.
 static class CanonicalDelegateSynthesis
 {
-    const string Ns = "DotKt.Runtime.CompilerServices.";
+    const string Ns = "Kolt.Runtime.CompilerServices.";
     // Sort after source CIR. The former ilemit-owned synthesis defined this family after all ordinary TypeDefs;
     // preserving that metadata order avoids turning an ownership move into unrelated stdlib token churn.
-    public const string OutputName = "zzz-dotkt-wide-delegates.cir.json";
+    public const string OutputName = "zzz-kolt-wide-delegates.cir.json";
 
     internal sealed record Definitions(CirFileDeclaration File, IReadOnlyDictionary<string, CirTypeDeclaration> Types)
     {

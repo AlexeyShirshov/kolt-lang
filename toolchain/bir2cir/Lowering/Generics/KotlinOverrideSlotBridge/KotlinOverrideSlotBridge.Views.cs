@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using Def = SupertypeGraph.Def;
 
 static partial class KotlinOverrideSlotBridge
@@ -84,7 +84,7 @@ static partial class KotlinOverrideSlotBridge
         internal bool Static => Header != null ? Header.Static.OrDefault() : Source.Static.OrDefault();
         internal bool Abstract => Header != null ? Header.Abstract.OrDefault() : Source.Abstract.OrDefault();
         internal bool Suspend => Header != null ? Header.Mods.OrDefault()?.Suspend.OrDefault() == true : Source.Mods.OrDefault()?.Suspend.OrDefault() == true;
-        internal bool ReturnsValue => Header != null ? Header.DotktValueReturn.OrDefault() : Source.DotktValueReturn.OrDefault();
+        internal bool ReturnsValue => Header != null ? Header.KoltValueReturn.OrDefault() : Source.KoltValueReturn.OrDefault();
         internal bool BodyPresent => Header == null && Source.Body.HasValue;
         internal bool ParamsPresent => Header != null ? Header.Params.HasValue : Source.Params.HasValue;
         internal bool PhysicalBridge => Header != null ? Header.PhysicalSlotBridge.OrDefault() : Source.PhysicalSlotBridge.OrDefault();

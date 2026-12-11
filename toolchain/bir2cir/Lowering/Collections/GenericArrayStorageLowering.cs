@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Open Kotlin arrays retain the allocation's runtime component, independently of the caller's T or star projection.
 // The physical value slot is System.Array; exact native array signatures remain separate facts.

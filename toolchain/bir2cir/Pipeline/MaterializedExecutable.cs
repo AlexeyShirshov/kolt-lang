@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Admission contract for executable Kotlin-vocabulary graphs synthesized after the source-file normalization point.
 // A producer publishes the graph only after this ordered normalization: constructed receiver-relative result types

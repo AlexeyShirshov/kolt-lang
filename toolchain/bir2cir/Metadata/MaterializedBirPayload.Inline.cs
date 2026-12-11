@@ -1,4 +1,4 @@
-using DotKt.Bir.Lowering;
+using Kolt.Bir.Lowering;
 
 static partial class MaterializedBirPayload
 {

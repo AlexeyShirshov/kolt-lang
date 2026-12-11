@@ -39,7 +39,7 @@ public static class NativeEqualityContract
 {
     public static bool HasMapLookupMetadata(System.Reflection.Assembly stdlib)
     {
-        var owner = stdlib.GetType("DotKt.Runtime.CompilerServices.KotlinEqualityKt", throwOnError: true)!;
+        var owner = stdlib.GetType("Kolt.Runtime.CompilerServices.KotlinEqualityKt", throwOnError: true)!;
         foreach (var (methodName, declaringType) in new[] {
             ("mapLookupMethod", "System.Collections.Generic.IDictionary`2"),
             ("mapStructuralEquals", "System.Collections.Generic.IReadOnlyDictionary`2"),

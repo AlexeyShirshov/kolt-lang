@@ -21,7 +21,7 @@
 // companion-static producer. Top-level names carry the `suspendNothing` prefix.
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 suspend fun suspendNothingRelay(x: Int): Int = x
 fun suspendNothingFail(msg: String): Nothing = throw IllegalStateException(msg)

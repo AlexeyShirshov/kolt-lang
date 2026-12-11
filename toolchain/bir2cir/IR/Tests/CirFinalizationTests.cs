@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static class CirFinalizationTests
 {
@@ -19,7 +19,7 @@ static class CirFinalizationTests
             {
                 var genericArity = arity + (returnsValue ? 1 : 0);
                 var family = returnsValue ? "KFunc" : "KAction";
-                var type = delegates.Types.Single(type => type.Name == $"DotKt.Runtime.CompilerServices.{family}`{genericArity}");
+                var type = delegates.Types.Single(type => type.Name == $"Kolt.Runtime.CompilerServices.{family}`{genericArity}");
                 var invoke = type.Methods.Value.Single();
                 var delegateConstructor = type.Ctors.Value.Single();
                 if (type.Kind != CirTypeKind.Delegate || type.Vis.Value != "public" || type.Generated.Value != true
@@ -193,7 +193,7 @@ static class CirFinalizationTests
         var selected = Constructor(new TypeNode.Fqn("NativeBase"), physical);
         var generic = Constructor(new TypeNode.Fqn("NativeBox`1", [physical]), new TypeNode.Tv("type", 0));
         var genericFacade = generic with { DeclaringType = new TypeNode.Fqn("NativeBox`1", [
-            facade with { Assembly = "DotKt.Private.Stdlib" }]) };
+            facade with { Assembly = "Kolt.Private.Stdlib" }]) };
         CirNew New(MemberRefNode reference) => new() {
             Type = reference.DeclaringType, MemberRef = reference, Args = [Literal()],
         };

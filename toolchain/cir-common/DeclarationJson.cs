@@ -2,7 +2,7 @@
 using System.IO;
 using System.Text.Json;
 
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 public static class DeclarationJson
 {

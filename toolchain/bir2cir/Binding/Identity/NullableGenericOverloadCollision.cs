@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // THE OVERLOAD COLLISION THE ERASURE CREATES (#86 §5.3).
 //

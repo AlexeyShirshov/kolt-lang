@@ -7,7 +7,7 @@
 //   il-geninlinearg -> genericInstantiation_geninlinearg  #122 nested generic G<T> passed INLINE as a call/newobj arg, T = enclosing
 //                                        fun's free type param (vararg splat at the correct type-var scope)
 //   il-cwindowedv   -> genericInstantiation_cwindowedv    CharSequence.windowed with a VALUE-TYPE transform result (R = Int/Char): the
-//                                        synthetic `<>dotkt_CharSequence` `it` must not collapse to String (W4-B guard)
+//                                        synthetic `<>kolt_CharSequence` `it` must not collapse to String (W4-B guard)
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 

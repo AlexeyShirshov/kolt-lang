@@ -1,0 +1,27 @@
+<Project>
+  <!-- Kolt.Sdk.Mpp: a THIN composition SDK. `Sdk="Kolt.Sdk.Mpp"` == `Sdk="Kolt.Sdk"` + MPP on.
+       It imports the base Kolt.Sdk (all the kt->BIR->CIL orchestration + implicit Toolchain/Stdlib refs
+       live there) and layers exactly one thing on top: KoltMultiplatform=true, which turns on the
+       common/ (expect) vs default-glob (actual) source-set split in the shared Kolt.Toolchain targets
+       (see docs/design-ktproj-mpp.md). Mirrors how Microsoft.NET.Sdk.Web composes over Microsoft.NET.Sdk. -->
+
+  <!-- $(KoltVersion) versions the base's implicit Kolt.Toolchain/Kolt.Stdlib PackageReferences. The base
+       Kolt.Sdk defaults it to an older value; we set it here (before importing the base) so the whole Kolt
+       package set resolves at one version. A consumer may override it (<KoltVersion>x.y.z</KoltVersion>). -->
+  <PropertyGroup>
+    <KoltVersion Condition="'$(KoltVersion)' == ''">0.1.0</KoltVersion>
+  </PropertyGroup>
+
+  <!-- Import the base SDK. This nested import is version-LESS on purpose: the NuGet MSBuild-SDK resolver reads
+       a nested SDK's version ONLY from global.json's `msbuild-sdks` (it ignores an inline `Sdk="Name/Version"`
+       on <Import> and the nuspec <dependency>). So a consuming project pins the base there, e.g.
+         { "msbuild-sdks": { "Kolt.Sdk.Mpp": "x.y.z", "Kolt.Sdk": "x.y.z" } }
+       — the same idiomatic global.json SDK-pinning any custom MSBuild SDK uses. Kolt.Sdk.Mpp.nuspec still
+       declares Kolt.Sdk as a hard dependency so restore fetches the base package into the cache. -->
+  <Import Project="Sdk.props" Sdk="Kolt.Sdk" />
+
+  <PropertyGroup>
+    <!-- The whole value-add of this SDK. A project may still turn it off explicitly. -->
+    <KoltMultiplatform Condition="'$(KoltMultiplatform)' == ''">true</KoltMultiplatform>
+  </PropertyGroup>
+</Project>

@@ -1,7 +1,7 @@
 extern alias source;
 
-using DotKt.Bir;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Cir;
 
 // These are validator fixtures, not complete emit-ready assemblies. Call the normative checker in the
 // built ilemit (CIR) and bir2cir (source stamps) directly: an unrelated failure
@@ -21,7 +21,7 @@ try
         {
             // The actual owning bir2cir checkpoint owns current BIR stamps.
             // Never pass a source tree through the physical CIR decoder.
-            var declaration = source::DotKt.Bir.Lowering.BirGraphJson.ReadFile(File.ReadAllBytes(file));
+            var declaration = source::Kolt.Bir.Lowering.BirGraphJson.ReadFile(File.ReadAllBytes(file));
             source::SourceStampSanity.Check(declaration);
         }
         else
@@ -38,7 +38,7 @@ catch (IrSanityException ex)
     Console.Error.WriteLine($"{ex.Decl}: sanity: {ex.Message}");
     return 1;
 }
-catch (source::DotKt.Bir.IrSanityException ex)
+catch (source::Kolt.Bir.IrSanityException ex)
 {
     Console.Error.WriteLine($"{ex.Decl}: sanity: {ex.Message}");
     return 1;

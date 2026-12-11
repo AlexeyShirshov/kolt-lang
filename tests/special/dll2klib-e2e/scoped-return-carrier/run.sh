@@ -6,7 +6,7 @@ verify_scoped_return_carrier() (
     frameworks="$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_REF_DLL" "$STDLIB_RT_DLL")"
     producer="$out/ScopedReturnProducer.dll"
     mkdir -p "$out"
-    DOTKT_DECLARATION_MODULE=ScopedReturnProducer "$KOTC" "$fixture/Producer.kt" "$fixture/DefaultProducer.kt" -no-stdlib \
+    KOLT_DECLARATION_MODULE=ScopedReturnProducer "$KOTC" "$fixture/Producer.kt" "$fixture/DefaultProducer.kt" -no-stdlib \
         -classpath "$classpath" -d "$out/producer-bir"
     dotnet "$BIR2CIR_DLL" "$out/producer-cir" --compile-refs "$frameworks" "$out/producer-bir/"*.bir.json
     # Express existing local parents with their exact CLR TypeDef names and
@@ -30,14 +30,14 @@ verify_scoped_return_carrier() (
         "$producer_cir" > "$out/with-scoped-parent.json"
     mv "$out/with-scoped-parent.json" "$producer_cir"
     dotnet "$ILEMIT_DLL" "$out" ScopedReturnProducer --compile-refs "$frameworks" --runtime-refs "$STDLIB_RT_DLL" \
-        --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" "$out/producer-cir/"*.cir.json
+        --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" "$out/producer-cir/"*.cir.json
 
     printf '%s\n' "${FRAMEWORK_COMPILE_REF_PATHS[@]}" "$STDLIB_REF_DLL" "$STDLIB_RT_DLL" "$producer" > "$out/refs.rsp"
     dotnet "$dll2klib" --out "$out/klib" --jobs 0 @"$out/refs.rsp"
     dotnet "$inspector" --klib-class-supertypes "$out/klib/ScopedReturnProducer.klib" \
         scoped.returncarrier.NullableList kotlin.collections.List
     # Kotlin sees both classifier declarations before it selects either label.
-    DOTKT_DECLARATION_MODULE=ScopedReturnConsumer "$KOTC" "$fixture/Consumer.kt" -no-stdlib \
+    KOLT_DECLARATION_MODULE=ScopedReturnConsumer "$KOTC" "$fixture/Consumer.kt" -no-stdlib \
         -classpath "$classpath$KLIB_CP_SEP$out/klib/ScopedReturnProducer.klib" -d "$out/consumer-bir"
     jq -e 'def retainsOwners($method; $imported):
         [.. | objects | select(.k? == "callInstance" and .method? == $method)]
@@ -68,7 +68,7 @@ verify_scoped_return_carrier() (
 
     dotnet "$ILEMIT_DLL" "$out" ScopedReturnConsumer --compile-refs "$refs" \
         --runtime-refs "$(refset_join "$STDLIB_RT_DLL" "$producer")" \
-        --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" "$out/consumer-cir/"*.cir.json
+        --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" "$out/consumer-cir/"*.cir.json
     cp "$STDLIB_RT_DLL" "$out/"
     write_runtimeconfig "$out" ScopedReturnConsumer
     dotnet "$out/ScopedReturnConsumer.dll"

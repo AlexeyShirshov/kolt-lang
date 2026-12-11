@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // Opaque executable BIR crosses an ownership boundary in KotlinInline/KotlinDefault carriers. The producer stores
 // frontend vocabulary intentionally; the consuming bir2cir instance must put that payload through the same
@@ -32,7 +32,7 @@ static partial class MaterializedBirPayload
         Normalize(payload);
         IBirExpression Result(int index) => ((BirReturn)payload.Body.Value[index]).Value.OrDefault();
         bool IsEqualityHelper(int index, string method) => Result(index) is BirCallStatic result
-            && result.Owner.OrDefault() is TypeNode.Fqn { Name: "DotKt.Runtime.CompilerServices.KotlinEqualityKt" }
+            && result.Owner.OrDefault() is TypeNode.Fqn { Name: "Kolt.Runtime.CompilerServices.KotlinEqualityKt" }
             && result.Method.OrDefault() == method && !result.AnySlot.IsPresent;
         if (Result(0) is not BirCallInstance call || call.Method.OrDefault() != "ToString"
             || !call.AnySlot.OrDefault() || payload.Lifted.Value[0].Name.OrDefault() != "GetHashCode"

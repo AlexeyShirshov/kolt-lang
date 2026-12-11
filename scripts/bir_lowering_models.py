@@ -1,6 +1,6 @@
 """Owning C# lowering graph, derived from the maintained source/physical profiles.
 
-An in-progress lowering graph is neither a kotc output nor a final CIR document:
+An in-progress lowering graph is neither a koltc output nor a final CIR document:
 fields can be absent while their owning pass establishes them. Presence remains
 explicit; this model does not fabricate defaults or infer missing semantic facts.
 """
@@ -34,16 +34,16 @@ def refkey(field):
 
 def csharp_type(field, shapes):
     field = base(field)
-    if field.get("x-dotkt-csharp-type"):
-        return field["x-dotkt-csharp-type"]
-    if field.get("x-dotkt-kotlin-json-type"):
+    if field.get("x-kolt-csharp-type"):
+        return field["x-kolt-csharp-type"]
+    if field.get("x-kolt-kotlin-json-type"):
         return "TypeNode"
     key = refkey(field)
     if key:
         special = {"type": "TypeNode", "literalValue": "BirLiteral", **source_records,
                    "birExpressionNode": "IBirExpression", "birStatementNode": "IBirStatement",
                    "birTypeDeclaration": "IBirTypeDeclaration", "loweringAttributeValue": "IBirAttributeValue"}
-        return special[key] if key in special else shapes[key]["x-dotkt-model"]["name"]
+        return special[key] if key in special else shapes[key]["x-kolt-model"]["name"]
     if field.get("type") == "array":
         return csharp_type(field["items"], shapes) + ("?" if is_nullable(field["items"]) else "") + "[]"
     kind = field.get("type", "string" if "enum" in field else None)
@@ -56,7 +56,7 @@ def declaration_cases(definitions):
     result = []
     for entry in definitions["birTypeDeclaration"]["oneOf"]:
         shape = definitions[refkey(entry)]
-        info = shape["x-dotkt-model"]
+        info = shape["x-kolt-model"]
         for kind in [shape["properties"]["kind"]["const"], *info.get("loweringKinds", [])]:
             result.append((kind, info["name"]))
     return result
@@ -101,7 +101,7 @@ def compose_shapes(definitions):
             return value
         if "$ref" in value:
             key = value["$ref"].removeprefix("#/$defs/")
-            if definitions.get(key, {}).get("x-dotkt-csharp-codec"):
+            if definitions.get(key, {}).get("x-kolt-csharp-codec"):
                 return normalize({**definitions[key], **{k: v for k, v in value.items() if k != "$ref"}})
             if key in {"cirStatementList", "cirExpressionList"}:
                 item = "birStatementNode" if key == "cirStatementList" else "birExpressionNode"
@@ -110,19 +110,19 @@ def compose_shapes(definitions):
         return {key: normalize(item) for key, item in value.items()}
 
     shapes = {key: normalize(copy.deepcopy(shape)) for key, shape in definitions.items()
-              if isinstance(shape, dict) and shape.get("x-dotkt-model", {}).get("domain") in
+              if isinstance(shape, dict) and shape.get("x-kolt-model", {}).get("domain") in
               {"birCore", "birCoreValues", "birLoweringValues"} and key not in {"birConditionalBranch", "birElseBranch"}}
     for shape in shapes.values():
-        shape["properties"].update(shape["x-dotkt-model"].get("loweringProperties", {}))
+        shape["properties"].update(shape["x-kolt-model"].get("loweringProperties", {}))
     source_tags = {shape["properties"]["k"]["const"]: key for key, shape in shapes.items()
-                   if shape["x-dotkt-model"]["domain"] == "birCore"}
+                   if shape["x-kolt-model"]["domain"] == "birCore"}
     for key, shape in definitions.items():
-        info = shape.get("x-dotkt-model", {}) if isinstance(shape, dict) else {}
+        info = shape.get("x-kolt-model", {}) if isinstance(shape, dict) else {}
         if info.get("domain") != "cirExecutable":
             continue
         physical = normalize(shape)
         physical["properties"] = {name: value for name, value in physical["properties"].items()
-                                  if not value.get("x-dotkt-cir-only")}
+                                  if not value.get("x-kolt-cir-only")}
         physical["properties"].update(normalize(info.get("sourceProperties", {})))
         physical["properties"].update(normalize(info.get("loweringProperties", {})))
         tag = physical["properties"]["k"]["const"]
@@ -138,10 +138,10 @@ def compose_shapes(definitions):
                         raise ValueError(f"Unaccounted lowering field conflict: {tag}.{field}")
                 else:
                     target["properties"][field] = value
-            target["x-dotkt-model"]["roles"] = sorted(set(
-                [target["x-dotkt-model"]["role"], *info["roles"]]))
+            target["x-kolt-model"]["roles"] = sorted(set(
+                [target["x-kolt-model"]["role"], *info["roles"]]))
         else:
-            physical["x-dotkt-model"] = {"name": "Bir" + info["name"].removeprefix("Cir"),
+            physical["x-kolt-model"] = {"name": "Bir" + info["name"].removeprefix("Cir"),
                                          "domain": "birCore", "roles": info["roles"]}
             shapes[key] = physical
     # Declaration and executable phase profiles share their corresponding source
@@ -152,22 +152,22 @@ def compose_shapes(definitions):
         for target in targets:
             fields = shapes[target]["properties"]
             for name, value in normalize(definitions[key])["properties"].items():
-                if name not in fields and not value.get("x-dotkt-cir-only"):
+                if name not in fields and not value.get("x-kolt-cir-only"):
                     fields[name] = value
     for key, shape in definitions.items():
-        info = shape.get("x-dotkt-model", {}) if isinstance(shape, dict) else {}
+        info = shape.get("x-kolt-model", {}) if isinstance(shape, dict) else {}
         if info.get("domain") == "cirDeclarations" and key not in aliases and key not in declarations and "properties" in shape:
             shapes[key] = normalize(copy.deepcopy(shape))
             shapes[key]["properties"].update(normalize(info.get("loweringProperties", {})))
-            shapes[key]["x-dotkt-model"] = {"name": "Bir" + info["name"].removeprefix("Cir"), "domain": "birCoreValues"}
+            shapes[key]["x-kolt-model"] = {"name": "Bir" + info["name"].removeprefix("Cir"), "domain": "birCoreValues"}
     shapes["birBranch"] = normalize(copy.deepcopy(definitions["cirConditionalBranch"]))
-    shapes["birBranch"]["x-dotkt-model"] = {"name": "BirBranch", "domain": "birCoreValues"}
+    shapes["birBranch"]["x-kolt-model"] = {"name": "BirBranch", "domain": "birCoreValues"}
     shapes["cirPhysicalEnumValue"] = normalize(copy.deepcopy(definitions["cirPhysicalEnumValue"]))
-    shapes["cirPhysicalEnumValue"]["x-dotkt-model"]["name"] = "BirPhysicalEnumValue"
+    shapes["cirPhysicalEnumValue"]["x-kolt-model"]["name"] = "BirPhysicalEnumValue"
     for key, name in [("typeParam", "BirTypeParameter"), ("memberRef", "BirMemberReference")]:
         shapes[key] = normalize(copy.deepcopy(definitions[key]))
-        shapes[key]["properties"].update(shapes[key].get("x-dotkt-model", {}).get("loweringProperties", {}))
-        shapes[key]["x-dotkt-model"] = {"name": name, "domain": "birCoreValues"}
+        shapes[key]["properties"].update(shapes[key].get("x-kolt-model", {}).get("loweringProperties", {}))
+        shapes[key]["x-kolt-model"] = {"name": name, "domain": "birCoreValues"}
 
     # A frozen carrier argument is opaque, not an executable child. The phase
     # vocabulary explicitly admits it only in metadata argument positions.
@@ -177,7 +177,7 @@ def compose_shapes(definitions):
 
     def signature(field):
         field = base(field)
-        if field.get("x-dotkt-kotlin-json-type"):
+        if field.get("x-kolt-kotlin-json-type"):
             return "frozen-type"
         if key := refkey(field):
             return "string" if "enum" in definitions.get(key, {}) else ("ref", key)
@@ -197,9 +197,9 @@ def compose_shapes(definitions):
         if missing != omitted_at_input.get(physical, set()):
             raise ValueError(f"Unaccounted input-profile omission: {physical}: {sorted(missing)}")
     by_tag = {shape["properties"]["k"]["const"]: shape for shape in shapes.values()
-              if shape["x-dotkt-model"].get("domain") == "birCore"}
+              if shape["x-kolt-model"].get("domain") == "birCore"}
     for shape in definitions.values():
-        info = shape.get("x-dotkt-model", {}) if isinstance(shape, dict) else {}
+        info = shape.get("x-kolt-model", {}) if isinstance(shape, dict) else {}
         if info.get("domain") != "cirExecutable":
             continue
         tag = shape["properties"]["k"]["const"]
@@ -207,10 +207,10 @@ def compose_shapes(definitions):
             raise ValueError(f"Untyped consumed phase fields: {tag}: {sorted(missing)}")
     for physical, targets in declarations.items():
         for target in targets:
-            info = shapes[target]["x-dotkt-model"]
+            info = shapes[target]["x-kolt-model"]
             explicit = set(info.get("loweringProperties", {})) | set(info.get("loweringSourceFields", []))
             for key, value in normalize(definitions[physical])["properties"].items():
-                if not value.get("x-dotkt-cir-only") and signature(shapes[target]["properties"][key]) != signature(value) and key not in explicit:
+                if not value.get("x-kolt-cir-only") and signature(shapes[target]["properties"][key]) != signature(value) and key not in explicit:
                     raise ValueError(f"Unaccounted declaration phase type: {target}.{key}")
 
     return shapes
@@ -218,7 +218,7 @@ def compose_shapes(definitions):
 
 def outputs(root, definitions):
     shapes = compose_shapes(definitions)
-    physical_profile = definitions["birFileDeclaration"]["x-dotkt-model"]["physicalProjection"]
+    physical_profile = definitions["birFileDeclaration"]["x-kolt-model"]["physicalProjection"]
     physical_values = set(physical_profile["valueFields"])
     physical_returns = set(physical_profile["returnFields"])
     physical_consumed = set(physical_profile["consumedFields"])
@@ -231,10 +231,10 @@ def outputs(root, definitions):
 
     def read(field):
         field = base(field)
-        if codec := field.get("x-dotkt-csharp-codec"):
+        if codec := field.get("x-kolt-csharp-codec"):
             return f"{codec}.Read(ref reader)"
         if cs(field) == "byte[]": return "Convert.FromBase64String(ReadString(ref reader))"
-        if field.get("x-dotkt-kotlin-json-type"):
+        if field.get("x-kolt-kotlin-json-type"):
             return "ReadFrozenType(ref reader)"
         key = refkey(field)
         if key:
@@ -254,10 +254,10 @@ def outputs(root, definitions):
 
     def write(field, value, indent="            ", depth=0):
         field = base(field)
-        if codec := field.get("x-dotkt-csharp-codec"):
+        if codec := field.get("x-kolt-csharp-codec"):
             return [indent + f"{codec}.Write(writer, {value});"]
         if cs(field) == "byte[]": return [indent + f"writer.WriteBase64StringValue({value});"]
-        if field.get("x-dotkt-kotlin-json-type"):
+        if field.get("x-kolt-kotlin-json-type"):
             return [indent + f"writer.WriteStringValue(TypeNode.ToJson({value}));"]
         key = refkey(field)
         if key:
@@ -279,10 +279,10 @@ def outputs(root, definitions):
 
     def dom(field, value, depth=0):
         field = base(field)
-        if codec := field.get("x-dotkt-csharp-codec"):
+        if codec := field.get("x-kolt-csharp-codec"):
             return f"{codec}.ToDom({value})"
         if cs(field) == "byte[]": return f"JsonValue.Create(Convert.ToBase64String({value}))"
-        if field.get("x-dotkt-kotlin-json-type"):
+        if field.get("x-kolt-kotlin-json-type"):
             return f"JsonValue.Create(TypeNode.ToJson({value}))"
         key = refkey(field)
         if key:
@@ -299,7 +299,7 @@ def outputs(root, definitions):
 
     def is_child(field):
         field = base(field)
-        if field.get("x-dotkt-csharp-codec"): return False
+        if field.get("x-kolt-csharp-codec"): return False
         if field.get("type") == "array": return is_child(field["items"])
         return bool(refkey(field)) and refkey(field) not in {"type", "literalValue", *source_records}
 
@@ -326,7 +326,7 @@ def outputs(root, definitions):
 
     def is_type_slot(field):
         field = base(field)
-        if field.get("x-dotkt-kotlin-json-type") or field.get("x-dotkt-csharp-codec"): return False
+        if field.get("x-kolt-kotlin-json-type") or field.get("x-kolt-csharp-codec"): return False
         if field.get("type") == "array": return is_type_slot(field["items"])
         return refkey(field) == "type"
 
@@ -392,13 +392,13 @@ def outputs(root, definitions):
         return f"{visitor}({prefix}{slot(field, value, target, optional)});"
 
     header = ["// <auto-generated />", "// Source: docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
-              "#nullable enable", "using System.Text.Json;", "using System.Text.Json.Nodes;", "using DotKt.Cir;",
-              "using static DotKt.Bir.Lowering.BirGraphJson;", "namespace DotKt.Bir.Lowering;", ""]
+              "#nullable enable", "using System.Text.Json;", "using System.Text.Json.Nodes;", "using Kolt.Cir;",
+              "using static Kolt.Bir.Lowering.BirGraphJson;", "namespace Kolt.Bir.Lowering;", ""]
     model, codec = header.copy(), header.copy()
     codec += ["internal static partial class BirGraphJson", "{"]
     nodes = []
     for key, shape in shapes.items():
-        info = shape["x-dotkt-model"]
+        info = shape["x-kolt-model"]
         name = info["name"]
         fields = [(key, value) for key, value in shape["properties"].items() if key != "k" or info["domain"] != "birCore"]
         if len(fields) + (info["domain"] == "birCore") > 128:
@@ -526,8 +526,8 @@ def outputs(root, definitions):
                 if field in final_property_fields:
                     model += [f"        {member(field)} = default;"]
             model += ["    }"]
-        if "dotktDelegateSlot" in shape["properties"]:
-            model += ["    public override bool HasDeclaredDelegateSlot => DotktDelegateSlot.IsPresent;"]
+        if "koltDelegateSlot" in shape["properties"]:
+            model += ["    public override bool HasDeclaredDelegateSlot => KoltDelegateSlot.IsPresent;"]
         if "projectedMethodWitnesses" in shape["properties"]:
             model += ["    internal override OptionalField<BirMethodWitness[]> MethodWitnessFacts { get => ProjectedMethodWitnesses; set => ProjectedMethodWitnesses = value; }"]
         if "projectedAddressOperands" in shape["properties"]:
@@ -561,7 +561,7 @@ def outputs(root, definitions):
         for field, value in fields:
             if source_type_slot(field, value):
                 prop = member(field)
-                role = value.get("x-dotkt-frame-role", "Lexical")
+                role = value.get("x-kolt-frame-role", "Lexical")
                 prefix = f"{json.dumps(field)}, BirGenericFrameRole.{role}, "
                 expression = rewrite_source_type(field, value, prop, prefix)
                 model += [f"        if ({prop}.HasValue) {prop} = OptionalField<{cs(value)}>.Of({expression});"]
@@ -571,7 +571,7 @@ def outputs(root, definitions):
                   "        Action<string, BirGenericFrameRole, BirGraphSlot> visit)", "    {"]
         for field, value in fields:
             prop = member(field)
-            role = value.get("x-dotkt-frame-role", "Lexical")
+            role = value.get("x-kolt-frame-role", "Lexical")
             prefix = f"{json.dumps(field)}, BirGenericFrameRole.{role}, "
             if source_type_slot(field, value):
                 expression = rewrite_source_type(field, value, prop, prefix)
@@ -594,8 +594,8 @@ def outputs(root, definitions):
             if is_type_slot(value):
                 # Only known physical type fields enter the scalar engine. Other
                 # maintained TypeNode fields keep the old structural leaf effect.
-                if "x-dotkt-physical-role" in value:
-                    physical = value["x-dotkt-physical-role"]
+                if "x-kolt-physical-role" in value:
+                    physical = value["x-kolt-physical-role"]
                 elif field in physical_returns:
                     physical = "Return"
                 elif field == "funcType":
@@ -611,8 +611,8 @@ def outputs(root, definitions):
             elif field == "attrs":
                 physical = "Attributes"
             role = f"BirPhysicalTypeRole.{physical}"
-            if field == "ret" and "dotktValueReturn" in shape["properties"]:
-                role = f"(DotktValueReturn.OrDefault() ? BirPhysicalTypeRole.Value : {role})"
+            if field == "ret" and "koltValueReturn" in shape["properties"]:
+                role = f"(KoltValueReturn.OrDefault() ? BirPhysicalTypeRole.Value : {role})"
             prefix = f"{json.dumps(field)}, {role}, "
             if is_type_slot(value):
                 callback = "vector" if cs(value) == "TypeNode[]" else "type"
@@ -675,7 +675,7 @@ def outputs(root, definitions):
         for field, value in fields:
             if is_child(value):
                 prop = member(field)
-                role = value.get("x-dotkt-frame-role", "Lexical")
+                role = value.get("x-kolt-frame-role", "Lexical")
                 prefix = f"{json.dumps(field)}, BirGenericFrameRole.{role}, "
                 body = slots(value, prop + ".Value", target=prop, optional=True, prefix=prefix)
                 model += [f"        if ({prop}.HasValue) {{ {body} }}"]
@@ -718,7 +718,7 @@ def outputs(root, definitions):
                     model += [f"        if ({prop}.HasValue || {result_prop}.HasValue) region(new BirSourceRegion(",
                               f"            {prop}.OrEmpty(), {result_prop}.HasValue ? {result_slot} : (BirGraphSlot?)null, statements => {prop} = statements));"]
                 else:
-                    role = value.get("x-dotkt-frame-role", "Lexical")
+                    role = value.get("x-kolt-frame-role", "Lexical")
                     prefix = f"{json.dumps(field)}, BirGenericFrameRole.{role}, "
                     body = f"region(new BirSourceRegion({prop}.Value, ReplaceStatements: statements => {prop} = statements));" if cs(value) == "IBirStatement[]" else slots(
                         value, prop + '.Value', target=prop, optional=True, visitor="child", prefix=prefix)
@@ -772,7 +772,7 @@ def outputs(root, definitions):
             type_slot = is_type_slot(value) or cs(value) == "TypeNode"
             if not is_child(value) and not type_slot:
                 continue
-            role = value.get("x-dotkt-frame-role", "FrozenSourceFact" if not is_type_slot(value) and type_slot else "Lexical")
+            role = value.get("x-kolt-frame-role", "FrozenSourceFact" if not is_type_slot(value) and type_slot else "Lexical")
             if role not in frame_roles:
                 raise ValueError(f"Unknown generic-frame role: {name}.{field}: {role}")
             prop = member(field)
@@ -791,7 +791,7 @@ def outputs(root, definitions):
         for field, value in fields:
             type_slot = is_type_slot(value) or cs(value) == "TypeNode"
             if not is_child(value) and not type_slot: continue
-            role = value.get("x-dotkt-frame-role", "FrozenSourceFact" if not is_type_slot(value) and type_slot else "Lexical")
+            role = value.get("x-kolt-frame-role", "FrozenSourceFact" if not is_type_slot(value) and type_slot else "Lexical")
             prop, prefix = member(field), f"BirGenericFrameRole.{role}, "
             body = visit(value, prop + ".Value", callback="child", prefix=prefix) if is_child(value) else visit(
                 value, prop + ".Value", callback="type", prefix=prefix, cast="TypeNode")
@@ -802,7 +802,7 @@ def outputs(root, definitions):
         for field, value in fields:
             type_slot = is_type_slot(value) or cs(value) == "TypeNode"
             if not is_child(value) and not type_slot: continue
-            role = value.get("x-dotkt-frame-role", "FrozenSourceFact" if not is_type_slot(value) and type_slot else "Lexical")
+            role = value.get("x-kolt-frame-role", "FrozenSourceFact" if not is_type_slot(value) and type_slot else "Lexical")
             prop, prefix = member(field), f"BirGenericFrameRole.{role}, "
             if is_child(value):
                 body = visit(value, prop + ".Value", callback="child", prefix=prefix)
@@ -816,8 +816,8 @@ def outputs(root, definitions):
                                 "Declaration", "Constraint", "Foreign", "TypeParameterDeclarations", "Attributes", "InheritedImplementation"}
         for field, value in fields:
             if not is_child(value) and not is_type_slot(value): continue
-            role = value.get("x-dotkt-frame-role", "Lexical")
-            representation = value.get("x-dotkt-representation-role", "Lexical")
+            role = value.get("x-kolt-frame-role", "Lexical")
+            representation = value.get("x-kolt-representation-role", "Lexical")
             if representation not in representation_roles:
                 raise ValueError(f"Unknown representation role: {name}.{field}: {representation}")
             prop = member(field)
@@ -834,7 +834,7 @@ def outputs(root, definitions):
         for field, value in fields:
             type_slot = is_type_slot(value) or cs(value) == "TypeNode"
             if not is_child(value) and not type_slot: continue
-            role = value.get("x-dotkt-ownership-role", "FrozenFact" if not is_type_slot(value) and type_slot else "Lexical")
+            role = value.get("x-kolt-ownership-role", "FrozenFact" if not is_type_slot(value) and type_slot else "Lexical")
             if role not in ownership_roles:
                 raise ValueError(f"Unknown ownership traversal role: {name}.{field}: {role}")
             prop, prefix = member(field), f"BirOwnershipRole.{role}, "
@@ -844,12 +844,12 @@ def outputs(root, definitions):
                 body = f"{prop} = OptionalField<{cs(value)}>.Of({rewrite_type(value, prop + '.Value', callback='type', prefix=prefix)});"
             model += [f"        if ({prop}.HasValue) {{ {body} }}"]
         model += ["    }"]
-        parameter_vectors = [(field, value) for field, value in fields if "x-dotkt-representation-parameters" in value]
+        parameter_vectors = [(field, value) for field, value in fields if "x-kolt-representation-parameters" in value]
         if parameter_vectors:
             model += ["    public override void RewriteRepresentationParametersInPlace(",
                       "        Func<BirRepresentationParameterRole, BirTypeParameter[], BirTypeParameter[]> rewrite)", "    {"]
             for field, value in parameter_vectors:
-                role = value["x-dotkt-representation-parameters"]
+                role = value["x-kolt-representation-parameters"]
                 if role not in {"Owner", "Method", "SharedCell"} or cs(value) != "BirTypeParameter[]":
                     raise ValueError(f"Invalid representation parameter vector: {name}.{field}: {role}")
                 prop = member(field)
@@ -916,7 +916,7 @@ def outputs(root, definitions):
 
     def type_names(field, expression, wire_name=None, depth=0, all_strings=False, nodes=False):
         field = base(field)
-        if field.get("x-dotkt-kotlin-json-type") or field.get("x-dotkt-csharp-codec"):
+        if field.get("x-kolt-kotlin-json-type") or field.get("x-kolt-csharp-codec"):
             return []
         if field.get("type") == "array":
             item = f"item{depth}"
@@ -927,14 +927,14 @@ def outputs(root, definitions):
         if key == "type": return [f"VisitType{suffix}({expression}, visit);"]
         if key:
             if "properties" in definitions.get(key, {}):
-                return [f"Visit{definitions[key]['x-dotkt-model']['name']}{suffix}({expression}, visit);"]
+                return [f"Visit{definitions[key]['x-kolt-model']['name']}{suffix}({expression}, visit);"]
             return []
         return [f"visit({expression});"] if not nodes and (all_strings or wire_name in {"name", "var"}) and field.get("type") == "string" else []
 
     def type_name_fields(shape, variable, all_strings=False, nodes=False):
         result = []
         for field, value in shape["properties"].items():
-            prop = value.get("x-dotkt-csharp-name", member(field))
+            prop = value.get("x-kolt-csharp-name", member(field))
             expression = f"{variable}.{prop}"
             body = type_names(value, expression, field, all_strings=all_strings, nodes=nodes)
             if body:
@@ -958,13 +958,13 @@ def outputs(root, definitions):
         if nodes: model += ["        visit(value);"]
         model += ["        switch (value)", "        {"]
         for shape in type_shapes:
-            name = shape["x-dotkt-model"]["name"]
+            name = shape["x-kolt-model"]["name"]
             model += [f"            case TypeNode.{name} node:"]
             model += ["                " + line for line in type_name_fields(shape, "node", all_strings, nodes)]
             model += ["                break;"]
         model += ["        }", "    }"]
         for shape in nested_shapes.values():
-            name = shape["x-dotkt-model"]["name"]
+            name = shape["x-kolt-model"]["name"]
             model += [f"    static void Visit{name}{suffix}(TypeNode.{name} value, Action<{callback_type}> visit)", "    {"]
             model += ["        " + line for line in type_name_fields(shape, "value", all_strings, nodes)]
             model += ["    }"]

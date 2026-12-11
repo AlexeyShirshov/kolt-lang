@@ -2,8 +2,8 @@ using System.IO.Compression;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
 
 internal static class CharSequenceSupertypeInspector
 {
@@ -20,7 +20,7 @@ internal static class CharSequenceSupertypeInspector
             .Select(entry => { using var input = entry.Open(); return PackageFragment.Parser.ParseFrom(input); }).ToArray();
         var fragment = fragments.Single(fragment => Name(fragment, fragment.Package.PackageFqName) == Package);
         var character = Fqn("kotlin.CharSequence");
-        character["kotlinAssembly"] = "DotKt.Stdlib";
+        character["kotlinAssembly"] = "Kolt.Stdlib";
         var nullableCharacter = new JsonObject { ["t"] = "nullable", ["of"] = character.DeepClone() };
         var reader = md.TypeDefinitions.Select(md.GetTypeDefinition).Single(type =>
             md.GetString(type.Namespace) == Package && md.GetString(type.Name).Split('`')[0] == "TextReader");
@@ -66,7 +66,7 @@ internal static class CharSequenceSupertypeInspector
         });
     }
 
-    static void VerifyType(PackageFragment fragment, DotKt.Klib.Metadata.Type actual, JsonNode expected,
+    static void VerifyType(PackageFragment fragment, Kolt.Klib.Metadata.Type actual, JsonNode expected,
         bool sourceCorrection = true)
     {
         var nullable = expected["t"]!.GetValue<string>() == "nullable";
@@ -81,7 +81,7 @@ internal static class CharSequenceSupertypeInspector
         Require(actual.Argument.Count == (arguments?.Count ?? 0), "KLIB argument count changed");
         for (var index = 0; index < actual.Argument.Count; index++)
         {
-            Require(actual.Argument[index].Projection == DotKt.Klib.Metadata.Type.Types.Argument.Types.Projection.Inv,
+            Require(actual.Argument[index].Projection == Kolt.Klib.Metadata.Type.Types.Argument.Types.Projection.Inv,
                 "KLIB projection changed");
             VerifyType(fragment, actual.Argument[index].Type, arguments![index]!, sourceCorrection);
         }

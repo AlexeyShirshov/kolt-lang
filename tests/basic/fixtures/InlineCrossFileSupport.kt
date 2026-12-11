@@ -9,7 +9,7 @@ class InlineCrossFileSiblingHolder    // present only so this file has a named t
 
 fun inlineCrossFileSink(n: Int, g: (Int) -> Int): Int = g(n)
 
-// An inline fn whose else-branch forwards a CAPTURE-LESS `{ it + 100 }` to the non-inline inlineCrossFileSink — kotc lifts
+// An inline fn whose else-branch forwards a CAPTURE-LESS `{ it + 100 }` to the non-inline inlineCrossFileSink — koltc lifts
 // that lambda to a `__lambdaN` in THIS file's file class + a `newDelegate`.
 inline fun inlineCrossFilePick(cond: Boolean, primary: () -> Int): Int =
     if (cond) primary() else inlineCrossFileSink(7) { it + 100 }

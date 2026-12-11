@@ -1,4 +1,4 @@
-namespace DotKt.Runtime.CompilerServices;
+namespace Kolt.Runtime.CompilerServices;
 
 public interface KotlinFunctionSource { }
 public interface KotlinCallbackEntry { }

@@ -2,7 +2,7 @@ using System.IO.Compression;
 using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
-using DotKt.Klib.Metadata;
+using Kolt.Klib.Metadata;
 
 internal static class TypeVisibilityMetadataInspector
 {

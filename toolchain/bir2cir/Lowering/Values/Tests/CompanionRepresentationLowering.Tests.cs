@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static class CompanionRepresentationLoweringTests
 {
@@ -237,7 +237,7 @@ sealed partial class ReferenceMetadataIndex
 {
     internal static ReferenceMetadataIndex CompanionUseTestIndex()
     {
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         metadata.CompanionPhysicalOwnerBySemanticType["Ref.Owner.Named"] = "Ref.Owner+$Named";
         metadata.CompanionCarrierByPhysicalOwner["Ref.Owner"] = "Ref.Owner+$Named";
         return new ReferenceMetadataIndex(new List<ReferenceAssembly> { new("companion.dll", "companion", "1", metadata) },

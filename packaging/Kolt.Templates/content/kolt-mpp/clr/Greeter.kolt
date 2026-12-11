@@ -1,0 +1,6 @@
+package koltapp
+
+// CLR platform fragment: everything outside common/ is the `actual` (platform) source set.
+actual class Greeter {
+    actual fun greeting(who: String): String = "Hello, $who, from a Kolt multiplatform app on .NET!"
+}

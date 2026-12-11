@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # End-to-end regression test for projecting a CLR reference assembly directly to a
-# standard Kotlin 2.4.21 KLIB, with no dll2klib JSON and no kotc declaration
-# generation extension: CLR ref.dll -> .klib -> kotc -> BIR -> bir2cir -> ilemit.
+# standard Kotlin 2.4.21 KLIB, with no dll2klib JSON and no koltc declaration
+# generation extension: CLR ref.dll -> .klib -> koltc -> BIR -> bir2cir -> ilemit.
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 SCRIPT_NAME=dll2klib-e2e
 source "$ROOT/scripts/lib.sh"
@@ -118,12 +118,12 @@ grep -q "direct projection requires the complete resolved reference set" <<<"$di
 
 # Both stdlib CLR twins carry a semantic library-kind marker. A human asking for a direct projection gets an
 # actionable warning and no duplicate KLIB; the response-file/MSBuild reference-set path ignores the same inputs
-# silently because the authoritative frontend stdlib KLIB is already on kotc's classpath.
+# silently because the authoritative frontend stdlib KLIB is already on koltc's classpath.
 for stdlib in "$STDLIB_REF_DLL" "$STDLIB_RT_DLL"; do
 	stdlib_out="$OUT/$(basename "${stdlib%.dll}").klib"
 	stdlib_warning="$(dotnet "$OUT/tools/dll2klib.dll" "$stdlib" "$stdlib_out" 2>&1)"
 	grep -q "warning: ignored Kotlin standard library assembly" <<<"$stdlib_warning" \
-		|| die "$(basename "$stdlib") lacks DotKt.LibraryKind=stdlib or direct dll2klib did not warn"
+		|| die "$(basename "$stdlib") lacks Kolt.LibraryKind=stdlib or direct dll2klib did not warn"
 	[[ ! -e "$stdlib_out" ]] \
 		|| die "direct dll2klib projected marked stdlib $(basename "$stdlib")"
 done
@@ -353,7 +353,7 @@ verify_scoped_return_carrier "$OUT/scoped-return-carrier" "$consumer_classpath" 
 	-classpath "$consumer_classpath" -d "$OUT/bir"
 
 # KLIB upper bounds own Kotlin-nominal rows. CLR class/struct/new() flags and the implicit ValueType/Enum rows have
-# no faithful Kotlin nominal encoding, so kotc accepts these source shapes and bir2cir must reject the invalid physical
+# no faithful Kotlin nominal encoding, so koltc accepts these source shapes and bir2cir must reject the invalid physical
 # TypeSpecs against the authoritative reference metadata instead of leaving a TypeLoadException for runtime.
 expect_constraint_failure() {
 	local name="$1" owner="$2" requirement="$3"
@@ -430,7 +430,7 @@ expect_constraint_failure member-inherited-class IMemberConstraintSlot.Reference
 expect_constraint_failure member-constrained-class IMemberConstraintSlot.Reference "reference type"
 
 # The mixed struct + nominal row proves the common projection policy removes only the physical ValueType root.
-# The ordinary interface bound must remain visible to kotc and reject Int before bir2cir is involved.
+# The ordinary interface bound must remain visible to koltc and reject Int before bir2cir is involved.
 nominal_log="$OUT/constraint-member-nominal.log"
 if "$KOTC" "$ROOT/tests/special/dll2klib-e2e/invalid-member-nominal-constraint.kt" \
 	-no-stdlib \
@@ -494,7 +494,7 @@ dotnet "$BIR2CIR_DLL" "$OUT/default-cir" --compile-refs "$compile_refs" \
 dotnet "$ILEMIT_DLL" "$OUT/default-il" DefaultInterfaceConsumer \
 	--compile-refs "$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_RT_DLL" "$PROBE_REF" "$CONTRACTS_REF")" \
 	--runtime-refs "$(refset_join "$STDLIB_RT_DLL" "$PROBE_IMPL" "$CONTRACTS_IMPL")" \
-	--target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" \
+	--target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" \
 	"$OUT/default-cir/"*.cir.json
 write_runtimeconfig "$OUT/default-il" DefaultInterfaceConsumer
 cp "$STDLIB_RT_DLL" "$PROBE_IMPL" "$CONTRACTS_IMPL" "$OUT/default-il/"
@@ -519,7 +519,7 @@ mv -- "$OUT/swapped-event-rows.cir.json" "$explicit_slot_cir"
 dotnet "$ILEMIT_DLL" "$OUT/explicit-slot-il" ExplicitSlotProbe \
 	--compile-refs "$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_RT_DLL" "$PROBE_REF" "$CONTRACTS_REF" "$PROPERTY_SLOTS" "$STRUCTURAL_REF")" \
 	--runtime-refs "$(refset_join "$STDLIB_RT_DLL" "$PROBE_IMPL" "$CONTRACTS_IMPL" "$PROPERTY_SLOTS" "$STRUCTURAL_REF")" \
-	--target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" \
+	--target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" \
 	--reference-assembly "$OUT/explicit-slot-ref/ExplicitSlotProbe.dll" \
 	"$OUT/explicit-slot-cir/"*.cir.json
 for view in explicit-slot-il explicit-slot-ref; do
@@ -565,7 +565,7 @@ dotnet "$BIR2CIR_DLL" "$OUT/conversion-cir" \
 dotnet "$ILEMIT_DLL" "$OUT/conversion-il" ConversionShapesConsumer \
 	--compile-refs "$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_RT_DLL" "$OUT/conversion-shapes/ConversionShapes.dll")" \
 	--runtime-refs "$(refset_join "$STDLIB_RT_DLL" "$OUT/conversion-shapes/ConversionShapes.dll")" \
-	--target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" "$OUT/conversion-cir/"*.cir.json
+	--target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" "$OUT/conversion-cir/"*.cir.json
 write_runtimeconfig "$OUT/conversion-il" ConversionShapesConsumer
 cp "$STDLIB_RT_DLL" "$OUT/conversion-shapes/ConversionShapes.dll" "$OUT/conversion-il/"
 [[ "$(dotnet "$OUT/conversion-il/ConversionShapesConsumer.dll")" == "CONVERSION_TARGET_SHAPES_OK" ]] \
@@ -599,7 +599,7 @@ grep -q '"t": "ptr"' "$OUT/cir/consumer.cir.json" \
 dotnet "$ILEMIT_DLL" "$OUT/il" Consumer \
 	--compile-refs "$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_RT_DLL" "$PROBE_REF" "$CONTRACTS_REF" "$STRUCTURAL_REF" "$explicit_ref" "$PROPERTY_SLOTS")" \
 	--runtime-refs "$(refset_join "$STDLIB_RT_DLL" "$PROBE_IMPL" "$CONTRACTS_IMPL" "$STRUCTURAL_REF" "$explicit_impl" "$PROPERTY_SLOTS")" \
-	--target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" \
+	--target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" \
 	"$OUT/cir/"*.cir.json
 write_runtimeconfig "$OUT/il" Consumer
 cp "$STDLIB_RT_DLL" "$PROBE_IMPL" "$CONTRACTS_IMPL" "$STRUCTURAL_REF" "$explicit_impl" "$PROPERTY_SLOTS" "$OUT/il/"
@@ -639,4 +639,4 @@ bash "$ROOT/tests/special/dll2klib-e2e/verify-ir.sh" "$OUT"
 bash "$ROOT/tests/special/native-enum-order/run.sh"
 bash "$ROOT/tests/special/dll2klib-e2e/wrapper/run.sh"
 
-info "PASS  CLR ref.dll -> standard KLIB (types, nested types, members incl. inherited instance/static properties, generic constraints, public-only interface supertypes, generics, NRT, local/cross-assembly delegates, indexers, events, extensions, operators, byref, unmanaged pointers) -> kotc -> bir2cir -> ilemit -> run (524)"
+info "PASS  CLR ref.dll -> standard KLIB (types, nested types, members incl. inherited instance/static properties, generic constraints, public-only interface supertypes, generics, NRT, local/cross-assembly delegates, indexers, events, extensions, operators, byref, unmanaged pointers) -> koltc -> bir2cir -> ilemit -> run (524)"

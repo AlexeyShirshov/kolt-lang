@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class FBoundStarProjectionErasure
 {
@@ -105,7 +105,7 @@ static partial class FBoundStarProjectionErasure
 
         // A semantic edge out of an alias does not prove a direct CLR conversion to a locally emitted type.
         // `kotlin.String : CharSequence` is the canonical case: System.String does not implement the synthetic
-        // dotkt$CharSequence interface and needs an adapter. Reflection above remains authoritative when both
+        // kolt$CharSequence interface and needs an adapter. Reflection above remains authoritative when both
         // endpoints are external; a local target cannot be inferred from the Kotlin hierarchy of an aliased source.
         if (reflectedSource != null && reflectedTarget == null
             && (sourceFqn.DeclarationAssembly == null ? refs.TryResolveClrOwner(sourceFqn.Name, out _, out _)

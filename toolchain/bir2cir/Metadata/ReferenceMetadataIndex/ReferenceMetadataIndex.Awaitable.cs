@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // GitHub #10 — the .NET AWAITABLE PATTERN, resolved from reference metadata (the bir2cir layer owns all CLR-metadata
 // reading). A type is awaitable IFF it has a `GetAwaiter()` — a public parameterless instance MEMBER, or a referenced
@@ -66,7 +66,7 @@ partial class ReferenceMetadataIndex
 
     // Resolve the awaitable PATTERN for the type constructor `awaitableFqn`<..> (arity = its generic arg count, from the
     // await marker's receiver-param type). Returns null when the type is unresolvable or not awaitable (no conforming
-    // GetAwaiter) — the caller then makes it loud (an un-awaitable `.await()` should never have type-checked in kotc).
+    // GetAwaiter) — the caller then makes it loud (an un-awaitable `.await()` should never have type-checked in koltc).
     public AwaitPlan ResolveAwaitable(string awaitableFqn, int arity)
     {
         var key = awaitableFqn + "`" + arity;

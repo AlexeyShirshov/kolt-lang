@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class FBoundStarProjectionErasure
 {
@@ -88,7 +88,7 @@ static partial class FBoundStarProjectionErasure
             var statements = new List<IBirStatement>();
             BirLocal Save(IBirExpression input, TypeNode type)
             {
-                var name = names.Next("dotkt$dispatch");
+                var name = names.Next("kolt$dispatch");
                 statements.Add(new BirVariable { Name = name, Type = type, Init = OptionalField<IBirExpression>.Of(input) });
                 return new BirLocal { Name = name, Sty = type };
             }

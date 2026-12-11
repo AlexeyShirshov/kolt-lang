@@ -8,7 +8,7 @@ The same Kotlin sources under `libraries/stdlib/` produce three distinct artifac
 
 | Artifact | Command | Purpose |
 |---|---|---|
-| Frontend KLIB | `./scripts/build-stdlib-klib.sh` | Kotlin declarations and metadata consumed by kotc |
+| Frontend KLIB | `./scripts/build-stdlib-klib.sh` | Kotlin declarations and metadata consumed by koltc |
 | Reference assembly | `./scripts/build-stdlib-ref.sh --emit` | Pure Kotlin-facing metadata plus `@Clr*` bindings consumed by bir2cir |
 | Runtime assembly | `./scripts/build-stdlib-rt.sh --emit` | Shipping CLR implementation |
 
@@ -22,7 +22,7 @@ CLR platform actuals use one of three forms:
 2. A type with no CLR correspondence has a real Kotlin implementation.
 3. A member without a one-to-one CLR operation has a real Kotlin body built from bound primitive members.
 
-bir2cir reads binding metadata from `DotKt.Private.Stdlib.dll` and substitutes the application call or type. kotc does not recognize stdlib symbols, and ilemit does not interpret Kotlin bindings.
+bir2cir reads binding metadata from `Kolt.Private.Stdlib.dll` and substitutes the application call or type. koltc does not recognize stdlib symbols, and ilemit does not interpret Kotlin bindings.
 
 For floating-point math, `toRawBits` and `fromBits` bind to CLR bit reinterpretation.
 Kotlin code uses those primitives for representable neighbors, ULP spacing and
@@ -44,7 +44,7 @@ Do not use raw `TODO` counts as a progress metric. Track real missing behavior i
 
 ## Cardinal rule
 
-If a stdlib function needs different CLR behavior, fix its stdlib declaration, binding metadata, or real Kotlin body. Do not add symbol-specific recognition to kotc or ilemit.
+If a stdlib function needs different CLR behavior, fix its stdlib declaration, binding metadata, or real Kotlin body. Do not add symbol-specific recognition to koltc or ilemit.
 
 ## Verification
 

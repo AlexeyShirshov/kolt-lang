@@ -10,10 +10,10 @@ verify_scoped_constructors() (
     emit_module() {
         local assembly="$1" klibs="$2" refs="$3" runtime="$4"
         shift 4
-        DOTKT_DECLARATION_MODULE="$assembly" "$KOTC" "$@" -no-stdlib -classpath "$klibs" -d "$out/$assembly-bir"
+        KOLT_DECLARATION_MODULE="$assembly" "$KOTC" "$@" -no-stdlib -classpath "$klibs" -d "$out/$assembly-bir"
         dotnet "$BIR2CIR_DLL" "$out/$assembly-cir" --compile-refs "$refs" "$out/$assembly-bir/"*.bir.json
         dotnet "$ILEMIT_DLL" "$out" "$assembly" --compile-refs "$refs" --runtime-refs "$runtime" \
-            --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" "$out/$assembly-cir/"*.cir.json
+            --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" "$out/$assembly-cir/"*.cir.json
     }
 
     local producer="$out/ScopedConstructorProducer.dll" namesake="$out/ScopedConstructorNamesake.dll"
@@ -32,7 +32,7 @@ verify_scoped_constructors() (
     compare_module() {
         local assembly="$1" operand="$2" constants="${3:-}"
         dotnet build "$fixture/operators/Comparison.csproj" -c Release --nologo -v:q -o "$out" \
-            -p:AssemblyName="$assembly" -p:OperandProducer="$operand" -p:DotKtStdlib="$STDLIB_RT_DLL" \
+            -p:AssemblyName="$assembly" -p:OperandProducer="$operand" -p:KoltStdlib="$STDLIB_RT_DLL" \
             -p:DefineConstants="$constants" -p:BaseIntermediateOutputPath="$out/$assembly-obj/" \
             -p:MSBuildProjectExtensionsPath="$out/$assembly-obj/"
     }
@@ -66,7 +66,7 @@ verify_scoped_constructors() (
         | length == 3 and all(.[]; .memberRef.assembly == "ScopedConstructorProducer")
         and ([.[] | .memberRef.parameterTypes | length] | sort) == [0,1,1]' \
         "$out/consumer-cir/Consumer.cir.json" >/dev/null || die "projected constructors lost their selected CLR overload or assembly"
-    jq -e 'def selectedSlots: map(.memberRef | select(.name == "pick" or .name == "pick$dotkt_suspend"));
+    jq -e 'def selectedSlots: map(.memberRef | select(.name == "pick" or .name == "pick$kolt_suspend"));
         def checkSlots: length == 4 and (group_by(.name) | map(length)) == [2,2]
             and ([.[] | [.name,.parameterTypes]] | unique | length) == 4
             and all(.[]; .assembly == "ScopedConstructorProducer"
@@ -100,7 +100,7 @@ verify_scoped_constructors() (
         "$out/consumer-cir/Consumer.cir.json" >/dev/null || die "event overrides lost the selected CLR declaration or its inherited frame"
     dotnet "$ILEMIT_DLL" "$out" ScopedConstructorConsumer --compile-refs "$both" \
         --runtime-refs "$runtime" \
-        --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" "$out/consumer-cir/"*.cir.json
+        --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" "$out/consumer-cir/"*.cir.json
     write_runtimeconfig "$out" ScopedConstructorConsumer
     cp "$STDLIB_RT_DLL" "$out/"
     dotnet "$out/ScopedConstructorConsumer.dll"

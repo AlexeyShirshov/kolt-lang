@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Realign a generic subtype cast from the already-constructed source interface/base. If `D<X> : I<X>` and an
 // expression has static type `I<object>`, a frontend cast target `D<T>` must become `D<object>` after an ABI erasure of

@@ -1,9 +1,9 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 sealed class NumericTextOperands(SourceHelperBinder helpers)
 {
-    const string Owner = "DotKt.Runtime.CompilerServices.NumberRuntimeKt", Method = "invariantTextOperand";
+    const string Owner = "Kolt.Runtime.CompilerServices.NumberRuntimeKt", Method = "invariantTextOperand";
     string identity;
 
     internal IBirExpression Select(IBirExpression value, IReadOnlyDictionary<string, TypeNode> locals)

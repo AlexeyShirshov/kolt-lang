@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using RepresentationRole = DotKt.Bir.NullableRepresentationFrame.Role;
+using Kolt.Bir;
+using RepresentationRole = Kolt.Bir.NullableRepresentationFrame.Role;
 
 // Analysis only: source declarations and bodies are not rewritten here. A body-only demand must not change an
 // independently declared virtual slot. Frame materialization and metadata publication consume these facts separately.

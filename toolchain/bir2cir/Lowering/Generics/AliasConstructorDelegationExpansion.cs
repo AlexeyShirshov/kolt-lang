@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Source declarations own alias constructor adapters. Their executable snapshots
 // stay in Kotlin vocabulary until independently materialized at a consuming use.

@@ -1,5 +1,5 @@
 #nullable enable
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 // Declaration metadata contains one TypeNode, not an executable graph or a
 // general JSON object. The constructor's explicit codec selects its reader.

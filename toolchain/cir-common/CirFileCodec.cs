@@ -4,14 +4,14 @@ using System.Buffers;
 using System.IO;
 using MessagePack;
 
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 public enum CirFileFormat { Json, MessagePack }
 
 public static class CirFileCodec
 {
     // Explicit artifact kind and codec, not a compatibility or migration version.
-    private static ReadOnlySpan<byte> Header => "DOTKT\0CIR\0MSGPACK\0"u8;
+    private static ReadOnlySpan<byte> Header => "KOLT\0CIR\0MSGPACK\0"u8;
 
     public static byte[] Encode(CirFileDeclaration file)
     {

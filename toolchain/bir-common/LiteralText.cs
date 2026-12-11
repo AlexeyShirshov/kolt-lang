@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 /// <summary>Lossless UTF-16 literal payloads, independent of Kotlin/CLR type representation.
 /// Scalar-valid strings use JSON strings. Strings with unpaired surrogates carry explicit code units;

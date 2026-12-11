@@ -1,0 +1,11 @@
+<Project>
+  <!-- Configuration-independent public package facts shared by TFM-specific and cross-targeting builds. -->
+  <PropertyGroup>
+    <KoltToolchainDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../tools/'))</KoltToolchainDir>
+    <!-- Public toolchain identity for editor/build integrations. Keep this value aligned with
+         Kolt.Versions.props; scripts/pack-nuget.sh rejects a drift before packaging. -->
+    <KoltKotlinVersion Condition="'$(KoltKotlinVersion)' == ''">2.4.21</KoltKotlinVersion>
+    <!-- koltc -classpath: the CLR FRONTEND stdlib KLIB built FROM our CLR stdlib sources for the common frontend. -->
+    <KoltStdlib Condition="'$(KoltStdlib)' == ''">$(KoltToolchainDir)kolt-stdlib-clr-frontend.klib</KoltStdlib>
+  </PropertyGroup>
+</Project>

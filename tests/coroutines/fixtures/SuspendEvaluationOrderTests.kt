@@ -1,7 +1,7 @@
 // Left-to-right eval-order-across-a-suspension battery (feature fixture). These lock the bir2cir SuspendColdLowering
 // rule that an impure LEFT operand of `left OP g()` (where g() suspends) is spilled into an SM temp BEFORE the
 // suspension, so it is observed at its lexical position, not after g()'s resume. Each old `suspend fun main` +
-// stdout golden becomes one @TestAttribute method driven by the shared `dotkt.support.blockOn` cold-core harness
+// stdout golden becomes one @TestAttribute method driven by the shared `kolt.support.blockOn` cold-core harness
 // (relay/g complete synchronously, so the reorder is observable purely through the interleaved side effect).
 //
 // Coverage preserved (old case -> method):
@@ -13,7 +13,7 @@
 // the old stdout order-diff). Top-level names are family-prefixed (`suspendEvaluationSideEffect`/`suspendEvaluationFieldOrder`/`suspendEvaluationArrayOrder`).
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 // ---- il-coevalorder: `side() + g()` must evaluate the left side effect BEFORE g() runs ----------------------
 val suspendEvaluationSideEffectLog = mutableListOf<String>()
@@ -25,7 +25,7 @@ suspend fun suspendEvaluationSideEffectF(): Int {
 }
 
 // ---- il-cofieldorder: a raw @ClrField read left of a mutating suspend must read the PRE-mutation value --------
-// NB `ClrField` is deliberately UNPREFIXED: kotc recognizes the @ClrField opt-in by SHORT NAME to make `x` a plain
+// NB `ClrField` is deliberately UNPREFIXED: koltc recognizes the @ClrField opt-in by SHORT NAME to make `x` a plain
 // CLR field (a raw `field` read, no getter) — exactly the shape the N4 fix targets. It is the only ClrField in this
 // assembly, so there is no collision. (This is the standalone annotation the old cases/il-cofieldorder declared.)
 annotation class ClrField
@@ -45,7 +45,7 @@ suspend fun suspendEvaluationArrayOrderCompute(): Int {
 }
 
 // ---- a cross-module data-class `copy` whose omitted fields are reconstructed from a SUSPENDING receiver -------
-// kotlin.Triple comes from the stdlib, so kotc cannot read `copy`'s default value and reconstructs each omitted field
+// kotlin.Triple comes from the stdlib, so koltc cannot read `copy`'s default value and reconstructs each omitted field
 // as a read of the call's receiver. The receiver must be bound to ONE single-evaluation temp — and when a later
 // argument suspends, that temp lives across the suspension, so the reconstructed read must also be stamped with the
 // INSTANTIATED field type (an open positional type variable is unresolvable in the state machine's own frame:
@@ -57,7 +57,7 @@ suspend fun suspendEvaluationCopyReceiverOmitOnly(): String = suspendEvaluationC
 suspend fun suspendEvaluationCopyReceiverSuspendingArg(): String = suspendEvaluationCopyReceiverTriple().copy(second = suspendEvaluationCopyReceiverArg()).toString()
 
 // ---- an operand whose DESUGAR carries no type stamp, spilled left of a suspension ---------------------------
-// `h(x!!, susp())`: kotc lowers `x!!` to `{ var __nn = x; if (__nn != null) __nn else throw NPE }` — a valueBlock
+// `h(x!!, susp())`: koltc lowers `x!!` to `{ var __nn = x; if (__nn != null) __nn else throw NPE }` — a valueBlock
 // and a cond, neither stamped with a type, over a `local` read of the temp the block itself declares. The operand
 // is impure, so it spills into an SM field ahead of the suspending argument, and a spill field must be TYPED.
 // Until the shared node-local deriver read a cond through its LIVE branch (a `throw` arm says nothing about the

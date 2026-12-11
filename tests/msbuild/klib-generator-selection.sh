@@ -10,7 +10,7 @@ other="$fixture/$(basename "$original")"
 
 check() {
     local tool=$1 expected=$2 result=${3:-"KLIB(s) up to date"} log
-    log=$(dotnet msbuild "$project" -t:DotKtGenerateReferenceKlibs "-p:DotKtDll2Klib=$tool" -v:normal) || {
+    log=$(dotnet msbuild "$project" -t:KoltGenerateReferenceKlibs "-p:KoltDll2Klib=$tool" -v:normal) || {
         echo "$log" >&2; return 1;
     }
     local ran=no

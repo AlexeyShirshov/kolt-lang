@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ConstrainedTypeParameterReceiverBinding
 {
@@ -143,7 +143,7 @@ sealed partial class ReferenceMetadataIndex
         alias = new TypeNode.Fqn("Probe.ConstraintAlias") { KotlinAssembly = producer };
         native = ClrDefinitionType(target);
         var exact = declaration.FullName;
-        var metadata = index._assembliesByName[producer].DotKt;
+        var metadata = index._assembliesByName[producer].Kolt;
         metadata.PhysicalTypeBySemanticName[alias.Name] = exact;
         metadata.PhysicalTypeKinds[exact] = "interface";
         metadata.AliasesByTypeDef[exact] = new(target.FullName);

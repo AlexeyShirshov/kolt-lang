@@ -8,7 +8,7 @@
 # exit AND the substrings the diagnostic must contain.
 #
 # Layout — one case per `<name>.kt` with a companion `<name>.expected`:
-#   <name>.kt         the source, compiled in isolation through the same kotc -> bir2cir -> ilemit pipeline
+#   <name>.kt         the source, compiled in isolation through the same koltc -> bir2cir -> ilemit pipeline
 #   <name>.expected   substrings the combined stdout+stderr must ALL contain; blank lines and `#` lines are comments
 #   <name>.cs         OPTIONAL — a .NET surface the case is refused against. All such surfaces are content-deduped,
 #                     compiled into one plain C# library, and passed as `--ref`; a refusal ABOUT a foreign
@@ -63,14 +63,14 @@ CSPROJ
 	shared_ref="$csdir/bin/CompileFailRef.dll"
 fi
 
-# Project the immutable reference universe ONCE.  The old loop called scripts/dotkt.sh for every verdict, which
+# Project the immutable reference universe ONCE.  The old loop called scripts/kolt.sh for every verdict, which
 # converted the same full targeting pack to KLIBs for every case.  dll2klib's second invocation below is a warm
 # extension of the same output directory: it keeps the framework projections and adds the one shared fixture DLL.
 # Capture the base classpath before that extension so Kotlin-only cases do not see the foreign test declarations.
 reference_klibs="$work/reference-klibs"; mkdir -p "$reference_klibs"
 reference_rsp="$work/references.rsp"
 printf '%s\n' "${FRAMEWORK_COMPILE_REF_PATHS[@]}" > "$reference_rsp"
-reference_jobs="${DOTKT_DLL2KLIB_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || printf '1')}"
+reference_jobs="${KOLT_DLL2KLIB_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || printf '1')}"
 dotnet "$DLL2KLIB_DLL" --out "$reference_klibs" --jobs "$reference_jobs" @"$reference_rsp" >/dev/null
 
 case "${OS:-}" in
@@ -100,11 +100,11 @@ foreign_runtime_refs="$(refset_join "$shared_ref" "$STDLIB_RT_DLL")"
 
 # Validate the case manifests serially, then compile the valid cases in isolated work directories.  Four workers
 # keep JVM/dotnet startup latency off the critical path without allowing the compiler processes to overwrite one
-# another.  CI or a constrained machine can override the cap with DOTKT_COMPILE_FAIL_JOBS.
+# another.  CI or a constrained machine can override the cap with KOLT_COMPILE_FAIL_JOBS.
 detected_jobs="$(getconf _NPROCESSORS_ONLN 2>/dev/null || printf '1')"
 (( detected_jobs > 4 )) && detected_jobs=4
-compile_jobs="${DOTKT_COMPILE_FAIL_JOBS:-$detected_jobs}"
-[[ "$compile_jobs" =~ ^[1-9][0-9]*$ ]] || die "DOTKT_COMPILE_FAIL_JOBS must be a positive integer (got '$compile_jobs')"
+compile_jobs="${KOLT_COMPILE_FAIL_JOBS:-$detected_jobs}"
+[[ "$compile_jobs" =~ ^[1-9][0-9]*$ ]] || die "KOLT_COMPILE_FAIL_JOBS must be a positive integer (got '$compile_jobs')"
 
 declare -a cases=()
 declare -A CASE_SETUP_ERROR=() CASE_USES_FOREIGN_REF=()
@@ -163,7 +163,7 @@ run_case() {
 			# No current case reaches ilemit, but retaining the final stage preserves the gate's meaning for a future
 			# diagnostic owned by emission and makes an accidental full acceptance an exit-zero failure as before.
 			if dotnet "$ILEMIT_DLL" "$case_dir/il" "$name" --compile-refs "$emit_refs" \
-				--runtime-refs "$runtime_refs" --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" \
+				--runtime-refs "$runtime_refs" --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" \
 				--target-rid "" "$case_dir/cir"/*.cir.json >>"$case_dir/compiler.out" 2>&1; then
 				rc=0
 			else

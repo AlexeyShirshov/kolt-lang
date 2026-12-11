@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class NetInteropBinding
 {
@@ -207,8 +207,8 @@ static partial class NetInteropBinding
         if (handle.NativeEvent.HasValue)
         {
             var selection = handle.NativeEvent.Value;
-            var instance = DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyIsInstance(selection.AddKey.Value);
-            if (instance != DotKt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyIsInstance(selection.RemoveKey.Value))
+            var instance = Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyIsInstance(selection.AddKey.Value);
+            if (instance != Kolt.Toolchain.RawSignatureTypeProvider<object>.MethodKeyIsInstance(selection.RemoveKey.Value))
                 throw new InvalidOperationException("bir2cir: selected CLR event accessors disagree about staticness");
             handle.Static = !instance;
             if (!instance)

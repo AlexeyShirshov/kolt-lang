@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 sealed partial class InlineExpansion
 {
@@ -20,7 +20,7 @@ sealed partial class InlineExpansion
         if (refCellNames.TryGetValue(key, out var name)) return name;
         var mangled = new string(key.Select(value => char.IsLetterOrDigit(value) ? value : '_').ToArray());
         if (mangled.Length > 60) mangled = mangled.Substring(0, 60) + "_" + (uint)StringComparer.Ordinal.GetHashCode(key);
-        name = "dotkt$inlmatref$Ref$" + mangled;
+        name = "kolt$inlmatref$Ref$" + mangled;
         refCellNames[key] = name;
         return name;
     }

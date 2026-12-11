@@ -73,7 +73,7 @@ static class RuntimeMethodDefinitionProbe
         }
         Assembly.LoadFrom(Path.Combine(output, "ExternalMethods.dll"));
         var selected = Assembly.LoadFrom(Path.Combine(output, "SelectedDefinitions.dll")).GetType("SelectedDefinitions", true)!;
-        var runtime = Assembly.LoadFrom(stdlib).GetType("DotKt.Runtime.CompilerServices.StarProjectionRuntimeKt", true)!;
+        var runtime = Assembly.LoadFrom(stdlib).GetType("Kolt.Runtime.CompilerServices.StarProjectionRuntimeKt", true)!;
         const BindingFlags statics = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
         MethodInfo Definition(string name) => (MethodInfo)selected.GetMethod(name)!.Invoke(null, null)!;
         var invoke = runtime.GetMethod("starProjectionInvokeStaticHelper", statics)!;

@@ -31,7 +31,7 @@ jq --arg id "$selected_id" '
   (.types[] | select(.name == "RoundtripSurfaceTests") | .methods[] |
     select(.name == "receiverFunctionOverloadsRetainTheirSelectedCrossModuleMember")) as $target |
   ([$target.body[] | .. | objects | .method? |
-    select(type == "string" and startswith("dotkt:lambda:"))] | unique) as $lambdas |
+    select(type == "string" and startswith("kolt:lambda:"))] | unique) as $lambdas |
   .methods |= map(select(.name as $name | $lambdas | index($name))) |
   .types |= map(select(.name == "RoundtripSurfaceTests")) |
   .types[0].methods = [$target] |
@@ -48,7 +48,7 @@ jq --arg id "$selected_id" '
 ' "$source_bir" > "$work/bir/RoundtripSurfaceTests.bir.json"
 
 mapfile -t extra_refs < <(find "$consumer_bin" -maxdepth 1 -type f -name '*.dll' \
-  ! -name 'RoundtripConsumer.Tests.dll' ! -name 'DotKt.Stdlib.dll' | LC_ALL=C sort)
+  ! -name 'RoundtripConsumer.Tests.dll' ! -name 'Kolt.Stdlib.dll' | LC_ALL=C sort)
 refs="$(refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_REF_DLL" "$STDLIB_RT_DLL" "${extra_refs[@]}")"
 
 if log="$(dotnet "$BIR2CIR_DLL" "$work/cir" --compile-refs "$refs" \

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // THE REVERSE ENUMERATOR BRIDGE, stated as ordinary CIR.
 //
@@ -13,14 +13,14 @@ using DotKt.Cir;
 // `iterator(): Iterator<E>` (hasNext/next). Deciding what that Kotlin meaning becomes physically is this layer's
 // job, so BOTH halves of the answer are authored here as ordinary declarations, bodies and MethodImpl descriptors:
 //
-//   * `dotkt$EnumeratorOverKotlinIterator<T>` — a sealed, module-internal, compiler-owned adapter class that wraps a
+//   * `kolt$EnumeratorOverKotlinIterator<T>` — a sealed, module-internal, compiler-owned adapter class that wraps a
 //     Kotlin iterator's existential carrier as a BCL `IEnumerator<T>`. Kotlin source cannot express it: `IEnumerator<T>` and the
 //     non-generic `IEnumerator` each declare a `Current` slot and the two differ only in return type, which is not a
 //     Kotlin overload. It is emitted ONCE PER MODULE rather than shared from the runtime stdlib, because its CLR
 //     identity never appears in a signature — every use of an instance is already behind `IEnumerator<E>` — so a
 //     module-private copy and a shared one are indistinguishable to every consumer.
 //   * on each qualifying class, a public `GetEnumerator()` returning `IEnumerator<E>` and a private
-//     `dotkt$NonGenericGetEnumerator()` returning the non-generic `IEnumerator`, each carrying the exact
+//     `kolt$NonGenericGetEnumerator()` returning the non-generic `IEnumerator`, each carrying the exact
 //     `clrInterfaceImpls` MethodImpl descriptor of the slot it fills.
 //
 // ilemit consequently emits a TypeDef, its fields, its methods, their bodies and their MethodImpl rows one-to-one,
@@ -34,13 +34,13 @@ using DotKt.Cir;
 // rule and physical interface identities, so it cannot install a competing foreign-base forwarding bridge.
 static partial class ReverseEnumeratorBridgeSynthesis
 {
-    // #68: `dotkt$…` uses Kotlin's own unspeakable `$`, so a compiler-owned name can never collide with source.
-    public const string AdapterName = "dotkt$EnumeratorOverKotlinIterator";
-    const string NonGenericBridgeName = "dotkt$NonGenericGetEnumerator";
+    // #68: `kolt$…` uses Kotlin's own unspeakable `$`, so a compiler-owned name can never collide with source.
+    public const string AdapterName = "kolt$EnumeratorOverKotlinIterator";
+    const string NonGenericBridgeName = "kolt$NonGenericGetEnumerator";
     const string GetEnumeratorName = "GetEnumerator";
     // The collision-free physical spelling of the generic bridge, for the class that already declares a nullary
     // `GetEnumerator` of its own. `$` is Kotlin's own unspeakable marker, so this can never collide with source.
-    const string AliasGetEnumeratorName = "dotkt$GenericGetEnumerator";
+    const string AliasGetEnumeratorName = "kolt$GenericGetEnumerator";
 
     // The Kotlin iteration protocol the adapter wraps. `Iterable<T>.iterator(): Iterator<T>` — the member NAME is
     // part of that Kotlin contract, not a guess about a physical spelling.
@@ -389,5 +389,5 @@ static partial class ReverseEnumeratorBridgeSynthesis
     static TypeNode.Fqn Constructed(string name, TypeNode arg) => new(name, new[] { arg });
 
     static TypeNode Tv0 => new TypeNode.Tv("type", 0);
-    const string NonGenericCurrentName = "dotkt$NonGenericCurrent";
+    const string NonGenericCurrentName = "kolt$NonGenericCurrent";
 }

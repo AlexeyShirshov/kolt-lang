@@ -1,7 +1,7 @@
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // A Kotlin capture is not its upper bound's CLR generic construction. Preserve that source fact before
 // representation lowering, then forward the already-selected declaration in the captured runtime frame.
@@ -11,11 +11,11 @@ static partial class CapturedGenericInvocation
     internal const string ArgumentKey = "_capturedGenericArgument";
     const string ResultKey = "_capturedGenericResult";
     const string TargetKey = "_capturedGenericTarget";
-    const string RuntimeOwner = "DotKt.Runtime.CompilerServices.StarProjectionRuntimeKt";
+    const string RuntimeOwner = "Kolt.Runtime.CompilerServices.StarProjectionRuntimeKt";
     static TypeNode.Fqn RuntimeTypeAlias(ReferenceMetadataIndex refs) =>
-        refs.SelectedStdlibKotlinType("DotKt.Runtime.CompilerServices.StarProjectionType", []) with { Args = null };
+        refs.SelectedStdlibKotlinType("Kolt.Runtime.CompilerServices.StarProjectionType", []) with { Args = null };
     static TypeNode.Fqn RuntimeMethodAlias(ReferenceMetadataIndex refs) =>
-        refs.SelectedStdlibKotlinType("DotKt.Runtime.CompilerServices.StarProjectionMethod", []) with { Args = null };
+        refs.SelectedStdlibKotlinType("Kolt.Runtime.CompilerServices.StarProjectionMethod", []) with { Args = null };
     static TypeNode.Nullable RuntimeNullableAny(ReferenceMetadataIndex refs) =>
         new(refs.SelectedStdlibKotlinType("kotlin.Any", []) with { Args = null });
 
@@ -88,7 +88,7 @@ static partial class CapturedGenericInvocation
             // neither an out bound nor an in bound is the CLR construction.
             bool NeedsCapture(TypeNode type) => type is TypeNode.Star or TypeNode.Projection ||
                 CaptureOwner(type) is { Args.Length: > 0 } component && refs != null &&
-                (component.DeclarationAssembly == null ? !refs.HasDotKtOwner(component.Name)
+                (component.DeclarationAssembly == null ? !refs.HasKoltOwner(component.Name)
                     : component.Assembly != null && !refs.DescribeSelectedType(component).KotlinAbi)
                 && refs.ResolveNetType(component) is { } native &&
                 !native.IsValueType && FBoundStarProjectionErasure.ContainsExistentialProjection(component);

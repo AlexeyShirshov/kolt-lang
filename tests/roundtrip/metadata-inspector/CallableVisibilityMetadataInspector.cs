@@ -4,7 +4,7 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
-using DotKt.Klib.Metadata;
+using Kolt.Klib.Metadata;
 
 internal static class CallableVisibilityMetadataInspector
 {
@@ -249,7 +249,7 @@ internal static class CallableVisibilityMetadataInspector
         Require(md.GetString(exception.Namespace) == "System" && md.GetString(exception.Name) == "NotImplementedException",
             "reference throw still contains the original implementation");
         var inline = type.GetMethods().Single(handle => md.GetString(md.GetMethodDefinition(handle).Name) == "metadataInline");
-        Require(HasCarrier(md, inline, "DotKt.Runtime.CompilerServices.KotlinInlineAttribute"),
+        Require(HasCarrier(md, inline, "Kolt.Runtime.CompilerServices.KotlinInlineAttribute"),
             "reference body stripping lost inline metadata");
         var fragment = Fragment(klibPath, "roundtrip.callablemetadata");
         var function = fragment.Package.Function.Single(function => Name(fragment, function.Name) == "metadataHelper");

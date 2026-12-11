@@ -2,9 +2,9 @@
 // Source: docs/bir-cir.schema.json; run scripts/generate-ir-model.py.
 #nullable enable
 using System.Collections.Generic;
-using DotKt.Bir;
+using Kolt.Bir;
 using System.Text.Json.Serialization;
-namespace DotKt.Cir;
+namespace Kolt.Cir;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "k")]
 [JsonDerivedType(typeof(CirSourcePoint), "sourcePoint")]

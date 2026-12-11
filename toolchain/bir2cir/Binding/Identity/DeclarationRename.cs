@@ -1,10 +1,10 @@
 using System;
 using System.Linq;
 using System.Reflection;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
-// CLR OVERRIDE ALLOCATION. kotc tags each emitted declaration/call with a pure-Kotlin `overrides` marker (the
+// CLR OVERRIDE ALLOCATION. koltc tags each emitted declaration/call with a pure-Kotlin `overrides` marker (the
 // transitive override closure). This pass resolves the external slot from reference metadata. Ordinary functions may
 // adopt that physical name; property accessors prefer the selected contract name and retain the exact
 // external base operand for MethodImpl wiring. The `overrides` marker is stripped later by BirTypeLowering.

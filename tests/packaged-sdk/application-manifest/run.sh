@@ -18,10 +18,10 @@ cat > "$ws/nuget.config" <<EOF
   <config><add key="globalPackagesFolder" value="$ws/packages" /></config>
   <fallbackPackageFolders><clear /></fallbackPackageFolders>
   <packageSources><clear /><add key="local" value="$feed" /><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></packageSources>
-  <packageSourceMapping><packageSource key="local"><package pattern="DotKt.*" /></packageSource><packageSource key="nuget.org"><package pattern="Microsoft.NETCore.App.Host.*" /></packageSource></packageSourceMapping>
+  <packageSourceMapping><packageSource key="local"><package pattern="Kolt.*" /></packageSource><packageSource key="nuget.org"><package pattern="Microsoft.NETCore.App.Host.*" /></packageSource></packageSourceMapping>
 </configuration>
 EOF
-for spec in "DotKt.Sdk/$version|$kt/App.ktproj" "Microsoft.NET.Sdk|$cs/Control.csproj"; do
+for spec in "Kolt.Sdk/$version|$kt/App.ktproj" "Microsoft.NET.Sdk|$cs/Control.csproj"; do
   sdk="${spec%%|*}"; project="${spec#*|}"
   cat > "$project" <<EOF
 <Project Sdk="$sdk"><PropertyGroup>
@@ -39,12 +39,12 @@ inspect --writer
 build() {
   local project="$1" stage="$2"; shift 2
   local no_csc=()
-  [[ "$project" != *.ktproj ]] || no_csc=(-p:UseSharedCompilation=false -p:CscToolExe=dotkt-csc-must-not-run)
+  [[ "$project" != *.ktproj ]] || no_csc=(-p:UseSharedCompilation=false -p:CscToolExe=kolt-csc-must-not-run)
   dotnet build "$project" -v:q --nologo "${no_csc[@]}" "$@" > "$ws/$stage.log" 2>&1
 }
 out="bin/Debug/net10.0/win-x64"
 obj="obj/Debug/net10.0/win-x64"
-state() { stat -c '%y' "$kt/$out/App.dll" "$kt/$out/App.exe" "$kt/$obj/dotkt-ilemit.stamp"; }
+state() { stat -c '%y' "$kt/$out/App.dll" "$kt/$out/App.exe" "$kt/$obj/kolt-ilemit.stamp"; }
 frontend_state() { stat -c '%y' "$kt/$obj/bir/.stamp" "$kt/$obj/cir/.stamp"; }
 check_pair() {
   inspect "$1" "$kt/$out/App.dll" "$kt/$out/App.exe" "$cs/$out/Control.dll" "$cs/$out/Control.exe"
@@ -61,9 +61,9 @@ check_pair "$manifests/first.manifest"
 before="$(state)"
 build "$kt/App.ktproj" no-op
 [[ "$before" == "$(state)" ]] || { echo "manifest no-op changed outputs" >&2; exit 1; }
-if grep -Fq 'DotKt: emitting CIL' "$ws/no-op.log"; then echo 'manifest no-op re-emitted' >&2; exit 1; fi
+if grep -Fq 'Kolt: emitting CIL' "$ws/no-op.log"; then echo 'manifest no-op re-emitted' >&2; exit 1; fi
 
-sed 's/DotKt.Manifest.First/DotKt.Manifest.Changed/' "$FIXTURE/first.manifest" > "$manifests/first.manifest"
+sed 's/Kolt.Manifest.First/Kolt.Manifest.Changed/' "$FIXTURE/first.manifest" > "$manifests/first.manifest"
 build "$kt/App.ktproj" content-change
 build "$cs/Control.csproj" control-content-change --no-incremental
 check_pair "$manifests/first.manifest"

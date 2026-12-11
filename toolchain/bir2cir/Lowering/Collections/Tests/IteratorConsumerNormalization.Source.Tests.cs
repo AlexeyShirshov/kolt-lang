@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class IteratorConsumerNormalization
 {
@@ -22,7 +22,7 @@ static partial class IteratorConsumerNormalization
         } };
         var ordinaryInit = new BirCallInstance { OwnerType = new TypeNode.Fqn("probe.UserIterator"), Method = "iterator" };
         var ordinary = new BirVariable { Name = "ordinary", Type = Iterator(integer, true), Init = ordinaryInit };
-        var helperInit = new BirCallStatic { Owner = new TypeNode.Fqn("dotkt$ClrH_kotlin_collections_ArrayList"),
+        var helperInit = new BirCallStatic { Owner = new TypeNode.Fqn("kolt$ClrH_kotlin_collections_ArrayList"),
             Method = "iterator", Args = Array.Empty<IBirExpression>() };
         var helper = new BirVariable { Name = "helper", Type = Iterator(text, true), Init = helperInit };
         var next = new BirCallInstance { OwnerType = Iterator(text, true), Method = "next", Sty = integer,

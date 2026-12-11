@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class MemberCallSubstitution
 {
@@ -218,7 +218,7 @@ static partial class MemberCallSubstitution
             "get" or "get_Item" => element, "indexOf" or "lastIndexOf" or "size" => new TypeNode.Fqn("kotlin.Int"),
             _ => new TypeNode.Fqn("kotlin.Boolean"),
         };
-        return new(helper == "projectedViewCountErased" ? "DotKt.Runtime.CompilerServices.StarProjectionRuntimeKt"
+        return new(helper == "projectedViewCountErased" ? "Kolt.Runtime.CompilerServices.StarProjectionRuntimeKt"
                 : "kotlin.collections.ClrCollectionDefaultsKt", helper, helper == "projectedViewCountErased" ? null : element,
             family >= 4 ? preferred ?? owner : owner, native, family, Result: result);
     }

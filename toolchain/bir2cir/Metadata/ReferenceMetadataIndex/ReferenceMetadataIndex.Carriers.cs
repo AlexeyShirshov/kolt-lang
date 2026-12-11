@@ -1,7 +1,7 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
-using DotKt.Toolchain;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
+using Kolt.Toolchain;
 using System.Reflection;
 using static ReferenceMetadataReader;
 
@@ -19,7 +19,7 @@ sealed partial class ReferenceMetadataIndex
     {
         var scope = CompileStdlibName;
         if (scope == null || !_assembliesByName.TryGetValue(scope, out var reference)
-            || !reference.DotKt.ExactPhysicalTypeByDottedName.TryGetValue(
+            || !reference.Kolt.ExactPhysicalTypeByDottedName.TryGetValue(
                 OwnerIdentity(type.Name, type.Args?.Length ?? 0), out var definition) || definition == null)
             return null;
         return type with { Name = definition, KotlinAssembly = reference.Name };

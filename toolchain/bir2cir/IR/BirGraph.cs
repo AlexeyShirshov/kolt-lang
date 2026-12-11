@@ -1,12 +1,12 @@
 #nullable enable
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Cir;
+using Kolt.Cir;
 
-[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("DotKt.Tests.BirGraph")]
-[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("DotKt.Tests.SanityCheck")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Kolt.Tests.BirGraph")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Kolt.Tests.SanityCheck")]
 
-namespace DotKt.Bir.Lowering;
+namespace Kolt.Bir.Lowering;
 
 internal enum ExistentialCallableRole { None, Slot, Forwarder }
 

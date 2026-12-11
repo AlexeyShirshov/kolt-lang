@@ -281,7 +281,7 @@ interface CollisionHost<T> {
     // Keep source classifiers adjacent to every word in the compiler's preferred physical suffix. Kotlin source
     // cannot spell '$' even in an escaped identifier, so the allocator's exact reserved spelling is unspeakable;
     // association must nevertheless come only from metadata, never a fuzzy name match.
-    class dotkt {
+    class kolt {
         class star
     }
 

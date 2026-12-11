@@ -4,7 +4,7 @@ class FacadeIdentityKt<T>(val value: T) {
     fun stored(): () -> T = { value }
 }
 
-class FacadeIdentityKt_DotKtFile
+class FacadeIdentityKt_KoltFile
 
 var facadeIdentitySeed: Int = 19
 fun facadeIdentityDefault(value: Int = facadeIdentitySeed): Int = value + 1

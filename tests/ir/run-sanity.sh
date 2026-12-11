@@ -37,7 +37,7 @@ PY="${PYTHON:-python3}"
 ILEMIT="build/ilemit-bin/ilemit.dll"
 BIR2CIR="build/bir2cir-bin/bir2cir.dll"
 SELF_OUT="build/ir-selftest-out"
-SANITY_CHECK="build/ir-sanity-check/DotKt.Tests.SanityCheck.dll"
+SANITY_CHECK="build/ir-sanity-check/Kolt.Tests.SanityCheck.dll"
 
 # SELF-TEST first (tests/ir/selftest/*.cir.json): the validators check whatever is on disk, so one that silently
 # stopped checking would look exactly like a clean corpus. Each `reject-*.cir.json` is a shape the compiler must

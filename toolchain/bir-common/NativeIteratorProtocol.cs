@@ -2,7 +2,7 @@
 using System;
 using MessagePack;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 // The owner of each selected slot is a constructed declaration in the open
 // frame of the projected Kotlin iterator, not a name to resolve on its receiver.

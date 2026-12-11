@@ -19,7 +19,7 @@ Status legend: ✅ works today (exercised by the test gates) · 🚧 in progress
 | Operator overloading, `infix`, destructuring | ✅ |
 | `suspend` functions (`Task<T>` ABI), continuations, coroutine context, Task/ValueTask await | ✅ |
 | `Sequence` / `iterator` builders, `yield` / `yieldAll` | ✅ |
-| Structured concurrency (`Job`, `CoroutineScope`, `launch`, `async`, Flow, channels) | Available through the separate `dotktx.coroutines` library; see [external libraries](#external-kotlinx-libraries) |
+| Structured concurrency (`Job`, `CoroutineScope`, `launch`, `async`, Flow, channels) | Available through the separate `koltx.coroutines` library; see [external libraries](#external-kotlinx-libraries) |
 | Context parameters (`context(s: S) fun f()`), incl. cross-module | ✅ (a leading CLR parameter; see the differences doc) |
 
 ## Standard library
@@ -28,11 +28,11 @@ Status legend: ✅ works today (exercised by the test gates) · 🚧 in progress
 |---|---|
 | Collections (`listOf`/`mapOf`/…, `map`/`filter`/`fold`/`groupBy`/`joinToString`/`sorted*`/…) | ✅ |
 | Strings (`trim`/`padStart`/`split`/templates/…) | ✅ |
-| `Regex` | ✅ Matching (including anchored `matchEntire`/`matches`), groups, replacement, splitting, `findAll`, `splitToSequence`, and `options`. The CLR engine and [option mapping](../dotkt-semantics.md#5b-quater-regexoptions-decodes-the-compiled-regexoptions-three-regexoptions-have-no-clr-bit-deliberate-clr-choice) have documented differences. |
+| `Regex` | ✅ Matching (including anchored `matchEntire`/`matches`), groups, replacement, splitting, `findAll`, `splitToSequence`, and `options`. The CLR engine and [option mapping](../kolt-semantics.md#5b-quater-regexoptions-decodes-the-compiled-regexoptions-three-regexoptions-have-no-clr-bit-deliberate-clr-choice) have documented differences. |
 | `kotlin.math`, ranges, `Pair`/`Triple`, scope functions, unsigned types, `Array<T>` ops | ✅ |
 | `Result`/`runCatching`, atomics, exceptions (bound to `System.*`) | ✅ |
 | Lazy `Sequence` chains (`asSequence().map{…}`, filtering, short-circuiting terminals) | ✅ |
-| kotlinx.coroutines / kotlinx.atomicfu CLR ports | Available as separate libraries: `dotktx.coroutines` / `dotktx.atomicfu` |
+| kotlinx.coroutines / kotlinx.atomicfu CLR ports | Available as separate libraries: `koltx.coroutines` / `koltx.atomicfu` |
 | Other kotlinx libraries (for example serialization) | No general support claim; each needs its own CLR port and validation |
 
 ## .NET interop
@@ -51,7 +51,7 @@ Status legend: ✅ works today (exercised by the test gates) · 🚧 in progress
 | Kotlin arrays as native `System.Array` (same storage) | ✅ starting with 0.9.20 ([array interop](using-dotnet-from-kotlin.md#kotlin-arrays-as-systemarray)) |
 | Inherit .NET base classes / implement .NET interfaces | ✅ |
 | Consume the output from C# (`ProjectReference`, NRT, `Task<T>`) | ✅ |
-| Re-consume a DotKt dll **as Kotlin** through a reference KLIB | ✅ ([projection limits](../dotkt-semantics.md#10-round-trip-fidelity)) |
+| Re-consume a Kolt dll **as Kotlin** through a reference KLIB | ✅ ([projection limits](../kolt-semantics.md#10-round-trip-fidelity)) |
 
 Gates backing this table: `tests/run-nunit-tests.sh` (compile → NUnit assertions → `ilverify`, including
 ProjectReference consume-as-Kotlin coverage) and `tests/msbuild/run.sh` (stateful MSBuild). `make verify` runs the
@@ -68,18 +68,18 @@ See [Windows application manifests](../application-manifest.md) for native-resou
 
 ## External kotlinx libraries
 
-DotKt's standard library supplies `kotlin.coroutines` primitives, suspend lowering, Sequence builders,
+Kolt's standard library supplies `kotlin.coroutines` primitives, suspend lowering, Sequence builders,
 and the .NET await bridge. Higher-level coroutine APIs are provided by the separate CLR port
-`dotktx.coroutines`: import `kotlinx.coroutines`, `kotlinx.coroutines.flow`, or
-`kotlinx.coroutines.channels` as usual. The separate `dotktx.atomicfu` port supplies
+`koltx.coroutines`: import `kotlinx.coroutines`, `kotlinx.coroutines.flow`, or
+`kotlinx.coroutines.channels` as usual. The separate `koltx.atomicfu` port supplies
 `kotlinx.atomicfu` APIs. These libraries are ordinary Kotlin multiplatform libraries built with
-`DotKt.Sdk.Mpp`; the compiler does not special-case their builders or library names.
+`Kolt.Sdk.Mpp`; the compiler does not special-case their builders or library names.
 
 Use library builds matching the compiler/toolchain being consumed. When working on compiler HEAD,
 rebuild dependent Kotlin libraries with that toolchain; a released port's existence does not promise
 binary compatibility with a newer compiler's internal ABI. Support for these two ports is not a claim
 that every kotlinx library or platform module has a CLR implementation.
 
-Their library APIs and tests live in the separate `dotktx.coroutines` and `dotktx.atomicfu` projects.
+Their library APIs and tests live in the separate `koltx.coroutines` and `koltx.atomicfu` projects.
 The compiler's NUnit coroutine suite exercises the core lowering and interop contracts; it is not a
 replacement for those libraries' runtime validation.

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // A method's lexical range becomes an expression range when its body is spliced.
 // Move the authored boundaries; do not add a return-value spill just to close debug metadata.

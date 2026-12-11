@@ -1,6 +1,6 @@
 <package>
   <metadata>
-    <id>Fixture.Plugin</id><version>1.0.0</version><authors>DotKt</authors>
+    <id>Fixture.Plugin</id><version>1.0.0</version><authors>Kolt</authors>
     <description>A JVM compiler plugin, not an application dependency.</description>
   </metadata>
   <files>

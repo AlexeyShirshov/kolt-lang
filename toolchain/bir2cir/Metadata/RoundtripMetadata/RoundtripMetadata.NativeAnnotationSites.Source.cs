@@ -1,9 +1,9 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 using System.Globalization;
 using System.Reflection.Metadata;
-using A = DotKt.Cir.AttributeArgument;
+using A = Kolt.Cir.AttributeArgument;
 
 static partial class RoundtripMetadata
 {

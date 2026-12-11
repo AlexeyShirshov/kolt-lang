@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ReifiedNullabilityWitnessLowering
 {
@@ -176,9 +176,9 @@ static partial class ReifiedNullabilityWitnessLowering
                 && KotlinTypeWitness.Variable(literal.Type.OrDefault()) is { } literalVariable)
             {
                 literal.ReifiedLiteral = default;
-                var native = new TypeNode.Fqn("DotKt.Runtime.CompilerServices.StarProjectionType");
+                var native = new TypeNode.Fqn("Kolt.Runtime.CompilerServices.StarProjectionType");
                 return helpers.Bind(new BirCallStatic {
-                    Owner = new TypeNode.Fqn("DotKt.Runtime.CompilerServices.ReflectionRuntimeKt"),
+                    Owner = new TypeNode.Fqn("Kolt.Runtime.CompilerServices.ReflectionRuntimeKt"),
                     Method = "reifiedKClass", Sig = new TypeNode[] { native, new TypeNode.Nullable(new TypeNode.Fqn("kotlin.Any")) }, Ret = native,
                     Args = new IBirExpression[] { literal, KotlinRuntimeTypeWitness.ReflectedValue(
                         SourceWitnessFor(literalVariable, witnesses, values, refs), refs) },
@@ -240,7 +240,7 @@ static partial class ReifiedNullabilityWitnessLowering
             foreach (var method in NullableWitnessDemand.TypedMethods(owner))
                 if (method.Generated.OrDefault() && method.Static.OrDefault() && method.DeclarationId.OrDefault() is { } id
                     && demands.TryGetValue(id, out var indices) && indices.Length != 0
-                    && !result.TryAdd(id, new(owner, method, $"dotkt${Sanitize(name)}$NullableWitnessClosure{ordinal++}",
+                    && !result.TryAdd(id, new(owner, method, $"kolt${Sanitize(name)}$NullableWitnessClosure{ordinal++}",
                         method.SemanticOwner.OrDefault() ?? name, indices)))
                     throw new InvalidOperationException($"bir2cir: duplicate nullable-sensitive generated delegate declaration '{id}'");
         }

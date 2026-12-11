@@ -1,5 +1,5 @@
 # The initializer's static call and the declarations must share the explicit non-generic physical carrier.
-+"name":"ReferenceGenericStaticProbe$dotkt_statics"
++"name":"ReferenceGenericStaticProbe$kolt_statics"
 +"k":"callStatic","method":"seed"
-+"owner":{"t":"fqn","name":"ReferenceGenericStaticProbe$dotkt_statics"}
++"owner":{"t":"fqn","name":"ReferenceGenericStaticProbe$kolt_statics"}
 -"ownerType":{"t":"fqn","name":"ReferenceGenericStaticProbe"}

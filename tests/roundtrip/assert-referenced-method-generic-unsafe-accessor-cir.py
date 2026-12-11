@@ -37,6 +37,6 @@ assert member == {"kind": "method", "assembly": "RoundtripProducer", "declaringT
                   "callingConvention": "instance", "parameterTypes": [referenced_storage]}
 assert any(node.get("k") == "cast" and node.get("type") == {"t": "array", "elem": string}
            and node.get("e") is call for node in objects(closure["methods"]))
-assert not any(method.get("extern") and method.get("name", "").startswith("dotkt$unsafe$")
+assert not any(method.get("extern") and method.get("name", "").startswith("kolt$unsafe$")
                for method in closure["methods"])
 print("referenced direct method-generic family call retains exact member, full frame and array projection")

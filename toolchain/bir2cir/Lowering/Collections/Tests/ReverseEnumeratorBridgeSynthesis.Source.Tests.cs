@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ReverseEnumeratorBridgeSynthesis
 {
@@ -115,7 +115,7 @@ static partial class ReverseEnumeratorBridgeSynthesis
             && adapter.Fields.Value[0].Type.Value == carrier && adapter.Fields.Value[0].InitOnly.Value
             && adapter.Ctors.Value.Single().BaseArgs.IsNull && adapter.Ctors.Value.Single().ThisArgs.IsNull
             && adapter.Methods.Value.Select(method => method.Name.Value).SequenceEqual(new[] {
-                "MoveNext", "get_Current", NonGenericCurrentName, "dotktCurrentValue", "Reset", "Dispose" })
+                "MoveNext", "get_Current", NonGenericCurrentName, "koltCurrentValue", "Reset", "Dispose" })
             && !adapter.Methods.Value.Last().BodyTerminates.IsPresent,
             "adapter's native layout, construction ABI or descriptor order changed");
         var cleanup = (BirIf)adapter.Methods.Value.Last().Body.Value.Single();
@@ -129,7 +129,7 @@ static partial class ReverseEnumeratorBridgeSynthesis
             "native cursor republished a scoped framework declaration without its identity");
         var erasedCurrent = adapter.Methods.Value[3];
         Need(erasedCurrent.ClrInterfaceImpls.Value.Single().Owner.Value == new TypeNode.Fqn(ErasedEnumerator)
-            && erasedCurrent.ClrInterfaceImpls.Value.Single().Member.Value == "dotktCurrentValue"
+            && erasedCurrent.ClrInterfaceImpls.Value.Single().Member.Value == "koltCurrentValue"
             && erasedCurrent.Ret.Value == new TypeNode.Fqn("System.Object")
             && erasedCurrent.Body.Value is [BirReturn { Value.Value: BirFieldGet { Name.Value: "_cur" } }],
             "erased Current capability advanced the cursor, cast its payload, or selected a native Current slot");
@@ -223,10 +223,10 @@ sealed partial class ReferenceMetadataIndex
     // testing mode: actual producer/ref coverage belongs to the grouped focus.
     internal static ReferenceMetadataIndex CreateIteratorProtocolSourceTestIndex()
     {
-        var metadata = new ReferenceDotKtMetadata();
+        var metadata = new ReferenceKoltMetadata();
         const string semantic = "kotlin.collections.Iterator", physical = "test.IteratorPhysical";
         metadata.ExistentialPhysicalBySemanticOwner.Add(semantic, physical);
-        metadata.DotKtOwners.UnionWith(new[] { semantic, physical });
+        metadata.KoltOwners.UnionWith(new[] { semantic, physical });
         foreach (var (source, target, logical, result) in new[] {
             ("hasNext", "physicalHasNext", (TypeNode)new TypeNode.Fqn("System.Boolean"), (TypeNode)new TypeNode.Fqn("System.Boolean")),
             ("next", "physicalNext", (TypeNode)new TypeNode.Tv("type", 0), (TypeNode)new TypeNode.Fqn("System.Object")),

@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 // A declaration-owned correspondence, independent of parameter names or Kotlin reified markers.
 // The canonical frame is source parameters followed by their demanded representation companions.

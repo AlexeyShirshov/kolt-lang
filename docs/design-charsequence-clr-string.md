@@ -36,7 +36,7 @@ change a string returned to a Kotlin caller into a different object merely to sa
 
 ## Polymorphic interface slots
 
-A user `class S : CharSequence` implements the synthetic `dotkt$CharSequence` interface.
+A user `class S : CharSequence` implements the synthetic `kolt$CharSequence` interface.
 `System.String` is sealed, so that implementation cannot inherit string. If an emission unit declares
 such an implementation, its CharSequence declarations remain polymorphic throughout the unit;
 `CharSeqStringLowering` is skipped. Reading length or characters therefore dispatches to the user's
@@ -48,7 +48,7 @@ StringBuilder inputs are snapshotted, preserving the same immutable-snapshot rul
 Lambda targets whose CharSequence parameters are fixed by a higher-order delegate contract retain
 that contract; their parameters cannot be changed independently of the caller.
 
-The synthetic `dotkt$StringCharSequence` adapter and shared synthetic interface declarations remain
+The synthetic `kolt$StringCharSequence` adapter and shared synthetic interface declarations remain
 necessary for these paths. The presence of an adapter does not imply a live StringBuilder view.
 
 ## Layer ownership
@@ -60,7 +60,7 @@ sees a weaker constraint. A value transported as `T` keeps its identity; a
 scalar interface slot obtains a view only when the value is used there.
 Other CLR constraints on the same type parameter are retained.
 
-`kotc` projects Kotlin CharSequence identities and operations into BIR. In `bir2cir`,
+`koltc` projects Kotlin CharSequence identities and operations into BIR. In `bir2cir`,
 `TypedCharSequenceIdentity` establishes the synthetic identity before
 `TypedModuleInventory` detects user implementers. `CharSeqStringLowering` selects eligible string slots, and
 `StringCharSequenceBridge` closes the interface boundaries. `ilemit` emits the resulting CIR.
@@ -76,5 +76,5 @@ stdlib CharSequence extensions already accepted string directly.
 `tests/roundtrip/consumer/fixtures/CharSequenceSupertypeTests.kt`, and the corresponding metadata
 inspector cover restoration of source supertypes through a separately compiled assembly.
 
-See [dotkt-semantics.md §5b](dotkt-semantics.md#5b-charsequence-is-string-on-the-clr--an-immutable-snapshot-not-a-live-view)
+See [kolt-semantics.md §5b](kolt-semantics.md#5b-charsequence-is-string-on-the-clr--an-immutable-snapshot-not-a-live-view)
 for the user-visible deviation and [architecture.md](architecture.md) for layer ownership.

@@ -2,14 +2,14 @@
 // MUTATES a captured enclosing var must write through so the mutation is visible after the inline call. All top-level
 // declarations use the descriptive `materializedCapture`/`MaterializedCapture` stem so their simple names are UNIQUE across this
 // assembly (bir2cir's cold-core suspend lowering keys top-level suspend funs by simple name). Driven by the shared
-// `dotkt.support.blockOn` harness; the former `main` + golden -> one @TestAttribute method (value 1:1).
+// `kolt.support.blockOn` harness; the former `main` + golden -> one @TestAttribute method (value 1:1).
 import NUnit.Framework.TestAttribute
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.resume
 import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlin.coroutines.intrinsics.COROUTINE_SUSPENDED
-import dotkt.support.blockOn
+import kolt.support.blockOn
 
 suspend inline fun <T> materializedCaptureSuspend(crossinline block: (Continuation<T>) -> Unit): T =
     suspendCoroutineUninterceptedOrReturn { uCont -> block(uCont); COROUTINE_SUSPENDED }

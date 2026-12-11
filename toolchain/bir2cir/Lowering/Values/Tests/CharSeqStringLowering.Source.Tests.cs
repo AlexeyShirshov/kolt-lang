@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class CharSeqStringLowering
 {
@@ -126,16 +126,16 @@ static partial class CharSeqStringLowering
         } }, nullableCs);
         var parameterTarget = new BirNewDelegate { Method = "parameterTarget",
             FuncType = new TypeNode.Fn(false, cs, new[] { cs }),
-            DotktDelegateSlot = new TypeNode.Fqn("System.Func`2", new[] { cs, cs }) };
+            KoltDelegateSlot = new TypeNode.Fqn("System.Func`2", new[] { cs, cs }) };
         var returnedDelegate = new BirNewDelegate { Method = "returnTarget",
             FuncType = new TypeNode.Fn(false, cs, Array.Empty<TypeNode>()),
-            DotktDelegateSlot = new TypeNode.Fqn("System.Func`1", new[] { cs }) };
+            KoltDelegateSlot = new TypeNode.Fqn("System.Func`1", new[] { cs }) };
         var nullableReturn = new BirNewDelegate { Method = "nullableReturn",
             FuncType = new TypeNode.Fn(false, nullableCs, Array.Empty<TypeNode>()),
-            DotktDelegateSlot = new TypeNode.Fqn("System.Func`1", new[] { nullableCs }) };
+            KoltDelegateSlot = new TypeNode.Fqn("System.Func`1", new[] { nullableCs }) };
         var closure = new BirNewClosure { ClosureType = SourceType("ReturnClosure"), Method = "invoke",
             FuncType = new TypeNode.Fn(false, cs, Array.Empty<TypeNode>()), Captures = Array.Empty<IBirExpression>(),
-            DotktDelegateSlot = new TypeNode.Fqn("System.Func`1", new[] { cs }) };
+            KoltDelegateSlot = new TypeNode.Fqn("System.Func`1", new[] { cs }) };
         var exemptType = new BirParameter { Name = "nestedContract", Type = new TypeNode.Fqn("parameterTarget", new TypeNode[] {
             new TypeNode.Fn(false, cs, Array.Empty<TypeNode>()),
         }) };

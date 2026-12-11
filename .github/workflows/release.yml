@@ -1,6 +1,6 @@
 # Kolt release publishing is intentionally NOT configured yet (issue #3).
 #
-# The inherited DotKt workflow published the five DotKt packages to the upstream
+# The inherited Kolt workflow published the five Kolt packages to the upstream
 # feed at dotkt.utatane.dev on every `v*` tag. Kolt is a separate project with
 # its own package identity (issue #1); until a release identity, feed and
 # credentials are configured in a dedicated change, there must be no path from

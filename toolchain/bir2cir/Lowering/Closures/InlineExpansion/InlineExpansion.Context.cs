@@ -1,5 +1,5 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // A file expansion owns one worklist and lexical cursor. The identity source is
 // shared across files; labels and mutable expansion requests belong to this file.

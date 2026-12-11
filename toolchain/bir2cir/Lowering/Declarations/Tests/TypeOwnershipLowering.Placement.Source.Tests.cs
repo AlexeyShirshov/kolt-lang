@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class TypeOwnershipLowering
 {
@@ -13,8 +13,8 @@ static partial class TypeOwnershipLowering
         var bound = new TypeNode.Fqn("Example.Bound", new TypeNode[] { new TypeNode.Tv("type", 0) });
         var outerParameter = new BirTypeParameter { Name = "T", Constraints = new[] { bound } };
         var own = new BirTypeParameter { Name = "T", Constraints = Array.Empty<TypeNode>() };
-        var collision = new BirTypeParameter { Name = "dotkt$outer0" };
-        var secondCollision = new BirTypeParameter { Name = "dotkt$outer0$" };
+        var collision = new BirTypeParameter { Name = "kolt$outer0" };
+        var secondCollision = new BirTypeParameter { Name = "kolt$outer0$" };
         BirFunctionDeclaration Method(string name) => new() { Name = name, Params = Array.Empty<BirParameter>(),
             Ret = new TypeNode.Fqn("kotlin.Unit"), Body = Array.Empty<IBirStatement>() };
         var firstMoved = Method("first"); firstMoved.SemanticOwner = "Outer.Inner";
@@ -64,7 +64,7 @@ static partial class TypeOwnershipLowering
             && alreadyPlaced.NestedIn.Value == "Carrier" && !alreadyPlaced.SemanticOwner.IsPresent
             && alreadyPlaced.Vis.IsNull, "explicit nesting or unrelated field presence changed");
         var capture = inner.CapturedTypeParams.Value.Single();
-        Require(!ReferenceEquals(capture, outerParameter) && capture.Name.Value == "dotkt$outer0$$"
+        Require(!ReferenceEquals(capture, outerParameter) && capture.Name.Value == "kolt$outer0$$"
             && outerParameter.Name.Value == "T" && capture.Constraints.Value.SequenceEqual(new[] { bound })
             && !ReferenceEquals(capture.Constraints.Value, outerParameter.Constraints.Value)
             && ReferenceEquals(inner.TypeParams.Value[0], own) && ReferenceEquals(inner.TypeParams.Value[1], collision)

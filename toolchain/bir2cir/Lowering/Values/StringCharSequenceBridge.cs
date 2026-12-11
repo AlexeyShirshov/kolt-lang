@@ -2,16 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 static partial class StringCharSequenceBridge
 {
-    const string CharSeq = "dotkt$CharSequence";
-    const string Adapter = "dotkt$StringCharSequence";
+    const string CharSeq = "kolt$CharSequence";
+    const string Adapter = "kolt$StringCharSequence";
     static readonly HashSet<string> StringTokens = new(StringComparer.Ordinal)
         { "kotlin.String", "System.String", "string" };
-    // A StringBuilder is a non-String CharSequence that does NOT implement the synthetic `dotkt$CharSequence`; flowing
+    // A StringBuilder is a non-String CharSequence that does NOT implement the synthetic `kolt$CharSequence`; flowing
     // one into a CharSequence slot is snapshot to a String first. Every spelling the static
     // type can carry at this stage (the Kotlin typealias, the JDK class it aliases, the CLR type it lowers to).
     static readonly HashSet<string> StringBuilderTokens = new(StringComparer.Ordinal)
@@ -22,7 +22,7 @@ static partial class StringCharSequenceBridge
     // ilemit's `_types`). Fresh per process; non-reference builds only. `_fired` tracks whether a wrap was authored.
     static bool _adapterEmitted;
     static bool _fired;
-    // #170 — lifted lambdas bound into a `dotkt$CharSequence`-returning delegate (from CharSeqStringLowering). Null-safe.
+    // #170 — lifted lambdas bound into a `kolt$CharSequence`-returning delegate (from CharSeqStringLowering). Null-safe.
     static CharSeqStringLowering.CharSeqRetLambdas _retLambdas;
 
     internal static JsonObject RestoreMaterializedValue(JsonObject value, TypeNode source, TypeNode target) =>

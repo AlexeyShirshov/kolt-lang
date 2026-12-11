@@ -1,11 +1,11 @@
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Variance -> invariance type-argument REALIGNMENT for invariant @ClrTypeAlias collection generics.
 //
-// kotc's frontend approximates a use-site `in`/`out` variance projection to `kotlin.Any` (harmless on the JVM = erased).
+// koltc's frontend approximates a use-site `in`/`out` variance projection to `kotlin.Any` (harmless on the JVM = erased).
 // e.g. `val name: String by data` (data: Map<String, Any?>): the property-delegate getValue chain calls
 // `getOrImplicitDefault<K,V>(this)` on a receiver the frontend views as `Map<in String, V>` — so it infers
 // `K = kotlin.Any` for the call while the ACTUAL receiver is `Map<String, V>`. On the CLR `IDictionary<,>` is INVARIANT:
@@ -115,7 +115,7 @@ static partial class MapVarianceRealign
     static TypeNode[] InvariantGenericArgs(TypeNode t) =>
         t is TypeNode.Fqn { Args: { } args } f && InvariantCollections.Contains(f.Name) ? args : null;
     // The `in`/`out` use-site variance over-approximation is `kotlin.Any` — but a projected key/value is genuinely
-    // NULLABLE (`Map<in K, V>` -> the key projects to `Any?`), so post-#37/#48 kotc emits the marker as the wrapped
+    // NULLABLE (`Map<in K, V>` -> the key projects to `Any?`), so post-#37/#48 koltc emits the marker as the wrapped
     // `{t:nullable,of:kotlin.Any}` rather than a bare `kotlin.Any` (pre-#48 the `?` was a retired scalar flag, leaving a
     // bare Fqn here). See through the nullability wrapper so the realignment still recognizes the approximation and
     // restores the concrete constraint arg — without this, a `MutableMap<Any?, MutableList<T>>` inlined receiver in

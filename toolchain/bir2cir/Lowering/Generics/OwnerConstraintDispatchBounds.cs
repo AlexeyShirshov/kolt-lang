@@ -3,8 +3,8 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // A physical dispatch plan, indexed in its declaration's actual parameter
 // frame. This is not a Kotlin source-bounds or round-trip header capability.

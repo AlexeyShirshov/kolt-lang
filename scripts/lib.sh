@@ -16,17 +16,17 @@ SCRIPT_NAME="${SCRIPT_NAME:-$(basename -- "$0")}"
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 
 # --- canonical artifact paths (single source) ------------------------------------------------------
-KOTC="$ROOT/toolchain/kotc/build/install/kotc/bin/kotc"
+KOTC="$ROOT/toolchain/koltc/build/install/koltc/bin/koltc"
 ILEMIT_DLL="$ROOT/build/ilemit-bin/ilemit.dll"
 BIR2CIR_DLL="$ROOT/build/bir2cir-bin/bir2cir.dll"
 DLL2KLIB_DLL="$ROOT/build/dll2klib-bin/dll2klib.dll"
-FE_KLIB="$ROOT/build/clr-stdlib-frontend-klib/kotlin-stdlib-clr-frontend.klib"
-STDLIB_REF_DLL="$ROOT/build/clr-stdlib/dll/DotKt.Private.Stdlib.dll"
-STDLIB_RT_DLL="$ROOT/build/clr-stdlib-rt/dll/DotKt.Stdlib.dll"
-DOTKT_TFM="${DOTKT_TFM:-net10.0}"
-DOTKT_TARGET_FRAMEWORK_MONIKER="${DOTKT_TARGET_FRAMEWORK_MONIKER:-.NETCoreApp,Version=v10.0}"
-DOTKT_RUNTIME_FRAMEWORK_NAME="${DOTKT_RUNTIME_FRAMEWORK_NAME:-Microsoft.NETCore.App}"
-DOTKT_RUNTIME_FRAMEWORK_VERSION="${DOTKT_RUNTIME_FRAMEWORK_VERSION:-10.0.0}"
+FE_KLIB="$ROOT/build/clr-stdlib-frontend-klib/kolt-stdlib-clr-frontend.klib"
+STDLIB_REF_DLL="$ROOT/build/clr-stdlib/dll/Kolt.Private.Stdlib.dll"
+STDLIB_RT_DLL="$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll"
+KOLT_TFM="${KOLT_TFM:-net10.0}"
+KOLT_TARGET_FRAMEWORK_MONIKER="${KOLT_TARGET_FRAMEWORK_MONIKER:-.NETCoreApp,Version=v10.0}"
+KOLT_RUNTIME_FRAMEWORK_NAME="${KOLT_RUNTIME_FRAMEWORK_NAME:-Microsoft.NETCore.App}"
+KOLT_RUNTIME_FRAMEWORK_VERSION="${KOLT_RUNTIME_FRAMEWORK_VERSION:-10.0.0}"
 
 # The direct-run scripts do not receive MSBuild's @(ReferencePath), so construct the equivalent framework compile
 # set from the installed Microsoft.NETCore.App.Ref targeting pack.  This is an authoritative pack enumeration, not
@@ -37,18 +37,18 @@ need_dotnet_reference_sets() {
 	sdk_root="$(dotnet --list-sdks | sed -n 's/^.*\[\(.*\)\]$/\1/p' | tail -1)"
 	[[ -n "$sdk_root" ]] || die "could not locate the dotnet SDK root"
 	dotnet_root="$(dirname "$sdk_root")"
-	DOTNET_REFPACK_DIR="$(find "$dotnet_root/packs/Microsoft.NETCore.App.Ref" -type d -path "*/ref/$DOTKT_TFM" 2>/dev/null | sort -V | tail -1)"
-	[[ -d "$DOTNET_REFPACK_DIR" ]] || die "Microsoft.NETCore.App.Ref for $DOTKT_TFM is not installed under $dotnet_root/packs"
+	DOTNET_REFPACK_DIR="$(find "$dotnet_root/packs/Microsoft.NETCore.App.Ref" -type d -path "*/ref/$KOLT_TFM" 2>/dev/null | sort -V | tail -1)"
+	[[ -d "$DOTNET_REFPACK_DIR" ]] || die "Microsoft.NETCore.App.Ref for $KOLT_TFM is not installed under $dotnet_root/packs"
 	mapfile -t FRAMEWORK_COMPILE_REF_PATHS < <(find "$DOTNET_REFPACK_DIR" -maxdepth 1 -type f -name '*.dll' | LC_ALL=C sort)
 	FRAMEWORK_COMPILE_REFS="$(refset_join "${FRAMEWORK_COMPILE_REF_PATHS[@]}")"
 
-	local major="${DOTKT_TFM#net}"; major="${major%%.*}"
+	local major="${KOLT_TFM#net}"; major="${major%%.*}"
 	local runtime_line runtime_base runtime_ver
 	runtime_line="$(dotnet --list-runtimes | awk -v m="$major." '$1=="Microsoft.NETCore.App" && index($2,m)==1' | sort -V | tail -1)"
 	runtime_ver="$(awk '{print $2}' <<<"$runtime_line")"
 	runtime_base="$(sed -n 's/^.*\[\(.*\)\]$/\1/p' <<<"$runtime_line")"
 	DOTNET_RUNTIME_DIR="$runtime_base/$runtime_ver"
-	[[ -d "$DOTNET_RUNTIME_DIR" ]] || die "Microsoft.NETCore.App runtime for $DOTKT_TFM is not installed"
+	[[ -d "$DOTNET_RUNTIME_DIR" ]] || die "Microsoft.NETCore.App runtime for $KOLT_TFM is not installed"
 }
 
 refset_join() { # <path-or-semicolon-set>... -> one normalized semicolon list
@@ -67,7 +67,7 @@ refset_join() { # <path-or-semicolon-set>... -> one normalized semicolon list
 write_runtimeconfig() { # <output-dir> <assembly-name>
 	local output_dir="$1" assembly_name="$2"
 	printf '{"runtimeOptions":{"tfm":"%s","framework":{"name":"%s","version":"%s"}}}\n' \
-		"$DOTKT_TFM" "$DOTKT_RUNTIME_FRAMEWORK_NAME" "$DOTKT_RUNTIME_FRAMEWORK_VERSION" \
+		"$KOLT_TFM" "$KOLT_RUNTIME_FRAMEWORK_NAME" "$KOLT_RUNTIME_FRAMEWORK_VERSION" \
 		> "$output_dir/$assembly_name.runtimeconfig.json"
 }
 
@@ -89,7 +89,7 @@ run_stdlib_stage() { # <stderr-log> <command> [args...] — partial output never
 	}
 }
 need_kotc() {
-	[[ -x "$KOTC" ]] || { info "building kotc (gradlew :kotc:installDist)" >&2; (cd "$ROOT" && ./gradlew -q :kotc:installDist); }
+	[[ -x "$KOTC" ]] || { info "building koltc (gradlew :koltc:installDist)" >&2; (cd "$ROOT" && ./gradlew -q :koltc:installDist); }
 }
 need_tool() { # <name> — ensure build/<name>-bin/<name>.dll exists; lazy
 	local t="$1" dll="$ROOT/build/$1-bin/$1.dll"
@@ -100,16 +100,16 @@ build_tool() { # <name> — UNCONDITIONAL build (the verify gates use this: they
 }
 # --- toolchain fingerprint: rebuild a stdlib artifact when the toolchain that BAKED it changed --------
 # (GitHub #13) need_fe_klib/need_stdlib_ref/need_stdlib_rt used to rebuild ONLY when the artifact was
-# MISSING — so a kotlin-stdlib-clr-frontend.klib / DotKt.Private.Stdlib.dll / DotKt.Stdlib.dll baked by an
+# MISSING — so a kolt-stdlib-clr-frontend.klib / Kolt.Private.Stdlib.dll / Kolt.Stdlib.dll baked by an
 # OLDER toolchain (or left by another branch's build) was silently reused against a NEWER compile: a
 # false-RED, and — worse — a silent stale-GREEN (a case passing against a stale bake, breaking on the next
-# fresh one). Each of the three artifacts is a deterministic function of its INPUTS (the installed kotc, the
+# fresh one). Each of the three artifacts is a deterministic function of its INPUTS (the installed koltc, the
 # relevant native tool dlls, and the stdlib source tree); we hash those inputs into a sidecar
 # '<artifact>.toolstamp' and rebuild on MISMATCH, not just absence. The hash covers CONTENT+PATH, never mtime:
 # installDist/dotnet build may replace an unchanged output and refresh its mtime on every pack invocation.
 # An mtime stamp therefore invalidates itself after pack rebuilds the tools (#223), while a content stamp keeps
 # unchanged packs idempotent and still rejects every actual tool/source/reference-pack content change.
-KOTC_INSTALL_DIR="$ROOT/toolchain/kotc/build/install/kotc"
+KOTC_INSTALL_DIR="$ROOT/toolchain/koltc/build/install/koltc"
 STDLIB_SRC_DIR="$ROOT/libraries/stdlib"
 STDLIB_BUILD_LIB="$ROOT/scripts/lib.sh"
 
@@ -125,7 +125,7 @@ _toolstamp() {
 		| awk '{print $1}'
 }
 # Every stdlib artifact includes the exact framework declaration catalog and its dll2klib projector.
-# klib adds kotc + sources (no IL: ilemit/bir2cir are irrelevant to its bytes). ref adds the backend tools;
+# klib adds koltc + sources (no IL: ilemit/bir2cir are irrelevant to its bytes). ref adds the backend tools;
 # rt also consumes the REF dll through bir2cir's compile-reference set.
 _stdlib_reference_stamp() {
 	need_tool dll2klib
@@ -138,7 +138,7 @@ _toolstamp_with_stdlib_references() {
 	{ _stdlib_reference_stamp; _toolstamp "$@"; } | sha256sum | awk '{print $1}'
 }
 stdlib_build_configuration() {
-	local configuration="${DOTKT_BUILD_CONFIGURATION:-Debug}"
+	local configuration="${KOLT_BUILD_CONFIGURATION:-Debug}"
 	if [[ "${configuration,,}" == release ]]; then printf 'Release\n'; else printf 'Debug\n'; fi
 }
 _toolstamp_with_configuration() {
@@ -151,12 +151,12 @@ _toolstamp_rt()   { _toolstamp_with_configuration "$KOTC_INSTALL_DIR" "$BIR2CIR_
 # _stamp_fresh <artifact> <fingerprint>: true iff the artifact exists AND its sidecar records this fingerprint.
 _stamp_fresh() { [[ -e "$1" && -f "$1.toolstamp" && "$(cat "$1.toolstamp" 2>/dev/null)" == "$2" ]]; }
 
-need_fe_klib() { # the CLR frontend stdlib KLIB (kotc -classpath input); rebuild if missing OR toolchain changed
+need_fe_klib() { # the CLR frontend stdlib KLIB (koltc -classpath input); rebuild if missing OR toolchain changed
 	_stamp_fresh "$FE_KLIB" "$(_toolstamp_klib)" && return 0
 	info "building CLR frontend stdlib klib (missing or toolchain fingerprint changed)" >&2
 	# Explicitly propagate failure even when a caller tests this function (disabling Bash errexit).
 	bash "$ROOT/scripts/build-stdlib-klib.sh" >/dev/null 2>&1 || return $?
-	# Recompute post-build: build-stdlib-klib.sh may itself build kotc (need_kotc), moving input mtimes.
+	# Recompute post-build: build-stdlib-klib.sh may itself build koltc (need_kotc), moving input mtimes.
 	_toolstamp_klib > "$FE_KLIB.toolstamp"
 }
 need_stdlib_ref() { # the stdlib REFERENCE dll; rebuild if missing OR toolchain changed

@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class DefaultArgSplice
 {
     internal static void SourcePreparationSelfTest()
     {
         // The two independently compiled modules both allocated the same local slot.
-        const string slot = "dotkt$local0";
+        const string slot = "kolt$local0";
         var callerSlot = new BirLocal { Name = slot, Sty = new TypeNode.Fqn("Counter") };
         var payload = new BirValueBlock {
             Stmts = new IBirStatement[] { new BirVariable { Name = slot, Type = callerSlot.Sty,

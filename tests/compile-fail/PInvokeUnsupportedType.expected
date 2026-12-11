@@ -1,2 +1,2 @@
 PInvokeUnsupportedType.kt(4,
-error DOTKTPINVOKE001: P/Invoke 'unsupportedPInvoke' string return requires an explicit CharSet or MarshalAs encoding
+error KOLTPINVOKE001: P/Invoke 'unsupportedPInvoke' string return requires an explicit CharSet or MarshalAs encoding

@@ -3,8 +3,8 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Klib.Metadata;
+using Kolt.Bir;
+using Kolt.Klib.Metadata;
 
 if (args.Length is < 2 or > 5)
     throw new ArgumentException(
@@ -55,7 +55,7 @@ static void VerifyDll(string path)
         if (attr.Constructor.Kind != HandleKind.MethodDefinition) continue;
         var type = metadata.GetTypeDefinition(metadata.GetMethodDefinition((MethodDefinitionHandle)attr.Constructor).GetDeclaringType());
         var carrier = metadata.GetString(type.Name);
-        if (metadata.GetString(type.Namespace) != "DotKt.Runtime.CompilerServices" ||
+        if (metadata.GetString(type.Namespace) != "Kolt.Runtime.CompilerServices" ||
             carrier is not ("KotlinSourceAnnotationsAttribute" or "KotlinSourceCallableAttribute")) continue;
         var blob = metadata.GetBlobReader(attr.Value);
         Require(blob.ReadUInt16() == 1, "malformed Kotlin annotation carrier");
@@ -86,7 +86,7 @@ static void VerifyDll(string path)
                 (MethodAttributes.Static | MethodAttributes.PinvokeImpl),
             $"{name} is not a static PinvokeImpl MethodDef");
         Require(method.RelativeVirtualAddress == 0, $"{name} unexpectedly has a managed method body");
-        Require(metadata.GetString(metadata.GetModuleReference(import.Module).Name) == "dotkt_pinvoke_probe",
+        Require(metadata.GetString(metadata.GetModuleReference(import.Module).Name) == "kolt_pinvoke_probe",
             $"{name} has the wrong native module");
         if (name is "checkUtf16" or "checkUtf8")
         {
@@ -144,7 +144,7 @@ static void VerifyKlib(string path)
             argument => String(fragment, argument.NameId),
             argument => argument.Value,
             StringComparer.Ordinal);
-        Require(StringValue(fragment, arguments["dllName"]) == "dotkt_pinvoke_probe",
+        Require(StringValue(fragment, arguments["dllName"]) == "kolt_pinvoke_probe",
             $"{name} lost its DllImport library name");
         Require(EnumValue(fragment, arguments["CallingConvention"]) ==
                 "System.Runtime.InteropServices.CallingConvention.Winapi" || name is "add" or "options",
@@ -203,7 +203,7 @@ static void VerifyCSharpKlib(string path)
             QualifiedName(fragment, annotation.Id) == "System.Runtime.InteropServices.DllImportAttribute");
         var arguments = import.Argument.ToDictionary(
             argument => String(fragment, argument.NameId), argument => argument.Value, StringComparer.Ordinal);
-        Require(StringValue(fragment, arguments["dllName"]) == "dotkt_pinvoke_probe",
+        Require(StringValue(fragment, arguments["dllName"]) == "kolt_pinvoke_probe",
             $"C# {name} lost its DllImport library name");
     }
 

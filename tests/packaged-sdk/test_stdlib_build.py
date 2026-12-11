@@ -12,11 +12,11 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILDS = {
-    "klib": ("build-stdlib-klib.sh", "need_fe_klib", "clr-stdlib-frontend-klib/kotlin-stdlib-clr-frontend.klib"),
-    "ref": ("build-stdlib-ref.sh", "need_stdlib_ref", "clr-stdlib/dll/DotKt.Private.Stdlib.dll"),
-    "rt": ("build-stdlib-rt.sh", "need_stdlib_rt", "clr-stdlib-rt/dll/DotKt.Stdlib.dll"),
+    "klib": ("build-stdlib-klib.sh", "need_fe_klib", "clr-stdlib-frontend-klib/kolt-stdlib-clr-frontend.klib"),
+    "ref": ("build-stdlib-ref.sh", "need_stdlib_ref", "clr-stdlib/dll/Kolt.Private.Stdlib.dll"),
+    "rt": ("build-stdlib-rt.sh", "need_stdlib_rt", "clr-stdlib-rt/dll/Kolt.Stdlib.dll"),
 }
-STAGES = ("klib:kotc", "ref:kotc", "ref:bir2cir", "ref:ilemit", "rt:kotc", "rt:bir2cir", "rt:ilemit")
+STAGES = ("klib:koltc", "ref:koltc", "ref:bir2cir", "ref:ilemit", "rt:koltc", "rt:bir2cir", "rt:ilemit")
 
 # Only compiler processes are replaced; script control flow, fingerprints and packaging remain real.
 COMPILER = r'''#!/usr/bin/env python3
@@ -26,10 +26,10 @@ import sys
 import time
 
 args = sys.argv[1:]
-if Path(sys.argv[0]).name == "kotc":
+if Path(sys.argv[0]).name == "koltc":
     output = Path(args[args.index("-d") + 1])
-    stage = "kotc"
-    if os.environ.get("DOTKT_BUILD_KLIB") == "1":
+    stage = "koltc"
+    if os.environ.get("KOLT_BUILD_KLIB") == "1":
         kind = "klib"
     else:
         kind = "shared" if "clr-stdlib-shared" in output.parts else ("rt" if "clr-stdlib-rt" in output.parts else "ref")
@@ -37,15 +37,15 @@ if Path(sys.argv[0]).name == "kotc":
 elif args[0] in ("build", "pack"):
     with open(os.environ["TRACE"], "a") as trace:
         trace.write(args[0] + "\n")
-    if args[0] == "build" and "DOTKT_TEST_SOURCE_REVISION" in os.environ:
+    if args[0] == "build" and "KOLT_TEST_SOURCE_REVISION" in os.environ:
         # MSBuild can update SourceLink/PDB bytes after a commit without any C# source mtime changing.
         output = Path(args[args.index("-o") + 1])
         output.mkdir(parents=True, exist_ok=True)
-        (output / "SourceLink.pdb").write_text(os.environ["DOTKT_TEST_SOURCE_REVISION"])
+        (output / "SourceLink.pdb").write_text(os.environ["KOLT_TEST_SOURCE_REVISION"])
         for dll in output.glob("*.dll"):
             # A changed deterministic PDB ID also changes the DLL's debug directory, which is part of
             # the backend DLL fingerprint even though its C# implementation sources are unchanged.
-            dll.write_text(dll.name + " " + os.environ["DOTKT_TEST_SOURCE_REVISION"])
+            dll.write_text(dll.name + " " + os.environ["KOLT_TEST_SOURCE_REVISION"])
     sys.exit(0)
 elif Path(args[0]).stem == "dll2klib":
     stage, kind = "dll2klib", "refs"
@@ -85,7 +85,7 @@ if stage == "dll2klib":
 
 class StdlibBuildTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix="dotkt-stdlib-build-")
+        self.temp = tempfile.TemporaryDirectory(prefix="kolt-stdlib-build-")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "repo with spaces"
         self.root.mkdir()
@@ -100,18 +100,18 @@ class StdlibBuildTests(unittest.TestCase):
         for name in ("common/src", "clr/common", "src", "unsigned/src"):
             (self.root / "libraries/stdlib" / name).mkdir(parents=True, exist_ok=True)
         self.write("libraries/stdlib/src/Empty.kt", "// fixture source\n")
-        self.write("toolchain/kotc/build/install/kotc/bin/kotc", COMPILER, executable=True)
+        self.write("toolchain/koltc/build/install/koltc/bin/koltc", COMPILER, executable=True)
         self.write("bin/dotnet", COMPILER, executable=True)
         self.write("gradlew", "#!/usr/bin/env bash\nexit 0\n", executable=True)
         for tool in ("bir2cir", "ilemit", "dll2klib"):
             self.write(f"build/{tool}-bin/{tool}.dll", "fixture tool\n")
-        self.write("build/msbuild-bin/DotKt.Build.dll", "fixture build task\n")
+        self.write("build/msbuild-bin/Kolt.Build.dll", "fixture build task\n")
         self.write("refs/Framework.dll", "fixture reference\n")
         self.env = dict(os.environ, PATH=str(self.root / "bin") + os.pathsep + os.environ["PATH"],
                         TRACE=str(self.trace), DOTNET_REFPACK_DIR=str(self.root / "refs"),
                         FRAMEWORK_COMPILE_REFS=str(self.root / "refs/Framework.dll"))
-        self.env.pop("DOTKT_BUILD_KLIB", None)
-        self.env.pop("DOTKT_BUILD_CONFIGURATION", None)
+        self.env.pop("KOLT_BUILD_KLIB", None)
+        self.env.pop("KOLT_BUILD_CONFIGURATION", None)
         self.env.pop("FAIL_STAGE", None)
 
     def copy(self, name):
@@ -156,7 +156,7 @@ class StdlibBuildTests(unittest.TestCase):
                                         ("Release", None), ("Debug", "Debug"), ("Profile", None)):
             with self.subTest(configuration=configuration, expected=expected):
                 if configuration is not None:
-                    self.env["DOTKT_BUILD_CONFIGURATION"] = configuration
+                    self.env["KOLT_BUILD_CONFIGURATION"] = configuration
                 if self.trace.exists():
                     self.trace.unlink()
                 if configuration_log.exists():
@@ -169,7 +169,7 @@ class StdlibBuildTests(unittest.TestCase):
                 else:
                     self.assertEqual(configuration_log.read_text().splitlines(), ["ref:" + expected, "rt:" + expected])
                     if configuration is not None:
-                        self.assertNotIn("klib:kotc", self.calls(), "physical carrier transport invalidated frontend KLIB")
+                        self.assertNotIn("klib:koltc", self.calls(), "physical carrier transport invalidated frontend KLIB")
 
     def test_partial_failures_stop_direct_builds(self):
         for stage in STAGES:
@@ -193,13 +193,13 @@ class StdlibBuildTests(unittest.TestCase):
         for kind in ("ref", "rt"):
             with self.subTest(kind=kind):
                 self.assert_failed_at(self.run_bash(f"bash scripts/{BUILDS[kind][0]}",
-                                                   kind + ":kotc"), kind + ":kotc")
+                                                   kind + ":koltc"), kind + ":koltc")
 
     def test_unified_build_stops_at_each_failed_stage(self):
-        for stage in ("shared:kotc", *STAGES[2:4], *STAGES[5:]):
+        for stage in ("shared:koltc", *STAGES[2:4], *STAGES[5:]):
             with self.subTest(stage=stage):
                 self.assert_failed_at(self.run_bash("bash scripts/build-stdlib.sh --emit", stage), stage)
-        self.assert_failed_at(self.run_bash("bash scripts/build-stdlib.sh", "shared:kotc"), "shared:kotc")
+        self.assert_failed_at(self.run_bash("bash scripts/build-stdlib.sh", "shared:koltc"), "shared:koltc")
         result = self.run_bash("bash scripts/build-stdlib.sh --emit")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -243,8 +243,8 @@ class StdlibBuildTests(unittest.TestCase):
     def test_preparing_pack_inputs_leaves_the_packed_feed_untouched(self):
         result = self.run_bash("bash scripts/pack-nuget.sh")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.write("build/nuget-feed/DotKt.Toolchain.nupkg", "existing package bytes\n")
-        package = self.root / "build/nuget-feed/DotKt.Toolchain.nupkg"
+        self.write("build/nuget-feed/Kolt.Toolchain.nupkg", "existing package bytes\n")
+        package = self.root / "build/nuget-feed/Kolt.Toolchain.nupkg"
         timestamp = package.stat().st_mtime_ns
         self.trace.unlink()
 
@@ -259,7 +259,7 @@ class StdlibBuildTests(unittest.TestCase):
         guide = self.root / "docs/user/getting-started.md"
         original = guide.read_text()
         command = next(line for line in original.splitlines()
-                       if line.startswith("dotnet new install DotKt.Templates@"))
+                       if line.startswith("dotnet new install Kolt.Templates@"))
         package = command.split()[3]
         stale_command = command.replace(package, package + "-stale")
         for name, content in (
@@ -271,7 +271,7 @@ class StdlibBuildTests(unittest.TestCase):
                 guide.write_text(content)
                 result = self.run_bash("bash scripts/pack-nuget.sh")
                 self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-                message = "stale Templates install version" if name == "mixed" else "no 'dotnet new install DotKt.Templates@"
+                message = "stale Templates install version" if name == "mixed" else "no 'dotnet new install Kolt.Templates@"
                 self.assertIn(message, result.stderr)
                 self.assertEqual(self.calls(), [], "version drift must fail before compiler builds")
         guide.write_text(original)
@@ -282,7 +282,7 @@ class StdlibBuildTests(unittest.TestCase):
 
     def prepare_make(self):
         self.copy("Makefile")
-        self.write("toolchain/kotc/build.gradle.kts", "// fixture build\n")
+        self.write("toolchain/koltc/build.gradle.kts", "// fixture build\n")
         self.write("settings.gradle.kts", "// fixture settings\n")
         for tool in ("ilemit", "bir2cir", "dll2klib", "msbuild"):
             self.write(f"toolchain/{tool}/Fixture.cs", "// unchanged compiler source\n")
@@ -295,12 +295,12 @@ class StdlibBuildTests(unittest.TestCase):
             with self.subTest(jobs=jobs):
                 # Preserve already-built tools, then simulate a Kotlin-only commit. Compiler-source mtimes
                 # stay unchanged; only the next MSBuild invocation knows its SourceLink metadata is stale.
-                self.env["DOTKT_TEST_SOURCE_REVISION"] = f"previous-{jobs}"
+                self.env["KOLT_TEST_SOURCE_REVISION"] = f"previous-{jobs}"
                 result = self.run_bash("bash scripts/pack-nuget.sh")
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.trace.unlink()
                 self.write("libraries/stdlib/src/Empty.kt", f"// Kotlin-only edit {jobs}\n")
-                self.env["DOTKT_TEST_SOURCE_REVISION"] = f"current-{jobs}"
+                self.env["KOLT_TEST_SOURCE_REVISION"] = f"current-{jobs}"
                 command = f"make -j{jobs} pack"
                 result = self.run_bash(command)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -328,14 +328,14 @@ class StdlibBuildTests(unittest.TestCase):
                  (4, "build/" + BUILDS["rt"][2], ("rt",), "reference"))
         for index, (jobs, goal, kinds, changed) in enumerate(cases):
             with self.subTest(jobs=jobs, goal=goal, changed=changed):
-                self.env["DOTKT_TEST_SOURCE_REVISION"] = f"previous-{index}"
+                self.env["KOLT_TEST_SOURCE_REVISION"] = f"previous-{index}"
                 # Start with coherent artifacts and settle all timestamp prerequisites, including the launcher.
                 result = self.run_bash("bash scripts/pack-nuget.sh && make stdlib")
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.trace.unlink()
                 # Neither tool metadata nor reference bytes must rely on a source/output mtime signal.
                 if changed == "tools":
-                    self.env["DOTKT_TEST_SOURCE_REVISION"] = f"current-{index}"
+                    self.env["KOLT_TEST_SOURCE_REVISION"] = f"current-{index}"
                 else:
                     reference = self.root / "build" / BUILDS["ref"][2]
                     previous = reference.stat()

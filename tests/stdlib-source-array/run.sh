@@ -19,7 +19,7 @@ stdlib_fragment_args
 stdlib_reference_args
 rm -rf -- "$OUT/bir"
 
-env -u DOTKT_BUILD_KLIB "$KOTC" \
+env -u KOLT_BUILD_KLIB "$KOTC" \
     "${STDLIB_COMMON[@]}" "${STDLIB_SRC[@]}" "${STDLIB_UNSIGNED[@]}" "${STDLIB_CLR[@]}" \
     -Xallow-kotlin-package -Xexpect-actual-classes -Xstdlib-compilation -Xcontext-parameters \
     -Xreturn-value-checker=check -XXLanguage:+UnnamedLocalVariables \
@@ -30,7 +30,7 @@ env -u DOTKT_BUILD_KLIB "$KOTC" \
         exit 1
     }
 python3 "$ROOT/tests/stdlib-source-array/check-bir.py" "$OUT/bir"
-java --class-path "$ROOT/toolchain/kotc/build/install/kotc/lib/*" \
+java --class-path "$ROOT/toolchain/koltc/build/install/koltc/lib/*" \
     "$ROOT/tests/stdlib-source-array/ArrayMetadataProbe.java" "$FE_KLIB"
 
 # Only the small probe BIR is emitted. The normal canonical stdlib already supplies
@@ -41,7 +41,7 @@ rm -rf -- "$OUT/cir" "$OUT/dll"
 dotnet "$BIR2CIR_DLL" "$OUT/cir" --compile-refs "$bir_refs" "$OUT/bir/SourceArrayProbe.bir.json" \
     > "$OUT/bir2cir.log" 2>&1
 dotnet "$ILEMIT_DLL" "$OUT/dll" SourceArrayProbe --compile-refs "$emit_refs" \
-    --runtime-refs "$STDLIB_RT_DLL" --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" \
+    --runtime-refs "$STDLIB_RT_DLL" --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" \
     "$OUT/cir/"*.cir.json > "$OUT/ilemit.log" 2>&1
 cp "$STDLIB_RT_DLL" "$OUT/dll/"
 bash "$ROOT/tests/run-ilverify.sh" "$OUT/dll/SourceArrayProbe.dll"
@@ -66,7 +66,7 @@ jq -e 'any(.types[].methods[]?; .name == "Clone" and .ret.name == "kotlin.Any") 
             | [.params[].type.name]] | sort == [["System.Object","System.Object"], ["kotlin.Any","kotlin.Any"]])' \
     "$OUT/metadata-cir/NativeMetadataSlots.cir.json" >/dev/null
 dotnet "$ILEMIT_DLL" "$OUT/metadata-dll" NativeMetadataSlots --compile-refs "$metadata_refs" \
-    --runtime-refs "" --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" --build-stdlib=metadata \
+    --runtime-refs "" --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" --build-stdlib=metadata \
     "$OUT/metadata-cir/"*.cir.json > "$OUT/metadata-ilemit.log" 2>&1
 cp "$STDLIB_REF_DLL" "$OUT/metadata-dll/"
 bash "$ROOT/tests/run-ilverify.sh" "$OUT/metadata-dll/NativeMetadataSlots.dll"
@@ -76,18 +76,18 @@ dotnet "$BIR2CIR_DLL" "$OUT/property-cir" --compile-refs "$metadata_refs" --buil
     "$OUT/bir/MetadataPropertyReference.bir.json" > "$OUT/property-bir2cir.log" 2>&1
 property_cir="$OUT/property-cir/MetadataPropertyReference.cir.json"
 jq -e '[.types[] | select(.base.name? == "kotlin.reflect.ClrPropertyStub`1") | .ctors[].baseCtorRef] |
-    length == 1 and .[0].assembly == "DotKt.Private.Stdlib" and .[0].parameterTypes[0].name == "kotlin.String"
-    and .[0].parameterTypes[0].assembly == "DotKt.Private.Stdlib"
+    length == 1 and .[0].assembly == "Kolt.Private.Stdlib" and .[0].parameterTypes[0].name == "kotlin.String"
+    and .[0].parameterTypes[0].assembly == "Kolt.Private.Stdlib"
     and .[0].declaringType.args[0].name == "kotlin.Int"' "$property_cir" >/dev/null
 dotnet "$ILEMIT_DLL" "$OUT/metadata-dll" MetadataPropertyReference --compile-refs "$metadata_refs" \
-    --runtime-refs "" --target-framework-moniker "$DOTKT_TARGET_FRAMEWORK_MONIKER" --build-stdlib=metadata \
+    --runtime-refs "" --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" --build-stdlib=metadata \
     "$OUT/property-cir/"*.cir.json > "$OUT/property-ilemit.log" 2>&1
 bash "$ROOT/tests/run-ilverify.sh" "$OUT/metadata-dll/MetadataPropertyReference.dll"
 
 # This tiny source-owned builtin exercises the same checker split without another
 # whole-stdlib compile. Each invalid Kotlin form must still produce its diagnostic.
 negative_status=0
-env -u DOTKT_BUILD_KLIB "$KOTC" -Xallow-kotlin-package \
+env -u KOLT_BUILD_KLIB "$KOTC" -Xallow-kotlin-package \
     -classpath "$FE_KLIB:${STDLIB_REFERENCE_ARGS[1]}" \
     "$ROOT/tests/stdlib-source-array/NegativeProbe.kt" -d "$OUT/negative" \
     > "$OUT/negative.log" 2>&1 || negative_status=$?

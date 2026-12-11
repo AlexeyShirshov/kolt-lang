@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // A generic Kotlin iterator read yields an erased value. The actual consumer, not the iterator adapter,
 // owns its extraction into a native T. Select only the standard declaration/override relation; unrelated

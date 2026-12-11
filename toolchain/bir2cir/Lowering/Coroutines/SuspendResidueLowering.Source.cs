@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class SuspendResidueLowering
 {
@@ -28,7 +28,7 @@ static partial class SuspendResidueLowering
                     throw new NotSupportedException(
                         $"bir2cir: suspend-lowering: '{owner}.{name}' reached CIR still carrying the `suspend` modifier. "
                         + "Every suspend declaration in an application build is transformed into its cold Continuation "
-                        + "shape (state machine + `$dotkt_suspend` cold entry + public Task bridge), and a shape the "
+                        + "shape (state machine + `$kolt_suspend` cold entry + public Task bridge), and a shape the "
                         + "classifier refuses gets a call-time-throw COLD ENTRY rather than a retained original — so this "
                         + "is a cold-lowering MISS, not a supported residue.");
                 if (method.Abstract.OrDefault() || !method.Body.HasValue) continue;

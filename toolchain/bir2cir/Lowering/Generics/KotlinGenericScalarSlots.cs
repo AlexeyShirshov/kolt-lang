@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 
 // A non-reified Kotlin scalar parameter/result transports a value, not a request to
 // extract the caller's exact CLR T. Keep that witness in the declaration's generic

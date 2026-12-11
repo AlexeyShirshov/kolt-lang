@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Reflection.Emit;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
 using static ReferenceMetadataReader;
 
 sealed partial class ReferenceMetadataIndex
@@ -16,7 +16,7 @@ sealed partial class ReferenceMetadataIndex
         const string first = "MethodImplScopeA", second = "MethodImplScopeB";
         const string shadow = "MethodImplScopeShadow";
         const MethodAttributes slot = MethodAttributes.Public | MethodAttributes.Abstract | MethodAttributes.Virtual | MethodAttributes.NewSlot;
-        var directory = Directory.CreateTempSubdirectory("dotkt-methodimpl-scope-");
+        var directory = Directory.CreateTempSubdirectory("kolt-methodimpl-scope-");
         try
         {
             var foreign = new PersistedAssemblyBuilder(new AssemblyName(shadow), typeof(object).Assembly);
@@ -89,7 +89,7 @@ sealed partial class ReferenceMetadataIndex
                         selectedGeneric.DeclarationOwner, selectedGeneric.Parameters, selectedGeneric.Return, selectedGeneric.TypeParams);
                     // Exercise the Kotlin-owned interface branch with the same
                     // two real PE TypeDefs. Carrier admission is tested separately.
-                    index._dotKtOwners.Add(StripGenericArity(genericContract));
+                    index._koltOwners.Add(StripGenericArity(genericContract));
                     Stamp(new BirFunctionDeclaration { Name = "genericForward", ClrInterfaceImpls = new[] { descriptor } });
                     if (descriptor.MemberRef.Value.Assembly.Value != scope)
                         throw new InvalidOperationException("MethodImpl constraint verification lost the selected declaration");
@@ -138,7 +138,7 @@ sealed partial class ReferenceMetadataIndex
             var module = assembly.DefineDynamicModule(scope);
             assembly.SetCustomAttribute(new CustomAttributeBuilder(
                 typeof(AssemblyMetadataAttribute).GetConstructor([typeof(string), typeof(string)]),
-                [DotKtAssemblyMarkerKey, DotKtAssemblyMarkerValue]));
+                [KoltAssemblyMarkerKey, KoltAssemblyMarkerValue]));
             var argument = module.DefineType("MethodImplScope.Argument", TypeAttributes.Public).CreateType();
             var face = module.DefineType(contract + "`1", TypeAttributes.Public | TypeAttributes.Interface | TypeAttributes.Abstract);
             face.DefineGenericParameters("T");

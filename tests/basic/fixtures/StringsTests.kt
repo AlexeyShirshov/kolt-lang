@@ -219,7 +219,7 @@ class StringsTests {
         assertEquals(6, ub.get(b))       // 6
         assertEquals("length", da.name)  // length
 
-        // #242: kotc projects these exactly like the user-CharSequence references above. bir2cir owns the
+        // #242: koltc projects these exactly like the user-CharSequence references above. bir2cir owns the
         // String/StringBuilder/CharSequence physical accessor choice inside the generated forwarder.
         val stringBound: KProperty0<Int> = "kotlin"::length
         val stringUnbound: KProperty1<String, Int> = String::length

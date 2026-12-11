@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // Build the reflection value before Kotlin classifier/projection information is
 // erased. A variable leaf belongs to the caller's Kotlin type witness, never
@@ -13,7 +13,7 @@ static class ReflectedKotlinType
         "Iterable", "MutableIterable", "Collection", "MutableCollection", "List", "MutableList",
         "Set", "MutableSet", "Map", "MutableMap", "ArrayList", "HashSet",
     }.ToDictionary(name => "kotlin.collections." + name,
-        name => new TypeNode.Fqn("DotKt.Runtime.CompilerServices." + name + "Literal"), StringComparer.Ordinal);
+        name => new TypeNode.Fqn("Kolt.Runtime.CompilerServices." + name + "Literal"), StringComparer.Ordinal);
     internal static TypeNode CollectionLiteral(TypeNode type) => type switch {
         TypeNode.Nullable n => CollectionLiteral(n.Of),
         TypeNode.Oblivious o => CollectionLiteral(o.Of),
@@ -86,7 +86,7 @@ static class ReflectedKotlinType
             "star" => "reflectedStar", "in" => "reflectedIn", "out" => "reflectedOut", "invariant" => "reflectedInvariant",
             _ => throw new InvalidOperationException("Invalid reflected projection " + variance),
         };
-        return helpers.Bind(new BirCallStatic { Owner = new TypeNode.Fqn("DotKt.Runtime.CompilerServices.ReflectedTypeRuntimeKt"),
+        return helpers.Bind(new BirCallStatic { Owner = new TypeNode.Fqn("Kolt.Runtime.CompilerServices.ReflectedTypeRuntimeKt"),
             Method = method, Sig = shape == null ? [] : new[] { KType }, Args = shape == null ? [] : new[] { shape }, Ret = Projection, Sty = Projection });
     }
 
@@ -122,7 +122,7 @@ static class ReflectedKotlinType
             _ => MakeProjection("invariant", Value(argument, helpers, variable, selectClassifier), helpers),
         };
         BirCallStatic Call(string method, TypeNode[] signature, IBirExpression[] values, TypeNode result) =>
-            helpers.Bind(new BirCallStatic { Owner = new TypeNode.Fqn("DotKt.Runtime.CompilerServices.ReflectedTypeRuntimeKt"),
+            helpers.Bind(new BirCallStatic { Owner = new TypeNode.Fqn("Kolt.Runtime.CompilerServices.ReflectedTypeRuntimeKt"),
                 Method = method, Sig = signature, Args = values, Ret = result, Sty = result });
     }
 
@@ -156,7 +156,7 @@ static class ReflectedKotlinType
     }
 
     internal static IBirExpression MarkNullable(IBirExpression reflected, bool nullable, SourceHelperBinder helpers) =>
-        helpers.Bind(new BirCallStatic { Owner = new TypeNode.Fqn("DotKt.Runtime.CompilerServices.ReflectedTypeRuntimeKt"),
+        helpers.Bind(new BirCallStatic { Owner = new TypeNode.Fqn("Kolt.Runtime.CompilerServices.ReflectedTypeRuntimeKt"),
             Method = "reflectedWitnessType", Sig = new TypeNode[] { new TypeNode.Fqn("kotlin.Any"), Boolean },
             Args = new[] { reflected, new BirConstant { Type = Boolean, Value = new BirLiteral.BooleanLiteral(nullable) } }, Ret = KType, Sty = KType });
 
@@ -165,7 +165,7 @@ static class ReflectedKotlinType
     {
         BirConstant Text(string value) => new() { Type = String, Value = new BirLiteral.TextLiteral(value) };
         return helpers.Bind(new BirCallStatic {
-            Owner = new TypeNode.Fqn("DotKt.Runtime.CompilerServices.ReflectedTypeRuntimeKt"), Method = "reflectedParameter",
+            Owner = new TypeNode.Fqn("Kolt.Runtime.CompilerServices.ReflectedTypeRuntimeKt"), Method = "reflectedParameter",
             Sig = new TypeNode[] { new TypeNode.Fqn("kotlin.Any"), String, new TypeNode.Fqn("kotlin.Int"), String, String, Boolean, Boolean, new TypeNode.Array(KType) },
             Args = new IBirExpression[] { new BirClassReference { Type = new TypeNode.Fqn(owner) }, Text(id),
                 KotlinTypeWitness.ConstantValue(index), Text(parameter.Name.Value), Text(parameter.Variance.OrDefault() ?? ""),

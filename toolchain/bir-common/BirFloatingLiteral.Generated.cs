@@ -2,7 +2,7 @@
 #nullable enable
 using System;
 using System.Text.Json.Nodes;
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public sealed record Float32Literal(int Bits) : BirLiteral
 {

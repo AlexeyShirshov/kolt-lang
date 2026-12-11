@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public abstract partial record TypeNode
 {
@@ -137,7 +137,7 @@ public abstract partial record TypeNode
                 }
                 if ((node.Clr) is { } value_clr)
                 {
-                    if (value_clr is not ("System.Func" or "System.Action" or "DotKt.Runtime.CompilerServices.KFunc" or "DotKt.Runtime.CompilerServices.KAction")) throw new ArgumentException();
+                    if (value_clr is not ("System.Func" or "System.Action" or "Kolt.Runtime.CompilerServices.KFunc" or "Kolt.Runtime.CompilerServices.KAction")) throw new ArgumentException();
                     writer.WritePropertyName("clr");
                     writer.WriteStringValue(value_clr);
                 }
@@ -424,7 +424,7 @@ public abstract partial record TypeNode
                     break;
                 case "clr":
                     value_clr = reader.GetString();
-                    if (value_clr is not null && value_clr is not ("System.Func" or "System.Action" or "DotKt.Runtime.CompilerServices.KFunc" or "DotKt.Runtime.CompilerServices.KAction")) throw new FormatException();
+                    if (value_clr is not null && value_clr is not ("System.Func" or "System.Action" or "Kolt.Runtime.CompilerServices.KFunc" or "Kolt.Runtime.CompilerServices.KAction")) throw new FormatException();
                     break;
                 default: reader.Skip(); break;
             }

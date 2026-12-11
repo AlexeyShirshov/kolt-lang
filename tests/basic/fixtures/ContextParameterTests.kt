@@ -189,7 +189,7 @@ fun aliasCapturedOuter(__recv0: Int): Int = aliasRunWith { this * 100 + __recv0 
 // emitted; the call-evaluation plan's binding ids are minted from `scopeCounter` WHILE it is emitted. Both used to
 // draw the `__recv` prefix, so they could produce one name in one frame — and ilemit registers a local before
 // emitting its initializer and resolves locals ahead of arguments, so the initializer read its own zero-initialized
-// local instead of the receiver. `Box(7).f()` yielded 99. The temps now live in the `dotkt$` namespace, which no
+// local instead of the receiver. `Box(7).f()` yielded 99. The temps now live in the `kolt$` namespace, which no
 // `__`-prefixed mint (and no user identifier) can equal.
 class AliasBox(val n: Int) { fun pick(x: Int = n): Int = x }
 fun aliasNormalize(x: AliasBox?): AliasBox = x ?: AliasBox(99)

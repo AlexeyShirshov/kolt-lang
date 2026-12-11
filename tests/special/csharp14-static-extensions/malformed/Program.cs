@@ -74,11 +74,11 @@ if (mode is "core-visibility" or "forged-core")
 {
     fileAttributeType = md.AddTypeDefinition(
         TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.BeforeFieldInit,
-        S("DotKt.Runtime.CompilerServices"), S("KotlinTypeMetadataAttribute"), attributeType,
+        S("Kolt.Runtime.CompilerServices"), S("KotlinTypeMetadataAttribute"), attributeType,
         firstField, fileAttributeCtor);
     coreAttributeType = md.AddTypeDefinition(
         TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.BeforeFieldInit,
-        S("DotKt.Runtime.CompilerServices"), S("KotlinMemberMetadataAttribute"), attributeType,
+        S("Kolt.Runtime.CompilerServices"), S("KotlinMemberMetadataAttribute"), attributeType,
         firstField, coreAttributeCtor);
 }
 
@@ -148,7 +148,7 @@ if (mode is "core-visibility" or "forged-core")
 {
     if (mode == "core-visibility")
         md.AddCustomAttribute(MetadataTokens.EntityHandle(TableIndex.Assembly, 1), assemblyMetadataCtor,
-            StructuredAttr(blob => { SerString(blob, "DotKt.Compiler"); SerString(blob, "metadata-v1"); }));
+            StructuredAttr(blob => { SerString(blob, "Kolt.Compiler"); SerString(blob, "metadata-v1"); }));
     md.AddCustomAttribute(fileAttributeType, generatedCtor, Attr());
     md.AddCustomAttribute(coreAttributeType, generatedCtor, Attr());
     md.AddCustomAttribute(implementationMethod, coreAttributeCtor,

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MessagePack;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 internal sealed record MemberInnerFactory(string Inner, string Declaration, int[] TypeArguments)
 {

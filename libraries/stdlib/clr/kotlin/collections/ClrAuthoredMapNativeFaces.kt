@@ -2,9 +2,9 @@
 
 package kotlin.collections
 
-import DotKt.Runtime.CompilerServices.KotlinMapDefaultSlots
-import DotKt.Runtime.CompilerServices.StarProjectionType
-import DotKt.Runtime.CompilerServices.starProjectionRuntimeType
+import Kolt.Runtime.CompilerServices.KotlinMapDefaultSlots
+import Kolt.Runtime.CompilerServices.StarProjectionType
+import Kolt.Runtime.CompilerServices.starProjectionRuntimeType
 
 @kotlin.clr.ClrTypeAlias("System.Collections.DictionaryEntry")
 private class ClrRawMapEntry(key: Any?, value: Any?)
@@ -24,7 +24,7 @@ private interface ClrAuthoredDictionaryEnumeratorFace : ClrAuthoredRawEnumerator
 }
 
 private class ClrAuthoredDictionaryEnumerator(source: Any) : ClrAuthoredDictionaryEnumeratorFace {
-    private val iterator = clrProjectedIterator<Map.Entry<*, *>>((source as KotlinMapDefaultSlots).dotktMapEntries())
+    private val iterator = clrProjectedIterator<Map.Entry<*, *>>((source as KotlinMapDefaultSlots).koltMapEntries())
     private var currentEntry: Map.Entry<*, *>? = null
     override fun MoveNext(): Boolean = try {
         if (!iterator.hasNext()) { currentEntry = null; false }
@@ -83,7 +83,7 @@ private fun checkedMapCopyArray(array: Any?, index: Int, count: Int): System.Arr
 
 private class ClrAuthoredRawCollection(private val source: Any, private val owner: Any,
     private val element: StarProjectionType) : ClrAuthoredRawCollectionFace {
-    override val Count: Int get() = DotKt.Runtime.CompilerServices.projectedCollectionCountErased(source)
+    override val Count: Int get() = Kolt.Runtime.CompilerServices.projectedCollectionCountErased(source)
     override val IsSynchronized: Boolean get() = false
     override val SyncRoot: Any get() = owner
     override fun GetEnumerator(): ClrAuthoredRawEnumeratorFace = ClrAuthoredRawEnumerator(source)
@@ -101,12 +101,12 @@ public fun clrAuthoredRawCollection(source: Any, owner: Any, element: Any): Any 
 
 public fun <K, V> clrAuthoredMapRawCopy(source: Any, array: Any?, index: Int, pairType: Any) {
     val slots = source as KotlinMapDefaultSlots
-    val target = checkedMapCopyArray(array, index, slots.dotktMapSize())
+    val target = checkedMapCopyArray(array, index, slots.koltMapSize())
     val element = target.starProjectionRuntimeType().getElementType()!!
     val dictionaryEntry = ClrRawMapEntry(null, null).starProjectionRuntimeType()
     val rawEntries = element == dictionaryEntry
     require(rawEntries || element.isAssignableFrom(pairType as StarProjectionType)) { "Invalid destination array type" }
-    val iterator = clrProjectedIterator<Map.Entry<*, *>>(slots.dotktMapEntries())
+    val iterator = clrProjectedIterator<Map.Entry<*, *>>(slots.koltMapEntries())
     var destination = index
     while (iterator.hasNext()) {
         val entry = iterator.next()

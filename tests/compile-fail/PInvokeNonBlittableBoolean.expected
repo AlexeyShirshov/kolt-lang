@@ -1,1 +1,1 @@
-error DOTKTPINVOKE001: P/Invoke 'unsupportedBoolean' does not support return type 'System.Boolean'
+error KOLTPINVOKE001: P/Invoke 'unsupportedBoolean' does not support return type 'System.Boolean'

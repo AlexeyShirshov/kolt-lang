@@ -1,6 +1,6 @@
-# Getting started with DotKt (Kotlin on .NET)
+# Getting started with Kolt (Kotlin on .NET)
 
-DotKt compiles **Kotlin to a normal .NET assembly**. You write ordinary Kotlin, build with
+Kolt compiles **Kotlin to a normal .NET assembly**. You write ordinary Kotlin, build with
 `dotnet build`, and get a dll/exe that runs on the CLR and can be referenced from C#.
 
 Next steps after this page:
@@ -12,46 +12,50 @@ Next steps after this page:
 
 ## 1. Prerequisites
 
-- Use the **.NET 10 SDK** for `net10.0`. Starting with **DotKt 0.9.27**, you can also
+- Use the **.NET 10 SDK** for `net10.0`. Starting with **Kolt 0.9.27**, you can also
   use the **.NET 11 SDK** to target `net11.0`.
   Both target families support platform qualifiers such as `-windows`. For either target,
   the compiler tools need a **.NET 10 runtime (10.0.12 or later in the 10.0 line)** on the
   build machine (`dotnet --list-runtimes`). A `net11.0` app itself runs on .NET 11.
 - **A Java runtime** — a JDK or JRE, **version 21 or newer** (`java -version`). The
-  DotKt Kotlin compiler front-end (`kotc`) runs on the JVM, so a Java runtime is required to *build*
-  a DotKt project. (Nothing Java is needed to *run* the emitted assembly — it is plain .NET IL.)
+  Kolt Kotlin compiler front-end (`koltc`) runs on the JVM, so a Java runtime is required to *build*
+  a Kolt project. (Nothing Java is needed to *run* the emitted assembly — it is plain .NET IL.)
   By default the launcher uses `JAVA_HOME`, or `java` on `PATH` if no home is set.
-  To select an installed runtime for just the compiler, set the MSBuild property `DotKtJavaHome`
-  to its home directory (for example, `dotnet build -p:DotKtJavaHome="/opt/java 21"`).
+  To select an installed runtime for just the compiler, set the MSBuild property `KoltJavaHome`
+  to its home directory (for example, `dotnet build -p:KoltJavaHome="/opt/java 21"`).
   An empty property leaves the launcher's environment unchanged. The SDK does not download a runtime.
 
 ## 2. Install
 
-DotKt ships as five NuGet packages:
+Kolt ships as five NuGet packages:
 
 | Package | What it is |
 |---|---|
-| `DotKt.Sdk` | the MSBuild project SDK — `<Project Sdk="DotKt.Sdk">` is all a project needs |
-| `DotKt.Sdk.Mpp` | the SDK for multiplatform projects using `expect`/`actual` in one CLR compilation |
-| `DotKt.Toolchain` | the compiler pipeline (build-time only; pulled in automatically by the Sdk) |
-| `DotKt.Stdlib` | the Kotlin standard library compiled for the CLR |
-| `DotKt.Templates` | `dotnet new` project templates |
+| `Kolt.Sdk` | the MSBuild project SDK — `<Project Sdk="Kolt.Sdk">` is all a project needs |
+| `Kolt.Sdk.Mpp` | the SDK for multiplatform projects using `expect`/`actual` in one CLR compilation |
+| `Kolt.Toolchain` | the compiler pipeline (build-time only; pulled in automatically by the Sdk) |
+| `Kolt.Stdlib` | the Kotlin standard library compiled for the CLR |
+| `Kolt.Templates` | `dotnet new` project templates |
+
+Kolt packages are not published to a public feed yet. Build them from a Kolt
+checkout with `make pack`; the packages land in that checkout's
+`build/nuget-feed` directory, which is the local source the examples below use.
 
 For the examples below, create a workspace directory and save this `NuGet.Config` at its root.
 The projects created inside it inherit the package sources. For an existing solution, add the
-DotKt source to its NuGet configuration without removing sources it already needs.
+Kolt source to its NuGet configuration without removing sources it already needs.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <packageSources>
     <clear />
-    <add key="dotkt" value="https://dotkt.utatane.dev/nuget/index.json" />
+    <add key="kolt" value="<path-to-kolt-checkout>/build/nuget-feed" />
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
   </packageSources>
   <packageSourceMapping>
-    <packageSource key="dotkt">
-      <package pattern="DotKt.*" />
+    <packageSource key="kolt">
+      <package pattern="Kolt.*" />
     </packageSource>
     <packageSource key="nuget.org">
       <package pattern="*" />
@@ -64,7 +68,7 @@ From that workspace, install the templates. **Pin the version** to select a know
 across feed updates:
 
 ```bash
-dotnet new install DotKt.Templates@0.9.37 --nuget-source https://dotkt.utatane.dev/nuget/index.json
+dotnet new install Kolt.Templates@0.1.0 --nuget-source <path-to-kolt-checkout>/build/nuget-feed
 ```
 
 The template install's source argument does not configure package restore for generated projects;
@@ -73,17 +77,17 @@ keep the `NuGet.Config` above in place.
 ## 3. Hello world
 
 ```bash
-dotnet new dotkt-cli -o hello
+dotnet new kolt-cli -o hello
 cd hello
 dotnet run
-# Hello, World, from DotKt — Kotlin on .NET!
+# Hello, World, from Kolt — Kotlin on .NET!
 ```
 
-The template generates two files: `hello.csproj` and `Program.kt`. The project uses
-`DotKt.Sdk`, so the `.csproj` extension does not make it a C# compilation. The project file:
+The template generates two files: `hello.csproj` and `Program.kolt`. The project uses
+`Kolt.Sdk`, so the `.csproj` extension does not make it a C# compilation. The project file:
 
 ```xml
-<Project Sdk="DotKt.Sdk/0.9.37">
+<Project Sdk="Kolt.Sdk/0.1.0">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -91,12 +95,12 @@ The template generates two files: `hello.csproj` and `Program.kt`. The project u
 </Project>
 ```
 
-And `Program.kt`:
+And `Program.kolt`:
 
 ```kotlin
 fun main(args: Array<String>) {
     val who = args.firstOrNull() ?: "World"
-    println("Hello, $who, from DotKt — Kotlin on .NET!")
+    println("Hello, $who, from Kolt — Kotlin on .NET!")
 }
 ```
 
@@ -105,20 +109,20 @@ project). There is no required Kotlin-specific configuration.
 
 ### Multiplatform (`expect`/`actual`)
 
-From the workspace root again, use `dotkt-mpp` for a Kotlin multiplatform project with a common
+From the workspace root again, use `kolt-mpp` for a Kotlin multiplatform project with a common
 `expect` fragment under `common/` and a CLR `actual` fragment under `clr/`:
 
 ```bash
-dotnet new dotkt-mpp -o hello-mpp
+dotnet new kolt-mpp -o hello-mpp
 cd hello-mpp
 dotnet run
-# Hello, World, from a DotKt multiplatform app on .NET!
+# Hello, World, from a Kolt multiplatform app on .NET!
 ```
 
-It uses `<Project Sdk="DotKt.Sdk.Mpp">` and ships a `global.json` next to the project. The
-`global.json` is **required**: the MPP SDK imports the base `DotKt.Sdk` through a version-less
+It uses `<Project Sdk="Kolt.Sdk.Mpp">` and ships a `global.json` next to the project. The
+`global.json` is **required**: the MPP SDK imports the base `Kolt.Sdk` through a version-less
 nested import, and the NuGet MSBuild-SDK resolver reads that nested SDK's version *only* from
-`global.json`'s `msbuild-sdks` map — so both `DotKt.Sdk.Mpp` and `DotKt.Sdk` are pinned there. The
+`global.json`'s `msbuild-sdks` map — so both `Kolt.Sdk.Mpp` and `Kolt.Sdk` are pinned there. The
 template generates it for you, so the project builds out of the box.
 
 ## 4. Build and run
@@ -133,18 +137,18 @@ vary; `dotnet build` and `dotnet run` do not depend on that integration. A C# pr
 reference the output assembly directly via `<ProjectReference>`.
 
 The SDK caches up to 256 KLIB ZIP readers per compilation to avoid repeatedly opening the
-CLR reference libraries. Set `DotKtKlibZipFileAccessorCacheLimit` to adjust this bound, or `0` to
-disable caching. Direct `kotc` invocation retains Kotlin's upstream default of 64 and accepts
+CLR reference libraries. Set `KoltKlibZipFileAccessorCacheLimit` to adjust this bound, or `0` to
+disable caching. Direct `koltc` invocation retains Kotlin's upstream default of 64 and accepts
 `-Xklib-zip-file-accessor-cache-limit`. Projects with more than 256 reference KLIBs can raise
 the SDK bound to avoid cache churn.
 
 Intermediate BIR and CIR default to JSON for inspection. Use
-`dotnet build -p:DotKtBirFormat=msgpack` for direct typed MessagePack transport
-from kotc to bir2cir; this output choice recompiles Kotlin when it changes.
-Direct kotc invocations use `-P plugin:dotkt:bir-format=json|msgpack`, including
+`dotnet build -p:KoltBirFormat=msgpack` for direct typed MessagePack transport
+from koltc to bir2cir; this output choice recompiles Kotlin when it changes.
+Direct koltc invocations use `-P plugin:kolt:bir-format=json|msgpack`, including
 inside standard Kotlin argument files.
 
-Use `dotnet build -p:DotKtCirFormat=msgpack`
+Use `dotnet build -p:KoltCirFormat=msgpack`
 to use direct typed MessagePack transport between bir2cir and ilemit. Switching formats
 reruns lowering/emission without recompiling unchanged Kotlin; generated program semantics
 are unchanged. Direct bir2cir invocations accept `--cir-format=json|msgpack`.
@@ -181,13 +185,13 @@ Register a JVM compiler plugin in a Kotlin project:
 
 ```xml
 <ItemGroup>
-  <DotKtCompilerPlugin Include="tools/my-plugin.jar" />
-  <DotKtCompilerPluginOption Include="com.example.plugin:mode" Value="full" />
+  <KoltCompilerPlugin Include="tools/my-plugin.jar" />
+  <KoltCompilerPluginOption Include="com.example.plugin:mode" Value="full" />
 </ItemGroup>
 ```
 
 This is equivalent to passing `-Xplugin=tools/my-plugin.jar -P plugin:com.example.plugin:mode=full`
-to `kotc`. FIR declarations and IR transformations run in the compiler JVM before DotKt
+to `koltc`. FIR declarations and IR transformations run in the compiler JVM before Kolt
 emits BIR. Use trusted JARs built for the embedded Kotlin compiler version; a plugin that
 requires the Kotlin/JVM backend or a JVM runtime library is not automatically CLR-compatible.
 The JAR is a build input, not a runtime dependency of your application.
@@ -217,7 +221,7 @@ does not have its own PDB. The default remains implementation-only.
 See [Windows application manifests](../application-manifest.md) for `ApplicationManifest`, native
 resources and assembly-version settings.
 
-## 5. Working in the DotKt repository itself (contributors)
+## 5. Working in the Kolt repository itself (contributors)
 
 If you have the source repo rather than the NuGet packages:
 
@@ -229,11 +233,11 @@ make verify                    # run all compiler, IR, MSBuild, roundtrip, and p
 make pack                      # produce the NuGet packages into a local feed
 ```
 
-(`./scripts/dotkt.sh --run path/to/Foo.kt` is the underlying one-shot wrapper. Omit `RUN=1` from
+(`./scripts/kolt.sh --run path/to/Foo.kt` is the underlying one-shot wrapper. Omit `RUN=1` from
 `make dev` to compile without running.)
 
 Release libraries may compress sufficiently large compiler metadata attributes with raw DEFLATE;
 Debug builds retain uncompressed metadata, and both can consume either form. Repository stdlib
-helpers default to Debug; set `DOTKT_BUILD_CONFIGURATION=Release` to select Release metadata emission.
+helpers default to Debug; set `KOLT_BUILD_CONFIGURATION=Release` to select Release metadata emission.
 Packaging and canonical verification default their produced stdlib to Release and include
 that setting in artifact fingerprints. This setting is independent of the compiler tools' build mode.

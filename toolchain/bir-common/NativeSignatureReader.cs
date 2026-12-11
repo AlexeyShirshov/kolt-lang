@@ -7,7 +7,7 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 
-namespace DotKt.Bir;
+namespace Kolt.Bir;
 
 public sealed class NativeSignatureReader
 {

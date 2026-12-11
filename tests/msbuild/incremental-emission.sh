@@ -92,20 +92,20 @@ build_with_java_probe() (
 	if [[ ${OS:-} == Windows_NT ]]; then build "$@"; return; fi
 	local base; base="$(cd "$work" && pwd)"
 	local home_probe="$base/selected; java"
-	if [[ -n "${JAVA_HOME:-}" ]]; then DOTKT_TEST_REAL_JAVA="$JAVA_HOME/bin/java"; else DOTKT_TEST_REAL_JAVA="$(command -v java)"; fi
-	export DOTKT_TEST_REAL_JAVA DOTKT_TEST_JAVA_LOG="$base/$mode-java.log"
-	: > "$DOTKT_TEST_JAVA_LOG"
+	if [[ -n "${JAVA_HOME:-}" ]]; then KOLT_TEST_REAL_JAVA="$JAVA_HOME/bin/java"; else KOLT_TEST_REAL_JAVA="$(command -v java)"; fi
+	export KOLT_TEST_REAL_JAVA KOLT_TEST_JAVA_LOG="$base/$mode-java.log"
+	: > "$KOLT_TEST_JAVA_LOG"
 	mkdir -p "$home_probe/bin"
 	cat > "$home_probe/bin/java" <<'EOF'
 #!/bin/sh
-printf '%s\n' "$JAVA_HOME" > "$DOTKT_TEST_JAVA_LOG"
-exec "$DOTKT_TEST_REAL_JAVA" "$@"
+printf '%s\n' "$JAVA_HOME" > "$KOLT_TEST_JAVA_LOG"
+exec "$KOLT_TEST_REAL_JAVA" "$@"
 EOF
 	chmod +x "$home_probe/bin/java"
-	if [[ $mode == inherited ]]; then export JAVA_HOME="$home_probe" DotKtJavaHome=
-	else export JAVA_HOME="$base/missing-java" DotKtJavaHome="$home_probe"; fi
+	if [[ $mode == inherited ]]; then export JAVA_HOME="$home_probe" KoltJavaHome=
+	else export JAVA_HOME="$base/missing-java" KoltJavaHome="$home_probe"; fi
 	build "$@"
-	[[ "$(cat "$DOTKT_TEST_JAVA_LOG")" == "$home_probe" ]]
+	[[ "$(cat "$KOLT_TEST_JAVA_LOG")" == "$home_probe" ]]
 )
 build_with_java_probe inherited "$producer" initial first
 build "$kotlin_consumer" initial-kotlin first
@@ -124,11 +124,11 @@ for mutation in revision nullable; do
 	[[ "$(file_state "$obj/bir/.stamp")" == "$bir_state" ]]
 	[[ "$(file_state "$obj/cir/.stamp")" == "$cir_state" ]]
 	if [[ "$mutation" == revision ]]; then
-		grep -q 'DotKt: emitting CIL' "$work/$mutation.log"
-	elif grep -q 'DotKt: emitting CIL' "$work/$mutation.log"; then
+		grep -q 'Kolt: emitting CIL' "$work/$mutation.log"
+	elif grep -q 'Kolt: emitting CIL' "$work/$mutation.log"; then
 		echo "C#-only option unnecessarily re-emitted Kotlin"; exit 1
 	fi
-	if grep -Eq 'DotKt: (compiling|lowering)' "$work/$mutation.log"; then
+	if grep -Eq 'Kolt: (compiling|lowering)' "$work/$mutation.log"; then
 		echo "C#-only change reran Kotlin compilation/lowering"; exit 1
 	fi
 	assert_output "$producer_dll" "PASS incremental Kotlin entry point: 42"
@@ -143,10 +143,10 @@ for mutation in revision nullable; do
 	[[ "$(file_state "$obj/Probe.dll")" == "$dll_state" ]]
 	[[ "$(file_state "$producer_dll")" == "$bin_state" ]]
 	[[ "$(file_state "$csharp_dll")" == "$cs_state" ]]
-	if grep -Eq 'DotKt: (projecting|compiling|lowering|emitting)|/csc\.dll' "$work/$mutation-noop.log"; then
+	if grep -Eq 'Kolt: (projecting|compiling|lowering|emitting)|/csc\.dll' "$work/$mutation-noop.log"; then
 		echo "No-op build invoked a compiler stage"; exit 1
 	fi
-	grep -q 'Skipping target "DotKtIlEmit"' "$work/$mutation-noop.log"
+	grep -q 'Skipping target "KoltIlEmit"' "$work/$mutation-noop.log"
 	assert_runtime
 	echo "PASS incremental-emission:$mutation (metadata, runtime, C# no-op)"
 done
@@ -159,7 +159,7 @@ fi
 grep -q 'Intentional existing hook failure' "$work/failed-hook.log"
 rm "$work/producer/fail-hook"
 build "$producer" hook-retry third
-grep -q 'DotKt: emitting CIL' "$work/hook-retry.log"
+grep -q 'Kolt: emitting CIL' "$work/hook-retry.log"
 assert_output "$producer_dll" "PASS incremental Kotlin entry point: 42"
 [[ "$(file_state "$obj/cir/.stamp")" == "$cir_state" ]]
 echo "PASS incremental-emission:failed-hook-retry"
@@ -168,10 +168,10 @@ echo "PASS incremental-emission:failed-hook-retry"
 rm -f "$obj/Probe.dll"
 build "$producer" deleted-output third
 assert_output "$producer_dll" "PASS incremental Kotlin entry point: 42"
-grep -q 'DotKt: emitting CIL' "$work/deleted-output.log"
+grep -q 'Kolt: emitting CIL' "$work/deleted-output.log"
 [[ "$(file_state "$obj/cir/.stamp")" == "$cir_state" ]]
 dotnet clean "$producer" -v:q --nologo > "$work/clean.log" 2>&1
-[[ ! -e "$obj/Probe.dll" && ! -e "$obj/bir" && ! -e "$obj/cir" && ! -e "$obj/dotkt-ilemit.stamp" ]]
+[[ ! -e "$obj/Probe.dll" && ! -e "$obj/bir" && ! -e "$obj/cir" && ! -e "$obj/kolt-ilemit.stamp" ]]
 build_with_java_probe configured "$producer" after-clean third
 assert_output "$producer_dll" "PASS incremental Kotlin entry point: 42"
 echo "PASS incremental-emission:deleted-output-and-clean"

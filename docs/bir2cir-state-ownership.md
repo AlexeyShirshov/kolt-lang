@@ -202,7 +202,7 @@ test host. The other binding inputs now follow the explicit contracts above.
 ## Reference metadata family
 
 `Build` creates a `ManagedReferenceCatalog`, scans each reference in a temporary
-metadata context into `ReferenceAssembly` / `ReferenceDotKtMetadata`, then
+metadata context into `ReferenceAssembly` / `ReferenceKoltMetadata`, then
 aggregates the facts. These are declaration facts, not current source graphs.
 The scan context is disposed before queries. Queries lazily create two further
 reflection contexts, whose `Type` / `MemberInfo` handles must live through all
@@ -218,8 +218,8 @@ cache invalidation. Grouping fields does not permit later writers.
 
 | Fact responsibility | State fields (leading underscore omitted) |
 |---|---|
-| Input identity / diagnostics | `assemblies`, `compileRefs`; each `ReferenceAssembly.DotKt` scan result and its `Diagnostics` |
-| Type identity / representation | `ownerAlias`, `ownerAliasKind`, `ownerKind`, `ownerKindByPhysicalOwner`, `byRefLikeOwners`, `byRefLikePhysicalOwners`, `dotKtOwners`, `richEnums`, `conflictingRichEnums`, `basicEnums`, `conflictingBasicEnums`, `existentialPhysicalBySemanticOwner`, `existentialPhysicalOwners`, `existentialSemanticByPhysicalOwner`, `managedReferenceContracts` |
+| Input identity / diagnostics | `assemblies`, `compileRefs`; each `ReferenceAssembly.Kolt` scan result and its `Diagnostics` |
+| Type identity / representation | `ownerAlias`, `ownerAliasKind`, `ownerKind`, `ownerKindByPhysicalOwner`, `byRefLikeOwners`, `byRefLikePhysicalOwners`, `koltOwners`, `richEnums`, `conflictingRichEnums`, `basicEnums`, `conflictingBasicEnums`, `existentialPhysicalBySemanticOwner`, `existentialPhysicalOwners`, `existentialSemanticByPhysicalOwner`, `managedReferenceContracts` |
 | Companion / static declaration hosts | `companionStaticByPhysicalOwner`, `singletonCompanionCarrierBySemanticOwner`, `semanticOwnerByCompanionCarrier`, `companionCarrierByPhysicalOwner`, `companionSourceNameByPhysicalOwner`, `companionExtensionMembers`, `companionPhysicalOwnerBySemanticType`, `genericStaticCarrierBySemanticOwner`, `genericStaticCarriers`, `companionSemanticTypeByPhysicalOwner` |
 | Declaration frames / constraints | `ownerArity`, `ownerTypeParams`, `ownerTypeParamDeclarations`, `ownerNullableFrames`, `kotlinConstructorOwnerFrames`, `publicParameterlessConstructibleOwners`, `publicParameterlessConstructiblePhysicalOwners`, `ownerCtorParams`, `ownerTypeParamConstraints`, `ownerTypeParamBounds`, `innerCapturedCount`, `innerSemanticOwner` |
 | Member / constructor / hierarchy identity | `membersByOwner`, `membersByPhysicalOwner`, `methodImplsByBody`, `declarationById`, `declarationFamilyCounts`, `ctorsByOwner`, `aliasConstructorAdaptersByOwner`, `referenceTypeShapes`, `referenceTypeShapesByPhysicalOwner`, `exactPhysicalTypeByDottedName`, `physicalTypeBySemanticName` |
@@ -240,9 +240,9 @@ does not enforce this ownership.
 | Index `awaitPlanCache` | Cold lowering consumes this after initial local membership is set and before its late update; disposal clears it. No new arbitrary-update/invalidation guarantee is needed |
 | `kotlinMapStorageDefinitions`, `kotlinHashStorageDefinitions` | Lazy derived queries over ingested facts/reference signatures, not mutable local declaration graphs |
 | Index `nativeSignatures` | The existing decoder is created before scan and retained by the index for physical binding. It stores only managed signature facts, not open reflection/PE handles. No process-wide reader remains |
-| Static `assemblyProvenance` weak table | `IsDotKtEmittedAssembly` memoizes the immutable assembly-marker classification. Keys are actual `Assembly` objects, not names or a changing local context; weak keys allow the owning metadata universe to be collected. This cache can remain shared without imposing a process-wide reset order |
+| Static `assemblyProvenance` weak table | `IsKoltEmittedAssembly` memoizes the immutable assembly-marker classification. Keys are actual `Assembly` objects, not names or a changing local context; weak keys allow the owning metadata universe to be collected. This cache can remain shared without imposing a process-wide reset order |
 
-The scan's `ReferenceDotKtMetadata` mutable containers are writer-owned scan
+The scan's `ReferenceKoltMetadata` mutable containers are writer-owned scan
 outputs. Payload queries materialize separate splice graphs as described below.
 Fact aggregation shares read-only templates with the completed scan; later
 extraction must freeze/copy values or keep a single explicit writer, not merely
@@ -253,7 +253,7 @@ metadata attribute names are fixed shared vocabulary, not resettable state.
 
 Metadata ingestion now belongs to `ReferenceMetadataReader`: a reference path,
 the scan's metadata context and exact native-signature readers produce one
-`ReferenceDotKtMetadata`. It owns decoding and the existing metadata-key value
+`ReferenceKoltMetadata`. It owns decoding and the existing metadata-key value
 types, but receives no query index or local graph. `Build` owns scan ordering
 and context disposal; the index aggregates the completed facts and owns queries
 and their caches. Decoded templates retain the existing single-writer handoff,

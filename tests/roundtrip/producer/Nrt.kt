@@ -13,9 +13,9 @@ fun retNullableInt(flag: Boolean): Int? = if (flag) 1 else null    // value T? =
 
 // #367 control: this is a Kotlin declaration family, not a foreign CLR family. Its original overload semantics must
 // survive dll2klib re-import unchanged: a non-null String selects the more-specific vararg overload, while String?
-// selects the fixed overload. The foreign-CLR NRT bridge must never be added to a DotKt-produced assembly.
-fun dotKtParamsChoice(value: String?): String = "fixed:" + (value ?: "<null>")
-fun dotKtParamsChoice(format: String, vararg args: Any?): String = "params:" + args.size
+// selects the fixed overload. The foreign-CLR NRT bridge must never be added to a Kolt-produced assembly.
+fun koltParamsChoice(value: String?): String = "fixed:" + (value ?: "<null>")
+fun koltParamsChoice(format: String, vararg args: Any?): String = "params:" + args.size
 
 // #251 — CONSTRUCTOR parameters carry the same NRT byte as method parameters: a PRIMARY and a SECONDARY ctor param
 // here, a CLR nested type's ctor param in tests/roundtrip/bidirectional (a nested Kotlin class is not surfaced to a
@@ -32,7 +32,7 @@ class NullableValueCtor(val n: Int?, val label: String?) {
 }
 
 // A `kotlin.Unit` node AHEAD of a nullable reference in ONE declaration slot. `Unit` occupies no byte in the flattened
-// array (it is the type ECMA `void` projects to, and the reader answers both with one rule — docs/dotkt-semantics.md
+// array (it is the type ECMA `void` projects to, and the reader answers both with one rule — docs/kolt-semantics.md
 // § 9), so the writer must skip it too: give it a byte and the `String?` behind it reads Unit's and re-imports non-null,
 // which is a consumer compile error at the `null` in the calling test rather than a runtime difference.
 //

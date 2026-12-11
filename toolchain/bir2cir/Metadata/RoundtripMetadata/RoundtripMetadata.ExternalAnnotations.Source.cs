@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Reflection;
 using System.Reflection.Metadata;
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
-using A = DotKt.Cir.AttributeArgument;
-using Kind = DotKt.Bir.NativePseudoAnnotation.Kind;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
+using A = Kolt.Cir.AttributeArgument;
+using Kind = Kolt.Bir.NativePseudoAnnotation.Kind;
 
 static partial class RoundtripMetadata
 {

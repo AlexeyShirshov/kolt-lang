@@ -1,7 +1,7 @@
 using System.IO.Compression;
 using System.Reflection;
 using System.Reflection.Emit;
-using DotKt.Klib.Metadata;
+using Kolt.Klib.Metadata;
 
 if (args.Length == 4 && args[0] == "--verify")
 {
@@ -139,7 +139,7 @@ static void VerifyDelegateShape(string path, string className)
     throw new InvalidDataException($"KLIB class '{className}' not found");
 }
 
-static void RequireType(PackageFragment fragment, DotKt.Klib.Metadata.Type type, string expected)
+static void RequireType(PackageFragment fragment, Kolt.Klib.Metadata.Type type, string expected)
 {
     var actual = type.HasClassName ? QualifiedName(fragment, type.ClassName) : "<non-classifier>";
     if (actual != expected)

@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 // The final value-flow owner reuses the construction owner's representation
 // plan and exact CLR bindings. Only declaration and expression construction is

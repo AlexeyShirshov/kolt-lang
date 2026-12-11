@@ -5,7 +5,7 @@ using System.Reflection.Metadata;
 using System.Text;
 using System.Text.Json;
 
-namespace DotKt.Toolchain;
+namespace Kolt.Toolchain;
 
 // A lossless-enough identity decoder for comparing two parameter TYPE signatures inside one CLR owner. The ordinary
 // SignatureDecoder deliberately projects distinct CLR types into shared Kotlin vocabulary (two delegate classes with
@@ -118,7 +118,7 @@ internal sealed class RawSignatureTypeProvider<TContext> : ISignatureTypeProvide
     }
 
     internal static (string Scope, string Name) NominalLeaf(MetadataReader md, EntityHandle type) =>
-        DotKt.Bir.NativeSignatureReader.NominalLeaf(md, type);
+        Kolt.Bir.NativeSignatureReader.NominalLeaf(md, type);
 
     // Exact keys are the fast path. Distinct scopes only denote the same type if the
     // consumer's reference universe can prove it (e.g. an actual CLR type forwarder).

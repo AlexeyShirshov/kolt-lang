@@ -1,0 +1,7 @@
+{
+  "//": "REQUIRED for Sdk=\"Kolt.Sdk.Mpp\": the Mpp SDK imports the base Kolt.Sdk via a version-LESS nested import, and the NuGet MSBuild-SDK resolver reads a nested SDK's version ONLY from this msbuild-sdks map (it ignores the nuspec dependency and any inline Sdk=\"Name/Version\"). Both must be pinned to the same version. Substituted to the shipping release at pack time.",
+  "msbuild-sdks": {
+    "Kolt.Sdk.Mpp": "KOLT_SDK_VERSION",
+    "Kolt.Sdk": "KOLT_SDK_VERSION"
+  }
+}

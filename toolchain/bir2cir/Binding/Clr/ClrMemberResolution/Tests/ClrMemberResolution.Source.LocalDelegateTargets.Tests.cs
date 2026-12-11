@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class ClrMemberResolution
 {
@@ -53,7 +53,7 @@ static partial class ClrMemberResolution
             var callback = Method("callback", "callback-id", unit);
             var actualDelegate = new BirNewDelegate { CalleeOwner = new TypeNode.Fqn("Functions"), Method = "callback", DeclarationId = "callback-id",
                 Sig = Array.Empty<TypeNode>(), FuncType = new TypeNode.Fn(false, unit, Array.Empty<TypeNode>()),
-                DotktDelegateSlot = originalDelegateSlot };
+                KoltDelegateSlot = originalDelegateSlot };
             var accept = Method("accept", "accept-id", unit, action);
             var caller = new BirCallStatic { CalleeOwner = new TypeNode.Fqn("Functions"), Owner = new TypeNode.Fqn("WrongOwner"),
                 Method = "accept", DeclarationId = "accept-id", Sig = new TypeNode[] { action }, Args = new IBirExpression[] { actualDelegate } };
@@ -89,11 +89,11 @@ static partial class ClrMemberResolution
                 && !ambiguous.CalleeParams.IsPresent && ReferenceEquals(selected.FunctionCallSignature.Value, discriminator)
                 && selected.Sig.Value.Single() == erased && byIdentity.Sig.Value.Single() == integer,
                 "function discriminator, facade merge, exact-ID priority or ambiguity changed");
-            Need(ReferenceEquals(caller.Args.Value[0], actualDelegate) && actualDelegate.DotktDelegateSlot.Value == action
-                && constrainedDelegate.DotktDelegateSlot.Value == action && ReferenceEquals(constrained.Sig.Value, constrainedSignature)
+            Need(ReferenceEquals(caller.Args.Value[0], actualDelegate) && actualDelegate.KoltDelegateSlot.Value == action
+                && constrainedDelegate.KoltDelegateSlot.Value == action && ReferenceEquals(constrained.Sig.Value, constrainedSignature)
                 && closure.LocalMethodDefinition == null && closure.FuncType.Value == new TypeNode.Fn(false, unit, new TypeNode[] { erased }),
                 "selected slot last-writer, constrained owner or initial-vs-physical closure clock changed");
-            Need(TypeNodeDataEquality.Equal(unselectedDelegate.DotktDelegateSlot.OrDefault(), originalDelegateSlot),
+            Need(TypeNodeDataEquality.Equal(unselectedDelegate.KoltDelegateSlot.OrDefault(), originalDelegateSlot),
                 "an unselected call descriptor changed the delegate argument's slot");
             Need(ReferenceEquals(first.Methods.Value, sourceMethods) && ReferenceEquals(owner.Methods.Value, sourceOwnerMethods)
                 && ReferenceEquals(use.Body.Value, body) && ReferenceEquals(use.InlineBir.Value, saved),

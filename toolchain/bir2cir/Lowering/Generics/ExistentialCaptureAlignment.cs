@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DotKt.Bir;
+using Kolt.Bir;
 
 // A compiler-generated capture class is physical CLR storage: each capture value, constructor parameter, backing field,
 // and field read must agree on one exact representation. FBoundStarProjectionErasure can turn a captured successful

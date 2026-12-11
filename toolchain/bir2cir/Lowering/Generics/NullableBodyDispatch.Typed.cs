@@ -1,6 +1,6 @@
-using DotKt.Bir;
-using DotKt.Bir.Lowering;
-using DotKt.Cir;
+using Kolt.Bir;
+using Kolt.Bir.Lowering;
+using Kolt.Cir;
 
 static partial class NullableBodyDispatch
 {
@@ -101,7 +101,7 @@ static partial class NullableBodyDispatch
                 IBirExpression box = role == NullableRepresentationFrame.Role.Nullable ? new BirPropertyGet {
                     Type = new TypeNode.Fqn("System.Type"), Name = "IsValueType", Static = false, Ret = new TypeNode.Fqn("kotlin.Boolean"),
                     Recv = token,
-                } : LocalRuntimeStaticCalls.KotlinCall("DotKt.Runtime.CompilerServices.EnumRuntimeKt", "kotlinNeedsErasedListElement",
+                } : LocalRuntimeStaticCalls.KotlinCall("Kolt.Runtime.CompilerServices.EnumRuntimeKt", "kotlinNeedsErasedListElement",
                     new TypeNode.Fn(false, boolean, [new TypeNode.Fqn("kotlin.Any"), boolean]),
                     new TypeNode.Fqn("System.Boolean"), [new TypeNode.Fqn("System.Object"), new TypeNode.Fqn("System.Boolean")],
                     token, new BirConstant { Type = boolean,

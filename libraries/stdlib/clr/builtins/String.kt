@@ -69,7 +69,7 @@ public actual class String : Comparable<String>, CharSequence {
     // NOT a specific value or across-run determinism, and kotlin/clr consumes no JVM artifacts, so there is no
     // interop scenario needing the JVM polynomial VALUE. System.String.GetHashCode is per-process-consistent and
     // equals-consistent, so it already satisfies the contract (and keeps .NET's hash-flooding DoS mitigation).
-    // `.hashCode()` on a String receiver falls through to this declared @ClrIntrinsic override (kotc's universal-
+    // `.hashCode()` on a String receiver falls through to this declared @ClrIntrinsic override (koltc's universal-
     // method routing, BirEmitterCalls.kt `fallThrough = declaresOwn`); bir2cir substitutes it to the BCL slot.
     @kotlin.clr.ClrIntrinsic("GetHashCode")
     public actual override fun hashCode(): Int = TODO("clr binding should be implemented")

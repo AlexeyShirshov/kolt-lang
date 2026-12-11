@@ -1,4 +1,4 @@
-using DotKt.Bir;
+using Kolt.Bir;
 
 static partial class BirTypeLowering
 {
@@ -92,7 +92,7 @@ static partial class BirTypeLowering
                 Ret: TypeNode.Fqn { Name: "kotlin.Unit" }, Clr: "System.Func" },
             "return/value/delegate entry roles lost the Unit or suspend ABI");
         var primitiveArray = Named("kotlin.IntArray");
-        var selectedArray = primitiveArray with { KotlinAssembly = "DotKt.Stdlib" };
+        var selectedArray = primitiveArray with { KotlinAssembly = "Kolt.Stdlib" };
         var nominalArray = primitiveArray with { Assembly = "NativeNames" };
         Require(LowerSlot(primitiveArray, actual, PhysicalSlotRole.Owner) == primitiveArray
             && LowerSlot(selectedArray, actual, PhysicalSlotRole.Owner) == selectedArray

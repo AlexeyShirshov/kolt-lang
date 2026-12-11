@@ -12,9 +12,9 @@ package kotlin
  */
 @kotlin.clr.ClrTypeAlias("System.Object")
 @kotlin.clr.ClrValueRepresentation(
-    "DotKt.Runtime.CompilerServices.NumberRuntimeKt.numberMatches",
-    "DotKt.Runtime.CompilerServices.NumberRuntimeKt.numberClassifier",
-    "DotKt.Runtime.CompilerServices.NumberRuntimeKt.numberComponentMatches",
+    "Kolt.Runtime.CompilerServices.NumberRuntimeKt.numberMatches",
+    "Kolt.Runtime.CompilerServices.NumberRuntimeKt.numberClassifier",
+    "Kolt.Runtime.CompilerServices.NumberRuntimeKt.numberComponentMatches",
     "",
     "",
 )
@@ -22,25 +22,25 @@ public actual abstract class Number {
     /**
      * Returns the value of this number as a [Double], which may involve rounding.
      */
-    @kotlin.clr.ClrValueMember("DotKt.Runtime.CompilerServices.NumberRuntimeKt.numberToDouble", "DotKt.Runtime.CompilerServices.NumberSlots.dotktToDouble")
+    @kotlin.clr.ClrValueMember("Kolt.Runtime.CompilerServices.NumberRuntimeKt.numberToDouble", "Kolt.Runtime.CompilerServices.NumberSlots.koltToDouble")
     public actual abstract fun toDouble(): Double
 
     /**
      * Returns the value of this number as a [Float], which may involve rounding.
      */
-    @kotlin.clr.ClrValueMember("DotKt.Runtime.CompilerServices.NumberRuntimeKt.numberToFloat", "DotKt.Runtime.CompilerServices.NumberSlots.dotktToFloat")
+    @kotlin.clr.ClrValueMember("Kolt.Runtime.CompilerServices.NumberRuntimeKt.numberToFloat", "Kolt.Runtime.CompilerServices.NumberSlots.koltToFloat")
     public actual abstract fun toFloat(): Float
 
     /**
      * Returns the value of this number as a [Long], which may involve rounding or truncation.
      */
-    @kotlin.clr.ClrValueMember("DotKt.Runtime.CompilerServices.NumberRuntimeKt.numberToLong", "DotKt.Runtime.CompilerServices.NumberSlots.dotktToLong")
+    @kotlin.clr.ClrValueMember("Kolt.Runtime.CompilerServices.NumberRuntimeKt.numberToLong", "Kolt.Runtime.CompilerServices.NumberSlots.koltToLong")
     public actual abstract fun toLong(): Long
 
     /**
      * Returns the value of this number as an [Int], which may involve rounding or truncation.
      */
-    @kotlin.clr.ClrValueMember("DotKt.Runtime.CompilerServices.NumberRuntimeKt.numberToInt", "DotKt.Runtime.CompilerServices.NumberSlots.dotktToInt")
+    @kotlin.clr.ClrValueMember("Kolt.Runtime.CompilerServices.NumberRuntimeKt.numberToInt", "Kolt.Runtime.CompilerServices.NumberSlots.koltToInt")
     public actual abstract fun toInt(): Int
 
     /**
@@ -48,18 +48,18 @@ public actual abstract class Number {
      */
     @Deprecated("Direct conversion to Char is deprecated. Use toInt().toChar() or Char constructor instead.\nIf you override toChar() function in your Number inheritor, it's recommended to gradually deprecate the overriding function and then remove it.\nSee https://youtrack.jetbrains.com/issue/KT-46465 for details about the migration", ReplaceWith("this.toInt().toChar()"))
     @DeprecatedSinceKotlin(warningSince = "1.9", errorSince = "2.3")
-    @kotlin.clr.ClrValueMember("DotKt.Runtime.CompilerServices.NumberRuntimeKt.numberToChar", "DotKt.Runtime.CompilerServices.NumberSlots.dotktToChar")
+    @kotlin.clr.ClrValueMember("Kolt.Runtime.CompilerServices.NumberRuntimeKt.numberToChar", "Kolt.Runtime.CompilerServices.NumberSlots.koltToChar")
     public actual open fun toChar(): Char = toInt().toChar()
 
     /**
      * Returns the value of this number as a [Short], which may involve rounding or truncation.
      */
-    @kotlin.clr.ClrValueMember("DotKt.Runtime.CompilerServices.NumberRuntimeKt.numberToShort", "DotKt.Runtime.CompilerServices.NumberSlots.dotktToShort")
+    @kotlin.clr.ClrValueMember("Kolt.Runtime.CompilerServices.NumberRuntimeKt.numberToShort", "Kolt.Runtime.CompilerServices.NumberSlots.koltToShort")
     public actual abstract fun toShort(): Short
 
     /**
      * Returns the value of this number as a [Byte], which may involve rounding or truncation.
      */
-    @kotlin.clr.ClrValueMember("DotKt.Runtime.CompilerServices.NumberRuntimeKt.numberToByte", "DotKt.Runtime.CompilerServices.NumberSlots.dotktToByte")
+    @kotlin.clr.ClrValueMember("Kolt.Runtime.CompilerServices.NumberRuntimeKt.numberToByte", "Kolt.Runtime.CompilerServices.NumberSlots.koltToByte")
     public actual abstract fun toByte(): Byte
 }

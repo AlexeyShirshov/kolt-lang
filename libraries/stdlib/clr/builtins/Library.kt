@@ -16,7 +16,7 @@ package kotlin
  */
 // Share the ordinary-value operation with source calls, templates and collection
 // elements. Explicit projected CLR ToString remains a different native call.
-public actual fun Any?.toString(): String = DotKt.Runtime.CompilerServices.kotlinValueDescription(this)
+public actual fun Any?.toString(): String = Kolt.Runtime.CompilerServices.kotlinValueDescription(this)
 
 /**
  * Concatenates this string with the string representation of the given [other] object. If either the receiver
@@ -91,7 +91,7 @@ public actual fun booleanArrayOf(vararg elements: Boolean): BooleanArray = TODO(
 /**
  * Returns an array containing enum T entries.
  */
-// CALL-SITE INTERCEPTED (kotc): reified T is a real CLR type arg, so BirEmitter (ENUM_REIFIED_INTRINSICS) lowers
+// CALL-SITE INTERCEPTED (koltc): reified T is a real CLR type arg, so BirEmitter (ENUM_REIFIED_INTRINSICS) lowers
 // every call like `T.values()` — rich enum -> the synthesized static `values()`, basic enum / generic-param T -> the
 // semantic `enumValues` node (System.Enum.GetValues). This body is never invoked (filler). KNOWN GAP: through a
 // non-inlined generic context a RICH enum T is unreachable via System.Enum reflection (basic enums only).
@@ -101,7 +101,7 @@ public actual inline fun <reified T : Enum<T>> enumValues(): Array<T> = TODO("cl
 /**
  * Returns an enum entry with specified name.
  */
-// CALL-SITE INTERCEPTED (kotc): lowered like `T.valueOf(name)` — rich enum -> the synthesized static `valueOf()`,
+// CALL-SITE INTERCEPTED (koltc): lowered like `T.valueOf(name)` — rich enum -> the synthesized static `valueOf()`,
 // basic enum / generic-param T -> the semantic `enumParse` node (System.Enum.Parse; an unknown name surfaces as
 // System.ArgumentException, the CLR face of IllegalArgumentException). Body never invoked (filler). Same rich-enum
 // generic-context gap as enumValues.
