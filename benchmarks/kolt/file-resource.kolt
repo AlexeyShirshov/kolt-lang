@@ -1,0 +1,43 @@
+// Workload: resource lifetime - write a temp file, read it back, checksum, delete.
+import System.Diagnostics.Stopwatch
+import System.GC
+import System.IO.File
+
+fun run(path: String): Long {
+    var state = 987654321L
+    val bytes = ByteArray(1000000)
+    var i = 0
+    while (i < bytes.size) {
+        state = state xor (state shl 13)
+        state = state xor (state ushr 7)
+        state = state xor (state shl 17)
+        bytes[i] = (state and 0xFF).toByte()
+        i++
+    }
+    System.IO.FileStream(path, System.IO.FileMode.Create).use { it.Write(bytes.toUByteArray(), 0, bytes.size) }
+    val read = File.ReadAllBytes(path)
+    var checksum = 0L
+    var j = 0
+    while (j < read.size) {
+        checksum += (read[j].toLong() and 0xFF) * (j + 1).toLong()
+        j++
+    }
+    File.Delete(path)
+    return checksum
+}
+
+fun main(args: Array<String>) {
+    val path = if (args.isNotEmpty()) args[0] else "bench-file-resource.tmp"
+    run(path) // warmup untimed
+    val watch = Stopwatch.StartNew()
+    val allocBefore = GC.GetTotalAllocatedBytes(true)
+    var checksum = 0L
+    var rep = 0
+    while (rep < 5) {
+        checksum = checksum xor run(path)
+        rep++
+    }
+    watch.Stop()
+    val alloc = GC.GetTotalAllocatedBytes(true) - allocBefore
+    println("workload=file-resource lang=kolt checksum=$checksum elapsed_ms=${watch.ElapsedMilliseconds} alloc_bytes=$alloc")
+}
