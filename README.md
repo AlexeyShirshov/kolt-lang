@@ -34,6 +34,7 @@ The upstream baseline is [`tmyt/dotkt@8789727b89241c08a08bbf16b073495f686dcb1c`]
 | [Design principles](docs/kolt/design-principles.md) | Safety, readability, allocation control and compiler responsibilities |
 | [Roadmap](docs/kolt/roadmap.md) | Planned milestones and deliverables |
 | [Architecture decisions](docs/kolt/adr/README.md) | Accepted decisions, proposals and open questions |
+| [Baseline build and CI](docs/kolt/baseline-build.md) | Pinned toolchain, build/test commands, CI lanes and the disabled-release guard |
 | [Inherited DotKt README](README.dotkt.md) | Original upstream overview and build instructions |
 | [Compiler documentation](docs/README.md) | Existing architecture, semantics and implementation contracts |
 

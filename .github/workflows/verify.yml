@@ -23,9 +23,11 @@
 # to match exactly; new failures and stale entries are red. Every packaged-SDK scenario must pass.
 name: verify
 
+# Least privilege for the token: jobs only read the repository and consume
+# same-run artifacts/caches through the runner runtime; none manage Actions.
 permissions:
   contents: read
-  actions: write
+  actions: read
 
 env:
   # Match the produced stdlib configuration used by packaging and all verify
