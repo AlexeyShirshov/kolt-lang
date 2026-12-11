@@ -33,7 +33,13 @@ echo
 declare -A CHECKSUMS=()
 declare -a RESULTS=()
 
-median() { sort -n | awk -v n="$(wc -l)" '{a[NR]=$1} END{print a[int((n+1)/2)]}'; }
+median() {
+    local -a vals=()
+    mapfile -t vals < <(sort -n)
+    local n=${#vals[@]}
+    (( n == 0 )) && return 0
+    echo "${vals[$(( (n - 1) / 2 ))]}"
+}
 
 run_binary() { # <label> <workload> <lang> <command...>
     local label="$1" workload="$2" lang="$3"; shift 3
@@ -107,7 +113,10 @@ build_and_run_cpp() {
 command -v dotnet >/dev/null && HAVE_DOTNET=1 || HAVE_DOTNET=0
 command -v rustc >/dev/null && HAVE_RUST=1 || HAVE_RUST=0
 command -v g++ >/dev/null && HAVE_GXX=1 || HAVE_GXX=0
-[[ -x "$ROOT/scripts/kolt.sh" && ( -n "${JAVA_HOME:-}" || command -v java >/dev/null) ]] && HAVE_KOLT=1 || HAVE_KOLT=0
+HAVE_KOLT=0
+if [[ -x "$ROOT/scripts/kolt.sh" ]]; then
+    if [[ -n "${JAVA_HOME:-}" ]] || command -v java >/dev/null 2>&1; then HAVE_KOLT=1; fi
+fi
 
 if (( HAVE_KOLT )) && [[ ! -f "$ROOT/build/clr-stdlib/dll/Kolt.Private.Stdlib.dll" ]]; then
     echo "building Kolt toolchain + stdlib (one-time, benchmarks/out/stdlib-build.log)"
