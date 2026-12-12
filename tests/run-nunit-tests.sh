@@ -209,6 +209,14 @@ for proj in "${PROJECTS[@]}"; do
 			echo "  PRIMITIVE NUMBER CONVERSIONS CIR FAIL — see build/nunit-$name.primitive-number-conversions-cir.log"
 			tail -25 "$ROOT/build/nunit-$name.primitive-number-conversions-cir.log"; rc=1
 		fi
+		if python3 "$ROOT/tests/basic/assert-stringbuilder-int-append-cir.py" \
+			"$ROOT/build/clr-stdlib-rt/cir/StringBuilderClr.cir.json" \
+			>"$ROOT/build/nunit-$name.stringbuilder-int-append-cir.log" 2>&1; then
+			echo "  StringBuilder Int/Long append/insert use invariant Append(Char)/Insert(Char), no toString mediation"
+		else
+			echo "  STRINGBUILDER INT APPEND CIR FAIL — see build/nunit-$name.stringbuilder-int-append-cir.log"
+			tail -25 "$ROOT/build/nunit-$name.stringbuilder-int-append-cir.log"; rc=1
+		fi
 		python3 "$ROOT/tests/basic/assert-data-class-array-content-cir.py" "$dir/obj/$CONFIGURATION/net10.0/cir/DataClassArrayContentTests.cir.json" || rc=1
 		python3 "$ROOT/tests/assert-protected-family-cir.py" basic "$dir/obj/$CONFIGURATION/net10.0/cir" || rc=1
 		if python3 "$ROOT/tests/basic/assert-inherited-mutable-iterator-cir.py" \

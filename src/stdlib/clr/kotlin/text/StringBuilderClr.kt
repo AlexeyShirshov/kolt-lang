@@ -93,10 +93,45 @@ public actual class StringBuilder : Appendable, CharSequence {
     public actual fun append(value: Boolean): StringBuilder = append(value.toString())
 
     @SinceKotlin("1.9")
-    public actual fun append(value: Int): StringBuilder = append(value.toString())
+    public actual fun append(value: Int): StringBuilder {
+        // Invariant ASCII decimal spelling via Append(Char): negative-accumulation keeps
+        // Int.MIN_VALUE safe; no current-culture formatting and no intermediate string.
+        var v = value.toLong()
+        if (v > 0) v = -v
+        val buffer = CharArray(20)
+        var index = buffer.size
+        do {
+            val digit = (-(v % 10L)).toInt()
+            buffer[--index] = '0' + digit
+            v /= 10L
+        } while (v != 0L)
+        if (value < 0) append('-')
+        while (index < buffer.size) {
+            append(buffer[index])
+            index++
+        }
+        return this
+    }
 
     @SinceKotlin("1.9")
-    public actual fun append(value: Long): StringBuilder = append(value.toString())
+    public actual fun append(value: Long): StringBuilder {
+        // Invariant ASCII decimal spelling via Append(Char); see append(Int) above.
+        var v = value
+        if (v > 0) v = -v
+        val buffer = CharArray(20)
+        var index = buffer.size
+        do {
+            val digit = (-(v % 10L)).toInt()
+            buffer[--index] = '0' + digit
+            v /= 10L
+        } while (v != 0L)
+        if (value < 0) append('-')
+        while (index < buffer.size) {
+            append(buffer[index])
+            index++
+        }
+        return this
+    }
 
     @SinceKotlin("1.9")
     public actual fun append(value: Float): StringBuilder = append(value.toString())
@@ -140,10 +175,54 @@ public actual class StringBuilder : Appendable, CharSequence {
     public actual fun insert(index: Int, value: Boolean): StringBuilder = insert(index, value.toString())
 
     @SinceKotlin("1.9")
-    public actual fun insert(index: Int, value: Int): StringBuilder = insert(index, value.toString())
+    public actual fun insert(index: Int, value: Int): StringBuilder {
+        // Invariant ASCII decimal spelling via Insert(Char); see append(Int) above.
+        var v = value.toLong()
+        if (v > 0) v = -v
+        val buffer = CharArray(20)
+        var bufferIndex = buffer.size
+        do {
+            val digit = (-(v % 10L)).toInt()
+            buffer[--bufferIndex] = '0' + digit
+            v /= 10L
+        } while (v != 0L)
+        var pos = index
+        if (value < 0) {
+            insert(pos, '-')
+            pos++
+        }
+        while (bufferIndex < buffer.size) {
+            insert(pos, buffer[bufferIndex])
+            pos++
+            bufferIndex++
+        }
+        return this
+    }
 
     @SinceKotlin("1.9")
-    public actual fun insert(index: Int, value: Long): StringBuilder = insert(index, value.toString())
+    public actual fun insert(index: Int, value: Long): StringBuilder {
+        // Invariant ASCII decimal spelling via Insert(Char); see append(Int) above.
+        var v = value
+        if (v > 0) v = -v
+        val buffer = CharArray(20)
+        var bufferIndex = buffer.size
+        do {
+            val digit = (-(v % 10L)).toInt()
+            buffer[--bufferIndex] = '0' + digit
+            v /= 10L
+        } while (v != 0L)
+        var pos = index
+        if (value < 0) {
+            insert(pos, '-')
+            pos++
+        }
+        while (bufferIndex < buffer.size) {
+            insert(pos, buffer[bufferIndex])
+            pos++
+            bufferIndex++
+        }
+        return this
+    }
 
     @SinceKotlin("1.9")
     public actual fun insert(index: Int, value: Float): StringBuilder = insert(index, value.toString())
