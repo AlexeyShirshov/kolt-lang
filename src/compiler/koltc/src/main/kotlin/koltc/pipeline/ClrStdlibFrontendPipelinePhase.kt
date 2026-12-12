@@ -65,7 +65,7 @@ object ClrStdlibFrontendPipelinePhase : PipelinePhase<ConfigurationPipelineArtif
 		for (ktFile in ktFiles) {
 			SyntaxErrorReporter.reportSyntaxErrors(ktFile, diagnosticsReporter)
 		}
-		val extensionRegistrars = configuration.getCompilerExtensions(FirExtensionRegistrar) + ClrStaticStatusRegistrar + ClrAttributeArguments.Registrar
+		val extensionRegistrars = configuration.getCompilerExtensions(FirExtensionRegistrar) + ClrStaticStatusRegistrar + ClrAttributeArguments.Registrar + ClrOwnershipSpike.Registrar
 		koltc.frontend.ClrContextFnTypes.reset()
 		koltc.frontend.ClrStaticOwners.reset()
 		koltc.frontend.SelectedCallDeclarations.reset()
