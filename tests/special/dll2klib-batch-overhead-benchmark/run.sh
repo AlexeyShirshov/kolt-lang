@@ -15,7 +15,7 @@ OUT="$ROOT/build/dll2klib-batch-overhead-benchmark"
 rm -rf "$OUT"
 mkdir -p "$OUT/tools" "$OUT/generator" "$OUT/input" "$OUT/single-klib" "$OUT/batch-klib"
 
-dotnet build "$ROOT/toolchain/dll2klib/dll2klib.csproj" -c Release -o "$OUT/tools" -v:q --nologo
+dotnet build "$ROOT/src/compiler/dll2klib/dll2klib.csproj" -c Release -o "$OUT/tools" -v:q --nologo
 dotnet build "$ROOT/tests/special/dll2klib-local-index-benchmark/Generator.csproj" \
 	-c Release -o "$OUT/generator" -v:q --nologo
 

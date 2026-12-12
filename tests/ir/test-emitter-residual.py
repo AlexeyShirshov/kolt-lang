@@ -18,7 +18,7 @@ class EmitterResidualTests(unittest.TestCase):
         self.script = self.root / "tests/ir/check-emitter-residual.sh"
         self.script.parent.mkdir(parents=True)
         shutil.copy2(ROOT / "tests/ir/check-emitter-residual.sh", self.script)
-        self.source = self.root / "toolchain/ilemit/Emitter.Delegates.cs"
+        self.source = self.root / "src/compiler/ilemit/Emitter.Delegates.cs"
         self.source.parent.mkdir(parents=True)
         self.source.write_text("sealed partial class Emitter { }\n")
 

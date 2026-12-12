@@ -190,7 +190,7 @@ REFCHECK_CODEC_SOURCES=(TypeNode.cs TypeNode.Model.Generated.cs TypeNode.Json.Ge
 	TypeNode.MessagePack.Generated.cs TypeNodeCarrier.cs SlotMetadata.cs TypeMetadata.cs CompilerCarrierCatalog.cs MemberMetadata.cs MemberInvocationMetadata.cs BirCarrier.MessagePack.cs
 	DeclarationIdentityMetadata.cs NullableRepresentationFrame.cs NativeSignatureReader.cs IrMessagePack.cs LiteralText.cs BirJson.cs
 	../ref-common/RawSignatureTypeProvider.cs
-	../dll2klib/MetadataAttributes.cs ../dll2klib/NullableFrameMetadata.cs)
+	../../dll2klib/MetadataAttributes.cs ../../dll2klib/NullableFrameMetadata.cs)
 # gen_refcheck_src <dir> — write the tool's sources. Kept separate from the build so the cache key can be a
 # hash of the ACTUAL generated files rather than of a text range of this script: a range is not the source
 # (its end delimiter drifts the moment another `}` appears inside), and hashing the files themselves cannot
@@ -206,7 +206,7 @@ gen_refcheck_src() {
     <PackageReference Include="MessagePack" Version="[3.1.12]" />
 EOF
 	for source in "${REFCHECK_CODEC_SOURCES[@]}"; do
-		printf '    <Compile Include="../../../toolchain/bir-common/%s" />\n' "$source" >> "$1/refcheck.csproj"
+		printf '    <Compile Include="../../../src/compiler/ir/bir-common/%s" />\n' "$source" >> "$1/refcheck.csproj"
 	done
 	printf '  </ItemGroup>\n</Project>\n' >> "$1/refcheck.csproj"
 	cat > "$1/Program.cs" <<'EOF'
@@ -335,7 +335,7 @@ REFCHECK_STAGE="$REFCHECK.stage"
 rm -rf "$REFCHECK_STAGE"; mkdir -p "$REFCHECK_STAGE/src"
 gen_refcheck_src "$REFCHECK_STAGE/src"
 REFCHECK_HASH="$(
-	cd "$ROOT/toolchain/bir-common" &&
+	cd "$ROOT/src/compiler/ir/bir-common" &&
 	cat "$REFCHECK_STAGE/src/refcheck.csproj" "$REFCHECK_STAGE/src/Program.cs" "${REFCHECK_CODEC_SOURCES[@]}" | sha256sum | cut -d' ' -f1
 )"
 have_refcheck() { [[ -f "$REFCHECK/bin/refcheck.dll" && "$(cat "$REFCHECK/.srchash" 2>/dev/null)" == "$REFCHECK_HASH" ]]; }

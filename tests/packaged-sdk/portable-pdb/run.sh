@@ -82,7 +82,7 @@ repeat_emission() {
 
 build portable
 logged inspect dotnet build "$ws/inspect/Inspect.csproj" --nologo -o "$ws/inspector" \
-    -p:KoltSharedIrDirectory="$fixture/../../../toolchain/bir-common" \
+    -p:KoltSharedIrDirectory="$fixture/../../../src/compiler/ir/bir-common" \
     -p:KoltDll2KlibDirectory="$ws/packages/kolt.toolchain/$version/tools/dll2klib"
 verify_symbols
 frontend="$(frontend_state)"; before="$(emit_state)"

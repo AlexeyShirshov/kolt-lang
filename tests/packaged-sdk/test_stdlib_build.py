@@ -287,7 +287,7 @@ class StdlibBuildTests(unittest.TestCase):
         for tool in ("ilemit", "bir2cir", "dll2klib", "msbuild"):
             self.write(f"toolchain/{tool}/Fixture.cs", "// unchanged compiler source\n")
         for name in ("SdkAssemblyOptions", "AssemblyVersions"):
-            self.write(f"toolchain/ilemit/{name}.cs", "// unchanged linked source\n")
+            self.write(f"src/compiler/ilemit/{name}.cs", "// unchanged linked source\n")
 
     def test_make_refreshes_commit_metadata_before_baking_stdlib(self):
         self.prepare_make()

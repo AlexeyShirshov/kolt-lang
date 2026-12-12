@@ -13,7 +13,7 @@
 # retaining any explicitly selected packaged consumers. A wrong skip is worse than a slow gate.
 #
 # CHANGE SOURCE (default): the union of committed diff vs main (git diff main...HEAD), staged, unstaged,
-# and untracked paths. Override by passing explicit paths as arguments (e.g. `gate.sh toolchain/ilemit`).
+# and untracked paths. Override by passing explicit paths as arguments (e.g. `gate.sh src/compiler/ilemit`).
 #
 # SELECTION RULES (each changed path contributes; the union is run; any UNMATCHED path forces --full):
 #   README/getting-started version guards,
@@ -27,10 +27,10 @@
 #   scripts/{lib,build-stdlib*,kolt,  -> FULL   (shared build machinery — affects every stage)
 #     gen-*}.sh
 #   scripts/pack-nuget.sh              -> FULL + verify-packaged-sdk
-#   toolchain/bir2cir/** | ilemit/**   -> clean stdlib + compiler tests + schema/sanity + lowering +
+#   src/compiler/bir2cir/** | ilemit/**   -> clean stdlib + compiler tests + schema/sanity + lowering +
 #                                          MSBuild + target-universe + P/Invoke + DLL-to-KLIB E2E + packaged SDK
 #                                          (the unchanged koltc launcher is reused)
-#   toolchain/bir-common/** | koltc/** | dll2klib/** | libraries/stdlib/**
+#   src/compiler/ir/bir-common/** | koltc/** | dll2klib/** | libraries/stdlib/**
 #                                       -> FULL + packaged SDK + clean stdlib (shared/upstream compiler inputs)
 #   tests/{basic,interop,coroutines,roundtrip}/** -> compiler tests
 #   tests/run-ilverify.sh              -> compiler tests + C# ABI + P/Invoke + DLL-to-KLIB E2E + packaged SDK
@@ -121,18 +121,18 @@ classify() { # <path>
 		scripts/lib.sh|scripts/build-stdlib*.sh|scripts/kolt.sh|scripts/gen-*|scripts/hooks/*)
 			NEED_FULL=1; reason "$p -> FULL (shared build machinery)" ;;
 		# ---- toolchain --------------------------------------------------------------------------
-		toolchain/msbuild|toolchain/msbuild/*)
+		src/compiler/msbuild|src/compiler/msbuild/*)
 			want msbuild; want targetuniverse; want packagedsdk
 			reason "$p -> MSBuild task consumers: dev pipeline + target-universe + packaged SDK" ;;
-		toolchain/bir2cir|toolchain/bir2cir/*|toolchain/ilemit|toolchain/ilemit/*)
+		src/compiler/bir2cir|src/compiler/bir2cir/*|src/compiler/ilemit|src/compiler/ilemit/*)
 			want compiler_tests; want schema; want sanity; want lowering; want msbuild; want targetuniverse
 			want stdlib_source_array
 			want pinvoke; want dll2klib; want packagedsdk; CLEAN=1
 			reason "$p -> bir2cir/ilemit consumers: clean stdlib + compiler tests + schema/sanity + lowering + MSBuild + target-universe + P/Invoke + DLL-to-KLIB E2E + packaged SDK" ;;
-		toolchain/bir-common|toolchain/bir-common/*)
+		src/compiler/ir/bir-common|src/compiler/ir/bir-common/*)
 			NEED_FULL=1; CLEAN=1; want packagedsdk
 			reason "$p -> FULL + packaged SDK (bir-common is <Compile Link/>-shared into every tool)" ;;
-		toolchain/koltc|toolchain/koltc/*|toolchain/dll2klib|toolchain/dll2klib/*|libraries/stdlib|libraries/stdlib/*)
+		toolchain/koltc|toolchain/koltc/*|src/compiler/dll2klib|src/compiler/dll2klib/*|libraries/stdlib|libraries/stdlib/*)
 			NEED_FULL=1; CLEAN=1; want packagedsdk
 			reason "$p -> FULL + packaged SDK + clean stdlib (upstream compiler/stdlib input)" ;;
 		# ---- tests ------------------------------------------------------------------------------

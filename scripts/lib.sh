@@ -93,10 +93,10 @@ need_kotc() {
 }
 need_tool() { # <name> — ensure build/<name>-bin/<name>.dll exists; lazy
 	local t="$1" dll="$ROOT/build/$1-bin/$1.dll"
-	[[ -f "$dll" ]] || { info "building $t" >&2; dotnet build "$ROOT/toolchain/$t" -c Release -o "$ROOT/build/$t-bin" -v q --nologo >/dev/null; }
+	[[ -f "$dll" ]] || { info "building $t" >&2; dotnet build "$ROOT/src/compiler/$t" -c Release -o "$ROOT/build/$t-bin" -v q --nologo >/dev/null; }
 }
 build_tool() { # <name> — UNCONDITIONAL build (the verify gates use this: they must test the CURRENT sources)
-	dotnet build "$ROOT/toolchain/$1" -c Release -o "$ROOT/build/$1-bin" -v q --nologo >/dev/null
+	dotnet build "$ROOT/src/compiler/$1" -c Release -o "$ROOT/build/$1-bin" -v q --nologo >/dev/null
 }
 # --- toolchain fingerprint: rebuild a stdlib artifact when the toolchain that BAKED it changed --------
 # (GitHub #13) need_fe_klib/need_stdlib_ref/need_stdlib_rt used to rebuild ONLY when the artifact was

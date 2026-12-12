@@ -387,6 +387,6 @@ def outputs(root, schema):
         **messagepack_outputs(root, named, definitions, variants, parameters, cs_type, cs_name, type_name),
         root / "toolchain/koltc/src/main/kotlin/koltc/bir/SourceMetadata.kt": "\n".join(model),
         root / "toolchain/koltc/src/main/kotlin/koltc/bir/SourceMetadataJson.kt": "\n".join(writer),
-        root / "toolchain/bir-common/SourceMetadata.Model.Generated.cs": "\n".join(cs_model),
-        root / "toolchain/bir-common/SourceMetadata.Json.Generated.cs": "\n".join(cs_codec),
+        root / "src/compiler/ir/bir-common/SourceMetadata.Model.Generated.cs": "\n".join(cs_model),
+        root / "src/compiler/ir/bir-common/SourceMetadata.Json.Generated.cs": "\n".join(cs_codec),
     }

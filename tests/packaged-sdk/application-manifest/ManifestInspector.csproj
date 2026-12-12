@@ -3,8 +3,8 @@
   <ItemGroup>
     <Reference Include="Microsoft.CodeAnalysis" HintPath="$(RoslynTargetsPath)/bincore/Microsoft.CodeAnalysis.dll" />
     <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(RoslynTargetsPath)/bincore/Microsoft.CodeAnalysis.CSharp.dll" />
-    <Compile Include="../../../toolchain/msbuild/SdkVersionResourceWriter.cs" Link="SdkVersionResourceWriter.cs" />
-    <Compile Include="../../../toolchain/ilemit/SdkAssemblyOptions.cs" Link="SdkAssemblyOptions.cs" />
-    <Compile Include="../../../toolchain/ilemit/AssemblyVersions.cs" Link="AssemblyVersions.cs" />
+    <Compile Include="../../../src/compiler/msbuild/SdkVersionResourceWriter.cs" Link="SdkVersionResourceWriter.cs" />
+    <Compile Include="../../../src/compiler/ilemit/SdkAssemblyOptions.cs" Link="SdkAssemblyOptions.cs" />
+    <Compile Include="../../../src/compiler/ilemit/AssemblyVersions.cs" Link="AssemblyVersions.cs" />
   </ItemGroup>
 </Project>
