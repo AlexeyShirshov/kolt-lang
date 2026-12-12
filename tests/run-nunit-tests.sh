@@ -201,6 +201,14 @@ for proj in "${PROJECTS[@]}"; do
 	fi
 	if [[ "$proj" == "tests/basic" ]]; then
 		python3 "$ROOT/tests/basic/assert-numeric-operands-cir.py" "$dir/obj/$CONFIGURATION/net10.0/cir/MathTests.cir.json" || rc=1
+		if python3 "$ROOT/tests/basic/assert-primitive-number-conversions-cir.py" \
+			"$dir/obj/$CONFIGURATION/net10.0/cir/NumericRepresentationTests.cir.json" \
+			>"$ROOT/build/nunit-$name.primitive-number-conversions-cir.log" 2>&1; then
+			echo "  primitive number conversions lower to physical conv; Number receivers keep the adapter"
+		else
+			echo "  PRIMITIVE NUMBER CONVERSIONS CIR FAIL — see build/nunit-$name.primitive-number-conversions-cir.log"
+			tail -25 "$ROOT/build/nunit-$name.primitive-number-conversions-cir.log"; rc=1
+		fi
 		python3 "$ROOT/tests/basic/assert-data-class-array-content-cir.py" "$dir/obj/$CONFIGURATION/net10.0/cir/DataClassArrayContentTests.cir.json" || rc=1
 		python3 "$ROOT/tests/assert-protected-family-cir.py" basic "$dir/obj/$CONFIGURATION/net10.0/cir" || rc=1
 		if python3 "$ROOT/tests/basic/assert-inherited-mutable-iterator-cir.py" \
