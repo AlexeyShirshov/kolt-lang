@@ -16,7 +16,7 @@ SCRIPT_NAME="${SCRIPT_NAME:-$(basename -- "$0")}"
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 
 # --- canonical artifact paths (single source) ------------------------------------------------------
-KOTC="$ROOT/toolchain/koltc/build/install/koltc/bin/koltc"
+KOTC="$ROOT/src/compiler/koltc/build/install/koltc/bin/koltc"
 ILEMIT_DLL="$ROOT/build/ilemit-bin/ilemit.dll"
 BIR2CIR_DLL="$ROOT/build/bir2cir-bin/bir2cir.dll"
 DLL2KLIB_DLL="$ROOT/build/dll2klib-bin/dll2klib.dll"
@@ -109,7 +109,7 @@ build_tool() { # <name> — UNCONDITIONAL build (the verify gates use this: they
 # installDist/dotnet build may replace an unchanged output and refresh its mtime on every pack invocation.
 # An mtime stamp therefore invalidates itself after pack rebuilds the tools (#223), while a content stamp keeps
 # unchanged packs idempotent and still rejects every actual tool/source/reference-pack content change.
-KOTC_INSTALL_DIR="$ROOT/toolchain/koltc/build/install/koltc"
+KOTC_INSTALL_DIR="$ROOT/src/compiler/koltc/build/install/koltc"
 STDLIB_SRC_DIR="$ROOT/libraries/stdlib"
 STDLIB_BUILD_LIB="$ROOT/scripts/lib.sh"
 

@@ -13,8 +13,8 @@ upstream verification of that tree: https://github.com/tmyt/dotkt/actions/runs/4
 |---|---|---|
 | .NET SDK | `10.0.100`, roll-forward `latestFeature`, no prereleases | `global.json` |
 | .NET runtime for the compiler tools | 10.0.12 or later in the 10.0 line | `docs/user/getting-started.md` |
-| Kotlin compiler / frontend | 2.4.21 (embeddable + Gradle plugin), MessagePack core 0.9.12 | `toolchain/koltc/build.gradle.kts`, `packaging/Kolt.Versions.props` |
-| JDK for the frontend build | 25 (a host JVM launches Gradle; the Foojay resolver auto-provisions the JDK 25 toolchain when the host differs; CI installs Temurin 25 explicitly) | `settings.gradle.kts`, `toolchain/koltc/build.gradle.kts`, `.github/workflows/verify.yml` |
+| Kotlin compiler / frontend | 2.4.21 (embeddable + Gradle plugin), MessagePack core 0.9.12 | `src/compiler/koltc/build.gradle.kts`, `packaging/Kolt.Versions.props` |
+| JDK for the frontend build | 25 (a host JVM launches Gradle; the Foojay resolver auto-provisions the JDK 25 toolchain when the host differs; CI installs Temurin 25 explicitly) | `settings.gradle.kts`, `src/compiler/koltc/build.gradle.kts`, `.github/workflows/verify.yml` |
 | Gradle | 9.1.0 (wrapper) | `gradle/wrapper/gradle-wrapper.properties` |
 | ILVerify | `dotnet-ilverify` 10.0.15, installed by CI; allowed failures are the machine-readable `ILVERIFY_XFAIL` baseline in `tests/run-ilverify.sh` | `.github/workflows/verify.yml` |
 | Custom MSBuild SDKs in-repo | `Kolt.Sdk` / `Kolt.Sdk.Mpp` `0.1.0` (renamed from the inherited DotKt identities in #1) | `global.json`, `packaging/Kolt.Versions.props` |

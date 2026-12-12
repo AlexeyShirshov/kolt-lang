@@ -13,4 +13,4 @@ plugins {
 rootProject.name = "kolt-lang"
 
 include(":koltc")
-project(":koltc").projectDir = file("toolchain/koltc")
+project(":koltc").projectDir = file("src/compiler/koltc")

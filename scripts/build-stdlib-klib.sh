@@ -37,7 +37,7 @@ rm -rf "$OUT"; mkdir -p "$OUT"
 # empirically), and even where a stock phase *would* accept fragments (the newer pipeline-based
 # MetadataKlibSerializerPhase) it hardcodes `constValueProvider = null`, so const val initializers
 # never carry a compiled value into the klib. koltc's ClrMetadataKlibFir2IrPhase +
-# ClrMetadataKlibSerializerPhase (toolchain/koltc/.../pipeline/ClrMetadataKlibPipeline.kt) run Fir2Ir
+# ClrMetadataKlibSerializerPhase (src/compiler/koltc/.../pipeline/ClrMetadataKlibPipeline.kt) run Fir2Ir
 # first (which const-folds the whole actualized module as a side effect) and wire that real
 # ConstValueProviderImpl into the serializer instead.
 collect_stdlib_sources

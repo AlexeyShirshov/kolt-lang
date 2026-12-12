@@ -132,7 +132,7 @@ classify() { # <path>
 		src/compiler/ir/bir-common|src/compiler/ir/bir-common/*)
 			NEED_FULL=1; CLEAN=1; want packagedsdk
 			reason "$p -> FULL + packaged SDK (bir-common is <Compile Link/>-shared into every tool)" ;;
-		toolchain/koltc|toolchain/koltc/*|src/compiler/dll2klib|src/compiler/dll2klib/*|libraries/stdlib|libraries/stdlib/*)
+		src/compiler/koltc|src/compiler/koltc/*|src/compiler/dll2klib|src/compiler/dll2klib/*|libraries/stdlib|libraries/stdlib/*)
 			NEED_FULL=1; CLEAN=1; want packagedsdk
 			reason "$p -> FULL + packaged SDK + clean stdlib (upstream compiler/stdlib input)" ;;
 		# ---- tests ------------------------------------------------------------------------------

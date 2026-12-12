@@ -108,4 +108,4 @@ def outputs(root, definitions):
                       f'                packer.packString("encoding").packString({tag})',
                       f'                packer.packString("bits").{method}(value.bits)', "            }"])
     lines.extend(["        }", "    }", "}", ""])
-    return {root / "toolchain/koltc/src/main/kotlin/koltc/bir/BirMessagePack.Generated.kt": "\n".join(lines)}
+    return {root / "src/compiler/koltc/src/main/kotlin/koltc/bir/BirMessagePack.Generated.kt": "\n".join(lines)}

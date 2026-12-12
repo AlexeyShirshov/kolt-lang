@@ -80,4 +80,4 @@ def outputs(root, definitions):
     mp += ["            default: throw new FormatException();", "        }", "    }", "}", ""]
     return {root / "src/compiler/ir/bir-common/BirFloatingLiteral.Generated.cs": "\n".join(cs),
             root / "src/compiler/ir/bir-common/BirLiteral.MessagePack.Generated.cs": "\n".join(mp),
-            root / "toolchain/koltc/src/main/kotlin/koltc/bir/FloatingLiterals.Generated.kt": "\n".join(kt)}
+            root / "src/compiler/koltc/src/main/kotlin/koltc/bir/FloatingLiterals.Generated.kt": "\n".join(kt)}

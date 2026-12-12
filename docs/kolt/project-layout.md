@@ -11,7 +11,7 @@ on the milestone release branch.
 
 | Path | What it is | Notes |
 |---|---|---|
-| `toolchain/koltc/` | Kotlin/JVM frontend (`koltc`): Kotlin IR → BIR | Gradle project; its own `src/main/kotlin/` is the Gradle convention and stays |
+| `src/compiler/koltc/` | Kotlin/JVM frontend (`koltc`): Kotlin IR → BIR | Gradle project; its own `src/main/kotlin/` is the Gradle convention and stays |
 | `src/compiler/bir2cir/` | .NET tool: BIR → CIR | `*.cs` next to the csproj (dotnet convention) |
 | `src/compiler/ilemit/` | .NET tool: CIR → CIL | sends one-to-one, no re-resolution |
 | `src/compiler/dll2klib/` | .NET tool: CLR assemblies → klib | interop entry point |
@@ -28,7 +28,7 @@ on the milestone release branch.
 kolt-lang/
 ├── src/
 │   ├── compiler/
-│   │   ├── koltc/                 # phase 2; keeps src/main/kotlin inside (Gradle)
+│   │   ├── koltc/                 # phase 2 (done); keeps src/main/kotlin inside (Gradle)
 │   │   ├── bir2cir/               # phase 1
 │   │   ├── ilemit/                # phase 1
 │   │   ├── dll2klib/              # phase 1
@@ -63,13 +63,13 @@ classification), `eng/KotlinClr.targets` (per-tool `dotnet build` commands),
 bir2cir/ilemit/dll2klib become `../ir/…`. Output paths (`build/<tool>-bin`)
 and the `make toolchain` target name do not change.
 
-**Phase 2** (`toolchain/koltc` → `src/compiler/koltc`): `settings.gradle.kts`
+**Phase 2** (`toolchain/koltc` → `src/compiler/koltc`, done): `settings.gradle.kts`
 (`projectDir`), `Makefile` (`KOTC`, `KOTC_SRC`), `scripts/lib.sh`,
 `scripts/pack-nuget.sh` (install-dir copy), `eng/KotlinClr.targets`
 (compiler path), `.github/workflows/verify.yml` (prerequisite archive
-includes `toolchain/koltc/build`), `scripts/gate.sh`, the Python generators'
+includes `src/compiler/koltc/build`), `scripts/gate.sh`, the Python generators'
 Kotlin output paths (`…/koltc/bir/*.Generated.kt`), and test harnesses
-reading `toolchain/koltc/build/test-results/…`.
+reading `src/compiler/koltc/build/test-results/…`.
 
 **Phase 3** (`libraries/stdlib` → `src/stdlib`): 13 files — `Makefile`,
 `scripts/lib.sh`, `scripts/build-stdlib-*.sh`, `scripts/gate.sh`,

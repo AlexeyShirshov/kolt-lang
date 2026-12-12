@@ -36,8 +36,8 @@ assert_suites packaged-notices THIRD-PARTY-NOTICES.md packagedsdk
 # Conservative fallback remains the compiler FULL set; it must not silently become the release gate.
 assert_suites unrelated-broad-change build-logic/unknown.input "$FULL_SUITES"
 # Shared/upstream compiler inputs must retain the packaged consumer selected by direct backend edits.
-for path in src/compiler/ir/bir-common/TypeNode.cs toolchain/koltc/build.gradle.kts src/compiler/dll2klib/Program.cs \
-	libraries/stdlib/common/src/generated/_Arrays.kt src/compiler/ir/bir-common toolchain/koltc src/compiler/dll2klib libraries/stdlib; do
+for path in src/compiler/ir/bir-common/TypeNode.cs src/compiler/koltc/build.gradle.kts src/compiler/dll2klib/Program.cs \
+	libraries/stdlib/common/src/generated/_Arrays.kt src/compiler/ir/bir-common src/compiler/koltc src/compiler/dll2klib libraries/stdlib; do
 	assert_suites compiler-input-consumers "$path" "$FULL_SUITES packagedsdk"
 	plan="$(bash "$ROOT/scripts/gate.sh" --dry-run "$path")"
 	grep -qx 'clean stdlib rebuild: YES' <<<"$plan" || die "$path must rebuild the baked stdlib"

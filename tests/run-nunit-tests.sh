@@ -556,7 +556,7 @@ for proj in "${PROJECTS[@]}"; do
 			tail -25 "$ROOT/build/nunit-$name.function-roles.log"; rc=1
 		fi
 		if ! python3 "$ROOT/tests/roundtrip/assert-fragment-constant.py" \
-			"$ROOT/toolchain/koltc/build/install/koltc/bin/koltc" \
+			"$ROOT/src/compiler/koltc/build/install/koltc/bin/koltc" \
 			"$ROOT/build/clr-stdlib-frontend-klib/kolt-stdlib-clr-frontend.klib" "$producer_klib" \
 			>"$ROOT/build/nunit-$name.fragment-constant.log" 2>&1; then
 			echo "  FRAGMENT CONSTANT FAIL"; tail -25 "$ROOT/build/nunit-$name.fragment-constant.log"; rc=1
