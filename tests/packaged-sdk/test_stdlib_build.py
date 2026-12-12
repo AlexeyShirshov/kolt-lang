@@ -98,9 +98,9 @@ class StdlibBuildTests(unittest.TestCase):
         for name in ("global.json", "README.md", "docs/user/getting-started.md"):
             self.copy(name)
         for name in ("common/src", "clr/common", "src", "unsigned/src"):
-            (self.root / "libraries/stdlib" / name).mkdir(parents=True, exist_ok=True)
-        self.write("libraries/stdlib/src/Empty.kt", "// fixture source\n")
-        self.write("toolchain/koltc/build/install/koltc/bin/koltc", COMPILER, executable=True)
+            (self.root / "src/stdlib" / name).mkdir(parents=True, exist_ok=True)
+        self.write("src/stdlib/src/Empty.kt", "// fixture source\n")
+        self.write("src/compiler/koltc/build/install/koltc/bin/koltc", COMPILER, executable=True)
         self.write("bin/dotnet", COMPILER, executable=True)
         self.write("gradlew", "#!/usr/bin/env bash\nexit 0\n", executable=True)
         for tool in ("bir2cir", "ilemit", "dll2klib"):
@@ -282,12 +282,12 @@ class StdlibBuildTests(unittest.TestCase):
 
     def prepare_make(self):
         self.copy("Makefile")
-        self.write("toolchain/koltc/build.gradle.kts", "// fixture build\n")
+        self.write("src/compiler/koltc/build.gradle.kts", "// fixture build\n")
         self.write("settings.gradle.kts", "// fixture settings\n")
         for tool in ("ilemit", "bir2cir", "dll2klib", "msbuild"):
             self.write(f"toolchain/{tool}/Fixture.cs", "// unchanged compiler source\n")
         for name in ("SdkAssemblyOptions", "AssemblyVersions"):
-            self.write(f"toolchain/ilemit/{name}.cs", "// unchanged linked source\n")
+            self.write(f"src/compiler/ilemit/{name}.cs", "// unchanged linked source\n")
 
     def test_make_refreshes_commit_metadata_before_baking_stdlib(self):
         self.prepare_make()
@@ -299,7 +299,7 @@ class StdlibBuildTests(unittest.TestCase):
                 result = self.run_bash("bash scripts/pack-nuget.sh")
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.trace.unlink()
-                self.write("libraries/stdlib/src/Empty.kt", f"// Kotlin-only edit {jobs}\n")
+                self.write("src/stdlib/src/Empty.kt", f"// Kotlin-only edit {jobs}\n")
                 self.env["KOLT_TEST_SOURCE_REVISION"] = f"current-{jobs}"
                 command = f"make -j{jobs} pack"
                 result = self.run_bash(command)

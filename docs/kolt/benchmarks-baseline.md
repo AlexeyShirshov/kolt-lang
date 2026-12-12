@@ -17,7 +17,7 @@ From `bash benchmarks/run.sh` on 2026-12-11:
 - .NET SDKs: `10.0.401`, `11.0.100` (compiler tools and benchmarks on .NET 10)
 - Rust: `rustc 1.99.1 (58cf8f9c3 2026-10-13)`, cargo `1.99.1`
 - C++: `g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0` with `-O3 -std=c++17`
-- Java (koltc bootstrap): Temurin `21.0.13.1+2` (locally downloaded JDK; CI pins Temurin 21)
+- Java (koltc bootstrap): Temurin `21.0.13.1+2` (locally downloaded JDK; CI pins Temurin 25)
 - Runs per binary: 1 warmup process run + 5 timed runs; reported time is the
   median in-program elapsed milliseconds over the workload loop
   (each program also self-warms once untimed). No NativeAOT configuration;
@@ -102,7 +102,7 @@ identical checksum per workload (harness cross-checks; no mismatches).
 ## Reproducing
 
 ```sh
-export JAVA_HOME=<jdk21>   # or have java 21 on PATH
+export JAVA_HOME=<jdk25>   # or have java 25 on PATH
 bash benchmarks/run.sh     # add BENCH_RUNS=9 for tighter medians
 ```
 

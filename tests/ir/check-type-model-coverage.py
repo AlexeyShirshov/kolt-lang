@@ -36,7 +36,7 @@ def walk(value):
             walk(child)
 
 
-xml_path = root / "toolchain/koltc/build/test-results/test/TEST-koltc.bir.TypeNodeTest.xml"
+xml_path = root / "src/compiler/koltc/build/test-results/test/TEST-koltc.bir.TypeNodeTest.xml"
 report = ElementTree.parse(xml_path).getroot()
 if int(report.attrib["tests"]) == 0 or any(int(report.attrib[key]) for key in ("skipped", "failures", "errors")):
     raise SystemExit("Kotlin type model tests did not complete successfully")

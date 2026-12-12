@@ -96,10 +96,10 @@ stale="$(grep -vFx "Kolt.Templates@$VERCORE" <<< "$template_versions" || true)"
 
 info "build compiler (installDist) + tools"
 ( cd "$ROOT" && ./gradlew -q :koltc:installDist )
-dotnet build "$ROOT/toolchain/ilemit"    -c Release -o "$ROOT/build/ilemit-bin"    -v q --nologo
-dotnet build "$ROOT/toolchain/bir2cir"   -c Release -o "$ROOT/build/bir2cir-bin"   -v q --nologo
-dotnet build "$ROOT/toolchain/dll2klib"   -c Release -o "$ROOT/build/dll2klib-bin"   -v q --nologo
-dotnet build "$ROOT/toolchain/msbuild"   -c Release -o "$ROOT/build/msbuild-bin"   -v q --nologo
+dotnet build "$ROOT/src/compiler/ilemit"    -c Release -o "$ROOT/build/ilemit-bin"    -v q --nologo
+dotnet build "$ROOT/src/compiler/bir2cir"   -c Release -o "$ROOT/build/bir2cir-bin"   -v q --nologo
+dotnet build "$ROOT/src/compiler/dll2klib"   -c Release -o "$ROOT/build/dll2klib-bin"   -v q --nologo
+dotnet build "$ROOT/src/compiler/msbuild"   -c Release -o "$ROOT/build/msbuild-bin"   -v q --nologo
 
 # The CLR FRONTEND stdlib KLIB (koltc -classpath) + the stdlib dll pair are REQUIRED package contents (the shipped
 # Kolt.Toolchain.targets needs both dlls: the ref feeds bir2cir's @ClrTypeAlias/@ClrIntrinsic substitution, the rt is
@@ -120,7 +120,7 @@ if "$prepare_only"; then exit 0; fi
 
 info "assemble Kolt.Toolchain/tools"
 TC="$ROOT/packaging/Kolt.Toolchain/tools"; rm -rf "$TC"; mkdir -p "$TC"
-cp -r "$ROOT/toolchain/koltc/build/install/koltc" "$TC/koltc"
+cp -r "$ROOT/src/compiler/koltc/build/install/koltc" "$TC/koltc"
 cp "$FE_KLIB" "$TC/kolt-stdlib-clr-frontend.klib"
 cp -r "$ROOT/build/ilemit-bin"    "$TC/ilemit"
 cp -r "$ROOT/build/bir2cir-bin"   "$TC/bir2cir"

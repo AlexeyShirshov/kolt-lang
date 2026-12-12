@@ -15,7 +15,7 @@ file=$(jq -r '.tool_input.file_path // empty' <<<"$input")
 
 # Only compiler + stdlib code (worktree copies match too via the */ prefix).
 case "$file" in
-  */toolchain/*|*/libraries/stdlib/*) ;;
+  */toolchain/*|*/src/stdlib/*) ;;
   *) exit 0 ;;
 esac
 # Docs/build files legitimately discuss the JVM (recorded deviations, JVM toolchain).

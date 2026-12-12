@@ -11,7 +11,7 @@ __pycache__/
 # IDE
 /.idea/
 *.iml
-/toolchain/koltc/build
+/src/compiler/koltc/build
 
 # Kolt packaging (generated)
 packaging/Kolt.Toolchain/tools/

@@ -145,9 +145,9 @@ def type_parameter_models(definitions):
             kt += ["            }"]
     kt += ["            append('}')", "        }", "    }", "}", ""]
     return {
-        ROOT / "toolchain/bir-common/TypeParameterDeclaration.Model.Generated.cs": "\n".join(cs),
-        ROOT / "toolchain/bir-common/TypeParameterDeclaration.Dom.Generated.cs": "\n".join(dom),
-        ROOT / "toolchain/koltc/src/main/kotlin/koltc/bir/TypeParameterDeclaration.kt": "\n".join(kt),
+        ROOT / "src/compiler/ir/bir-common/TypeParameterDeclaration.Model.Generated.cs": "\n".join(cs),
+        ROOT / "src/compiler/ir/bir-common/TypeParameterDeclaration.Dom.Generated.cs": "\n".join(dom),
+        ROOT / "src/compiler/koltc/src/main/kotlin/koltc/bir/TypeParameterDeclaration.kt": "\n".join(kt),
     }
 
 
@@ -759,8 +759,8 @@ def outputs(schema):
     declaration_model = declaration_models(definitions)
     executable_model = executable_models(definitions)
     return {
-        ROOT / "toolchain/cir-common/MessagePack.Generated.cs": cir_messagepack(definitions, model_type, non_null_field, allows_null),
-        ROOT / "toolchain/bir-common/TypeNode.MessagePack.Generated.cs": cir_messagepack(definitions, model_type, non_null_field, allows_null, type_only=True),
+        ROOT / "src/compiler/ir/cir-common/MessagePack.Generated.cs": cir_messagepack(definitions, model_type, non_null_field, allows_null),
+        ROOT / "src/compiler/ir/bir-common/TypeNode.MessagePack.Generated.cs": cir_messagepack(definitions, model_type, non_null_field, allows_null, type_only=True),
         **type_parameter_models(definitions),
         **bir_literal_outputs(ROOT, definitions),
         **bir_core_outputs(ROOT, definitions),
@@ -769,15 +769,15 @@ def outputs(schema):
         **bir_kotlin_messagepack_outputs(ROOT, definitions),
         **bir_dom_frontier_outputs(ROOT, definitions),
         **bir_cir_projection_outputs(ROOT, definitions, model_type, non_null_field, allows_null),
-        ROOT / "toolchain/bir2cir/IR/Generated/CirTypeReferences.Generated.cs": cir_reference_walk(definitions, model_type, non_null_field),
-        ROOT / "toolchain/cir-common/Executable.Model.Generated.cs": executable_model,
-        ROOT / "toolchain/bir2cir/IR/Generated/CirBodyRewrite.Generated.cs": declaration_body_rewrite(definitions),
-        ROOT / "toolchain/cir-common/Declaration.Model.Generated.cs": declaration_model,
-        ROOT / "toolchain/cir-common/Attribute.Model.Generated.cs": metadata_models(definitions),
-        ROOT / "toolchain/bir-common/TypeNode.Model.Generated.cs": "\n".join(csharp),
-        ROOT / "toolchain/bir-common/TypeNode.Json.Generated.cs": csharp_json(variants, values, definitions),
-        ROOT / "toolchain/koltc/src/main/kotlin/koltc/bir/TypeNode.kt": "\n".join(kotlin),
-        ROOT / "toolchain/koltc/src/main/kotlin/koltc/bir/TypeNodeJson.kt": kotlin_json(variants, values, definitions),
+        ROOT / "src/compiler/bir2cir/IR/Generated/CirTypeReferences.Generated.cs": cir_reference_walk(definitions, model_type, non_null_field),
+        ROOT / "src/compiler/ir/cir-common/Executable.Model.Generated.cs": executable_model,
+        ROOT / "src/compiler/bir2cir/IR/Generated/CirBodyRewrite.Generated.cs": declaration_body_rewrite(definitions),
+        ROOT / "src/compiler/ir/cir-common/Declaration.Model.Generated.cs": declaration_model,
+        ROOT / "src/compiler/ir/cir-common/Attribute.Model.Generated.cs": metadata_models(definitions),
+        ROOT / "src/compiler/ir/bir-common/TypeNode.Model.Generated.cs": "\n".join(csharp),
+        ROOT / "src/compiler/ir/bir-common/TypeNode.Json.Generated.cs": csharp_json(variants, values, definitions),
+        ROOT / "src/compiler/koltc/src/main/kotlin/koltc/bir/TypeNode.kt": "\n".join(kotlin),
+        ROOT / "src/compiler/koltc/src/main/kotlin/koltc/bir/TypeNodeJson.kt": kotlin_json(variants, values, definitions),
     }
 
 

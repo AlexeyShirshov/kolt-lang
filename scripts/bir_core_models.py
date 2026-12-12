@@ -123,4 +123,4 @@ def outputs(root, definitions):
             else:
                 lines += ["        " + append_key, *write(field, name, "        ")]
         lines += ["        output.append('}')", "    }", "}", ""]
-    return {root / "toolchain/koltc/src/main/kotlin/koltc/bir/BirCore.Generated.kt": "\n".join(lines)}
+    return {root / "src/compiler/koltc/src/main/kotlin/koltc/bir/BirCore.Generated.kt": "\n".join(lines)}

@@ -16,7 +16,7 @@ OUT="$ROOT/build/dll2klib-external-delegate-index-benchmark"
 rm -rf "$OUT"
 mkdir -p "$OUT/tools" "$OUT/input"
 
-dotnet build "$ROOT/toolchain/dll2klib/dll2klib.csproj" -c Release -o "$OUT/tools" -v:q --nologo
+dotnet build "$ROOT/src/compiler/dll2klib/dll2klib.csproj" -c Release -o "$OUT/tools" -v:q --nologo
 dotnet build "$ROOT/tests/special/dll2klib-external-delegate-index-benchmark/Generator.csproj" \
 	-c Release -o "$OUT/generator" -v:q --nologo
 

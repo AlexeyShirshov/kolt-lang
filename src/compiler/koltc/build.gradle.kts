@@ -18,7 +18,7 @@ dependencies {
 
 kotlin {
 	// Foojay auto-downloads a matching JDK (host has only a JRE). This also drives javac.
-	jvmToolchain(21)
+	jvmToolchain(25)
 }
 
 application {

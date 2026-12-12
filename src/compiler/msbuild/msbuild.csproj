@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="../../packaging/Kolt.Versions.props" />
+  <Import Project="../../../packaging/Kolt.Versions.props" />
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>Kolt.Build</AssemblyName>

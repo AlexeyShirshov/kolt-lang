@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shipped tool identity is the Kolt release identity, not the Microsoft.NET.Sdk default 1.0.0. -->
+  <Import Project="../../../packaging/Kolt.Versions.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>dll2klib</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../ir/ref-common/RawSignatureTypeProvider.cs" Link="RawSignatureTypeProvider.cs" />
+    <Compile Include="../ir/bir-common/TypeNode.cs" Link="TypeNode.cs" />
+    <Compile Include="../ir/bir-common/NativeSignatureReader.cs" Link="NativeSignatureReader.cs" />
+    <Compile Include="../ir/bir-common/TypeNode.Model.Generated.cs" Link="TypeNode.Model.Generated.cs" />
+    <Compile Include="../ir/bir-common/TypeNode.Json.Generated.cs" Link="TypeNode.Json.Generated.cs" />
+    <Compile Include="../ir/bir-common/TypeNode.MessagePack.Generated.cs" Link="TypeNode.MessagePack.Generated.cs" />
+    <Compile Include="../ir/bir-common/TypeNodeCarrier.cs" Link="TypeNodeCarrier.cs" />
+    <Compile Include="../ir/bir-common/NativeIteratorProtocol.cs" Link="NativeIteratorProtocol.cs" />
+    <Compile Include="../ir/bir-common/SourceMetadata.Model.Generated.cs" Link="SourceMetadata.Model.Generated.cs" />
+    <Compile Include="../ir/bir-common/NativeAnnotationValues.cs" Link="NativeAnnotationValues.cs" />
+    <Compile Include="../ir/bir-common/NativePseudoAnnotation.cs" Link="NativePseudoAnnotation.cs" />
+    <Compile Include="../ir/bir-common/SourceMetadata.Json.Generated.cs" Link="SourceMetadata.Json.Generated.cs" />
+    <Compile Include="../ir/bir-common/SourceMetadata.MessagePack.Generated.cs" Link="SourceMetadata.MessagePack.Generated.cs" />
+    <Compile Include="../ir/bir-common/BirCarrier.MessagePack.cs" Link="BirCarrier.MessagePack.cs" />
+    <Compile Include="../ir/bir-common/DeclarationIdentityMetadata.cs" Link="DeclarationIdentityMetadata.cs" />
+    <Compile Include="../ir/bir-common/SlotMetadata.cs" Link="SlotMetadata.cs" />
+    <Compile Include="../ir/bir-common/TypeMetadata.cs" Link="TypeMetadata.cs" />
+    <Compile Include="../ir/bir-common/CompilerCarrierCatalog.cs" Link="CompilerCarrierCatalog.cs" />
+    <Compile Include="../ir/bir-common/MemberMetadata.cs" Link="MemberMetadata.cs" />
+    <Compile Include="../ir/bir-common/MemberInvocationMetadata.cs" Link="MemberInvocationMetadata.cs" />
+    <Compile Include="../ir/bir-common/IrMessagePack.cs" Link="IrMessagePack.cs" />
+    <Compile Include="../ir/bir-common/LiteralText.cs" Link="LiteralText.cs" />
+    <Compile Include="../ir/bir-common/FunctionPointerVocabulary.cs" Link="FunctionPointerVocabulary.cs" />
+    <Compile Include="../ir/bir-common/NullableRepresentationFrame.cs" Link="NullableRepresentationFrame.cs" />
+    <Compile Include="../ir/bir-common/BirJson.cs" Link="BirJson.cs" />
+    <PackageReference Include="Google.Protobuf" Version="3.35.1" />
+    <PackageReference Include="Grpc.Tools" Version="2.83.0" PrivateAssets="All" />
+    <Protobuf Include="KlibMetadata.proto" GrpcServices="None" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MessagePack" Version="[3.1.12]" />
+    <InternalsVisibleTo Include="CompanionMetadataInspector" />
+  </ItemGroup>
+</Project>

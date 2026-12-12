@@ -6,7 +6,7 @@ builds and gates do not download Unicode data or consult ICU for full casing.
 
 `unicode-casing-v2.4.21.json` records the generated casing sources from
 JetBrains/kotlin revision `9180ce6a7a7d3627f88b424717583f28ddca052d`, directory
-`libraries/stdlib/native-wasm/src/generated`, and the Unicode **13.0.0** version
+`src/stdlib/native-wasm/src/generated`, and the Unicode **13.0.0** version
 pinned by that revision's `GenerateUnicodeData.kt`. The manifest includes the
 existing `_DigitChars.kt` dependency supplying the shared range search.
 `check-unicode-casing.py` verifies original byte counts, Git blob identities and

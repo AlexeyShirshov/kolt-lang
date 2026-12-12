@@ -16,7 +16,7 @@ SCRIPT_NAME="${SCRIPT_NAME:-$(basename -- "$0")}"
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 
 # --- canonical artifact paths (single source) ------------------------------------------------------
-KOTC="$ROOT/toolchain/koltc/build/install/koltc/bin/koltc"
+KOTC="$ROOT/src/compiler/koltc/build/install/koltc/bin/koltc"
 ILEMIT_DLL="$ROOT/build/ilemit-bin/ilemit.dll"
 BIR2CIR_DLL="$ROOT/build/bir2cir-bin/bir2cir.dll"
 DLL2KLIB_DLL="$ROOT/build/dll2klib-bin/dll2klib.dll"
@@ -93,10 +93,10 @@ need_kotc() {
 }
 need_tool() { # <name> — ensure build/<name>-bin/<name>.dll exists; lazy
 	local t="$1" dll="$ROOT/build/$1-bin/$1.dll"
-	[[ -f "$dll" ]] || { info "building $t" >&2; dotnet build "$ROOT/toolchain/$t" -c Release -o "$ROOT/build/$t-bin" -v q --nologo >/dev/null; }
+	[[ -f "$dll" ]] || { info "building $t" >&2; dotnet build "$ROOT/src/compiler/$t" -c Release -o "$ROOT/build/$t-bin" -v q --nologo >/dev/null; }
 }
 build_tool() { # <name> — UNCONDITIONAL build (the verify gates use this: they must test the CURRENT sources)
-	dotnet build "$ROOT/toolchain/$1" -c Release -o "$ROOT/build/$1-bin" -v q --nologo >/dev/null
+	dotnet build "$ROOT/src/compiler/$1" -c Release -o "$ROOT/build/$1-bin" -v q --nologo >/dev/null
 }
 # --- toolchain fingerprint: rebuild a stdlib artifact when the toolchain that BAKED it changed --------
 # (GitHub #13) need_fe_klib/need_stdlib_ref/need_stdlib_rt used to rebuild ONLY when the artifact was
@@ -109,8 +109,8 @@ build_tool() { # <name> — UNCONDITIONAL build (the verify gates use this: they
 # installDist/dotnet build may replace an unchanged output and refresh its mtime on every pack invocation.
 # An mtime stamp therefore invalidates itself after pack rebuilds the tools (#223), while a content stamp keeps
 # unchanged packs idempotent and still rejects every actual tool/source/reference-pack content change.
-KOTC_INSTALL_DIR="$ROOT/toolchain/koltc/build/install/koltc"
-STDLIB_SRC_DIR="$ROOT/libraries/stdlib"
+KOTC_INSTALL_DIR="$ROOT/src/compiler/koltc/build/install/koltc"
+STDLIB_SRC_DIR="$ROOT/src/stdlib"
 STDLIB_BUILD_LIB="$ROOT/scripts/lib.sh"
 
 # _toolstamp <path>... — fingerprint the given input files/dirs. Missing paths contribute nothing (a build
@@ -207,12 +207,12 @@ stdlib_reference_args() {
 # Sets the arrays STDLIB_COMMON/STDLIB_SRC/STDLIB_UNSIGNED/STDLIB_CLR and STDLIB_COMMON_CSV.
 # Common = the multiplatform expect/impl source; Platform(CLR) = the clr/ actuals (NOT common sources).
 collect_stdlib_sources() {
-	mapfile -t STDLIB_COMMON   < <(find "$ROOT/libraries/stdlib/common/src" -name '*.kt')
-	mapfile -t STDLIB_CLR_COMMON < <(find "$ROOT/libraries/stdlib/clr/common" -name '*.kt')
+	mapfile -t STDLIB_COMMON   < <(find "$ROOT/src/stdlib/common/src" -name '*.kt')
+	mapfile -t STDLIB_CLR_COMMON < <(find "$ROOT/src/stdlib/clr/common" -name '*.kt')
 	STDLIB_COMMON+=("${STDLIB_CLR_COMMON[@]}")
-	mapfile -t STDLIB_SRC      < <(find "$ROOT/libraries/stdlib/src" -name '*.kt')
-	mapfile -t STDLIB_UNSIGNED < <(find "$ROOT/libraries/stdlib/unsigned/src" -name '*.kt')
-	mapfile -t STDLIB_CLR      < <(find "$ROOT/libraries/stdlib/clr" -name '*.kt' ! -path "$ROOT/libraries/stdlib/clr/common/*")
+	mapfile -t STDLIB_SRC      < <(find "$ROOT/src/stdlib/src" -name '*.kt')
+	mapfile -t STDLIB_UNSIGNED < <(find "$ROOT/src/stdlib/unsigned/src" -name '*.kt')
+	mapfile -t STDLIB_CLR      < <(find "$ROOT/src/stdlib/clr" -name '*.kt' ! -path "$ROOT/src/stdlib/clr/common/*")
 	local all=("${STDLIB_COMMON[@]}" "${STDLIB_SRC[@]}" "${STDLIB_UNSIGNED[@]}")
 	STDLIB_COMMON_CSV="$(IFS=,; echo "${all[*]}")"
 }

@@ -18,9 +18,9 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 MARK='member-lookup-residual'
-sources=("$ROOT"/toolchain/ilemit/*.cs)
+sources=("$ROOT"/src/compiler/ilemit/*.cs)
 # Missing/unreadable input is not evidence that the emitter contains zero residuals.
-for file in "${sources[@]}" "$ROOT/toolchain/ilemit/Emitter.Delegates.cs"; do
+for file in "${sources[@]}" "$ROOT/src/compiler/ilemit/Emitter.Delegates.cs"; do
 	if [[ ! -f "$file" || ! -r "$file" ]]; then
 		echo "EMITTER RESIDUAL: RED — cannot read source: $file"
 		exit 1
@@ -61,7 +61,7 @@ fi
 # member-lookup check above: the marker sits at the site, not in a list that drifts from it.
 FRAME_MARK='delegate-frame-residual'
 scan_rc=0
-hits="$(grep -nE '\.DefineGenericParameters\(' "$ROOT/toolchain/ilemit/Emitter.Delegates.cs")" || scan_rc=$?
+hits="$(grep -nE '\.DefineGenericParameters\(' "$ROOT/src/compiler/ilemit/Emitter.Delegates.cs")" || scan_rc=$?
 if (( scan_rc > 1 )); then
 	echo "EMITTER RESIDUAL: RED — delegate-frame source scan failed."
 	exit 1
@@ -71,7 +71,7 @@ while IFS= read -r hit; do
 	line="${hit%%:*}"
 	code="${hit#*:}"
 	[[ "$code" =~ ^[[:space:]]*(//|\*) ]] && continue
-	if ! sed -n "$((line > 2 ? line - 2 : 1)),${line}p" "$ROOT/toolchain/ilemit/Emitter.Delegates.cs" \
+	if ! sed -n "$((line > 2 ? line - 2 : 1)),${line}p" "$ROOT/src/compiler/ilemit/Emitter.Delegates.cs" \
 		| grep -q -- "$FRAME_MARK"; then
 		echo "EMITTER RESIDUAL: RED — a generic frame is minted at Emitter.Delegates.cs:$line with no stated reason."
 		echo "  A frame the emitter invents is a declaration CIR did not state. Either bir2cir authors it, or mark"

@@ -36,8 +36,8 @@ assert_suites packaged-notices THIRD-PARTY-NOTICES.md packagedsdk
 # Conservative fallback remains the compiler FULL set; it must not silently become the release gate.
 assert_suites unrelated-broad-change build-logic/unknown.input "$FULL_SUITES"
 # Shared/upstream compiler inputs must retain the packaged consumer selected by direct backend edits.
-for path in toolchain/bir-common/TypeNode.cs toolchain/koltc/build.gradle.kts toolchain/dll2klib/Program.cs \
-	libraries/stdlib/common/src/generated/_Arrays.kt toolchain/bir-common toolchain/koltc toolchain/dll2klib libraries/stdlib; do
+for path in src/compiler/ir/bir-common/TypeNode.cs src/compiler/koltc/build.gradle.kts src/compiler/dll2klib/Program.cs \
+	src/stdlib/common/src/generated/_Arrays.kt src/compiler/ir/bir-common src/compiler/koltc src/compiler/dll2klib src/stdlib; do
 	assert_suites compiler-input-consumers "$path" "$FULL_SUITES packagedsdk"
 	plan="$(bash "$ROOT/scripts/gate.sh" --dry-run "$path")"
 	grep -qx 'clean stdlib rebuild: YES' <<<"$plan" || die "$path must rebuild the baked stdlib"
@@ -68,7 +68,7 @@ mixed_corpus="$(suite_line tests/basic/fixtures/SomeTest.kt scripts/verify-sanit
 # MSBuild and target-universe evaluate the in-repo targets; DLL-to-KLIB E2E invokes the tools directly.
 targets_suites='msbuild targetuniverse'
 assert_suites in-repo-targets-consumers eng/KotlinClr.targets "$targets_suites"
-assert_suites msbuild-task-consumers toolchain/msbuild/WriteAssemblyOptions.cs 'msbuild targetuniverse packagedsdk'
+assert_suites msbuild-task-consumers src/compiler/msbuild/WriteAssemblyOptions.cs 'msbuild targetuniverse packagedsdk'
 plan="$(bash "$ROOT/scripts/gate.sh" --dry-run eng/KotlinClr.targets)"
 grep -qx 'clean stdlib rebuild: no' <<<"$plan" || die "in-repo targets do not bake the stdlib"
 mixed_suites="$(suite_line eng/KotlinClr.targets tests/msbuild/run.sh tests/target-universe/run.sh \
@@ -78,21 +78,21 @@ mixed_suites="$(suite_line eng/KotlinClr.targets tests/msbuild/run.sh tests/targ
 # Backend edits affect direct lowering, in-repo builds, CLR import and packaged consumers.
 # The C#-only ABI oracle, upstream checksum and policy self-tests do not consume these tools.
 compiler_suites='compiler_tests schema sanity lowering stdlib_source_array msbuild targetuniverse pinvoke dll2klib packagedsdk'
-for path in toolchain/bir2cir/Program.cs \
-	toolchain/bir2cir/Lowering/Generics/FBoundStarProjectionErasure/FBoundStarProjectionErasure.cs \
-	toolchain/bir2cir/IR/Generated/BirGraph.Model.Generated.cs \
-	toolchain/ilemit/Emitter.Expressions.cs toolchain/bir2cir toolchain/ilemit; do
+for path in src/compiler/bir2cir/Program.cs \
+	src/compiler/bir2cir/Lowering/Generics/FBoundStarProjectionErasure/FBoundStarProjectionErasure.cs \
+	src/compiler/bir2cir/IR/Generated/BirGraph.Model.Generated.cs \
+	src/compiler/ilemit/Emitter.Expressions.cs src/compiler/bir2cir src/compiler/ilemit; do
 	assert_suites backend-consumers "$path" "$compiler_suites"
 	plan="$(bash "$ROOT/scripts/gate.sh" --dry-run "$path")"
 	grep -qx 'clean stdlib rebuild: YES' <<<"$plan" || die "$path must rebuild the baked stdlib"
 done
-mixed_suites="$(suite_line toolchain/bir2cir/Program.cs toolchain/ilemit/Emitter.Expressions.cs \
+mixed_suites="$(suite_line src/compiler/bir2cir/Program.cs src/compiler/ilemit/Emitter.Expressions.cs \
 	scripts/verify-schema.py tests/target-universe/run.sh)"
 [[ "$mixed_suites" == "$compiler_suites" ]] || die "overlapping backend consumers were lost or duplicated: '$mixed_suites'"
-mixed_suites="$(suite_line toolchain/bir2cir/Program.cs tests/run-ilverify.sh)"
+mixed_suites="$(suite_line src/compiler/bir2cir/Program.cs tests/run-ilverify.sh)"
 [[ "$mixed_suites" == 'compiler_tests schema sanity lowering stdlib_source_array msbuild targetuniverse csharp14 pinvoke dll2klib packagedsdk' ]] ||
 	die "backend/verifier union must retain the C#-only verifier consumer: '$mixed_suites'"
-mixed_suites="$(suite_line toolchain/ilemit/Emitter.Expressions.cs build-logic/unknown.input)"
+mixed_suites="$(suite_line src/compiler/ilemit/Emitter.Expressions.cs build-logic/unknown.input)"
 [[ "$mixed_suites" == "$FULL_SUITES packagedsdk" ]] || die "FULL fallback lost the packaged backend consumer: '$mixed_suites'"
 
 make_plan() {

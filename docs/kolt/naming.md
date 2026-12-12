@@ -10,7 +10,7 @@ separation is [#3](baseline-build.md#release-audit-publishing-stays-disabled).
 |---|---|---|
 | Project / repository | Kolt / `kolt-lang` | DotKt / `tmyt/dotkt` |
 | Language driver script | `scripts/kolt.sh` (`make dev`) | `scripts/dotkt.sh` |
-| Kotlin frontend compiler | `koltc` (`toolchain/koltc`, Gradle `:koltc`) | `kotc` |
+| Kotlin frontend compiler | `koltc` (`src/compiler/koltc`, Gradle `:koltc`) | `kotc` |
 | NuGet packages (5) | `Kolt.Sdk`, `Kolt.Sdk.Mpp`, `Kolt.Toolchain`, `Kolt.Stdlib`, `Kolt.Templates` | `DotKt.*` counterparts |
 | Package version | `0.1.0` (embedded Kotlin metadata stays `+kotlin-2.4.21`) | `0.9.37` |
 | Shipped assemblies | `Kolt.Stdlib.dll`, `Kolt.Private.Stdlib.dll`, `Kolt.Build.dll` | `DotKt.*` counterparts |
@@ -57,8 +57,8 @@ no dual-name reading and no legacy-name reconstruction.
   as the inherited build instructions.
 - `CHANGELOG.md` history and `docs/kolt/` provenance text (vision, ADR 0001,
   baseline audit) — these record the DotKt origin and stay accurate.
-- Upstream-aligned common sources under `libraries/stdlib/` (except the CLR
-  actuals in `libraries/stdlib/clr/`, whose `Kolt.Runtime.CompilerServices`
+- Upstream-aligned common sources under `src/stdlib/` (except the CLR
+  actuals in `src/stdlib/clr/`, whose `Kolt.Runtime.CompilerServices`
   package was renamed with the carrier namespace).
 - `eng/KotlinClr.targets` and the `KotlinClr*` in-repo dev-entry properties —
   an internal development entry point, not a published identity.

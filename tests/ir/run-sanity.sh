@@ -2,7 +2,7 @@
 # run-sanity.sh — the OFFLINE IR-SANITY test corpus (#112 Phase 4).
 #
 # Runs scripts/verify-sanity.py — the build-free mirror of the in-process bir-common IrSanity gate
-# (toolchain/bir-common/IrSanity.cs, run by BOTH bir2cir and ilemit) — over the FRESHLY-emitted CIR corpus.
+# (src/compiler/ir/bir-common/IrSanity.cs, run by BOTH bir2cir and ilemit) — over the FRESHLY-emitted CIR corpus.
 # Where verify-schema checks document SHAPE, this checks MEANING (undeclared locals, dangling goto/brIf,
 # missing field owners, malformed binOp/cond, bad for-cmp, an un-lowered suspension) and reddens on any
 # violation.

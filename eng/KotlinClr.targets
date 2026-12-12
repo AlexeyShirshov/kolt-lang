@@ -8,8 +8,8 @@
     <KotlinClrRoot Condition="'$(KotlinClrRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</KotlinClrRoot>
 
     <!-- Tool locations: the in-repo source builds (the shared pipeline reads these $(Kolt*) vars). -->
-    <KoltCompiler Condition="'$(KoltCompiler)' == ''">$(KotlinClrRoot)/toolchain/koltc/build/install/koltc/bin/koltc</KoltCompiler>
-    <KoltCompilerFingerprint Condition="'$(KoltCompilerFingerprint)' == ''">$(KotlinClrRoot)/toolchain/koltc/build/install/koltc/lib/koltc.jar</KoltCompilerFingerprint>
+    <KoltCompiler Condition="'$(KoltCompiler)' == ''">$(KotlinClrRoot)/src/compiler/koltc/build/install/koltc/bin/koltc</KoltCompiler>
+    <KoltCompilerFingerprint Condition="'$(KoltCompilerFingerprint)' == ''">$(KotlinClrRoot)/src/compiler/koltc/build/install/koltc/lib/koltc.jar</KoltCompilerFingerprint>
     <!-- koltc -classpath: the CLR FRONTEND KLIB built FROM our CLR stdlib sources for the common frontend. -->
     <KoltStdlib Condition="'$(KoltStdlib)' == ''">$(KotlinClrRoot)/build/clr-stdlib-frontend-klib/kolt-stdlib-clr-frontend.klib</KoltStdlib>
     <KoltDll2Klib Condition="'$(KoltDll2Klib)' == ''">$(KotlinClrRoot)/build/dll2klib-bin/dll2klib.dll</KoltDll2Klib>
@@ -67,18 +67,18 @@
   </Target>
   <Target Name="EnsureDll2Klib" BeforeTargets="KoltGenerateReferenceKlibs" Condition="!Exists('$(KoltDll2Klib)')">
     <Message Importance="high" Text="kotlin/clr: building dll2klib (first run)..." />
-    <Exec Command="dotnet build &quot;$(KotlinClrRoot)/toolchain/dll2klib&quot; -c Release -o &quot;$(KotlinClrRoot)/build/dll2klib-bin&quot; -v q --nologo" />
+    <Exec Command="dotnet build &quot;$(KotlinClrRoot)/src/compiler/dll2klib&quot; -c Release -o &quot;$(KotlinClrRoot)/build/dll2klib-bin&quot; -v q --nologo" />
   </Target>
   <Target Name="EnsureIlEmit" BeforeTargets="KoltIlEmit" Condition="!Exists('$(KoltIlEmit)')">
     <Message Importance="high" Text="kotlin/clr: building ilemit (first run)..." />
-    <Exec Command="dotnet build &quot;$(KotlinClrRoot)/toolchain/ilemit&quot; -c Release -o &quot;$(KotlinClrRoot)/build/ilemit-bin&quot; -v q --nologo" />
+    <Exec Command="dotnet build &quot;$(KotlinClrRoot)/src/compiler/ilemit&quot; -c Release -o &quot;$(KotlinClrRoot)/build/ilemit-bin&quot; -v q --nologo" />
   </Target>
   <Target Name="EnsureKoltBuildTasks" BeforeTargets="KoltComputeCompileOptions;KoltComputeEmitOptions" Condition="!Exists('$(KoltBuildTasks)')">
-    <Exec Command="dotnet build &quot;$(KotlinClrRoot)/toolchain/msbuild&quot; -c Release -o &quot;$(KotlinClrRoot)/build/msbuild-bin&quot; -v q --nologo" />
+    <Exec Command="dotnet build &quot;$(KotlinClrRoot)/src/compiler/msbuild&quot; -c Release -o &quot;$(KotlinClrRoot)/build/msbuild-bin&quot; -v q --nologo" />
   </Target>
   <Target Name="EnsureBir2Cir" BeforeTargets="KoltBir2Cir" Condition="!Exists('$(KoltBir2Cir)')">
     <Message Importance="high" Text="kotlin/clr: building bir2cir (first run)..." />
-    <Exec Command="dotnet build &quot;$(KotlinClrRoot)/toolchain/bir2cir&quot; -c Release -o &quot;$(KotlinClrRoot)/build/bir2cir-bin&quot; -v q --nologo" />
+    <Exec Command="dotnet build &quot;$(KotlinClrRoot)/src/compiler/bir2cir&quot; -c Release -o &quot;$(KotlinClrRoot)/build/bir2cir-bin&quot; -v q --nologo" />
   </Target>
   <!-- The CLR frontend stdlib KLIB (koltc -classpath): build once from our CLR stdlib sources if missing. -->
   <Target Name="EnsureKotlinClrFrontendKlib" BeforeTargets="KotlinCompile"

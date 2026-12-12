@@ -30,7 +30,7 @@ env -u KOLT_BUILD_KLIB "$KOTC" \
         exit 1
     }
 python3 "$ROOT/tests/stdlib-source-array/check-bir.py" "$OUT/bir"
-java --class-path "$ROOT/toolchain/koltc/build/install/koltc/lib/*" \
+java --class-path "$ROOT/src/compiler/koltc/build/install/koltc/lib/*" \
     "$ROOT/tests/stdlib-source-array/ArrayMetadataProbe.java" "$FE_KLIB"
 
 # Only the small probe BIR is emitted. The normal canonical stdlib already supplies

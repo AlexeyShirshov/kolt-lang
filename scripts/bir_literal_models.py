@@ -78,6 +78,6 @@ def outputs(root, definitions):
                '                writer.WriteMapHeader(2); writer.Write("encoding");', f"                writer.Write({tag});",
                '                writer.Write("bits"); writer.Write(scalar.Bits); break;']
     mp += ["            default: throw new FormatException();", "        }", "    }", "}", ""]
-    return {root / "toolchain/bir-common/BirFloatingLiteral.Generated.cs": "\n".join(cs),
-            root / "toolchain/bir-common/BirLiteral.MessagePack.Generated.cs": "\n".join(mp),
-            root / "toolchain/koltc/src/main/kotlin/koltc/bir/FloatingLiterals.Generated.kt": "\n".join(kt)}
+    return {root / "src/compiler/ir/bir-common/BirFloatingLiteral.Generated.cs": "\n".join(cs),
+            root / "src/compiler/ir/bir-common/BirLiteral.MessagePack.Generated.cs": "\n".join(mp),
+            root / "src/compiler/koltc/src/main/kotlin/koltc/bir/FloatingLiterals.Generated.kt": "\n".join(kt)}

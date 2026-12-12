@@ -3,7 +3,7 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
-    <KoltSharedIrDirectory Condition="'$(KoltSharedIrDirectory)' == ''">$(MSBuildThisFileDirectory)../../../toolchain/bir-common</KoltSharedIrDirectory>
+    <KoltSharedIrDirectory Condition="'$(KoltSharedIrDirectory)' == ''">$(MSBuildThisFileDirectory)../../../src/compiler/ir/bir-common</KoltSharedIrDirectory>
     <KoltDll2KlibDirectory Condition="'$(KoltDll2KlibDirectory)' == ''">$(MSBuildThisFileDirectory)../../../build/dll2klib-bin</KoltDll2KlibDirectory>
   </PropertyGroup>
   <ItemGroup>
@@ -25,8 +25,8 @@
     <Compile Include="$(KoltSharedIrDirectory)/../ref-common/RawSignatureTypeProvider.cs" Link="RawSignatureTypeProvider.cs" />
     <Compile Include="$(KoltSharedIrDirectory)/IrMessagePack.cs" Link="IrMessagePack.cs" />
     <Compile Include="$(KoltSharedIrDirectory)/LiteralText.cs" Link="LiteralText.cs" />
-    <Compile Include="$(KoltSharedIrDirectory)/../dll2klib/MetadataAttributes.cs" Link="MetadataAttributes.cs" />
-    <Compile Include="$(KoltSharedIrDirectory)/../dll2klib/NullableFrameMetadata.cs" Link="NullableFrameMetadata.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/../../dll2klib/MetadataAttributes.cs" Link="MetadataAttributes.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/../../dll2klib/NullableFrameMetadata.cs" Link="NullableFrameMetadata.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="MessagePack">
