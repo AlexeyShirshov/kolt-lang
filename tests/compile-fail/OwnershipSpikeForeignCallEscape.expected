@@ -1,0 +1,1 @@
+ownership spike: variable 'r' escapes into unchecked call 'plain'

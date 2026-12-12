@@ -232,6 +232,7 @@ dll2klib-e2e: ## CLR reference DLL -> standard metadata-only KLIB end-to-end reg
 	bash tests/special/dll2klib-e2e/run.sh
 	bash tests/special/native-function-pointers/run.sh
 	bash tests/special/data-class-identity/run.sh
+	bash tests/special/fir-ownership-spike/run.sh
 	bash tests/special/clr-class/run.sh
 	bash tests/special/expression-quote/run.sh
 
