@@ -53,24 +53,30 @@ tag (see "Packages" below).
 3. `wait-verify` — the `verify` workflow run for the exact merge commit
    (the push run on `main`) concludes successfully. No tag is created
    before this gate.
-4. `generate` (read-only job, pginline pattern) — a model summarises the
-   release from bounded evidence (PR metadata, milestone issues, commit
-   messages and patches capped at 48k chars, treated as untrusted data).
-   Providers are tried in order OpenRouter → OpenCode CLI → Hugging Face,
-   each only when its secret is configured (`OPENROUTER_API_KEY`,
-   `OPENCODE_API_KEY`, `HF_TOKEN`; models via `RELEASE_NOTES_MODEL` /
+4. `generate` (read-only job, pginline `release/0.1.10` pattern) — a model
+   writes human, user-facing release notes from bounded evidence: patches
+   for product/packaging files only (test, documentation and automation
+   files excluded), plus the milestone description, PR text and issues
+   with labels as intent references. The evidence is untrusted data. The
+   model returns an overview plus breaking-changes / changed / fixed /
+   added bullets, each a short plain-text user-facing sentence; issue
+   references (#NN) must exist in the evidence. Providers are tried in
+   order OpenRouter → OpenCode CLI → Hugging Face, each only when its
+   secret is configured (`OPENROUTER_API_KEY`, `OPENCODE_API_KEY`,
+   `HF_TOKEN`; models via `RELEASE_NOTES_MODEL` /
    `OPENCODE_RELEASE_NOTES_MODEL` / `HF_RELEASE_NOTES_MODEL` variables,
    defaulting to the pginline free-model choices). The summary JSON is
-   strictly validated (exact keys, short plain-text items, no links or
-   markup), transferred base64-encoded, and re-validated by `prepare`.
-   Any failure — no secret configured, provider error, invalid output —
-   falls back to deterministic notes; model failure never blocks a
-   release. The tag's metadata trailer is computed from verified facts
-   only, never from model output.
+   strictly validated (exact keys, length/formatting rules, no technical
+   implementation detail, issue references checked), transferred
+   base64-encoded, and re-validated by `prepare`. Any failure — no secret
+   configured, provider error, invalid output — falls back to a
+   deterministic summary classified from milestone issues by label/title;
+   model failure never blocks a release. The tag's metadata trailer is
+   computed from verified facts only, never from model output.
 5. `prepare` — creates the annotated `v<version>` tag whose message carries
    the release notes (model summary when available, otherwise the
-   deterministic template: milestone description, PR description,
-   milestone issue list) plus a machine-readable metadata trailer.
+   deterministic classified summary) plus a machine-readable metadata
+   trailer.
 6. `finalize` — creates the GitHub release `Kolt <version>` from the tag
    annotation (metadata trailer stripped).
 7. `dispatch` — starts `.github/workflows/publish-nuget.yml` on the exact
