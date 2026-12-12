@@ -251,26 +251,36 @@ class ReleaseTests(unittest.TestCase):
                                  _sleep=lambda s: None)
 
     def test_summary_validation(self):
-        ok = release.validate_summary('```json\n{"summary": ["Added x"], "limitations": []}\n```')
-        self.assertEqual(ok["summary"], ["Added x"])
+        ok = release.validate_summary(
+            '```json\n{"overview": "Adds x.", "breaking_changes": [], "changed": [],'
+            ' "fixed": [], "added": ["Added x"]}\n```')
+        self.assertEqual(ok["added"], ["Added x"])
+        self.assertEqual(ok["overview"], "Adds x.")
+        with self.assertRaises(release.NotesValidationError):
+            release.validate_summary(
+                '{"overview": "Adds x.", "breaking_changes": [], "changed": [],'
+                ' "fixed": ["Fixed #99 thing"], "added": []}', issue_numbers=[3])
         for bad in ('{"summary": [], "limitations": []}',
-                    '{"summary": ["x"], "limitations": [], "extra": 1}',
-                    '{"summary": ["see https://example.com"], "limitations": []}',
-                    '{"summary": ["has [brackets]"], "limitations": []}',
-                    '{"summary": ["x"], "limitations": ["y" * 501]}',
+                    '{"overview": "x", "breaking_changes": [], "changed": [], "fixed": [], "added": [], "extra": 1}',
+                    '{"overview": "see https://example.com", "breaking_changes": [], "changed": [], "fixed": [], "added": []}',
+                    '{"overview": "has [brackets]", "breaking_changes": [], "changed": [], "fixed": [], "added": []}',
+                    '{"overview": "mentions commit abc", "breaking_changes": [], "changed": [], "fixed": [], "added": []}',
+                    '{"overview": "", "breaking_changes": [], "changed": [], "fixed": [], "added": []}',
                     'not json'):
             with self.assertRaises(release.NotesValidationError):
                 release.validate_summary(bad)
 
     def test_summary_transfer_roundtrip_and_invalid_fallback(self):
-        summary = {"summary": ["Added x"], "limitations": ["None known"]}
+        summary = {"overview": "Adds x.", "breaking_changes": [], "changed": [],
+                   "fixed": [], "added": ["Added x"]}
         self.assertEqual(release.decode_summary(release.encode_summary(summary)), summary)
         self.assertEqual(release.encode_summary(None), "")
         self.assertIsNone(release.decode_summary("not!base64!"))
         self.assertIsNone(release.decode_summary(base64.b64encode(b'{"summary": []}').decode()))
 
     def test_generate_uses_model_when_configured(self):
-        summary = {"summary": ["Added the release pipeline"], "limitations": ["None known"]}
+        summary = {"overview": "Adds the release pipeline.", "breaking_changes": [],
+                   "changed": [], "fixed": [], "added": ["Added the release pipeline"]}
         with patch.dict(os.environ, {"OPENROUTER_API_KEY": "fake-key"}, clear=True), \
                 patch.object(release, "request_summary", return_value=summary) as request:
             notes = release.generate_notes(self.api, 40, COMMIT)
@@ -296,10 +306,12 @@ class ReleaseTests(unittest.TestCase):
             self.assertIsNone(release.model_summary(self.api, pr, milestone, issues))
 
     def test_summary_in_notes_and_metadata_unchanged(self):
-        summary = {"summary": ["Added the release pipeline"], "limitations": ["None known"]}
+        summary = {"overview": "Adds the release pipeline.", "breaking_changes": [],
+                   "changed": [], "fixed": [], "added": ["Added the release pipeline"]}
         release.prepare(self.api, 40, COMMIT, summary)
         message = self.api.annotation["message"]
-        self.assertIn("## Changes (AI-generated summary)", message)
+        self.assertIn("Adds the release pipeline.", message)
+        self.assertIn("## New features", message)
         self.assertIn("Added the release pipeline", message)
         metadata, _ = release.decode_metadata(message)
         self.assertEqual(metadata["issues"], [3, 5])
@@ -309,12 +321,53 @@ class ReleaseTests(unittest.TestCase):
             release.request_opencode_summary("key", "opencode/some-paid-model", "prompt", {})
         output = "\n".join([
             json.dumps({"type": "step_start"}),
-            json.dumps({"type": "text", "part": {"text": '{"summary": ["Added x"], '}}),
-            json.dumps({"type": "text", "part": {"text": '"limitations": []}'}}),
+            json.dumps({"type": "text", "part": {"text": '{"overview": "Added x.", "breaking_changes": [], '}}),
+            json.dumps({"type": "text", "part": {"text": '"changed": [], "fixed": [], "added": []}'}}),
         ])
-        self.assertEqual(release.parse_opencode_output(output)["summary"], ["Added x"])
+        self.assertEqual(release.parse_opencode_output(output)["overview"], "Added x.")
         with self.assertRaises(release.NotesValidationError):
             release.parse_opencode_output('{"type": "tool_use"}')
+
+    def test_deterministic_summary_classifies_issues(self):
+        milestone = {"description": "First sentence here. Second sentence follows."}
+        issues = [
+            {"number": 1, "title": "Crash on startup", "state": "closed", "labels": []},
+            {"number": 2, "title": "New capability", "state": "closed",
+             "labels": [{"name": "enhancement"}]},
+            {"number": 3, "title": "Rename API", "state": "closed",
+             "labels": [{"name": "breaking"}]},
+            {"number": 4, "title": "Tidy internals", "state": "closed",
+             "labels": [{"name": "bug"}], "state_reason": "not_planned"},
+            {"number": 5, "title": "Fix the wrong result", "state": "closed", "labels": []},
+        ]
+        summary = release.deterministic_summary("0.1.0", milestone, issues)
+        self.assertEqual(summary["overview"], "First sentence here.")
+        self.assertEqual(summary["fixed"], ["Crash on startup (#1)", "Fix the wrong result (#5)"])
+        self.assertEqual(summary["added"], ["New capability (#2)"])
+        self.assertEqual(summary["breaking_changes"], ["Rename API (#3)"])
+        self.assertEqual(summary["changed"], [])
+        fallback = release.deterministic_summary("0.2.0", {}, [])
+        self.assertEqual(fallback["overview"], "Kolt 0.2.0.")
+
+    def test_evidence_context_filters_product_files_and_labels(self):
+        self.api.files.append({
+            "filename": "tests/ir/run.sh", "status": "modified",
+            "additions": 1, "deletions": 0, "patch": "@@ x @@\n+test-change",
+        })
+        issues = [{**self.api.issues[0], "labels": [{"name": "bug"}]}]
+        evidence = release.evidence_context(self.api, self.api.pr, self.api.milestones[0], issues)
+        self.assertEqual([c["path"] for c in evidence["code_changes"]],
+                         ["src/compiler/koltc/Main.kt"])
+        self.assertEqual(evidence["issues"][0]["labels"], ["bug"])
+        self.assertNotIn("commits", evidence)
+
+    def test_deterministic_notes_without_model_summary(self):
+        release.prepare(self.api, 40, COMMIT)
+        message = self.api.annotation["message"]
+        self.assertIn("## Changes", message)
+        self.assertIn("Baseline CI (#3)", message)
+        self.assertIn("Foundation.", message)
+        self.assertNotIn("AI-generated", message)
 
     def test_decode_metadata_validation(self):
         data, _ = release.decode_metadata("notes\n" + release.encode_metadata(
