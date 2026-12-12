@@ -98,8 +98,8 @@ class StdlibBuildTests(unittest.TestCase):
         for name in ("global.json", "README.md", "docs/user/getting-started.md"):
             self.copy(name)
         for name in ("common/src", "clr/common", "src", "unsigned/src"):
-            (self.root / "libraries/stdlib" / name).mkdir(parents=True, exist_ok=True)
-        self.write("libraries/stdlib/src/Empty.kt", "// fixture source\n")
+            (self.root / "src/stdlib" / name).mkdir(parents=True, exist_ok=True)
+        self.write("src/stdlib/src/Empty.kt", "// fixture source\n")
         self.write("src/compiler/koltc/build/install/koltc/bin/koltc", COMPILER, executable=True)
         self.write("bin/dotnet", COMPILER, executable=True)
         self.write("gradlew", "#!/usr/bin/env bash\nexit 0\n", executable=True)
@@ -299,7 +299,7 @@ class StdlibBuildTests(unittest.TestCase):
                 result = self.run_bash("bash scripts/pack-nuget.sh")
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.trace.unlink()
-                self.write("libraries/stdlib/src/Empty.kt", f"// Kotlin-only edit {jobs}\n")
+                self.write("src/stdlib/src/Empty.kt", f"// Kotlin-only edit {jobs}\n")
                 self.env["KOLT_TEST_SOURCE_REVISION"] = f"current-{jobs}"
                 command = f"make -j{jobs} pack"
                 result = self.run_bash(command)

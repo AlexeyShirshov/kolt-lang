@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Build the stdlib REFERENCE assembly (Kolt.Private.Stdlib.dll): compile the real pure-Kotlin stdlib
-# (libraries/stdlib/{common,src,unsigned}/src + the clr/ actuals) in ref mode (bir2cir/ilemit
+# (src/stdlib/{common,src,unsigned}/src + the clr/ actuals) in ref mode (bir2cir/ilemit
 # `--build-stdlib=metadata`, no SUBSTITUTE — @Clr stays metadata) to BIR, then with --emit bir2cir -> ilemit. The ref is
 # compile-time only (bir2cir's --compile-refs, sourcing the @ClrTypeAlias/@ClrIntrinsic labels), never loaded at
 # runtime — fully substituted away at app-emit; the shipping RUNTIME assembly is Kolt.Stdlib.dll
 # (build-stdlib-rt.sh). The 'Private' name marks it as an internal reference face, not an external
-# artifact. Inputs: libraries/stdlib sources + koltc + the bir2cir/ilemit dlls. Outputs:
+# artifact. Inputs: src/stdlib sources + koltc + the bir2cir/ilemit dlls. Outputs:
 # build/clr-stdlib/{bir,cir,dll} + *.err logs. Framework declaration KLIBs supply the native types exposed by CLR
 # actuals. The reference twin does not depend on the executable runtime stdlib.
 source "$(dirname "$0")/lib.sh"
