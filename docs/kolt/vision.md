@@ -1,6 +1,6 @@
 # Kolt: vision and goals
 
-Status: project direction, pre-implementation. Tracked in [#2](https://github.com/AlexeyShirshov/kolt-lang/issues/2).
+Status: project direction; implementation progresses through the milestones. The target frontend decision is recorded in [ADR 0002](adr/0002-dotnet-frontend.md). Tracked in [#2](https://github.com/AlexeyShirshov/kolt-lang/issues/2).
 
 ## Motivation
 
@@ -18,7 +18,7 @@ The goal is not manual memory management for its own sake. Avoid the allocation 
 4. **Statically verify resource management.** Extend lifetime and obligation checking to files, sockets, database connections, transactions, and other resources. Distinguish memory safety from resource leaks and application-specific protocols. Check cleanup and transfer on all supported control-flow paths, including errors.
 5. **Preserve human readability.** Use Kotlin-derived syntax and meaningful abstractions. Prefer concise, locally understandable ownership, allocation and resource boundaries over incidental boilerplate. Diagnostic detail is for the compiler and tools, not necessarily the source syntax.
 6. **Target Rust/C++-class performance.** Optimize for real execution cost, not merely absence of a collector. Data layout, cache locality, bounds checks, dispatch, allocation strategies, code generation and compilation mode all matter.
-7. **Retain .NET as the execution platform.** Build on DotKt's Kotlin frontend and CIL backend. Preserve the option of CoreCLR/JIT and investigate NativeAOT. Permit managed interoperability only through contracts or boundaries that do not undermine the checked subset.
+7. **Retain .NET as the execution platform.** Build on DotKt's CIL backend while developing a dedicated C#/.NET frontend; keep the inherited Kotlin frontend during migration. Preserve the option of CoreCLR/JIT and investigate NativeAOT. Permit managed interoperability only through contracts or boundaries that do not undermine the checked subset.
 8. **Support agent-driven development.** Provide deterministic diagnostics, source locations, actionable lifetime/effect explanations, compile-fail tests and, where useful, structured output consumable by an agent.
 
 ## Non-goals
@@ -32,7 +32,7 @@ The goal is not manual memory management for its own sake. Avoid the allocation 
 
 ## Technology foundation
 
-[ADR 0001](adr/0001-dotkt-and-dotnet.md) records the choice of DotKt and .NET. The existing pipeline is Kotlin frontend/IR → BIR → CIR → CIL. The inherited implementation is documented separately in [the DotKt architecture](../architecture.md). The placement of ownership/effect checks, required IR extensions, layout and ABI choices must follow the architecture audit ([#4](https://github.com/AlexeyShirshov/kolt-lang/issues/4)). Reuse of DotKt is not a promise that its current standard library or CLR representations already satisfy Kolt's planned guarantees.
+[ADR 0001](adr/0001-dotkt-and-dotnet.md) records the choice of DotKt and .NET. The inherited pipeline is Kotlin frontend/IR → BIR → CIR → CIL, documented in [the inherited architecture](../architecture.md). [ADR 0002](adr/0002-dotnet-frontend.md) chooses a C#/.NET frontend with direct target-reference metadata and the same backend; see [the frontend foundation](frontend-foundation.md) for the staged migration and its limits. The placement of ownership/effect checks, required IR extensions, layout and ABI choices must follow the architecture audit ([#4](https://github.com/AlexeyShirshov/kolt-lang/issues/4)). Reuse of DotKt is not a promise that its current standard library or CLR representations already satisfy Kolt's planned guarantees.
 
 ## Measuring success
 
@@ -46,7 +46,7 @@ The goal is not manual memory management for its own sake. Avoid the allocation 
 | Readability | Human review of representative source, clarity of ownership and resource transitions, and minimal nonessential annotations |
 | Agent usability | Actionable diagnostics with source spans and useful explanations; reproducible tests and machine-readable diagnostics where appropriate |
 
-Establish a baseline before changes to the compiler ([#5](https://github.com/AlexeyShirshov/kolt-lang/issues/5)). Record workload, hardware, OS, SDK/compiler versions, optimization settings, warmup, iterations and measurement limits. No numerical target is claimed achieved today; explicit thresholds can be adopted once representative baselines exist.
+Establish a baseline before changes to the compiler ([#5](https://github.com/AlexeyShirshov/kolt-lang/issues/5)). Record workload, hardware, OS, SDK/compiler versions, optimization settings, warmup, iterations and measurement limits. [#46](https://github.com/AlexeyShirshov/kolt-lang/issues/46) establishes the mandatory minimum 0.2.0 target: no worse than C# in elapsed time and managed allocation on each original benchmark workload. Achievement requires measured evidence; Rust/C++-class performance remains the longer-term objective.
 
 ## Open design questions
 

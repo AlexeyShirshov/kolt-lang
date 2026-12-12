@@ -91,17 +91,19 @@ A trusted adapter is part of the safety assumptions, not automatically a verifie
 
 The compiler proves the static guarantees and lowers accepted programs. Runtime checks may still be necessary for bounds, dynamic behavior or external inputs; they must be part of the stated contract, not hidden surprises. Avoid production ownership-tracking overhead when static proofs suffice.
 
-Preserve the inherited division of responsibility between frontend, BIR, CLR lowering and IL emission until an accepted design establishes a different contract. The frontend must not invent physical CLR representations, and the IL emitter must not reconstruct missing source-level lifetime facts. Carry required semantic information across lowering and module boundaries.
+Preserve the inherited division of responsibility between frontend, BIR, CLR lowering and IL emission. [ADR 0002](adr/0002-dotnet-frontend.md) selects a dedicated C#/.NET frontend as the target; the JVM compiler remains a transitional implementation. The new frontend owns syntax, source binding, logical types and future static verification. Use exact target CLR declaration metadata and validated source carriers, not inferred source facts from physical names or method bodies. The frontend must not invent physical CLR representations, and the IL emitter must not reconstruct missing source-level lifetime facts. Carry required semantic information across lowering and module boundaries. Unsupported checked-language operations must fail closed; the FIR experiment is evidence, not a production checker.
 
 Do not assume ordinary CLR objects can be manually freed. Explore CLR value representations and native allocation before considering a runtime fork. Keep the full GC-free runtime question separate from reducing managed allocations.
 
 ### Compiler and execution architecture
 
-The diagram below adapts the original Kolt architecture concept: a modified Kotlin language, the Kotlin FIR/IR frontend, static ownership and resource verification, the DotKt BIR/CIR/CIL backend, and .NET execution with candidate memory and resource services. Solid blue-gray blocks identify the inherited foundation; dashed teal blocks and links identify proposed or unvalidated parts. Runtime services are logical dependencies, not a subsequent execution stage. The exact location of checks, IR representation and runtime integration remain open.
+The target architecture below reflects the accepted C# frontend direction. Teal solid blocks are accepted foundation work for 0.2.0, not yet complete; dashed teal blocks represent subsequent checked-language/runtime work. Blue-gray blocks are inherited infrastructure. Runtime services are dependencies, not another execution stage.
 
-![Proposed Kolt architecture: Kotlin FIR and IR, ownership and resource checks, DotKt BIR to CIR to CIL, CoreCLR or potential NativeAOT, and candidate memory/resource services.](diagrams/compiler-architecture.svg)
+![Target Kolt architecture: generated C# parser, AST, semantic binder/CFG, future ownership and resource checks, shared BIR/CIR/CIL backend and .NET execution.](diagrams/compiler-architecture.svg)
 
-See the [inherited compiler architecture](../architecture.md) for the actual stage responsibilities and [ADR 0001](adr/0001-dotkt-and-dotnet.md) for the agreed foundation. The proposed checks are logical compiler responsibilities; the diagram does not prescribe a new standalone compiler phase.
+![Migration paths: legacy JVM and opt-in C# frontend share the existing backend and matching stdlib artifacts.](diagrams/frontend-migration.svg)
+
+See the [inherited compiler architecture](../architecture.md) for current stage responsibilities, [ADR 0001](adr/0001-dotkt-and-dotnet.md) for the foundation, and [ADR 0002](adr/0002-dotnet-frontend.md) and the [frontend foundation](frontend-foundation.md) for the target contract. The logical checks do not prescribe a separate executable or a fixed runtime ABI.
 
 ## 8. Evidence and agent workflow
 
