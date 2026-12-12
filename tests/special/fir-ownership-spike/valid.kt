@@ -49,6 +49,26 @@ fun consumeConditionally(@Owned r: Resource, flag: Boolean): Int {
 @Owned
 fun acquire(@Owned r: Resource): Resource = r
 
+// Ownership is discharged on both branches (move on one, consume on the other); no access after the join.
+fun consumeBothWays(@Owned r: Resource, flag: Boolean): Int {
+    val id = r.id
+    if (flag) {
+        ownAndConsume(r)
+    } else {
+        consumeLeaf(r)
+    }
+    return id
+}
+
+// A borrow may be read and then the owner consumed after the borrow's last use.
+fun borrowThenConsume(@Owned r: Resource): Int {
+    @Borrowed val b = r
+    val id = b.id
+    val borrowedId = borrowRead(b)
+    consumeLeaf(r)
+    return id + borrowedId
+}
+
 @Owned
 fun makeResource(id: Int): Resource = Resource(id)
 
@@ -76,6 +96,10 @@ fun main() {
     // Conditional consumption discharged on both branches.
     val conditionalId = consumeConditionally(d, true)
     total += conditionalId
+
+    // Both-branches discharge and borrow-then-consume, exercised without affecting the printed total.
+    consumeBothWays(makeResource(77), true)
+    borrowThenConsume(makeResource(88))
 
     // Final consumption of the re-acquired variable through the @Consume leaf, plus
     // the final consumption of f the same way.

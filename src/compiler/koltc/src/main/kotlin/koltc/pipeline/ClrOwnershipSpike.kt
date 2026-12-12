@@ -140,18 +140,40 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
     }
 
     private enum class Kind { Owned, Borrowed }
-    private enum class State { Owned, Borrowed, Moved, Consumed, Discharged }
+
+    // Possible states of one tracked symbol. At any program point a symbol carries a SET:
+    // branch joins union the branch sets, so a value discharged on only one path is
+    // {Owned, Consumed}/{Owned, Moved} (possible obligation + possible terminal), and a value
+    // discharged on every path with different terminals is {Moved, Consumed} ("discharged").
+    private enum class State { Owned, Borrowed, Moved, Consumed }
     private enum class Role { Owned, Consume, Borrowed, None }
 
     private class Entry(
         val symbol: FirBasedSymbol<*>,
         val name: String,
         val kind: Kind,
-        var state: State,
+        var states: MutableSet<State>,
         val source: KtSourceElement?,
+        // For a Borrowed alias: the ultimate owner symbol it borrows from (borrow-of-borrow
+        // resolves transitively). Null/self for owned-kind symbols and @Borrowed parameters.
+        var origin: FirBasedSymbol<*>? = null,
+        // A may-have-been-terminal diagnostic was already reported for this symbol: later
+        // move/consume attempts settle it silently instead of cascading a second diagnostic.
+        var mayHaveReported: Boolean = false,
+        // A live-borrow diagnostic was already reported at this alias's owner site: defense-in-depth
+        // reads of this alias after the owner's terminal transition are suppressed (one diagnostic).
+        var borrowErrorReported: Boolean = false,
     )
 
-    private data class Snap(val kind: Kind, val state: State, val name: String, val source: KtSourceElement?)
+    private data class Snap(
+        val kind: Kind,
+        val states: Set<State>,
+        val name: String,
+        val source: KtSourceElement?,
+        val origin: FirBasedSymbol<*>?,
+        val mayHaveReported: Boolean,
+        val borrowErrorReported: Boolean,
+    )
 
     /** Scans a subtree for declarations carrying spike annotations. */
     private class DeclScan(
@@ -209,6 +231,34 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
         }
     }
 
+    /**
+     * Pre-pass: last reference offset per variable symbol in one function body (nested functions are
+     * separate checker invocations and are not descended into). A reference without a usable offset
+     * records [Int.MAX_VALUE], conservatively keeping that alias live until its scope exit.
+     */
+    private class LastUseScan : FirDefaultVisitorVoid() {
+        val lastUse = mutableMapOf<FirBasedSymbol<*>, Int>()
+
+        override fun visitElement(element: FirElement) {
+            element.acceptChildren(this)
+        }
+
+        override fun visitPropertyAccessExpression(expression: org.jetbrains.kotlin.fir.expressions.FirPropertyAccessExpression) {
+            val symbol = (expression.calleeReference as? FirResolvedNamedReference)?.resolvedSymbol
+            if (symbol is FirVariableSymbol<*>) {
+                val offset = expression.source?.startOffset?.takeIf { it >= 0 } ?: Int.MAX_VALUE
+                val previous = lastUse[symbol]
+                if (previous == null || offset > previous) lastUse[symbol] = offset
+            }
+            super.visitPropertyAccessExpression(expression)
+        }
+
+        override fun visitNamedFunction(function: FirNamedFunction) = Unit
+        override fun visitAnonymousFunction(function: FirAnonymousFunction) = Unit
+        override fun visitAnonymousObject(anonymousObject: FirAnonymousObject) = Unit
+        override fun visitRegularClass(regularClass: FirRegularClass) = Unit
+    }
+
     private class Analyzer(
         private val session: FirSession,
         private val report: (KtSourceElement?, String) -> Unit,
@@ -217,6 +267,7 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
         private val entries = linkedMapOf<FirBasedSymbol<*>, Entry>()
         private val frames = mutableListOf<MutableSet<FirBasedSymbol<*>>>()
         private var returnsOwned: Boolean = false
+        private var lastUseOffsets: Map<FirBasedSymbol<*>, Int> = emptyMap()
 
         fun run() {
             if (!involvesSpike(function)) return
@@ -225,6 +276,9 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
                 return
             }
             val body = function.body ?: return
+            val lastUseScan = LastUseScan()
+            body.accept(lastUseScan)
+            lastUseOffsets = lastUseScan.lastUse
             returnsOwned = function.hasAnnotation(OWNED_ID, session)
             frames.add(mutableSetOf())
             for (parameter in function.valueParameters) trackParameter(parameter)
@@ -232,7 +286,7 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
             // Function-end obligation check for parameters (locals were checked at block exits).
             for (symbol in frames.removeLast()) {
                 val entry = entries[symbol] ?: continue
-                if (entry.kind == Kind.Owned && entry.state == State.Owned) {
+                if (entry.kind == Kind.Owned && State.Owned in entry.states) {
                     err(entry.source, PREFIX + "owned variable '${entry.name}' is not consumed")
                 }
             }
@@ -264,8 +318,12 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
                 return
             }
             val entry = when (role) {
-                Role.Owned, Role.Consume -> Entry(parameter.symbol, name, Kind.Owned, State.Owned, parameter.source)
-                Role.Borrowed -> Entry(parameter.symbol, name, Kind.Borrowed, State.Borrowed, parameter.source)
+                Role.Owned, Role.Consume ->
+                    Entry(parameter.symbol, name, Kind.Owned, mutableSetOf(State.Owned), parameter.source)
+
+                Role.Borrowed ->
+                    Entry(parameter.symbol, name, Kind.Borrowed, mutableSetOf(State.Borrowed), parameter.source)
+
                 Role.None -> return
             }
             register(entry)
@@ -284,7 +342,7 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
             val frame = frames.removeLast()
             for (symbol in frame) {
                 val entry = entries[symbol] ?: continue
-                if (entry.kind == Kind.Owned && entry.state == State.Owned) {
+                if (entry.kind == Kind.Owned && State.Owned in entry.states) {
                     err(entry.source, PREFIX + "owned variable '${entry.name}' is not consumed")
                 }
                 entries.remove(symbol)
@@ -342,14 +400,17 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
                             initializer?.let { analyzeExpr(it) }
                             delegate?.let { analyzeExpr(it) }
                         }
-                        isTerminal(source.state) -> errUseAfter(source, initializer?.source)
+                        isTerminalOnly(source.states) -> errUseAfter(source, initializer?.source)
+                        source.kind == Kind.Borrowed && checkBorrowOrigin(source, initializer?.source) -> Unit
                         else -> {
                             err(
                                 initializer?.source,
                                 PREFIX + "tracked variable '${source.name}' stored in untracked variable '$name' " +
                                     "(untracked alias escape)",
                             )
-                            if (source.kind == Kind.Owned && source.state == State.Owned) source.state = State.Moved
+                            if (source.kind == Kind.Owned && source.states == setOf(State.Owned)) {
+                                source.states = mutableSetOf(State.Moved)
+                            }
                         }
                     }
                 }
@@ -369,24 +430,40 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
             val sourceEntry = initializer?.let { trackedRefEntry(it) }
             if (sourceEntry == null) {
                 (initializer ?: delegate)?.let { analyzeExpr(it) }
-                register(Entry(declaration.symbol, name, Kind.Owned, State.Owned, declaration.source))
+                register(Entry(declaration.symbol, name, Kind.Owned, mutableSetOf(State.Owned), declaration.source))
                 return
             }
             when {
-                isTerminal(sourceEntry.state) -> {
+                isTerminalOnly(sourceEntry.states) -> {
                     errUseAfter(sourceEntry, initializer?.source)
-                    register(Entry(declaration.symbol, name, Kind.Owned, sourceEntry.state, declaration.source))
+                    register(
+                        Entry(
+                            declaration.symbol, name, Kind.Owned,
+                            sourceEntry.states.toMutableSet(), declaration.source,
+                        ),
+                    )
                 }
                 sourceEntry.kind == Kind.Borrowed -> {
                     err(
                         initializer?.source,
                         PREFIX + "borrowed variable '${sourceEntry.name}' cannot become owned variable '$name'",
                     )
-                    register(Entry(declaration.symbol, name, Kind.Borrowed, State.Borrowed, declaration.source))
+                    register(
+                        Entry(
+                            declaration.symbol, name, Kind.Borrowed, mutableSetOf(State.Borrowed), declaration.source,
+                            origin = ultimateOrigin(sourceEntry),
+                        ),
+                    )
+                }
+                sourceEntry.states == setOf(State.Owned) -> {
+                    reportLiveBorrow(sourceEntry, initializer?.source, "move")
+                    sourceEntry.states = mutableSetOf(State.Moved)
+                    register(Entry(declaration.symbol, name, Kind.Owned, mutableSetOf(State.Owned), declaration.source))
                 }
                 else -> {
-                    sourceEntry.state = State.Moved
-                    register(Entry(declaration.symbol, name, Kind.Owned, State.Owned, declaration.source))
+                    errMayHave(sourceEntry, initializer?.source)
+                    sourceEntry.states = mutableSetOf(State.Moved)
+                    register(Entry(declaration.symbol, name, Kind.Owned, mutableSetOf(State.Owned), declaration.source))
                 }
             }
         }
@@ -400,11 +477,23 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
                 declaration.delegate?.let { analyzeExpr(it) }
                 return
             }
-            if (isTerminal(sourceEntry.state)) {
+            if (isTerminalOnly(sourceEntry.states)) {
                 errUseAfter(sourceEntry, initializer?.source)
-                register(Entry(declaration.symbol, name, Kind.Borrowed, sourceEntry.state, declaration.source))
+                register(
+                    Entry(
+                        declaration.symbol, name, Kind.Borrowed,
+                        sourceEntry.states.toMutableSet(), declaration.source,
+                        origin = ultimateOrigin(sourceEntry),
+                    ),
+                )
             } else {
-                register(Entry(declaration.symbol, name, Kind.Borrowed, State.Borrowed, declaration.source))
+                borrowReadCheck(sourceEntry, initializer?.source)
+                register(
+                    Entry(
+                        declaration.symbol, name, Kind.Borrowed, mutableSetOf(State.Borrowed), declaration.source,
+                        origin = ultimateOrigin(sourceEntry),
+                    ),
+                )
             }
         }
 
@@ -425,29 +514,34 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
                             analyzeExpr(rhs)
                         } else {
                             borrowReadCheck(source, rhs.source)
+                            lhsEntry.origin = ultimateOrigin(source)
                         }
                     }
                     Kind.Owned -> {
-                        if (lhsEntry.state == State.Owned) {
-                            err(
-                                statement.source,
-                                PREFIX + "owned variable '${lhsEntry.name}' overwritten without consumption",
-                            )
+                        val liveReported = reportLiveBorrow(lhsEntry, statement.source, "assign")
+                        if (State.Owned in lhsEntry.states) {
+                            if (!liveReported) {
+                                err(
+                                    statement.source,
+                                    PREFIX + "owned variable '${lhsEntry.name}' overwritten without consumption",
+                                )
+                            }
                             analyzeExpr(rhs)
                         } else {
                             val source = trackedRefEntry(rhs)
                             when {
                                 source == null -> {
                                     analyzeExpr(rhs)
-                                    lhsEntry.state = State.Owned
+                                    lhsEntry.states = mutableSetOf(State.Owned)
                                 }
-                                source === lhsEntry && isTerminal(source.state) -> {
+                                source === lhsEntry && isTerminalOnly(source.states) -> {
                                     errUseAfter(source, rhs.source)
-                                    lhsEntry.state = State.Discharged
+                                    lhsEntry.states = dischargedStates()
                                 }
-                                source.kind == Kind.Owned && source.state == State.Owned -> {
-                                    source.state = State.Moved
-                                    lhsEntry.state = State.Owned
+                                source.kind == Kind.Owned && source.states == setOf(State.Owned) -> {
+                                    reportLiveBorrow(source, rhs.source, "move")
+                                    source.states = mutableSetOf(State.Moved)
+                                    lhsEntry.states = mutableSetOf(State.Owned)
                                 }
                                 source.kind == Kind.Borrowed -> {
                                     err(
@@ -455,11 +549,20 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
                                         PREFIX + "borrowed variable '${source.name}' cannot become owned variable " +
                                             "'${lhsEntry.name}'",
                                     )
-                                    lhsEntry.state = State.Discharged
+                                    lhsEntry.states = dischargedStates()
+                                }
+                                isTerminalOnly(source.states) -> {
+                                    errUseAfter(source, rhs.source)
+                                    lhsEntry.states = dischargedStates()
+                                }
+                                source.kind == Kind.Owned -> {
+                                    errMayHave(source, rhs.source)
+                                    source.states = mutableSetOf(State.Moved)
+                                    lhsEntry.states = mutableSetOf(State.Owned)
                                 }
                                 else -> {
                                     errUseAfter(source, rhs.source)
-                                    lhsEntry.state = State.Discharged
+                                    lhsEntry.states = dischargedStates()
                                 }
                             }
                         }
@@ -470,8 +573,10 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
             analyzeExpr(statement.lValue)
             val source = trackedRefEntry(rhs)
             if (source != null) {
-                if (isTerminal(source.state)) {
+                if (isTerminalOnly(source.states)) {
                     errUseAfter(source, rhs.source)
+                } else if (source.kind == Kind.Borrowed && checkBorrowOrigin(source, rhs.source)) {
+                    // Origin check already reported the diagnostic.
                 } else {
                     errEscapeStore(source, rhs.source)
                 }
@@ -622,14 +727,21 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
                 return
             }
             when {
-                isTerminal(entry.state) -> errUseAfter(entry, result.source)
+                isTerminalOnly(entry.states) -> errUseAfter(entry, result.source)
                 entry.kind == Kind.Borrowed -> err(
                     result.source, PREFIX + "borrowed variable '${entry.name}' escapes via return",
                 )
-                returnsOwned -> entry.state = State.Moved
+                entry.states == setOf(State.Owned) && returnsOwned -> {
+                    reportLiveBorrow(entry, result.source, "move")
+                    entry.states = mutableSetOf(State.Moved)
+                }
+                returnsOwned -> {
+                    errMayHave(entry, result.source)
+                    entry.states = mutableSetOf(State.Moved)
+                }
                 else -> {
                     err(result.source, PREFIX + "owned variable '${entry.name}' escapes via return")
-                    entry.state = State.Moved
+                    entry.states = mutableSetOf(State.Moved)
                 }
             }
         }
@@ -655,12 +767,12 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
             restore(base)
             if (mergeInputs.isEmpty()) return
             for ((symbol, baseSnap) in base) {
-                var merged = mergeInputs.first()[symbol]?.state ?: baseSnap.state
+                var merged: Set<State> = mergeInputs.first()[symbol]?.states ?: baseSnap.states
                 for (other in mergeInputs.drop(1)) {
-                    val otherState = other[symbol]?.state ?: merged
-                    merged = mergeStates(merged, otherState)
+                    val otherStates = other[symbol]?.states ?: merged
+                    merged = mergeStates(merged, otherStates)
                 }
-                entries[symbol]?.state = merged
+                entries[symbol]?.states = merged.toMutableSet()
             }
         }
 
@@ -707,21 +819,27 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
         // ------------------------------------------------------------------ snapshots / merge
 
         private fun snapshot(): Map<FirBasedSymbol<*>, Snap> =
-            entries.mapValues { (_, entry) -> Snap(entry.kind, entry.state, entry.name, entry.source) }
+            entries.mapValues { (_, entry) ->
+                Snap(
+                    entry.kind, entry.states.toSet(), entry.name, entry.source,
+                    entry.origin, entry.mayHaveReported, entry.borrowErrorReported,
+                )
+            }
 
         private fun restore(snap: Map<FirBasedSymbol<*>, Snap>) {
             entries.clear()
             for ((symbol, value) in snap) {
-                entries[symbol] = Entry(symbol, value.name, value.kind, value.state, value.source)
+                entries[symbol] = Entry(
+                    symbol, value.name, value.kind, value.states.toMutableSet(), value.source,
+                    origin = value.origin,
+                    mayHaveReported = value.mayHaveReported,
+                    borrowErrorReported = value.borrowErrorReported,
+                )
             }
         }
 
-        private fun mergeStates(a: State, b: State): State = when {
-            a == State.Owned || b == State.Owned -> State.Owned
-            a == State.Borrowed || b == State.Borrowed -> State.Borrowed
-            a == b -> a
-            else -> State.Discharged
-        }
+        // Join at if/when: union of the possible-state sets of every incoming path.
+        private fun mergeStates(a: Set<State>, b: Set<State>): Set<State> = a + b
 
         // ------------------------------------------------------------------ role application / errors
 
@@ -739,15 +857,58 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
         }
 
         private fun borrowReadCheck(entry: Entry, source: KtSourceElement?) {
-            if (isTerminal(entry.state)) errUseAfter(entry, source)
+            if (entry.kind == Kind.Borrowed) {
+                when {
+                    isTerminalOnly(entry.states) -> errUseAfter(entry, source)
+                    entry.states == setOf(State.Borrowed) -> {
+                        if (!entry.borrowErrorReported) checkBorrowOrigin(entry, source)
+                    }
+                    else -> errMayHave(entry, source)
+                }
+                return
+            }
+            when {
+                entry.states == setOf(State.Owned) -> Unit
+                isTerminalOnly(entry.states) -> errUseAfter(entry, source)
+                else -> errMayHave(entry, source)
+            }
+        }
+
+        /**
+         * Defense in depth for a borrowed alias: if the alias's ultimate owner's possible-state set
+         * contains a terminal state (or a mixed Owned/Borrowed set), reading the alias is an error
+         * naming the alias. Returns true when a diagnostic was reported.
+         */
+        private fun checkBorrowOrigin(alias: Entry, source: KtSourceElement?): Boolean {
+            val originSymbol = ultimateOrigin(alias)
+            if (originSymbol == alias.symbol) return false
+            val origin = entries[originSymbol] ?: return false
+            return when {
+                origin.states == setOf(State.Owned) || origin.states == setOf(State.Borrowed) -> false
+                isTerminalOnly(origin.states) -> {
+                    errUseAfterOrigin(alias, origin, source)
+                    true
+                }
+                else -> {
+                    errMayHave(alias, source)
+                    true
+                }
+            }
         }
 
         private fun moveFrom(entry: Entry, source: KtSourceElement?) {
             when {
                 entry.kind == Kind.Borrowed ->
                     err(source, PREFIX + "borrowed value moved: variable '${entry.name}' is borrowed")
-                entry.state == State.Owned -> entry.state = State.Moved
-                else -> errUseAfter(entry, source)
+                entry.states == setOf(State.Owned) -> {
+                    reportLiveBorrow(entry, source, "move")
+                    entry.states = mutableSetOf(State.Moved)
+                }
+                isTerminalOnly(entry.states) -> errUseAfter(entry, source)
+                else -> {
+                    errMayHave(entry, source)
+                    entry.states = mutableSetOf(State.Moved)
+                }
             }
         }
 
@@ -755,25 +916,95 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
             when {
                 entry.kind == Kind.Borrowed ->
                     err(source, PREFIX + "borrowed value consumed: variable '${entry.name}' is borrowed")
-                entry.state == State.Owned -> entry.state = State.Consumed
-                else -> errUseAfter(entry, source)
+                entry.states == setOf(State.Owned) -> {
+                    reportLiveBorrow(entry, source, "consume")
+                    entry.states = mutableSetOf(State.Consumed)
+                }
+                isTerminalOnly(entry.states) -> errUseAfter(entry, source)
+                else -> {
+                    errMayHave(entry, source)
+                    entry.states = mutableSetOf(State.Consumed)
+                }
             }
         }
 
         private fun errEscapeCall(entry: Entry, source: KtSourceElement?, calleeName: String) {
             err(source, PREFIX + "variable '${entry.name}' escapes into unchecked call '$calleeName'")
-            if (entry.kind == Kind.Owned && entry.state == State.Owned) entry.state = State.Moved
+            if (entry.kind == Kind.Owned && entry.states == setOf(State.Owned)) {
+                entry.states = mutableSetOf(State.Moved)
+                suppressBorrowDefense(entry)
+            }
         }
 
         private fun errEscapeStore(entry: Entry, source: KtSourceElement?) {
             val kindWord = if (entry.kind == Kind.Borrowed) "borrowed" else "owned"
             err(source, PREFIX + "$kindWord variable '${entry.name}' escapes via store")
-            if (entry.kind == Kind.Owned && entry.state == State.Owned) entry.state = State.Moved
+            if (entry.kind == Kind.Owned && entry.states == setOf(State.Owned)) {
+                entry.states = mutableSetOf(State.Moved)
+                suppressBorrowDefense(entry)
+            }
         }
 
         private fun errUseAfter(entry: Entry, source: KtSourceElement?) {
-            val phrase = if (entry.state == State.Consumed) "used after consume" else "used after move"
+            val phrase = if (entry.states == setOf(State.Consumed)) "used after consume" else "used after move"
             err(source, PREFIX + "variable '${entry.name}' $phrase")
+        }
+
+        private fun errUseAfterOrigin(alias: Entry, origin: Entry, source: KtSourceElement?) {
+            val phrase = if (origin.states == setOf(State.Consumed)) "used after consume" else "used after move"
+            err(source, PREFIX + "variable '${alias.name}' $phrase")
+        }
+
+        // Possible terminal on another path plus possible outstanding obligation: one diagnostic per
+        // symbol; later attempts settle silently (callers still collapse the set as documented).
+        private fun errMayHave(entry: Entry, source: KtSourceElement?) {
+            if (entry.mayHaveReported) return
+            entry.mayHaveReported = true
+            err(
+                source,
+                PREFIX + "variable '${entry.name}' may have been moved or consumed on another branch",
+            )
+        }
+
+        // ------------------------------------------------------------------ borrow liveness
+
+        private fun ultimateOrigin(entry: Entry): FirBasedSymbol<*> = entry.origin ?: entry.symbol
+
+        private fun liveAliases(owner: Entry, site: KtSourceElement?): List<Entry> {
+            val siteOffset = site?.startOffset?.takeIf { it >= 0 }
+            return entries.values.filter { alias ->
+                alias.kind == Kind.Borrowed &&
+                    alias.symbol != owner.symbol &&
+                    ultimateOrigin(alias) == owner.symbol &&
+                    (siteOffset == null || (lastUseOffsets[alias.symbol] ?: Int.MIN_VALUE) > siteOffset)
+            }
+        }
+
+        private fun suppressBorrowDefense(owner: Entry) {
+            for (alias in entries.values) {
+                if (alias.kind == Kind.Borrowed && ultimateOrigin(alias) == owner.symbol) {
+                    alias.borrowErrorReported = true
+                }
+            }
+        }
+
+        /**
+         * Rejects moving/consuming/reassigning [owner] while a borrowed alias whose ultimate origin is
+         * [owner] has a reference after [site]. Reports at most one diagnostic (naming the first live
+         * alias) and marks every live alias so later defense-in-depth reads do not cascade.
+         */
+        private fun reportLiveBorrow(owner: Entry, site: KtSourceElement?, verb: String): Boolean {
+            val live = liveAliases(owner, site)
+            if (live.isEmpty()) return false
+            val first = live.first()
+            val what = if (verb == "assign") {
+                "cannot assign to '${owner.name}'"
+            } else {
+                "cannot $verb '${owner.name}'"
+            }
+            err(site, PREFIX + "$what while borrow '${first.name}' is live")
+            live.forEach { it.borrowErrorReported = true }
+            return true
         }
 
         // ------------------------------------------------------------------ small helpers
@@ -782,8 +1013,11 @@ internal class ClrOwnershipSpike(session: FirSession) : FirAdditionalCheckersExt
             report(source, message)
         }
 
-        private fun isTerminal(state: State): Boolean =
-            state == State.Moved || state == State.Consumed || state == State.Discharged
+        private fun isTerminalOnly(states: Set<State>): Boolean =
+            states.isNotEmpty() && states.all { it == State.Moved || it == State.Consumed }
+
+        // Merged terminal-only set (the old single `Discharged` state): discharged on every path.
+        private fun dischargedStates(): MutableSet<State> = mutableSetOf(State.Moved, State.Consumed)
 
         private fun isTypeParameterTyped(symbol: FirVariableSymbol<*>): Boolean =
             symbol.resolvedReturnType is ConeTypeParameterType

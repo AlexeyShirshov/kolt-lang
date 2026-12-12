@@ -39,9 +39,14 @@ All diagnostics are `FirErrors.UNSUPPORTED` with the prefix `ownership spike: `.
 
 ## Semantic rules (intraprocedural state machine)
 
-Tracked by resolved variable symbol (never by name). States per tracked symbol:
-`Owned` (obligation), `Borrowed`, `Moved`, `Consumed`, `Discharged`
-(merged terminal). Kinds: owned-obligation and borrowed.
+Tracked by resolved variable symbol (never by name). Each tracked symbol carries a
+*set of possible states* (subset of `Owned`, `Borrowed`, `Moved`, `Consumed`): a branch
+join unions the branch sets, so a value discharged on only one path is
+`{Owned, Moved}`/`{Owned, Consumed}` (possible obligation plus possible terminal), and a
+value discharged differently on every path is `{Moved, Consumed}` (the old merged
+terminal, "discharged"). Kinds: owned-obligation and borrowed. A borrowed alias also
+records its *origin*: the ultimate owner symbol it borrows from (borrow-of-borrow resolves
+transitively; a `@Borrowed` parameter's origin is itself).
 
 | Situation | Rule |
 |---|---|
@@ -52,17 +57,19 @@ Tracked by resolved variable symbol (never by name). States per tracked symbol:
 | `@Borrowed` local | initializer must be an exact tracked ref → `Borrowed` alias; otherwise error `borrowed variable … requires a tracked source` |
 | Plain local initialized with exact tracked ref | error: untracked alias escape |
 | `@Consume` on a local | error unsupported |
-| Borrow-read contexts (receiver, operand, condition, `@Borrowed` argument, non-exact return component) | requires `Owned`/`Borrowed`; `Moved` → use-after-move, `Consumed` → use-after-consume |
-| Call arg (exact ref) to `@Owned` param | source must be `Owned` → `Moved`; borrowed source → error |
-| Call arg (exact ref) to `@Consume` param | source must be `Owned` → `Consumed`; borrowed source → error |
+| Borrow-read contexts (receiver, operand, condition, `@Borrowed` argument, non-exact return component) | owned-kind requires exactly `{Owned}`, borrowed-kind exactly `{Borrowed}`; terminal-only set → definite use-after-move/use-after-consume; set containing `Owned` plus a terminal (or `Owned`+`Borrowed`) → `may have been moved or consumed on another branch` (one diagnostic per symbol; the obligation is *not* dropped, so scope exit still reports possible missing consumption) |
+| Borrow read of an alias | defense in depth: also errors (naming the alias, definite or may-have form) when the origin owner's set contains/may contain a terminal state |
+| Call arg (exact ref) to `@Owned` param | source must be exactly `{Owned}` → `{Moved}`; mixed set → may-have diagnostic, collapses to `{Moved}`; borrowed source → error |
+| Call arg (exact ref) to `@Consume` param | source must be exactly `{Owned}` → `{Consumed}`; mixed set → may-have diagnostic, collapses to `{Consumed}`; borrowed source → error |
+| Move / consume / reassign of an owned symbol | rejected while a borrowed alias with that owner as origin is *live* (its last reference in the function is after the site, per a per-function pre-pass over reference offsets; an offset-less reference keeps the alias live until scope exit) → `cannot move/consume '<owner>' while borrow '<alias>' is live`, `cannot assign to '<owner>' while borrow '<alias>' is live` at the site; the transition still applies and later reads of the already-reported alias do not cascade. Borrowing, reading, then consuming after the alias's last use stays accepted |
 | Call arg (exact ref) to unannotated param | error `escapes into unchecked call '<callee>'` (constructors included); operator-origin calls (`FirFunctionCallOrigin.Operator`) are trusted borrow-reads instead |
 | Receiver | borrow-read by default; an `@Owned`/`@Consume` receiver parameter applies move/consume semantics |
 | Return of exact ref | allowed only from an `@Owned`-annotated function (transfer out, state → `Moved`); borrowed source or missing annotation → escape-via-return error |
-| Assignment to tracked `@Owned` var | `Owned` → overwrite-without-consumption error; terminal → re-acquisition (RHS analyzed first; exact `Owned` RHS moves) |
+| Assignment to tracked `@Owned` var | set contains `Owned` → overwrite-without-consumption error (or the live-borrow diagnostic above when a borrow is live); terminal-only → re-acquisition (RHS analyzed first; exact `{Owned}` RHS moves, mixed RHS → may-have) |
 | Assignment to tracked `@Borrowed` var | RHS must be an exact tracked ref (alias assign); state stays `Borrowed` |
 | Assignment of exact tracked ref to anything else (property, field, plain var) | error escape via store |
-| Block exit / function end | any `Owned`-kind symbol still `Owned` → `owned variable … is not consumed` at its declaration source |
-| `if`/`when` | branches analyzed from cloned state; merge: `Owned` dominates, `Borrowed` is stable, `Moved`+`Consumed` → `Discharged`; branch-declared vars are checked at branch-block exit |
+| Block exit / function end | any `Owned`-kind symbol whose set still contains `Owned` (possible outstanding obligation) → `owned variable … is not consumed` at its declaration source |
+| `if`/`when` | branches analyzed from cloned state; join = union of branch possible-state sets (both-branches-discharge joins clean and later access is definite use-after-*); branch-declared vars are checked at branch-block exit |
 | Loops, `try` | if the subtree references a tracked symbol or declares a tracked local → one `unsupported in loop` / `unsupported in try` error and the body is skipped; otherwise skipped silently |
 | Lambda / anonymous function / local function / anonymous object | any reference to a tracked symbol → capture error (once per variable per capturing body); body not analyzed with outer state. Nested named functions and lambdas declaring their own tracked locals get their own checker invocation |
 | Compound assignment (`+=`, …) / `++`/`--` on tracked | error unsupported |
@@ -74,7 +81,14 @@ Expression-bodied functions are handled by the same return rules (FIR wraps them
 in a block containing a `FirReturnExpression`). After an error on a symbol the
 state stays conservative (terminal stays terminal; escaped `Owned` values are
 marked `Moved`) so one mistake does not cascade into missing-consumption noise.
-All violations in a function are reported.
+A may-have diagnostic is reported once per symbol; a later move/consume attempt
+on that symbol collapses its set to the attempted terminal state instead of
+reporting again. All other violations in a function are reported.
+
+New diagnostics (follow-up fixes below): `variable '<x>' may have been moved or
+consumed on another branch`; `cannot move '<x>' while borrow '<y>' is live`;
+`cannot consume '<x>' while borrow '<y>' is live`;
+`cannot assign to '<x>' while borrow '<y>' is live`.
 
 ## Implementation notes (FIR API findings, kotlin-compiler-embeddable 2.4.21)
 
@@ -127,6 +141,16 @@ All violations in a function are reported.
   properties); property accessor bodies are not analyzed; aliasing through
   containers, fields, `when` subjects or smart-cast wrappers beyond the handled
   unwraps is not modeled.
+- Borrow liveness is intra-function and offset-based: the pre-pass records
+  property-access references outside nested functions/lambdas (a capture is
+  already an error of its own). References without usable offsets are treated
+  conservatively as live until scope exit. Aliases key on the owner *symbol*,
+  not a value version: after a (rejected or post-last-use) re-acquisition the
+  symbol again reads as `Owned`, so the defense-in-depth origin check cannot
+  distinguish the old value from the new one — the live-borrow check at the
+  reassign/move/consume site is what covers that shape. Aliases escaping into
+  containers, stores, returns or unchecked calls remain rejected by the escape
+  rules above, and are not widened here.
 - Separate compilation: see above — parameter-role annotations transfer via
   metadata, body-level obligations do not.
 
@@ -181,6 +205,51 @@ Lane results (this worktree, JAVA_HOME=/tmp/opencode/issue48/jdk-25.0.5.1+2):
 - Plain program without spike annotations — `koltc finished: OK` (exit 0).
 - `bash tests/compile-fail/run.sh` — exit 0, `compile-fail: GREEN (133 case(s))`,
   including all 8 `OwnershipSpike*` cases (`PASS … (exit 1, diagnostic as documented)`).
+
+## Follow-up: mixed-join and borrow-lifetime fixes (issue #48)
+
+Two soundness gaps in the checker above were fixed: the single-state merge let a
+value discharged on one branch be used/consumed after the join, and borrowed
+aliases had no origin/lifetime, so a borrow could be read after its owner was
+consumed/moved/reassigned. The model is now possible-state sets with union joins
+plus borrow origin + last-use liveness (see the semantic-rules table). Post-fix
+fast-loop results for the six new negative cases (one diagnostic each, exit 1):
+
+- `OwnershipSpikeMixedJoinConsumeAfter.kt` → `ownership spike: variable 'r' may have been moved or consumed on another branch`
+- `OwnershipSpikeMixedJoinReadAfter.kt` → `ownership spike: variable 'r' may have been moved or consumed on another branch`
+- `OwnershipSpikeBorrowAfterConsume.kt` → `ownership spike: cannot consume 'r' while borrow 'b' is live`
+- `OwnershipSpikeBorrowAfterMove.kt` → `ownership spike: cannot move 'r' while borrow 'b' is live`
+- `OwnershipSpikeBorrowOfBorrow.kt` → `ownership spike: cannot consume 'r' while borrow 'c' is live` (transitive origin: `c` borrows through `b`)
+- `OwnershipSpikeOwnerReassignWhileBorrowed.kt` → `ownership spike: cannot assign to 'r' while borrow 'b' is live`
+
+Pre-fix reproduction (cases written first, unmodified checker, fast loop;
+verbatim outcome):
+
+| Case | Pre-fix outcome |
+|---|---|
+| `OwnershipSpikeMixedJoinConsumeAfter` | ACCEPTED — exit 0, `koltc finished: OK` (double-consume on the `flag` path) |
+| `OwnershipSpikeMixedJoinReadAfter` | ACCEPTED — exit 0, `koltc finished: OK` (read + consume after a branch-local move) |
+| `OwnershipSpikeBorrowAfterConsume` | ACCEPTED — exit 0, `koltc finished: OK` (borrow read after owner consumption) |
+| `OwnershipSpikeBorrowAfterMove` | ACCEPTED — exit 0, `koltc finished: OK` (borrow read after owner move) |
+| `OwnershipSpikeBorrowOfBorrow` | ACCEPTED — exit 0, `koltc finished: OK` |
+| `OwnershipSpikeOwnerReassignWhileBorrowed` | REJECTED already — exit 1, `ownership spike: owned variable 'r' overwritten without consumption` (the pre-existing overwrite rule caught this exact shape; finding partially disproved for it. Post-fix the live-borrow diagnostic above takes precedence at the same site) |
+
+Notes on the follow-up: `OwnershipSpikeBorrowOfBorrow` reads `c` after the
+consume so that `c` is live at the consume site under the last-use rule (a
+never-read alias is dead and does not block consumption); the
+cascade-suppression keeps it to the one diagnostic at the consume site.
+`OwnershipSpikeConditionalMissing` (pre-existing) now additionally emits the
+may-have diagnostic at its post-join read; its documented
+`owned variable 'r' is not consumed` message is unchanged and the compile-fail
+lane (substring-based) stays green. Valid additions: both-branches discharge
+(move on one branch, consume on the other, no post-join access) and
+borrow-then-consume after the borrow's last use; `valid.kt` stdout is unchanged.
+Post-fix lanes in this worktree (JAVA_HOME=/tmp/opencode/issue48/jdk-25.0.5.1+2):
+`./gradlew :koltc:installDist` and `./gradlew :koltc:test` BUILD SUCCESSFUL;
+`bash tests/special/fir-ownership-spike/run.sh` — `run.sh: PASS fir ownership spike`;
+`bash tests/compile-fail/run.sh` — `compile-fail: GREEN (139 case(s))` (133 + 6 new).
+The recommendation below is unchanged: the evidence still supports FIR extensions
+for further ownership experiments.
 
 ## Recommendation
 
