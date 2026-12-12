@@ -14,17 +14,17 @@ upstream verification of that tree: https://github.com/tmyt/dotkt/actions/runs/4
 | .NET SDK | `10.0.100`, roll-forward `latestFeature`, no prereleases | `global.json` |
 | .NET runtime for the compiler tools | 10.0.12 or later in the 10.0 line | `docs/user/getting-started.md` |
 | Kotlin compiler / frontend | 2.4.21 (embeddable + Gradle plugin), MessagePack core 0.9.12 | `toolchain/koltc/build.gradle.kts`, `packaging/Kolt.Versions.props` |
-| JDK for the frontend build | 21 (a host JVM launches Gradle; the Foojay resolver auto-provisions the JDK 21 toolchain when the host differs; CI installs Temurin 21 explicitly) | `settings.gradle.kts`, `toolchain/koltc/build.gradle.kts`, `.github/workflows/verify.yml` |
-| Gradle | 8.14 (wrapper) | `gradle/wrapper/gradle-wrapper.properties` |
+| JDK for the frontend build | 25 (a host JVM launches Gradle; the Foojay resolver auto-provisions the JDK 25 toolchain when the host differs; CI installs Temurin 25 explicitly) | `settings.gradle.kts`, `toolchain/koltc/build.gradle.kts`, `.github/workflows/verify.yml` |
+| Gradle | 9.1.0 (wrapper) | `gradle/wrapper/gradle-wrapper.properties` |
 | ILVerify | `dotnet-ilverify` 10.0.15, installed by CI; allowed failures are the machine-readable `ILVERIFY_XFAIL` baseline in `tests/run-ilverify.sh` | `.github/workflows/verify.yml` |
 | Custom MSBuild SDKs in-repo | `Kolt.Sdk` / `Kolt.Sdk.Mpp` `0.1.0` (renamed from the inherited DotKt identities in #1) | `global.json`, `packaging/Kolt.Versions.props` |
 | Host tools | `bash`, `make`, `find`, `tar`, `python3`, `git` (the Makefile and test harnesses are bash/python) | `Makefile`, `scripts/`, `tests/` |
 
 A JVM must be available to launch the Gradle wrapper (`JAVA_HOME` or `java`
 on `PATH`); without one `./gradlew` fails before doing anything. Compilation
-targets JDK 21 (`jvmToolchain(21)`), which the Foojay resolver in
+targets JDK 25 (`jvmToolchain(25)`), which the Foojay resolver in
 `settings.gradle.kts` auto-provisions when the host JDK is a different
-version; CI simply installs Temurin 21 explicitly instead of relying on that.
+version; CI simply installs Temurin 25 explicitly instead of relying on that.
 The packaged-SDK CI job additionally installs .NET 11 (`11.0.x`) because the
 packaged SDK supports `net11.0` targets; the compiler tools themselves run on .NET 10.
 

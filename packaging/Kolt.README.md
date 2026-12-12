@@ -16,7 +16,7 @@ the real thing) and replaces only the backend, lowering Kotlin IR → CIL that r
 
 ## Getting started
 
-Use the .NET 10 SDK for `net10.0` or the .NET 11 SDK for `net11.0`. Both builds require Java 21
+Use the .NET 10 SDK for `net10.0` or the .NET 11 SDK for `net11.0`. Both builds require Java 25
 or newer and the .NET 10 runtime (10.0.12 or later in the 10.0 line) for the compiler tools.
 Kolt packages are not published to a public feed yet; build them from source
 (`make pack`) and install from the resulting local feed. Configure the
