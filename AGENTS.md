@@ -111,16 +111,29 @@ linker, generated-binary, or runtime result for the undefined forms.
   repository protections.
 - Validate findings before accepting them. For a finding not adopted, explain
   the evidence in a reply and resolve the thread when authorized.
-- When merging is in scope, complete the merge rather than leaving it implicitly
-  to the user. Check CI, review disposition, and the final head SHA, and merge
-  only that revision through the normal repository rules, without an admin bypass.
+- When merging a task PR into the milestone `release/<version>` branch is
+  in scope, complete the merge rather than leaving it implicitly to the
+  user: check CI, review disposition, and the final head SHA, and merge
+  only that revision through the normal repository rules, without an admin
+  bypass. Merging into `main` is never done by an agent (see below),
+  whatever any runbook step says.
 - Release exception: a release is a milestone on its `release/<version>`
-  branch, and all milestone work merges into that branch. The
+  branch, and all milestone work merges into that branch. Create
+  `release/<version>` from `main` (with the version bump in
+  `packaging/Kolt.Versions.props` and its guarded copies) at milestone
+  start, before the first task PR; every milestone task PR targets
+  `release/<version>` as base — never `main`. Nothing for the milestone
+  lands on `main` except through the single release PR. The
   `release/<version>` → `main` pull request is approved and merged only by
   the user — never merge it, however green it is; prepare it (full gate,
   complete description) and hand it over. See `docs/kolt/release-process.md`.
-- Never push to `main`, directly or through a merge. Direct pushes to
-  `main` are reserved to the user performing them manually. Committing
+- Never push to `main` in any form — no direct push, no merging a pull
+  request into `main` (task, revert, fix, or release PR), no exceptions.
+  Every merge into `main` is performed manually by the owner. The agent
+  prepares the branch/PR, completes the full gate on the final head, marks
+  it ready, and hands over with the PR link. This overrides the merge step
+  in `docs/agent-workflow.md` §4 whenever the target is `main`; on any
+  conflict with this rule, stop and report instead of merging. Committing
   locally on a `main` checkout is allowed; pushing it is not — agent work
   reaches the remote only on task/release branches.
 
