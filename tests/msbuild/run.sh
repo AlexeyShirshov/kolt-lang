@@ -31,7 +31,10 @@ bash "$ROOT/tests/msbuild/klib-cache.sh" || fail=1
 ktproj_run() { # <project> <stderr-logfile>
 	local proj="$1" log="$2" rc=0 raw
 	raw="$(dotnet run --project "$proj" -v q --nologo 2>"$log")" || rc=$?
-	printf '%s' "$raw" | grep -vE 'kotlin/clr:|duplicate source root' || true
+	# Filter compiler noise only: our own warnings plus the JDK 25
+	# sun.misc.Unsafe deprecation banner from kotlin-compiler-embeddable
+	# (FastJarFileSystemKt), which otherwise pollutes strict output compares.
+	printf '%s' "$raw" | grep -vE 'kotlin/clr:|duplicate source root|sun\.misc\.Unsafe|Please consider reporting this to the maintainers' || true
 	return $rc
 }
 
