@@ -68,7 +68,7 @@ From that workspace, install the templates. **Pin the version** to select a know
 across feed updates:
 
 ```bash
-dotnet new install Kolt.Templates@0.1.0 --nuget-source <path-to-kolt-checkout>/build/nuget-feed
+dotnet new install Kolt.Templates@0.2.0 --nuget-source <path-to-kolt-checkout>/build/nuget-feed
 ```
 
 The template install's source argument does not configure package restore for generated projects;
@@ -87,7 +87,7 @@ The template generates two files: `hello.csproj` and `Program.kolt`. The project
 `Kolt.Sdk`, so the `.csproj` extension does not make it a C# compilation. The project file:
 
 ```xml
-<Project Sdk="Kolt.Sdk/0.1.0">
+<Project Sdk="Kolt.Sdk/0.2.0">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>

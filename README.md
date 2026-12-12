@@ -48,7 +48,7 @@ Follow development in [GitHub Issues](https://github.com/AlexeyShirshov/kolt-lan
 
 The inherited compiler lowers Kotlin IR through BIR and CIR to CIL, targeting .NET rather than the JVM. Its compiler frontend may still require a JDK; compiled applications run on .NET.
 
-For the current upstream build and validation commands, see the [inherited DotKt README](README.dotkt.md). The SDK project example uses `Sdk="Kolt.Sdk/0.1.0"` — this repository's own renamed package identity (#1), retained for the existing packaging version check. The packages are not published to any public feed yet: build them from source with `make pack` (local feed in `build/nuget-feed`), and release publishing stays disabled (#3).
+For the current upstream build and validation commands, see the [inherited DotKt README](README.dotkt.md). The SDK project example uses `Sdk="Kolt.Sdk/0.2.0"` — this repository's own renamed package identity (#1), retained for the existing packaging version check. The packages are not published to any public feed yet: build them from source with `make pack` (local feed in `build/nuget-feed`), and release publishing stays disabled (#3).
 
 ## License and attribution
 
