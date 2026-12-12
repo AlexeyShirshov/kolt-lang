@@ -30,7 +30,7 @@
 #   src/compiler/bir2cir/** | ilemit/**   -> clean stdlib + compiler tests + schema/sanity + lowering +
 #                                          MSBuild + target-universe + P/Invoke + DLL-to-KLIB E2E + packaged SDK
 #                                          (the unchanged koltc launcher is reused)
-#   src/compiler/ir/bir-common/** | koltc/** | dll2klib/** | libraries/stdlib/**
+#   src/compiler/ir/bir-common/** | koltc/** | dll2klib/** | src/stdlib/**
 #                                       -> FULL + packaged SDK + clean stdlib (shared/upstream compiler inputs)
 #   tests/{basic,interop,coroutines,roundtrip}/** -> compiler tests
 #   tests/run-ilverify.sh              -> compiler tests + C# ABI + P/Invoke + DLL-to-KLIB E2E + packaged SDK
@@ -132,7 +132,7 @@ classify() { # <path>
 		src/compiler/ir/bir-common|src/compiler/ir/bir-common/*)
 			NEED_FULL=1; CLEAN=1; want packagedsdk
 			reason "$p -> FULL + packaged SDK (bir-common is <Compile Link/>-shared into every tool)" ;;
-		src/compiler/koltc|src/compiler/koltc/*|src/compiler/dll2klib|src/compiler/dll2klib/*|libraries/stdlib|libraries/stdlib/*)
+		src/compiler/koltc|src/compiler/koltc/*|src/compiler/dll2klib|src/compiler/dll2klib/*|src/stdlib|src/stdlib/*)
 			NEED_FULL=1; CLEAN=1; want packagedsdk
 			reason "$p -> FULL + packaged SDK + clean stdlib (upstream compiler/stdlib input)" ;;
 		# ---- tests ------------------------------------------------------------------------------

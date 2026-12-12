@@ -7,7 +7,7 @@ source "$(dirname "$0")/lib.sh"
 usage() {
 	cat <<EOF
 usage: $SCRIPT_NAME
-Builds $FE_KLIB from the libraries/stdlib sources. -h for this help.
+Builds $FE_KLIB from the src/stdlib sources. -h for this help.
 Exits nonzero if koltc fails or the KLIB was not produced.
 EOF
 }
@@ -24,7 +24,7 @@ OUT="$ROOT/build/clr-stdlib-frontend-klib"
 KLIB="$FE_KLIB"
 rm -rf "$OUT"; mkdir -p "$OUT"
 
-# The frontend KLIB must carry the ACTUALIZED clr fragment (libraries/stdlib/clr/), not just the
+# The frontend KLIB must carry the ACTUALIZED clr fragment (src/stdlib/clr/), not just the
 # common/expect sources: without it, every kotlin.* builtin an app resolves from the klib is an
 # unactualized `expect` (no @ClrTypeAlias/@ClrIntrinsic metadata, no compiled const value) — see
 # task #80. Reuses the SAME common+clr HMPP-fragment mechanism as build-stdlib-rt.sh
@@ -43,7 +43,7 @@ rm -rf "$OUT"; mkdir -p "$OUT"
 collect_stdlib_sources
 # Compile-time declarations need to resolve for consumers but have no
 # declaration in the stdlib implementation or its CLR reference assembly.
-mapfile -t frontend_declarations < <(find "$ROOT/libraries/stdlib/frontend" -name '*.kt' | LC_ALL=C sort)
+mapfile -t frontend_declarations < <(find "$ROOT/src/stdlib/frontend" -name '*.kt' | LC_ALL=C sort)
 STDLIB_CLR+=("${frontend_declarations[@]}")
 stdlib_fragment_args
 stdlib_reference_args

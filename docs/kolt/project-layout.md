@@ -17,7 +17,7 @@ on the milestone release branch.
 | `src/compiler/dll2klib/` | .NET tool: CLR assemblies → klib | interop entry point |
 | `src/compiler/msbuild/` | MSBuild tasks (`Kolt.Build`) | assembly `Kolt.Build.dll` |
 | `src/compiler/ir/bir-common/`, `cir-common/`, `ref-common/` | shared BIR/CIR/reference-model sources | no project of their own; linked (`Compile Include … Link=`) into the .NET tools so all tools compile the identical contract |
-| `libraries/stdlib/` | the standard library sources | internal layout frozen: `common/` etc. stay byte-aligned with upstream Kotlin (gate in `tests/stdlib-common-upstream/`); the whole tree moves as one, contents untouched |
+| `src/stdlib/` | the standard library sources | internal layout frozen: `common/` etc. stay byte-aligned with upstream Kotlin (gate in `tests/stdlib-common-upstream/`); the whole tree moves as one, contents untouched |
 | `tests/` | category suites (basic, coroutines, interop, ir, packaged-sdk, …) | execution harnesses, not product sources |
 | `packaging/` | the five NuGet packages (`Kolt.Sdk` … `Kolt.Templates`) | distribution, not sources |
 | `scripts/`, `eng/`, `Makefile`, `settings.gradle.kts`, `global.json` | build entry points and orchestration | output paths (`build/…`) are load-bearing and do not move |
@@ -37,7 +37,7 @@ kolt-lang/
 │   │       ├── bir-common/        # phase 1
 │   │       ├── cir-common/        # phase 1
 │   │       └── ref-common/        # phase 1
-│   └── stdlib/                    # phase 3; whole libraries/stdlib tree, internals frozen
+│   └── stdlib/                    # phase 3 (done); whole tree moved, internals frozen
 ├── tests/                         # unchanged
 ├── packaging/                     # unchanged
 ├── scripts/  eng/  Makefile       # unchanged locations; path references updated per phase
@@ -71,7 +71,7 @@ includes `src/compiler/koltc/build`), `scripts/gate.sh`, the Python generators'
 Kotlin output paths (`…/koltc/bir/*.Generated.kt`), and test harnesses
 reading `src/compiler/koltc/build/test-results/…`.
 
-**Phase 3** (`libraries/stdlib` → `src/stdlib`): 13 files — `Makefile`,
+**Phase 3** (`libraries/stdlib` → `src/stdlib`, done): 13 files — `Makefile`,
 `scripts/lib.sh`, `scripts/build-stdlib-*.sh`, `scripts/gate.sh`,
 `scripts/hooks/check-jvm-emulation.sh`, `eng/KotlinClr.targets` (via
 `stdlib.ktproj` import depth), and the upstream-alignment gate under

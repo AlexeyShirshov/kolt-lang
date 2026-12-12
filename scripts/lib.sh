@@ -110,7 +110,7 @@ build_tool() { # <name> — UNCONDITIONAL build (the verify gates use this: they
 # An mtime stamp therefore invalidates itself after pack rebuilds the tools (#223), while a content stamp keeps
 # unchanged packs idempotent and still rejects every actual tool/source/reference-pack content change.
 KOTC_INSTALL_DIR="$ROOT/src/compiler/koltc/build/install/koltc"
-STDLIB_SRC_DIR="$ROOT/libraries/stdlib"
+STDLIB_SRC_DIR="$ROOT/src/stdlib"
 STDLIB_BUILD_LIB="$ROOT/scripts/lib.sh"
 
 # _toolstamp <path>... — fingerprint the given input files/dirs. Missing paths contribute nothing (a build
@@ -207,12 +207,12 @@ stdlib_reference_args() {
 # Sets the arrays STDLIB_COMMON/STDLIB_SRC/STDLIB_UNSIGNED/STDLIB_CLR and STDLIB_COMMON_CSV.
 # Common = the multiplatform expect/impl source; Platform(CLR) = the clr/ actuals (NOT common sources).
 collect_stdlib_sources() {
-	mapfile -t STDLIB_COMMON   < <(find "$ROOT/libraries/stdlib/common/src" -name '*.kt')
-	mapfile -t STDLIB_CLR_COMMON < <(find "$ROOT/libraries/stdlib/clr/common" -name '*.kt')
+	mapfile -t STDLIB_COMMON   < <(find "$ROOT/src/stdlib/common/src" -name '*.kt')
+	mapfile -t STDLIB_CLR_COMMON < <(find "$ROOT/src/stdlib/clr/common" -name '*.kt')
 	STDLIB_COMMON+=("${STDLIB_CLR_COMMON[@]}")
-	mapfile -t STDLIB_SRC      < <(find "$ROOT/libraries/stdlib/src" -name '*.kt')
-	mapfile -t STDLIB_UNSIGNED < <(find "$ROOT/libraries/stdlib/unsigned/src" -name '*.kt')
-	mapfile -t STDLIB_CLR      < <(find "$ROOT/libraries/stdlib/clr" -name '*.kt' ! -path "$ROOT/libraries/stdlib/clr/common/*")
+	mapfile -t STDLIB_SRC      < <(find "$ROOT/src/stdlib/src" -name '*.kt')
+	mapfile -t STDLIB_UNSIGNED < <(find "$ROOT/src/stdlib/unsigned/src" -name '*.kt')
+	mapfile -t STDLIB_CLR      < <(find "$ROOT/src/stdlib/clr" -name '*.kt' ! -path "$ROOT/src/stdlib/clr/common/*")
 	local all=("${STDLIB_COMMON[@]}" "${STDLIB_SRC[@]}" "${STDLIB_UNSIGNED[@]}")
 	STDLIB_COMMON_CSV="$(IFS=,; echo "${all[*]}")"
 }

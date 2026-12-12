@@ -7,8 +7,8 @@
     "path": "libraries/tools/kotlin-stdlib-gen/src/generators/unicode/GenerateUnicodeData.kt",
     "gitBlob": "c96d99eda06570cad45386d66e7717d2616195f6"
   },
-  "sourceDirectory": "libraries/stdlib/native-wasm/src/generated",
-  "targetDirectory": "libraries/stdlib/clr/kotlin/text",
+  "sourceDirectory": "src/stdlib/native-wasm/src/generated",
+  "targetDirectory": "src/stdlib/clr/kotlin/text",
   "files": [
     {"name": "_CharCategories.kt", "gitBlob": "1b41fd33f904099887903552587e4af0dc09a5e0", "bytes": 23401},
     {"name": "_DigitChars.kt", "gitBlob": "40df9517db31b414d72b74abcf91a8bb691c36a6", "bytes": 1852},

@@ -31,7 +31,7 @@ FEED       := build/nuget-feed
 
 # ---- source sets (prerequisites for incrementality) ----------------------------------------------
 KOTC_SRC   := $(shell find src/compiler/koltc/src -type f 2>/dev/null) src/compiler/koltc/build.gradle.kts settings.gradle.kts
-STDLIB_SRC := $(shell find libraries/stdlib -name '*.kt' 2>/dev/null)
+STDLIB_SRC := $(shell find src/stdlib -name '*.kt' 2>/dev/null)
 # bir-common/TypeNode.cs is <Compile Link/>-shared into bir2cir/ilemit/dll2klib, so it is a source
 # prerequisite of every C# tool — include it for incrementality.
 tool_src    = $(shell find src/compiler/$(1) src/compiler/ir/bir-common -name '*.cs' -o -name '*.csproj' 2>/dev/null | grep -vE '/(obj|bin)/')

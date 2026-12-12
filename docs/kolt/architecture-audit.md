@@ -28,7 +28,7 @@ MSBuild (Kolt.Sdk / eng/KotlinClr.targets) drives koltc/bir2cir/ilemit and dll2k
 | `ilemit` | `src/compiler/ilemit` (`Emitter.Resolve.cs`, `Emitter.Assembly.cs`) | CIR → CIL one-to-one via `System.Reflection.Emit` (`PersistedAssemblyBuilder`); exact compile-reference resolution, no runtime fallback | Overload selection, Kotlin semantics, stdlib ABI inference |
 | `dll2klib` | `src/compiler/dll2klib/Program.cs`, shared readers in `src/compiler/ir/ref-common` | One CLR assembly → metadata-only KLIB (signatures, generic constraints, Kotlin carrier metadata survive; bodies are not the contract) | Physical lowering of bodies |
 | Shared models | `src/compiler/ir/bir-common` (BIR/CIR types, carrier codecs, `CompilerCarrierCatalog.cs`), `src/compiler/ir/cir-common` | Serialized vocabularies + `Kolt.Runtime.CompilerServices` carrier *names* | Stage policy |
-| Stdlib | three artifacts from `libraries/stdlib/{common,clr,frontend,src,unsigned}` via `scripts/build-stdlib-{klib,ref,rt}.sh` + `scripts/lib.sh` `need_*` | Frontend KLIB (kotc `-classpath`), `Kolt.Private.Stdlib.dll` (compile-time `@Clr*` binding metadata for bir2cir), `Kolt.Stdlib.dll` (shipping bodies) | — |
+| Stdlib | three artifacts from `src/stdlib/{common,clr,frontend,src,unsigned}` via `scripts/build-stdlib-{klib,ref,rt}.sh` + `scripts/lib.sh` `need_*` | Frontend KLIB (kotc `-classpath`), `Kolt.Private.Stdlib.dll` (compile-time `@Clr*` binding metadata for bir2cir), `Kolt.Stdlib.dll` (shipping bodies) | — |
 | MSBuild/packaging | `packaging/Kolt.Sdk`, `packaging/Kolt.Toolchain/build/Kolt.Toolchain.targets`, `src/compiler/msbuild` (`Kolt.Build.dll` tasks) | Reference-set resolution, `dll2klib` response files, koltc argfiles, bir2cir/ilemit invocation, reference-assembly production | Language semantics |
 
 Model generation: BIR/CIR types are generated from `docs/bir-cir.schema.json`
@@ -184,7 +184,7 @@ What exists today that an ownership design can build on:
   cross a boxing edge or get captured.
 - **`Span<T>`/`StackBuffer<T>` precedent.** Scoped, non-escaping stack
   memory already exists as compiler vocabulary: declarations in
-  `libraries/stdlib/clr/kotlin/clr/CompilerIntrinsics.kt:48-63`, BIR typing
+  `src/stdlib/clr/kotlin/clr/CompilerIntrinsics.kt:48-63`, BIR typing
   in `src/compiler/bir2cir/IR/BirNodeType.cs:63-64`, well-known roles in
   `ClrMemberResolution.WellKnown.cs:44`. The non-escape rule is currently a
   *documented UB boundary* (AGENTS.md "User-Program Undefined Behavior"),
