@@ -4,9 +4,9 @@ Status: preliminary planning. The issue tracker is the source of truth for curre
 
 | Milestone | Direction | Issues | Intended outcome |
 |---|---|---|---|
-| [0.1.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/1) | Project Foundation | #1–#5 | Project identity, documented goals, reproducible baseline build/CI, audit, benchmark methodology and baseline |
-| [0.2.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/2) | Type System and Memory Model | #6–#8 | Defined value/reference semantics, candidate CLR layout and minimal lowering prototype |
-| [0.3.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/3) | Ownership and Move Semantics | #9–#11 | Ownership contracts, transfer checks and separate compilation |
+| [0.1.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/1) | Project Foundation (released) | #1–#5, #38, #43 | Project identity, documented goals, reproducible baseline build/CI, audit, benchmarks and repository layout |
+| [0.2.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/2) | Performance & .NET Frontend Foundation | #46, #48, #49, #51, #58–#62 | Hard C# execution/allocation parity gate; experiments; owned C# frontend with explicit Java-free SDK path for a bounded subset |
+| [0.3.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/3) | Type System, Linear Types & Ownership | #6–#11 | Value/reference semantics, CLR representations and lowering, ownership and move checks, separate compilation on the C# frontend |
 | [0.4.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/4) | Borrow Checker and Lifetime Analysis | #12–#14 | Checked aliasing, lifetime and escape contracts, including external call boundaries |
 | [0.5.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/5) | Static Resource Verification | #15–#17 | Resource obligations, error-path verification and representative adapters |
 | [0.6.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/6) | Allocation Control and Effect System | #18–#20 | Precise allocation contracts, transitive checks and agent diagnostics |
@@ -17,6 +17,10 @@ Status: preliminary planning. The issue tracker is the source of truth for curre
 | [0.11.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/11) | GC-free Runtime Research | #33–#35 | Runtime dependency audit and feasibility assessment or constrained GC-free prototype |
 
 ## Development order
+
+[ADR 0002](adr/0002-dotnet-frontend.md) establishes the C#/.NET frontend as the target. The former 0.2.1 plan is consolidated into 0.2.0 (#58–#62); #6–#8 move to 0.3.0 with #9–#11. The two frontend spikes are evidence, not production safety implementations. Do not build production ownership twice. See the [frontend foundation contract](frontend-foundation.md) for the first executable subset, metadata/import strategy, migration and exit criteria. Full JVM-free stdlib bootstrap and default cutover are subsequent staged work, not a claim of 0.2.0.
+
+#46 remains a hard 0.2.0 release blocker: every original workload must independently meet C# median elapsed-time and managed-allocation parity (ratios no greater than 1.00), with equivalent outputs and controlled measurements. The frontend transition cannot relax this gate. Preserve the optimized backend and demonstrate no avoidable regression on the new shared subset.
 
 Begin by documenting decisions, reproducing the DotKt baseline, and auditing the existing compiler and runtime assumptions. The architecture audit precedes the ownership design. Specify the relevant type and lifetime semantics before implementing verification or lowering. Prototypes may be required earlier to validate feasibility; they must not be mistaken for complete language support.
 

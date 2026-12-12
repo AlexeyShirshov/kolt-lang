@@ -8,6 +8,7 @@ The following documents define Kolt's project goals and proposed design, not fea
 - [Design principles](kolt/design-principles.md)
 - [Roadmap](kolt/roadmap.md)
 - [Architecture decision records](kolt/adr/README.md)
+- [Target .NET frontend foundation and migration](kolt/frontend-foundation.md) (accepted design; the inherited JVM path remains current until implementation)
 
 The remaining sections describe the inherited Kolt implementation and its current contracts. See the [original Kolt README](../README.kolt.md) for upstream context.
 

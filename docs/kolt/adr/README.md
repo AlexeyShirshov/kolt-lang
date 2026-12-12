@@ -6,7 +6,8 @@ ADRs record consequential decisions for Kolt. An accepted decision is a project 
 
 | ADR | Status | Decision |
 |---|---|---|
-| [0001](0001-dotkt-and-dotnet.md) | Accepted (project foundation) | Build on DotKt and target .NET |
+| [0001](0001-dotkt-and-dotnet.md) | Accepted (foundation; frontend amended by 0002) | Build on DotKt and target .NET |
+| [0002](0002-dotnet-frontend.md) | Accepted (implementation pending) | Own the C#/.NET frontend; retain the DotKt backend |
 
 ## Open decision areas
 

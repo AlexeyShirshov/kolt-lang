@@ -1,5 +1,7 @@
 # Project Principles
 
+[ADR 0002](docs/kolt/adr/0002-dotnet-frontend.md) and the [frontend foundation contract](docs/kolt/frontend-foundation.md) establish the target C#/.NET frontend. The Kotlin-specific rules below continue to govern the inherited JVM path and shared backend while it is supported. For the new path, the frontend owns Kolt source semantics, rejects unsupported features explicitly, selects declarations against exact target metadata, and emits BIR; preserve the same CLR lowering/emission boundaries. Do not introduce a second production ownership implementation in FIR or require arbitrary Kotlin compatibility for newly specified Kolt semantics. Do not change existing behavior or upstream alignment outside the authorized migration scope. #46's execution/allocation parity gate remains mandatory.
+
 The compiler pipeline must preserve strict ownership of meaning. Each layer must
 operate only on the facts assigned to it and must not infer semantics owned by
 another layer.
