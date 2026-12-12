@@ -1,8 +1,11 @@
 """Offline release automation tests. No network or real credentials."""
 import base64
 from copy import deepcopy
+import json
+import os
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -34,6 +37,11 @@ class FakeApi:
         for issue in self.issues:
             issue["milestone"] = {"number": 1, "title": "0.1.0"}
         self.comparison = {"status": "ahead", "merge_base_commit": {"sha": COMMIT}}
+        self.files = [{
+            "filename": "src/compiler/koltc/Main.kt", "status": "modified",
+            "additions": 3, "deletions": 1, "patch": "@@ x @@\n+change",
+        }]
+        self.commits = [{"sha": COMMIT, "commit": {"message": "Release work"}}]
         self.package_version = "0.1.0"
         self.ref = None
         self.annotation = None
@@ -70,6 +78,8 @@ class FakeApi:
         return deepcopy({
             "milestones?state=all": self.milestones,
             "issues?state=all&milestone=1": self.issues,
+            "pulls/40/files": self.files,
+            "pulls/40/commits": self.commits,
         }[path])
 
     def patch(self, path, body):
@@ -239,6 +249,72 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(release.ReleaseError, "Timed out"):
             release.wait_verify(self.api, COMMIT, timeout_seconds=120, interval_seconds=60,
                                  _sleep=lambda s: None)
+
+    def test_summary_validation(self):
+        ok = release.validate_summary('```json\n{"summary": ["Added x"], "limitations": []}\n```')
+        self.assertEqual(ok["summary"], ["Added x"])
+        for bad in ('{"summary": [], "limitations": []}',
+                    '{"summary": ["x"], "limitations": [], "extra": 1}',
+                    '{"summary": ["see https://example.com"], "limitations": []}',
+                    '{"summary": ["has [brackets]"], "limitations": []}',
+                    '{"summary": ["x"], "limitations": ["y" * 501]}',
+                    'not json'):
+            with self.assertRaises(release.NotesValidationError):
+                release.validate_summary(bad)
+
+    def test_summary_transfer_roundtrip_and_invalid_fallback(self):
+        summary = {"summary": ["Added x"], "limitations": ["None known"]}
+        self.assertEqual(release.decode_summary(release.encode_summary(summary)), summary)
+        self.assertEqual(release.encode_summary(None), "")
+        self.assertIsNone(release.decode_summary("not!base64!"))
+        self.assertIsNone(release.decode_summary(base64.b64encode(b'{"summary": []}').decode()))
+
+    def test_generate_uses_model_when_configured(self):
+        summary = {"summary": ["Added the release pipeline"], "limitations": ["None known"]}
+        with patch.dict(os.environ, {"OPENROUTER_API_KEY": "fake-key"}, clear=True), \
+                patch.object(release, "request_summary", return_value=summary) as request:
+            notes = release.generate_notes(self.api, 40, COMMIT)
+        self.assertEqual(notes, summary)
+        request.assert_called_once()
+        self.assertEqual(request.call_args.args[0], "OpenRouter")
+
+    def test_generate_skips_existing_tag(self):
+        release.prepare(self.api, 40, COMMIT)
+        with patch.dict(os.environ, {"OPENROUTER_API_KEY": "fake-key"}, clear=True), \
+                patch.object(release, "request_summary") as request:
+            self.assertIsNone(release.generate_notes(self.api, 40, COMMIT))
+        request.assert_not_called()
+
+    def test_model_unconfigured_and_rejection_fall_back(self):
+        pr, _, _, _, milestone = release.resolve_release(self.api, 40)
+        issues = [i for i in self.api.issues if "pull_request" not in i]
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertIsNone(release.model_summary(self.api, pr, milestone, issues))
+        with patch.dict(os.environ, {"OPENROUTER_API_KEY": "fake-key"}, clear=True), \
+                patch.object(release, "request_summary",
+                             side_effect=release.NotesValidationError("rejected")):
+            self.assertIsNone(release.model_summary(self.api, pr, milestone, issues))
+
+    def test_summary_in_notes_and_metadata_unchanged(self):
+        summary = {"summary": ["Added the release pipeline"], "limitations": ["None known"]}
+        release.prepare(self.api, 40, COMMIT, summary)
+        message = self.api.annotation["message"]
+        self.assertIn("## Changes (AI-generated summary)", message)
+        self.assertIn("Added the release pipeline", message)
+        metadata, _ = release.decode_metadata(message)
+        self.assertEqual(metadata["issues"], [3, 5])
+
+    def test_opencode_free_model_gate_and_output_parsing(self):
+        with self.assertRaisesRegex(release.NotesValidationError, "free model"):
+            release.request_opencode_summary("key", "opencode/some-paid-model", "prompt", {})
+        output = "\n".join([
+            json.dumps({"type": "step_start"}),
+            json.dumps({"type": "text", "part": {"text": '{"summary": ["Added x"], '}}),
+            json.dumps({"type": "text", "part": {"text": '"limitations": []}'}}),
+        ])
+        self.assertEqual(release.parse_opencode_output(output)["summary"], ["Added x"])
+        with self.assertRaises(release.NotesValidationError):
+            release.parse_opencode_output('{"type": "tool_use"}')
 
     def test_decode_metadata_validation(self):
         data, _ = release.decode_metadata("notes\n" + release.encode_metadata(
