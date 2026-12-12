@@ -23,7 +23,7 @@ MSBuild (Kolt.Sdk / eng/KotlinClr.targets) drives koltc/bir2cir/ilemit and dll2k
 
 | Stage | Path | Owns | Must not own |
 |---|---|---|---|
-| `koltc` | `toolchain/koltc/src/main/kotlin/koltc/{Main,pipeline,frontend,backend,bir}` | Kotlin PSI/FIR/IR → BIR in Kotlin vocabulary; frontend facts (identities, annotations carry-through, source spans) | CLR member/type/call-shape decisions |
+| `koltc` | `src/compiler/koltc/src/main/kotlin/koltc/{Main,pipeline,frontend,backend,bir}` | Kotlin PSI/FIR/IR → BIR in Kotlin vocabulary; frontend facts (identities, annotations carry-through, source spans) | CLR member/type/call-shape decisions |
 | `bir2cir` | `src/compiler/bir2cir/{Binding,Lowering,Metadata,IR,Pipeline}`, `Program.cs` | Kotlin→CLR physical representation: type substitution, exact member binding, closures/coroutines/collections lowering, CIR production; modes `app|metadata|runtime` (`--build-stdlib=metadata|runtime`) | Frontend symbol resolution |
 | `ilemit` | `src/compiler/ilemit` (`Emitter.Resolve.cs`, `Emitter.Assembly.cs`) | CIR → CIL one-to-one via `System.Reflection.Emit` (`PersistedAssemblyBuilder`); exact compile-reference resolution, no runtime fallback | Overload selection, Kotlin semantics, stdlib ABI inference |
 | `dll2klib` | `src/compiler/dll2klib/Program.cs`, shared readers in `src/compiler/ir/ref-common` | One CLR assembly → metadata-only KLIB (signatures, generic constraints, Kotlin carrier metadata survive; bodies are not the contract) | Physical lowering of bodies |
@@ -32,7 +32,7 @@ MSBuild (Kolt.Sdk / eng/KotlinClr.targets) drives koltc/bir2cir/ilemit and dll2k
 | MSBuild/packaging | `packaging/Kolt.Sdk`, `packaging/Kolt.Toolchain/build/Kolt.Toolchain.targets`, `src/compiler/msbuild` (`Kolt.Build.dll` tasks) | Reference-set resolution, `dll2klib` response files, koltc argfiles, bir2cir/ilemit invocation, reference-assembly production | Language semantics |
 
 Model generation: BIR/CIR types are generated from `docs/bir-cir.schema.json`
-by `scripts/generate-ir-model.py` (outputs in `toolchain/koltc/.../bir` and
+by `scripts/generate-ir-model.py` (outputs in `src/compiler/koltc/.../bir` and
 `src/compiler/ir/bir-common`); source-metadata models from
 `docs/kotlin-typealias.schema.json`. Any new cross-stage fact (e.g. an
 allocation/effect annotation) must enter through the schema, not as a side
@@ -44,7 +44,7 @@ channel — the schema/sanity gates enforce this.
 
 `koltc` runs the stock Kotlin pipeline (configuration → FIR →
 `Fir2IrActualizedResult` → owned `ClrBackendPhase` emitting BIR,
-`toolchain/koltc/src/main/kotlin/koltc/pipeline/ClrCliPipeline.kt`,
+`src/compiler/koltc/src/main/kotlin/koltc/pipeline/ClrCliPipeline.kt`,
 `.../backend/ClrBackendPhase.kt`). Kolt already registers custom FIR
 extensions: `ClrAttributeArguments` is a `FirAdditionalCheckersExtension`
 (`pipeline/ClrAttributeArguments.kt:29-33`, registered in
@@ -67,7 +67,7 @@ Consequences for ownership work:
   are guarded/wrapped for plugin interop — an owned IR checker should follow
   the `PluginCallableSources` pattern, not user-plugin registration.
 - **No lifetime/escape/borrow analysis exists today** in the frontend
-  (text search over `toolchain/koltc/src`: no `lifetime|escape|borrow|
+  (text search over `src/compiler/koltc/src`: no `lifetime|escape|borrow|
   ownership` analyses; `BirEmitterInline.kt:545` and
   `BirEmitterCalls.kt:1247` explicitly note cases where no escape analysis is
   performed). Nothing to reuse; the CFG must be built (FIR bodies already
@@ -298,7 +298,7 @@ Assessment:
 ## 7. Upstream-dependency risks
 
 - The frontend pins `kotlin-compiler-embeddable:2.4.21`
-  (`toolchain/koltc/build.gradle.kts:13`) and uses opt-in/experimental
+  (`src/compiler/koltc/build.gradle.kts:13`) and uses opt-in/experimental
   compiler APIs throughout (`ExperimentalCompilerApi`,
   `PipelineArtifact.CliPipelineInternals`, FIR extension internals). Every
   Kotlin upgrade is a deliberate migration with a playbook

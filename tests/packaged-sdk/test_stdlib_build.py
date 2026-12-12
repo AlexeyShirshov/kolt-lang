@@ -100,7 +100,7 @@ class StdlibBuildTests(unittest.TestCase):
         for name in ("common/src", "clr/common", "src", "unsigned/src"):
             (self.root / "libraries/stdlib" / name).mkdir(parents=True, exist_ok=True)
         self.write("libraries/stdlib/src/Empty.kt", "// fixture source\n")
-        self.write("toolchain/koltc/build/install/koltc/bin/koltc", COMPILER, executable=True)
+        self.write("src/compiler/koltc/build/install/koltc/bin/koltc", COMPILER, executable=True)
         self.write("bin/dotnet", COMPILER, executable=True)
         self.write("gradlew", "#!/usr/bin/env bash\nexit 0\n", executable=True)
         for tool in ("bir2cir", "ilemit", "dll2klib"):
@@ -282,7 +282,7 @@ class StdlibBuildTests(unittest.TestCase):
 
     def prepare_make(self):
         self.copy("Makefile")
-        self.write("toolchain/koltc/build.gradle.kts", "// fixture build\n")
+        self.write("src/compiler/koltc/build.gradle.kts", "// fixture build\n")
         self.write("settings.gradle.kts", "// fixture settings\n")
         for tool in ("ilemit", "bir2cir", "dll2klib", "msbuild"):
             self.write(f"toolchain/{tool}/Fixture.cs", "// unchanged compiler source\n")

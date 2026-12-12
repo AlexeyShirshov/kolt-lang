@@ -20,7 +20,7 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 # ---- artifacts -----------------------------------------------------------------------------------
-KOTC       := toolchain/koltc/build/install/koltc/bin/koltc
+KOTC       := src/compiler/koltc/build/install/koltc/bin/koltc
 TOOLS      := ilemit bir2cir dll2klib
 TOOL_DLLS  := $(foreach t,$(TOOLS),build/$(t)-bin/$(t).dll)
 TOOL_DLLS  += build/msbuild-bin/Kolt.Build.dll
@@ -30,7 +30,7 @@ STDLIB_RT  := build/clr-stdlib-rt/dll/Kolt.Stdlib.dll
 FEED       := build/nuget-feed
 
 # ---- source sets (prerequisites for incrementality) ----------------------------------------------
-KOTC_SRC   := $(shell find toolchain/koltc/src -type f 2>/dev/null) toolchain/koltc/build.gradle.kts settings.gradle.kts
+KOTC_SRC   := $(shell find src/compiler/koltc/src -type f 2>/dev/null) src/compiler/koltc/build.gradle.kts settings.gradle.kts
 STDLIB_SRC := $(shell find libraries/stdlib -name '*.kt' 2>/dev/null)
 # bir-common/TypeNode.cs is <Compile Link/>-shared into bir2cir/ilemit/dll2klib, so it is a source
 # prerequisite of every C# tool — include it for incrementality.
@@ -246,7 +246,7 @@ dll2klib-index-benchmark: ## repeatable synthetic benchmark for dll2klib assembl
 clean: clean-tools clean-stdlib clean-pack ## everything below
 
 clean-tools: ## the built tools (koltc install + build/<tool>-bin)
-	rm -rf $(foreach t,$(TOOLS),build/$(t)-bin) toolchain/koltc/build/install
+	rm -rf $(foreach t,$(TOOLS),build/$(t)-bin) src/compiler/koltc/build/install
 
 clean-stdlib: ## the built stdlib artifacts (klib + ref + rt)
 	rm -rf build/clr-stdlib build/clr-stdlib-rt build/clr-stdlib-frontend-klib

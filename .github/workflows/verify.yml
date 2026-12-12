@@ -97,7 +97,7 @@ jobs:
         run: >-
           tar -czf build/ci-prerequisites.tar.gz
           .gradle
-          toolchain/koltc/build
+          src/compiler/koltc/build
           build/ilemit-bin
           build/bir2cir-bin
           build/dll2klib-bin

@@ -120,7 +120,7 @@ if "$prepare_only"; then exit 0; fi
 
 info "assemble Kolt.Toolchain/tools"
 TC="$ROOT/packaging/Kolt.Toolchain/tools"; rm -rf "$TC"; mkdir -p "$TC"
-cp -r "$ROOT/toolchain/koltc/build/install/koltc" "$TC/koltc"
+cp -r "$ROOT/src/compiler/koltc/build/install/koltc" "$TC/koltc"
 cp "$FE_KLIB" "$TC/kolt-stdlib-clr-frontend.klib"
 cp -r "$ROOT/build/ilemit-bin"    "$TC/ilemit"
 cp -r "$ROOT/build/bir2cir-bin"   "$TC/bir2cir"

@@ -147,7 +147,7 @@ def type_parameter_models(definitions):
     return {
         ROOT / "src/compiler/ir/bir-common/TypeParameterDeclaration.Model.Generated.cs": "\n".join(cs),
         ROOT / "src/compiler/ir/bir-common/TypeParameterDeclaration.Dom.Generated.cs": "\n".join(dom),
-        ROOT / "toolchain/koltc/src/main/kotlin/koltc/bir/TypeParameterDeclaration.kt": "\n".join(kt),
+        ROOT / "src/compiler/koltc/src/main/kotlin/koltc/bir/TypeParameterDeclaration.kt": "\n".join(kt),
     }
 
 
@@ -776,8 +776,8 @@ def outputs(schema):
         ROOT / "src/compiler/ir/cir-common/Attribute.Model.Generated.cs": metadata_models(definitions),
         ROOT / "src/compiler/ir/bir-common/TypeNode.Model.Generated.cs": "\n".join(csharp),
         ROOT / "src/compiler/ir/bir-common/TypeNode.Json.Generated.cs": csharp_json(variants, values, definitions),
-        ROOT / "toolchain/koltc/src/main/kotlin/koltc/bir/TypeNode.kt": "\n".join(kotlin),
-        ROOT / "toolchain/koltc/src/main/kotlin/koltc/bir/TypeNodeJson.kt": kotlin_json(variants, values, definitions),
+        ROOT / "src/compiler/koltc/src/main/kotlin/koltc/bir/TypeNode.kt": "\n".join(kotlin),
+        ROOT / "src/compiler/koltc/src/main/kotlin/koltc/bir/TypeNodeJson.kt": kotlin_json(variants, values, definitions),
     }
 
 

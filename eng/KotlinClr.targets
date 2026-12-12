@@ -8,8 +8,8 @@
     <KotlinClrRoot Condition="'$(KotlinClrRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</KotlinClrRoot>
 
     <!-- Tool locations: the in-repo source builds (the shared pipeline reads these $(Kolt*) vars). -->
-    <KoltCompiler Condition="'$(KoltCompiler)' == ''">$(KotlinClrRoot)/toolchain/koltc/build/install/koltc/bin/koltc</KoltCompiler>
-    <KoltCompilerFingerprint Condition="'$(KoltCompilerFingerprint)' == ''">$(KotlinClrRoot)/toolchain/koltc/build/install/koltc/lib/koltc.jar</KoltCompilerFingerprint>
+    <KoltCompiler Condition="'$(KoltCompiler)' == ''">$(KotlinClrRoot)/src/compiler/koltc/build/install/koltc/bin/koltc</KoltCompiler>
+    <KoltCompilerFingerprint Condition="'$(KoltCompilerFingerprint)' == ''">$(KotlinClrRoot)/src/compiler/koltc/build/install/koltc/lib/koltc.jar</KoltCompilerFingerprint>
     <!-- koltc -classpath: the CLR FRONTEND KLIB built FROM our CLR stdlib sources for the common frontend. -->
     <KoltStdlib Condition="'$(KoltStdlib)' == ''">$(KotlinClrRoot)/build/clr-stdlib-frontend-klib/kolt-stdlib-clr-frontend.klib</KoltStdlib>
     <KoltDll2Klib Condition="'$(KoltDll2Klib)' == ''">$(KotlinClrRoot)/build/dll2klib-bin/dll2klib.dll</KoltDll2Klib>

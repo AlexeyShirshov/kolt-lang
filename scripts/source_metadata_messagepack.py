@@ -194,5 +194,5 @@ def outputs(root, named, definitions, variants, parameters, cs_type, cs_name, kt
     kt.extend(["}", ""])
     return {
         root / "src/compiler/ir/bir-common/SourceMetadata.MessagePack.Generated.cs": "\n".join(cs),
-        root / "toolchain/koltc/src/main/kotlin/koltc/bir/SourceMetadataMessagePack.kt": "\n".join(kt),
+        root / "src/compiler/koltc/src/main/kotlin/koltc/bir/SourceMetadataMessagePack.kt": "\n".join(kt),
     }

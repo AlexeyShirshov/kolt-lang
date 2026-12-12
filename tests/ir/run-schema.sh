@@ -83,9 +83,9 @@ fi
 probe_refs="$(source scripts/lib.sh; need_dotnet_reference_sets; refset_join "$FRAMEWORK_COMPILE_REFS" "$STDLIB_REF_DLL" "$STDLIB_RT_DLL")" || exit 1
 if ! dotnet run --project tests/ir/type-codec/Probe.csproj --no-launch-profile \
     -p:KoltBir2CirPath="$ROOT/$BIR2CIR_DLL" -p:KoltDll2KlibDirectory="$ROOT/$DLL2KLIB_DIR" -- \
-    "$ROOT/toolchain/koltc/build/test-results/test/TEST-koltc.bir.TypeNodeTest.xml" \
-    "$ROOT/toolchain/koltc/build/test-results/test/TEST-koltc.bir.SourceMetadataTest.xml" \
-    "$ROOT/toolchain/koltc/build/test-results/test/TEST-koltc.bir.TypeParameterDeclarationTest.xml" "$probe_refs" \
+    "$ROOT/src/compiler/koltc/build/test-results/test/TEST-koltc.bir.TypeNodeTest.xml" \
+    "$ROOT/src/compiler/koltc/build/test-results/test/TEST-koltc.bir.SourceMetadataTest.xml" \
+    "$ROOT/src/compiler/koltc/build/test-results/test/TEST-koltc.bir.TypeParameterDeclarationTest.xml" "$probe_refs" \
     "${cir_codec_args[@]}"; then
   echo "SCHEMA GATE: RED (cross-language type/source metadata codecs)"; exit 1
 fi
@@ -99,7 +99,7 @@ if [ $# -eq 0 ]; then
 fi
 if ! dotnet run --project tests/ir/bir-graph/Probe.csproj --no-launch-profile \
     -p:KoltBir2CirPath="$ROOT/$BIR2CIR_DLL" -- \
-    "$ROOT/toolchain/koltc/build/test-results/test/TEST-koltc.bir.TypeNodeTest.xml" "${bir_graph_args[@]}"; then
+    "$ROOT/src/compiler/koltc/build/test-results/test/TEST-koltc.bir.TypeNodeTest.xml" "${bir_graph_args[@]}"; then
   echo "SCHEMA GATE: RED (owning BIR graph)"; exit 1
 fi
 

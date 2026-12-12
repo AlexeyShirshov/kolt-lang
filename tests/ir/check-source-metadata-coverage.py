@@ -10,7 +10,7 @@ sys.path.insert(0, str(root / "scripts"))
 from typealias_schema import validate_aliases
 
 schema = json.loads((root / "docs/kotlin-typealias.schema.json").read_text())
-report = ElementTree.parse(root / "toolchain/koltc/build/test-results/test/TEST-koltc.bir.SourceMetadataTest.xml").getroot()
+report = ElementTree.parse(root / "src/compiler/koltc/build/test-results/test/TEST-koltc.bir.SourceMetadataTest.xml").getroot()
 if int(report.attrib["tests"]) == 0 or any(int(report.attrib[key]) for key in ("skipped", "failures", "errors")):
     raise SystemExit("Kotlin source metadata tests did not complete successfully")
 samples = [json.loads(line.removeprefix("IR_SOURCE_METADATA_SAMPLE "))
