@@ -93,23 +93,20 @@ linker, generated-binary, or runtime result for the undefined forms.
   implementation. Keep dependent work ordered; after the base advances, inspect
   relevant changes and integrate them when needed, then validate the new head.
 - Open a draft pull request once the focused tests for the changed behavior are
-  green. State every outstanding review and validation step in its description.
+  green. State every outstanding validation step in its description.
   Keep the description concise: scope, approach, validation, and pending steps,
   not a growing status diary.
-- Run the independent Claude review read-only with network access outside the
-  sandbox. Do not impose a short API timeout or force a model override; allow
-  20--30 minutes for a long review, and follow the review budget below.
-- Mark the draft pull request ready for review only after the independent
-  reviews and the complete CI full gate for its final head have succeeded.
+- Mark the draft pull request ready only after the complete CI full gate for
+  its final head has succeeded.
   Local focused checks remain required; routinely duplicating the full gate
   with local `make verify` is not required. Keep that command available for
   diagnosis, without treating it as permission to bypass required CI.
   Verify the run's head SHA and every full-gate lane, not just a green subset
   or aggregate hiding skipped jobs; follow the runbook for the lane checklist.
 - Investigate CI failures before merge. Do not request, re-request, or wait for
-  GitHub Copilot review; it is not a merge condition. Required independent
-  reviews and repository checks remain in force.
-- Report unavailable required checks and reviewers explicitly. A temporary
+  GitHub Copilot review; it is not a merge condition. Repository-required
+  checks remain in force.
+- Report unavailable required checks explicitly. A temporary
   exception requires a current, scoped user decision and never bypasses
   repository protections.
 - Validate findings before accepting them. For a finding not adopted, explain
@@ -127,78 +124,18 @@ linker, generated-binary, or runtime result for the undefined forms.
   locally on a `main` checkout is allowed; pushing it is not — agent work
   reaches the remote only on task/release branches.
 
-# Implementation Review
-
-During implementation, use the narrowest focused checks that exercise the
-changed behavior. Once those checks pass and the diff is stable enough to
-review, run the independent local reviews in separate processes when their
-CLIs are available. Reviews are a fixed budget, not a loop:
-
-- Claude reviews once per pull request iteration: one review of the stable
-  diff before handoff. Fixes made in response to findings get focused
-  validation and the final gate, not another review round; only substantial
-  new work pushed to the same pull request afterwards constitutes a new
-  iteration carrying one further Claude review.
-- Codex reviews once per semantic milestone of the issue — a design boundary
-  such as "the new contract is established", "consumers are switched to the
-  new path", "the old path is deleted" — never per diff revision, and never
-  for mechanical follow-ups such as comment fixes or one-line corrections.
-- The review requirement rides with the gate: a change is reviewed exactly
-  when it needs the canonical full gate. A change in the gate-exempt class —
-  documentation or comment-only edits to files not executed or consumed by
-  the build or gates — is review-exempt as well, and a pull request claiming
-  that exemption names it in its description.
-
-This budget is deliberate: unbounded
-re-review rounds inflated lead time, and out-of-scope findings folded in
-blindly drifted pull requests away from their issue. Do not consider the
-change ready for handoff or ready-for-review until the budgeted reviews have
-completed, their findings have been validated, and every required final gate
-is green on the final diff. A draft pull request may be opened earlier when
-its outstanding review and validation status is stated explicitly in the pull
-request description.
-
-- Run the reviewers read-only; they must not edit the worktree. Explicitly name
-  the artifact each reviewer must inspect: the full staged and unstaged diff
-  plus every in-scope untracked file for a dirty worktree (stage intended new
-  files first or name them explicitly), or the relevant commit range for
-  committed work.
-- Give the reviewers the task scope and these project principles, but do not
-  pass the implementing agent's conversation context or reasoning. Include all
-  known limitations, unresolved questions, and suspected weak points rather
-  than only a favorable summary. Run every review from a fresh process with no
-  inherited implementation conversation.
-- Ask for concrete, evidence-backed findings about correctness, layer ownership,
-  generality, binary validity, and missing test coverage, and instruct the
-  reviewers to reject weak or speculative hypotheses explicitly.
-- Independently validate every finding before changing the implementation; do
-  not apply reviewer suggestions blindly. A validated finding outside the pull
-  request's declared scope is reported for the issue tracker, not folded into
-  the pull request.
-- After addressing material findings, rerun the focused checks — the review
-  budget for this iteration is spent, so do not open another review round.
-  Push the stable diff and use the complete CI full gate on that final head.
-- If the full gate fails, reproduce and iterate with the failing stage or
-  focused check locally before pushing the fix; the updated head needs a
-  successful full CI gate, not a new review round. Review-only discussion does
-  not invalidate a green result. Documentation/comment-only edits to files not
-  executed or consumed by the build or gates retain their gate exemption;
-  repository-required checks and up-to-date rules still apply.
-- If a budgeted review cannot be run, report that explicitly rather than
-  silently skipping it.
-
 # Execution State and Cleanup
 
 - Keep one compact current checkpoint with scope, worktree, branch, base/head
-  commits, issue/PR, validation results, review budget already spent, live process
+  commits, issue/PR, validation results, live process
   handles, and the next action. On resume, reconcile it with actual Git, GitHub,
-  and process state; do not restart completed reviews or old work from history.
-- Launch long-running gates and reviews with resumable process handles and
+  and process state; do not restart completed work from history.
+- Launch long-running gates with resumable process handles and
   durable logs. An observation timeout or silence is not process failure or
   completion. Wait on the existing process; do not duplicate it or cut it off
   because a shell observation window expired. Report completion only with its
   exit status and final result.
-- After merge, preserve compact validation/review/CI evidence outside the
+- After merge, preserve compact validation/CI evidence outside the
   disposable worktree, then remove the task's clean worktree and used probes.
   Check for uncommitted and untracked work first. Do not force removal, archive
   whole worktrees, or remove other tasks' files. Report material cleanup and
