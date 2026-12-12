@@ -18,7 +18,7 @@
     <rect x="82" y="208" width="636" height="59" rx="9" fill="#eef8f6" stroke="#218775" stroke-width="1.5"/>
     <text x="400" y="233" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">ANTLR lexer / parser → Kolt AST</text>
     <text x="400" y="253" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Generated C#; source spans and diagnostics</text>
-    <path d="M400 267 V283" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#teal)"/>
+    <path d="M568 267 V283" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#teal)"/>
     <rect x="82" y="289" width="300" height="62" rx="9" fill="#eef8f6" stroke="#218775" stroke-width="1.5"/>
     <text x="232" y="314" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">Target metadata catalog</text>
     <text x="232" y="334" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Exact CLR references + source carriers</text>
@@ -26,15 +26,15 @@
     <text x="568" y="314" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">Binder &amp; type system</text>
     <text x="568" y="334" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Resolved symbols, types, calls and CFG</text>
     <path d="M382 320 H412" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#teal)"/>
-    <path d="M400 283 H568 V289" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M568 351 V367" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#teal)"/>
-    <rect x="82" y="373" width="636" height="78" rx="9" fill="#eef8f6" stroke="#218775" stroke-width="1.5" stroke-dasharray="6 5"/>
-    <text x="400" y="398" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">Static verification (0.3.0 onward)</text>
-    <text x="400" y="418" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Ownership, borrowing, resource obligations and effects</text>
-    <path d="M400 475 V493" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#teal)"/>
+    <path d="M520 351 V362 H305 V367" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#teal)"/>
+    <rect x="82" y="373" width="446" height="78" rx="9" fill="#eef8f6" stroke="#218775" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="305" y="398" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">Static verification (0.3.0 onward)</text>
+    <text x="305" y="418" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Ownership, borrowing, resource obligations and effects</text>
+    <path d="M305 451 V469 H400" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 5"/>
+    <path d="M568 351 V469 H400 V493" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#teal)"/>
     <rect x="130" y="499" width="540" height="61" rx="9" fill="#eef8f6" stroke="#218775" stroke-width="1.5"/>
     <text x="400" y="524" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">BIR emitter</text>
-    <text x="400" y="544" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Validated source semantics and selected declaration identities</text>
+    <text x="400" y="544" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Validated semantics and exact selected declaration identities</text>
     <path d="M400 560 V579" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#teal)"/>
     <rect x="130" y="585" width="540" height="62" rx="9" fill="#f1f5fa" stroke="#95a6b9" stroke-width="1.5"/>
     <text x="400" y="610" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">bir2cir → CIR → ilemit → CIL</text>
