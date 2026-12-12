@@ -25,8 +25,8 @@
     <Compile Include="$(KoltSharedIrDirectory)/../ref-common/RawSignatureTypeProvider.cs" Link="RawSignatureTypeProvider.cs" />
     <Compile Include="$(KoltSharedIrDirectory)/IrMessagePack.cs" Link="IrMessagePack.cs" />
     <Compile Include="$(KoltSharedIrDirectory)/LiteralText.cs" Link="LiteralText.cs" />
-    <Compile Include="$(KoltSharedIrDirectory)/../dll2klib/MetadataAttributes.cs" Link="MetadataAttributes.cs" />
-    <Compile Include="$(KoltSharedIrDirectory)/../dll2klib/NullableFrameMetadata.cs" Link="NullableFrameMetadata.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/../../dll2klib/MetadataAttributes.cs" Link="MetadataAttributes.cs" />
+    <Compile Include="$(KoltSharedIrDirectory)/../../dll2klib/NullableFrameMetadata.cs" Link="NullableFrameMetadata.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="MessagePack">
