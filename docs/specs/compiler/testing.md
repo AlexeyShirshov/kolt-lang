@@ -11,6 +11,7 @@ The compiler regression suite is organized as subject-oriented NUnit projects. T
 | `tests/coroutines/` | Suspend lowering, task/awaiter interop, continuations, and sequence builders |
 | `tests/roundtrip/` | Kolt library production and consume-as-Kotlin metadata restoration |
 | `tests/ir/` | BIR/CIR schema and sanity validation |
+| `tests/frontend-parser/` | .NET frontend parser/AST/diagnostics component (pure .NET, no SDK/Kotlin) |
 | `tests/msbuild/` | Stateful MSBuild behavior that cannot be expressed inside one test process |
 | `tests/packaged-sdk/` | Local-feed restore and packaged SDK scenarios |
 | `tests/special/` | Specialized synthetic or platform-sensitive gates |

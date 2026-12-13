@@ -39,8 +39,8 @@ tool_src    = $(shell find src/compiler/$(1) src/compiler/ir/bir-common -name '*
 # ==================================================================================================
 # Aggregate targets
 # ==================================================================================================
-.PHONY: all toolchain koltc $(TOOLS) stdlib stdlib-klib stdlib-ref stdlib-rt pack verify-prebuilt-feed verify-prebuilt-tools \
-        verify verify-core verify-tests verify-nunit verify-compile-fail verify-test-corpus verify-integration \
+.PHONY: all toolchain koltc $(TOOLS) frontend stdlib stdlib-klib stdlib-ref stdlib-rt pack verify-prebuilt-feed verify-prebuilt-tools \
+        verify verify-core verify-tests verify-frontend verify-nunit verify-compile-fail verify-test-corpus verify-integration \
         verify-schema verify-sanity verify-lowering verify-msbuild verify-gate-selection verify-packaged-sdk \
         verify-target-universe verify-csharp14-extension-abi verify-stdlib-upstream verify-stdlib-source-array \
         verify-integration-projects verify-dll2klib \
@@ -74,6 +74,11 @@ $(foreach t,$(TOOLS),$(eval $(call TOOL_RULE,$(t))))
 
 build/msbuild-bin/Kolt.Build.dll: force-dotnet-build $(call tool_src,msbuild) src/compiler/ilemit/SdkAssemblyOptions.cs src/compiler/ilemit/AssemblyVersions.cs
 	dotnet build src/compiler/msbuild -c Release -o build/msbuild-bin -v q --nologo
+
+# The .NET frontend parser/AST/diagnostics component (#59) is built and tested from its own
+# project; it is not part of the packaged toolchain yet (#62). Only .NET is required.
+frontend: ## build the .NET frontend parser/AST component
+	dotnet build src/compiler/frontend -c Release -v q --nologo
 
 # ---- stdlib (klib + ref + rt); see CLAUDE.md "Building the CLR stdlib" -----------------------------
 # Always consult the complete content fingerprints, including tool inputs absent from Make's source lists.
@@ -128,6 +133,7 @@ verify: ## run ALL gates (the canonical set + the packaged-SDK release gate)
 # inspect the fresh BIR/CIR corpus emitted by that run. `make verify` remains the complete local set.
 verify-core: ## every gate except the packaged-SDK release gate
 	+$(MAKE) verify-tests
+	+$(MAKE) verify-frontend
 	+$(MAKE) verify-schema verify-sanity
 	+$(MAKE) verify-lowering
 	+$(MAKE) verify-integration
@@ -137,6 +143,9 @@ verify-core: ## every gate except the packaged-SDK release gate
 verify-tests: ## canonical compiler behavior gate (categorized NUnit suites + ILVerify + the negative compile lane)
 	+$(MAKE) verify-nunit
 	+$(MAKE) verify-compile-fail
+
+verify-frontend: ## frontend parser/AST/diagnostics gate (.NET only, no Java)
+	bash tests/frontend-parser/run.sh
 
 # Only CI requests a feed restored from the same workflow run. Never repack silently on stale/missing input.
 VERIFY_FEED := $(if $(filter 1,$(KOLT_VERIFY_PREBUILT_FEED)),verify-prebuilt-feed,pack)

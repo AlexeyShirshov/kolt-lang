@@ -6,6 +6,7 @@
 #   make verify-compile-fail: the isolated negative-compilation diagnostic lane.
 #   make verify-lowering    : synthetic BIR -> CIR lowering contract tests.
 #   make verify-integration : MSBuild, target-universe, C# ABI, P/Invoke, DLL-to-KLIB E2E, and policy gates.
+#   make verify-frontend    : the .NET-only frontend parser/AST/diagnostics component (#59).
 #   make verify-packaged-sdk : the gate that exercises the shipped packages from an isolated feed
 #                            (exe / library / cross-module async coroutine / mpp / template scenarios). Two releases
 #                            shipped broken on packaging-only defects this gate catches — so it is a DISTINCT,
@@ -132,6 +133,9 @@ jobs:
           - name: compile-fail
             target: verify-compile-fail
             timeout: 30
+          - name: frontend
+            target: verify-frontend
+            timeout: 15
           - name: lowering
             target: verify-lowering
             timeout: 30

@@ -30,9 +30,11 @@
 #   src/compiler/bir2cir/** | ilemit/**   -> clean stdlib + compiler tests + schema/sanity + lowering +
 #                                          MSBuild + target-universe + P/Invoke + DLL-to-KLIB E2E + packaged SDK
 #                                          (the unchanged koltc launcher is reused)
+#   src/compiler/frontend/** | frontend-cli/** -> frontend parser/AST/diagnostics gate
 #   src/compiler/ir/bir-common/** | koltc/** | dll2klib/** | src/stdlib/**
 #                                       -> FULL + packaged SDK + clean stdlib (shared/upstream compiler inputs)
 #   tests/{basic,interop,coroutines,roundtrip}/** -> compiler tests
+#   tests/frontend-parser/**            -> frontend parser/AST/diagnostics gate
 #   tests/run-ilverify.sh              -> compiler tests + C# ABI + P/Invoke + DLL-to-KLIB E2E + packaged SDK
 #   anything else                      -> FULL
 #
@@ -129,6 +131,8 @@ classify() { # <path>
 			want stdlib_source_array
 			want pinvoke; want dll2klib; want packagedsdk; CLEAN=1
 			reason "$p -> bir2cir/ilemit consumers: clean stdlib + compiler tests + schema/sanity + lowering + MSBuild + target-universe + P/Invoke + DLL-to-KLIB E2E + packaged SDK" ;;
+		src/compiler/frontend|src/compiler/frontend/*|src/compiler/frontend-cli|src/compiler/frontend-cli/*)
+			want frontend_parser; reason "$p -> .NET frontend parser/AST/diagnostics gate" ;;
 		src/compiler/ir/bir-common|src/compiler/ir/bir-common/*)
 			NEED_FULL=1; CLEAN=1; want packagedsdk
 			reason "$p -> FULL + packaged SDK (bir-common is <Compile Link/>-shared into every tool)" ;;
@@ -151,6 +155,8 @@ classify() { # <path>
 			reason "$p -> NUnit cohort lifecycle and recorded IR consumers" ;;
 		tests/target-universe/*|tests/ilverify/trimmed-control-flow/*)
 			want targetuniverse; reason "$p -> host/target metadata-universe calibration" ;;
+		tests/frontend-parser/*)
+			want frontend_parser; reason "$p -> .NET frontend parser/AST/diagnostics gate" ;;
 		tests/basic/*|tests/coroutines/*|tests/interop/*|tests/roundtrip/*|tests/support/*|tests/ilverify/*)
 			want compiler_tests; reason "$p -> categorized compiler tests" ;;
 		eng/KotlinClr.targets)
@@ -163,9 +169,10 @@ classify() { # <path>
 }
 
 # ---- suite targets --------------------------------------------------------------------------------
-declare -a RUN_ORDER=(compiler_tests nunit_corpus schema sanity lowering stdlib_upstream stdlib_source_array msbuild targetuniverse csharp14 pinvoke dll2klib gate_selection packagedsdk)
+declare -a RUN_ORDER=(compiler_tests frontend_parser nunit_corpus schema sanity lowering stdlib_upstream stdlib_source_array msbuild targetuniverse csharp14 pinvoke dll2klib gate_selection packagedsdk)
 declare -A SUITE_TARGET=(
 	[compiler_tests]=verify-tests [schema]=verify-schema [sanity]=verify-sanity
+	[frontend_parser]=verify-frontend
 	[nunit_corpus]=verify-nunit
 	[msbuild]=verify-msbuild
 	[targetuniverse]=verify-target-universe [gate_selection]=verify-gate-selection
@@ -176,7 +183,7 @@ declare -A SUITE_TARGET=(
 	[packagedsdk]=verify-packaged-sdk
 )
 
-FULL_SUITES=(compiler_tests schema sanity lowering stdlib_upstream stdlib_source_array msbuild targetuniverse csharp14 pinvoke dll2klib gate_selection)
+FULL_SUITES=(compiler_tests frontend_parser schema sanity lowering stdlib_upstream stdlib_source_array msbuild targetuniverse csharp14 pinvoke dll2klib gate_selection)
 
 # ---- compute the plan -----------------------------------------------------------------------------
 mapfile -t CHANGES < <(collect_changes)

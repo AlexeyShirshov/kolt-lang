@@ -77,7 +77,7 @@ A change-aware subset is not a replacement for the full CI gate.
 
 For the [verify workflow](../../../.github/workflows/verify.yml), confirm success of
 `prerequisites`, both `verify-nunit` shards, all `verify-core` lanes
-(`test-corpus`, `compile-fail`, `lowering`, `integration`, `target-universe`,
+(`test-corpus`, `compile-fail`, `frontend`, `lowering`, `integration`, `target-universe`,
 `dll2klib-e2e`), `packaged-sdk`, and the final `verify` aggregate.
 The corpus lane validates the combined NUnit outputs and audits the complete ILVerify baseline.
 Inspect individual jobs: a skipped, cancelled, incomplete, or partial run is
