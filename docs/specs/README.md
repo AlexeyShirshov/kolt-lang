@@ -1,6 +1,6 @@
-# Compiler internals
+# Technical specifications
 
-[Documentation home](../README.md)
+[Documentation home](../index.md)
 
 This is the engineering reference for compiler contributors. You do not need these documents to learn ownership or write your first program.
 
@@ -28,6 +28,8 @@ Begin with the [current architecture](../architecture.md). For the selected migr
 
 ## Evidence and development
 
-[Architecture audit](../kolt/architecture-audit.md) · [Benchmark baseline](../kolt/benchmarks-baseline.md) · [Kotlin frontend upgrade playbook](../kotlin-frontend-bump-playbook.md) · [Build and contribution workflow](../project/README.md)
+[Architecture audit](../kolt/architecture-audit.md) · [Benchmark baseline](../kolt/benchmarks-baseline.md) · [Kotlin frontend upgrade playbook](../kotlin-frontend-bump-playbook.md) · [Build and contribution workflow](../project/index.md)
 
 These inherited contracts deliberately retain their established paths and meanings. New design records may supersede particular contracts explicitly; do not infer that an old design is current for a new frontend merely because the file remains here. Do not move schemas or build-consumed specifications without checking every consumer.
+
+This repository-only catalog is excluded from the DocFX site. Existing canonical specification paths are preserved because build tools, schema validation and tests consume them. Physical relocation requires a separate audited migration.
