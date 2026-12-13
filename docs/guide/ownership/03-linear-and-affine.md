@@ -75,7 +75,47 @@ if (success) {
 }
 ```
 
-Here linear denotes a value that must be transferred or completed on every checked path. Commit and rollback accept ownership of that value. The compiler checks both branches: each finishes the transaction exactly once. Without `else`, it detects a path with an unfinished transaction. It rejects another use of `tx` after the conditional because both branches transfer ownership. A real contract must also define what happens if commit fails and whether implicit cleanup is allowed. Those rules have not yet been specified for Kolt.
+### Why use `move(tx)`?
+
+The parameter `tx: linear Transaction` in the signature of `commit` means that the function takes ownership of the transaction rather than a temporary reference to it. The call `commit(move(tx))` explicitly transfers ownership from the caller to `commit`.
+
+```text
+Before the call:
+  caller's tx → transaction
+
+After ownership transfer:
+  caller's tx [unavailable]
+  commit's tx → same transaction
+```
+
+The transaction is not copied. `move` does not commit the transaction or release the resource: it transfers ownership. The `commit` function now handles completion of the transaction. The compiler also checks its implementation: a linear parameter cannot simply be abandoned.
+
+```kotlin
+val tx = openTransaction()
+commit(move(tx))
+
+tx.execute("SELECT 1") // Error: tx has already been moved.
+rollback(move(tx))     // Error: repeated transfer of tx.
+```
+
+### Why make the transfer explicit?
+
+The function signature already contains a linear parameter, so the compiler can infer the transfer without an extra word at the call site. Two syntactic approaches are possible:
+
+| Call | What the developer sees |
+|---|---|
+| `commit(move(tx))` | Ownership transfer is visible at the call site. |
+| `commit(tx)` | The developer must inspect the signature to determine whether ownership is transferred. |
+
+Both approaches can enforce the same safety rules. The course uses explicit `move` so the reader can immediately see why the original value becomes unavailable after the call. The final syntax requirements remain a language-design decision.
+
+### What does the linear type check?
+
+`move` prevents subsequent use of the transferred value. The linear type adds another requirement: the value must be transferred or completed on every checked path.
+
+In the `if/else` example, the compiler checks both branches: `commit` receives ownership on the first path and `rollback` on the second. After the conditional, the caller no longer owns the transaction. Removing `else` leaves a path with an unfinished linear value, which the compiler detects.
+
+The example covers successful operations. Commit failure handling and implicit cleanup rules remain separate Kolt design questions.
 
 ## Check your understanding
 
