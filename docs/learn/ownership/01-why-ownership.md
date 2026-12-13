@@ -4,58 +4,105 @@
 
 You already deal with ownership when you rent a buffer, close a file or return a database connection. The difference is that today's compiler usually leaves those rules to you.
 
-## A familiar bug
+## Why do we need ownership?
 
-Consider this C# fragment (intentionally incorrect):
+A garbage collector prevents many memory errors. But an application also rents buffers, opens files, acquires locks and starts transactions. These resources have rules: return the buffer once, close the file, release the lock, finish the transaction. Keeping the object reachable does not make every use of it valid.
+
+The motivation for ownership is to let the compiler enforce these rules where possible, rather than making every caller remember them.
+
+## Terms
+
+| Term | Meaning |
+|---|---|
+| Resource | Something with a limited period of valid use, such as a rented buffer or an open file. |
+| Owner | The holder of the right and responsibility to manage a resource, including transferring or releasing it. |
+| Alias | Another reference or view of the same resource or storage. |
+| Lifetime | The interval in which a resource or a particular access is valid. |
+| Reachability | Whether a managed object can still be reached through live references. |
+
+A garbage collector (GC) generally decides which managed objects may be reclaimed from their reachability. It does not generally track API-specific rights to use or release resources.
+
+## How it works
+
+Think of a rental agreement, not just a memory address. An owner has responsibility for a resource. Other code may have permission to access it temporarily. When the agreement ends, that permission ends too.
+
+```text
+Acquire → valid resource access → release
+                                   │
+                                   └─ further access is invalid
+```
+
+The same bytes can remain allocated after release. A checked ownership model aims to reject uses whose permission has ended, as well as incompatible releases. Later lessons explain transfer, obligations and temporary access separately.
+
+## How familiar languages handle it
+
+### C#: reachability is not ownership
+
+This fragment deliberately violates the pool contract:
 
 ```csharp
 using System.Buffers;
 
 var pool = ArrayPool<byte>.Shared;
-byte[] buffer = pool.Rent(1024);
-byte[] alias = buffer;
-
-buffer[0] = 42;
-pool.Return(buffer);
-Console.WriteLine(alias[0]); // Compiles, but violates the pool contract.
+var rented = pool.Rent(1024);
+var alias = rented;
+pool.Return(rented);
+Console.WriteLine(alias[0]); // Compiles; invalid use of the lease.
 ```
 
-The GC can keep the array alive because alias still references it. That does not make the final read legitimate: the pool can have handed the same storage to another renter. Returning the same array a second time is also wrong. The problem is not a dangling managed pointer; it is a **lost right to use a resource**.
+The reference keeps the array reachable. The pool is nevertheless entitled to reuse its storage after Return. C# does not generally revoke every alias when a lease ends.
 
-Go developers encounter a related problem with borrowed-looking slices:
+### Go: a resource can be closed while references remain
 
 ```go
-buf := []byte{1, 2, 3}
-view := buf[:2]
-view[0] = 9
-fmt.Println(buf[0]) // 9
+f, err := os.Open("data.txt")
+if err != nil {
+    return err
+}
+alias := f
+_ = f.Close()
+_, err = alias.Read(make([]byte, 1)) // Compiles; read of a closed file.
+return err
 ```
 
-A slice shares underlying storage. Passing it to another function or goroutine does not revoke the original variable's access. A convention such as "after sending, do not touch this buffer" is useful, but Go does not generally enforce that convention.
+This is a fragment inside a function returning error; the second operation is expected to fail. The GC and the file API solve different problems. Go's ordinary pointer assignment does not express exclusive resource authority.
 
-## Three questions, three different answers
+### Rust: the type system can revoke access
 
-| Question | Who normally answers it? |
-|---|---|
-| Is a managed object still reachable? | Garbage collector |
-| Is this variable still allowed to use a rented buffer? | API contract and programmer |
-| Who must close or return the resource, and when? | Programmer, using/finally/defer, API design |
+```rust
+fn main() {
+    let data = vec![7, 8, 9];
+    drop(data);
+    println!("{}", data.len()); // Does not compile.
+}
+```
 
-Ownership moves the second and third questions into the type system where possible. It can also make memory lifetime predictable enough to avoid some managed allocations or tracing. It does not require every object to be native memory.
+The call to drop takes ownership of the vector; the compiler rejects its later use. This shows a specific checked rule for an owned value, not a promise that all application protocols complete correctly.
 
-The target is not "the programmer must write free everywhere". The target is knowing, before execution, who has authority and who has the obligation to finish the resource.
+## What this could look like in Kolt
 
-## Try it
+**Illustrative pseudocode; not implemented Kolt syntax.** Suppose a rental API returns a value whose validity is tied to the lease:
 
-If you add `buffer = null!` after Return in the C# example, has the problem been solved?
+```text
+val buffer = rentBuffer(1024)
+buffer[0] = 42
+release(buffer)      // Ends ownership and the lease.
+print(buffer[0])     // Desired compile-time error.
+```
+
+The desired guarantee is that a checked program cannot access the buffer after returning it to the pool. It does not require native allocation or elimination of the GC. How ownership transfers and references are represented is a separate design choice.
+
+## Check your understanding
+
+If you assign null to rented after Return in the C# example, is the violation eliminated?
 
 <details><summary>Answer</summary>
 
-No. alias still refers to the same array. Clearing one variable is not a proof that every other alias has stopped using the resource. A real ownership transfer must affect the permitted uses of all relevant values/references.
+No. The alias still refers to the array. Clearing one variable does not prove that other references are no longer used. Ownership is about the validity of access, not simply whether an object still exists.
 
 </details>
 
-Further reading: [.NET ArrayPool.Return contract](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.return?view=net-6.0), [Go slices](https://go.dev/blog/slices-intro).
+Further reading: [.NET buffer ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [ArrayPool.Return](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.return), [Go File.Close](https://pkg.go.dev/os#File.Close), [Rust ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html).
 
 ---
 

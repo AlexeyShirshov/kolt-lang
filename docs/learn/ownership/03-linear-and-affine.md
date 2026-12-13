@@ -4,50 +4,96 @@
 
 Move solves one problem: duplicating exclusive ownership. It does not, by itself, require every resource to be completed.
 
-## A resource as a token
+## Why is move not enough?
 
-Imagine a token representing a rented buffer. Acquiring it creates an obligation, and returning the buffer consumes that token. Reading the buffer is not the same operation as consuming the token.
+Preventing a duplicate owner solves double release. But a file can still be opened and never closed, or a transaction started without the required completion. Some resources should not just be non-copyable; they must carry an obligation.
+
+## Terms
+
+A **consuming operation** takes responsibility for an owned value. It may transfer it, finish the resource or invoke permitted cleanup. Reading a value without taking its responsibility is not consumption.
+
+The following table describes resource obligations in a simplified type-system model.
+
+| Discipline | Allowed consumption of one obligation | Consequence |
+|---|---|---|
+| Unrestricted | Zero, one or many | No single-use restriction. |
+| Affine | At most once | Cannot duplicate exclusive ownership; discarding may be permitted. |
+| Linear | Exactly once on each covered terminating path | Cannot duplicate or silently abandon the obligation. |
+
+Here exactly once refers to the use of an ownership obligation, not the number of times the data may be read. Formal linear type systems express usage in different ways; for example, GHC's linear function arrow constrains argument use when its result is consumed once. It is not a heap-layout rule.
+
+## How it works
+
+An acquired resource can carry a token representing its obligation. Transfer moves the token to another holder. The obligation follows it until a legitimate terminal operation discharges it.
 
 ```text
-token = rent()
-read(borrow token)
-read(borrow token)
-return_to_pool(move token)
+Acquire → owner A ──transfer──> owner B ──finish──> no obligation
 ```
 
-This is pseudocode, not Kolt syntax. Both reads may be valid. The token must not be duplicated, consumed twice or lost.
+Two holders cannot both consume the same exclusive token. For a linear token, a covered return with an outstanding token is also invalid. The language may permit implicit destruction to satisfy an obligation, or require explicit completion. It must specify error paths, abort and nontermination; exactly once is not a promise that a crashed process finishes every operation.
 
-In a simple resource-oriented explanation, the type-system disciplines are:
+## How familiar languages handle it
 
-| Discipline | Allowed consumptions of the obligation |
-|---|---|
-| Unrestricted | Zero, one or many |
-| Affine | At most one |
-| Linear | Exactly one on every applicable terminating path |
+### C#: using
 
-Here "consume" includes a valid ownership transfer or a permitted destructor, not only explicit free. A transfer discharges the current holder's obligation but passes responsibility to another holder. A language must specify what happens on errors, abort and nontermination. A strict linear system may require explicit disposal; another may insert a valid cleanup automatically.
+```csharp
+using var stream = File.OpenRead("data.txt");
+Console.WriteLine(stream.ReadByte());
+```
 
-A more formal example is GHC's linear function arrow, `a %1 -> b`: consumption of the result exactly once constrains consumption of the argument exactly once. That is a usage property, not a memory-allocation strategy.
+using arranges disposal when the scope exits under its defined control-flow rules. It is a powerful cleanup construct, but does not make IDisposable a linear type. Other references to the object may exist, explicit Dispose may also be called, and an undisposed ordinary resource is not generally a language error.
 
-## Why Rust is not a general strict linear-resource checker
+### Go: defer
 
-Rust's non-Copy owned values are usefully described as affine with automatic destruction in normal execution. You may let a String go unused and it will be dropped. Safe Rust can also deliberately leak a value with mem::forget; reference-counting cycles can leak. Memory safety is not a guarantee that every logical resource protocol completes.
+```go
+f, err := os.Open("data.txt")
+if err != nil {
+    return err
+}
+defer f.Close()
+return process(f)
+```
 
-A Rust `#[must_use]` annotation can warn about ignored results, but is not a proof of exactly-once completion.
+Here defer schedules a call when the enclosing function exits normally or unwinds a panic. It neither revokes aliases nor ensures that every resource acquisition has a matching cleanup. This fragment omits reporting a possible close error; APIs with such requirements must handle it.
 
-Consider a transaction: even if its object is eventually destroyed, the business protocol might require commit or rollback. A checked linear obligation can make it impossible to leave a supported path without deciding which one, subject to the specified cleanup/error rules.
+### Rust: affine ownership and destruction
 
-## Try it
+```rust
+fn main() {
+    let data = vec![1, 2, 3];
+    let next = data; // Only next can own this value now.
+    drop(next);     // Explicit destruction; normal scope exit also works.
+}
+```
 
-Which rule forbids `close(move token); close(move token)`? Which rule also forbids acquiring a token and simply abandoning it, assuming no implicit cleanup?
+Rust's non-Copy ownership is usefully described as affine with automatic destruction in normal execution. Safe Rust can still deliberately bypass destruction with mem::forget, and reference-counting cycles can leak. It does not prove that every transaction committed or rolled back. The must_use attribute is a diagnostic aid, not an exactly-once proof.
+
+## What this could look like in Kolt
+
+**Hypothetical pseudocode.** Suppose openTransaction returns a linear obligation which must be discharged by commit or rollback. For simplicity assume both operations succeed and consume the obligation:
+
+```text
+val tx = openTransaction()
+if success {
+    commit(move(tx))
+} else {
+    rollback(move(tx))
+}
+```
+
+Both terminating branches finish the transaction once. Omitting the else branch would leave an obligation on one path; consuming tx again after the condition would consume it twice. A real contract must also define what happens if commit fails and whether implicit cleanup is allowed. Those rules have not yet been specified for Kolt.
+
+## Check your understanding
+
+Which discipline rejects a double close? Which also rejects losing an acquired obligation without cleanup on a covered return?
 
 <details><summary>Answer</summary>
 
-Both affine and linear consumption forbid the double close. Linearity also forbids abandoning an outstanding obligation on a covered terminating path. A valid compiler-inserted cleanup could satisfy that obligation; merely forgetting it could not.
+Affine and linear both reject consuming twice. Linear also requires discharge or transfer of the outstanding obligation. A permitted automatic cleanup can satisfy it. Reading the data more than once need not consume the ownership token.
 
 </details>
 
-Further reading: [GHC linear types](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/linear_types.html), [Rust destructors and their limits](https://doc.rust-lang.org/reference/destructors.html), [mem::forget](https://doc.rust-lang.org/core/mem/fn.forget.html).
+Further reading: [C# using](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using), [Go defer](https://go.dev/blog/defer-panic-and-recover), [Rust destructors](https://doc.rust-lang.org/reference/destructors.html), [mem::forget](https://doc.rust-lang.org/core/mem/fn.forget.html), [GHC linear types](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/linear_types.html).
 
 ---
 

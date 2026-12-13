@@ -2,155 +2,164 @@
 
 [Course](README.md) · Lesson 2 of 7 · [Русский](ru/02-move-and-copy.md)
 
-## Assignment can mean different things
+## Why distinguish copying from transferring?
 
-When you assign a C# reference, you normally copy the reference, not the object. Both variables can still access the object:
+When a function receives coordinates, copying the two numbers is usually fine. When it receives a rented buffer, however, duplicating the right to return that buffer would be a bug. The same-looking assignment can express very different intentions.
 
-```csharp
-var a = new List<int> { 1, 2 };
-var b = a;
-b.Add(3);
-Console.WriteLine(a.Count); // 3
+The type system should distinguish values that can be duplicated freely from values that must transfer responsibility instead.
+
+## Terms: copy, move and clone
+
+| Operation | Can the original value still be used? | Meaning |
+|---|---|---|
+| Copy | Yes | Duplicate a copyable value. |
+| Move | No, not as the moved value | Transfer ownership to a new holder. |
+| Clone | Yes | Explicit duplication according to the type's contract. |
+
+A shallow copy duplicates the outer representation, including any references it contains. A deep copy duplicates the relevant underlying data as well. Clone is not necessarily deep: a type may implement duplication by creating a new shared owner. A move is neither of these: its essential effect is revoking the old owner's permission.
+
+## How it works
+
+Consider a value representing a buffer. Its representation might be a pointer, length and capacity. Duplicating those fields does not duplicate the storage or the right to release it.
+
+```text
+Shallow copy: a ──> storage <── b   (two references)
+Deep copy:    a ──> storage A      b ──> storage B
+Move:         a [invalid]          b ──> original storage
 ```
 
-The GC handles reachability. Neither variable has exclusive responsibility for freeing that list.
+A checked move allows exactly one valid owner in this simple exclusive-ownership model. It does not necessarily move bytes physically; the compiler may optimize representation copies. Copying a value is not a claim about stack placement, immutability or runtime cost. Function calls and returns can also copy or transfer according to their contracts.
 
-## C# already has part of the copy model
+## How familiar languages handle it
 
-Not every assignment in C# copies a reference. Built-in numeric types (such as int), enums and structs are value types. Ordinary assignment, a by-value parameter and a by-value return copy the value. Explicit ref, in and out parameters follow different rules.
+### C#: value types, records and references
+
+Ordinary assignment of a value type copies its value. For an integer-only struct, fields are independent:
 
 ```csharp
 var a = new Point { X = 10, Y = 20 };
 var b = a;
 b.X = 99;
 Console.WriteLine(a.X); // 10
-Console.WriteLine(b.X); // 99
 
-struct Point
-{
-    public int X;
-    public int Y;
-}
+struct Point { public int X; public int Y; }
 ```
 
-Both variables remain usable and have independent integer fields. This is close to Rust's Copy semantics for simple data. It does not mean that a struct must reside on the stack: it can be embedded in a heap object, stored in an array or boxed.
-
-### Records: value equality is not value storage
-
-C# offers two kinds of records:
+Assignment of a class reference instead copies the reference. Both variables can access the same object. A record class remains a reference type; a record struct remains a value type. A record also provides value equality and copy/update syntax, which are separate features.
 
 ```csharp
-var a = new Coordinate(10, 20);
-var b = a with { X = 99 };
-Console.WriteLine(a.X); // 10
-Console.WriteLine(b.X); // 99
+var p = new Coordinate(10, 20);
+var q = p with { X = 99 };
+Console.WriteLine(p.X); // 10
 
-var original = new Customer("Alice");
-var alias = original;
-var updated = original with { Name = "Bob" };
-Console.WriteLine(ReferenceEquals(original, alias));   // True
-Console.WriteLine(ReferenceEquals(original, updated)); // False
+var c = new Customer("Alice");
+var alias = c;
+var updated = c with { Name = "Bob" };
+Console.WriteLine(ReferenceEquals(c, alias));   // True
+Console.WriteLine(ReferenceEquals(c, updated)); // False
 
 readonly record struct Coordinate(int X, int Y);
 record class Customer(string Name);
 ```
 
-A record struct is a value type, so ordinary assignment already copies its value. A record class (also spelled simply record) is a reference type: assignment shares the object. Its synthesized equality compares data, and with creates a new record object using the copy mechanism, normally a shallow copy. Neither equality by value nor init-only properties imply unique ownership or deep immutability.
-
-### A copy can still share a resource
+A record class with expression ordinarily creates another outer object, with a shallow copy unless its copy behavior is customized. A struct copy can still share referenced objects:
 
 ```csharp
-var first = new Packet(new byte[] { 1, 2 });
-var second = first;
-second.Bytes[0] = 99;
-Console.WriteLine(first.Bytes[0]); // 99
+var a = new Packet(new byte[] { 1, 2 });
+var b = a;
+b.Bytes[0] = 99;
+Console.WriteLine(a.Bytes[0]); // 99
 
 readonly record struct Packet(byte[] Bytes);
 ```
 
-The Packet values are copied, but the byte[] field is a reference. Both values access the same array. Even with on a record does not automatically duplicate the referenced array. readonly prevents replacing fields through ordinary mutation; it does not make referenced objects immutable.
+The array is shared. readonly does not make it immutable. Nor does struct imply stack allocation: a value can be embedded in a heap object, an array or boxed.
 
-This matters for ownership: if a struct contains a rented buffer or an unmanaged handle, normal assignment can duplicate its representation without establishing a second valid resource ownership obligation. C# does not generally prohibit copying such a struct. A Rust type that requires exclusive resource ownership normally must not implement Copy; a type that implements Drop cannot implement Copy.
+**What is missing:** C# does not generally allow a resource-bearing struct to prohibit ordinary value copies or revoke the original binding on assignment. Copying its representation might duplicate a handle without creating a second valid ownership right.
 
-| C# operation | Relationship to ownership terminology |
-|---|---|
-| Assignment of int or a struct with only independent numeric fields | Similar to Copy |
-| Assignment of a class or record class | Copy of a reference; both variables remain usable |
-| Assignment of a struct containing references | Copy of the struct, potentially shared underlying objects |
-| record class with expression | Explicit copy/update of the record, normally shallow; closer to a type-specific duplication operation |
-| Ownership move in Rust | Transfers a non-Copy value; the previous owner cannot use the moved value |
+### Go: structs, arrays and slices
 
-Go has a comparable distinction: ordinary struct and array assignment copies values, but fields of slice, map or pointer type can still refer to shared storage. Copying a struct is not a general proof of independent ownership in either language.
+Go copies ordinary structs and fixed-size arrays by value:
 
-## Rust makes the distinction explicit
+```go
+type Point struct { X, Y int }
+a := Point{X: 10, Y: 20}
+b := a
+b.X = 99
+fmt.Println(a.X) // 10
 
-In Rust, assigning an owned non-Copy value normally **moves** it. This is a compile-fail example:
+x := [3]int{1, 2, 3}
+y := x
+y[0] = 99
+fmt.Println(x) // [1 2 3]
+```
+
+A slice is different: copying it copies a view (length, capacity and a reference to the backing array).
+
+```go
+type Packet struct { Data []byte }
+a := Packet{Data: []byte{1, 2}}
+b := a
+b.Data[0] = 99
+fmt.Println(a.Data[0]) // 99
+```
+
+To make independent bytes, allocate a destination and use copy, or use slices.Clone. Maps and pointers also permit shared underlying data. Go has no separate record-class construct.
+
+**What is missing:** Some types already need a no-copy contract. For instance, sync.Mutex must not be copied after first use. The copylocks analyzer used by go vet detects some suspicious copies, but ordinary assignment is not a general compiler-enforced ownership transfer.
+
+### Rust: copying is permitted by the type, moving is enforced
 
 ```rust
+#[derive(Clone, Copy)]
+struct Point { x: i32, y: i32 }
+
 fn main() {
-    let a = vec![1, 2];
-    let b = a;
-    println!("{b:?}");
-    println!("{a:?}"); // Error: a was moved.
+    let a = Point { x: 10, y: 20 };
+    let mut b = a;
+    b.x = 99;
+    assert_eq!(a.x, 10);
+
+    let data = vec![1, 2];
+    let other = data;      // Move.
+    println!("{other:?}");
+    println!("{data:?}");  // Compile-time error.
 }
 ```
 
-Think of a Vec as a small descriptor managing backing storage. The descriptor can move without duplicating the elements. This is a semantic transfer; the compiler is free to elide physical copies. The old binding cannot be used as the owner.
+Copy is a trait Rust restricts to eligible types; a type implementing Drop cannot implement Copy. Vec owns backing storage and is not Copy. The move invalidates the old binding. Explicitly calling data.clone() instead makes an independent vector of integers. Other Clone implementations may share ownership, so the type's contract matters.
+
+A non-Copy value passed by value to a function is also transferred. Returning it can pass ownership back. Reusing the buffer is possible, but operations such as growing a vector can still allocate.
+
+## What this could look like in Kolt
+
+**Hypothetical notation, not a language decision.** Imagine an explicitly copyable Point and a non-copyable owned Buffer:
 
 ```text
-Before: a ──owns──> allocation
-After:  a [moved]   b ──owns──> same allocation
+val p = Point(10, 20)        // Assume Point is copyable.
+val q = p                    // Copy; p and q are valid.
+
+val a = allocateBuffer(1024) // Assume Buffer has exclusive ownership.
+val b = move(a)              // Transfer; no second buffer allocation implied.
+print(a.size)                // Desired error: a was moved.
+release(b)
 ```
 
-When b is dropped normally, its destructor releases its backing storage. There is no second destructor for the moved value in a.
+The compiler would check the type's copyability and whether the source still has permission to be used. An explicit clone operation could allocate independent storage if the type provides it. The actual syntax and default value categories are still open design choices.
 
-## Copy, move and clone
+## Check your understanding
 
-| Operation | Source afterward | Meaning |
-|---|---|---|
-| Copy | Usable | Duplicate a copyable value |
-| Move | No longer usable as that value | Transfer ownership |
-| Clone | Usable | Explicit type-defined duplication |
+1. Will Packet copies in C# and Go above have independent arrays? What changes if a C# record class is copied with an empty with expression?
+2. Why would a type owning a native handle need something stronger than ordinary struct assignment?
 
-Rust integers implement Copy, so `let y = x;` leaves x usable for an i32. A Vec can be cloned deliberately; for a Vec of i32, that copies its elements into separate backing storage (when nonempty). Clone is not always a deep copy: cloning an Arc creates another shared owner. The type defines its cost and behavior.
+<details><summary>Answers</summary>
 
-Passing a non-Copy value by value to a Rust function also transfers ownership:
-
-```rust
-fn extend(mut values: Vec<i32>) -> Vec<i32> {
-    values.push(3);
-    values
-}
-
-fn main() {
-    let a = vec![1, 2];
-    let b = extend(a);
-    println!("{b:?}");
-}
-```
-
-The function receives the responsibility and returns the new owned value. It can reuse the allocation, but push may allocate if capacity is insufficient. A move is not itself a promise of zero allocations in the entire operation.
-
-## Try it
-
-Can you keep using a after calling extend(a)? How would you preserve two independent lists?
-
-<details><summary>Answer</summary>
-
-No. The call transfers a. Call extend(a.clone()) to preserve a for this Vec of integers, paying the duplication cost. If you merely want to inspect the contents, the next lessons show a better approach: borrow, not clone.
+1. No. Copies share the nested array; even the default record-class copy creates only a new outer object. Explicitly duplicate the bytes when independent storage is needed.
+2. Duplicating a handle does not create another valid release right. A checked move can transfer the one right without letting both holders release it.
 
 </details>
 
-
-If you replace the Packet assignment with `var second = first with { };`, will the arrays become independent? What if Packet is a record class instead?
-
-<details><summary>Answer</summary>
-
-No. The generated copy/update copies the array reference, not its contents. A record class with a default copy implementation would behave similarly for the array, although the two record objects would be distinct. Use an explicit array copy if independent storage is required. This is why value equality, immutability of the outer fields, and ownership are distinct ideas.
-
-</details>
-
-Further reading: [Rust ownership and Copy](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html), [C# value types](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-types), [C# records](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record), [Rust Copy](https://doc.rust-lang.org/std/marker/trait.Copy.html).
+Further reading: [C# value types](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-types), [records](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records), [Go value representation](https://go.dev/ref/spec#Representation_of_values), [sync.Mutex](https://pkg.go.dev/sync#Mutex), [copylocks analyzer](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/copylock), [Rust Copy](https://doc.rust-lang.org/std/marker/trait.Copy.html), [Rust ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html).
 
 ---
 
