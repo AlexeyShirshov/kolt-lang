@@ -1,5 +1,11 @@
 # JVM-independent C# frontend — feasibility spike (#49)
 
+> **Promotion note (#59).** The parser/AST/diagnostics behaviour of this experiment is now
+> maintained under `src/compiler/frontend` (grammar, committed generated C#, syntax AST, Roslyn
+> diagnostics, executable-path ownership rejection, focused tests and documented regeneration).
+> This directory stays as the historical #49 evidence: its binder/BIR emitter are not promoted by
+> #59 (they belong to #60/#61), and nothing here is part of the production build or gates.
+
 Disposable experiment for milestone 0.2.0. Question: can Kolt own its grammar
 and semantic frontend on .NET while reusing the existing BIR → CIR → CIL
 backend, without a JVM at parse/compile/run time?

@@ -1,0 +1,14 @@
+package sample.frontend
+
+import sample.support.helper
+
+fun classify(value: Int, enabled: Boolean): Int =
+    if (enabled && value >= 0) value else -value
+
+fun max(a: Int, b: Int): Int {
+    if (a > b) {
+        return a
+    } else {
+        return b
+    }
+}

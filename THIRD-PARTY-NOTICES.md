@@ -19,6 +19,8 @@ pins in a given build.
 | Microsoft.NET.StringTools (MessagePack dependency) | `bir2cir`, `dll2klib` | MIT (.NET Foundation) | https://github.com/dotnet/msbuild |
 | System.Reflection.MetadataLoadContext | `bir2cir`, `ilemit` | MIT (.NET Foundation) | https://github.com/dotnet/runtime |
 | AsmResolver, AsmResolver.PE.File and AsmResolver.PE | `ilemit` native resource directory serialization | MIT | https://github.com/Washi1337/AsmResolver |
+| ANTLR 4 C# runtime (`Antlr4.Runtime.Standard`) | `Kolt.Frontend` lexer/parser | BSD-3-Clause | https://github.com/antlr/antlr4 |
+| Kotlin ANTLR grammar (`grammars-v4`, pinned revision) | `Kolt.Frontend` grammar and committed generated parser | MIT (per upstream repository metadata; see `src/compiler/frontend/Grammar/ATTRIBUTION.md`) | https://github.com/antlr/grammars-v4 |
 
 The full text of the Apache License 2.0 governing DotKt itself is in `LICENSE`. The Apache-2.0 and
 MIT licenses of the redistributed components are available from their respective project pages above.
