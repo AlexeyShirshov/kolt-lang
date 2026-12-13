@@ -42,7 +42,7 @@ class ValueBlockSchemaTests(unittest.TestCase):
         return validator.viol
 
     def test_documented_shape(self):
-        with (root / "docs/bir-cir.schema.json").open() as source:
+        with (root / "docs/specs/compiler/ir/bir-cir.schema.json").open() as source:
             document = json.load(source)
         variants = document["$defs"]["nodeByKind"]["oneOf"]
         shape, = [v for v in variants if v.get("properties", {}).get("k", {}).get("const") == "valueBlock"]

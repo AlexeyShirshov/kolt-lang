@@ -6,7 +6,7 @@
 # bir2cir's + ilemit's — so the frontend runs exactly once and its BIR is cacheable/shared. This supersedes the
 # separate build-stdlib-ref.sh + build-stdlib-rt.sh (each of which ran its own koltc); those remain until the gate
 # confirms this unified path. Outputs to the CANONICAL locations (STDLIB_REF_DLL / STDLIB_RT_DLL) so all downstream
-# consumers (kolt.sh, verify-*.sh) find them unchanged. See docs/architecture.md.
+# consumers (kolt.sh, verify-*.sh) find them unchanged. See docs/specs/compiler/architecture.md.
 source "$(dirname "$0")/lib.sh"
 
 usage() {
