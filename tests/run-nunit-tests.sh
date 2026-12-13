@@ -217,6 +217,14 @@ for proj in "${PROJECTS[@]}"; do
 			echo "  STRINGBUILDER INT APPEND CIR FAIL — see build/nunit-$name.stringbuilder-int-append-cir.log"
 			tail -25 "$ROOT/build/nunit-$name.stringbuilder-int-append-cir.log"; rc=1
 		fi
+		if python3 "$ROOT/tests/basic/assert-stringbuilder-append-scratch-cir.py" \
+			"$ROOT/build/clr-stdlib-rt/cir/StringBuilderClr.cir.json" \
+			>"$ROOT/build/nunit-$name.stringbuilder-append-scratch-cir.log" 2>&1; then
+			echo "  StringBuilder Int/Long append use stack Char scratch, no per-call heap CharArray"
+		else
+			echo "  STRINGBUILDER APPEND SCRATCH CIR FAIL — see build/nunit-$name.stringbuilder-append-scratch-cir.log"
+			tail -25 "$ROOT/build/nunit-$name.stringbuilder-append-scratch-cir.log"; rc=1
+		fi
 		python3 "$ROOT/tests/basic/assert-data-class-array-content-cir.py" "$dir/obj/$CONFIGURATION/net10.0/cir/DataClassArrayContentTests.cir.json" || rc=1
 		python3 "$ROOT/tests/assert-protected-family-cir.py" basic "$dir/obj/$CONFIGURATION/net10.0/cir" || rc=1
 		if python3 "$ROOT/tests/basic/assert-inherited-mutable-iterator-cir.py" \

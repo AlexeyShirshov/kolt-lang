@@ -96,19 +96,21 @@ public actual class StringBuilder : Appendable, CharSequence {
     public actual fun append(value: Int): StringBuilder {
         // Invariant ASCII decimal spelling via Append(Char): negative-accumulation keeps
         // Int.MIN_VALUE safe; no current-culture formatting and no intermediate string.
+        // Digit scratch lives in a scoped stack buffer (no per-call heap CharArray).
         var v = value.toLong()
         if (v > 0) v = -v
-        val buffer = CharArray(20)
-        var index = buffer.size
-        do {
-            val digit = (-(v % 10L)).toInt()
-            buffer[--index] = '0' + digit
-            v /= 10L
-        } while (v != 0L)
-        if (value < 0) append('-')
-        while (index < buffer.size) {
-            append(buffer[index])
-            index++
+        kotlin.clr.stackBuffer<Char, Unit>(20) { buffer ->
+            var index = buffer.size
+            do {
+                val digit = (-(v % 10L)).toInt()
+                buffer[--index] = '0' + digit
+                v /= 10L
+            } while (v != 0L)
+            if (value < 0) append('-')
+            while (index < buffer.size) {
+                append(buffer[index])
+                index++
+            }
         }
         return this
     }
@@ -118,17 +120,18 @@ public actual class StringBuilder : Appendable, CharSequence {
         // Invariant ASCII decimal spelling via Append(Char); see append(Int) above.
         var v = value
         if (v > 0) v = -v
-        val buffer = CharArray(20)
-        var index = buffer.size
-        do {
-            val digit = (-(v % 10L)).toInt()
-            buffer[--index] = '0' + digit
-            v /= 10L
-        } while (v != 0L)
-        if (value < 0) append('-')
-        while (index < buffer.size) {
-            append(buffer[index])
-            index++
+        kotlin.clr.stackBuffer<Char, Unit>(20) { buffer ->
+            var index = buffer.size
+            do {
+                val digit = (-(v % 10L)).toInt()
+                buffer[--index] = '0' + digit
+                v /= 10L
+            } while (v != 0L)
+            if (value < 0) append('-')
+            while (index < buffer.size) {
+                append(buffer[index])
+                index++
+            }
         }
         return this
     }
