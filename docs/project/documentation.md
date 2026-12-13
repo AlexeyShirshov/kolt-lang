@@ -1,0 +1,31 @@
+# Working on the documentation
+
+The public site uses DocFX with a checked-in tool manifest. From the repository root, install the .NET 10 SDK (selected by global.json) and a runtime supported by the pinned DocFX tool (CI installs .NET 8 and 9 alongside .NET 10). Then:
+
+```sh
+dotnet tool restore
+dotnet docfx build docs/docfx.json --warningsAsErrors
+dotnet docfx serve docs/_site
+```
+
+Open the local address printed by DocFX. Do not commit generated docs/_site files.
+
+## Structure
+
+- getting-started: installation and first program.
+- guide: tutorials, including ownership.
+- reference: current language and SDK behavior.
+- engine: readable compiler overview.
+- project: contribution instructions.
+- ru: Russian-language articles.
+- specs: repository-only catalog of detailed compiler contracts. Existing consumed specs and schema paths remain stable. DocFX uses an explicit public-content allowlist.
+
+Keep the navigation in toc.yml and both course editions synchronized.
+
+## Writing tutorials
+
+Introduce motivation first, then define the terms, explain the mechanism, compare concrete C# and Go examples and their limits, and finally show hypothetical Kolt examples and a self-check. Label pseudocode and unimplemented features. Do not require prior knowledge of another ownership language. Prefer small, precise examples; link to canonical specifications instead of reproducing them. Distinguish value semantics, access permissions, resource obligations and physical storage.
+
+## Publishing
+
+The Docs workflow builds pull-request previews and publishes main-branch documentation to GitHub Pages after a successful build. The repository owner must select GitHub Actions as the Pages source if it is not enabled. Pull requests never deploy the public site.

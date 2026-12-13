@@ -1,0 +1,136 @@
+# 4. Borrowing, aliasing and lifetimes
+
+[Course](index.md) · Lesson 4 of 7 · [Русский](../../ru/guide/ownership/04-borrowing.md)
+
+## Why do we need borrowing?
+
+A checksum function needs to read a buffer, not take responsibility for returning it. Moving ownership into every helper would be inconvenient; cloning a buffer for every read would waste memory. We need temporary access without transferring ownership.
+
+## Terms
+
+| Term | Meaning |
+|---|---|
+| Borrow | Temporary permission to access a value without receiving ownership. |
+| Shared borrow | Read access, compatible with other readers of the same region. |
+| Exclusive mutable borrow | Permission to change a region without conflicting access to that region. |
+| Lifetime | The interval or region in which a reference may validly be used. |
+| Escape | A reference reaches a place where it can be used beyond its permitted lifetime. |
+| Borrow checker | Compiler analysis enforcing borrowing, aliasing and lifetime rules. |
+
+## How it works
+
+A simple borrowing discipline allows several readers or one exclusive writer of the same region. It is not enough that the owner exists: every reference must remain valid for its allowed lifetime, and conflicting access must be prevented. The exact handling of disjoint fields and regions is a language-design question.
+
+Consider a view into a growable buffer. If the buffer reallocates, the view may point to old storage. If the owner is released while the view is still needed, the view becomes invalid.
+
+```text
+Owner:  ├───────────────────────────────┤ release
+Borrow:        ├────────────┤
+               valid access
+                            owner can resume exclusive access
+```
+
+A compiler can determine when a borrow is no longer needed, possibly before the lexical block ends. Returning a view of a caller-owned input may be valid under a lifetime contract; returning a view of memory released on return is not. Lifetime constraints do not themselves extend the life of storage.
+
+## How familiar languages handle it
+
+### C#: Span and reference safety
+
+```csharp
+static int Sum(ReadOnlySpan<byte> bytes)
+{
+    int total = 0;
+    foreach (byte b in bytes)
+        total += b;
+    return total;
+}
+
+byte[] data = { 10, 20, 30 };
+Console.WriteLine(Sum(data)); // 60
+```
+
+The call passes a view, not a copy of the array. C# also checks some reference lifetimes. For instance, this intentionally invalid method cannot return a span into its own stack allocation:
+
+```csharp
+static Span<int> Invalid()
+{
+    Span<int> local = stackalloc int[4];
+    return local; // Compile-time error.
+}
+```
+
+The ref struct and scoped rules cover important forms of escape. But a read-only view does not make the backing storage immutable:
+
+```csharp
+byte[] data = { 10, 20 };
+ReadOnlySpan<byte> view = data;
+data[0] = 99;
+Console.WriteLine(view[0]); // 99
+```
+
+**What is missing:** general exclusive-borrow checking across aliases and proof that a view of a pooled array is not used after the lease ends.
+
+### Go: slices
+
+```go
+func sum(data []byte) int {
+    total := 0
+    for _, b := range data {
+        total += int(b)
+    }
+    return total
+}
+```
+
+A slice passes a view of its backing array without copying the elements. It may also be modified or retained by the receiving function.
+
+```go
+data := []byte{10, 20}
+view := data[:1]
+data[0] = 99
+fmt.Println(view[0]) // 99
+```
+
+**What is missing:** ordinary slices do not express a checked read-only, exclusive or nonescaping borrow. The GC can keep the backing array reachable, but API contracts still determine valid use.
+
+## What this could look like in Kolt
+
+**Hypothetical notation, not implemented Kolt syntax.** Let borrow denote shared access and borrowMut denote exclusive mutable access:
+
+```text
+fun checksum(data: borrow Buffer): Int { ... }
+fun fill(data: borrowMut Buffer) { ... }
+
+val buffer = rentBuffer(1024)
+fill(borrowMut(buffer))
+val total = checksum(borrow(buffer))
+release(move(buffer))
+print(total)
+```
+
+The caller remains responsible until release. The following alternative should be rejected because the view is needed after release:
+
+```text
+val buffer = rentBuffer(1024)
+val view = borrow(buffer)
+release(move(buffer)) // Desired error: live borrow.
+print(view[0])
+```
+
+For calls to .NET code, the checker needs a verified or explicitly trusted contract about whether the called code may retain a reference. Read-only is not the same as nonescaping. The exact interoperability boundary is future design work.
+
+## Check your understanding
+
+Does ReadOnlySpan ensure the underlying array never changes? Can an arbitrary external function safely receive a temporary borrow if it may retain the reference?
+
+<details><summary>Answer</summary>
+
+No. The span restricts mutation through that view, not all aliases. A retained reference needs a sufficient lifetime contract, a valid ownership transfer, or independent storage. The compiler cannot assume that unknown external code respects the contract.
+
+</details>
+
+Further reading: [C# reference safety](https://learn.microsoft.com/en-us/dotnet/csharp/write-safe-efficient-code), [.NET memory ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [Go slices](https://go.dev/blog/slices-intro).
+
+---
+
+[← Linear types: what exactly is counted?](03-linear-and-affine.md) · [How the compiler proves the rules →](05-checking-paths.md)

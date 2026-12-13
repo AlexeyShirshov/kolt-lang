@@ -8,17 +8,17 @@ Our goal is performance comparable to Rust and C++, with evidence from equivalen
 
 ## Get started
 
-[Install Kolt and run your first program](docs/start/README.md).
+[Install Kolt and run your first program](docs/getting-started/01-installation.md).
 
 The first release, [0.1.0](https://github.com/AlexeyShirshov/kolt-lang/releases/tag/v0.1.0), published the inherited Kotlin-to-.NET compiler and its five NuGet packages. Its build toolchain requires Java and .NET; the compiled application runs on .NET. See [releases](https://github.com/AlexeyShirshov/kolt-lang/releases) for published versions.
 
 ## Documentation
 
-- [Getting started](docs/start/README.md) — install and run.
-- [Learn](docs/learn/README.md) — start with the [ownership and linear types course](docs/learn/ownership/README.md) ([по-русски](docs/learn/ownership/ru/README.md)).
-- [Language and SDK reference](docs/reference/README.md) — supported features, .NET interop and SDK options.
-- [Compiler internals](docs/internals/README.md) — architecture, intermediate representations and metadata.
-- [Project and contributing](docs/project/README.md) — goals, roadmap, build and development workflow.
+- [Getting started](docs/getting-started/01-installation.md) — install and run.
+- [Guide](docs/guide/index.md) — start with the [ownership and linear types course](docs/guide/ownership/index.md) ([по-русски](docs/ru/guide/ownership/index.md)).
+- [Language and SDK reference](docs/reference/index.md) — supported features, .NET interop and SDK options.
+- [Compiler internals](docs/engine/index.md) — architecture, intermediate representations and metadata.
+- [Project and contributing](docs/project/index.md) — goals, roadmap, build and development workflow.
 
 [Documentation home](docs/README.md)
 

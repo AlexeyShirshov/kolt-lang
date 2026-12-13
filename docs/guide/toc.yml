@@ -1,0 +1,6 @@
+- name: "Guide"
+  href: index.md
+- name: "Ownership and linear types for beginners"
+  href: ownership/
+- name: "Calling .NET"
+  href: dotnet-interop.md

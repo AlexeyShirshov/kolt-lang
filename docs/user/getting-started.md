@@ -1,6 +1,6 @@
 # SDK usage and build options
 
-[Documentation home](../README.md) · [Quickstart for published packages](../start/README.md) · [Reference](../reference/README.md)
+[Documentation home](../README.md) · [Quickstart for published packages](../getting-started/01-installation.md) · [Reference](../reference/index.md)
 
 This is the detailed guide to the inherited Kotlin/CLR SDK, including the local-feed workflow for this development checkout. It is not a prerequisite for learning ownership. The current compiler produces ordinary .NET assemblies; the new frontend and checked-resource semantics are development work.
 
@@ -38,7 +38,7 @@ Kolt ships as five NuGet packages:
 | `Kolt.Stdlib` | the Kotlin standard library compiled for the CLR |
 | `Kolt.Templates` | `dotnet new` project templates |
 
-The first release is published on nuget.org. For published packages, follow the [short installation guide](../start/README.md).
+The first release is published on nuget.org. For published packages, follow the [short installation guide](../getting-started/01-installation.md).
 
 The remaining examples in this document pin the version of this development checkout. To use an unreleased version, build matching packages with `make pack`; they land in `build/nuget-feed`. Use the local source below instead of mixing those packages with a published version.
 

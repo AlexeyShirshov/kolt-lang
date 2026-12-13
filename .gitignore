@@ -40,3 +40,6 @@ kolt-out/
 *~
 
 benchmarks/out/
+
+# DocFX generated website
+/docs/_site/
