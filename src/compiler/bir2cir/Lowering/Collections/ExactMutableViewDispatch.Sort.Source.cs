@@ -8,10 +8,12 @@ using Kolt.Cir;
 // Exact-view stable sort dispatch (issue-46 Step 9, route B).
 // A sortWith/sort call whose receiver is proved exact at runtime (family-6
 // guard shared with the size dispatch) sorts a private copy with a stable
-// bottom-up merge over object buffers, reading elements through the direct
+// bottom-up merge over private buffers, reading elements through the direct
 // IList<T> getter and writing back through the direct setter only after the
-// sort completes. Comparator failures therefore leave the receiver untouched
-// (zero writes), matching the incumbent copy-first contract. Every
+// sort completes (the Step 13 primitive natural arm instead ping-pongs
+// between the list's own storage and one sized scratch, below). Comparator
+// failures therefore leave the receiver untouched (zero writes), matching
+// the incumbent copy-first contract. Every
 // non-exact receiver keeps the incumbent call verbatim. The decision lives
 // here in bir2cir, which owns the CLR physical representation; ilemit stays
 // one-to-one and koltc makes no CLR decision.
@@ -95,6 +97,18 @@ static partial class ExactMutableViewDispatch
             }
         }
         var bufferElem = typedBuffers ? (TypeNode)typedElem : ObjectType;
+        // Step 13: the typed natural arm (primitive witness only — the BCL
+        // primitive CompareTo(T) runs no user code, so no comparator-time
+        // mutation of the receiver is possible on this arm) eliminates one
+        // sized buffer: the list's own storage takes one ping-pong role and
+        // a single sized scratch the other. Merge passes alternate
+        // list->scratch and scratch->list by a generic role toggle (never by
+        // size or pass count hardcoded); the result lands in the list on odd
+        // pass counts and in scratch on even ones, with a conditional
+        // alloc-free copy-back (per-step live-count check, s9) only in the
+        // latter case. Copy-in is eliminated: pass 1 reads the list direct.
+        // Every other arm keeps the Step 9/11/12 two-buffer mechanism.
+        var singleBuffer = typedBuffers;
 
         IBirExpression Compare(IBirExpression comparatorRead, IBirExpression left, IBirExpression right)
         {
@@ -155,28 +169,39 @@ static partial class ExactMutableViewDispatch
             var ii = CallEvalLowering.FreshBindingId();
             var jj = CallEvalLowering.FreshBindingId();
             var k = CallEvalLowering.FreshBindingId();
+            var role = CallEvalLowering.FreshBindingId();
             var arrayType = new TypeNode.Array(BirGraphValue.CopyType(bufferElem));
 
-            IBirStatement[] MergeRun()
+            IBirStatement[] MergeRun(bool srcIsList)
             {
-                IBirExpression Left() => ArrGet(buf, Read(ii));
-                IBirExpression Right() => ArrGet(buf, Read(jj));
+                // srcIsList is the Step 13 list-as-buffer role: elements are
+                // read direct from the receiver and merge output goes to the
+                // single sized scratch. Otherwise (every non-typed arm, and
+                // alternate Step 13 passes) source is the scratch/buf array.
+                IBirExpression Left() => srcIsList ? GetItem(Read(ii))
+                    : ArrGet(singleBuffer ? scr : buf, Read(ii));
+                IBirExpression Right() => srcIsList ? GetItem(Read(jj))
+                    : ArrGet(singleBuffer ? scr : buf, Read(jj));
+                IBirStatement DstSet(IBirExpression index, IBirExpression value) =>
+                    Expr(srcIsList || !singleBuffer
+                        ? (IBirExpression)ArrSet(scr, index, value)
+                        : SetItem(index, value));
                 IBirExpression Cmp() => comparatorRead == null
                     ? Compare(null, Left(), Right())
                     : Compare(CloneLocal(comparatorRead), Left(), Right());
                 var takeLeft = new BirIf { Branches = new[] {
                     new BirBranch { Cond = E(Bin("<=", Cmp(), Int(0))),
-                        Body = new IBirStatement[] { Expr(ArrSet(scr, Read(k), Left())), Set(ii, Bin("+", Read(ii), Int(1))) } },
-                    new BirBranch { Else = true, Body = new IBirStatement[] { Expr(ArrSet(scr, Read(k), Right())), Set(jj, Bin("+", Read(jj), Int(1))) } },
+                        Body = new IBirStatement[] { DstSet(Read(k), Left()), Set(ii, Bin("+", Read(ii), Int(1))) } },
+                    new BirBranch { Else = true, Body = new IBirStatement[] { DstSet(Read(k), Right()), Set(jj, Bin("+", Read(jj), Int(1))) } },
                 } };
                 var bothLive = new BirIf { Branches = new[] {
                     new BirBranch { Cond = E(Bin("<", Read(jj), Read(hi))), Body = new IBirStatement[] { takeLeft } },
-                    new BirBranch { Else = true, Body = new IBirStatement[] { Expr(ArrSet(scr, Read(k), Left())), Set(ii, Bin("+", Read(ii), Int(1))) } },
+                    new BirBranch { Else = true, Body = new IBirStatement[] { DstSet(Read(k), Left()), Set(ii, Bin("+", Read(ii), Int(1))) } },
                 } };
                 var bodyInner = new IBirStatement[] {
                     new BirIf { Branches = new[] {
                         new BirBranch { Cond = E(Bin("<", Read(ii), Read(mid))), Body = new IBirStatement[] { bothLive } },
-                        new BirBranch { Else = true, Body = new IBirStatement[] { Expr(ArrSet(scr, Read(k), Right())), Set(jj, Bin("+", Read(jj), Int(1))) } },
+                        new BirBranch { Else = true, Body = new IBirStatement[] { DstSet(Read(k), Right()), Set(jj, Bin("+", Read(jj), Int(1))) } },
                     } },
                     Set(k, Bin("+", Read(k), Int(1))),
                 };
@@ -190,7 +215,7 @@ static partial class ExactMutableViewDispatch
                 new BirBranch { Else = true, Body = new IBirStatement[] { Set(target, Read(n)) } },
             } };
 
-            var mergePass = new BirWhile {
+            BirWhile MergePass(bool srcIsList) => new BirWhile {
                 Cond = E(Bin("<", Read(lo), Read(n))),
                 Body = new IBirStatement[] {
                     MinIndex(mid, Bin("+", Read(lo), Read(width))),
@@ -198,15 +223,30 @@ static partial class ExactMutableViewDispatch
                     Set(ii, Read(lo)),
                     Set(jj, Read(mid)),
                     Set(k, Read(lo)),
-                }.Concat(MergeRun()).Concat(new IBirStatement[] {
+                }.Concat(MergeRun(srcIsList)).Concat(new IBirStatement[] {
                     Set(lo, Read(hi)),
                 }).ToArray(),
             };
-            var sortPasses = new BirWhile {
+            // Step 13 single-buffer passes: role==1 reads the list into
+            // scratch, role==0 reads scratch into the list; the toggle after
+            // each pass makes the final location parity-generic. Two-buffer
+            // arms keep the buf/scr swap verbatim.
+            var sortPasses = singleBuffer ? new BirWhile {
                 Cond = E(Bin("<", Read(width), Read(n))),
                 Body = new IBirStatement[] {
                     Set(lo, Int(0)),
-                    mergePass,
+                    new BirIf { Branches = new[] {
+                        new BirBranch { Cond = E(Bin(">=", Read(role), Int(1))), Body = new IBirStatement[] { MergePass(true) } },
+                        new BirBranch { Else = true, Body = new IBirStatement[] { MergePass(false) } },
+                    } },
+                    Set(role, Bin("-", Int(1), Read(role))),
+                    Set(width, Bin("+", Read(width), Read(width))),
+                },
+            } : new BirWhile {
+                Cond = E(Bin("<", Read(width), Read(n))),
+                Body = new IBirStatement[] {
+                    Set(lo, Int(0)),
+                    MergePass(false),
                     Set(tmp, Read(buf)),
                     Set(buf, Read(scr)),
                     Set(scr, Read(tmp)),
@@ -242,12 +282,36 @@ static partial class ExactMutableViewDispatch
                     Set(i, Bin("+", Read(i), Int(1))),
                 },
             };
-            return new BirValueBlock {
-                Stmts = new IBirStatement[] {
-                    Var(n, Int32Type, GetCount()),
-                    Var(buf, arrayType, new BirNewArraySized { Elem = BirGraphValue.CopyType(bufferElem), Size = E(Read(n)) }),
-                    Var(scr, arrayType, new BirNewArraySized { Elem = BirGraphValue.CopyType(bufferElem), Size = E(Read(n)) }),
-                    Var(tmp, arrayType, Read(buf)),
+            // Step 13 conditional copy-back (result in scratch iff the role
+            // toggle reads 0 after the last pass): same per-step live-count
+            // check and throw as writeBack (s9), alloc-free element copies.
+            var copyBack = new BirWhile {
+                Cond = E(Bin("<", Read(i), Read(n))),
+                Body = new IBirStatement[] {
+                    new BirIf { Branches = new[] {
+                        new BirBranch { Cond = E(Bin(">=", Read(i), GetCount())), Body = new IBirStatement[] {
+                            new BirThrow { Value = new BirNew {
+                                Type = new TypeNode.Fqn("System.InvalidOperationException"),
+                                Args = Array.Empty<IBirExpression>(), ArgTypes = Array.Empty<TypeNode>(),
+                            } },
+                        } },
+                    } },
+                    Expr(SetItem(Read(i), ArrGet(scr, Read(i)))),
+                    Set(i, Bin("+", Read(i), Int(1))),
+                },
+            };
+            var header = new IBirStatement[] { Var(n, Int32Type, GetCount()) }
+                .Concat(singleBuffer
+                    ? new IBirStatement[] {
+                        Var(scr, arrayType, new BirNewArraySized { Elem = BirGraphValue.CopyType(bufferElem), Size = E(Read(n)) }),
+                        Var(role, Int32Type, Int(1)),
+                    }
+                    : new IBirStatement[] {
+                        Var(buf, arrayType, new BirNewArraySized { Elem = BirGraphValue.CopyType(bufferElem), Size = E(Read(n)) }),
+                        Var(scr, arrayType, new BirNewArraySized { Elem = BirGraphValue.CopyType(bufferElem), Size = E(Read(n)) }),
+                        Var(tmp, arrayType, Read(buf)),
+                    })
+                .Concat(new IBirStatement[] {
                     Var(i, Int32Type, Int(0)),
                     Var(width, Int32Type, Int(1)),
                     Var(lo, Int32Type, Int(0)),
@@ -256,15 +320,28 @@ static partial class ExactMutableViewDispatch
                     Var(ii, Int32Type, Int(0)),
                     Var(jj, Int32Type, Int(0)),
                     Var(k, Int32Type, Int(0)),
+                })
+                .ToArray();
+            var guardedBody = singleBuffer
+                ? new IBirStatement[] {
+                    sortPasses,
+                    Set(i, Int(0)),
                     new BirIf { Branches = new[] {
-                        new BirBranch { Cond = E(Bin(">", Read(n), Int(1))), Body = new IBirStatement[] {
-                            copyIn,
-                            sortPasses,
-                            Set(i, Int(0)),
-                            writeBack,
-                        } },
+                        new BirBranch { Cond = E(Bin("<", Read(role), Int(1))), Body = new IBirStatement[] { copyBack } },
                     } },
-                },
+                }
+                : new IBirStatement[] {
+                    copyIn,
+                    sortPasses,
+                    Set(i, Int(0)),
+                    writeBack,
+                };
+            return new BirValueBlock {
+                Stmts = header.Concat(new IBirStatement[] {
+                    new BirIf { Branches = new[] {
+                        new BirBranch { Cond = E(Bin(">", Read(n), Int(1))), Body = guardedBody },
+                    } },
+                }).ToArray(),
                 Result = E(ClrMemberResolution.RequestUnitSingleton()),
             };
         }

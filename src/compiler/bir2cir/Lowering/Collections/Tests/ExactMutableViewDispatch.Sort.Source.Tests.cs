@@ -37,6 +37,9 @@ static partial class ExactMutableViewDispatch
         // Step 12: a primitive element witness (Long here) takes the typed
         // buffers + primitive CompareTo(T) arm instead — sized typed buffers,
         // no copy-in object cast, BirNativeInstance CompareTo(Int64).
+        // Step 13: that arm allocates exactly one sized typed scratch and
+        // ping-pongs against the list's own storage (direct get/set_Item in
+        // both directions, parity-conditional copy-back).
         var naturalCall = SortCall("sort", longType, 1);
         Require(TryExactSort(naturalCall, refs, type => type, out var rewritten) && rewritten != null,
             "natural sort on an invariant element was not rewritten");
@@ -55,8 +58,8 @@ static partial class ExactMutableViewDispatch
             "direct branch lost its exact Count/get_Item/set_Item slots");
         Require(methods.Contains("CompareTo") || nativeMethods.Contains("CompareTo"),
             "natural arm lost its CompareTo compare (general or primitive-typed)");
-        Require(nativeMethods.Contains("CompareTo") && typedSizedBuffers == 2,
-            "primitive natural arm lost its typed CompareTo + two typed sized buffers (Step 12)");
+        Require(nativeMethods.Contains("CompareTo") && typedSizedBuffers == 1,
+            "primitive natural arm lost its typed CompareTo + single sized scratch (Step 13)");
         Require(incumbentUses == 1, "incumbent sort call was not retained exactly once as fallback");
 
         // Step 12: Int natural arm takes the typed Int32 buffers + CompareTo.
@@ -70,8 +73,8 @@ static partial class ExactMutableViewDispatch
                 && native.Type.OrDefault() is TypeNode.Fqn { Name: "System.Int32" }) nativeInt = true;
             if (node is BirNewArraySized sized && sized.Elem.OrDefault() is TypeNode.Fqn { Name: "System.Int32" }) typedIntBuffers++;
         });
-        Require(nativeInt && typedIntBuffers == 2,
-            "natural Int arm lost its typed CompareTo(Int32) + two typed sized buffers (Step 12)");
+        Require(nativeInt && typedIntBuffers == 1,
+            "natural Int arm lost its typed CompareTo(Int32) + single sized scratch (Step 13)");
 
         // Projected element: never rewrite.
         var projected = SortCall("sort", new TypeNode.Projection("out", longType), 1);
