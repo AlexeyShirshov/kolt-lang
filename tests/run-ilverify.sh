@@ -25,19 +25,45 @@
 # Usage: tests/run-ilverify.sh [--audit-baseline] <emitted-test-assembly.dll> [<more.dll> ...]
 set -euo pipefail
 
+# Repo root: the runtime-stdlib allowance below anchors to the exact canonical input assembly
+# path ($ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll), not to a filename substring.
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
 # Known runtime-safe compiler defects (substring -> reason). Keys are narrow fixture/method or
 # emitted-type identifiers so they only mask the documented shape.
 declare -A ILVERIFY_XFAIL=(
 )
 
-# Intentionally unverifiable ECMA-335 IL (substring -> reason). These are not failed tests and not compiler defects:
+# Intentionally unverifiable ECMA-335 IL. These are not failed tests and not compiler defects:
 # `localloc` produces a transient unmanaged pointer, so ILVerify correctly classifies its use as unverifiable. The
 # runtime fixtures validate the resulting stack-buffer writes, reads, bounds behavior, Span interop and byref aliasing.
-# The classifier below additionally requires `Error [Unverifiable]`, preventing these method keys from masking a
-# StackUnexpected, DelegateCtor, or any other verification failure.
+# Two forms are allowed:
+#   * ILVERIFY_UNVERIFIABLE — legacy method-level entries (substring -> reason) that retain their documented
+#     multi-occurrence method semantics; the classifier additionally requires `Error [Unverifiable]` and the exact
+#     `Instruction cannot be verified.` suffix.
+#   * ILVERIFY_UNVERIFIABLE_EXACT — occurrence-specific entries matched by WHOLE-LINE EQUALITY (both path
+#     boundaries and the exact suffix bound by the key) and at most once per input set; a recognized line that
+#     merely contains the key inside another field, a prefixed path, another method/offset/kind, or a duplicate
+#     is a NEW-FAIL.
 declare -A ILVERIFY_UNVERIFIABLE=(
 	["StackBufferTests::stackAllocationAndSpanInterop()"]="by design: stackalloc emits localloc and transient unmanaged-pointer operations; runtime assertions validate the resulting buffer and Span behavior"
 	["ByRefParameterTests::byrefOfAStackSlotEvaluatesItsIndexOnce()"]="by design: taking a stack-buffer slot by reference uses the same localloc-backed unmanaged pointer; runtime assertions validate aliasing and single evaluation"
+)
+# Exact occurrence-specific unverifiable entries (whole-line key -> reason). Whole-line equality binds
+# both path boundaries and the exact suffix; a recognized line containing the key inside another field,
+# a prefixed path, a foreign path/name, another offset/method/kind, or a duplicate is a NEW-FAIL.
+declare -A ILVERIFY_UNVERIFIABLE_EXACT=(
+	# rt stdlib StringBuilder.append(Int/Long) invariant-digit scratch: each stackBuffer<Char>(20)
+	# body (StringBuilderClr.kt:102/:123) emits exactly two [Unverifiable] instructions -- localloc
+	# and the initblk consuming it. Each key is the exact full diagnostic line: the
+	# `[IL]: Error [Unverifiable]: [` prefix, the exact canonical input path, method/signature, IL
+	# offset and the exact `] Instruction cannot be verified.` suffix; matched at most once. A
+	# prefixed path (e.g. /probe-prefix + canonical path), foreign path/name, different identity,
+	# another offset/method/kind, or a duplicate occurrence (including duplicate input path) is a NEW-FAIL.
+	["[IL]: Error [Unverifiable]: [$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll : kolt\$ClrH_kotlin_text_StringBuilder::append([S.P.CoreLib]System.Text.StringBuilder, int32)][offset 0x00000037] Instruction cannot be verified."]="by design: StringBuilder.append(Int) stackBuffer<Char>(20) localloc (transient unmanaged pointer) at this exact offset; runtime fixtures validate the digit scratch"
+	["[IL]: Error [Unverifiable]: [$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll : kolt\$ClrH_kotlin_text_StringBuilder::append([S.P.CoreLib]System.Text.StringBuilder, int32)][offset 0x0000003C] Instruction cannot be verified."]="by design: StringBuilder.append(Int) stackBuffer<Char>(20) initblk consuming the localloc result at this exact offset; same runtime-validated digit scratch"
+	["[IL]: Error [Unverifiable]: [$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll : kolt\$ClrH_kotlin_text_StringBuilder::append([S.P.CoreLib]System.Text.StringBuilder, int64)][offset 0x00000036] Instruction cannot be verified."]="by design: StringBuilder.append(Long) stackBuffer<Char>(20) localloc (transient unmanaged pointer) at this exact offset; runtime fixtures validate the digit scratch"
+	["[IL]: Error [Unverifiable]: [$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll : kolt\$ClrH_kotlin_text_StringBuilder::append([S.P.CoreLib]System.Text.StringBuilder, int64)][offset 0x0000003B] Instruction cannot be verified."]="by design: StringBuilder.append(Long) stackBuffer<Char>(20) initblk consuming the localloc result at this exact offset; same runtime-validated digit scratch"
 )
 declare -A ALLOWED_UNMANAGED_POINTER=()
 
@@ -86,6 +112,7 @@ done
 # to match in exactly one of them). Read by the --audit-baseline dead-key verdict below.
 declare -A MATCHED_XFAIL=()
 declare -A MATCHED_UNVERIFIABLE=()
+declare -A UNVERIFIABLE_MATCH_COUNT=()
 declare -A MATCHED_UNMANAGED_POINTER=()
 declare -A MATCHED_SPAN_RETURN=()
 
@@ -112,8 +139,21 @@ classify_finding() { # <finding line> -> 0 if classified, setting FINDING_CLASS 
 		done
 	fi
 	if [[ "$line" == *"Error [Unverifiable]"* ]]; then
+		# Exact occurrence-specific entries: whole-line equality, at most once per input set.
+		for key in "${!ILVERIFY_UNVERIFIABLE_EXACT[@]}"; do
+			[[ "$line" == "$key" ]] || continue
+			if (( ${UNVERIFIABLE_MATCH_COUNT["$key"]:-0} > 0 )); then
+				return 1
+			fi
+			MATCHED_UNVERIFIABLE["$key"]=1
+			UNVERIFIABLE_MATCH_COUNT["$key"]=1
+			FINDING_CLASS="UNVERIFIABLE"
+			return 0
+		done
+		# Legacy method-level entries: documented substring + exact-suffix, multi-occurrence semantics.
 		for key in "${!ILVERIFY_UNVERIFIABLE[@]}"; do
 			[[ "$line" == *"$key"* ]] || continue
+			[[ "$line" == *" Instruction cannot be verified." ]] || continue
 			MATCHED_UNVERIFIABLE["$key"]=1
 			FINDING_CLASS="UNVERIFIABLE"
 			return 0
@@ -231,7 +271,7 @@ if (( audit )); then
 		echo "FIXED     ilverify:$key — fixed; remove it from the xfail list"
 		rc=1
 	done
-	audit_keys=("${!ILVERIFY_UNVERIFIABLE[@]}")
+	audit_keys=("${!ILVERIFY_UNVERIFIABLE[@]}" "${!ILVERIFY_UNVERIFIABLE_EXACT[@]}")
 	if (( ${#audit_keys[@]} )); then
 		mapfile -t audit_keys < <(printf '%s\n' "${audit_keys[@]}" | LC_ALL=C sort)
 	fi
