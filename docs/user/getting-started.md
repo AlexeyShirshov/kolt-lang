@@ -1,9 +1,10 @@
-# Getting started with Kolt (Kotlin on .NET)
+# SDK usage and build options
 
-Kolt compiles **Kotlin to a normal .NET assembly**. You write ordinary Kotlin, build with
-`dotnet build`, and get a dll/exe that runs on the CLR and can be referenced from C#.
+[Documentation home](../README.md) · [Quickstart for published packages](../start/README.md) · [Reference](../reference/README.md)
 
-Next steps after this page:
+This is the detailed guide to the inherited Kotlin/CLR SDK, including the local-feed workflow for this development checkout. It is not a prerequisite for learning ownership. The current compiler produces ordinary .NET assemblies; the new frontend and checked-resource semantics are development work.
+
+Related reference pages:
 
 - [Using .NET from Kotlin](using-dotnet-from-kotlin.md) — `import System.X` and everything interop.
 - [Kotlin on the CLR — what's different](kotlin-on-clr-differences.md) — the friendly tour of
@@ -12,17 +13,17 @@ Next steps after this page:
 
 ## 1. Prerequisites
 
-- Use the **.NET 10 SDK** for `net10.0`. Starting with **Kolt 0.9.27**, you can also
-  use the **.NET 11 SDK** to target `net11.0`.
+- Use the **.NET 10 SDK** for `net10.0`. The inherited SDK also supports
+  the **.NET 11 SDK** for `net11.0`.
   Both target families support platform qualifiers such as `-windows`. For either target,
   the compiler tools need a **.NET 10 runtime (10.0.12 or later in the 10.0 line)** on the
   build machine (`dotnet --list-runtimes`). A `net11.0` app itself runs on .NET 11.
-- **A Java runtime** — a JDK or JRE, **version 21 or newer** (`java -version`). The
-  Kolt Kotlin compiler front-end (`koltc`) runs on the JVM, so a Java runtime is required to *build*
-  a Kolt project. (Nothing Java is needed to *run* the emitted assembly — it is plain .NET IL.)
+- **A compatible Java runtime** (`java -version`). JDK 25 is used by the current build and CI.
+  The inherited Kolt frontend (`koltc`) runs on the JVM, so Java is required to *build*
+  a project with this frontend. Java is not required to *run* the emitted .NET assembly.
   By default the launcher uses `JAVA_HOME`, or `java` on `PATH` if no home is set.
   To select an installed runtime for just the compiler, set the MSBuild property `KoltJavaHome`
-  to its home directory (for example, `dotnet build -p:KoltJavaHome="/opt/java 21"`).
+  to its home directory (for example, `dotnet build -p:KoltJavaHome="/opt/jdk-25"`).
   An empty property leaves the launcher's environment unchanged. The SDK does not download a runtime.
 
 ## 2. Install
@@ -37,9 +38,9 @@ Kolt ships as five NuGet packages:
 | `Kolt.Stdlib` | the Kotlin standard library compiled for the CLR |
 | `Kolt.Templates` | `dotnet new` project templates |
 
-Kolt packages are not published to a public feed yet. Build them from a Kolt
-checkout with `make pack`; the packages land in that checkout's
-`build/nuget-feed` directory, which is the local source the examples below use.
+The first release is published on nuget.org. For published packages, follow the [short installation guide](../start/README.md).
+
+The remaining examples in this document pin the version of this development checkout. To use an unreleased version, build matching packages with `make pack`; they land in `build/nuget-feed`. Use the local source below instead of mixing those packages with a published version.
 
 For the examples below, create a workspace directory and save this `NuGet.Config` at its root.
 The projects created inside it inherit the package sources. For an existing solution, add the
@@ -104,7 +105,7 @@ fun main(args: Array<String>) {
 }
 ```
 
-Every `.kt` file under the project directory is compiled automatically (like `.cs` in a C#
+Authored `.kolt` and `.kt` files under the project directory are included by the SDK (like `.cs` in a C#
 project). There is no required Kotlin-specific configuration.
 
 ### Multiplatform (`expect`/`actual`)
@@ -132,7 +133,7 @@ dotnet build        # compile only
 dotnet run          # compile + run
 ```
 
-The SDK tracks `.kt` edits in MSBuild's up-to-date checks. Editor project and launch support
+The SDK tracks source-file edits in MSBuild's up-to-date checks. Editor project and launch support
 vary; `dotnet build` and `dotnet run` do not depend on that integration. A C# project can
 reference the output assembly directly via `<ProjectReference>`.
 
@@ -159,7 +160,7 @@ are unchanged. Direct bir2cir invocations accept `--cir-format=json|msgpack`.
 `DebuggableAttribute` with JIT tracking and optimization suppression, without advertising Edit and
 Continue. `DebugSymbols` and `DebugType` do not choose the optimization policy.
 
-Starting with 0.9.20, the SDK normally emits a Portable PDB next to the Kotlin DLL. Use the
+The inherited SDK normally emits a Portable PDB next to the Kotlin DLL. Use the
 matching pair and the original `.kt` files to set a line breakpoint on an executable Kotlin statement in a .NET
 debugger. Set `DebugType=none` to omit the PDB; `DebugType=portable` also works with
 `Optimize=true`. The SDK supports external Portable PDBs, not embedded PDBs.
@@ -212,7 +213,7 @@ so Build/F5 runs the same content check as `dotnet build`.
 
 ### Reference assemblies and native resources
 
-Starting with 0.9.20, set `ProduceReferenceAssembly=true` to also
+Set `ProduceReferenceAssembly=true` to also
 emit a declaration-only reference DLL for project-reference compilation. It preserves signatures,
 generic constraints and Kotlin metadata so C# and Kotlin consumers can compile against it. The
 implementation DLL is still used at runtime; the reference DLL is not a runnable artifact and
