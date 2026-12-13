@@ -2,7 +2,7 @@
 
 [Learn](../README.md) · [Documentation](../../README.md) · [Русская версия](ru/README.md)
 
-**For experienced C# and Go developers who are new to ownership.** No Rust or type theory required. Seven short lessons, about 70 minutes including exercises.
+**For experienced C# and Go developers who are new to ownership.** No Rust or type theory required. Seven short lessons, about 75 minutes including exercises.
 
 An ownership-based language does not just check whether a method exists or whether an argument has the right type. It can check whether the caller still has permission to use a resource, whether a reference remains valid, and whether a resource obligation has been satisfied.
 
@@ -11,7 +11,7 @@ You will learn to distinguish memory reachability from resource authority, read 
 ## Lessons
 
 1. [Why ownership if I already have a GC?](01-why-ownership.md) — 9 min
-2. [Owners, copies and moves](02-move-and-copy.md) — 9 min
+2. [Owners, copies and moves](02-move-and-copy.md) — 13 min
 3. [Linear types: what exactly is counted?](03-linear-and-affine.md) — 10 min
 4. [Borrowing, aliasing and lifetimes](04-borrowing.md) — 11 min
 5. [How the compiler proves the rules](05-checking-paths.md) — 10 min
