@@ -83,7 +83,7 @@ This fragment from a function returning error compiles. A defer after a successf
 
 **Hypothetical pseudocode.** Assume consume finishes a resource and takes ownership:
 
-```text
+```kotlin
 val r = acquire()
 if flag {
     consume(move(r))

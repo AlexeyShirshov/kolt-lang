@@ -97,7 +97,7 @@ fmt.Println(view[0]) // 99
 
 **Hypothetical notation, not implemented Kolt syntax.** Let borrow denote shared access and borrowMut denote exclusive mutable access:
 
-```text
+```kotlin
 fun checksum(data: borrow Buffer): Int { ... }
 fun fill(data: borrowMut Buffer) { ... }
 
@@ -110,7 +110,7 @@ print(total)
 
 The caller remains responsible until release. The following alternative should be rejected because the view is needed after release:
 
-```text
+```kotlin
 val buffer = rentBuffer(1024)
 val view = borrow(buffer)
 release(move(buffer)) // Desired error: live borrow.

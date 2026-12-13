@@ -83,7 +83,7 @@ return f.Close()
 
 **Гипотетический псевдокод.** Пусть consume завершает ресурс и забирает владение:
 
-```text
+```kotlin
 val r = acquire()
 if flag {
     consume(move(r))

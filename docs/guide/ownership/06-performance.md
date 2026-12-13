@@ -56,7 +56,7 @@ Both languages can already implement efficient designs. The additional benefit s
 
 **Hypothetical pseudocode.** A compiler pipeline could use an arena with a checked lifetime:
 
-```text
+```kotlin
 withArena { arena ->
     val ast = parse(source, arena)
     val bound = bind(borrow(ast), arena)

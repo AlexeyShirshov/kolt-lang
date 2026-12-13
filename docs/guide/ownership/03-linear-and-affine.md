@@ -60,7 +60,7 @@ Automatic destruction, even when it releases memory, is not proof of completing 
 
 **Hypothetical pseudocode.** Suppose openTransaction returns a linear obligation which must be discharged by commit or rollback. For simplicity assume both operations succeed and consume the obligation:
 
-```text
+```kotlin
 val tx = openTransaction()
 if success {
     commit(move(tx))

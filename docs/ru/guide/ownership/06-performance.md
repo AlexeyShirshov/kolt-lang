@@ -56,7 +56,7 @@ Go может не копировать элементы, передавая с�
 
 **Гипотетический псевдокод.** Компилятор мог бы использовать арену с проверяемым временем жизни:
 
-```text
+```kotlin
 withArena { arena ->
     val ast = parse(source, arena)
     val bound = bind(borrow(ast), arena)

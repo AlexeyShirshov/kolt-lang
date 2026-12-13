@@ -60,7 +60,7 @@ Helper-функции получают срезы. Договорённость:
 
 **Гипотетические обозначения, не спецификация языка.** Типы ниже выражают роли из предыдущих уроков:
 
-```text
+```kotlin
 rent(size: Int): owned Buffer
 fill(data: borrowMut Buffer): Unit
 checksum(data: borrow Buffer): Int
@@ -69,7 +69,7 @@ publish(data: owned Buffer): Unit
 
 Предположим, что publish принимает обязательство на всех предусмотренных исходах (реальный API должен определить поведение при ошибке).
 
-```text
+```kotlin
 val message = rent(1024)
 fill(borrowMut(message))
 val digest = checksum(borrow(message))

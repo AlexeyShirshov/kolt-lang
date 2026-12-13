@@ -85,7 +85,7 @@ func readClosedFile() error {
 
 **Псевдокод. Такой синтаксис и проверки пока не реализованы.** Допустим, openFile возвращает владеющее значение, а close принимает его и закрывает файл.
 
-```text
+```kotlin
 val file = openFile("data.txt")
 print(file.read())
 close(file)

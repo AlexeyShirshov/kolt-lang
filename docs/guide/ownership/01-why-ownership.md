@@ -85,7 +85,7 @@ If the file was opened and closed successfully, Read returns an error. Go permit
 
 **Pseudocode. This syntax and these checks are not implemented.** Suppose openFile returns an owning value, and close takes it and closes the file.
 
-```text
+```kotlin
 val file = openFile("data.txt")
 print(file.read())
 close(file)

@@ -125,7 +125,7 @@ Ordinary compilation permits assignment; the copylocks analyzer used by go vet c
 
 **Hypothetical notation, not a language decision.** Imagine an explicitly copyable Point and a non-copyable owned Buffer:
 
-```text
+```kotlin
 val p = Point(10, 20)        // Assume Point is copyable.
 val q = p                    // Copy; p and q are valid.
 

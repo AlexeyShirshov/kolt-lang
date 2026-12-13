@@ -97,7 +97,7 @@ fmt.Println(view[0]) // 99
 
 **Гипотетический псевдокод, не реализованный синтаксис.** Пусть borrow обозначает разделяемое заимствование, borrowMut — исключительное изменяемое:
 
-```text
+```kotlin
 fun checksum(data: borrow Buffer): Int { ... }
 fun fill(data: borrowMut Buffer) { ... }
 
@@ -110,7 +110,7 @@ print(total)
 
 Вызывающая сторона отвечает за буфер до release. Следующий вариант должен отклоняться, потому что представление понадобится после освобождения:
 
-```text
+```kotlin
 val buffer = rentBuffer(1024)
 val view = borrow(buffer)
 release(move(buffer)) // Желаемая ошибка: живое заимствование.
