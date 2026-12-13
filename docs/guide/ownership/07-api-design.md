@@ -56,20 +56,22 @@ fmt.Println(digest)
 
 The helper functions receive slices. The agreement is that they do not keep the buffer beyond the permitted period, and that the caller returns it once. Go does not revoke the slice after Put. Sending a slice through a channel likewise does not automatically prevent the sender using it again.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
-**Hypothetical notation, not a language specification.** The types below represent roles introduced in previous lessons:
+*Kolt design model.*
 
-```text
-rent(size: Int): owned Buffer
-fill(data: borrowMut Buffer): Unit
-checksum(data: borrow Buffer): Int
-publish(data: owned Buffer): Unit
+The function signatures use the types introduced in previous lessons:
+
+```kotlin
+fun rent(size: Int): owned Buffer
+fun fill(data: borrowMut Buffer): Unit
+fun checksum(data: borrow Buffer): Int
+fun publish(data: owned Buffer): Unit
 ```
 
-Assume publish accepts the obligation on every covered outcome (a real API must specify its failure behavior).
+In this example, `publish` takes ownership on all covered execution paths, including failure. The API contract defines its error handling.
 
-```text
+```kotlin
 val message = rent(1024)
 fill(borrowMut(message))
 val digest = checksum(borrow(message))
@@ -78,7 +80,7 @@ print(digest)
 // message is no longer available to this caller.
 ```
 
-The compiler should reject retaining the read-only view past its valid lifetime, a conflicting mutation and using the owner after transfer. Passing a native borrow to arbitrary .NET code must not silently extend its lifetime. Options include a checked/trusted synchronous contract, verified retention until I/O completes, valid transfer, or independent copied data.
+The compiler rejects references retained beyond their lifetime, mutations of the buffer during a conflicting borrow, and uses of moved values. Passing a native borrow to arbitrary .NET code must not silently extend its lifetime. Options include a checked/trusted synchronous contract, verified retention until I/O completes, valid transfer, or independent copied data.
 
 This course does not decide the syntax, memory layout, destructor semantics or complete interop rules. Those are separate [Kolt design tasks](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/roadmap.md).
 
@@ -102,7 +104,7 @@ Choose a role for each operation:
 
 </details>
 
-Even in C# or Go, these distinctions improve reviews and API design. The intended Kolt improvement is to enforce them for a specified safe subset. **A value has a type, access has a permission and a lifetime, and a resource may carry an obligation.**
+In C# and Go, developers document these rules and check them in code review. In the Kolt design model, the compiler enforces them for checked code.
 
 Further reading: [.NET memory ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [Go sync.Pool](https://pkg.go.dev/sync#Pool), [Kolt design principles](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/design-principles.md).
 

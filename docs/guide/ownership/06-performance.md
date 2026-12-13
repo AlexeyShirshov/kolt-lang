@@ -52,11 +52,13 @@ Go can avoid copying elements by sharing a slice. Its escape analysis can someti
 
 Both languages can already implement efficient designs. The additional benefit sought here is a compiler-enforced contract, not the invention of zero-copy processing.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
-**Hypothetical pseudocode.** A compiler pipeline could use an arena with a checked lifetime:
+*Kolt design model.*
 
-```text
+An example of using an arena with a checked lifetime in a compiler pipeline:
+
+```kotlin
 withArena { arena ->
     val ast = parse(source, arena)
     val bound = bind(borrow(ast), arena)
@@ -64,7 +66,7 @@ withArena { arena ->
 } // Arena storage can be reclaimed here.
 ```
 
-This assumes all temporary data belongs to the arena and references cannot escape. The emitted output must be independent or explicitly transferred. A future checked allocation-effect contract could distinguish managed and native allocations; no such production feature is promised yet.
+In this example, `parse` and `bind` allocate temporary data in the arena. The compiler checks that references to these data do not survive the arena's release. The output from `emit` does not depend on released storage: it resides separately or is transferred under a valid ownership contract. Allocation-effect contracts are intended to cover managed and native allocations; their precise rules remain under development.
 
 Ownership does not imply stack placement, free moves, zero allocations or a GC-free process. On .NET, arbitrary managed objects cannot be manually freed because a source binding moved. Native allocation, cleanup, synchronization, cache locality and bounds checks still have costs. NativeAOT also does not automatically remove GC.
 

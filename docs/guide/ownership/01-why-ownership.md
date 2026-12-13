@@ -4,91 +4,118 @@
 
 ## Why do we need ownership?
 
-A garbage collector prevents many memory errors. But an application also rents buffers, opens files, acquires locks and starts transactions. These resources have rules: return the buffer once, close the file, release the lock, finish the transaction. Keeping the object reachable does not make every use of it valid.
+In C# and Go, a garbage collector can reclaim an object once it becomes unreachable. But it does not decide when to return an array to a pool, close a file, or finish a transaction.
 
-The motivation for ownership is to let the compiler enforce these rules where possible, rather than making every caller remember them.
+Suppose a function returns an array to a pool while another part of the program still holds a reference to that array. The garbage collector will not catch the mistake. The array still exists, but the pool may give it to another renter who changes its contents.
+
+We want to catch these mistakes at compile time, before the program runs.
 
 ## Terms
 
 | Term | Meaning |
 |---|---|
-| Resource | Something with a limited period of valid use, such as a rented buffer or an open file. |
-| Owner | The holder of the right and responsibility to manage a resource, including transferring or releasing it. |
-| Alias | Another reference or view of the same resource or storage. |
-| Lifetime | The interval in which a resource or a particular access is valid. |
-| Reachability | Whether a managed object can still be reached through live references. |
+| Resource | Memory, an open file, a rented buffer, or another object with a defined way to finish using it. |
+| Ownership | Rules that let the compiler determine which value can be used to access, transfer or release a resource. |
+| Owner | A value that owns a resource. For example, a variable holding an owned open file contains the owning value. It can be used to close the file or transfer ownership to another function. |
+| Alias | Another reference to the same object or region of memory. |
+| Lifetime | The period during which a value or reference can be used. |
+| Reachability | Whether an object can be reached through a chain of references from live program roots, such as live local variables. |
 
-A garbage collector (GC) generally decides which managed objects may be reclaimed from their reachability. It does not generally track API-specific rights to use or release resources.
+We start with a simple model in which a resource has one owner. Shared ownership, automatic cleanup and linear obligations are separate topics.
 
 ## How it works
 
-Think of a rental agreement, not just a memory address. An owner has responsibility for a resource. Other code may have permission to access it temporarily. When the agreement ends, that permission ends too.
+Suppose a function opens a file and stores the result in a variable called file. It needs to read and then close the file. If this function is responsible for closing it, the value in file is the owner in our model.
+
+A compiler with checked ownership can distinguish three operations:
+
+- Use: read data from the open file.
+- Transfer: pass the owning value to another function. The original value can no longer be used; the recipient can now close the file.
+- Release: close the file. After that, the program cannot read or close it again through the old owning value.
+
+Another function does not need ownership just to read the file. It can receive a temporary reference without the ability to close it. While that reference is still needed, the owner must not close the file. This is borrowing; lesson 4 covers it in detail.
 
 ```text
-Acquire → valid resource access → release
-                                   │
-                                   └─ further access is invalid
+file: opened → read → close → no further use
 ```
 
-The same bytes can remain allocated after release. A checked ownership model aims to reject uses whose permission has ended, as well as incompatible releases. Later lessons explain transfer, obligations and temporary access separately.
+The file object may remain allocated after it has been closed. But it no longer represents an open file. This is the distinction the compiler needs to track.
 
-## How familiar languages handle it
+## How C# and Go handle it
 
-### C#: reachability is not ownership
+### C#: a rented array
 
-This fragment deliberately violates the pool contract:
+This fragment deliberately violates the ArrayPool contract:
 
 ```csharp
 using System.Buffers;
 
 var pool = ArrayPool<byte>.Shared;
-var rented = pool.Rent(1024);
-var alias = rented;
-pool.Return(rented);
-Console.WriteLine(alias[0]); // Compiles; invalid use of the lease.
+var buffer = pool.Rent(1024);
+var alias = buffer;
+
+pool.Return(buffer);
+Console.WriteLine(alias[0]); // Compiles, but the array has been returned.
 ```
 
-The reference keeps the array reachable. The pool is nevertheless entitled to reuse its storage after Return. C# does not generally revoke every alias when a lease ends.
+Rent lends an array to the caller. Until Return, the caller can read and modify it. After Return, it must not access the array: the pool may give it to another renter.
 
-### Go: a resource can be closed while references remain
+In C#, both variables contain references to the same array. Return does not make those variables unavailable to the compiler. The garbage collector does not help either: alias still refers to an existing array.
+
+### Go: an open file
 
 ```go
-f, err := os.Open("data.txt")
-if err != nil {
+func readClosedFile() error {
+    f, err := os.Open("data.txt")
+    if err != nil {
+        return err
+    }
+    alias := f
+    if err := f.Close(); err != nil {
+        return err
+    }
+    _, err = alias.Read(make([]byte, 1))
     return err
 }
-alias := f
-_ = f.Close()
-_, err = alias.Read(make([]byte, 1)) // Compiles; read of a closed file.
-return err
 ```
 
-This is a fragment inside a function returning error; the second operation is expected to fail. The GC and the file API solve different problems. Go's ordinary pointer assignment does not express exclusive resource authority.
+If the file was opened and closed successfully, Read returns an error. Go permits this function to compile. The variables f and alias point to the same file object; closing the file does not make further uses of those pointers a compile-time error.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
-**Illustrative pseudocode; not implemented Kolt syntax.** Suppose a rental API returns a value whose validity is tied to the lease:
+*Kolt design model.*
 
-```text
+The buffer API signatures are:
+
+```kotlin
+fun rentBuffer(size: Int): owned Buffer
+fun release(buffer: owned Buffer): Unit
+```
+
+These signatures show the contracts, not the implementations. `owned Buffer` denotes a value that owns the buffer: rentBuffer transfers ownership to the caller, and release accepts ownership and returns the buffer to the pool. The `move` operation explicitly transfers ownership.
+
+```kotlin
 val buffer = rentBuffer(1024)
 buffer[0] = 42
-release(buffer)      // Ends ownership and the lease.
-print(buffer[0])     // Desired compile-time error.
+release(move(buffer))
+print(buffer[0]) // Compile-time error: buffer was moved.
 ```
 
-The desired guarantee is that a checked program cannot access the buffer after returning it to the pool. It does not require native allocation or elimination of the GC. How ownership transfers and references are represented is a separate design choice.
+Before the release call, buffer holds the owning value. With move, that value is transferred to release. The compiler marks the original value as moved and rejects the last line. It rejects a second `release(move(buffer))` for the same reason.
+
+The difference from ordinary Kotlin is not the release call but the checked owned contract and move operation. The check happens at compile time, independently of the garbage collector. The next lesson explains copying and moving in detail.
 
 ## Check your understanding
 
-If you assign null to rented after Return in the C# example, is the violation eliminated?
+Would assigning null to buffer after Return in the C# example solve the problem?
 
 <details><summary>Answer</summary>
 
-No. The alias still refers to the array. Clearing one variable does not prove that other references are no longer used. Ownership is about the validity of access, not simply whether an object still exists.
+No. The variable alias still refers to the same array. Every remaining reference must stop accessing the array after it is returned to the pool. Clearing one variable does not establish that.
 
 </details>
 
-Further reading: [.NET buffer ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [ArrayPool.Return](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.return), [Go File.Close](https://pkg.go.dev/os#File.Close).
+Further reading: [ArrayPool.Return](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.return), [.NET buffer ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [Go File.Close](https://pkg.go.dev/os#File.Close).
 
 ---
 

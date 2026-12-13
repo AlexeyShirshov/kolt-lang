@@ -121,21 +121,23 @@ Ordinary compilation permits assignment; the copylocks analyzer used by go vet c
 
 **Summary:** C# and Go already provide value copies and explicit data duplication. Neither generally lets a type forbid copying its exclusive owner and automatically invalidate the old binding on transfer. That missing guarantee is the intended addition.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
-**Hypothetical notation, not a language decision.** Imagine an explicitly copyable Point and a non-copyable owned Buffer:
+*Kolt design model.*
 
-```text
-val p = Point(10, 20)        // Assume Point is copyable.
+In this example, `Point` is a copyable type and `owned Buffer` is a non-copyable owning type:
+
+```kotlin
+val p = Point(10, 20)        // Point is a copyable type.
 val q = p                    // Copy; p and q are valid.
 
-val a = allocateBuffer(1024) // Assume Buffer has exclusive ownership.
+val a: owned Buffer = rentBuffer(1024) // a owns the buffer.
 val b = move(a)              // Transfer; no second buffer allocation implied.
-release(b)
+release(move(b))
 // print(a.size)             // If uncommented: error, a was moved.
 ```
 
-The compiler would check the type's copyability and whether the source still has permission to be used. An explicit clone operation could allocate independent storage if the type provides it. The actual syntax and default value categories are still open design choices.
+The compiler checks whether the type permits copying and whether the original value is still available. The assignment `q = p` copies the `Point`, whereas `move(a)` transfers ownership of the buffer and makes the original value unavailable. If the type provides `clone`, that operation duplicates the value according to the type's rules — for example, by allocating separate storage for the buffer's data.
 
 ## Check your understanding
 

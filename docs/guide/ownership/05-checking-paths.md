@@ -79,21 +79,26 @@ This fragment from a function returning error compiles. A defer after a successf
 
 **What is missing in both:** a unified type-system check relating resource state, reference validity and completion across control flow.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
-**Hypothetical pseudocode.** Assume consume finishes a resource and takes ownership:
+*Kolt design model.*
 
-```text
+The `consume` function takes an owning value and finishes using the resource:
+
+```kotlin
+fun acquire(): owned Resource
+fun consume(resource: owned Resource): Unit
+
 val r = acquire()
-if flag {
+if (flag) {
     consume(move(r))
 }
-consume(move(r)) // Desired error: r may already be consumed.
+consume(move(r)) // Compile-time error: r may already be moved.
 ```
 
-Remove the first consume and keep a single common consumption after the condition to make the example valid under this model.
+The compiler rejects the second `consume` call: on one path, `r` is already moved. To fix the code, remove the first call and consume the resource once after the conditional.
 
-The analysis could also enforce a transaction protocol:
+The same kind of analysis checks transaction states:
 
 ```text
 Open ──commit succeeds──> Committed ──finish──> Done

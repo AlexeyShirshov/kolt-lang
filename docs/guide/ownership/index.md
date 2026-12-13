@@ -4,7 +4,7 @@
 
 **For experienced C# and Go developers who are new to ownership.** No type-theory background is required. Seven sequential lessons with exercises.
 
-An ownership-based language does not just check whether a method exists or whether an argument has the right type. It can check whether the caller still has permission to use a resource, whether a reference remains valid, and whether a resource obligation has been satisfied.
+An ordinary compiler checks whether a method exists and whether an argument has the right type. A compiler with checked ownership can also detect attempts to read a closed file, access a buffer after returning it to a pool, and other resource-usage errors.
 
 You will learn to distinguish memory reachability from resource authority, read moves and borrows, recognize affine versus linear use, understand why the compiler analyzes control flow, and evaluate performance claims.
 
@@ -20,7 +20,9 @@ You will learn to distinguish memory reachability from resource authority, read 
 
 ## How to use the examples
 
-Each lesson introduces the motivation and terms, explains the mechanism, compares C# and Go and their limitations, and then demonstrates hypothetical Kolt. C# and Go fragments use ordinary language semantics; place Go statements inside a function with the appropriate imports. Intentional errors are labeled. Blocks marked pseudocode illustrate possible checked-resource contracts, **not implemented Kolt syntax**. The course does not require a Kolt installation.
+**Implementation status.** This course describes the Kolt ownership design model. The examples explain the syntax and rules of that model; the current compiler does not yet implement them in full. Kolt examples are not runnable programs.
+
+Each lesson introduces the motivation and terms, explains the mechanism, compares C# and Go and their limitations, and then explains Kolt's rules. C# and Go fragments use ordinary language semantics; place Go statements inside a function with the appropriate imports. Intentional errors are labeled.
 
 A successful compilation in an example proves only the relevant supported rule, not arbitrary program correctness. The current Kolt release does not provide the full ownership/linear/lifetime system described here.
 
@@ -28,7 +30,7 @@ A successful compilation in an example proves only the relevant supported rule, 
 
 | Term | Meaning in this course |
 |---|---|
-| Owner | Holds the responsibility for a resource/value and its permitted transfer or destruction. |
+| Owner | A value that owns a resource. It can be used to access, transfer ownership of, or release that resource according to its rules. |
 | Alias | Another reference/view to the same storage or resource. |
 | Move | Transfer ownership; previous binding is no longer valid as owner. |
 | Copy / clone | Duplicate a copyable value / perform explicit type-defined duplication. |

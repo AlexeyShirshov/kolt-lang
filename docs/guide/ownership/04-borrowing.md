@@ -93,11 +93,13 @@ fmt.Println(view[0]) // 99
 
 **What is missing:** ordinary slices do not express a checked read-only, exclusive or nonescaping borrow. The GC can keep the backing array reachable, but API contracts still determine valid use.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
-**Hypothetical notation, not implemented Kolt syntax.** Let borrow denote shared access and borrowMut denote exclusive mutable access:
+*Kolt design model.*
 
-```text
+`borrow` denotes a shared borrow; `borrowMut` denotes an exclusive mutable borrow:
+
+```kotlin
 fun checksum(data: borrow Buffer): Int { ... }
 fun fill(data: borrowMut Buffer) { ... }
 
@@ -108,12 +110,12 @@ release(move(buffer))
 print(total)
 ```
 
-The caller remains responsible until release. The following alternative should be rejected because the view is needed after release:
+Neither `fill` nor `checksum` takes ownership of the buffer. The caller retains ownership until `release`. The compiler rejects the following code because `view` is used after the buffer is released:
 
-```text
+```kotlin
 val buffer = rentBuffer(1024)
 val view = borrow(buffer)
-release(move(buffer)) // Desired error: live borrow.
+release(move(buffer)) // Compile-time error: the borrow is still in use.
 print(view[0])
 ```
 
