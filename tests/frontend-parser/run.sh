@@ -44,6 +44,9 @@ resolved_java="$(command -v java || true)"
 	exit 1
 }
 
+echo "== verify-frontend: gate selector wiring =="
+bash "$TESTS/gate-selection.sh"
+
 echo "== verify-frontend: build the frontend library, CLI adapter and tests (no Java) =="
 "$DOTNET" build "$COMPONENT" -c "$CONFIGURATION" -v minimal --nologo
 "$DOTNET" build "$CLI_PROJECT" -c "$CONFIGURATION" -v minimal --nologo

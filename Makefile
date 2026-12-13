@@ -124,16 +124,17 @@ pack: toolchain stdlib ## the 5 NuGet packages (Sdk/Sdk.Mpp/Toolchain/Stdlib/Tem
 # its prerequisite cache coherent across shards and recursive make invocations.
 verify: export KOLT_BUILD_CONFIGURATION ?= Release
 verify-%: export KOLT_BUILD_CONFIGURATION ?= Release
-verify: ## run ALL gates (the canonical set + the packaged-SDK release gate)
+verify: ## run ALL gates (the canonical core set + the standalone frontend component gate + the packaged-SDK release gate)
 	+$(MAKE) verify-core
+	+$(MAKE) verify-frontend
 	+$(MAKE) verify-packaged-sdk
 
-# The canonical gate set EXCEPT the packaged-SDK gate. CI invokes the independently-runnable shard
-# aggregates below. `verify-test-corpus` deliberately keeps schema/sanity after NUnit because those gates
+# The canonical gate set EXCEPT the standalone frontend component gate and the packaged-SDK gate. CI
+# invokes the independently-runnable shard aggregates below; the frontend component has its own job.
+# `verify-test-corpus` deliberately keeps schema/sanity after NUnit because those gates
 # inspect the fresh BIR/CIR corpus emitted by that run. `make verify` remains the complete local set.
-verify-core: ## every gate except the packaged-SDK release gate
+verify-core: ## every gate except the standalone frontend component and packaged-SDK gates
 	+$(MAKE) verify-tests
-	+$(MAKE) verify-frontend
 	+$(MAKE) verify-schema verify-sanity
 	+$(MAKE) verify-lowering
 	+$(MAKE) verify-integration

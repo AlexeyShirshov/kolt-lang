@@ -12,7 +12,7 @@ suite_line() { # [gate.sh arguments...]
 FULL_SUITES="$(suite_line --full)"
 [[ -n "$FULL_SUITES" && "$FULL_SUITES" != '(none)' ]] || die "could not obtain the FULL suite set"
 [[ " $FULL_SUITES " != *' packagedsdk '* ]] || die "ordinary --full unexpectedly includes packagedsdk"
-expected_full="compiler_tests frontend_parser schema sanity lowering stdlib_upstream stdlib_source_array msbuild targetuniverse csharp14 pinvoke dll2klib gate_selection"
+expected_full="compiler_tests schema sanity lowering stdlib_upstream stdlib_source_array msbuild targetuniverse csharp14 pinvoke dll2klib gate_selection"
 [[ "$FULL_SUITES" == "$expected_full" ]] || die "FULL must cover every canonical core gate once: got '$FULL_SUITES'"
 
 assert_suites() { # <fixture-name> <changed-path> <expected suites>
@@ -45,9 +45,6 @@ done
 assert_suites stdlib-snapshot-test tests/stdlib-common-upstream/upstream-v2.4.21.sha256 stdlib_upstream
 assert_suites source-owned-array-test tests/stdlib-source-array/SourceArrayProbe.kt stdlib_source_array
 assert_suites ilverify-harness tests/ilverify/test_harness.py compiler_tests
-assert_suites frontend-component src/compiler/frontend/Syntax/Ast.cs frontend_parser
-assert_suites frontend-cli src/compiler/frontend-cli/Program.cs frontend_parser
-assert_suites frontend-tests tests/frontend-parser/ParserTests.cs frontend_parser
 assert_suites trimmed-flow-driver tests/ilverify/trimmed-control-flow/Program.cs targetuniverse
 for path in tests/support/nunit/cohort.sh tests/support/nunit/record-ir.targets tests/run-nunit-tests.sh; do
 	assert_suites nunit-cohort "$path" 'compiler_tests schema sanity'

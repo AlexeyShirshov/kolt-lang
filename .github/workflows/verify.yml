@@ -15,6 +15,7 @@
 # Jobs:
 #   prerequisites (ubuntu)  — build and pack once; upload the same-SHA tools and local NuGet feed.
 #   verify-core/* (ubuntu)  — independent checks and the joined test-corpus gate.
+#   frontend-parser (ubuntu) — the standalone .NET-only frontend component gate (#59).
 #   verify        (ubuntu)  — aggregate shard result; preserves the existing required-check name.
 #   packaged-sdk  (ubuntu)  — the packaged-nupkg release gate, on its own so a packaging break is
 #                             attributed and blocks independently of the functional gates. It consumes
@@ -133,9 +134,6 @@ jobs:
           - name: compile-fail
             target: verify-compile-fail
             timeout: 30
-          - name: frontend
-            target: verify-frontend
-            timeout: 15
           - name: lowering
             target: verify-lowering
             timeout: 30
@@ -192,6 +190,25 @@ jobs:
           KOLT_VERIFY_PREBUILT_FEED: '1'
           KOLT_VERIFY_PREBUILT_TOOLS: '1'
         run: make ${{ matrix.target }}
+
+  # The frontend component is a standalone gate, like packaged-sdk: it deliberately installs no JDK,
+  # because the ordinary build/test path must need .NET only (#59). Its own Java tripwire fails the
+  # gate on any Java invocation. The aggregate `verify` job requires it.
+  frontend:
+    name: frontend-parser
+    needs: prerequisites
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: make verify-frontend (standalone .NET-only frontend parser/AST/diagnostics gate)
+        run: make verify-frontend
 
   verify_nunit:
     name: verify-nunit / ${{ matrix.shard }}
@@ -276,7 +293,7 @@ jobs:
 
   # Keep the historical `verify` required-check name while exposing each shard's own failure.
   verify:
-    needs: [verify_core, verify_nunit, verify_corpus, packaged-sdk]
+    needs: [verify_core, verify_nunit, verify_corpus, frontend, packaged-sdk]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -286,15 +303,18 @@ jobs:
           SHARD_RESULT: ${{ needs.verify_core.result }}
           NUNIT_RESULT: ${{ needs.verify_nunit.result }}
           CORPUS_RESULT: ${{ needs.verify_corpus.result }}
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
           PACKAGED_SDK_RESULT: ${{ needs['packaged-sdk'].result }}
         run: |
           echo "verify-core shards: $SHARD_RESULT"
           echo "NUnit shards: $NUNIT_RESULT"
           echo "test corpus: $CORPUS_RESULT"
+          echo "frontend component: $FRONTEND_RESULT"
           echo "packaged-sdk: $PACKAGED_SDK_RESULT"
           test "$SHARD_RESULT" = success
           test "$NUNIT_RESULT" = success
           test "$CORPUS_RESULT" = success
+          test "$FRONTEND_RESULT" = success
           test "$PACKAGED_SDK_RESULT" = success
 
   # ---- the packaged-nupkg release gate (Linux), distinct + release-blocking (GitHub #160) ---------

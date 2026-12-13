@@ -8,9 +8,10 @@
 # Make suite targets to invoke and whether to force a clean stdlib rebuild first.
 #
 # It is a SELECTOR, not a new gate: --full runs verify-core with a clean stdlib rebuild;
-# --release adds packaged SDK and matches canonical `make verify`, required before merge.
-# The change-aware subset is a DEV convenience. Unrecognized inputs fall back to the complete core set,
-# retaining any explicitly selected packaged consumers. A wrong skip is worse than a slow gate.
+# --release adds the standalone frontend component gate and the packaged SDK and matches canonical
+# `make verify`, required before merge. The change-aware subset is a DEV convenience. Unrecognized
+# inputs fall back to the complete core set, retaining any explicitly selected packaged consumers.
+# A wrong skip is worse than a slow gate.
 #
 # CHANGE SOURCE (default): the union of committed diff vs main (git diff main...HEAD), staged, unstaged,
 # and untracked paths. Override by passing explicit paths as arguments (e.g. `gate.sh src/compiler/ilemit`).
@@ -31,10 +32,11 @@
 #                                          MSBuild + target-universe + P/Invoke + DLL-to-KLIB E2E + packaged SDK
 #                                          (the unchanged koltc launcher is reused)
 #   src/compiler/frontend/** | frontend-cli/** -> frontend parser/AST/diagnostics gate
+#                                          (standalone component gate; included by --release)
 #   src/compiler/ir/bir-common/** | koltc/** | dll2klib/** | src/stdlib/**
 #                                       -> FULL + packaged SDK + clean stdlib (shared/upstream compiler inputs)
 #   tests/{basic,interop,coroutines,roundtrip}/** -> compiler tests
-#   tests/frontend-parser/**            -> frontend parser/AST/diagnostics gate
+#   tests/frontend-parser/**            -> frontend parser/AST/diagnostics gate (standalone component gate)
 #   tests/run-ilverify.sh              -> compiler tests + C# ABI + P/Invoke + DLL-to-KLIB E2E + packaged SDK
 #   anything else                      -> FULL
 #
@@ -50,7 +52,7 @@ Change-aware wrapper over the tests/ suites: runs the minimal correct rebuild + 
 subset for the changed paths (default: git-detected). Prints exactly what it chose and WHY.
 
   --full        run the complete verify-core set with a clean stdlib rebuild (core gates only)
-  --release     --full plus the packaged-SDK gate (matches \`make verify\`)
+  --release     --full plus the standalone frontend component gate and the packaged-SDK gate (matches \`make verify\`)
   -n, --dry-run print the selected rebuilds + suites and exit WITHOUT running anything
   PATH...       classify these explicit paths instead of the git-detected change set
   -h, --help    this help
@@ -183,7 +185,9 @@ declare -A SUITE_TARGET=(
 	[packagedsdk]=verify-packaged-sdk
 )
 
-FULL_SUITES=(compiler_tests frontend_parser schema sanity lowering stdlib_upstream stdlib_source_array msbuild targetuniverse csharp14 pinvoke dll2klib gate_selection)
+FULL_SUITES=(compiler_tests schema sanity lowering stdlib_upstream stdlib_source_array msbuild targetuniverse csharp14 pinvoke dll2klib gate_selection)
+# The standalone frontend component gate (#59) is selected by frontend paths and included by
+# --release, matching the top-level `make verify`; it is not part of the canonical core set.
 
 # ---- compute the plan -----------------------------------------------------------------------------
 mapfile -t CHANGES < <(collect_changes)
@@ -192,8 +196,10 @@ if (( FULL )); then
 	CLEAN=1
 	for s in "${FULL_SUITES[@]}"; do want "$s"; done
 	(( RELEASE )) && want packagedsdk
+	(( RELEASE )) && want frontend_parser
 	reason "--full: complete verify-core set + clean stdlib rebuild"
 	(( RELEASE )) && reason "--release: + verify-packaged-sdk"
+	(( RELEASE )) && reason "--release: + standalone frontend parser gate"
 elif (( ${#CHANGES[@]} == 0 )); then
 	reason "(no changes detected vs main and no explicit paths given)"
 else
