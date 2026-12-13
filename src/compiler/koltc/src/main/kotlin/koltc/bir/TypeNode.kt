@@ -1,4 +1,4 @@
-// Generated from docs/bir-cir.schema.json by scripts/generate-ir-model.py.
+// Generated from docs/specs/compiler/ir/bir-cir.schema.json by scripts/generate-ir-model.py.
 // Structural model; the boundary codec is generated in TypeNodeJson.kt.
 package koltc.bir
 
