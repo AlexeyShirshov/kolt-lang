@@ -129,9 +129,9 @@ Ordinary compilation permits assignment; the copylocks analyzer used by go vet c
 val p = Point(10, 20)        // Assume Point is copyable.
 val q = p                    // Copy; p and q are valid.
 
-val a = allocateBuffer(1024) // Assume Buffer has exclusive ownership.
+val a: owned Buffer = rentBuffer(1024) // Assume Buffer has exclusive ownership.
 val b = move(a)              // Transfer; no second buffer allocation implied.
-release(b)
+release(move(b))
 // print(a.size)             // If uncommented: error, a was moved.
 ```
 

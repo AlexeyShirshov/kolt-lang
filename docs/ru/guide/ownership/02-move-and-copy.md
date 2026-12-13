@@ -129,9 +129,9 @@ _ = other
 val p = Point(10, 20)        // Допустим, Point копируемый.
 val q = p                    // Copy: доступны p и q.
 
-val a = allocateBuffer(1024) // Buffer имеет исключительное владение.
+val a: owned Buffer = rentBuffer(1024) // Buffer имеет исключительное владение.
 val b = move(a)              // Передача, не обязательно новая аллокация.
-release(b)
+release(move(b))
 // print(a.size)             // Если раскомментировать: ошибка, a перемещён.
 ```
 

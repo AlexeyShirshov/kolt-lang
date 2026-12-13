@@ -61,10 +61,10 @@ Helper-функции получают срезы. Договорённость:
 **Гипотетические обозначения, не спецификация языка.** Типы ниже выражают роли из предыдущих уроков:
 
 ```kotlin
-rent(size: Int): owned Buffer
-fill(data: borrowMut Buffer): Unit
-checksum(data: borrow Buffer): Int
-publish(data: owned Buffer): Unit
+fun rent(size: Int): owned Buffer
+fun fill(data: borrowMut Buffer): Unit
+fun checksum(data: borrow Buffer): Int
+fun publish(data: owned Buffer): Unit
 ```
 
 Предположим, что publish принимает обязательство на всех предусмотренных исходах (реальный API должен определить поведение при ошибке).

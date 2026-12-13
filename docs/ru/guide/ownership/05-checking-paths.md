@@ -84,8 +84,11 @@ return f.Close()
 **Гипотетический псевдокод.** Пусть consume завершает ресурс и забирает владение:
 
 ```kotlin
+fun acquire(): owned Resource
+fun consume(resource: owned Resource): Unit
+
 val r = acquire()
-if flag {
+if (flag) {
     consume(move(r))
 }
 consume(move(r)) // Желаемая ошибка: r мог быть потреблён.

@@ -61,10 +61,10 @@ The helper functions receive slices. The agreement is that they do not keep the 
 **Hypothetical notation, not a language specification.** The types below represent roles introduced in previous lessons:
 
 ```kotlin
-rent(size: Int): owned Buffer
-fill(data: borrowMut Buffer): Unit
-checksum(data: borrow Buffer): Int
-publish(data: owned Buffer): Unit
+fun rent(size: Int): owned Buffer
+fun fill(data: borrowMut Buffer): Unit
+fun checksum(data: borrow Buffer): Int
+fun publish(data: owned Buffer): Unit
 ```
 
 Assume publish accepts the obligation on every covered outcome (a real API must specify its failure behavior).

@@ -83,18 +83,25 @@ If the file was opened and closed successfully, Read returns an error. Go permit
 
 ## How it works in Kolt
 
-**Pseudocode. This syntax and these checks are not implemented.** Suppose openFile returns an owning value, and close takes it and closes the file.
+**Proposed syntax, not yet implemented.** Consider the buffer API signatures.
 
 ```kotlin
-val file = openFile("data.txt")
-print(file.read())
-close(file)
-print(file.read()) // Compile-time error: the file has been closed.
+fun rentBuffer(size: Int): owned Buffer
+fun release(buffer: owned Buffer): Unit
 ```
 
-The compiler should reject the last line. If ownership were transferred to another function instead, the compiler should also reject subsequent uses of file. The next lesson explains transfer.
+These signatures show the contracts, not the implementations. `owned Buffer` denotes a value that owns the buffer: rentBuffer transfers ownership to the caller, and release accepts ownership and returns the buffer to the pool. The `move` operation explicitly transfers ownership.
 
-These checks do not require removing the GC. They concern how a resource is used, not where its object is stored.
+```kotlin
+val buffer = rentBuffer(1024)
+buffer[0] = 42
+release(move(buffer))
+print(buffer[0]) // Compile-time error: buffer was moved.
+```
+
+Before the release call, buffer holds the owning value. With move, that value is transferred to release. The compiler marks the original value as moved and rejects the last line. It must reject a second release(move(buffer)) for the same reason.
+
+The difference from ordinary Kotlin is not the release call but the checked owned contract and move operation. The check happens at compile time, independently of the garbage collector. The next lesson explains copying and moving in detail.
 
 ## Check your understanding
 

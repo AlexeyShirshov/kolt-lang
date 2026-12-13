@@ -84,8 +84,11 @@ This fragment from a function returning error compiles. A defer after a successf
 **Hypothetical pseudocode.** Assume consume finishes a resource and takes ownership:
 
 ```kotlin
+fun acquire(): owned Resource
+fun consume(resource: owned Resource): Unit
+
 val r = acquire()
-if flag {
+if (flag) {
     consume(move(r))
 }
 consume(move(r)) // Desired error: r may already be consumed.
