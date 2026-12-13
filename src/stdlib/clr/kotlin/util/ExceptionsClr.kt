@@ -8,7 +8,7 @@
 )
 // Throwable maps to System.Exception. Detailed output preserves opaque descriptions
 // and explicitly adds stack and logical graph details; CLR-wide ToString is unchanged.
-// See docs/design-stdlib-compilation.md "THE CANONICAL ROADMAP".
+// See docs/specs/compiler/build/compilation.md "THE CANONICAL ROADMAP".
 
 package kotlin
 

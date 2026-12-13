@@ -6,7 +6,7 @@ using Kolt.Bir;
 // The flattened NullableAttribute (NRT) byte walk, shared across the decl-position NRT collection (params / method
 // returns / fields / properties). The CLR-facing suspend Task return uses the same traversal with an explicit
 // convention: Unit reference positions occupy bytes, whereas ordinary declarations and their Kolt reader
-// skip them (docs/kolt-semantics.md §9). Kolt reads the bridge's logical suspend result instead.
+// skip them (docs/specs/legacy/kotlin-clr-semantics.md §9). Kolt reads the bridge's logical suspend result instead.
 // A reference type's
 // `?` no longer rides a decl-level scalar flag nor a `System.Nullable<>` wrapper — it is stripped to the bare type by
 // BirTypeLowering, and its nullability is carried HERE as a `NullableAttribute` byte array (RoundtripMetadata folds it
@@ -90,7 +90,7 @@ static class NullableFlags
                 // projects to, and the reader answers `void` and `Unit` with one rule (dll2klib seeds `kotlin.Unit`
                 // into its value-name set), so writing a byte here would put every later byte in the slot one position
                 // off — `Pair<Unit, String?>` re-imported as `Pair<Unit!, String>`. It is a Kolt deviation from what
-                // csc would flatten for the `Unit` CLASS, and it is stated as one in docs/kolt-semantics.md § 9.
+                // csc would flatten for the `Unit` CLASS, and it is stated as one in docs/specs/legacy/kotlin-clr-semantics.md § 9.
                 if (f.Name == "kotlin.Unit" && convention == Convention.KotlinDeclaration) return false;
                 // Physical head selection may discard semantic arguments. Ask the representation owner before
                 // reserving their byte positions; retain their original annotation wrappers when they survive.

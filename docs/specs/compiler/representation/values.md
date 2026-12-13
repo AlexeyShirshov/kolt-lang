@@ -29,7 +29,7 @@ collection aliases such as `List<Int>` use `object`, while exact native declarat
 their CLR interface types. Nullable generic storage is also positional: an open `T?` uses `object`,
 and a possibly-value nullable argument such as `Box<Int?>` uses an erased argument with its source
 type retained in metadata. These are storage rules owned by `bir2cir`, not Kotlin source-type changes.
-See [kolt-semantics.md](../../legacy/kotlin-clr-semantics.md) §§2, 5c, and 9c-bis.
+See [kotlin-clr-semantics.md](../../legacy/kotlin-clr-semantics.md) §§2, 5c, and 9c-bis.
 
 ### Number is a Kotlin classifier over native values
 
@@ -52,7 +52,7 @@ original Kotlin bound is preserved in metadata. No public runtime `kotlin.Number
 carry separate Kotlin facts. Array storage follows the array representation contract: for example,
 `Array<Number>` uses `object[]`, while an `Array<out Number>` view can retain a native numeric array
 through `System.Array`. The detailed classifier and array rules are in
-[kolt-semantics.md §5-number](../../legacy/kotlin-clr-semantics.md#5-number-number-values-keep-native-clr-boxing-authored-subclasses-use-nominal-slots).
+[kotlin-clr-semantics.md §5-number](../../legacy/kotlin-clr-semantics.md#5-number-number-values-keep-native-clr-boxing-authored-subclasses-use-nominal-slots).
 
 ### Artifact and layer ownership
 
@@ -157,7 +157,7 @@ stdlib CharSequence extensions already accepted string directly.
 `tests/roundtrip/consumer/fixtures/CharSequenceSupertypeTests.kt`, and the corresponding metadata
 inspector cover restoration of source supertypes through a separately compiled assembly.
 
-See [kolt-semantics.md §5b](../../legacy/kotlin-clr-semantics.md#5b-charsequence-is-string-on-the-clr--an-immutable-snapshot-not-a-live-view)
+See [kotlin-clr-semantics.md §5b](../../legacy/kotlin-clr-semantics.md#5b-charsequence-is-string-on-the-clr--an-immutable-snapshot-not-a-live-view)
 for the user-visible deviation and [architecture.md](../architecture.md) for layer ownership.
 
 ---
@@ -190,7 +190,7 @@ Arities 0–16 use BCL `Func` carriers. Arities 17–22 use the stdlib's canonic
 its accompanying `KAction` definitions remain part of the compiler-owned wide-delegate surface.
 An extension or context receiver counts toward the arity. Non-suspend arities above 22 are currently
 refused by `bir2cir`; suspend function values use object state-machine carriers and have no delegate
-arity limit. See [kolt-semantics.md §8e-bis](../../legacy/kotlin-clr-semantics.md#8e-bis-ordinary-kotlin-function-values-use-identity-preserving-delegate-carriers).
+arity limit. See [kotlin-clr-semantics.md §8e-bis](../../legacy/kotlin-clr-semantics.md#8e-bis-ordinary-kotlin-function-values-use-identity-preserving-delegate-carriers).
 
 ### Native CLR delegate boundary
 
@@ -208,7 +208,7 @@ an explicit SAM constructor selects the delegate type.
 A literal bound directly to a native callback keeps its exact signature, including Span parameters
 and byref-like results. Stored ordinary function operands enter their carrier representation before
 SAM adaptation. Erasing native Span slots to `object` would require illegal boxing and is not valid.
-See [kolt-semantics.md §8e](../../legacy/kotlin-clr-semantics.md#8e-a-net-delegate-is-a-nominal-kotlin-fun-interface).
+See [kotlin-clr-semantics.md §8e](../../legacy/kotlin-clr-semantics.md#8e-a-net-delegate-is-a-nominal-kotlin-fun-interface).
 
 ### Metadata and layer ownership
 

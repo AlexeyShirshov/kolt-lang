@@ -135,12 +135,12 @@ TypeRef from the same trusted definition metadata; it never recovers source iden
 
 ## Build modes
 
-`bir2cir` distinguishes metadata, runtime, and application builds. The frontend emits one BIR representation; mode-specific physical representation is selected below the frontend boundary. See [design-compiler-modes.md](build/compilation.md#compiler-build-modes) for the artifact matrix.
+`bir2cir` distinguishes metadata, runtime, and application builds. The frontend emits one BIR representation; mode-specific physical representation is selected below the frontend boundary. See [compilation.md](build/compilation.md#compiler-build-modes) for the artifact matrix.
 
 ## Sources of truth
 
-- [kolt-semantics.md](../legacy/kotlin-clr-semantics.md): user-visible Kotlin-to-CLR behavior and deliberate Kotlin/JVM differences.
+- [kotlin-clr-semantics.md](../legacy/kotlin-clr-semantics.md): user-visible Kotlin-to-CLR behavior and deliberate Kotlin/JVM differences.
 - [bir-cir-spec.md](ir/bir-cir-spec.md): serialized backend contract.
-- [design-compiler-modes.md](build/compilation.md#compiler-build-modes): mode-specific lowering and attribute rules.
+- [compilation.md](build/compilation.md#compiler-build-modes): mode-specific lowering and attribute rules.
 - [GitHub Issues](https://github.com/tmyt/dotkt/issues): the only task and bug backlog.
 - The implementation and verification scripts: final authority for current mechanics when explanatory documents lag.

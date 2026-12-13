@@ -259,7 +259,7 @@ sealed partial class Emitter
     // Active physical loop anchors, keyed only by the exact CIR-authored identity.
     readonly List<(int id, Label cont, Label brk)> _loops = new();
     // CFG block-IR labels: `label`/`goto`/`brIf` (E-0.5). Forward references need every label defined up-front,
-    // so EmitMethodBody/EmitCtorBody prescans the whole body. id -> IL Label. See docs/bir-cir-spec.md.
+    // so EmitMethodBody/EmitCtorBody prescans the whole body. id -> IL Label. See docs/specs/compiler/ir/bir-cir-spec.md.
     Dictionary<int, Label> _cfgLabels;
     Type _methodRetType;
     TypeInfo _curTi;   // the TypeInfo whose method/ctor body is being emitted (for a synthesized-event accessor's backing field)

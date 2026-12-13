@@ -22,7 +22,7 @@ generator_spec.loader.exec_module(generator)
 
 class PhaseCompositionTests(unittest.TestCase):
     def setUp(self):
-        self.definitions = copy.deepcopy(json.loads((ROOT / "docs/bir-cir.schema.json").read_text())["$defs"])
+        self.definitions = copy.deepcopy(json.loads((ROOT / "docs/specs/compiler/ir/bir-cir.schema.json").read_text())["$defs"])
 
     def test_current_profiles_are_closed(self):
         self.assertEqual(2, len(outputs(ROOT, self.definitions)))

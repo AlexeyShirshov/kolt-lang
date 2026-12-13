@@ -1,7 +1,7 @@
 @file:Suppress("ACTUAL_WITHOUT_EXPECT", "NO_ACTUAL_FOR_EXPECT", "NOTHING_TO_INLINE")
 
 // The iterator bridge between Kotlin's collection protocol (Iterator.hasNext()/next()) and the BCL's
-// (IEnumerator.MoveNext()/Current). Design: docs/design-clr-collection-binding.md. NEVER bind Kotlin Iterator -> CLR
+// (IEnumerator.MoveNext()/Current). Design: docs/specs/compiler/representation/collections.md. NEVER bind Kotlin Iterator -> CLR
 // IEnumerator directly (the semantics differ); bind Iterable -> IEnumerable and bridge here. Proven working (a @Clr List
 // iterated via this adapter yields its elements). The REVERSE direction — a Kotlin Iterable implementor owing the CLR a
 // GetEnumerator — cannot be written in Kotlin at all (IEnumerator<T> and the non-generic IEnumerator declare two

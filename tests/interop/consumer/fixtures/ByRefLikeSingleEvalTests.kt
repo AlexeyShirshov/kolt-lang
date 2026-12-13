@@ -1,6 +1,6 @@
 // A BYREF-LIKE (`ref struct`) value at a call that FILLS a default argument.
 //
-// Every value a call supplies is a binding of its evaluation plan (docs/bir-cir-spec.md §2.7) — mandatory, not an
+// Every value a call supplies is a binding of its evaluation plan (docs/specs/compiler/ir/bir-cir-spec.md §2.7) — mandatory, not an
 // optimisation — so a byref-like argument is bound like any other value and Kotlin's order is never traded for it.
 // What byref-like-ness decides is only the PHYSICAL form of that binding, and that is decided once, later, by
 // liveness: a value dead before every suspension stays a MoveNext local, where a `ref struct` is perfectly legal, and

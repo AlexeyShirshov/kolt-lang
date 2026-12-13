@@ -4,7 +4,7 @@ Current Kotlin/CLR coroutine behavior, retained while the legacy path and librar
 
 ## Kotlin `suspend` to CLR ABI
 
-This document fixes the public boundary between Kotlin coroutines and ordinary CLR callers. The internal lowering is described in [design-coroutine-cold-core-task-bridge.md](#coroutine-cold-core--clr-task-bridge-design-note).
+This document fixes the public boundary between Kotlin coroutines and ordinary CLR callers. The internal lowering is described in [coroutines.md](#coroutine-cold-core--clr-task-bridge-design-note).
 
 ### Public contract
 

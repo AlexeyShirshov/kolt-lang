@@ -7,12 +7,12 @@
 #
 # The rules below are covered today.
 #
-#   docs/bir-cir-spec.md §2.7 — a pass that changes a node's RESULT TYPE rewrites or deletes its `sty`. bir2cir
+#   docs/specs/compiler/ir/bir-cir-spec.md §2.7 — a pass that changes a node's RESULT TYPE rewrites or deletes its `sty`. bir2cir
 #   checks this on the fully-passed BIR, just before BirTypeLowering strips the stamp, so the emitted CIR corpus
 #   can never witness it and neither can Kotlin source (the violation is a pass bug, not a program).
 #   `reject-stale-sty-after-passes` is that witness.
 #
-#   docs/kolt-semantics.md §7a — a call-evaluation-plan binding that NOTHING reads is EVALUATED anyway, unless
+#   docs/specs/legacy/kotlin-clr-semantics.md §7a — a call-evaluation-plan binding that NOTHING reads is EVALUATED anyway, unless
 #   evaluating it is genuinely unobservable (bir-common/ValueStability.cs, Q2). Two fixtures are the same plan either
 #   side of that line — a `staticField` read (its declaring type's initializer can print, throw, mutate) and a `const`
 #   — and they must lower differently.
@@ -22,7 +22,7 @@
 #   oblivious wrapper always wraps a made-not-null type) and which no input in the corpus has yet produced through a
 #   pass. `oblivious-over-nullable-byte` pins the bytes so the precedence cannot be re-decided arm by arm.
 #
-#   docs/kolt-semantics.md §7b — a slot whose type cannot be derived is a REFUSAL, never `kotlin.Any`. Those
+#   docs/specs/legacy/kotlin-clr-semantics.md §7b — a slot whose type cannot be derived is a REFUSAL, never `kotlin.Any`. Those
 #   refusals are invariant asserts: they cannot fire on the BIR the frontend produces, which is exactly why no
 #   Kotlin source can witness them. The `reject-*` documents below are the witness, so the asserts cannot be
 #   silently defeated by a later change that stops deriving (or stops checking).

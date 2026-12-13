@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # NUnit gate driver for the Basic, Interop, Coroutines, and Roundtrip suites.
-# See docs/design-nunit-test-harness.md.
+# See docs/specs/compiler/testing.md.
 #
 # It drives the test projects against the LOCALLY-BUILT Kolt SDK (build/nuget-feed via tests/nuget.config,
 # design D4) and enforces the audit's machine-readable governance:
@@ -37,11 +37,11 @@ STDLIB_RT_DLL="$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll"
 #     count + ilverify (see TASK 2). ---------------------------------------------------------------------------
 PROJECTS=(
 	"tests/basic"
-	# Coroutine / suspend lane (docs/design-nunit-test-harness.md §4 "coroutine (+ the one shared harness)"): its
+	# Coroutine / suspend lane (docs/specs/compiler/testing.md §4 "coroutine (+ the one shared harness)"): its
 	# OWN suite project (subject-split: basic · interop · coroutines · roundtrip) for the cold-core state-machine
 	# family. tests/support/coroutines provides the shared kolt.support.blockOn drive imported by the fixtures.
 	"tests/coroutines"
-	# ProjectReference round-trip lane (docs/design-nunit-test-harness.md §3; playbook §3): a producer Kolt library
+	# ProjectReference round-trip lane (docs/specs/compiler/testing.md §3; playbook §3): a producer Kolt library
 	# is consumed via <ProjectReference> as its BUILT dll (dll2klib re-import, NOT source) by this NUnit consumer.
 	"tests/roundtrip/consumer"
 	# A local CharSequence implementation retains polymorphic receivers assembly-wide. Keep this independent

@@ -33,7 +33,7 @@ class ClrBackendArtifact(
  * JVM pipeline, so by the time we get here [input] already holds fully-resolved Kotlin IR.
  *
  * It walks each file to emit BIR — the portable backend IR
- * consumed by bir2cir before ilemit emits CIL. See docs/architecture.md.
+ * consumed by bir2cir before ilemit emits CIL. See docs/specs/compiler/architecture.md.
  */
 object ClrBackendPhase : PipelinePhase<koltc.pipeline.ClrFir2IrPipelineArtifact, ClrBackendArtifact>(
 	name = "ClrBackendPhase",

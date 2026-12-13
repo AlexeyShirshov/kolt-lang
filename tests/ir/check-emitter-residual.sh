@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Every member lookup left in ilemit must carry, at its site, the reason the external-member rule in
-# docs/architecture.md allows it.
+# docs/specs/compiler/architecture.md allows it.
 #
 # The enforced condition is that ilemit performs no member selection. A prose claim of that shape decays the
 # moment someone adds a lookup to a file nobody re-reads, so it is checked here. Every direct singular lookup is
@@ -52,7 +52,7 @@ done <<< "$hits"
 if (( found )); then
 	echo "EMITTER RESIDUAL: RED — a member lookup with no stated reason."
 	echo "  Either the member belongs in CIR as a resolved memberRef, or mark the site '$MARK: <reason>'"
-	echo "  and make sure the adjacent reason satisfies the external-member rule in docs/architecture.md."
+	echo "  and make sure the adjacent reason satisfies the external-member rule in docs/specs/compiler/architecture.md."
 	exit 1
 fi
 # Generic frames must come from CIR declarations. A frame minted in the delegate emitter may only be an encoding
