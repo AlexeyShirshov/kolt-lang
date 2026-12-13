@@ -383,7 +383,8 @@ static partial class ForeignStarProjectionBinding
                 (recv, args) => {
                     var fallback = Fallback(recv, args);
                     return selected.ReturnsVoid || IsObjectish(projected) ? fallback : SourceCast(projected, fallback);
-                });
+                },
+                argumentTypes: ClrMemberResolution.ExactParameterTypes(refs, selected.Method, nativeClass));
         if (!applied && input.MethodArguments.Length == 0 && !adapt
             && ExactMutableViewDispatch.TrySourceView(owner, refs, type => _projectValueType(type, false),
                 out var nativeView, out var family))
@@ -395,7 +396,8 @@ static partial class ForeignStarProjectionBinding
                 (recv, args) => {
                     var fallback = Fallback(recv, args);
                     return selected.ReturnsVoid || IsObjectish(projected) ? fallback : SourceCast(projected, fallback);
-                });
+                },
+                argumentTypes: ClrMemberResolution.ExactParameterTypes(refs, selected.Method, directOwner));
         }
         var runtime = Fallback(receiver, arguments);
         if (selected.ReturnsVoid) return runtime;

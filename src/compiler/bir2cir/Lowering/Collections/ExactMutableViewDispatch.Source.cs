@@ -48,14 +48,51 @@ static partial class ExactMutableViewDispatch
             value => direct((BirLocal)value), value => fallback((BirLocal)value), authoredSlot);
 
     // Both dispatch branches use the same actual argument initializers. Cache
-    // the already-evaluated guard before boxing these ordinary value-ABI slots;
-    // moving them before the guard would change failure/evaluation order.
+    // the already-evaluated guard before capturing these ordinary value-ABI
+    // slots; moving them before the guard would change failure/evaluation
+    // order. When the caller supplies the closed native parameter types
+    // (argumentTypes), each slot is captured at that concrete type instead
+    // of the boxed Any slot: the direct branch consumes the typed slot and
+    // only the fallback conversion boxes, so the hot direct arm allocates
+    // nothing for value-typed operands. Without a supplied type the slot
+    // stays the historical boxed Any capture.
+    static bool IsAnySlotType(TypeNode type) => type switch {
+        TypeNode.Fqn { Name: "System.Object" or "object" or "kotlin.Any" } => true,
+        TypeNode.Nullable nullable => IsAnySlotType(nullable.Of),
+        TypeNode.Oblivious oblivious => IsAnySlotType(oblivious.Of),
+        _ => false,
+    };
+
+    // A typed capture slot must evaluate its operand at the slot type, not
+    // through a pre-boxing cast to the erased Any slot (which would box and
+    // immediately unbox). When the operand is such an Any cast around an
+    // expression already typed at a concrete type, capture the inner
+    // expression instead: same single evaluation, no intermediate box, and
+    // the fallback conversion re-boxes from the typed slot on its cold
+    // path. Any other shape keeps the expression verbatim.
+    static IBirExpression TypedSlotInit(IBirExpression value, TypeNode slotType)
+    {
+        if (slotType == null || IsAnySlotType(slotType)) return value;
+        var current = value;
+        while (current is BirCast cast && IsAnySlotType(cast.Type.OrDefault()))
+        {
+            var inner = cast.E.OrDefault();
+            if (inner == null) return value;
+            if (inner is BirLocal local && !IsAnySlotType(local.Sty.OrDefault())) return inner;
+            if (inner is BirCast) { current = inner; continue; }
+            var innerType = BirNodeType.Of(inner as BirGraphNode);
+            return innerType != null && !IsAnySlotType(innerType) ? inner : value;
+        }
+        return value;
+    }
+
     internal static BirValueBlock Wrap(ReferenceMetadataIndex refs, IBirExpression receiver, TypeNode.Fqn view, int? family, TypeNode resultType,
         IReadOnlyList<IBirExpression> arguments,
         Func<BirLocal, IReadOnlyList<IBirExpression>, IBirExpression> direct,
-        Func<BirLocal, IReadOnlyList<IBirExpression>, IBirExpression> fallback, TypeNode authoredSlot = null)
+        Func<BirLocal, IReadOnlyList<IBirExpression>, IBirExpression> fallback, TypeNode authoredSlot = null,
+        IReadOnlyList<TypeNode> argumentTypes = null)
     {
-        var renderer = new SourceViewRenderer(arguments);
+        var renderer = new SourceViewRenderer(arguments, argumentTypes);
         return (BirValueBlock)RenderView(renderer, refs, receiver, view, family, resultType,
             value => direct((BirLocal)value, renderer.ArgumentReads()),
             value => fallback((BirLocal)value, renderer.ArgumentReads()), authoredSlot);
@@ -64,9 +101,16 @@ static partial class ExactMutableViewDispatch
     sealed class SourceViewRenderer : ViewRenderer<IBirExpression>
     {
         readonly IReadOnlyList<IBirExpression> _arguments;
+        readonly IReadOnlyList<TypeNode> _argumentTypes;
         readonly List<IBirStatement> _postGuard = new();
         string[] _argumentNames;
-        internal SourceViewRenderer(IReadOnlyList<IBirExpression> arguments = null) => _arguments = arguments;
+        internal SourceViewRenderer(IReadOnlyList<IBirExpression> arguments = null, IReadOnlyList<TypeNode> argumentTypes = null)
+        {
+            _arguments = arguments;
+            // A mismatched type list can never be trusted positionally.
+            _argumentTypes = argumentTypes != null && arguments != null && argumentTypes.Count == arguments.Count
+                ? argumentTypes : null;
+        }
         internal IReadOnlyList<IBirExpression> ArgumentReads()
             => _argumentNames.Select(name => (IBirExpression)new BirLocal { Name = name }).ToArray();
         static OptionalField<IBirExpression> E(IBirExpression value) => OptionalField<IBirExpression>.Of(value);
@@ -103,10 +147,18 @@ static partial class ExactMutableViewDispatch
                 var name = _argumentNames[index] = CallEvalLowering.FreshBindingId();
                 // The reflection ABI already owns this boxed object slot; no
                 // foreign declaration TV is interpreted as a caller variable.
-                // The direct branch also reads this explicit boxed slot. Its
-                // extra boxing cost belongs in the eventual paired benchmark;
-                // it is not hidden by guessing an unstamped argument's type.
-                _postGuard.Add(new BirVariable { Name = name, Type = new TypeNode.Nullable(Copy(Any)), Init = E(_arguments[index]) });
+                // When the caller supplied the closed native parameter type
+                // for this slot, capture at exactly that type: the direct
+                // branch reads the typed slot with no operand boxing, and
+                // the fallback branch's own conversion to the reflection ABI
+                // boxes from the typed slot on that cold path only. The type
+                // is never guessed from the argument node; without a supplied
+                // type the historical boxed slot is kept verbatim. Byref
+                // slots have no capture-local form and keep the boxed slot.
+                var slotType = _argumentTypes?[index] is { } supplied && supplied is not TypeNode.ByRef
+                    ? Copy(supplied) : new TypeNode.Nullable(Copy(Any));
+                _postGuard.Add(new BirVariable { Name = name, Type = slotType,
+                    Init = E(TypedSlotInit(_arguments[index], slotType)) });
             }
             return new BirLocal { Name = guard };
         }
