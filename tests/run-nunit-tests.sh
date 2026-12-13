@@ -142,6 +142,9 @@ if [[ "$shard" != roundtrip ]]; then
 	python3 "$ROOT/tests/assert-uuid-entropy.py" \
 		"$STDLIB_RT_DLL" "$ROOT/build/clr-stdlib-rt/cir" \
 		"$ROOT/build/nunit-uuid-entropy-il.log"
+	python3 "$ROOT/tests/assert-rt-determinism.py" \
+		"$ROOT/build/clr-stdlib-rt/cir" \
+		"$ROOT/build/nunit-rt-determinism.log"
 fi
 
 # Build the tiny local package used by PackageReferenceTests. It deliberately reaches the Kotlin consumer as a
