@@ -2,69 +2,134 @@
 
 [Course](index.md) · Lesson 4 of 7 · [Русский](../../ru/guide/ownership/04-borrowing.md)
 
-## A borrow is access, not responsibility
+## Why do we need borrowing?
 
-A function that calculates a checksum does not need to own its input. In Rust:
+A checksum function needs to read a buffer, not take responsibility for returning it. Moving ownership into every helper would be inconvenient; cloning a buffer for every read would waste memory. We need temporary access without transferring ownership.
 
-```rust
-fn checksum(bytes: &[u8]) -> u32 {
-    bytes.iter().map(|&b| u32::from(b)).sum()
-}
+## Terms
 
-fn main() {
-    let data = vec![10, 20, 30];
-    println!("{}", checksum(&data)); // 60
-    println!("{}", data.len());      // 3
-}
-```
+| Term | Meaning |
+|---|---|
+| Borrow | Temporary permission to access a value without receiving ownership. |
+| Shared borrow | Read access, compatible with other readers of the same region. |
+| Exclusive mutable borrow | Permission to change a region without conflicting access to that region. |
+| Lifetime | The interval or region in which a reference may validly be used. |
+| Escape | A reference reaches a place where it can be used beyond its permitted lifetime. |
+| Borrow checker | Compiler analysis enforcing borrowing, aliasing and lifetime rules. |
 
-The function temporarily borrows a view. The caller remains the owner; no clone of the vector is needed. A mutable borrow, such as `&mut [u8]`, grants exclusive access to the borrowed region for the relevant lifetime. Multiple ordinary shared borrows may coexist; conflicting mutable/shared accesses may not. Rust has controlled interior-mutability mechanisms, so this is a model for ordinary references, not a claim that shared access never changes any state.
+## How it works
 
-Why exclusivity? Consider this compile-fail example:
+A simple borrowing discipline allows several readers or one exclusive writer of the same region. It is not enough that the owner exists: every reference must remain valid for its allowed lifetime, and conflicting access must be prevented. The exact handling of disjoint fields and regions is a language-design question.
 
-```rust
-fn main() {
-    let mut data = vec![10, 20];
-    let first = &data[0];
-    data.push(30);        // Error: mutable access while first is still needed.
-    println!("{first}");
-}
-```
-
-Push may reallocate the vector, invalidating the reference. Rust rejects the conflicting access even if this particular allocation would have had spare capacity. Move the println before push and the example can compile: the borrow is no longer needed afterward. Lexical scope and the needed lifetime of a reference are different concepts.
+Consider a view into a growable buffer. If the buffer reallocates, the view may point to old storage. If the owner is released while the view is still needed, the view becomes invalid.
 
 ```text
-owner  ────────────────────────────── drop
-borrow       ├──── last use ────┤
-                       owner cannot be consumed here
-                                safe to use owner afterward
+Owner:  ├───────────────────────────────┤ release
+Borrow:        ├────────────┤
+               valid access
+                            owner can resume exclusive access
 ```
 
-A returned reference must be tied to a valid source. This function is legal:
+A compiler can determine when a borrow is no longer needed, possibly before the lexical block ends. Returning a view of a caller-owned input may be valid under a lifetime contract; returning a view of memory released on return is not. Lifetime constraints do not themselves extend the life of storage.
 
-```rust
-fn first(bytes: &[u8]) -> &u8 {
-    &bytes[0]
+## How familiar languages handle it
+
+### C#: Span and reference safety
+
+```csharp
+static int Sum(ReadOnlySpan<byte> bytes)
+{
+    int total = 0;
+    foreach (byte b in bytes)
+        total += b;
+    return total;
+}
+
+byte[] data = { 10, 20, 30 };
+Console.WriteLine(Sum(data)); // 60
+```
+
+The call passes a view, not a copy of the array. C# also checks some reference lifetimes. For instance, this intentionally invalid method cannot return a span into its own stack allocation:
+
+```csharp
+static Span<int> Invalid()
+{
+    Span<int> local = stackalloc int[4];
+    return local; // Compile-time error.
 }
 ```
 
-It returns a reference into the caller's input; lifetime elision supplies the relationship. Returning a reference into a locally created vector is invalid. Return the vector or an owned value instead. Lifetime annotations describe validity relationships; they do not magically extend storage.
+The ref struct and scoped rules cover important forms of escape. But a read-only view does not make the backing storage immutable:
 
-## C# and Go already have pieces of this idea
+```csharp
+byte[] data = { 10, 20 };
+ReadOnlySpan<byte> view = data;
+data[0] = 99;
+Console.WriteLine(view[0]); // 99
+```
 
-C# Span and ReadOnlySpan represent views. ref struct and scoped rules prevent some reference escapes, especially references to stack data. They are not a general exclusive-borrow checker or proof of ArrayPool lease validity. Multiple spans may alias the same array. Go slices also represent views; the garbage collector can keep backing memory reachable, but ordinary slices do not impose exclusive ownership transfer.
+**What is missing:** general exclusive-borrow checking across aliases and proof that a view of a pooled array is not used after the lease ends.
 
-## Try it
+### Go: slices
 
-Why is passing a raw pointer to an arbitrary foreign function not equivalent to passing a checked borrow?
+```go
+func sum(data []byte) int {
+    total := 0
+    for _, b := range data {
+        total += int(b)
+    }
+    return total
+}
+```
+
+A slice passes a view of its backing array without copying the elements. It may also be modified or retained by the receiving function.
+
+```go
+data := []byte{10, 20}
+view := data[:1]
+data[0] = 99
+fmt.Println(view[0]) // 99
+```
+
+**What is missing:** ordinary slices do not express a checked read-only, exclusive or nonescaping borrow. The GC can keep the backing array reachable, but API contracts still determine valid use.
+
+## What this could look like in Kolt
+
+**Hypothetical notation, not implemented Kolt syntax.** Let borrow denote shared access and borrowMut denote exclusive mutable access:
+
+```text
+fun checksum(data: borrow Buffer): Int { ... }
+fun fill(data: borrowMut Buffer) { ... }
+
+val buffer = rentBuffer(1024)
+fill(borrowMut(buffer))
+val total = checksum(borrow(buffer))
+release(move(buffer))
+print(total)
+```
+
+The caller remains responsible until release. The following alternative should be rejected because the view is needed after release:
+
+```text
+val buffer = rentBuffer(1024)
+val view = borrow(buffer)
+release(move(buffer)) // Desired error: live borrow.
+print(view[0])
+```
+
+For calls to .NET code, the checker needs a verified or explicitly trusted contract about whether the called code may retain a reference. Read-only is not the same as nonescaping. The exact interoperability boundary is future design work.
+
+## Check your understanding
+
+Does ReadOnlySpan ensure the underlying array never changes? Can an arbitrary external function safely receive a temporary borrow if it may retain the reference?
 
 <details><summary>Answer</summary>
 
-A foreign implementation may retain the pointer in a global, field, callback or background task. A safe borrow boundary needs a verified or explicitly trusted nonescape/lifetime contract, a suitably restricted adapter, or a copy/managed ownership mechanism. The signature alone cannot prove behavior of arbitrary foreign code.
+No. The span restricts mutation through that view, not all aliases. A retained reference needs a sufficient lifetime contract, a valid ownership transfer, or independent storage. The compiler cannot assume that unknown external code respects the contract.
 
 </details>
 
-Further reading: [Rust borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html), [lifetimes](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html), [C# ref safety and scoped](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/variables), [.NET memory usage guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines).
+Further reading: [C# reference safety](https://learn.microsoft.com/en-us/dotnet/csharp/write-safe-efficient-code), [.NET memory ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [Go slices](https://go.dev/blog/slices-intro).
 
 ---
 

@@ -2,51 +2,85 @@
 
 [Course](index.md) · Lesson 6 of 7 · [Русский](../../ru/guide/ownership/06-performance.md)
 
-Ownership is a rule about authority and lifetime. Allocation strategy is a separate decision. Do not confuse "owned" with "stack allocated" or "linear" with "GC-free".
+## Why should ownership affect performance?
 
-## Where the gains can come from
+Many managed programs allocate temporary objects or defensively copy data because the ownership and lifetime of the original storage are uncertain. If these facts become statically known, a compiler and library may have more opportunities to reuse storage safely. Ownership is not a memory placement rule or an automatic speedup.
 
-Consider processing 1,000 messages. Suppose each message contains a buffer and ten processing stages need to read it. If every stage duplicates the buffer, copying and allocations grow with the number of stages. Borrowed read-only views can avoid those copies. Ownership transfer can pass a buffer to a new stage without allocating another buffer. An exclusive mutable borrow can allow safe reuse of storage rather than making a defensive copy.
+## Terms
 
-There is also a reclamation opportunity: if a compiler can prove all uses of a native buffer are complete, it can arrange deterministic release. For groups of values with a common lifetime (for example a compiler's temporary AST), an arena may allocate many objects from larger blocks and release those blocks together after the last valid use.
+| Term | Meaning |
+|---|---|
+| Managed allocation | Allocation managed by the runtime and its collector. |
+| Native allocation | Storage acquired outside the ordinary managed heap. |
+| Deterministic release | Releasing a resource at a defined program event, under specified execution rules. |
+| Arena | Storage allocated in larger blocks and reclaimed together when its lifetime ends. |
+| Allocation effect | A proposed contract describing which allocation operations a function may perform, including through calls. |
+
+## How it works
+
+Suppose 1,000 messages of 4 KiB each go through ten read-only stages. If each stage makes a full copy, the stages copy 40,960,000 bytes (about 39 MiB), excluding object overhead. If all can read a valid borrowed view, those particular copies are unnecessary. This is an illustrative calculation, not a benchmark.
+
+Move can transfer a descriptor rather than duplicate its storage. Exclusive access can allow in-place modification. A known common lifetime can make arena reclamation feasible:
 
 ```text
-allocate arena
-  parse → bind → analyze → emit
-  all temporary arena references end
-release arena
+Acquire arena → parse → bind → analyze → emit → release arena
 ```
 
-The lifetime proof is essential. An arena by itself cannot prevent a reference escaping into a cache that outlives it. Native allocations, freeing, synchronization, copying, alignment and locality all still cost time.
+All references into the arena must end before release. The arena itself does not enforce that.
 
-## What is not promised
+## How familiar languages handle it
 
-| Statement | Why it does not follow |
-|---|---|
-| Owned means stack allocated | An owned buffer can live on the heap. |
-| Move always costs nothing | Descriptors or large values may be copied; operations can still allocate. |
-| Borrowing is a faster algorithm | It removes some copies; it does not fix poor algorithms or cache locality. |
-| Zero managed allocations here means no GC pauses | Other code and runtime activity may trigger collections. |
-| No tracing GC means no leaks | Resource cycles, explicit leaks and incomplete protocols are separate problems. |
-| Ownership makes all concurrency bugs impossible | Checked borrowing and thread-safety rules prevent specific classes; deadlocks and logical races remain. |
+### C#: views and explicit allocation
 
-A language targeting .NET can retain ordinary GC-managed objects and separately use checked native storage or value representations. The CLR cannot simply free arbitrary managed objects because a source variable was moved. The representation and runtime boundary must support the semantics. NativeAOT also does not automatically remove GC.
+```csharp
+byte[] data = new byte[4096];
+byte[] independent = data.AsSpan(0, 1024).ToArray(); // Copies.
+ReadOnlySpan<byte> view = data.AsSpan(0, 1024);      // View.
+```
 
-## Measure, don't assume
+A view avoids allocating a new array for the slice. ArrayPool can also reuse storage. However, its lifetime is governed by an API contract; the compiler does not generally prove that a view stops being used before Return.
 
-Compare equivalent algorithms, inputs and outputs on the same machine. Measure execution time, managed allocation bytes, native allocations, GC counts/time where available, and memory footprint. Compiler allocations and application allocations are different measurements. Keep JIT/AOT and warmup conditions comparable. A zero-allocation claim must say which path and memory category it covers.
+### Go: slicing versus cloning
 
-Kolt's [baseline benchmark report](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/benchmarks-baseline.md) is an inherited compiler baseline, not evidence of ownership benefits. [#46](https://github.com/AlexeyShirshov/kolt-lang/issues/46) requires C# parity before production ownership. Later measurements must show what the new features actually improve.
+```go
+data := make([]byte, 4096)
+independent := slices.Clone(data[:1024]) // Separate backing bytes.
+view := data[:1024]                    // View of existing bytes.
+```
 
-## Try it
+Go can avoid copying elements by sharing a slice. Its escape analysis can sometimes avoid heap allocations. But it does not generally verify an exclusive ownership transfer or the validity of a pooled-resource lease.
 
-A Kolt function does not allocate on the managed heap but calls a native allocator ten times. Is it allocation-free? Can it guarantee no GC pause?
+Both languages can already implement efficient designs. The additional benefit sought here is a compiler-enforced contract, not the invention of zero-copy processing.
+
+## What this could look like in Kolt
+
+**Hypothetical pseudocode.** A compiler pipeline could use an arena with a checked lifetime:
+
+```text
+withArena { arena ->
+    val ast = parse(source, arena)
+    val bound = bind(borrow(ast), arena)
+    emit(borrow(bound))
+} // Arena storage can be reclaimed here.
+```
+
+This assumes all temporary data belongs to the arena and references cannot escape. The emitted output must be independent or explicitly transferred. A future checked allocation-effect contract could distinguish managed and native allocations; no such production feature is promised yet.
+
+Ownership does not imply stack placement, free moves, zero allocations or a GC-free process. On .NET, arbitrary managed objects cannot be manually freed because a source binding moved. Native allocation, cleanup, synchronization, cache locality and bounds checks still have costs. NativeAOT also does not automatically remove GC.
+
+Compare equivalent work with controlled execution time, managed/native allocation counts and bytes, GC measurements and memory footprint. Kolt's [baseline](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/benchmarks-baseline.md) measures the inherited compiler, not benefits of future ownership. [#46](https://github.com/AlexeyShirshov/kolt-lang/issues/46) requires C# parity before production ownership work.
+
+## Check your understanding
+
+A function performs no managed allocations but calls a native allocator ten times. Is it allocation-free? Does it guarantee no GC pause?
 
 <details><summary>Answer</summary>
 
-No. It may be free of managed allocations within a stated scope, not free of all allocations. GC may be triggered elsewhere in the process. Both claims require precise contracts and evidence.
+No. It may satisfy a no-managed-allocation contract within a defined scope, but native allocations still occur. Other code can trigger GC in the process. Verify the actual claim and measure its cost.
 
 </details>
+
+Further reading: [.NET Span and Memory](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/), [Go slices.Clone](https://pkg.go.dev/slices#Clone), [Go GC guide](https://go.dev/doc/gc-guide).
 
 ---
 
