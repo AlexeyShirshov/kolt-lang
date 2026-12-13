@@ -1,67 +1,29 @@
-# Documentation
+# Kolt documentation
 
-## Kolt project direction
+Kolt is a Kotlin-derived language for .NET. Its goal is to make ownership, memory and resource costs checkable by the compiler without sacrificing readability.
 
-The following documents define Kolt's project goals and proposed design, not features already implemented by the inherited compiler:
+**Start with what you want to do.** The compiler's internal contracts are not prerequisite reading.
 
-- [Vision](kolt/vision.md)
-- [Design principles](kolt/design-principles.md)
-- [Roadmap](kolt/roadmap.md)
-- [Architecture decision records](kolt/adr/README.md)
-- [Target .NET frontend foundation and migration](kolt/frontend-foundation.md) (accepted design; the inherited JVM path remains current until implementation)
-
-The remaining sections describe the inherited Kolt implementation and its current contracts. See the [original Kolt README](../README.kolt.md) for upstream context.
-
-The documentation tree contains current user guidance, normative contracts, and active design records. Completed plans, point-in-time reviews, and superseded audits live in Git history instead of the working tree.
-
-## Start here
-
-| Document | Audience |
+| I want to… | Go here |
 |---|---|
-| [user/getting-started.md](user/getting-started.md) | Install the SDK, create a project, build, and run it |
-| [user/using-dotnet-from-kotlin.md](user/using-dotnet-from-kotlin.md) | Call .NET APIs, events, delegates, and by-reference parameters |
-| [user/kotlin-on-clr-differences.md](user/kotlin-on-clr-differences.md) | Understand the most visible differences from Kotlin/JVM |
-| [user/supported-features.md](user/supported-features.md) | Scan supported and not-yet-supported features |
+| Install Kolt and run a program | [Getting started](start/README.md) |
+| Understand ownership, moves, borrowing and linear types | [Learn](learn/README.md) |
+| Look up language features, interop or SDK options | [Language and SDK reference](reference/README.md) |
+| Work on the compiler or understand its pipeline | [Compiler internals](internals/README.md) |
+| Understand project goals, roadmap or contribute | [Project](project/README.md) |
 
-## Canonical references
+## Learn ownership from scratch
 
-| Document | Role |
-|---|---|
-| [architecture.md](architecture.md) | Compiler layers, artifact split, and binding invariants |
-| [kolt-semantics.md](kolt-semantics.md) | Complete Kotlin-to-CLR behavior and deliberate deviations |
-| [bir-cir-spec.md](bir-cir-spec.md) | Normative BIR/CIR serialization contract |
-| [bir-cir.schema.json](bir-cir.schema.json) | Machine-readable BIR/CIR schema |
-| [design-compiler-modes.md](design-compiler-modes.md) | Metadata, runtime, and application build modes |
-| [coroutine-abi.md](coroutine-abi.md) | Public `suspend` to `Task<T>` ABI |
-| [bir2cir-phase-contracts.md](bir2cir-phase-contracts.md) | Admission and normalization of materialized executable graphs |
-| [application-manifest.md](application-manifest.md) | Windows application manifest configuration and incremental behavior |
+Coming from C# or Go? Start with [Ownership and linear types for beginners](learn/ownership/README.md) ([русская версия](learn/ownership/ru/README.md)). No Rust or type-theory background is required.
 
-## Current design records
+## What is available today?
 
-These documents describe current implementation decisions or approved work that has not yet been superseded:
+The first release, [0.1.0](https://github.com/AlexeyShirshov/kolt-lang/releases/tag/v0.1.0), ships the inherited Kotlin-to-.NET toolchain. Ownership, linear types and lifetime guarantees described in the course are learning concepts and future Kolt goals, **not production features of this release**. See the [supported features](user/supported-features.md) for the inherited compiler and the [roadmap](kolt/roadmap.md) for planned work.
 
-- [design-charsequence-clr-string.md](design-charsequence-clr-string.md)
-- [design-clr-collection-binding.md](design-clr-collection-binding.md)
-- [design-clr-event-model.md](design-clr-event-model.md)
-- [design-clr-property-model.md](design-clr-property-model.md)
-- [design-coroutine-cold-core-task-bridge.md](design-coroutine-cold-core-task-bridge.md)
-- [design-dll2klib.md](design-dll2klib.md)
-- [design-function-value-representation.md](design-function-value-representation.md)
-- [design-kotlin-metadata-attributes.md](design-kotlin-metadata-attributes.md)
-- [design-primitive-dual-representation.md](design-primitive-dual-representation.md)
-- [design-ktproj-mpp.md](design-ktproj-mpp.md)
-- [design-nunit-test-harness.md](design-nunit-test-harness.md)
-- [design-stdlib-compilation.md](design-stdlib-compilation.md)
-- [design-target-reference-emission.md](design-target-reference-emission.md)
+## Reading the docs
 
-## Maintainer guide
+- Tutorials teach one idea at a time; reference pages answer precise questions.
+- Compiler internals retain existing technical contracts and schemas at their stable paths. They are for contributors, not a language-learning sequence.
+- Proposed features and experiments must be labeled. Do not treat a roadmap, prototype or upstream feature description as a released guarantee.
 
-- [agent-workflow.md](agent-workflow.md) — task, review, validation, merge, cleanup, and release runbook
-- [kotlin-frontend-bump-playbook.md](kotlin-frontend-bump-playbook.md)
-
-## Maintenance policy
-
-- GitHub Issues is the only source of truth for bugs and remaining tasks.
-- Update canonical references when behavior or architecture changes.
-- Delete completed work plans, reviews, generated snapshots, and superseded designs; Git preserves their history.
-- Do not create a new archive directory.
+[Project repository](https://github.com/AlexeyShirshov/kolt-lang) · [Releases](https://github.com/AlexeyShirshov/kolt-lang/releases)
