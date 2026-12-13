@@ -67,11 +67,55 @@ static partial class ExactMutableViewDispatch
             if (!ResolveComparatorCompare(refs, element, comparatorType, out compareMethod, out compareOwner)) return false;
         }
 
+        // Step 12: typed buffers + typed compare for the NATURAL arm on
+        // primitive element witnesses (the CompareToBclTarget family). The
+        // copy-in object cast is the 48,000,000B/rep Long boxing pool; typed
+        // sized buffers remove it and the primitive BCL CompareTo(T) consumes
+        // typed operands with no per-compare boxing (probe witnesses: long[]
+        // buffers, ldelem.i8/stelem.i8, constrained CompareTo(Int64)).
+        // sortWith keeps the object-buffer mechanism exactly: the only
+        // comparator slot the ABI exposes statically is the erased
+        // compare(object,object), so a typed-buffer sortWith would box both
+        // operands per compare (probe witness 163MB @200k vs 8MB object path)
+        // and an unguarded Comparator<T> cast breaks reverseOrder /
+        // contravariant comparators. Non-primitive or maybe-value witnesses
+        // decline to the same object-buffer incumbent on both arms.
+        var typedBuffers = false;
+        TypeNode.Fqn typedElem = null;
+        if (natural && TryPrimitiveCompareTarget(view.Args[0], out var primitiveName))
+        {
+            // Parameter types must come from the same metadata load context as
+            // the core type (typeof(long) here would mismatch the MLC types).
+            var core = refs.CoreType(primitiveName);
+            if (core != null && core.GetMethod("CompareTo", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly,
+                    null, new[]{ core }, null) != null)
+            {
+                typedBuffers = true;
+                typedElem = new TypeNode.Fqn(primitiveName);
+            }
+        }
+        var bufferElem = typedBuffers ? (TypeNode)typedElem : ObjectType;
+
         IBirExpression Compare(IBirExpression comparatorRead, IBirExpression left, IBirExpression right)
         {
             if (natural)
+            {
+                if (typedBuffers)
+                    // BirNativeInstance primitive CompareTo(T), exactly the
+                    // MemberCallSubstitution primitive-substitution shape
+                    // (Calls.Source:370-375): a BirCallInstance on the struct
+                    // receiver is rejected by ilemit as unverifiable (no
+                    // address/unbox/constrained on this emit path).
+                    return new BirNativeInstance {
+                        Type = BirGraphValue.CopyType(typedElem), Method = "CompareTo",
+                        ArgTypes = new TypeNode[] { BirGraphValue.CopyType(typedElem) },
+                        Ret = BirGraphValue.CopyType(Int32Type),
+                        Recv = OptionalField<IBirExpression>.Of(left),
+                        Args = new IBirExpression[] { right },
+                    };
                 return ClrMemberResolution.CompilerCoreInstanceCall(refs, new TypeNode.Fqn("System.IComparable"),
                     "CompareTo", left, new[]{ refs.CoreType("System.Object") }, new[]{ right });
+            }
             return ClrMemberResolution.ExactInstanceCall(null, refs, compareMethod, compareOwner,
                 comparatorRead, new[]{ left, right });
         }
@@ -94,9 +138,9 @@ static partial class ExactMutableViewDispatch
                 new() { Name = name, Type = BirGraphValue.CopyType(type), Init = E(init) };
             static BirSetLocal Set(string name, IBirExpression value) => new() { Name = name, Value = E(value) };
             BirArrayGet ArrGet(string array, IBirExpression index) =>
-                new() { Array = E(Read(array)), Index = E(index), Elem = ObjectType };
+                new() { Array = E(Read(array)), Index = E(index), Elem = BirGraphValue.CopyType(bufferElem) };
             BirArraySet ArrSet(string array, IBirExpression index, IBirExpression value) =>
-                new() { Array = E(Read(array)), Index = E(index), Elem = ObjectType, Value = E(value) };
+                new() { Array = E(Read(array)), Index = E(index), Elem = BirGraphValue.CopyType(bufferElem), Value = E(value) };
             static BirExpressionStatement Expr(IBirExpression expr) => new() { Expr = E(expr) };
 
             var n = CallEvalLowering.FreshBindingId();
@@ -111,7 +155,7 @@ static partial class ExactMutableViewDispatch
             var ii = CallEvalLowering.FreshBindingId();
             var jj = CallEvalLowering.FreshBindingId();
             var k = CallEvalLowering.FreshBindingId();
-            var arrayType = new TypeNode.Array(ObjectType);
+            var arrayType = new TypeNode.Array(BirGraphValue.CopyType(bufferElem));
 
             IBirStatement[] MergeRun()
             {
@@ -172,7 +216,7 @@ static partial class ExactMutableViewDispatch
             var copyIn = new BirWhile {
                 Cond = E(Bin("<", Read(i), Read(n))),
                 Body = new IBirStatement[] {
-                    Expr(ArrSet(buf, Read(i), new BirCast { Type = ObjectType, E = E(GetItem(Read(i))) })),
+                    Expr(ArrSet(buf, Read(i), typedBuffers ? GetItem(Read(i)) : new BirCast { Type = ObjectType, E = E(GetItem(Read(i))) })),
                     Set(i, Bin("+", Read(i), Int(1))),
                 },
             };
@@ -201,8 +245,8 @@ static partial class ExactMutableViewDispatch
             return new BirValueBlock {
                 Stmts = new IBirStatement[] {
                     Var(n, Int32Type, GetCount()),
-                    Var(buf, arrayType, new BirNewArraySized { Elem = ObjectType, Size = E(Read(n)) }),
-                    Var(scr, arrayType, new BirNewArraySized { Elem = ObjectType, Size = E(Read(n)) }),
+                    Var(buf, arrayType, new BirNewArraySized { Elem = BirGraphValue.CopyType(bufferElem), Size = E(Read(n)) }),
+                    Var(scr, arrayType, new BirNewArraySized { Elem = BirGraphValue.CopyType(bufferElem), Size = E(Read(n)) }),
                     Var(tmp, arrayType, Read(buf)),
                     Var(i, Int32Type, Int(0)),
                     Var(width, Int32Type, Int(1)),
@@ -272,4 +316,28 @@ static partial class ExactMutableViewDispatch
         }
         return false;
     }
+
+    // The BCL primitive compare targets (same family as
+    // MemberCallSubstitution.CompareToBclTarget): a non-nullable primitive
+    // element witness maps to its physical System.* compare owner. Any other
+    // witness (nullable/maybe-value, type variable, projection, reference
+    // element) declines to the incumbent object-buffer path.
+    static bool TryPrimitiveCompareTarget(TypeNode elem, out string primitive)
+    {
+        primitive = null;
+        if (elem is not TypeNode.Fqn fqn) return false;
+        switch (fqn.Name)
+        {
+            case "kotlin.Int" or "System.Int32" or "int": primitive = "System.Int32"; return true;
+            case "kotlin.Long" or "System.Int64" or "long": primitive = "System.Int64"; return true;
+            case "kotlin.Byte" or "System.SByte" or "sbyte": primitive = "System.SByte"; return true;
+            case "kotlin.Short" or "System.Int16" or "short": primitive = "System.Int16"; return true;
+            case "kotlin.Float" or "System.Single" or "float": primitive = "System.Single"; return true;
+            case "kotlin.Double" or "System.Double" or "double": primitive = "System.Double"; return true;
+            case "kotlin.Char" or "System.Char" or "char": primitive = "System.Char"; return true;
+            case "kotlin.Boolean" or "System.Boolean" or "bool": primitive = "System.Boolean"; return true;
+            default: return false;
+        }
+    }
+
 }

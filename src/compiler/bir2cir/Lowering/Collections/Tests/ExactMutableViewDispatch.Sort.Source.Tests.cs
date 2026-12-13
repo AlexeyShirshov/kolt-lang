@@ -34,20 +34,44 @@ static partial class ExactMutableViewDispatch
         // Natural arm: rewrites to a guarded block whose direct branch reads
         // and writes through exact IList slots and compares through the
         // general IComparable face; the incumbent call survives once.
+        // Step 12: a primitive element witness (Long here) takes the typed
+        // buffers + primitive CompareTo(T) arm instead — sized typed buffers,
+        // no copy-in object cast, BirNativeInstance CompareTo(Int64).
         var naturalCall = SortCall("sort", longType, 1);
         Require(TryExactSort(naturalCall, refs, type => type, out var rewritten) && rewritten != null,
             "natural sort on an invariant element was not rewritten");
         var methods = new List<string>();
+        var nativeMethods = new List<string>();
+        var typedSizedBuffers = 0;
         var incumbentUses = 0;
         ((BirGraphValue)rewritten).Visit(node =>
         {
             if (node is BirCallInstance call) methods.Add(call.Method.OrDefault());
+            if (node is BirNativeInstance native) nativeMethods.Add(native.Method.OrDefault());
+            if (node is BirNewArraySized sized && sized.Elem.OrDefault() is TypeNode.Fqn { Name: "System.Int64" }) typedSizedBuffers++;
             if (ReferenceEquals(node, naturalCall)) incumbentUses++;
         });
         Require(methods.Contains("get_Count") && methods.Contains("get_Item") && methods.Contains("set_Item"),
             "direct branch lost its exact Count/get_Item/set_Item slots");
-        Require(methods.Contains("CompareTo"), "natural arm lost its general IComparable.CompareTo compare");
+        Require(methods.Contains("CompareTo") || nativeMethods.Contains("CompareTo"),
+            "natural arm lost its CompareTo compare (general or primitive-typed)");
+        Require(nativeMethods.Contains("CompareTo") && typedSizedBuffers == 2,
+            "primitive natural arm lost its typed CompareTo + two typed sized buffers (Step 12)");
         Require(incumbentUses == 1, "incumbent sort call was not retained exactly once as fallback");
+
+        // Step 12: Int natural arm takes the typed Int32 buffers + CompareTo.
+        var naturalIntCall = SortCall("sort", new TypeNode.Fqn("kotlin.Int"), 1);
+        Require(TryExactSort(naturalIntCall, refs, type => type, out var rewrittenInt) && rewrittenInt != null,
+            "natural Int sort was not rewritten");
+        var nativeInt = false; var typedIntBuffers = 0;
+        ((BirGraphValue)rewrittenInt).Visit(node =>
+        {
+            if (node is BirNativeInstance native && native.Method.OrDefault() == "CompareTo"
+                && native.Type.OrDefault() is TypeNode.Fqn { Name: "System.Int32" }) nativeInt = true;
+            if (node is BirNewArraySized sized && sized.Elem.OrDefault() is TypeNode.Fqn { Name: "System.Int32" }) typedIntBuffers++;
+        });
+        Require(nativeInt && typedIntBuffers == 2,
+            "natural Int arm lost its typed CompareTo(Int32) + two typed sized buffers (Step 12)");
 
         // Projected element: never rewrite.
         var projected = SortCall("sort", new TypeNode.Projection("out", longType), 1);
