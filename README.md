@@ -2,54 +2,34 @@
 
 **Written by agents. Read by humans. Verified by the compiler.**
 
-Kolt is an experimental, Kotlin-derived programming language for .NET. Its goal is to deliver readable, high-performance code with statically verified memory ownership and resource management, fewer unnecessary allocations, and minimal garbage collection overhead.
+Kolt is an experimental, Kotlin-derived programming language for .NET. It aims to make ownership, resource lifetime and allocation costs statically checkable while keeping code readable.
 
-Kolt is built on [DotKt](https://github.com/tmyt/dotkt), a Kotlin-to-CIL compiler. It is a new language direction, not merely a Kotlin port or a new name for DotKt.
+Our goal is performance comparable to Rust and C++, with evidence from equivalent workloads rather than promises. Avoiding unnecessary allocations comes first; deterministic resource management and a possible GC-free execution profile are separate design goals.
 
-## Why Kolt?
+## Get started
 
-AI coding agents change the cost of writing and maintaining systems code. A language can ask more of the author while preserving clarity for the human reviewer. The compiler, not the agent, must establish the safety guarantees.
+[Install Kolt and run your first program](docs/start/README.md).
 
-Kolt aims to combine:
-
-- **Human-readable code** — familiar Kotlin-derived syntax, concise intent, and clear ownership boundaries.
-- **Static memory and resource safety** — ownership, borrowing, lifetime and resource-obligation checks in the safe subset.
-- **Predictable allocation behavior** — eliminate unnecessary allocations and copies, make costly operations visible, and support statically checked allocation constraints.
-- **Native-class performance** — target performance comparable to Rust and C++ on equivalent workloads, with reproducible measurements rather than promises.
-- **.NET execution** — reuse the Kolt compiler pipeline and the CLR; investigate NativeAOT and carefully controlled .NET interoperability.
-
-Deterministic memory management is a means to these goals, not an end in itself. Reducing managed allocations and GC overhead is valuable even while a CLR process still has a collector. A genuinely GC-free execution profile is a separate long-term research objective.
-
-## Project status
-
-**Pre-implementation / design phase (0.1.0).** This repository currently inherits the DotKt implementation. Kolt-specific ownership, borrow checking, resource verification, allocation contracts and GC-free execution are **not implemented**. No performance parity or memory-safety guarantee beyond the inherited behavior is claimed.
-
-The upstream baseline is [`tmyt/dotkt@8789727b89241c08a08bbf16b073495f686dcb1c`](https://github.com/tmyt/dotkt/commit/8789727b89241c08a08bbf16b073495f686dcb1c).
+The first release, [0.1.0](https://github.com/AlexeyShirshov/kolt-lang/releases/tag/v0.1.0), published the inherited Kotlin-to-.NET compiler and its five NuGet packages. Its build toolchain requires Java and .NET; the compiled application runs on .NET. See [releases](https://github.com/AlexeyShirshov/kolt-lang/releases) for published versions.
 
 ## Documentation
 
-| Document | Purpose |
-|---|---|
-| [Vision](docs/kolt/vision.md) | Motivation, goals, non-goals and success criteria |
-| [Design principles](docs/kolt/design-principles.md) | Safety, readability, allocation control and compiler responsibilities |
-| [Roadmap](docs/kolt/roadmap.md) | Planned milestones and deliverables |
-| [Architecture decisions](docs/kolt/adr/README.md) | Accepted decisions, proposals and open questions |
-| [Baseline build and CI](docs/kolt/baseline-build.md) | Pinned toolchain, build/test commands, CI lanes and the disabled-release guard |
-| [Naming and compatibility](docs/kolt/naming.md) | Kolt public names, the `.kolt` extension, retained upstream names and publication separation |
-| [Architecture audit](docs/kolt/architecture-audit.md) | Where ownership/allocation guarantees can live in the inherited pipeline, candidate approaches and proof-of-concept plan |
-| [Baseline benchmarks](docs/kolt/benchmarks-baseline.md) | Recorded Kolt/C#/Rust/C++ baseline measurements, environment and limitations |
-| [Release process](docs/kolt/release-process.md) | One milestone = one release branch; owner-merged release PR, automated tag, GitHub release and milestone closure |
-| [Inherited DotKt README](README.dotkt.md) | Original upstream overview and build instructions |
-| [Compiler documentation](docs/README.md) | Existing architecture, semantics and implementation contracts |
+- [Getting started](docs/start/README.md) — install and run.
+- [Learn](docs/learn/README.md) — start with the [ownership and linear types course](docs/learn/ownership/README.md) ([по-русски](docs/learn/ownership/ru/README.md)).
+- [Language and SDK reference](docs/reference/README.md) — supported features, .NET interop and SDK options.
+- [Compiler internals](docs/internals/README.md) — architecture, intermediate representations and metadata.
+- [Project and contributing](docs/project/README.md) — goals, roadmap, build and development workflow.
 
-Follow development in [GitHub Issues](https://github.com/AlexeyShirshov/kolt-lang/issues) and [Milestones](https://github.com/AlexeyShirshov/kolt-lang/milestones).
+[Documentation home](docs/README.md)
 
-## Current toolchain
+## Project status
 
-The inherited compiler lowers Kotlin IR through BIR and CIR to CIL, targeting .NET rather than the JVM. Its compiler frontend may still require a JDK; compiled applications run on .NET.
+The 0.2.0 foundation work focuses on runtime performance and a JVM-independent frontend. The ownership experiments are research, not a production linear-type or memory-safety guarantee. Full ownership, borrowing, resource/effect checks and a GC-free profile are planned work. Follow the [roadmap](docs/kolt/roadmap.md), [issues](https://github.com/AlexeyShirshov/kolt-lang/issues) and [milestones](https://github.com/AlexeyShirshov/kolt-lang/milestones).
 
-For the current upstream build and validation commands, see the [inherited DotKt README](README.dotkt.md). The SDK project example uses `Sdk="Kolt.Sdk/0.2.0"` — this repository's own renamed package identity (#1), retained for the existing packaging version check. The packages are not published to any public feed yet: build them from source with `make pack` (local feed in `build/nuget-feed`), and release publishing stays disabled (#3).
+## Develop from source
 
-## License and attribution
+See the [build guide](docs/kolt/baseline-build.md) and [contributor instructions](AGENTS.md). For this checkout, the project SDK example uses `Sdk="Kolt.Sdk/0.2.0"`. Before the corresponding version is published, build matching packages with `make pack` and use the [local-feed SDK guide](docs/user/getting-started.md), not a mixture of released and development artifacts.
 
-Kolt is a fork of [DotKt](https://github.com/tmyt/dotkt), licensed under [Apache-2.0](LICENSE). Upstream history, copyright and [third-party notices](THIRD-PARTY-NOTICES.md) are preserved.
+## License
+
+Kolt is built on [DotKt](https://github.com/tmyt/dotkt) ([original README](README.dotkt.md)), forked from [upstream baseline 8789727](https://github.com/tmyt/dotkt/commit/8789727b89241c08a08bbf16b073495f686dcb1c). [Apache-2.0 license](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md).

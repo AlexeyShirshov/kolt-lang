@@ -15,7 +15,7 @@ java -version
 
 Java is needed for compilation with the released frontend, not for running the emitted .NET assembly.
 
-Install the published template and create a project in a directory that can restore packages from nuget.org:
+This reproducible example pins the first published template. For newer releases, select the matching version from [GitHub Releases](https://github.com/AlexeyShirshov/kolt-lang/releases). Create a project in a directory that can restore packages from nuget.org:
 
 ```sh
 dotnet new install Kolt.Templates@0.1.0
