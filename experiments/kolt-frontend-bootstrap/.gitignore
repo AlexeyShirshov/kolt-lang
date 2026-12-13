@@ -1,0 +1,12 @@
+# Generated outputs (defaults live under the campaign evidence dir, not here)
+stage0-out/
+out/
+bir/
+bir-negative*/
+cir/
+scratch/
+logs/
+**/bin/
+**/obj/
+*.bir.json
+*.cir.json
