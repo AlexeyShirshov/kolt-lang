@@ -29,3 +29,7 @@ Introduce motivation first, then define the terms, explain the mechanism, compar
 ## Publishing
 
 The Docs workflow builds pull-request previews and publishes main-branch documentation to GitHub Pages after a successful build. The repository owner must select GitHub Actions as the Pages source if it is not enabled. Pull requests never deploy the public site.
+
+### Use concrete technical language
+
+Name the value, variable, function or resource involved. Say which operation is allowed or rejected and why (for example, reading a file after close or returning a buffer twice). Avoid abstract language about rights, authority and responsibility without identifying the operation and its compiler-visible effect. Define a term using a familiar concrete case before relying on it. Do not use circular definitions, unnecessary metaphors or filler. In both editions, prefer direct developer-to-developer explanations.

@@ -4,7 +4,7 @@
 
 **For experienced C# and Go developers who are new to ownership.** No type-theory background is required. Seven sequential lessons with exercises.
 
-An ownership-based language does not just check whether a method exists or whether an argument has the right type. It can check whether the caller still has permission to use a resource, whether a reference remains valid, and whether a resource obligation has been satisfied.
+An ordinary compiler checks whether a method exists and whether an argument has the right type. A compiler with checked ownership can also detect attempts to read a closed file, access a buffer after returning it to a pool, and other resource-usage errors.
 
 You will learn to distinguish memory reachability from resource authority, read moves and borrows, recognize affine versus linear use, understand why the compiler analyzes control flow, and evaluate performance claims.
 
@@ -28,7 +28,7 @@ A successful compilation in an example proves only the relevant supported rule, 
 
 | Term | Meaning in this course |
 |---|---|
-| Owner | Holds the responsibility for a resource/value and its permitted transfer or destruction. |
+| Owner | A value that owns a resource. It can be used to access, transfer ownership of, or release that resource according to its rules. |
 | Alias | Another reference/view to the same storage or resource. |
 | Move | Transfer ownership; previous binding is no longer valid as owner. |
 | Copy / clone | Duplicate a copyable value / perform explicit type-defined duplication. |
