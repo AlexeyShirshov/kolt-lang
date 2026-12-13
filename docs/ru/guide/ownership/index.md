@@ -1,6 +1,6 @@
 # Система владения и линейные типы для начинающих
 
-[Учебные материалы](../../README.md) · [Документация](../../../README.md) · [English](../README.md)
+[Учебные материалы](../index.md) · [Документация](../../index.md) · [English](../../../guide/ownership/index.md)
 
 **Для опытного C# или Go разработчика, который ещё не работал с системой владения.** Не нужно знать Rust, функциональное программирование или теорию типов. Семь коротких уроков, около 75 минут с упражнениями.
 
@@ -43,6 +43,6 @@
 
 ## Что читать дальше
 
-В уроках есть ссылки на официальные материалы Rust, Go, .NET и GHC. Для углубления: [глава Rust Book о владении](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html), [рекомендации .NET по владению буферами](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [принципы дизайна Kolt](../../../kolt/design-principles.md) — планируемые возможности.
+В уроках есть ссылки на официальные материалы Rust, Go, .NET и GHC. Для углубления: [глава Rust Book о владении](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html), [рекомендации .NET по владению буферами](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [принципы дизайна Kolt](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/design-principles.md) — планируемые возможности.
 
 [Начать первый урок →](01-why-ownership.md)

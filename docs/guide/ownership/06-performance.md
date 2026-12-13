@@ -1,6 +1,6 @@
 # 6. What ownership can improve — and what it cannot
 
-[Course](README.md) · Lesson 6 of 7 · [Русский](ru/06-performance.md)
+[Course](index.md) · Lesson 6 of 7 · [Русский](../../ru/guide/ownership/06-performance.md)
 
 Ownership is a rule about authority and lifetime. Allocation strategy is a separate decision. Do not confuse "owned" with "stack allocated" or "linear" with "GC-free".
 
@@ -36,7 +36,7 @@ A language targeting .NET can retain ordinary GC-managed objects and separately 
 
 Compare equivalent algorithms, inputs and outputs on the same machine. Measure execution time, managed allocation bytes, native allocations, GC counts/time where available, and memory footprint. Compiler allocations and application allocations are different measurements. Keep JIT/AOT and warmup conditions comparable. A zero-allocation claim must say which path and memory category it covers.
 
-Kolt's [baseline benchmark report](../../kolt/benchmarks-baseline.md) is an inherited compiler baseline, not evidence of ownership benefits. [#46](https://github.com/AlexeyShirshov/kolt-lang/issues/46) requires C# parity before production ownership. Later measurements must show what the new features actually improve.
+Kolt's [baseline benchmark report](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/benchmarks-baseline.md) is an inherited compiler baseline, not evidence of ownership benefits. [#46](https://github.com/AlexeyShirshov/kolt-lang/issues/46) requires C# parity before production ownership. Later measurements must show what the new features actually improve.
 
 ## Try it
 

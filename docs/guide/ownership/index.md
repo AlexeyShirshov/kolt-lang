@@ -1,6 +1,6 @@
 # Ownership and linear types for beginners
 
-[Learn](../README.md) · [Documentation](../../README.md) · [Русская версия](ru/README.md)
+[Learn](../index.md) · [Documentation](../../index.md) · [Русская версия](../../ru/guide/ownership/index.md)
 
 **For experienced C# and Go developers who are new to ownership.** No Rust or type theory required. Seven short lessons, about 75 minutes including exercises.
 
@@ -43,6 +43,6 @@ A successful compilation in an example proves only the relevant supported rule, 
 
 ## Primary sources and next steps
 
-The lessons link to official Rust, Go, .NET and GHC material near the relevant concepts. Continue with the [Rust Book's ownership chapter](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html), the [.NET buffer ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), or the [Kolt design principles](../../kolt/design-principles.md) for planned features.
+The lessons link to official Rust, Go, .NET and GHC material near the relevant concepts. Continue with the [Rust Book's ownership chapter](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html), the [.NET buffer ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), or the [Kolt design principles](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/design-principles.md) for planned features.
 
 [Start lesson 1 →](01-why-ownership.md)

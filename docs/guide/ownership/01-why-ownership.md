@@ -1,6 +1,6 @@
 # 1. Why ownership if I already have a GC?
 
-[Course](README.md) · Lesson 1 of 7 · [Русский](ru/01-why-ownership.md)
+[Course](index.md) · Lesson 1 of 7 · [Русский](../../ru/guide/ownership/01-why-ownership.md)
 
 You already deal with ownership when you rent a buffer, close a file or return a database connection. The difference is that today's compiler usually leaves those rules to you.
 
@@ -94,4 +94,4 @@ Further reading: [.NET buffer ownership guidelines](https://learn.microsoft.com/
 
 ---
 
-[← Course](README.md) · [Owners, copies and moves →](02-move-and-copy.md)
+[← Course](index.md) · [Owners, copies and moves →](02-move-and-copy.md)

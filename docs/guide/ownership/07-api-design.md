@@ -1,6 +1,6 @@
 # 7. Designing a resource-aware API
 
-[Course](README.md) · Lesson 7 of 7 · [Русский](ru/07-api-design.md)
+[Course](index.md) · Lesson 7 of 7 · [Русский](../../ru/guide/ownership/07-api-design.md)
 
 Let's design a pooled-message pipeline. We are not choosing Kolt syntax; we are choosing contracts.
 
@@ -64,10 +64,10 @@ For each operation choose copy, borrow, exclusive borrow or move:
 
 Even before using a new language, label parameters and return values by role: owned, read-only view, exclusive mutable view, or transferred resource. Ask who disposes, who can retain access, and what happens on every failure path. Prefer narrow APIs, explicit transfers and short-lived views. The existing type systems check some parts of this, but documentation, reviews and runtime contracts still carry much of the burden.
 
-Kolt aims to make these obligations statically enforceable in a specified safe subset. Current production releases do not yet provide the full system. Read the [design principles](../../kolt/design-principles.md) and [roadmap](../../kolt/roadmap.md) for the planned guarantees.
+Kolt aims to make these obligations statically enforceable in a specified safe subset. Current production releases do not yet provide the full system. Read the [design principles](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/design-principles.md) and [roadmap](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/roadmap.md) for the planned guarantees.
 
 The durable mental model: **a value has a type, access has a permission and a lifetime, and a resource can have an obligation.**
 
 ---
 
-[← What ownership can improve — and what it cannot](06-performance.md) · [Course and glossary](README.md)
+[← What ownership can improve — and what it cannot](06-performance.md) · [Course and glossary](index.md)

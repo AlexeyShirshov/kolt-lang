@@ -1,6 +1,6 @@
 # 2. Owners, copies and moves
 
-[Course](README.md) · Lesson 2 of 7 · [Русский](ru/02-move-and-copy.md)
+[Course](index.md) · Lesson 2 of 7 · [Русский](../../ru/guide/ownership/02-move-and-copy.md)
 
 ## Why distinguish copying from transferring?
 

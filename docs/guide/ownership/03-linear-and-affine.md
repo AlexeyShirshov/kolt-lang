@@ -1,6 +1,6 @@
 # 3. Linear types: what exactly is counted?
 
-[Course](README.md) · Lesson 3 of 7 · [Русский](ru/03-linear-and-affine.md)
+[Course](index.md) · Lesson 3 of 7 · [Русский](../../ru/guide/ownership/03-linear-and-affine.md)
 
 Move solves one problem: duplicating exclusive ownership. It does not, by itself, require every resource to be completed.
 

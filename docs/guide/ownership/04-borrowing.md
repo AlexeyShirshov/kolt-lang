@@ -1,6 +1,6 @@
 # 4. Borrowing, aliasing and lifetimes
 
-[Course](README.md) · Lesson 4 of 7 · [Русский](ru/04-borrowing.md)
+[Course](index.md) · Lesson 4 of 7 · [Русский](../../ru/guide/ownership/04-borrowing.md)
 
 ## A borrow is access, not responsibility
 

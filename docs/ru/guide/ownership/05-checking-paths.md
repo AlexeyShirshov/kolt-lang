@@ -1,6 +1,6 @@
 # 5. Как компилятор проверяет правила
 
-[Курс](README.md) · Урок 5 из 7 · [English](../05-checking-paths.md)
+[Курс](index.md) · Урок 5 из 7 · [English](../../../guide/ownership/05-checking-paths.md)
 
 Вспомни definite assignment в C#: компилятор не позволит прочитать локальную переменную, которая могла остаться неинициализированной. Анализ владения расширяет эту идею на состояния ресурса, его идентичность и права доступа.
 
@@ -70,7 +70,7 @@ Open ──commit успешно──> Committed ──finish──> Done
 
 </details>
 
-В Kolt эти проблемы выявились при [архитектурном исследовании](../../../kolt/architecture-audit.md) и FIR-эксперименте [#48](https://github.com/AlexeyShirshov/kolt-lang/issues/48); требования к будущему анализу записаны в [#10](https://github.com/AlexeyShirshov/kolt-lang/issues/10). Прототип не является production-гарантией. См. также [defer в Go](https://go.dev/blog/defer-panic-and-recover).
+В Kolt эти проблемы выявились при [архитектурном исследовании](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/architecture-audit.md) и FIR-эксперименте [#48](https://github.com/AlexeyShirshov/kolt-lang/issues/48); требования к будущему анализу записаны в [#10](https://github.com/AlexeyShirshov/kolt-lang/issues/10). Прототип не является production-гарантией. См. также [defer в Go](https://go.dev/blog/defer-panic-and-recover).
 
 ---
 

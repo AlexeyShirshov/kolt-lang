@@ -1,6 +1,6 @@
 # 5. How the compiler proves the rules
 
-[Course](README.md) · Lesson 5 of 7 · [Русский](ru/05-checking-paths.md)
+[Course](index.md) · Lesson 5 of 7 · [Русский](../../ru/guide/ownership/05-checking-paths.md)
 
 Think of C# definite assignment: the compiler refuses to read a local that might not be initialized. Ownership analysis extends a similar idea to resource state, identity and access rights.
 
@@ -70,7 +70,7 @@ It must verify that every covered exit transfers the obligation, completes it, o
 
 </details>
 
-Kolt's [architecture audit](../../kolt/architecture-audit.md) and [ownership analysis issue](https://github.com/AlexeyShirshov/kolt-lang/issues/10) illustrate why mixed states and borrow provenance matter. The prototype is not a production guarantee. See also [Go defer](https://go.dev/blog/defer-panic-and-recover).
+Kolt's [architecture audit](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/architecture-audit.md) and [ownership analysis issue](https://github.com/AlexeyShirshov/kolt-lang/issues/10) illustrate why mixed states and borrow provenance matter. The prototype is not a production guarantee. See also [Go defer](https://go.dev/blog/defer-panic-and-recover).
 
 ---
 
