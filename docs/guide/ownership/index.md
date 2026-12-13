@@ -20,7 +20,9 @@ You will learn to distinguish memory reachability from resource authority, read 
 
 ## How to use the examples
 
-Each lesson introduces the motivation and terms, explains the mechanism, compares C# and Go and their limitations, and then demonstrates hypothetical Kolt. C# and Go fragments use ordinary language semantics; place Go statements inside a function with the appropriate imports. Intentional errors are labeled. Blocks marked pseudocode illustrate possible checked-resource contracts, **not implemented Kolt syntax**. The course does not require a Kolt installation.
+**Implementation status.** This course describes the Kolt ownership design model. The examples explain the syntax and rules of that model; the current compiler does not yet implement them in full. Kolt examples are not runnable programs.
+
+Each lesson introduces the motivation and terms, explains the mechanism, compares C# and Go and their limitations, and then explains Kolt's rules. C# and Go fragments use ordinary language semantics; place Go statements inside a function with the appropriate imports. Intentional errors are labeled.
 
 A successful compilation in an example proves only the relevant supported rule, not arbitrary program correctness. The current Kolt release does not provide the full ownership/linear/lifetime system described here.
 

@@ -58,7 +58,9 @@ Automatic destruction, even when it releases memory, is not proof of completing 
 
 ## How it works in Kolt
 
-**Hypothetical pseudocode.** Suppose openTransaction returns a linear obligation which must be discharged by commit or rollback. For simplicity assume both operations succeed and consume the obligation:
+*Kolt design model.*
+
+The `openTransaction` function returns a linear value. One of two functions accepts it: `commit` or `rollback`. This example covers only successful completion of those operations.
 
 ```kotlin
 fun openTransaction(): linear Transaction
@@ -73,7 +75,7 @@ if (success) {
 }
 ```
 
-Here linear denotes a value that must be transferred or completed on every checked path. Commit and rollback accept ownership of that value. Both branches finish the transaction once. Omitting the else branch would leave an obligation on one path; consuming tx again after the condition would consume it twice. A real contract must also define what happens if commit fails and whether implicit cleanup is allowed. Those rules have not yet been specified for Kolt.
+Here linear denotes a value that must be transferred or completed on every checked path. Commit and rollback accept ownership of that value. The compiler checks both branches: each finishes the transaction exactly once. Without `else`, it detects a path with an unfinished transaction. It rejects another use of `tx` after the conditional because both branches transfer ownership. A real contract must also define what happens if commit fails and whether implicit cleanup is allowed. Those rules have not yet been specified for Kolt.
 
 ## Check your understanding
 

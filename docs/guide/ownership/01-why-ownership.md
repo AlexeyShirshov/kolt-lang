@@ -83,7 +83,9 @@ If the file was opened and closed successfully, Read returns an error. Go permit
 
 ## How it works in Kolt
 
-**Proposed syntax, not yet implemented.** Consider the buffer API signatures.
+*Kolt design model.*
+
+The buffer API signatures are:
 
 ```kotlin
 fun rentBuffer(size: Int): owned Buffer
@@ -99,7 +101,7 @@ release(move(buffer))
 print(buffer[0]) // Compile-time error: buffer was moved.
 ```
 
-Before the release call, buffer holds the owning value. With move, that value is transferred to release. The compiler marks the original value as moved and rejects the last line. It must reject a second release(move(buffer)) for the same reason.
+Before the release call, buffer holds the owning value. With move, that value is transferred to release. The compiler marks the original value as moved and rejects the last line. It rejects a second `release(move(buffer))` for the same reason.
 
 The difference from ordinary Kotlin is not the release call but the checked owned contract and move operation. The check happens at compile time, independently of the garbage collector. The next lesson explains copying and moving in detail.
 
