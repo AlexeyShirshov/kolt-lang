@@ -1,6 +1,6 @@
 # Agent workflow
 
-[AGENTS.md](../AGENTS.md) defines the project principles. This
+[AGENTS.md](../../../AGENTS.md) defines the project principles. This
 runbook supplies the operational steps for one task. It does not grant authority
 to pick unrelated issues, repeat a milestone loop, merge, or publish a release;
 use the scope authorized by the current user request.
@@ -63,7 +63,7 @@ files are package-version or schema gate inputs. Use `git diff --check`, link
 checks, and the selector's dry run as appropriate. For example:
 
 ```sh
-bash scripts/gate.sh --dry-run AGENTS.md docs/agent-workflow.md docs/README.md
+bash scripts/gate.sh --dry-run AGENTS.md docs/project/internal/agent-workflow.md docs/README.md
 ```
 
 ## 3. Final gate, ready, and CI
@@ -75,7 +75,7 @@ local `make verify` is not routine. Keep it available as a diagnostic equivalent
 including during CI outages, without bypassing repository-required checks.
 A change-aware subset is not a replacement for the full CI gate.
 
-For the [verify workflow](../.github/workflows/verify.yml), confirm success of
+For the [verify workflow](../../../.github/workflows/verify.yml), confirm success of
 `prerequisites`, both `verify-nunit` shards, all `verify-core` lanes
 (`test-corpus`, `compile-fail`, `lowering`, `integration`, `target-universe`,
 `dll2klib-e2e`), `packaged-sdk`, and the final `verify` aggregate.
@@ -166,7 +166,7 @@ waiting, within the bounded concurrency described in section 1.
 
 ## Requested releases
 
-A release is a milestone: see [the release process](kolt/release-process.md)
+A release is a milestone: see [the release process](../../kolt/release-process.md)
 for the binding model — `release/<version>` branch, all milestone work
 merged into it, one pull request into `main` that **only the repository
 owner approves and merges** (agents never merge it), then automated

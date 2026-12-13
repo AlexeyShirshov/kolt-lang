@@ -1344,7 +1344,7 @@ and is the ONLY consumer of the vocabulary:
 It decides NOTHING about storage. A `var` here is a request for a scoped local; whether a coroutine state machine may
 keep it in the frame or must promote it to an instance field — and whether the CLR admits the type at all — is
 `SuspendColdLowering`'s single decision, from liveness at state-machine construction
-(`docs/kolt-semantics.md` §4d/§7).
+(`docs/specs/legacy/kotlin-clr-semantics.md` §4d/§7).
 
 **A SECOND producer, for a second reason: suspension order.** koltc emits a plan where a value can acquire a second
 READER. bir2cir's suspend lowering emits one where a value must be evaluated on a particular SIDE of a suspension, which
@@ -1481,7 +1481,7 @@ signature-key canonicalization consume the resulting nodes rather than parsing w
 ## 5b. Reference declarations (dll2klib → koltc)
 
 `dll2klib` projects one reference assembly to one packed metadata KLIB. The
-[declaration-scope extension](design-dll2klib.md#klib-representation) keeps
+[declaration-scope extension](../../legacy/dll2klib.md#klib-representation) keeps
 already-bound type references distinct when assemblies export the same Kotlin
 spelling. `koltc` restores the scope at deserialization, independently of source
 name lookup and visibility. Physical CLR ownership on a projected declaration
@@ -1633,6 +1633,6 @@ the intended outcome and not a gap. The chokepoint is for the pass that has not 
 local, a plan binding — with an underivable type is a REFUSAL that names the shape, not a box: `kotlin.Any` hides
 a type the CLR would refuse and converts an earlier layer's dropped stamp into a runtime unbox fault. The
 `kotlin.Any` occurrences that remain are ABI, not fallback (the cold entry's `Any?` return, `Continuation<Any>`,
-`Result<Any?>`); `docs/kolt-semantics.md` §7b holds the site-by-site triage. The refusals cannot fire on the BIR
+`Result<Any?>`); `docs/specs/legacy/kotlin-clr-semantics.md` §7b holds the site-by-site triage. The refusals cannot fire on the BIR
 the frontend produces, which is why they are witnessed by synthetic documents under `tests/ir/lowering/reject-*`
 rather than by Kotlin source.

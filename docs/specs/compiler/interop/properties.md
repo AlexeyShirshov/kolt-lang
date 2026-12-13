@@ -5,7 +5,7 @@ C#, F#, and reflection consumers bind through that row. A separate backing field
 is implementation storage rather than the public property. For a normal backed property, bir2cir
 chooses the compiler-generated `<Name>k__BackingField` name; a distinct name avoids collisions
 in reflection-driven libraries. The accessor names need not follow the C# `get_Name` and
-`set_Name` spelling. See [the property contract](kolt-semantics.md#5h-an-auto-propertys-backing-field-is-a-compiler-generated-namek__backingfield-228).
+`set_Name` spelling. See [the property contract](../../legacy/kotlin-clr-semantics.md#5h-an-auto-propertys-backing-field-is-a-compiler-generated-namek__backingfield-228).
 
 ## Fields and initialization
 
@@ -20,7 +20,7 @@ in reflection-driven libraries. The accessor names need not follow the C# `get_N
   Kotlin backing-field arguments, the compiler addresses the actual field, using a generated
   access bridge if required by CLR visibility. Ordinary cross-assembly property access and
   `lateinit` do not expose a native backing-field address. Use an actual field or a documented
-  [live ref-return delegate](user/using-dotnet-from-kotlin.md#4-out--ref-parameters--byref)
+  [live ref-return delegate](../../../user/using-dotnet-from-kotlin.md#4-out--ref-parameters--byref)
   where the API needs live native storage.
 
 ## Ownership and checks
@@ -29,7 +29,7 @@ in reflection-driven libraries. The accessor names need not follow the C# `get_N
 `bir2cir` resolves storage, accessor and owner identities and chooses the physical CLR shape.
 `ilemit` encodes the resolved fields, methods and property associations from CIR.
 
-The interop fixtures cover [backing-field shape](../tests/interop/consumer/fixtures/AutoPropertyBackingFieldTests.kt)
-and [by-reference arguments](../tests/interop/consumer/fixtures/ByRefParameterTests.kt).
-Round-trip fixtures cover [C# lateinit access](../tests/roundtrip/bidirectional/consumer/LateinitPropertyTests.cs)
-and [Kotlin lateinit access](../tests/roundtrip/consumer/LateinitStorageTests.kt).
+The interop fixtures cover [backing-field shape](../../../../tests/interop/consumer/fixtures/AutoPropertyBackingFieldTests.kt)
+and [by-reference arguments](../../../../tests/interop/consumer/fixtures/ByRefParameterTests.kt).
+Round-trip fixtures cover [C# lateinit access](../../../../tests/roundtrip/bidirectional/consumer/LateinitPropertyTests.cs)
+and [Kotlin lateinit access](../../../../tests/roundtrip/consumer/LateinitStorageTests.kt).

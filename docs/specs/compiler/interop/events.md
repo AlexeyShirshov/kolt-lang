@@ -22,8 +22,8 @@ fun <T> ViewModelBase.viewModelProperty(initial: T) = ViewModelProperty(this, in
 class PersonViewModel : ViewModelBase() { val name by viewModelProperty("John Doe") }
 ```
 
-Related reading: `docs/kolt-semantics.md` §8d (the consume side + the raise deviation this note
-adds), the layer table in `docs/architecture.md` §0, and the existing consume pass
+Related reading: `docs/specs/legacy/kotlin-clr-semantics.md` §8d (the consume side + the raise deviation this note
+adds), the layer table in `docs/specs/compiler/architecture.md` §0, and the existing consume pass
 `toolchain/bir2cir/Binding/Interop/ClrEventSubscriptionBinding.Materialization.cs`.
 
 ---
@@ -369,13 +369,13 @@ and internal events keep their corresponding access restrictions. The operation 
 arbitrary saved handle. Thus a public `vm.PropertyChanged.invoke(...)` from another type is legal
 and simply calls `vm.raise_PropertyChanged(...)`.
 
-This passes all three conditions of the acceptance test (`docs/kolt-semantics.md`): **consistent** (consumer handles
+This passes all three conditions of the acceptance test (`docs/specs/legacy/kotlin-clr-semantics.md`): **consistent** (consumer handles
 subscribe; event declarations may raise), **documented** (§8d + this note), and
 **convincingly explainable** (it is exactly the general-purpose event pattern .NET libraries hand-roll
 with a `protected virtual void OnPropertyChanged(...)` raiser — Kolt makes the raiser a first-class
 part of the event handle rather than boilerplate the author must write, which is what enables the
 `ViewModelProperty` delegate pattern to raise a base class's event). Recorded as an interop-first
-deviation in `docs/kolt-semantics.md` §8d. (A *consumed* foreign event has no synthesized `raise_` and
+deviation in `docs/specs/legacy/kotlin-clr-semantics.md` §8d. (A *consumed* foreign event has no synthesized `raise_` and
 `invoke` on it stays an error — you still cannot raise someone else's event; the deviation is scoped to
 Kotlin-declared events.)
 

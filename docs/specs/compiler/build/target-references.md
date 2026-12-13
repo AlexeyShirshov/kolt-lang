@@ -38,8 +38,8 @@ declaration and fails on zero or multiple matches. It does not repeat overload r
 by assignability, inheritance preference, or reflection order.
 
 The emission-only exceptions and role-keyed `wellKnownRefs` contract are documented in
-[architecture.md](architecture.md). Member identity and serialized signatures are defined in
-[bir-cir-spec.md](bir-cir-spec.md).
+[architecture.md](../architecture.md). Member identity and serialized signatures are defined in
+[bir-cir-spec.md](../ir/bir-cir-spec.md).
 
 ## Verification
 

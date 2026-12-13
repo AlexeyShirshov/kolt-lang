@@ -8,7 +8,7 @@ A Kolt-compiled assembly is a normal .NET assembly, so it can be consumed from C
 But to consume it **as Kotlin** — another `.ktproj` using it with Kotlin syntax — the Kotlin-language facts that
 have **no native .NET representation** must travel with the assembly and be restored on the consumer's FIR. This is
 the foundation for shipping compiled Kotlin libraries (kotlinx-coroutines, serialization, …) for the CLR and
-consuming them as Kotlin. See [design-dll2klib.md](design-dll2klib.md) for reference projection.
+consuming them as Kotlin. See [design-dll2klib.md](../../legacy/dll2klib.md) for reference projection.
 
 ## What needs an attribute (and what doesn't)
 
@@ -45,7 +45,7 @@ Only Kotlin facts that plain .NET metadata cannot express or cannot express with
 | inner constructor reached through an existential outer | generated factory slot on an erased or managed-reference operational interface | no; closing generic arguments or lowering function types can collapse distinct declaration descriptors | `KotlinMemberMetadata` key 10 carries `{inner, declaration, typeArgs}`. `declaration` is the exact frontend-selected constructor ID; `typeArgs` maps inner-owned arguments to the factory method frame. Consumers do not reselect from erased or closed parameter types. |
 | inline function body needed for cross-module lambda/non-local-return splicing | ordinary method | no | `[KotlinInline("bir-msgpack/1", content)]` |
 | `@ClrTypeAlias` constructor whose Kotlin delegation ends at a different physical signature | the selected physical CLR constructor | no; the alias TypeDef/body is absent from the runtime twin | `[KotlinConstructorAdapter(version, bytes)]` on the reference constructor, carrying the declaration parameter vector, terminal arguments, and terminal signature |
-| Kotlin `val` backed by a **`@ClrField` public field** | public field | yes if the field is CLI `initonly` or `literal`; no if it remains CLR-writable | `ReadOnly` flag on the writable field only (see [design-clr-property-model.md](design-clr-property-model.md)) |
+| Kotlin `val` backed by a **`@ClrField` public field** | public field | yes if the field is CLI `initonly` or `literal`; no if it remains CLR-writable | `ReadOnly` flag on the writable field only (see [design-clr-property-model.md](../interop/properties.md)) |
 | reference-type nullability (`String?`) | .NET nullable reference metadata | yes for NRT-aware tools; must be emitted | `[Nullable]` / `[NullableContext]` |
 | a nullable GENERIC `T?` on an unconstrained `T` (`fun <T> f(x: T?): T?`, `Holder<T?>`, `Array<T?>`, `(T) -> T?`) | `System.Object` at that position — the one CLR slot that carries a real null for a value AND a reference instantiation (#86) | no; `object` names neither `T` nor the `?` | erased type role in `[KotlinSlotMetadata]` **plus** the slot's own `[Nullable(2)]` byte |
 | imported CLR event endpoint (`ClrEvent<T>`) | real CLR event metadata + add/remove accessors | yes for the event itself; Kotlin endpoint syntax must be synthesized | plain CLR event metadata, no Kolt attribute by default |
@@ -245,7 +245,7 @@ projection indexes or hiding are populated, so it cannot abort assembly conversi
 ### The erased slot type — which slots carry it, and why it needs the NRT byte too
 
 `bir2cir` erases a possibly-value `X?` to `object` in every reified ARGUMENT and an open `Nullable(Tv)` everywhere
-(carrier-argument erasure, `docs/kolt-semantics.md` §9c-bis), and records the pre-erasure type node on the same
+(carrier-argument erasure, `docs/specs/legacy/kotlin-clr-semantics.md` §9c-bis), and records the pre-erasure type node on the same
 slot in `[KotlinSlotMetadata]`. The position set is the full declaration surface, not a subset:
 
 | slot | carrier rides |
@@ -538,6 +538,6 @@ inspect the physical signatures and metadata. Receiver restoration is covered by
 `tests/roundtrip/consumer/fixtures/MemberExtensionIndexerRoundtripTests.kt`. Ordinary function slots
 are covered by `tests/roundtrip/consumer/FunctionVarianceTests.kt`.
 
-The full behavioral contract and projection limits are in [kolt-semantics.md](kolt-semantics.md)
-§§6 and 10. [design-compiler-modes.md](design-compiler-modes.md) defines which artifacts retain
+The full behavioral contract and projection limits are in [kolt-semantics.md](../../legacy/kotlin-clr-semantics.md)
+§§6 and 10. [design-compiler-modes.md](../build/compilation.md#compiler-build-modes) defines which artifacts retain
 metadata. GitHub Issues is the source of truth for remaining work.

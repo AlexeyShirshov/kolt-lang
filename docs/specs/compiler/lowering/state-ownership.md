@@ -3,7 +3,7 @@
 Inventory baseline: `66c5940913f068dacc5f63366d09166d3661addd`, after the
 typed-IR migration and directory housekeeping. This is an implementation map
 for #1555, not a claim that moving files or removing `partial` establishes a
-boundary. The completion obligations in [phase contracts](bir2cir-phase-contracts.md)
+boundary. The completion obligations in [phase contracts](phase-contracts.md)
 continue to apply at every construction/admission point.
 
 ## Dependency map and ordered work
