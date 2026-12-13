@@ -5,13 +5,13 @@ kotlin/clr — a compiler that runs **Kotlin on .NET (CLR)**. It reuses the stoc
 
     Kotlin IR → BirEmitter → BIR(json) → bir2cir → CIR(json) → ilemit → CIL
 
-`README.md` has the layout table and quick start. `docs/architecture.md` is the binding architecture
+`README.md` has the layout table and quick start. `docs/specs/compiler/architecture.md` is the binding architecture
 reference — its invariants are not advisory; an implementation that violates one is a bug. The GitHub issue
 tracker is the only record of what remains to do. Other docs explain rationale and may lag the code; when one
 names a file, flag or number, check it still exists and flag the drift rather than following it.
 
 When these disagree, the order is: what you asked for, then this file, then the code and canonical scripts
-for what actually happens today, then `docs/architecture.md`, then the tracker, then everything else.
+for what actually happens today, then `docs/specs/compiler/architecture.md`, then the tracker, then everything else.
 
 ## Principles
 
@@ -88,7 +88,7 @@ bug; the only legitimate throw is an assert that cannot fire on valid IR.
   JVM is a reader reference, not a compat target — "matches JVM" is not an argument. Honor the Kotlin
   spec/KDoc contract; where Kotlin leaves something unspecified, take the CLR-native form; deviate from the
   contract only where interop consistency clearly outweighs it. Record deviations in
-  `docs/kolt-semantics.md`.
+  `docs/specs/legacy/kotlin-clr-semantics.md`.
 - Break internal shapes freely, per the source-compatibility principle above: a redesign that costs more now
   beats a shape you would regret, and nothing has shipped as 1.0.0 to hold you back. No compat shims and no
   dual-track paths — when you replace something, delete what it replaced in the same change rather than
@@ -123,7 +123,7 @@ Not a single `gradle build` — a multi-stage native pipeline. Don't guess these
 
 | Goal | Command |
 |------|---------|
-| Final gate for behavior-affecting changes | Complete CI full gate on the final PR head; see `docs/agent-workflow.md` |
+| Final gate for behavior-affecting changes | Complete CI full gate on the final PR head; see `docs/project/internal/agent-workflow.md` |
 | Optional local full-gate equivalent / diagnosis | `make verify` |
 | Compiler behavior only (NUnit, ILVerify and negative compilation) | `make verify-tests` |
 | Compile and run one file | `./scripts/kolt.sh --run path/to/Foo.kt` |
@@ -146,12 +146,12 @@ build the affected tool first when bypassing the canonical targets. Run `make ve
 produce a fresh NUnit corpus before schema and sanity checks.
 
 Toolchain: JDK auto-provisioned by Gradle, .NET SDK 10 required, Kotlin/IR APIs pinned to 2.4.21 (bump
-procedure in `docs/kotlin-frontend-bump-playbook.md`).
+procedure in `docs/specs/legacy/frontend-upgrade.md`).
 
 ## Layers
 
 The three principles above fix koltc, bir2cir and ilemit. `dll2klib` projects each resolved .NET reference assembly
-into a standard metadata-only KLIB. `docs/architecture.md` owns the full table, including which reference artifact
+into a standard metadata-only KLIB. `docs/specs/compiler/architecture.md` owns the full table, including which reference artifact
 each stage reads; raw ilemit output is already consumable by ordinary CLR tooling.
 
 So "which layer?" is a lookup, not a design question — a fix that consults a ref dll, `@Clr*` labels or BCL
@@ -180,7 +180,7 @@ Source analysis uses the Kotlin PSI, not regex.
 | Before you… | Read |
 |---|---|
 | pick up work | the GitHub issue tracker |
-| change the backend pipeline or a layer boundary | `docs/architecture.md` |
-| ask how Kotlin maps to the CLR, or why it differs | `docs/kolt-semantics.md` |
-| record a new behavioral difference | write it into `docs/kolt-semantics.md` |
+| change the backend pipeline or a layer boundary | `docs/specs/compiler/architecture.md` |
+| ask how Kotlin maps to the CLR, or why it differs | `docs/specs/legacy/kotlin-clr-semantics.md` |
+| record a new behavioral difference | write it into `docs/specs/legacy/kotlin-clr-semantics.md` |
 | log a fix | `CHANGELOG.md`, under `## Unreleased` |

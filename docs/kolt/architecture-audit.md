@@ -6,11 +6,11 @@ Status: audit of the inherited DotKt pipeline as renamed in
 upstream `tmyt/dotkt@8789727b89241c08a08bbf16b073495f686dcb1c` plus the #1
 identity rename; no compiler semantics were changed by the rename.
 
-Companion documents: [compiler architecture](../architecture.md) (binding
-stage contracts), [BIR/CIR spec](../bir-cir-spec.md),
-[compiler modes](../design-compiler-modes.md),
-[coroutine ABI](../coroutine-abi.md),
-[release-target emission](../design-target-reference-emission.md).
+Companion documents: [compiler architecture](../specs/compiler/architecture.md) (binding
+stage contracts), [BIR/CIR spec](../specs/compiler/ir/bir-cir-spec.md),
+[compiler modes](../specs/compiler/build/compilation.md#compiler-build-modes),
+[coroutine ABI](../specs/legacy/coroutines.md#kotlin-suspend-to-clr-abi),
+[release-target emission](../specs/compiler/build/target-references.md).
 
 ## 1. Architecture map
 
@@ -31,10 +31,10 @@ MSBuild (Kolt.Sdk / eng/KotlinClr.targets) drives koltc/bir2cir/ilemit and dll2k
 | Stdlib | three artifacts from `src/stdlib/{common,clr,frontend,src,unsigned}` via `scripts/build-stdlib-{klib,ref,rt}.sh` + `scripts/lib.sh` `need_*` | Frontend KLIB (kotc `-classpath`), `Kolt.Private.Stdlib.dll` (compile-time `@Clr*` binding metadata for bir2cir), `Kolt.Stdlib.dll` (shipping bodies) | — |
 | MSBuild/packaging | `packaging/Kolt.Sdk`, `packaging/Kolt.Toolchain/build/Kolt.Toolchain.targets`, `src/compiler/msbuild` (`Kolt.Build.dll` tasks) | Reference-set resolution, `dll2klib` response files, koltc argfiles, bir2cir/ilemit invocation, reference-assembly production | Language semantics |
 
-Model generation: BIR/CIR types are generated from `docs/bir-cir.schema.json`
+Model generation: BIR/CIR types are generated from `docs/specs/compiler/ir/bir-cir.schema.json`
 by `scripts/generate-ir-model.py` (outputs in `src/compiler/koltc/.../bir` and
 `src/compiler/ir/bir-common`); source-metadata models from
-`docs/kotlin-typealias.schema.json`. Any new cross-stage fact (e.g. an
+`docs/specs/compiler/ir/kotlin-typealias.schema.json`. Any new cross-stage fact (e.g. an
 allocation/effect annotation) must enter through the schema, not as a side
 channel — the schema/sanity gates enforce this.
 
@@ -94,7 +94,7 @@ Consequences for ownership work:
 - **Coroutines.** Suspend lowering is a real state-machine transformation
   with its own liveness analysis (`Lowering/Coroutines/SuspendLiveness.cs`,
   `ContinuationErasure.cs`, `SuspendColdLowering/`). State-machine fields are
-  heap objects in the cold ABI (`docs/coroutine-abi.md`); a no-alloc claim
+  heap objects in the cold ABI (`docs/specs/legacy/coroutines.md`); a no-alloc claim
   for suspend functions is false by construction today.
 - **Collections/arrays/strings.** Array and generic storage lowering
   (`Lowering/Collections/GenericArrayStorageLowering.cs`), CharSequence↔String
@@ -147,7 +147,7 @@ also keeps "no name-keyed special cases" intact.
 
 Selected-member identity is preserved exactly across assemblies (bir2cir
 binds the FIR-selected declaration to one physical CLR member before erasure
-can collide; `docs/architecture.md` binding invariants 9–11, enforced by
+can collide; `docs/specs/compiler/architecture.md` binding invariants 9–11, enforced by
 corpus/schema gates). This matters for ownership design in both directions:
 
 - Contracts keyed by *selected declaration identity* are implementable —
@@ -302,7 +302,7 @@ Assessment:
   compiler APIs throughout (`ExperimentalCompilerApi`,
   `PipelineArtifact.CliPipelineInternals`, FIR extension internals). Every
   Kotlin upgrade is a deliberate migration with a playbook
-  (`docs/kotlin-frontend-bump-playbook.md`); a checker built on FIR
+  (`docs/specs/legacy/frontend-upgrade.md`); a checker built on FIR
   extension APIs inherits that coupling. Mitigation: keep checker logic on
   stable FIR/IR surface where possible and isolate version-sensitive
   registration in the pipelinephase glue.
