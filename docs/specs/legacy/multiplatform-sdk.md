@@ -1,6 +1,6 @@
 # First-class ktproj MPP: common `expect` + CLR `actual` in one compilation
 
-This is the design of record for the CLR MPP source-set split. See [architecture.md](architecture.md)
+This is the design of record for the CLR MPP source-set split. See [architecture.md](../compiler/architecture.md)
 for binding layers and the special stdlib artifacts.
 
 ## 1. The model — one compilation, two source kinds, one dll
@@ -73,13 +73,13 @@ expect-only KLIB for consumers to actualize again.
 must present a pure-Kotlin compile-time face (`List : Collection : Iterable`, `kotlin.Char : Comparable`) AND a
 BCL-bound runtime face (`IReadOnlyList`, `System.Char`). The ref.dll is the pure-Kotlin **metadata surface** carrying
 `@ClrTypeAlias`/`@ClrIntrinsic` labels that **bir2cir substitutes at app-emit time**
-(see [architecture.md](architecture.md)).
+(see [architecture.md](../compiler/architecture.md)).
 
 A user library has no such bootstrap binding assembly. Starting with 0.9.20, the MPP SDK
 inherits the `ProduceReferenceAssembly` setting from `Kolt.Sdk`. Set it to `true` to emit a
 declaration-only CLR reference assembly.
 This optional image preserves the actualized signatures and Kotlin metadata for consumers,
-but never replaces the runtime DLL. See [SDK build outputs](user/getting-started.md#reference-assemblies-and-native-resources).
+but never replaces the runtime DLL. See [SDK build outputs](../../user/getting-started.md#reference-assemblies-and-native-resources).
 
 ### No emitted frontend klib
 The stdlib ships a frontend klib (`kolt-stdlib-clr-frontend.klib`) because koltc needs a common/metadata `-classpath`
@@ -153,7 +153,7 @@ The property-gated slice (`tests/roundtrip/producer-mpp/`) exercises cross-assem
 
 The koltx.coroutines port compiles upstream kotlinx.coroutines' `commonMain` sources together
 with CLR actuals into the `koltx.coroutines` implementation DLL. It uses the
-[same continuation core and Task bridge](design-coroutine-cold-core-task-bridge.md) as ordinary
+[same continuation core and Task bridge](coroutines.md#coroutine-cold-core--clr-task-bridge-design-note) as ordinary
 Kotlin suspend code.
 
 ## 7. Limits
