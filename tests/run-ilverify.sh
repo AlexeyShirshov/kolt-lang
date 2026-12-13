@@ -53,7 +53,17 @@ declare -A ILVERIFY_SPAN_RETURN=(
 
 ILV="$(find "$HOME/.dotnet" -name 'ILVerify.dll' 2>/dev/null | head -1)"
 [[ -n "$ILV" ]] || { echo "ilverify: ILVerify.dll not found — install: dotnet tool install -g dotnet-ilverify --version 10.0.15"; exit 1; }
-RTDIR="$(ls -d /usr/share/dotnet/shared/Microsoft.NETCore.App/* 2>/dev/null | sort -V | tail -1)"
+# Shared-framework resolution: DOTNET_ROOT, then /usr/share/dotnet, then ~/.dotnet.
+# First root whose shared/Microsoft.NETCore.App exists wins (standard-root precedence
+# is preserved when DOTNET_ROOT is unset); version-sort-last within the chosen root.
+RTDIR=""
+for _root in ${DOTNET_ROOT:+"$DOTNET_ROOT"} /usr/share/dotnet "$HOME/.dotnet"; do
+	if [[ -d "$_root/shared/Microsoft.NETCore.App" ]]; then
+		RTDIR="$(ls -d "$_root"/shared/Microsoft.NETCore.App/* 2>/dev/null | sort -V | tail -1)"
+		[[ -n "$RTDIR" ]] && break
+	fi
+done
+# End shared-framework resolution.
 [[ -d "$RTDIR" ]] || { echo "ilverify: Microsoft.NETCore.App shared framework not found"; exit 1; }
 
 audit=0

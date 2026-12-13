@@ -1,5 +1,6 @@
 """Verify actual stdlib lexical self operands and their executable runtime bodies."""
 import json
+import os
 import re
 import subprocess
 import sys
@@ -50,7 +51,17 @@ for filename, (name, methods) in required.items():
 
 verifiers = sorted((Path.home() / ".dotnet").rglob("ILVerify.dll"))
 assert verifiers and assembly.is_file(), "missing verifier or runtime"
-frameworks = [str(path) for path in Path("/usr/share/dotnet/shared/Microsoft.NETCore.App").iterdir() if path.is_dir()]
+# Shared-framework resolution: DOTNET_ROOT, then /usr/share/dotnet, then ~/.dotnet.
+# First root whose shared/Microsoft.NETCore.App exists wins (standard-root precedence
+# is preserved when DOTNET_ROOT is unset).
+frameworks = []
+for _root in (os.environ.get("DOTNET_ROOT"), "/usr/share/dotnet", str(Path.home() / ".dotnet")):
+    if _root:
+        _shared = Path(_root) / "shared" / "Microsoft.NETCore.App"
+        if _shared.is_dir():
+            frameworks = [str(path) for path in _shared.iterdir() if path.is_dir()]
+            if frameworks:
+                break
 frameworks = subprocess.run(["sort", "-V"], input="\n".join(frameworks), text=True,
                            stdout=subprocess.PIPE, check=True).stdout.splitlines()
 assert frameworks, "missing shared framework"
