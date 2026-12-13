@@ -2,8 +2,6 @@
 
 [Course](index.md) · Lesson 3 of 7 · [Русский](../../ru/guide/ownership/03-linear-and-affine.md)
 
-Move solves one problem: duplicating exclusive ownership. It does not, by itself, require every resource to be completed.
-
 ## Why is move not enough?
 
 Preventing a duplicate owner solves double release. But a file can still be opened and never closed, or a transaction started without the required completion. Some resources should not just be non-copyable; they must carry an obligation.
@@ -20,7 +18,7 @@ The following table describes resource obligations in a simplified type-system m
 | Affine | At most once | Cannot duplicate exclusive ownership; discarding may be permitted. |
 | Linear | Exactly once on each covered terminating path | Cannot duplicate or silently abandon the obligation. |
 
-Here exactly once refers to the use of an ownership obligation, not the number of times the data may be read. Formal linear type systems express usage in different ways; for example, GHC's linear function arrow constrains argument use when its result is consumed once. It is not a heap-layout rule.
+Here exactly once refers to the use of an ownership obligation, not the number of times the data may be read. Formal linear type systems describe exact usage of values; here we use a simplified resource model. This is not a heap-layout rule.
 
 ## How it works
 

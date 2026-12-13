@@ -41,7 +41,7 @@ int digest = Checksum(owner.Memory.Span);
 Console.WriteLine(digest);
 ```
 
-Here Fill takes Span<byte> and Checksum takes ReadOnlySpan<byte>. These express mutable and read-only access through each view. using arranges disposal. Neither these types nor ordinary assignment generally prove exclusive access, prohibit all lease-invalid aliases or transfer the obligation to an asynchronous recipient. If a send retains the memory, the caller must not dispose before it is done unless responsibility was validly transferred.
+Here Fill takes `Span<byte>` and Checksum takes `ReadOnlySpan<byte>`. These express mutable and read-only access through each view. using arranges disposal. Neither these types nor ordinary assignment generally prove exclusive access, prohibit all lease-invalid aliases or transfer the obligation to an asynchronous recipient. If a send retains the memory, the caller must not dispose before it is done unless responsibility was validly transferred.
 
 ### Go: documented buffer ownership
 

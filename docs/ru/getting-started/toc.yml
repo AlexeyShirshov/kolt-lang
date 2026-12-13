@@ -1,0 +1,4 @@
+- name: "Установка"
+  href: 01-installation.md
+- name: "Первая программа"
+  href: 02-quickstart.md

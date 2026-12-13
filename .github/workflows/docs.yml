@@ -1,0 +1,85 @@
+name: Docs
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - '.config/dotnet-tools.json'
+      - '.github/workflows/docs.yml'
+      - 'global.json'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.config/dotnet-tools.json'
+      - '.github/workflows/docs.yml'
+      - 'global.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+      - name: Restore pinned DocFX
+        run: dotnet tool restore
+      - name: Build documentation
+        run: dotnet docfx build docs/docfx.json --warningsAsErrors
+      - name: Check expected pages
+        run: |
+          test -f docs/_site/index.html
+          test -f docs/_site/getting-started/02-quickstart.html
+          test -f docs/_site/guide/ownership/index.html
+          test -f docs/_site/ru/guide/ownership/index.html
+          for lesson in docs/guide/ownership/0*.md; do
+            name="$(basename "$lesson" .md)"
+            test -f "docs/_site/guide/ownership/$name.html"
+            test -f "docs/_site/ru/guide/ownership/$name.html"
+          done
+          test ! -e docs/_site/bir-cir-spec.html
+          test ! -e docs/_site/specs/README.html
+          test ! -e docs/_site/kolt/architecture-audit.html
+      - name: Upload PR preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kolt-docs-preview
+          path: docs/_site
+          if-no-files-found: error
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: docs/_site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

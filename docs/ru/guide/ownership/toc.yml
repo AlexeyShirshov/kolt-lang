@@ -1,0 +1,16 @@
+- name: "Курс"
+  href: index.md
+- name: "1. Зачем владение, если уже есть GC?"
+  href: 01-why-ownership.md
+- name: "2. Владелец, копирование и перемещение"
+  href: 02-move-and-copy.md
+- name: "3. Линейные и аффинные типы"
+  href: 03-linear-and-affine.md
+- name: "4. Заимствования и время жизни"
+  href: 04-borrowing.md
+- name: "5. Как компилятор проверяет пути"
+  href: 05-checking-paths.md
+- name: "6. Производительность и аллокации"
+  href: 06-performance.md
+- name: "7. Проектирование API с владением"
+  href: 07-api-design.md

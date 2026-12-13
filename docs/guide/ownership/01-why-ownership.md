@@ -2,8 +2,6 @@
 
 [Course](index.md) · Lesson 1 of 7 · [Русский](../../ru/guide/ownership/01-why-ownership.md)
 
-You already deal with ownership when you rent a buffer, close a file or return a database connection. The difference is that today's compiler usually leaves those rules to you.
-
 ## Why do we need ownership?
 
 A garbage collector prevents many memory errors. But an application also rents buffers, opens files, acquires locks and starts transactions. These resources have rules: return the buffer once, close the file, release the lock, finish the transaction. Keeping the object reachable does not make every use of it valid.

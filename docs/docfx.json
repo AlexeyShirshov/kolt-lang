@@ -1,0 +1,64 @@
+{
+  "build": {
+    "content": [
+      {
+        "files": [
+          "index.md",
+          "toc.yml",
+          "getting-started/**/*.md",
+          "getting-started/**/*.yml",
+          "guide/**/*.md",
+          "guide/**/*.yml",
+          "reference/**/*.md",
+          "reference/**/*.yml",
+          "engine/**/*.md",
+          "engine/**/*.yml",
+          "project/**/*.md",
+          "project/**/*.yml",
+          "ru/**/*.md",
+          "ru/**/*.yml"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "files": [
+          "getting-started/**/*.svg",
+          "getting-started/**/*.png",
+          "getting-started/**/*.jpg",
+          "guide/**/*.svg",
+          "guide/**/*.png",
+          "guide/**/*.jpg",
+          "reference/**/*.svg",
+          "reference/**/*.png",
+          "reference/**/*.jpg",
+          "engine/**/*.svg",
+          "engine/**/*.png",
+          "engine/**/*.jpg",
+          "project/**/*.svg",
+          "project/**/*.png",
+          "project/**/*.jpg",
+          "ru/**/*.svg",
+          "ru/**/*.png",
+          "ru/**/*.jpg"
+        ]
+      }
+    ],
+    "dest": "_site",
+    "template": [
+      "default",
+      "modern"
+    ],
+    "globalMetadata": {
+      "_appTitle": "Kolt",
+      "_appName": "Kolt",
+      "_appFooter": "Kolt — written by agents, read by humans, verified by the compiler.",
+      "_enableSearch": true,
+      "_disableContribution": false
+    },
+    "markdownEngineName": "markdig",
+    "sitemap": {
+      "baseUrl": "https://alexeyshirshov.github.io/kolt-lang"
+    }
+  }
+}

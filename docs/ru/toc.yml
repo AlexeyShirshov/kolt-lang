@@ -1,0 +1,6 @@
+- name: "Обзор"
+  href: index.md
+- name: "Начало работы"
+  href: getting-started/
+- name: "Руководство пользователя"
+  href: guide/

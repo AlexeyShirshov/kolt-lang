@@ -1,0 +1,4 @@
+- name: "Руководство"
+  href: index.md
+- name: "Владение и линейные типы"
+  href: ownership/
