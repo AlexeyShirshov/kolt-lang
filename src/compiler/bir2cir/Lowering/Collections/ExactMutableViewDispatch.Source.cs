@@ -63,6 +63,19 @@ static partial class ExactMutableViewDispatch
         _ => false,
     };
 
+    // A closed generic instantiation as a capture slot type would force a
+    // checked castclass at capture time. Kotlin unchecked/erased operand
+    // identity does not guarantee that cast (a value viewed through an
+    // unchecked cast to Box<String> may physically be Box<Long>), so such
+    // operands keep the historical boxed capture; the typed slot remains
+    // for non-generic (primitive/value/reference) parameter types.
+    static bool IsGenericInstantiation(TypeNode type) => type switch {
+        TypeNode.Fqn { Args: { Length: > 0 } } => true,
+        TypeNode.Nullable nullable => IsGenericInstantiation(nullable.Of),
+        TypeNode.Oblivious oblivious => IsGenericInstantiation(oblivious.Of),
+        _ => false,
+    };
+
     // A typed capture slot must evaluate its operand at the slot type, not
     // through a pre-boxing cast to the erased Any slot (which would box and
     // immediately unbox). When the operand is such an Any cast around an
@@ -156,6 +169,7 @@ static partial class ExactMutableViewDispatch
                 // type the historical boxed slot is kept verbatim. Byref
                 // slots have no capture-local form and keep the boxed slot.
                 var slotType = _argumentTypes?[index] is { } supplied && supplied is not TypeNode.ByRef
+                    && !IsGenericInstantiation(supplied)
                     ? Copy(supplied) : new TypeNode.Nullable(Copy(Any));
                 _postGuard.Add(new BirVariable { Name = name, Type = slotType,
                     Init = E(TypedSlotInit(_arguments[index], slotType)) });

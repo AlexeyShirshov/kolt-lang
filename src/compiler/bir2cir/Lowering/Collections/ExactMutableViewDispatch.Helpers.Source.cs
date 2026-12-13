@@ -92,6 +92,7 @@ static partial class ExactMutableViewDispatch
             if (index == 1) continue; // immutable compiler-owned closed classRef.
             var name = CallEvalLowering.FreshBindingId();
             var captureType = index >= 2 && signature[index - 2] is { } nativeParameter
+                && !IsGenericInstantiation(nativeParameter)
                 ? BirGraphValue.CopyType(nativeParameter)
                 : HelperSlot(call.Sig.Value[index]);
             statements.Add(new BirVariable { Name = name, Type = captureType,

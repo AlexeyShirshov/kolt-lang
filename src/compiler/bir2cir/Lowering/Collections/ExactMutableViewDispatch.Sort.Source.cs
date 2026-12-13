@@ -6,8 +6,10 @@ using Kolt.Bir.Lowering;
 using Kolt.Cir;
 
 // Exact-view stable sort dispatch (issue-46 Step 9, route B).
-// A sortWith/sort call whose receiver is proved exact at runtime (family-6
-// guard shared with the size dispatch) sorts a private copy with a stable
+// A sortWith/sort call whose receiver is proved exact at runtime (family-7
+// guard: exact BCL List<T> runtime storage only, so custom/delegating
+// MutableList receivers keep the incumbent iterator path) sorts a private
+// copy with a stable
 // bottom-up merge over private buffers, reading elements through the direct
 // IList<T> getter and writing back through the direct setter only after the
 // sort completes (the Step 13 primitive natural arm instead ping-pongs
@@ -42,6 +44,15 @@ static partial class ExactMutableViewDispatch
         // incumbent exposure semantics; stay on the incumbent path there
         // (same restriction as the exact list mutations).
         if (TypedPhysicalValueCoercion.MayHoldArray(view.Args[0], refs)) return false;
+        // The exact natural arms compare with BCL CompareTo (typed
+        // CompareTo(T), or erased IComparable.CompareTo on the object arm).
+        // BCL floating-point ordering is not Kotlin's total order: NaN sorts
+        // below every value and -0.0 equals 0.0, where Kotlin places NaN
+        // greatest (payload-stable) and -0.0 below 0.0. A natural sort of a
+        // Float/Double element therefore keeps the incumbent iterator path,
+        // which applies the Kotlin total order. sortWith is unaffected: its
+        // user comparator owns the ordering on either arm.
+        if (natural && IsFloatingPointElement(view.Args[0])) return false;
         var signatureIndex = new[]{ Int32Type };
         if (!refs.TryForeignStarMethod(view, "get_Count", null, 0, Array.Empty<TypeNode>(),
                 out var countDeclaring, out _, out _, out var countMethod)) return false;
@@ -351,13 +362,13 @@ static partial class ExactMutableViewDispatch
 
         if (natural)
         {
-            rewritten = Wrap(refs, arguments[0], view, 6, UnitType,
+            rewritten = Wrap(refs, arguments[0], view, 7, UnitType,
                 receiver => SortBlock(receiver, null),
                 receiver => { call.Args = new IBirExpression[] { receiver }; return call; });
         }
         else
         {
-            rewritten = Wrap(refs, arguments[0], view, 6, UnitType, new[]{ arguments[1] },
+            rewritten = Wrap(refs, arguments[0], view, 7, UnitType, new[]{ arguments[1] },
                 (receiver, reads) => SortBlock(receiver, reads[0]),
                 (receiver, reads) => { call.Args = new IBirExpression[] { receiver, reads[0] }; return call; });
         }
@@ -393,6 +404,14 @@ static partial class ExactMutableViewDispatch
         }
         return false;
     }
+
+    static bool IsFloatingPointElement(TypeNode elem) => elem switch {
+        TypeNode.Nullable nullable => IsFloatingPointElement(nullable.Of),
+        TypeNode.Oblivious oblivious => IsFloatingPointElement(oblivious.Of),
+        TypeNode.Fqn fqn => fqn.Name is "kotlin.Float" or "System.Single" or "float"
+            or "kotlin.Double" or "System.Double" or "double",
+        _ => false,
+    };
 
     // The BCL primitive compare targets (same family as
     // MemberCallSubstitution.CompareToBclTarget): a non-nullable primitive
