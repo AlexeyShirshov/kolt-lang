@@ -1,7 +1,76 @@
-# Coroutine cold core + CLR Task bridge design note
+# Inherited coroutine implementation and CLR ABI
+
+Current Kotlin/CLR coroutine behavior, retained while the legacy path and libraries use it. This does not select the future Kolt concurrency model. Historical implementation plans within this record are not a current task list.
+
+## Kotlin `suspend` to CLR ABI
+
+This document fixes the public boundary between Kotlin coroutines and ordinary CLR callers. The internal lowering is described in [coroutines.md](#coroutine-cold-core--clr-task-bridge-design-note).
+
+### Public contract
+
+| Kotlin declaration | CLR-visible method |
+|---|---|
+| `suspend fun f(...): T` | `Task<T> f(...)` |
+| `suspend fun f(...): Unit` | `Task f(...)` |
+| `suspend fun f(...): Unit?` | `Task<kotlin.Unit?> f(...)` |
+
+The public method has no hidden `Continuation` parameter. C# and F# consume it as an ordinary task-returning method:
+
+```csharp
+var value = await ProducerKt.f(...);
+```
+
+A call starts the computation immediately. Synchronous success returns an already-completed task.
+The exception and cancellation rules below apply to both synchronous and resumed completion.
+
+### Internal contract
+
+Kotlin-to-Kotlin suspend calls use a cold continuation-based entry point conceptually shaped as:
+
+```text
+f$kolt_suspend(args..., completion: Continuation<T>): Any?
+```
+
+It returns the result directly when it completes synchronously or `COROUTINE_SUSPENDED` when it will resume the supplied continuation later. Kotlin calls do not route through the public `Task<T>` wrapper.
+
+At a CLR export boundary, Kolt creates a root continuation backed by `TaskCompletionSource<T>` and connects the cold entry point to the public task. This preserves Kotlin coroutine composition internally while presenting a conventional .NET API.
+
+### Awaiting .NET awaitables from Kotlin
+
+Kolt projects a metadata-only `suspend` `await()` into the reference KLIB for the .NET
+awaitable pattern. It supports a parameterless instance `GetAwaiter()` and a CLR
+extension `GetAwaiter(this X)` from a referenced assembly. The awaiter must expose
+`bool IsCompleted` and a parameterless `GetResult()`, and implement `INotifyCompletion`.
+The Kotlin result type comes from `GetResult()` (`void` becomes `Unit`).
+
+`Task`, `ValueTask`, and custom awaitables can use their own awaiters. For example,
+WinRT `IAsyncOperation<T>` can use `.await()` when the assembly providing its extension
+`GetAwaiter()` is referenced and the projected `await` extension is in scope.
+
+The bridge obtains the awaiter once. If `IsCompleted` is true, it calls `GetResult()`
+immediately. Otherwise it registers the continuation with `OnCompleted` and calls
+`GetResult()` when the coroutine resumes.
+
+### Exceptions and cancellation
+
+- A non-cancellation exception escaping an exported suspend function faults its returned task.
+- An exception from `GetResult()` is rethrown into the Kotlin coroutine.
+- Kotlin `CancellationException` and CLR `OperationCanceledException` cancel the exported task.
+  For `OperationCanceledException`, the bridge also passes through its cancellation token.
+- `CancellationToken` is not an implicit parameter of every suspend function. Token-based APIs are explicit interop and library design.
+
+### Non-contractual details
+
+State-machine class names, generated helper names, `TaskCompletionSource` allocation strategy, and synchronous fast-path optimizations are implementation details. They may change without changing the ABI above.
+
+Known bugs and unsupported shapes belong in [GitHub Issues](https://github.com/tmyt/dotkt/issues), not in this contract.
+
+---
+
+## Coroutine cold core + CLR Task bridge design note
 
 Status: implemented design record (2026-07-03). This supplies the internal implementation behind
-the public [coroutine ABI](coroutine-abi.md).
+the public [coroutine ABI](#kotlin-suspend-to-clr-abi).
 
 The short version:
 
@@ -12,7 +81,7 @@ The short version:
 - `Task`, `Sequence`, `IAsyncEnumerable`, and kotlinx library builders should be adapters/sinks over a shared
   coroutine core, not the core representation itself.
 
-## 1. Core distinction
+### 1. Core distinction
 
 There are two different meanings that must not be collapsed:
 
@@ -36,7 +105,7 @@ It returns either:
 - `COROUTINE_SUSPENDED` when it suspends;
 - an exception by throwing, or by resuming the completion with failure from an async callback.
 
-## 2. `suspend fun` emits two callable shapes
+### 2. `suspend fun` emits two callable shapes
 
 For:
 
@@ -46,7 +115,7 @@ suspend fun f(x: Int): String
 
 emit two conceptual methods.
 
-### Kotlin/coroutine body
+#### Kotlin/coroutine body
 
 ```text
 f$kolt_suspend(x: Int, completion: Continuation<String>): Any?
@@ -55,7 +124,7 @@ f$kolt_suspend(x: Int, completion: Continuation<String>): Any?
 This is the real coroutine body. Kotlin-to-Kotlin suspend calls target this shape directly. They should not allocate a
 `Task`, and should not go through the public CLR method.
 
-### CLR public bridge
+#### CLR public bridge
 
 ```text
 F(x: Int): Task<String>
@@ -85,7 +154,7 @@ public Task<T> F(args...) {
 Later optimization can avoid `TaskCompletionSource<T>` on synchronous completion by returning `Task.FromResult`,
 `Task.CompletedTask`, or `Task.FromException`. The semantic model is still a root continuation whose sink is a Task.
 
-## 3. Kotlin should not await its own public `Task` wrapper
+### 3. Kotlin should not await its own public `Task` wrapper
 
 Within Kotlin-generated code, a suspend call should lower to:
 
@@ -106,7 +175,7 @@ Going through `Task` would:
 - make `sequence`, `startCoroutine`, and kotlinx builders harder to align with the standard coroutine model;
 - blur hot CLR interop with cold Kotlin coroutine values.
 
-## 4. `.NET Task` consumed from Kotlin: `Task.await`
+### 4. `.NET Task` consumed from Kotlin: `Task.await`
 
 The reverse bridge is a metadata-only suspend member synthesized into each conforming Task reference KLIB:
 
@@ -141,7 +210,7 @@ Use `GetAwaiter().GetResult()` rather than `Task.Result` so exception behavior f
 CancellationToken / Job integration is a later layer. The minimal bridge should first support plain Task completion and
 fault propagation.
 
-## 5. Where `Task.await` lives
+### 5. Where `Task.await` lives
 
 `Task.await` should not be compiled into the frontend stdlib klib. The klib should remain the pure Kotlin stdlib surface
 and should not contain `System.Threading.Tasks.Task`.
@@ -182,7 +251,7 @@ import kotlin.clr.await
 
 Auto-import can be considered later.
 
-## 6. Relation to `sequence` and async streams
+### 6. Relation to `sequence` and async streams
 
 `sequence {}` is a coroutine, but not a Task coroutine. It is a cold pull adapter:
 
@@ -210,7 +279,7 @@ shared coroutine core
 External CLR builders that produce `IAsyncEnumerable<T>` should be recognized by explicit metadata or known-builder
 tables, not guessed solely from receiver scope names.
 
-## 7. CLR delegate interop: suspend lambda <-> Task delegate
+### 7. CLR delegate interop: suspend lambda <-> Task delegate
 
 The same cold/hot conversion is needed at CLR delegate boundaries.
 
@@ -229,7 +298,7 @@ Func<P1, ..., Pn, Task<T>>
 These are not the same type. Passing a Kotlin suspend lambda to CLR code that expects a Task-returning delegate must
 generate an adapter.
 
-### Kotlin suspend lambda to CLR Task delegate
+#### Kotlin suspend lambda to CLR Task delegate
 
 When the target type is a CLR delegate returning `Task` / `Task<T>`, adapt the cold suspend lambda to a hot Task per
 delegate invocation:
@@ -257,7 +326,7 @@ bridge.
 Do not perform this conversion when the target type is a Kotlin suspend function type. Kotlin-to-Kotlin suspend lambda
 flow should remain cold and Continuation-based.
 
-### CLR Task delegate to Kotlin suspend lambda
+#### CLR Task delegate to Kotlin suspend lambda
 
 The reverse adapter is also required when a CLR Task-returning delegate is used where Kotlin expects a suspend function
 value:
@@ -283,7 +352,7 @@ suspend { args... ->
 
 This depends on the `Task.await` bridge described above.
 
-### Conversion rule
+#### Conversion rule
 
 The rule is target-type driven:
 
@@ -302,7 +371,7 @@ Kotlin coroutine -> CLR Task delegate -> Kotlin coroutine
 
 is not identity; it inserts a Task bridge in one direction and an await bridge in the other.
 
-## 8. Layer responsibilities
+### 8. Layer responsibilities
 
 Target layering:
 
@@ -332,7 +401,7 @@ ilemit:
   - not depend on Kotlin names like sequence or await
 ```
 
-## 9. Historical implementation migration sketch
+### 9. Historical implementation migration sketch
 
 1. Introduce a CIR-level representation for the cold continuation body:
 
@@ -361,7 +430,7 @@ ilemit:
 7. Keep existing `AsyncTaskMethodBuilder` codegen only as an implementation option for the Task bridge/sink, not as the
    universal coroutine representation.
 
-## 10. Design invariants
+### 10. Design invariants
 
 - Public CLR ABI for `suspend fun` remains `Task<T>` / `Task`.
 - Kotlin coroutine core is Continuation-based and cold until started by a caller/builder/bridge.
@@ -372,12 +441,12 @@ ilemit:
 - Builder/sink selection should be explicit: known stdlib/kotlinx builders or marker metadata, not receiver-name
   guessing.
 
-## 11. Historical implementation plan (P0, 2026-07-03)
+### 11. Historical implementation plan (P0, 2026-07-03)
 
 Locked decisions the implementation phases (P1-P6) built against. Remaining defects are tracked in
 GitHub Issues.
 
-### Naming + shapes
+#### Naming + shapes
 
 ```text
 suspend fun f(x: Int): String        (in class C / top-level file class FKt)
@@ -401,7 +470,7 @@ suspend fun f(x: Int): String        (in class C / top-level file class FKt)
   invokeSuspend loop + completion chaining + exception capture; `SuspendLambda` adds the
   create/invoke protocol for suspend lambdas. These are plain (non-suspend) Kotlin classes.
 
-### Cross-assembly cold-call ABI
+#### Cross-assembly cold-call ABI
 
 - The cold entry is a PUBLIC method named `<kotlinName>$kolt_suspend`, emitted next to the bridge
   (same owner type; file-class for top-level). The name convention IS the linkage — no extra
@@ -412,7 +481,7 @@ suspend fun f(x: Int): String        (in class C / top-level file class FKt)
   `suspend fun f(x: Int): String`; their suspend CALLS lower to the cold entry, non-suspend contexts
   and C# use the bridge).
 
-### Await and blocking surfaces
+#### Await and blocking surfaces
 
 ```kotlin
 task.await() // metadata-only member synthesized into the task's reference KLIB
@@ -421,7 +490,7 @@ task.await() // metadata-only member synthesized into the task's reference KLIB
 Blocking or scheduling helpers such as `runBlocking` and `delay` are library APIs layered over the coroutine core;
 they are not compiler-provided `kotlin.clr` declarations.
 
-### Supported protected regions and library boundary
+#### Supported protected regions and library boundary
 
 - Suspension inside `catch`/`finally` and nested protected regions is supported. Handlers and nested
   regions are normalized into resumable flat routes before state-machine segmentation, for both
@@ -449,13 +518,13 @@ they are not compiler-provided `kotlin.clr` declarations.
 - `CancellationToken` is not an implicit suspend parameter. Job/structured-concurrency APIs are supplied
   by the separate `koltx.coroutines` CLR port. These library boundaries do not disable interception.
 
-### Supersession notes
+#### Supersession notes
 
 - Earlier `IAsyncStateMachine`/`AsyncTaskMethodBuilder` and TypedCont/Builders designs are superseded.
   They remain available in Git history. The implemented state machine is `ContinuationImpl`-based
   plain CIR, while the hot-Task public ABI remains unchanged.
 
-## 12. Ownership
+### 12. Ownership
 
 - The standard library owns the Kotlin continuation protocol and its reusable cold-core bases.
 - `dll2klib` recognizes the CLR awaitable pattern and projects metadata-only `await` declarations into reference KLIBs.
@@ -465,7 +534,7 @@ they are not compiler-provided `kotlin.clr` declarations.
   metadata and synthesizes a module-private root continuation backed by `TaskCompletionSource<T>`.
 - `ilemit` emits the resulting CIR without reconstructing coroutine or Task semantics.
 
-### P2 → P3 handoff bugs (verified, must fix in P3)
+#### P2 → P3 handoff bugs (verified, must fix in P3)
 1. **koltc `override val context` getter not marked override.** The cold-core `ContinuationImpl.get_context`
    (and `RestrictedContinuationImpl`) emit as `virtual:true` NewSlot rather than filling
    `BaseContinuationImpl`'s abstract `get_context` slot → a concrete SM subclass would TypeLoad-fail. P2 worked
@@ -475,7 +544,7 @@ they are not compiler-provided `kotlin.clr` declarations.
    `IntrinsicsKt.COROUTINE_SUSPENDED` *field* — the real symbol is the property getter
    `get_COROUTINE_SUSPENDED()` (P2 references the getter directly, bypassing the node). Delete in P6.
 
-## 13. Library builders and the compiler test harness
+### 13. Library builders and the compiler test harness
 
 `runBlocking`, `delay`, `launch`, and `async` belong to the separate `koltx.coroutines` port of
 kotlinx.coroutines. They are ordinary library APIs over the continuation core, cancellation, and dispatchers;
@@ -490,7 +559,7 @@ The compiler-generated suspend-main drain, public Task bridge, and Kotlin-to-Kot
 own resolved continuation/Task machinery. They do not call the test harness or recognize coroutine builders
 by library/function name. Library runtime validation remains separate from the compiler's core coroutine suite.
 
-## 14. R1 — "Declaration is unconditional": the cold-entry ABI is an invariant, not a proof (#90/#100/#101)
+### 14. R1 — "Declaration is unconditional": the cold-entry ABI is an invariant, not a proof (#90/#100/#101)
 
 The original `SuspendColdLowering` treated "a suspend callee has a cold entry" as a property to be PROVEN
 by an allow-list FIXPOINT over shape-eligible bodies: a shape gate (`IsShapeEligible`/`IsMemberShapeEligible`)

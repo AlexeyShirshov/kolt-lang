@@ -6,7 +6,7 @@ from bir_lowering_models import base, is_nullable, refkey, source_records
 def outputs(root, definitions):
     shapes = {key: shape for key, shape in definitions.items() if isinstance(shape, dict)
               and shape.get("x-kolt-model", {}).get("domain") in {"birCore", "birCoreValues"}}
-    lines = ["// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
+    lines = ["// Generated from docs/specs/compiler/ir/bir-cir.schema.json; run scripts/generate-ir-model.py.",
              "package koltc.bir", "", "import org.msgpack.core.MessagePacker", "",
              "internal object BirMessagePack {", "    private const val maxDepth = 1024",
              "    private fun checkDepth(depth: Int) { require(depth < maxDepth) { \"BIR nesting exceeds $maxDepth\" } }", "",

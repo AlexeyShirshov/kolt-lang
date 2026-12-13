@@ -128,7 +128,7 @@ static partial class NothingValueTermination
         if (kind == "exprStmt" && key == "expr") return false;
         // `forIn.fallback` is a `block` of statements (koltc's non-array iteration path), not a value.
         if (kind == "forIn" && key == "fallback") return false;
-        // The schema (docs/bir-cir.schema.json) admits a `{k:"if", cond, then, else}` STATEMENT whose branches are
+        // The schema (docs/specs/compiler/ir/bir-cir.schema.json) admits a `{k:"if", cond, then, else}` STATEMENT whose branches are
         // statements. Today's producers emit the `branches` chain instead, so this arm is a schema guard, not a
         // description of emitted BIR.
         if (kind == "if" && (key == "then" || key == "else")) return false;

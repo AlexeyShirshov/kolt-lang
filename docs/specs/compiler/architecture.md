@@ -24,7 +24,7 @@ The compiler execution runtime is not the emitted target. `ilemit` receives the 
 selected by MSBuild, keeps it in one target `MetadataLoadContext`, and treats it as the sole authority for contract
 identity. Runtime references only disambiguate contract/runtime twins and supply deployment assets; they do not add
 compile-time member availability.
-See [Target-reference emission universe](design-target-reference-emission.md).
+See [Target-reference emission universe](build/target-references.md).
 
 ## Application build outputs
 
@@ -58,7 +58,7 @@ metadata. Independent KLIB readers must use `clrKlibNameResolver` for these
 fragments. The index row is transport data, never a source
 string, and restoration must precede semantic use. This does not change Kotlin
 String types or the native CLR custom-attribute SerString limitation. See
-[the KLIB representation contract](design-dll2klib.md#klib-representation).
+[the KLIB representation contract](../legacy/dll2klib.md#klib-representation).
 
 ## Standard-library artifacts
 
@@ -84,7 +84,7 @@ TypeRef from the same trusted definition metadata; it never recovers source iden
 3. `bir2cir` is the binding layer. It reads reference-assembly metadata and rewrites Kotlin identities to CLR types and calls.
 4. `@ClrIntrinsic` and related annotations are substitution metadata consumed by `bir2cir`; they are not runtime dispatch mechanisms.
 5. `ilemit` consumes resolved CIR and must not recover Kotlin semantics or implement stdlib recognition.
-6. BIR and CIR use the structured vocabulary defined by [bir-cir-spec.md](bir-cir-spec.md) and [bir-cir.schema.json](bir-cir.schema.json).
+6. BIR and CIR use the structured vocabulary defined by [bir-cir-spec.md](ir/bir-cir-spec.md) and [bir-cir.schema.json](ir/bir-cir.schema.json).
 7. `koltc` serializes each Kotlin `*` as a BIR `star`; it never substitutes `Any`. `bir2cir` alone selects the CLR
    representation: trusted Kolt existential ABI, a known non-generic BCL surface, or the exact-token foreign-CLR
    reflection runtime. `ilemit` sees only the already-authored CIR calls and types.
@@ -135,12 +135,12 @@ TypeRef from the same trusted definition metadata; it never recovers source iden
 
 ## Build modes
 
-`bir2cir` distinguishes metadata, runtime, and application builds. The frontend emits one BIR representation; mode-specific physical representation is selected below the frontend boundary. See [design-compiler-modes.md](design-compiler-modes.md) for the artifact matrix.
+`bir2cir` distinguishes metadata, runtime, and application builds. The frontend emits one BIR representation; mode-specific physical representation is selected below the frontend boundary. See [compilation.md](build/compilation.md#compiler-build-modes) for the artifact matrix.
 
 ## Sources of truth
 
-- [kolt-semantics.md](kolt-semantics.md): user-visible Kotlin-to-CLR behavior and deliberate Kotlin/JVM differences.
-- [bir-cir-spec.md](bir-cir-spec.md): serialized backend contract.
-- [design-compiler-modes.md](design-compiler-modes.md): mode-specific lowering and attribute rules.
+- [kotlin-clr-semantics.md](../legacy/kotlin-clr-semantics.md): user-visible Kotlin-to-CLR behavior and deliberate Kotlin/JVM differences.
+- [bir-cir-spec.md](ir/bir-cir-spec.md): serialized backend contract.
+- [compilation.md](build/compilation.md#compiler-build-modes): mode-specific lowering and attribute rules.
 - [GitHub Issues](https://github.com/tmyt/dotkt/issues): the only task and bug backlog.
 - The implementation and verification scripts: final authority for current mechanics when explanatory documents lag.

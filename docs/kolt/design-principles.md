@@ -103,7 +103,7 @@ The target architecture below reflects the accepted C# frontend direction. Teal 
 
 ![Migration paths: legacy JVM and opt-in C# frontend share the existing backend and matching stdlib artifacts.](diagrams/frontend-migration.svg)
 
-See the [inherited compiler architecture](../architecture.md) for current stage responsibilities, [ADR 0001](adr/0001-dotkt-and-dotnet.md) for the foundation, and [ADR 0002](adr/0002-dotnet-frontend.md) and the [frontend foundation](frontend-foundation.md) for the target contract. The logical checks do not prescribe a separate executable or a fixed runtime ABI.
+See the [inherited compiler architecture](../specs/compiler/architecture.md) for current stage responsibilities, [ADR 0001](adr/0001-dotkt-and-dotnet.md) for the foundation, and [ADR 0002](adr/0002-dotnet-frontend.md) and the [frontend foundation](frontend-foundation.md) for the target contract. The logical checks do not prescribe a separate executable or a fixed runtime ABI.
 
 ## 8. Evidence and agent workflow
 

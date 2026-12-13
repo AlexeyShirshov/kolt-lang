@@ -81,7 +81,7 @@ linker, generated-binary, or runtime result for the undefined forms.
 
 # Pull Request Workflow
 
-- Follow [the operational runbook](docs/agent-workflow.md) for commands,
+- Follow [the operational runbook](docs/project/internal/agent-workflow.md) for commands,
   checkpoints, and completion checks. The current user request determines the
   authorized scope; this document does not authorize a milestone loop or release.
 - Keep each pull request bounded to its issue. Check the current implementation
@@ -134,7 +134,7 @@ linker, generated-binary, or runtime result for the undefined forms.
   Every merge into `main` is performed manually by the owner. The agent
   prepares the branch/PR, completes the full gate on the final head, marks
   it ready, and hands over with the PR link. This overrides the merge step
-  in `docs/agent-workflow.md` §4 whenever the target is `main`; on any
+  in `docs/project/internal/agent-workflow.md` §4 whenever the target is `main`; on any
   conflict with this rule, stop and report instead of merging. Committing
   locally on a `main` checkout is allowed; pushing it is not — agent work
   reaches the remote only on task/release branches.

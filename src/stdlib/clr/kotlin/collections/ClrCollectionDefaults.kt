@@ -4,7 +4,7 @@
  * member call `recv.isEmpty()` / `recv.contains(e)` / ... to these statics (mirrors the iterator() bridge). Supplemental
  * Kotlin slots preserve authored overrides. Native defaults use BCL-bound members (size->Count, get->get_Item,
  * iterator->GetEnumerator) rather than reentering a routed member.
- * See docs/design-clr-collection-binding.md.
+ * See docs/specs/compiler/representation/collections.md.
  */
 @file:Suppress("NOTHING_TO_INLINE", "UNCHECKED_CAST")
 

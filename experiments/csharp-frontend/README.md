@@ -109,7 +109,7 @@ frontend with KLIB/metadata reading, far beyond this spike.
 Emitting BIR was the riskiest unknown; these facts were verified against the
 unchanged backend before the emitter was written:
 
-- BIR is JSON (`docs/bir-cir-spec.md`, schema in `docs/bir-cir.schema.json`);
+- BIR is JSON (`docs/specs/compiler/ir/bir-cir-spec.md`, schema in `docs/specs/compiler/ir/bir-cir.schema.json`);
   bir2cir accepts a hand-produced file with exactly the documented node
   shapes (`var`, `setLocal`, `local`, `const`, `binOp`, `callStatic`,
   `return`, `if`, `cond`, …).

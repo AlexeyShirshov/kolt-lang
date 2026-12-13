@@ -1,6 +1,6 @@
 // CLR actual mirroring the JS/Native actual: CancellationException gains the (message, cause) and
 // (cause) constructors, and the factory functions delegate to them.
-// See docs/design-stdlib-compilation.md "THE CANONICAL ROADMAP".
+// See docs/specs/compiler/build/compilation.md "THE CANONICAL ROADMAP".
 @file:Suppress("ACTUAL_WITHOUT_EXPECT", "NO_ACTUAL_FOR_EXPECT", "UNCHECKED_CAST", "NOTHING_TO_INLINE", "NO_ACTUAL_CLASS_MEMBER_FOR_EXPECTED_CLASS")
 
 package kotlin.coroutines.cancellation

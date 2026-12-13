@@ -1,7 +1,7 @@
 // SHARED across bir2cir / ilemit / dll2klib via a <Compile Link/> (NOT its own project — no
 // build-order dependency). The single-source Type read/write helper of the BIR/CIR freeze (#37).
 //
-// NORMATIVE: docs/bir-cir-spec.md §1 (the Type schema) + §4 (the shared helper API).
+// NORMATIVE: docs/specs/compiler/ir/bir-cir-spec.md §1 (the Type schema) + §4 (the shared helper API).
 // A Type is ALWAYS a JSON object with a `t` discriminator — there is NO bare-string type. Readers
 // dispatch(t); they NEVER split/scan a string. Structural data and streaming codecs are schema-generated;
 // semantic helpers and the temporary DOM adapters live here.

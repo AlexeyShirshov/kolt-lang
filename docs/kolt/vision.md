@@ -32,7 +32,7 @@ The goal is not manual memory management for its own sake. Avoid the allocation 
 
 ## Technology foundation
 
-[ADR 0001](adr/0001-dotkt-and-dotnet.md) records the choice of DotKt and .NET. The inherited pipeline is Kotlin frontend/IR → BIR → CIR → CIL, documented in [the inherited architecture](../architecture.md). [ADR 0002](adr/0002-dotnet-frontend.md) chooses a C#/.NET frontend with direct target-reference metadata and the same backend; see [the frontend foundation](frontend-foundation.md) for the staged migration and its limits. The placement of ownership/effect checks, required IR extensions, layout and ABI choices must follow the architecture audit ([#4](https://github.com/AlexeyShirshov/kolt-lang/issues/4)). Reuse of DotKt is not a promise that its current standard library or CLR representations already satisfy Kolt's planned guarantees.
+[ADR 0001](adr/0001-dotkt-and-dotnet.md) records the choice of DotKt and .NET. The inherited pipeline is Kotlin frontend/IR → BIR → CIR → CIL, documented in [the inherited architecture](../specs/compiler/architecture.md). [ADR 0002](adr/0002-dotnet-frontend.md) chooses a C#/.NET frontend with direct target-reference metadata and the same backend; see [the frontend foundation](frontend-foundation.md) for the staged migration and its limits. The placement of ownership/effect checks, required IR extensions, layout and ABI choices must follow the architecture audit ([#4](https://github.com/AlexeyShirshov/kolt-lang/issues/4)). Reuse of DotKt is not a promise that its current standard library or CLR representations already satisfy Kolt's planned guarantees.
 
 ## Measuring success
 

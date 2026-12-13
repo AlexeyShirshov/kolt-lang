@@ -1,4 +1,4 @@
-// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.
+// Generated from docs/specs/compiler/ir/bir-cir.schema.json; run scripts/generate-ir-model.py.
 #nullable enable
 namespace Kolt.Bir;
 

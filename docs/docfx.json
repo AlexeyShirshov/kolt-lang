@@ -17,6 +17,9 @@
           "project/**/*.yml",
           "ru/**/*.md",
           "ru/**/*.yml"
+        ],
+        "exclude": [
+          "project/internal/**"
         ]
       }
     ],

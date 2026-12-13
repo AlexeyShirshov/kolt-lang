@@ -33,7 +33,7 @@ internal inline fun <T> BirEmitter.withDefaultTypeFrame(frame: DefaultTypeFrame,
 	return try { emit() } finally { defaultTypeFrame = saved }
 }
 
-// THE CALL-EVALUATION PLAN (BIR `callEval` / `bindRef`; spec docs/bir-cir-spec.md §2.7).
+// THE CALL-EVALUATION PLAN (BIR `callEval` / `bindRef`; spec docs/specs/compiler/ir/bir-cir-spec.md §2.7).
 //
 // A Kotlin call evaluates its receiver, then each supplied argument, then the callee's omitted defaults — each
 // EXACTLY ONCE, whatever number of emitted positions ends up reading it. On the CLR those readers are not one

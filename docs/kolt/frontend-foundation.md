@@ -7,7 +7,7 @@ Decision: [ADR 0002](adr/0002-dotnet-frontend.md). Implementation: #59–#62. Pe
 
 ![Parallel frontend paths and the common backend during migration.](diagrams/frontend-migration.svg)
 
-The [inherited architecture](../architecture.md) is the current Kotlin/JVM contract. Keep that documentation and the legacy compiler functional during the migration. The target architecture uses the same BIR/CIR boundary and one backend. No new CLR emitter or runtime is introduced.
+The [inherited architecture](../specs/compiler/architecture.md) is the current Kotlin/JVM contract. Keep that documentation and the legacy compiler functional during the migration. The target architecture uses the same BIR/CIR boundary and one backend. No new CLR emitter or runtime is introduced.
 
 | Stage | Owns | Must not own |
 |---|---|---|
@@ -65,7 +65,7 @@ Out of scope for this slice: production ownership/borrow/resource/effect semanti
 
 ### Evidence and chosen boundary
 
-Use the exact MSBuild target compile reference set (ReferencePathWithRefAssemblies, or the documented ReferencePath fallback); keep runtime assets and the compiler's own runtime separate. This is the existing [target-reference universe contract](../design-target-reference-emission.md) and [DLL-to-KLIB input contract](../design-dll2klib.md#inputs-and-outputs). KLIB is a source-declaration view, not a second physical binding database.
+Use the exact MSBuild target compile reference set (ReferencePathWithRefAssemblies, or the documented ReferencePath fallback); keep runtime assets and the compiler's own runtime separate. This is the existing [target-reference universe contract](../specs/compiler/build/target-references.md) and [DLL-to-KLIB input contract](../specs/legacy/dll2klib.md#inputs-and-outputs). KLIB is a source-declaration view, not a second physical binding database.
 
 Concrete existing code to reuse/evaluate (paths are relative to the repository root):
 
@@ -87,7 +87,7 @@ A general KLIB reader would reproduce a substantial Kotlin declaration projectio
 | Typealiases, default expressions, inline/reified semantics | Existing KotlinTypeAlias, KotlinDeclarationIdentity, KotlinDefault/inline and associated carrier contracts where available | Not all are supported in the initial slice; no silent erasure or reimplementation of backend inline lowering |
 | Ownership, borrowing, effects | Future versioned, validated Kolt contracts (#11, #14, #18–#20) | Ordinary CLR signatures and arbitrary annotations do not prove safety |
 
-See the actual [source metadata inventory](../design-kotlin-metadata-attributes.md) and [BIR/CIR contract](../bir-cir-spec.md). The direct path is chosen based on those existing readers/contracts and #49's demonstrated import, not on an assumption that reflection reconstructs all Kotlin semantics.
+See the actual [source metadata inventory](../specs/compiler/metadata/source-carriers.md) and [BIR/CIR contract](../specs/compiler/ir/bir-cir-spec.md). The direct path is chosen based on those existing readers/contracts and #49's demonstrated import, not on an assumption that reflection reconstructs all Kotlin semantics.
 
 ### Producer and consumer contract (#60)
 

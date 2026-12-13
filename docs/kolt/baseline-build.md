@@ -48,7 +48,7 @@ gate: NUnit cohorts, schema + sanity over the freshly emitted BIR/CIR corpus,
 synthetic lowering, and the integration lanes (MSBuild projects, target
 universe, C# 14 extension ABI, P/Invoke, gate selection, stdlib upstream
 alignment, stdlib source arrays, dll2klib end-to-end). See
-[`docs/agent-workflow.md`](../agent-workflow.md) for the lane checklist used to
+[`docs/project/internal/agent-workflow.md`](../project/internal/agent-workflow.md) for the lane checklist used to
 judge a CI run; the Makefile targets above are the executable definition.
 
 Local full-gate duplication is diagnostic only: the merge gate is the complete

@@ -9,7 +9,7 @@
 //                   cross-module `suspendCoroutine{}` -> caller cold SM; SafeContinuation UNDECIDED/RESUMED
 //                   identity cache (F1) so a SYNC `it.resume(42)` holds and `it.resumeWithException` rethrows.
 //   il-counit    -> counit_unitReturningSuspendTaskBridge
-//                   a PUBLIC Unit-returning suspend fun -> a NON-generic public `Task` bridge (coroutine-abi.md
+//                   a PUBLIC Unit-returning suspend fun -> a NON-generic public `Task` bridge (docs/specs/legacy/coroutines.md
 //                   §1: `suspend fun f(): Unit` maps to `Task`, not `Task<Unit>`). greet stays Unit-returning
 //                   (the bridge point); its former println side effect is captured into `unitContinuationLog` and asserted.
 //   regression   -> unitContinuationList

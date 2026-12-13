@@ -1,4 +1,6 @@
-# Kolt semantics — how Kotlin maps to the CLR, and where it deliberately differs from Kotlin/JVM
+# Legacy Kotlin/CLR semantics
+
+This document specifies behavior of the inherited compiler, not the new Kolt language. Preserve it while the legacy frontend and tests depend on it; adopt or replace individual rules through explicit language design decisions.
 
 Kolt compiles Kotlin to a normal .NET assembly. A lot of Kotlin's surface is **JVM-shaped accidental complexity**
 (erased generics, `@Metadata`, the Continuation ABI, JVM string conventions). On the CLR, Kolt **reinterprets or
@@ -21,7 +23,7 @@ deviation is acceptable iff it passes all three conditions of the test; hand-for
 "matches JVM" as the justification passes none of them. Every deviation is recorded here.
 
 > Looking for the friendly tour instead of the canonical reference? Read
-> [`docs/user/kotlin-on-clr-differences.md`](user/kotlin-on-clr-differences.md) first.
+> [`docs/user/kotlin-on-clr-differences.md`](../../user/kotlin-on-clr-differences.md) first.
 
 **Contents**
 
@@ -476,11 +478,11 @@ This is the single most surprising deviation, so it gets the most detail.
   payload, the consumer's `bir2cir` reads it from the `--ref`'d assembly, re-hoists any carried generated delegate
   targets, and splices it before codegen (a `return` in the spliced lambda body becomes the caller's `ret`). Full
   mechanism + scope in
-  `docs/design-kotlin-metadata-attributes.md`.
+  `docs/specs/compiler/metadata/source-carriers.md`.
 - **An inline call's ARGUMENTS are ordinary call values.** Splicing changes where the callee's body runs, not when the
   call's values are evaluated: the receiver, then each supplied argument, each exactly once, at the call — and every
   default the callee fills after all of them, whatever slot it sits in. So the spliced call carries the same
-  **evaluation plan** as any other call (§7, `docs/bir-cir-spec.md` §2.7): the values it supplies are bindings, and
+  **evaluation plan** as any other call (§7, `docs/specs/compiler/ir/bir-cir-spec.md` §2.7): the values it supplies are bindings, and
   every read of one in the spliced body is a pure READ of that binding. That the body may then read a value twice, or
   inside a loop, or never, changes nothing — `f(next()) { … }` calls `next()` once even for a body that reads the
   parameter in a loop, and evaluates it even for a body that ignores it. The only thing that is NOT a value is a
@@ -514,7 +516,7 @@ This is a user-stated foundational deviation, not an implementation detail.
   library-defined: a cold Flow or Sequence remains cold, while coroutine builders select their own start policy.
   The separate `koltx.coroutines` CLR port supplies `Job`, `CoroutineScope`, `launch`, `async`, Flow, and channels;
   those APIs are not bundled in the compiler-provided stdlib. See
-  [external kotlinx libraries](user/supported-features.md#external-kotlinx-libraries).
+  [external kotlinx libraries](../../user/supported-features.md#external-kotlinx-libraries).
 - Gotcha: a member `suspend fun` returning a **user type** drove out a Reflection.Emit limitation
   (`AsyncTaskMethodBuilder<UserT>` is a TypeBuilder instantiation) — fixed by re-anchoring those members via
   `TypeBuilder.GetMethod`.
@@ -527,8 +529,8 @@ This is a user-stated foundational deviation, not an implementation detail.
   slot (there an arity-2+ suspend lambda is driven through the generated `FunctionN.invoke(a,b,…,completion)`
   bridge, which Kolt does not synthesize); the array-create is the CLR cold-core generalization. Purely an
   internal ABI difference — the language semantics of `f(a,b,…)` are unchanged.
-- Deep dives: `docs/coroutine-abi.md` (the ABI contract) and
-  `docs/design-coroutine-cold-core-task-bridge.md` (the internal implementation).
+- Deep dives: `docs/specs/legacy/coroutines.md` (the ABI contract) and
+  `docs/specs/legacy/coroutines.md` (the internal implementation).
 
 ## 4a. `Task.await()` resume precedence — interceptor > captured SynchronizationContext > inline (#3/#7)
 
@@ -907,7 +909,7 @@ largest value with `NaN == NaN` structurally and `NaN.compareTo(NaN) == 0`. On t
   source exhaustiveness checks. Comparing a nullable value with a non-null value can
   prove non-nullness (`==` true or `!=` false), but not identity or a narrower class. Explicit `equals`,
   identity and collection lookup retain Kotlin semantics. See
-  [CLR operator views](user/using-dotnet-from-kotlin.md) for applicability and comparison ordering.
+  [CLR operator views](../../user/using-dotnet-from-kotlin.md) for applicability and comparison ordering.
 - Outside that interop extension, Kotlin `==` and `Any.equals` use the same virtual equality rule through concrete, Any, nullable, generic,
   stored, callable-reference and DLL boundaries. Calls to authored/inherited CLR Object-slot overrides run exactly
   once, including self and null arguments; null tests and `!!` do not invoke equals. Merely implementing List/Set/Map
@@ -1031,7 +1033,7 @@ stringification above):
   interface, and an assembly that declares one keeps `CharSequence` polymorphic assembly-wide (so a
   `show(cs: CharSequence) = cs.length` still dispatches to the user impl). Passing a user `S` into a *different*
   assembly's `CharSequence` (= `string`) slot still snapshots it via `.toString()`.
-- Design + layer plan: `docs/design-charsequence-clr-string.md`. Implemented in bir2cir (`CharSeqStringLowering`,
+- Design + layer plan: `docs/specs/compiler/representation/values.md`. Implemented in bir2cir (`CharSeqStringLowering`,
   app builds without a user implementer). The **stdlib's own** CharSequence-extension signatures are not yet lowered to
   `string` (a follow-up needing a stdlib rebuild); they still route through the `kolt$CharSequence` adapter bridge.
 - The **`kolt$CharSequence` adapter bridge** (a `String`/`StringBuilder` value flowing into a stdlib
@@ -1751,7 +1753,7 @@ runtime.
 | generics, `reified` | `[KotlinDeclarationIdentity]` separately records semantic reified method-type-parameter indices and physical nullable-witness indices (§2) |
 | parameter names (named-argument calls) | emitted via `DefineParameter` (were dropped before; not a FIR limitation) |
 
-Deep dive: `docs/design-kotlin-metadata-attributes.md`.
+Deep dive: `docs/specs/compiler/metadata/source-carriers.md`.
 
 ### Frontend-selected overloads remain authoritative after CLR erasure
 
@@ -1861,7 +1863,7 @@ here: `[DefaultParameterValue]` is native metadata and ilemit's call path backfi
 Kotlin evaluates the receiver, then each supplied argument, then the callee's defaults, and Kolt reproduces that
 literally: at any call site where a fill can give one of those values a second reader, koltc emits the call's
 **evaluation plan** — the values in that order, each a BINDING, with every reader a pure READ of it
-(`docs/bir-cir-spec.md` §2.7). The readers are the call's own receiver and argument slots, an inner-class `new`'s
+(`docs/specs/compiler/ir/bir-cir-spec.md` §2.7). The readers are the call's own receiver and argument slots, an inner-class `new`'s
 enclosing-instance argument, each spliced same-module default, each field a cross-module data-class `copy`
 reconstructs, and each `{defaultArgReceiver kind}` / `{defaultArgParam n}` token a `@KotlinDefault` carrier binds. So
 `mkOuter().In()` runs `mkOuter()` once (the constructor and its default see the SAME instance); `f(next())` with
@@ -2453,7 +2455,7 @@ c.CollectionChanged.subscribe { sender, e -> println("scoped") }.use {
   only declaration-bound access supports raising. This boundary is consistent, documented, and explainable — it passes all
   three conditions of the acceptance test. A **consumed** foreign .NET event has no synthesized `raise_`, so `invoke`
   on it stays an error — you still cannot raise an event you did not declare. Full model:
-  [`docs/design-clr-event-model.md`](design-clr-event-model.md).
+  [`docs/specs/compiler/interop/events.md`](../compiler/interop/events.md).
 
 ## 8e. A .NET delegate is a nominal Kotlin `fun interface`
 

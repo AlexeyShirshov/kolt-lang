@@ -165,7 +165,7 @@ the protocol adapter because they expect `hasNext()` and `next()`; this adapter 
 - ilemit emits the resolved CIR, adapter type included; it synthesizes no member and recognizes no Kotlin collection symbol.
 - dll2klib maps CLR collection signatures back to their Kotlin-facing types for source consumption.
 
-These responsibilities follow [architecture.md](architecture.md). User-visible equality, mutability, and representation rules are documented in [kolt-semantics.md](kolt-semantics.md).
+These responsibilities follow [architecture.md](../architecture.md). User-visible equality, mutability, and representation rules are documented in [kotlin-clr-semantics.md](../../legacy/kotlin-clr-semantics.md).
 
 ## Required properties
 

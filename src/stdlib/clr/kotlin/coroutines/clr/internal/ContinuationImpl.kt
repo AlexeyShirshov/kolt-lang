@@ -6,7 +6,7 @@
 // The CLR coroutine COLD CORE (bundle-6 P1) — a port of kotlin.coroutines.jvm.internal's shape
 // (refs/stdlib-jvm-actual/src/kotlin/coroutines/jvm/internal/ContinuationImpl.kt), as PLAIN
 // (non-suspend) Kotlin classes. bir2cir-generated suspend state machines (P3, per
-// docs/design-coroutine-cold-core-task-bridge.md §11) extend [ContinuationImpl] (named suspend funs)
+// docs/specs/legacy/coroutines.md §11) extend [ContinuationImpl] (named suspend funs)
 // or [SuspendLambda] (suspend lambdas); [BaseContinuationImpl.resumeWith] drives the invokeSuspend
 // loop + completion chaining + exception capture.
 //

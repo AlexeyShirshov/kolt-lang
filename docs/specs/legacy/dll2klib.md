@@ -1,5 +1,7 @@
 # DLL-to-KLIB dll2klib
 
+Legacy frontend contract. The new frontend reads exact target CLR metadata directly; this projection remains necessary only for the supported Kotlin/JVM path and its dependent tooling.
+
 ## Status
 
 This document defines the production design of the Kolt CLR reference-assembly

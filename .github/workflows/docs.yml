@@ -6,6 +6,7 @@ on:
       - 'docs/**'
       - '.config/dotnet-tools.json'
       - '.github/workflows/docs.yml'
+      - 'scripts/check-doc-layout.py'
       - 'global.json'
   push:
     branches: [main]
@@ -13,6 +14,7 @@ on:
       - 'docs/**'
       - '.config/dotnet-tools.json'
       - '.github/workflows/docs.yml'
+      - 'scripts/check-doc-layout.py'
       - 'global.json'
   workflow_dispatch:
 
@@ -35,6 +37,8 @@ jobs:
             10.0.x
       - name: Restore pinned DocFX
         run: dotnet tool restore
+      - name: Check documentation layout
+        run: python3 scripts/check-doc-layout.py
       - name: Build documentation
         run: dotnet docfx build docs/docfx.json --warningsAsErrors
       - name: Check expected pages
@@ -48,8 +52,9 @@ jobs:
             test -f "docs/_site/guide/ownership/$name.html"
             test -f "docs/_site/ru/guide/ownership/$name.html"
           done
-          test ! -e docs/_site/bir-cir-spec.html
-          test ! -e docs/_site/specs/README.html
+          test ! -e docs/_site/specs
+          test ! -e docs/_site/project/internal
+          test -f docs/_site/reference/application-manifest.html
           test ! -e docs/_site/kolt/architecture-audit.html
       - name: Upload PR preview
         if: github.event_name == 'pull_request'
