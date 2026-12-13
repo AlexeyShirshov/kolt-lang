@@ -67,18 +67,6 @@ return err
 
 This is a fragment inside a function returning error; the second operation is expected to fail. The GC and the file API solve different problems. Go's ordinary pointer assignment does not express exclusive resource authority.
 
-### Rust: the type system can revoke access
-
-```rust
-fn main() {
-    let data = vec![7, 8, 9];
-    drop(data);
-    println!("{}", data.len()); // Does not compile.
-}
-```
-
-The call to drop takes ownership of the vector; the compiler rejects its later use. This shows a specific checked rule for an owned value, not a promise that all application protocols complete correctly.
-
 ## What this could look like in Kolt
 
 **Illustrative pseudocode; not implemented Kolt syntax.** Suppose a rental API returns a value whose validity is tied to the lease:
@@ -102,7 +90,7 @@ No. The alias still refers to the array. Clearing one variable does not prove th
 
 </details>
 
-Further reading: [.NET buffer ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [ArrayPool.Return](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.return), [Go File.Close](https://pkg.go.dev/os#File.Close), [Rust ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html).
+Further reading: [.NET buffer ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [ArrayPool.Return](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.return), [Go File.Close](https://pkg.go.dev/os#File.Close).
 
 ---
 

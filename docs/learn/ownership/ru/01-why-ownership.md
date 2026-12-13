@@ -67,18 +67,6 @@ return err
 
 Это фрагмент функции, возвращающей error; ожидается ошибка чтения закрытого файла. GC и файловый API решают разные задачи. Обычное присваивание указателя в Go не выражает исключительное право на ресурс.
 
-### Rust: система типов умеет аннулировать доступ
-
-```rust
-fn main() {
-    let data = vec![7, 8, 9];
-    drop(data);
-    println!("{}", data.len()); // Не компилируется.
-}
-```
-
-Вызов drop забирает владение вектором; компилятор запрещает дальнейшее обращение. Это конкретное проверяемое правило для владеющего значения, а не обещание правильного завершения всех протоколов приложения.
-
 ## Как это могло бы выглядеть в Kolt
 
 **Учебный псевдокод, не реализованный синтаксис Kolt.** Предположим, что API аренды возвращает значение, действительность которого связана со сроком аренды:
@@ -102,7 +90,7 @@ print(buffer[0])     // Желаемая ошибка компиляции.
 
 </details>
 
-Дополнительное чтение: [владение буферами в .NET](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [ArrayPool.Return](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.return), [Go File.Close](https://pkg.go.dev/os#File.Close), [ownership в Rust](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html).
+Дополнительное чтение: [владение буферами в .NET](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [ArrayPool.Return](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1.return), [Go File.Close](https://pkg.go.dev/os#File.Close).
 
 ---
 

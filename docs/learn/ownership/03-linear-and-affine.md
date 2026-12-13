@@ -56,17 +56,7 @@ return process(f)
 
 Here defer schedules a call when the enclosing function exits normally or unwinds a panic. It neither revokes aliases nor ensures that every resource acquisition has a matching cleanup. This fragment omits reporting a possible close error; APIs with such requirements must handle it.
 
-### Rust: affine ownership and destruction
-
-```rust
-fn main() {
-    let data = vec![1, 2, 3];
-    let next = data; // Only next can own this value now.
-    drop(next);     // Explicit destruction; normal scope exit also works.
-}
-```
-
-Rust's non-Copy ownership is usefully described as affine with automatic destruction in normal execution. Safe Rust can still deliberately bypass destruction with mem::forget, and reference-counting cycles can leak. It does not prove that every transaction committed or rolled back. The must_use attribute is a diagnostic aid, not an exactly-once proof.
+Automatic destruction, even when it releases memory, is not proof of completing an application protocol. Destroying a transaction object is not equivalent to a successful commit or a valid rollback. Each obligation needs a defined set of discharge operations.
 
 ## What this could look like in Kolt
 
@@ -93,7 +83,7 @@ Affine and linear both reject consuming twice. Linear also requires discharge or
 
 </details>
 
-Further reading: [C# using](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using), [Go defer](https://go.dev/blog/defer-panic-and-recover), [Rust destructors](https://doc.rust-lang.org/reference/destructors.html), [mem::forget](https://doc.rust-lang.org/core/mem/fn.forget.html), [GHC linear types](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/linear_types.html).
+Further reading: [C# using](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using), [Go defer](https://go.dev/blog/defer-panic-and-recover), [GHC linear types](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/linear_types.html).
 
 ---
 

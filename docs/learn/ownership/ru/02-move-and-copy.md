@@ -106,30 +106,20 @@ fmt.Println(a.Data[0]) // 99
 
 Для независимых байтов нужно выделить отдельное место и воспользоваться copy либо slices.Clone. Map и указатели также допускают общие данные. Отдельной конструкции record class в Go нет.
 
-**Чего нет:** некоторым типам уже необходим запрет копирования. Например, sync.Mutex нельзя копировать после начала использования. Анализатор copylocks, используемый go vet, выявляет ряд подозрительных копий, но обычное присваивание не является универсальной проверяемой передачей владения.
+**Чего нет:** некоторым типам уже необходим запрет копирования. Например, sync.Mutex нельзя копировать после начала использования:
 
-### Rust: копирование разрешено типом, перемещение проверяется
+```go
+var mu sync.Mutex
+mu.Lock()
+mu.Unlock()
 
-```rust
-#[derive(Clone, Copy)]
-struct Point { x: i32, y: i32 }
-
-fn main() {
-    let a = Point { x: 10, y: 20 };
-    let mut b = a;
-    b.x = 99;
-    assert_eq!(a.x, 10);
-
-    let data = vec![1, 2];
-    let other = data;      // Move.
-    println!("{other:?}");
-    println!("{data:?}"); // Ошибка компиляции.
-}
+other := mu // Нарушение контракта sync.Mutex.
+_ = other
 ```
 
-Copy — трейт, доступный в Rust только подходящим типам; тип с реализацией Drop не может реализовать Copy. Vec владеет памятью элементов и не реализует Copy. Move делает прежнюю переменную недоступной. Если вместо этого явно вызвать data.clone(), получится отдельный вектор целых чисел. Другие реализации Clone могут разделять владение, поэтому важен контракт типа.
+Компилятор допускает присваивание, но анализатор copylocks, используемый go vet, способен выявить такое нарушение. Это не универсальный запрет копирования владеющих типов и не move.
 
-Передача некопируемого значения в функцию по значению тоже передаёт владение. Возврат способен передать его обратно. При этом память можно переиспользовать, но операции вроде увеличения вектора всё ещё могут аллоцировать.
+**Итог:** в C# и Go уже есть копирование значений и явное дублирование данных. Но они не дают общего механизма, который на уровне типа запретил бы копирование исключительного владельца и при передаче автоматически сделал бы старое значение недоступным. Именно эту недостающую возможность мы хотим добавить.
 
 ## Как это могло бы выглядеть в Kolt
 
@@ -141,8 +131,8 @@ val q = p                    // Copy: доступны p и q.
 
 val a = allocateBuffer(1024) // Buffer имеет исключительное владение.
 val b = move(a)              // Передача, не обязательно новая аллокация.
-print(a.size)                // Желаемая ошибка: a перемещён.
 release(b)
+// print(a.size)             // Если раскомментировать: ошибка, a перемещён.
 ```
 
 Компилятор проверял бы, допускает ли тип копирование и осталось ли у исходной переменной право использования. Явный clone мог бы создавать независимую память, если тип предоставляет такую операцию. Синтаксис и категории значений по умолчанию пока открытые вопросы дизайна.
@@ -159,7 +149,7 @@ release(b)
 
 </details>
 
-Дополнительное чтение: [value types C#](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-types), [records](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records), [представление значений Go](https://go.dev/ref/spec#Representation_of_values), [sync.Mutex](https://pkg.go.dev/sync#Mutex), [анализатор copylocks](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/copylock), [Rust Copy](https://doc.rust-lang.org/std/marker/trait.Copy.html), [ownership Rust](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html).
+Дополнительное чтение: [value types C#](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-types), [records](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records), [представление значений Go](https://go.dev/ref/spec#Representation_of_values), [sync.Mutex](https://pkg.go.dev/sync#Mutex), [анализатор copylocks](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/copylock).
 
 ---
 

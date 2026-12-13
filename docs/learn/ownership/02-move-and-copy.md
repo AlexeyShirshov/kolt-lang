@@ -106,30 +106,20 @@ fmt.Println(a.Data[0]) // 99
 
 To make independent bytes, allocate a destination and use copy, or use slices.Clone. Maps and pointers also permit shared underlying data. Go has no separate record-class construct.
 
-**What is missing:** Some types already need a no-copy contract. For instance, sync.Mutex must not be copied after first use. The copylocks analyzer used by go vet detects some suspicious copies, but ordinary assignment is not a general compiler-enforced ownership transfer.
+**What is missing:** Some types already need a no-copy contract. For instance, sync.Mutex must not be copied after first use:
 
-### Rust: copying is permitted by the type, moving is enforced
+```go
+var mu sync.Mutex
+mu.Lock()
+mu.Unlock()
 
-```rust
-#[derive(Clone, Copy)]
-struct Point { x: i32, y: i32 }
-
-fn main() {
-    let a = Point { x: 10, y: 20 };
-    let mut b = a;
-    b.x = 99;
-    assert_eq!(a.x, 10);
-
-    let data = vec![1, 2];
-    let other = data;      // Move.
-    println!("{other:?}");
-    println!("{data:?}");  // Compile-time error.
-}
+other := mu // Violates the sync.Mutex contract.
+_ = other
 ```
 
-Copy is a trait Rust restricts to eligible types; a type implementing Drop cannot implement Copy. Vec owns backing storage and is not Copy. The move invalidates the old binding. Explicitly calling data.clone() instead makes an independent vector of integers. Other Clone implementations may share ownership, so the type's contract matters.
+Ordinary compilation permits assignment; the copylocks analyzer used by go vet can detect this violation. This is not a general compiler-enforced non-copyable type or ownership move.
 
-A non-Copy value passed by value to a function is also transferred. Returning it can pass ownership back. Reusing the buffer is possible, but operations such as growing a vector can still allocate.
+**Summary:** C# and Go already provide value copies and explicit data duplication. Neither generally lets a type forbid copying its exclusive owner and automatically invalidate the old binding on transfer. That missing guarantee is the intended addition.
 
 ## What this could look like in Kolt
 
@@ -141,8 +131,8 @@ val q = p                    // Copy; p and q are valid.
 
 val a = allocateBuffer(1024) // Assume Buffer has exclusive ownership.
 val b = move(a)              // Transfer; no second buffer allocation implied.
-print(a.size)                // Desired error: a was moved.
 release(b)
+// print(a.size)             // If uncommented: error, a was moved.
 ```
 
 The compiler would check the type's copyability and whether the source still has permission to be used. An explicit clone operation could allocate independent storage if the type provides it. The actual syntax and default value categories are still open design choices.
@@ -159,7 +149,7 @@ The compiler would check the type's copyability and whether the source still has
 
 </details>
 
-Further reading: [C# value types](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-types), [records](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records), [Go value representation](https://go.dev/ref/spec#Representation_of_values), [sync.Mutex](https://pkg.go.dev/sync#Mutex), [copylocks analyzer](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/copylock), [Rust Copy](https://doc.rust-lang.org/std/marker/trait.Copy.html), [Rust ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html).
+Further reading: [C# value types](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-types), [records](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records), [Go value representation](https://go.dev/ref/spec#Representation_of_values), [sync.Mutex](https://pkg.go.dev/sync#Mutex), [copylocks analyzer](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/copylock).
 
 ---
 

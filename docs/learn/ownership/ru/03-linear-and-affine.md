@@ -56,17 +56,7 @@ return process(f)
 
 Defer планирует вызов при обычном выходе из окружающей функции или раскрутке panic. Он не лишает алиасы доступа и не гарантирует, что для каждого приобретения ресурса запланирован cleanup. В этом фрагменте не обрабатывается возможная ошибка Close; если она значима для API, её нужно обработать.
 
-### Rust: аффинное владение и уничтожение
-
-```rust
-fn main() {
-    let data = vec![1, 2, 3];
-    let next = data; // Только next теперь может владеть этим значением.
-    drop(next);     // Явное уничтожение; обычный выход из scope тоже работает.
-}
-```
-
-Владеющие некопируемые значения Rust удобно описывать как аффинные с автоматическим уничтожением при нормальном исполнении. Безопасный Rust всё же позволяет намеренно обойти уничтожение через mem::forget, а циклы подсчёта ссылок могут утекать. Он не доказывает, что каждая транзакция сделала commit или rollback. Атрибут must_use помогает диагностировать игнорирование значения, но не доказывает завершение ровно один раз.
+Автоматическое уничтожение, даже если оно освобождает память, само по себе не доказывает завершение прикладного протокола. Например, освобождение объекта транзакции не равно подтверждённому commit или корректному rollback. Нужно определить, какие действия погашают конкретное обязательство.
 
 ## Как это могло бы выглядеть в Kolt
 
@@ -93,7 +83,7 @@ if success {
 
 </details>
 
-Дополнительное чтение: [using в C#](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using), [defer в Go](https://go.dev/blog/defer-panic-and-recover), [деструкторы Rust](https://doc.rust-lang.org/reference/destructors.html), [mem::forget](https://doc.rust-lang.org/core/mem/fn.forget.html), [линейные типы GHC](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/linear_types.html).
+Дополнительное чтение: [using в C#](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using), [defer в Go](https://go.dev/blog/defer-panic-and-recover), [линейные типы GHC](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/linear_types.html).
 
 ---
 
