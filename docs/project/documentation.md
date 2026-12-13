@@ -18,7 +18,7 @@ Open the local address printed by DocFX. Do not commit generated docs/_site file
 - engine: readable compiler overview.
 - project: contribution instructions.
 - ru: Russian-language articles.
-- specs: repository-only catalog of detailed compiler contracts. Existing consumed specs and schema paths remain stable. DocFX uses an explicit public-content allowlist.
+- specs: repository-only catalog of detailed compiler contracts. Compiler contracts, language design and legacy Kotlin/CLR contracts have separate repository-only sections. DocFX uses an explicit public-content allowlist and excludes project/internal. Schema files live together in specs/compiler/ir; update their consumers when moving them.
 
 Keep the navigation in toc.yml and both course editions synchronized.
 

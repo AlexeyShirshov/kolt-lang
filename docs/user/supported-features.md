@@ -28,7 +28,7 @@ Status legend: ✅ works today (exercised by the test gates) · 🚧 in progress
 |---|---|
 | Collections (`listOf`/`mapOf`/…, `map`/`filter`/`fold`/`groupBy`/`joinToString`/`sorted*`/…) | ✅ |
 | Strings (`trim`/`padStart`/`split`/templates/…) | ✅ |
-| `Regex` | ✅ Matching (including anchored `matchEntire`/`matches`), groups, replacement, splitting, `findAll`, `splitToSequence`, and `options`. The CLR engine and [option mapping](../kolt-semantics.md#5b-quater-regexoptions-decodes-the-compiled-regexoptions-three-regexoptions-have-no-clr-bit-deliberate-clr-choice) have documented differences. |
+| `Regex` | ✅ Matching (including anchored `matchEntire`/`matches`), groups, replacement, splitting, `findAll`, `splitToSequence`, and `options`. The CLR engine and [option mapping](../specs/legacy/kotlin-clr-semantics.md#5b-quater-regexoptions-decodes-the-compiled-regexoptions-three-regexoptions-have-no-clr-bit-deliberate-clr-choice) have documented differences. |
 | `kotlin.math`, ranges, `Pair`/`Triple`, scope functions, unsigned types, `Array<T>` ops | ✅ |
 | `Result`/`runCatching`, atomics, exceptions (bound to `System.*`) | ✅ |
 | Lazy `Sequence` chains (`asSequence().map{…}`, filtering, short-circuiting terminals) | ✅ |
@@ -51,7 +51,7 @@ Status legend: ✅ works today (exercised by the test gates) · 🚧 in progress
 | Kotlin arrays as native `System.Array` (same storage) | ✅ starting with 0.9.20 ([array interop](using-dotnet-from-kotlin.md#kotlin-arrays-as-systemarray)) |
 | Inherit .NET base classes / implement .NET interfaces | ✅ |
 | Consume the output from C# (`ProjectReference`, NRT, `Task<T>`) | ✅ |
-| Re-consume a Kolt dll **as Kotlin** through a reference KLIB | ✅ ([projection limits](../kolt-semantics.md#10-round-trip-fidelity)) |
+| Re-consume a Kolt dll **as Kotlin** through a reference KLIB | ✅ ([projection limits](../specs/legacy/kotlin-clr-semantics.md#10-round-trip-fidelity)) |
 
 Gates backing this table: `tests/run-nunit-tests.sh` (compile → NUnit assertions → `ilverify`, including
 ProjectReference consume-as-Kotlin coverage) and `tests/msbuild/run.sh` (stateful MSBuild). `make verify` runs the
@@ -64,7 +64,7 @@ Sequence and Regex coverage lives in `tests/basic/fixtures/SequenceOperationTest
 
 Starting with 0.9.20, the SDK supports
 [external Portable PDBs for Kotlin source-line debugging and opt-in reference assemblies](getting-started.md#4-build-and-run).
-See [Windows application manifests](../application-manifest.md) for native-resource and assembly-version settings.
+See [Windows application manifests](../reference/application-manifest.md) for native-resource and assembly-version settings.
 
 ## External kotlinx libraries
 

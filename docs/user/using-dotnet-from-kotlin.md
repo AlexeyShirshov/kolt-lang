@@ -375,4 +375,4 @@ classes, properties, `suspend` functions (as `Task<T>`), and nullability annotat
 
 For the full mapping rules and deliberate deviations, see
 [Kotlin on the CLR — what's different](kotlin-on-clr-differences.md) and the canonical
-[`docs/kolt-semantics.md`](../kolt-semantics.md).
+[`docs/specs/legacy/kotlin-clr-semantics.md`](../specs/legacy/kotlin-clr-semantics.md).

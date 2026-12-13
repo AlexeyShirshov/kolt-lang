@@ -1,2 +1,4 @@
 - name: "Language and SDK reference"
   href: index.md
+- name: Application manifest
+  href: application-manifest.md
