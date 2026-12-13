@@ -121,6 +121,7 @@ static partial class ExactMutableViewDispatch
             Require(classifiers == (family == 4 ? 4 : 2), "set-family or authored-slot eligibility guard changed");
         }
         SelfTestSortSource();
+        SelfTestSortMutationSource();
         SelfTestTypedCaptureSource();
         Console.WriteLine("[owning exact mutable view] self-test OK (families4/5/6, Unit/value, explicit conditional short circuits, guard-before-arguments, actual declaration identity)");
     }

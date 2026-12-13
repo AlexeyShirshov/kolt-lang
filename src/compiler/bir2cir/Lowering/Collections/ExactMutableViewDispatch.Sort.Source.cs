@@ -176,9 +176,24 @@ static partial class ExactMutableViewDispatch
                     Set(i, Bin("+", Read(i), Int(1))),
                 },
             };
+            // Writeback parity with the incumbent iterator loop
+            // (MutableCollectionsKt.sortWith + ClrProjectedMutableListIterator):
+            // each step reads the live count and, once the cursor reaches it
+            // (the comparator structurally shrank the receiver), throws
+            // InvalidOperationException instead of publishing through a stale
+            // index. Size-preserving replacement and growth publish normally,
+            // exactly as the incumbent's cursor writeback does.
             var writeBack = new BirWhile {
                 Cond = E(Bin("<", Read(i), Read(n))),
                 Body = new IBirStatement[] {
+                    new BirIf { Branches = new[] {
+                        new BirBranch { Cond = E(Bin(">=", Read(i), GetCount())), Body = new IBirStatement[] {
+                            new BirThrow { Value = new BirNew {
+                                Type = new TypeNode.Fqn("System.InvalidOperationException"),
+                                Args = Array.Empty<IBirExpression>(), ArgTypes = Array.Empty<TypeNode>(),
+                            } },
+                        } },
+                    } },
                     Expr(SetItem(Read(i), ArrGet(buf, Read(i)))),
                     Set(i, Bin("+", Read(i), Int(1))),
                 },
