@@ -79,7 +79,7 @@ This fragment from a function returning error compiles. A defer after a successf
 
 **What is missing in both:** a unified type-system check relating resource state, reference validity and completion across control flow.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
 **Hypothetical pseudocode.** Assume consume finishes a resource and takes ownership:
 

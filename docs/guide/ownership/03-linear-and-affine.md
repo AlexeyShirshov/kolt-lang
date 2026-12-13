@@ -56,7 +56,7 @@ Here defer schedules a call when the enclosing function exits normally or unwind
 
 Automatic destruction, even when it releases memory, is not proof of completing an application protocol. Destroying a transaction object is not equivalent to a successful commit or a valid rollback. Each obligation needs a defined set of discharge operations.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
 **Hypothetical pseudocode.** Suppose openTransaction returns a linear obligation which must be discharged by commit or rollback. For simplicity assume both operations succeed and consume the obligation:
 

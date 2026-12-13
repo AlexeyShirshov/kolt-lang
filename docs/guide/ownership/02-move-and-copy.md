@@ -121,7 +121,7 @@ Ordinary compilation permits assignment; the copylocks analyzer used by go vet c
 
 **Summary:** C# and Go already provide value copies and explicit data duplication. Neither generally lets a type forbid copying its exclusive owner and automatically invalidate the old binding on transfer. That missing guarantee is the intended addition.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
 **Hypothetical notation, not a language decision.** Imagine an explicitly copyable Point and a non-copyable owned Buffer:
 

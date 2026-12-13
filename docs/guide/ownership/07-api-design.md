@@ -56,7 +56,7 @@ fmt.Println(digest)
 
 The helper functions receive slices. The agreement is that they do not keep the buffer beyond the permitted period, and that the caller returns it once. Go does not revoke the slice after Put. Sending a slice through a channel likewise does not automatically prevent the sender using it again.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
 **Hypothetical notation, not a language specification.** The types below represent roles introduced in previous lessons:
 

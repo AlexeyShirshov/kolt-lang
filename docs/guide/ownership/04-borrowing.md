@@ -93,7 +93,7 @@ fmt.Println(view[0]) // 99
 
 **What is missing:** ordinary slices do not express a checked read-only, exclusive or nonescaping borrow. The GC can keep the backing array reachable, but API contracts still determine valid use.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
 **Hypothetical notation, not implemented Kolt syntax.** Let borrow denote shared access and borrowMut denote exclusive mutable access:
 

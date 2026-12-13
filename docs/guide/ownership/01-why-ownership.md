@@ -81,7 +81,7 @@ func readClosedFile() error {
 
 If the file was opened and closed successfully, Read returns an error. Go permits this function to compile. The variables f and alias point to the same file object; closing the file does not make further uses of those pointers a compile-time error.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
 **Pseudocode. This syntax and these checks are not implemented.** Suppose openFile returns an owning value, and close takes it and closes the file.
 

@@ -52,7 +52,7 @@ Go can avoid copying elements by sharing a slice. Its escape analysis can someti
 
 Both languages can already implement efficient designs. The additional benefit sought here is a compiler-enforced contract, not the invention of zero-copy processing.
 
-## What this could look like in Kolt
+## How it works in Kolt
 
 **Hypothetical pseudocode.** A compiler pipeline could use an arena with a checked lifetime:
 
