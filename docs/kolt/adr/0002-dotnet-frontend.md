@@ -136,3 +136,19 @@ The owner sets Kotlin source compatibility as an explicit product requirement. T
 - Subsequent Kolt syntax and semantics must be additive or explicitly opt-in where necessary. Preserve ordinary Kotlin programs and keep the compatibility test suite as a regression gate for every new ownership, linear-type or other extension.
 
 The source-compatibility goal does not replace the Roslyn compiler-performance target, #46 generated-code gates, direct CLR metadata decision or incremental self-hosting architecture. This is a requirement and release criterion, not a claim that compatibility has already been achieved.
+
+
+---
+
+## 2026-12-14 — Prioritize JVM-free self-hosting; defer complete Kotlin compatibility until after 0.8.0
+
+Status: Accepted.
+
+The owner revises the milestone sequencing in the preceding Kotlin-superset entry, not the long-term compatibility objective. 0.3.0 is JVM-free self-hosting: the real Kolt-authored compiler and required standard library must rebuild from source on .NET using a declared compiler seed, and the resulting compiler must repeat the build. Ordinary development builds and consumer compilation must not require JVM, Gradle, koltc/JVM or KLIB projection. Generated C# ANTLR and ordinary CLR dependencies remain permitted; optional upstream differential testing and maintainer-only parser regeneration may use Java.
+
+- #80 inventories actual compiler/stdlib source requirements; #81–#87 deliver the required semantic, metadata, library and executable lowering slices. #88 starts incremental bootstrap as early as possible and drives remaining blockers. Unused language features (including coroutines if not required) are not 0.3.0 gates. #89 measures compiler performance against Roslyn and #90 validates self-hosting, not full language parity.
+- 0.3.1 (#91) remains a mandatory runtime and allocation parity checkpoint against C# on all five original workloads, with all needed missing features implemented as necessary; no dependency on full Kotlin compatibility. Preserve the existing #46 gate.
+- Proceed to ownership/linear types and borrow checking in 0.4.0, resource verification, allocation effects, deterministic memory management and ownership-aware standard library through 0.8.0. Preserve already supported Kotlin semantics; new features should be additive or opt-in where needed.
+- Complete pinned-version Kotlin source compatibility after 0.8.0, planned as a dedicated 0.8.1 checkpoint (#92), before 0.9.0. The earlier full language, portable library, unchanged .kt source and conformance requirements remain the acceptance contract for that later checkpoint. No claim of full parity before its validation.
+
+This supersedes earlier milestone-specific parity and ownership prerequisites while retaining the chosen K2/FIR port, direct CLR metadata consumption, Roslyn performance target and historical decisions above.
