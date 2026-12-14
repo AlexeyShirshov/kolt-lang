@@ -5,6 +5,10 @@ ownership/allocation optimization. Tracked in
 [#5](https://github.com/AlexeyShirshov/kolt-lang/issues/5); run instructions
 and workload definitions in [`benchmarks/`](../../benchmarks/README.md).
 
+A repeat measurement at the 0.2.0 release point (after
+[#46](https://github.com/AlexeyShirshov/kolt-lang/issues/46)) is recorded in
+[`benchmarks-0.2.0.md`](benchmarks-0.2.0.md); the results below are unchanged.
+
 ## Environment (recorded run)
 
 From `bash benchmarks/run.sh` on 2026-12-11:

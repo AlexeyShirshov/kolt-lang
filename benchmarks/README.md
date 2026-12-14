@@ -3,6 +3,9 @@
 Reproducible micro-benchmarks establishing the pre-optimization baseline for
 Kolt milestone 0.1.0 ([issue #5](https://github.com/AlexeyShirshov/kolt-lang/issues/5)).
 Recorded results live in [`docs/kolt/benchmarks-baseline.md`](../docs/kolt/benchmarks-baseline.md).
+The 0.2.0 rerun (after [#46](https://github.com/AlexeyShirshov/kolt-lang/issues/46) /
+PR [#76](https://github.com/AlexeyShirshov/kolt-lang/pull/76)) is recorded in
+[`docs/kolt/benchmarks-0.2.0.md`](../docs/kolt/benchmarks-0.2.0.md).
 
 ## Run
 
