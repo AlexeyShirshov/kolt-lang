@@ -47,3 +47,28 @@ The existing stdlib bootstrap still depends on koltc/JVM; ANTLR regeneration may
 ## Validation
 
 The ADR is fulfilled as a decision record, not as completed compiler work. #59–#62 must satisfy the executable subset and release gates in the companion contract. #46 is an independent hard release blocker. No code, packages, ownership guarantee, runtime change, or release is implied by acceptance of this document.
+
+
+---
+
+## 2026-12-14 — Incremental self-hosting
+
+Status: Accepted.
+
+### Decision
+
+Following [experiment #65](https://github.com/AlexeyShirshov/kolt-lang/issues/65), the owner chooses incremental self-hosting: implement the new compiler core in Kolt. This decision supersedes the C# semantic frontend and permanent shared-backend choices in the original decisions 1 and 2 above. Earlier entries remain historical records.
+
+- Keep the C# ANTLR lexer/parser, typed AST builder and syntax diagnostics delivered by #59. Build them as a .NET library consumed by the Kolt core through typed CLR APIs. Keep reusable CLR metadata infrastructure (#60) and suitable low-level .NET helpers in C#. Self-hosting does not require rewriting these dependencies.
+- Write the binder, symbols and types, bound model, CFG, static analyses, ownership/lifetime checks, lowering and code-generation orchestration in Kolt. Initially compile these components into .NET assemblies using the existing JVM-based compiler.
+- Retain the inherited JVM → BIR → CIR → CIL pipeline as the working bootstrap compiler and differential oracle. Do not remove BIR/CIR now. Develop the successor backend in parallel: typed bound model → lowering passes → lowered representation → CIL/PE emission, in one .NET process, without mandatory BIR/CIR serialization or legacy backend executables.
+- Permit an explicitly selected, temporary typed-bound-model-to-BIR adapter for incremental integration and the first executable subset. Do not make BIR/CIR the permanent model of the successor or introduce silent fallback. Reuse proven lowering algorithms, metadata readers and emission helpers where practical.
+- #61 delivers the Kolt semantic core; #62 packages prebuilt components for explicit JVM-free consumer compilation. Java remains permissible for the initial source bootstrap and pinned ANTLR regeneration, not for successor consumer compilation.
+
+### Rationale and validation
+
+#65 demonstrated a Kolt-authored semantic component running on .NET without Java after stage-0 compilation, but did not demonstrate self-compilation. The promoted #59 parser supplies typed syntax infrastructure; its consumption by the Kolt core must be tested. Keeping the legacy pipeline operational decouples bootstrap from backend replacement and lets actual compiler development drive language growth.
+
+Progress from stage 0 (legacy compiler builds the successor) to stage 1 (successor compiles supported user programs without Java), then stage 2 (successor rebuilds its own Kolt components and eventually its complete Kolt core and required standard-library artifacts). Demonstrate repeatable rebuilds and correctness before claiming full self-hosting. Do not retire the legacy compiler until its replacement and remaining dependencies are validated.
+
+The original exact target-reference metadata policy, source-located diagnostics, bounded 0.2.0 executable subset, #46 performance gate and existing correctness gates remain in force. Verify typed cross-language APIs, separate compilation, generated IL and negative cases. Measure compiler resource costs separately from generated-program performance. Audit serialized metadata and inline/default body carriers before removing legacy contracts.
