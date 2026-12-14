@@ -92,3 +92,27 @@ The owner revises the metadata infrastructure decision in the preceding incremen
 ### Rationale
 
 The standard .NET library already provides low-level metadata reading. The language-specific mapping into Kolt symbols belongs with the semantic core. A separately designed C# facade would add a premature abstraction and could conceal gaps in Kolt's CLR interop. This decision does not claim that every required API is already callable from Kolt; #61 must demonstrate that with real code and report or resolve actual blockers.
+
+
+---
+
+## 2026-12-14 — Port the K2 semantic frontend; use Roslyn as the compiler performance baseline
+
+Status: Accepted.
+
+### Decision
+
+The owner chooses JetBrains Kotlin K2/FIR as the primary implementation source for the successor Kolt semantic frontend, and Microsoft Roslyn (C#) as its compiler-performance reference. This revises the earlier assumption that the semantic engine will be implemented independently. Port and adapt upstream source to Kolt/.NET instead of reimplementing mature Kotlin semantics from scratch or translating them through C# first. This is a selective source port, not a requirement to embed the upstream JVM compiler or deliver full Kotlin compatibility.
+
+- Start from the pinned Kotlin revision used by the inherited bootstrap compiler; identify and record the exact upstream revision, source paths, dependency closure, provenance and Apache-2.0/third-party notice obligations. Prefer direct reuse of relevant FIR model and semantic algorithms and their tests. Document necessary changes for CLR, Kolt language semantics, memory/performance and unavailable interop; avoid importing unrelated IDE, JVM or multiplatform infrastructure wholesale.
+- Retain the generated ANTLR parser/typed AST from #59. Adapt this AST into the ported semantic representation instead of porting PSI/LightTree or changing grammar unnecessarily. Import external declarations directly from Kolt via `System.Reflection.Metadata`, as agreed above.
+- Preserve useful boundaries for phased and on-demand resolution, session/snapshot isolation, dependency tracking and invalidation, and queryable semantic results. The same semantic core should serve compilation and future IDE/analysis tools. Keep the first executable subset bounded; full incremental analysis, IDE integration, and full Kotlin parity are not prerequisites for #61.
+- Initially compile the Kolt sources with stage 0; use the explicit temporary BIR bridge for stage 1. The new backend remains independent and may develop in parallel. No silent JVM fallback.
+
+### Performance objective and validation
+
+Roslyn is the baseline, not K1 or K2. The long-term target is that Kolt is no slower than Roslyn on equivalent supported C#/Kolt workloads (Kolt/Roslyn elapsed-time ratio <= 1.00), with allocated bytes and peak memory also tracked against Roslyn and optimized to be no worse on comparable work. K2 remains a semantic reference and the inherited compiler a bootstrap/differential oracle, not the performance target.
+
+Establish reproducible compiler benchmarks beginning with #61. Pin the compiler/runtime versions, hardware/OS, equivalent source semantics and target reference sets, optimization/debug settings, diagnostics and emitted artifacts. Exclude package restore, Gradle/MSBuild orchestration and stage-0 construction of the compiler from stage-1 compiler measurements. Measure cold compilation (including startup), warm compilation, semantic analysis, allocation bytes and peak memory separately; compare equivalent edit/query scenarios for incremental analysis when actually implemented. Use repeated measurements and report per-workload ratios, conditions, unsupported cases and uncertainty. Do not count unimplemented paths or incomparable work as passes. Report inherited backend/bridge costs separately where possible.
+
+#61 establishes the first measured baseline and the gap to Roslyn; full performance parity is a subsequent optimization objective, not a new #61 closure gate. The independent #46 generated-program execution/allocation release gate is unchanged. This decision is a performance target, not evidence that a port already matches Roslyn.
