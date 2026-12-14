@@ -1,6 +1,6 @@
 // ilemit — emit a runnable .NET assembly directly from typed CIR. No C#, no csc.
 //
-//   ilemit <output-dir> <assemblyName> --compile-refs a.dll;b.dll;... [--runtime-refs a.dll;b.dll;...] [--jit-debugging <true|false>] [--target-framework-moniker <framework>] [--target-platform <platform>] [--supported-os-platform <platform>] [--target-rid <rid>] [--rid-graph-path <json>] [--assembly-options <json>] [--reference-assembly <dll>] [--portable-pdb <pdb>] <file.cir.json|file.cir.msgpack>...
+//   ilemit <output-dir> <assemblyName> --compile-refs a.dll;b.dll;... [--runtime-refs a.dll;b.dll;...] [--jit-debugging <true|false>] [--deterministic <true|false>] [--target-framework-moniker <framework>] [--target-platform <platform>] [--supported-os-platform <platform>] [--target-rid <rid>] [--rid-graph-path <json>] [--assembly-options <json>] [--reference-assembly <dll>] [--portable-pdb <pdb>] <file.cir.json|file.cir.msgpack>...
 //
 // All CIR files compile into ONE assembly (so multi-file Kotlin cross-references resolve).
 // D1.2 = M0 subset; D1.4 = user classes (fields, ctors, methods, inheritance, virtual/override).
@@ -24,7 +24,7 @@ static class IlEmit
             Console.Error.WriteLine($"ilemit: {ex.Message}");
             return 1;
         }
-        if (args.Length < 3) { Console.Error.WriteLine("usage: ilemit <out-dir> <asmName> --compile-refs <dll;dll;...> [--build-stdlib=metadata|runtime] [--runtime-refs <dll;dll;...>] [--jit-debugging <true|false>] [--target-framework-moniker <framework>] [--target-platform <platform>] [--supported-os-platform <platform>] [--target-rid <rid>] [--rid-graph-path <json>] [--assembly-options <json>] [--reference-assembly <dll>] [--portable-pdb <pdb>] <file.cir.json|file.cir.msgpack>..."); return 1; }
+        if (args.Length < 3) { Console.Error.WriteLine("usage: ilemit <out-dir> <asmName> --compile-refs <dll;dll;...> [--build-stdlib=metadata|runtime] [--runtime-refs <dll;dll;...>] [--jit-debugging <true|false>] [--deterministic <true|false>] [--target-framework-moniker <framework>] [--target-platform <platform>] [--supported-os-platform <platform>] [--target-rid <rid>] [--rid-graph-path <json>] [--assembly-options <json>] [--reference-assembly <dll>] [--portable-pdb <pdb>] <file.cir.json|file.cir.msgpack>..."); return 1; }
         var outDir = args[0];
         var asmName = args[1];
         Directory.CreateDirectory(outDir);
@@ -53,6 +53,7 @@ static class IlEmit
         string referenceAssemblyPath = null;
         string portablePdbPath = null;
         bool? jitDebugging = null;
+        bool? deterministic = null;
         var rest = args.Skip(2).ToList();
         for (int i = 0; i < rest.Count; i++)
         {
@@ -86,6 +87,15 @@ static class IlEmit
                     return 1;
                 }
                 jitDebugging = enabled;
+            }
+            else if (rest[i] == "--deterministic")
+            {
+                if (i + 1 >= rest.Count || !bool.TryParse(rest[++i], out var enabled))
+                {
+                    Console.Error.WriteLine("ilemit: --deterministic requires true or false");
+                    return 1;
+                }
+                deterministic = enabled;
             }
             else if (rest[i] == "--ref") { Console.Error.WriteLine("ilemit: --ref was replaced by --runtime-refs"); return 1; }
             else if (rest[i] == "--build-stdlib=metadata") mode = Emitter.BuildStdlibMode.Metadata;
@@ -125,15 +135,20 @@ static class IlEmit
             var versions = assemblyOptions?.Versions();
             var nativeResources = assemblyOptions == null ? null : SdkNativeResources.Create(assemblyOptions);
             var declarations = MergeByFileClass(files);
+            // Direct-CLI deterministic mode (e.g. the stdlib self-build, which passes no
+            // --assembly-options): assembly-options, when present, stays authoritative (MSBuild
+            // _KoltDeterministic semantics unchanged); otherwise the explicit --deterministic flag
+            // selects content-derived PE timestamp/MVID instead of wall-clock/random identity.
+            var emitDeterministic = assemblyOptions?.Deterministic ?? deterministic ?? false;
             new Emitter(outDir, asmName, target, mode, targetFrameworkMoniker, targetPlatform, supportedOsPlatform,
                 nativeResources, versions, jitDebugging, portablePdbPath: portablePdbPath,
-                deterministic: assemblyOptions?.Deterministic ?? false)
+                deterministic: emitDeterministic)
                 .EmitAssembly(declarations);
             // The reference view follows producer-authored TypeDef ownership and emits throwing bodies.
             if (referenceAssemblyPath != null)
                 new Emitter(outDir, asmName, target, mode, targetFrameworkMoniker, targetPlatform, supportedOsPlatform,
                     versions: versions, referenceAssemblyPath: referenceAssemblyPath,
-                    deterministic: assemblyOptions?.Deterministic ?? false).EmitAssembly(declarations.Select(file => file.ReferenceView()).ToList());
+                    deterministic: emitDeterministic).EmitAssembly(declarations.Select(file => file.ReferenceView()).ToList());
             return 0;
         }
         catch (Exception ex)

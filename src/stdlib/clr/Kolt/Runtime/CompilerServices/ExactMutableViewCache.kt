@@ -65,12 +65,19 @@ internal fun canUseExactMutableView(receiver: Any, sourceView: Any?, family: Int
         val definition = when (nativeFamily) {
             4 -> "System.Collections.Generic.ISet`1"
             5 -> "System.Collections.Generic.ICollection`1"
-            6 -> "System.Collections.Generic.IList`1"
+            6, 7 -> "System.Collections.Generic.IList`1"
             else -> return false
         }
         val selected = findErasedProjectedView(receiver, definition, definition,
             excludeDictionaryStorage = nativeFamily != 4, elementWitness = element, failOnAmbiguity = false)
-        val allowed = selected != null && selected.getGenericArguments()[0] == element
+        // Family 7 is the exact-view sort dispatch: its direct get/set merge
+        // bypasses the receiver's Kotlin iterator, so it is observably
+        // equivalent to the incumbent iterator sort only when the runtime
+        // type is exactly the BCL List<T> storage. Custom or delegating
+        // MutableList implementations keep the incumbent iterator path.
+        val exactSortStorage = family != 7 || (runtimeType.isGenericType &&
+            runtimeType.getGenericTypeDefinition().fullName == "System.Collections.Generic.List`1")
+        val allowed = selected != null && selected.getGenericArguments()[0] == element && exactSortStorage
         if (allowed) cell.allowed = cell.allowed or bit
         cell.known = cell.known or bit
         return allowed

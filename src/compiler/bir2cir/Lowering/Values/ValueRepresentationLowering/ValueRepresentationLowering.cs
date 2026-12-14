@@ -110,6 +110,21 @@ sealed partial class ValueRepresentationLowering
         return inherited.Length == 1 ? inherited[0] : null;
     }
 
+    // The stdlib's @ClrConv marker on the receiver's exact static owner is the
+    // physical-conversion fact: no type or member name is selected here. The
+    // frontend static type must be that same non-nullable, non-generic owner,
+    // so nullable/generic/supertype receivers never take this branch.
+    bool TryPrimitiveConversion(BirCallInstance call, out TypeNode convTo)
+    {
+        convTo = null;
+        if (refs == null || referenceBuild || (call.Args.HasValue && call.Args.Value.Length != 0)) return false;
+        if (call.OwnerType.OrDefault() is not TypeNode.Fqn owner) return false;
+        if (BirGraphStaticType.Surface(call.Recv.OrDefault(),
+                new Dictionary<string, TypeNode>(StringComparer.Ordinal)) is not TypeNode.Fqn receiver
+            || (receiver.Args?.Length ?? 0) != 0 || receiver.Name != owner.Name) return false;
+        return refs.TryMemberConv(owner.Name, call.Method.OrDefault(), 0, out convTo) && convTo != null;
+    }
+
     bool OpaqueScalar(TypeNode type)
     {
         var (binding, shape) = Classifier(type);
