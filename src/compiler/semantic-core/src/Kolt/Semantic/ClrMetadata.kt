@@ -14,10 +14,12 @@
 
 package Kolt.Semantic
 
+import System.Convert
 import System.Exception
 import System.IO.File
 import System.Reflection.Metadata.*
 import System.Reflection.PortableExecutable.PEReader
+import System.Text.Encoding
 
 class ClrMethodSymbol(
     val assemblyName: String,
@@ -28,7 +30,11 @@ class ClrMethodSymbol(
     val argumentTypes: List<LogicalType>,
     val returnType: LogicalType,
     val clrArgumentTypes: List<String>,
-    val clrReturnType: String
+    val clrReturnType: String,
+    // Exact portable CLR declaration identity (owner scope/name + raw signature + raw name);
+    // a metadata identity fact, independent of BIR/CIR. Consumed by the temporary BIR bridge
+    // so the backend selects this already-chosen MethodDef instead of re-resolving overloads.
+    val clrDeclarationKey: String
 ) {
     fun logicalSignature(): String {
         var text = methodName + "("
@@ -98,8 +104,89 @@ private class DecodedMethodSignature(
     val argumentTypes: List<LogicalType>,
     val returnType: LogicalType,
     val clrArgumentTypes: List<String>,
-    val clrReturnType: String
+    val clrReturnType: String,
+    val rawHeader: Int
 )
+
+private fun escapeNominalName(text: String): String {
+    var result = ""
+    var i = 0
+    while (i < text.length) {
+        val ch = text.substring(i, i + 1)[0]
+        val special = ch == '\\' || ch == '+' || ch == ',' || ch == '[' || ch == ']' || ch == '*' || ch == '&'
+        if (special) {
+            result = result + "\\"
+        }
+        result = result + ch.toString()
+        i = i + 1
+    }
+    return result
+}
+
+private fun jsonString(text: String): String {
+    var result = "\""
+    var i = 0
+    while (i < text.length) {
+        val ch = text.substring(i, i + 1)[0]
+        if (ch == '\\') {
+            result = result + "\\\\"
+        } else if (ch == '"') {
+            result = result + "\\\""
+        } else if (ch == '\n') {
+            result = result + "\\n"
+        } else if (ch == '\r') {
+            result = result + "\\r"
+        } else if (ch == '\t') {
+            result = result + "\\t"
+        } else {
+            result = result + ch.toString()
+        }
+        i = i + 1
+    }
+    return result + "\""
+}
+
+private fun primitiveKeySlot(clrName: String): String {
+    if (clrName == "System.Int32") {
+        return "primitive:8"
+    }
+    if (clrName == "System.Boolean") {
+        return "primitive:2"
+    }
+    if (clrName == "System.Void") {
+        return "primitive:1"
+    }
+    return ""
+}
+
+private fun buildClrDeclarationKey(
+    rawMethodName: String,
+    rawOwnerFullName: String,
+    assemblyFullName: String,
+    decoded: DecodedMethodSignature
+): String {
+    if (!decoded.supported) {
+        return ""
+    }
+    val returnSlot = primitiveKeySlot(decoded.clrReturnType)
+    if (returnSlot.length == 0) {
+        return ""
+    }
+    var parameterSlots = ""
+    var parameterIndex = 0
+    while (parameterIndex < decoded.clrArgumentTypes.size) {
+        val slot = primitiveKeySlot(decoded.clrArgumentTypes[parameterIndex])
+        if (slot.length == 0) {
+            return ""
+        }
+        parameterSlots = parameterSlots + slot.length.toString() + ":" + slot
+        parameterIndex = parameterIndex + 1
+    }
+    val shape = decoded.rawHeader.toString() + ":" + decoded.clrArgumentTypes.size.toString() + ":" + parameterSlots
+    val leaves = "[" + jsonString(assemblyFullName) + "," + jsonString(escapeNominalName(rawOwnerFullName)) + "]"
+    val declaration = "0:" + returnSlot.length.toString() + ":" + returnSlot + ":" + shape + "|" + leaves
+    return Convert.ToBase64String(Encoding.UTF8.GetBytes(rawMethodName)) + ":" + declaration
+}
 
 fun sanitizeMetadataName(text: String): String {
     var result = ""
@@ -171,20 +258,21 @@ private fun decodeClrType(code: SignatureTypeCode, allowVoid: Boolean): DecodedC
 private fun decodeMethodSignature(reader: MetadataReader, method: MethodDefinition): DecodedMethodSignature {
     val blobReader = reader.GetBlobReader(method.Signature)
     val header = blobReader.ReadSignatureHeader()
-    val callingConvention = header.RawValue.toInt() and 15
+    val rawHeader = header.RawValue.toInt()
+    val callingConvention = rawHeader and 15
     if (callingConvention != 0) {
-        return DecodedMethodSignature(false, emptyList(), logicalUnitType(), emptyList(), "<unsupported>")
+        return DecodedMethodSignature(false, emptyList(), logicalUnitType(), emptyList(), "<unsupported>", rawHeader)
     }
     if (header.IsInstance || header.IsGeneric || header.HasExplicitThis) {
-        return DecodedMethodSignature(false, emptyList(), logicalUnitType(), emptyList(), "<unsupported>")
+        return DecodedMethodSignature(false, emptyList(), logicalUnitType(), emptyList(), "<unsupported>", rawHeader)
     }
     val parameterCount = blobReader.ReadCompressedInteger()
     if (parameterCount < 0 || parameterCount > 16) {
-        return DecodedMethodSignature(false, emptyList(), logicalUnitType(), emptyList(), "<unsupported>")
+        return DecodedMethodSignature(false, emptyList(), logicalUnitType(), emptyList(), "<unsupported>", rawHeader)
     }
     val returnDecoded = decodeClrType(blobReader.ReadSignatureTypeCode(), true)
     if (!returnDecoded.supported) {
-        return DecodedMethodSignature(false, emptyList(), logicalUnitType(), emptyList(), "<unsupported>")
+        return DecodedMethodSignature(false, emptyList(), logicalUnitType(), emptyList(), "<unsupported>", rawHeader)
     }
     val argumentTypes = mutableListOf<LogicalType>()
     val clrArgumentTypes = mutableListOf<String>()
@@ -200,14 +288,15 @@ private fun decodeMethodSignature(reader: MetadataReader, method: MethodDefiniti
         i = i + 1
     }
     if (!supported || blobReader.RemainingBytes != 0) {
-        return DecodedMethodSignature(false, emptyList(), logicalUnitType(), emptyList(), "<unsupported>")
+        return DecodedMethodSignature(false, emptyList(), logicalUnitType(), emptyList(), "<unsupported>", rawHeader)
     }
     return DecodedMethodSignature(
         true,
         argumentTypes,
         returnDecoded.logical,
         clrArgumentTypes,
-        returnDecoded.clrName
+        returnDecoded.clrName,
+        rawHeader
     )
 }
 
@@ -215,21 +304,24 @@ private fun decodeMethodSymbol(
     reader: MetadataReader,
     method: MethodDefinition,
     assemblyName: String,
+    assemblyFullName: String,
     assemblyVersion: String,
+    rawOwner: String,
     owner: String,
-    methodName: String
+    rawMethodName: String
 ): ClrMethodSymbol? {
     val decoded = decodeMethodSignature(reader, method)
     return ClrMethodSymbol(
         assemblyName,
         assemblyVersion,
         owner,
-        sanitizeMetadataName(methodName),
+        sanitizeMetadataName(rawMethodName),
         decoded.supported,
         decoded.argumentTypes,
         decoded.returnType,
         decoded.clrArgumentTypes,
-        decoded.clrReturnType
+        decoded.clrReturnType,
+        buildClrDeclarationKey(rawMethodName, rawOwner, assemblyFullName, decoded)
     )
 }
 
@@ -258,7 +350,9 @@ private fun processReference(
         return
     }
     val assemblyDefinition = reader.GetAssemblyDefinition()
-    val assemblyName = sanitizeMetadataName(reader.GetString(assemblyDefinition.Name))
+    val rawAssemblyName = reader.GetString(assemblyDefinition.Name)
+    val assemblyName = sanitizeMetadataName(rawAssemblyName)
+    val assemblyFullName = assemblyDefinition.GetAssemblyName().FullName
     val assemblyVersion = sanitizeMetadataName(assemblyDefinition.Version.toString())
     for (typeHandle in reader.TypeDefinitions) {
         val typeDefinition = reader.GetTypeDefinition(typeHandle)
@@ -299,7 +393,9 @@ private fun processReference(
                         reader,
                         methodDefinition,
                         assemblyName,
+                        assemblyFullName,
                         assemblyVersion,
+                        fullName,
                         sanitizedOwner,
                         methodNameText
                     )

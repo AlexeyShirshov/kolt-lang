@@ -4,6 +4,9 @@ This component is a Kolt-authored semantic core whose relevant algorithms are ad
 the K2/FIR implementation of the Kotlin compiler revision pinned by the inherited bootstrap
 compiler. It is not a full FIR port; only the bounded step-02 (AST consumption and local
 binding) and step-03 (target CLR metadata import and call binding) slices are adapted.
+Step 04 adds a Kolt-authored temporary explicit bridge (`src/Kolt/Bridge/BirAdapter.kt`) from
+the bound model to BIR JSON for the existing backend; it is component glue, not an upstream
+FIR adaptation, and adds no new upstream file or third-party package.
 
 ## Upstream source revision
 
@@ -40,7 +43,24 @@ parallel C# binder. It imports `Kolt.Frontend` AST/admission types, Roslyn `Text
 copying, and `System.Reflection.Metadata` / `System.Reflection.PortableExecutable` metadata
 types through CLR references. `ClrMetadata.kt` is Kolt-authored direct metadata import code;
 it builds CLR member identities without a C# metadata facade and without loading or executing
-the imported assemblies.
+the imported assemblies. It also computes the exact portable CLR declaration key for the
+selected `MethodDefinition` (base64 raw name, owner assembly full name and metadata type name,
+raw generic/return/parameter signature shape over the supported primitive slots, and the JSON
+owner leaf list) so the temporary bridge can pass the already-selected declaration identity
+(`nativeMethodKey`) to `bir2cir` without overload re-selection.
+
+## Temporary bound-model → BIR bridge (step 04)
+
+`src/Kolt/Bridge/BirAdapter.kt` is the only file in this component that writes BIR JSON. It
+reads the completed `BoundFile` model (no metadata re-read, no semantic lookup) and emits
+functions, parameters, returns, primitive literals, local references and bound CLR calls; for
+each call it emits the bound model's exact owner/assembly/method/signature facts together with
+`nativeMethodKey` from `ClrMethodSymbol.clrDeclarationKey`. It performs no physical CLR
+lowering (that stays in `bir2cir`) and no IL emission (that stays in `ilemit`). The model,
+binder and metadata importer still import no BIR/CIR types or schemas. On any binding refusal
+the CLI does not invoke the bridge and writes no BIR file. BIR JSON string encoding uses plain
+Kolt string building; the metadata key helper uses the .NET BCL `System.Convert`/`System.Text.Encoding`
+types already in the framework reference set.
 
 ## Dependency closure
 
@@ -58,13 +78,17 @@ the imported assemblies.
   - .NET 10 shared-framework BCL metadata APIs (`System.Reflection.Metadata.dll`,
     `System.Reflection.PortableExecutable` types) read directly from Kolt for the step-03
     target metadata slice; no new package or C# metadata wrapper/facade is introduced.
-- Runtime stage 1 (semantic analysis): Kolt stdlib (`Kolt.Stdlib.dll`, copied by `kolt.sh`)
-  plus the three reference assemblies above and the .NET 10 BCL metadata APIs; no JVM,
-  `koltc`, legacy frontend, BIR or CIR executable participates (verified by the test script's
-  `java`/`koltc` tripwires). Target compile references are input data read metadata-only with
-  `PEReader`/`MetadataReader`; the core never loads, executes or copies imported assemblies
-  and never reads a runtime twin as a compile reference (verified by the execution marker).
-- Independent of BIR/CIR: the model and binder import no BIR/CIR types or schemas.
+- Runtime stage 1 (semantic analysis and step-04 compilation): Kolt stdlib (`Kolt.Stdlib.dll`,
+  copied by `kolt.sh`) plus the three reference assemblies above and the .NET 10 BCL metadata
+  APIs; no JVM, `koltc`, Gradle, KLIB projection or legacy frontend participates (verified by
+  the test scripts' `java`/`koltc`/`gradle`/`dll2klib` tripwires). Target compile references
+  are input data read metadata-only with `PEReader`/`MetadataReader`; the core never loads,
+  executes or copies imported assemblies and never reads a runtime twin as a compile reference
+  (verified by the execution marker). Step-04 stage 1 then uses the pre-built .NET backend
+  tools (`build/bir2cir-bin/bir2cir.dll`, `build/ilemit-bin/ilemit.dll`) which consume the
+  emitted BIR/CIR documents; stage-1 compilation does not invoke stage-0 construction tools.
+- Independent of BIR/CIR: the model and binder import no BIR/CIR types or schemas. The
+  temporary bridge (`Kolt.Bridge.BirAdapter`) is the explicit exception for wire emission only.
 
 No upstream Kotlin compiler code is embedded or executed by this component; only the
 adapted source files above are Kolt source compiled by stage 0.
@@ -97,6 +121,7 @@ step-03 target CLR metadata cases:
 | `positive/identity.kolt`, `positive/two-functions.kolt`, `positive/boolean.kolt`, `positive/unit-return.kolt` | Authored step-02 candidate / identity cases | Positive bound-model and exact-declaration identity coverage (including same parameter name in two functions resolving to distinct declaration IDs, Boolean and Unit return handling). |
 | `negative/unsupported-binary-expression.kolt`, `unsupported-local-declaration.kolt`, `unsupported-type.kolt` | Authored step-02 slice-boundary cases | Unsupported forms reaching the new path must be refused with source-located `KSE0002` and no bound model. |
 | `clr/positive/add.kolt`, `choose-int.kolt`, `choose-bool.kolt`, `noop.kolt`; `clr/negative/*.kolt` | Authored step-03 target CLR metadata cases (not upstream test files) | Positive: selected target CLR member identity (assembly/version/owner/decoded signature), original call and argument spans, same-name/same-arity `Choose(Int)` vs `Choose(Boolean)` selection, Unit/void call. Negative: incompatible decoded signature, wrong arity, unresolved callee/import, ambiguity, runtime-twin-only overload/import, framework-only/no compile references. The CLR reference and runtime twin are built by `tests/semantic-core/clr-library/`; the compile-reference set is selected by SDK/MSBuild; an imported-code execution marker and `java`/`koltc` tripwires stay clean. |
+| `tests/semantic-core/run-stage1.sh`, `verify_stage1.py`, `stage1-runner/` | Authored step-04 stage-1 gate and test host (not upstream test files) | Reuses `add.kolt` and `choose-bool.kolt` through the explicit `--emit-bir` bridge -> `bir2cir` -> `ilemit`, asserts exact `nativeMethodKey`/CIR `memberRef`/emitted MemberRef and IL call target, executes the compiled programs against the target runtime twin (`sum(20,22) == 42`; `choose(true) == 20` with only `Choose(Boolean)` observed), and asserts a binding error (`wrong-arity.kolt`) yields a source-located `KSE0008` with no BIR or assembly output. |
 
 The upstream test files use Kotlin compiler diagnostic markers (`<!…!>`), which are not
 part of the step-02 slice; adaptations preserve the semantic case while expressing it in the
@@ -117,7 +142,9 @@ fixtures remain in the same gate unchanged.
   or ambiguous members without guessing.
 - Target metadata is read directly from the explicitly supplied target compile-reference
   files via `System.Reflection.Metadata`; no compiler-environment or runtime-twin assembly
-  participates, and imported code is never executed. The model remains independent of BIR/CIR.
+  participates, and imported code is never executed during semantic import/metadata reading
+  (execution happens only for a compiled user program after CIL emission, against the target
+  runtime assembly beside the output). The model remains independent of BIR/CIR.
 - Logical primitive types are exact non-nullable `Int`/`Boolean`/`Unit`; there is no
   subtyping, integer literal type approximation or smart-cast handling beyond the FIR
   checker adaptation described above.
@@ -131,5 +158,9 @@ fixtures remain in the same gate unchanged.
   for this single-file slice; it is not the final cross-module identity scheme. Ordinary CLR
   members retain their CLR identity (`clrAssembly`, `clrAssemblyVersion`, `clrOwner`,
   `clrSignature`) and are never assigned a fabricated Kolt declaration identity.
-- No BIR/CIR adapter, CIL output, separate-compilation Kolt library, full reference/runtime
-  twin machinery or performance measurement (Roslyn comparison) is in this step.
+- Step 04 adds only the temporary explicit bound-model → BIR bridge and the bounded stage-1
+  primitive compile/execute slice; there is still no control-flow breadth (Fib/sumSquares in
+  full), multi-file linking, stdlib/`IntArray`/`println` import, separate-compilation Kolt
+  library, SDK cutover, backend replacement, full reference/runtime twin machinery, full
+  regression proof or performance measurement (Roslyn comparison). The legacy path is
+  unchanged.

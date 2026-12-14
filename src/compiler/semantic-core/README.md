@@ -1,11 +1,14 @@
-# Kolt-authored semantic core (#61, step-02/step-03 slice)
+# Kolt-authored semantic core (#61, step-02/step-03/step-04 slice)
 
 This component is the first production-shaped Kolt-authored consumer of the #59 typed AST.
 It is built by the inherited stage-0 toolchain (`scripts/kolt.sh`) into `Kolt.Semantic.dll`
 and executed without Java for semantic work. Step 02 established AST #59 consumption and
 local binding; step 03 extends the same core with direct target CLR metadata import for
-ordinary public static method calls. The bounded slice does **not** depend on or emit
-BIR/CIR.
+ordinary public static method calls. Step 04 adds an **explicitly selected temporary
+bound-model → BIR bridge** (`Kolt.Bridge.BirAdapter`, `--emit-bir`) and proves the first
+stage-1 CIL compilation/execution slice through the existing `bir2cir` → `ilemit` backend.
+The semantic model, binder and metadata importer remain independent of BIR/CIR; only the
+separate bridge file knows BIR JSON vocabulary.
 
 Provenance, upstream FIR revision, adaptations, dependency closure, licensing and adapted
 upstream test coverage are recorded in [`PROVENANCE.md`](PROVENANCE.md).
@@ -19,10 +22,11 @@ upstream test coverage are recorded in [`PROVENANCE.md`](PROVENANCE.md).
 | `src/Kolt/Semantic/FirScope.kt`, `FirLocalScope.kt` | Adapted FIR scope contract and immutable local scope |
 | `src/Kolt/Semantic/FirTowerDataContext.kt`, `TowerDataElementsForName.kt` | Adapted FIR local-scope tower storage and innermost-first name lookup |
 | `src/Kolt/Semantic/FirImportScope.kt` | Adapted FIR explicit-simple-import/statics-scope lookup shape for imported CLR callable families |
-| `src/Kolt/Semantic/ClrMetadata.kt` | Direct `System.Reflection.Metadata` target compile-reference reader, decoded primitive signature check and CLR member identity |
+| `src/Kolt/Semantic/ClrMetadata.kt` | Direct `System.Reflection.Metadata` target compile-reference reader, decoded primitive signature check, CLR member identity and exact portable CLR declaration key |
 | `src/Kolt/Semantic/ReturnTypeChecker.kt` | Adapted FIR return expression/return completeness checks for the primitive slice |
 | `src/Kolt/Semantic/AstBinder.kt` | Consumes the real #59 typed AST through the CLR API; binds functions, scopes, returns, references and target CLR calls |
-| `src/Kolt/Semantic/Main.kt` | CLI adapter printing the bound model or diagnostics |
+| `src/Kolt/Semantic/Main.kt` | CLI adapter printing the bound model or diagnostics; optional explicit `--emit-bir` bridge selection |
+| `src/Kolt/Bridge/BirAdapter.kt` | Temporary explicit bound-model → BIR JSON bridge (functions/params/returns/literals/locals/calls; exact selected CLR identity as `nativeMethodKey`); no semantic resolution or physical lowering |
 | `build.sh` | Stage-0 build of the Kolt core into `build/semantic-core/` |
 
 ## Supported input slice
@@ -47,6 +51,13 @@ typically the exact set selected by SDK/MSBuild (`KoltResolveReferenceSets` /
 from those files only: the core never scans directories, consults the compiler environment,
 uses a runtime assembly as a compile reference, or loads/executes imported code. Imports are
 imported by simple name; star imports, aliases and type-only imports remain unsupported.
+
+For the temporary BIR bridge, a bound CLR call also carries the exact portable CLR
+declaration key computed from that same selected `MethodDefinition` (owner assembly full
+name, owner metadata name, raw method name and raw signature shape). `--emit-bir` writes BIR
+containing that identity as `nativeMethodKey` plus the selected owner/assembly/method/signature
+facts; the adapter neither resolves names nor chooses overloads, and the backend consumes the
+exact key to locate the already-selected MethodDef. No BIR or assembly is written on refusal.
 
 The bound model exposes:
 
@@ -94,9 +105,14 @@ Diagnostic lines have `span=<start>:<length>` relative to the supplied source te
 
 ## Build and run
 
-Stage 0 (Java allowed; the project pins JDK 25 for the inherited toolchain):
+### Stage 0 — build the compiler components (Java/koltc/Gradle/KLIB projection allowed here only)
 
 ```sh
+# Existing .NET backend tools (built once or when their sources change):
+dotnet build src/compiler/bir2cir -c Release -o build/bir2cir-bin -v q --nologo
+dotnet build src/compiler/ilemit -c Release -o build/ilemit-bin -v q --nologo
+
+# Kolt-authored semantic core + temporary BIR bridge (inherited stage-0 toolchain):
 bash src/compiler/semantic-core/build.sh
 # equivalent direct stage-0 invocation:
 # bash scripts/kolt.sh src/compiler/semantic-core/src -o Kolt.Semantic -d build/semantic-core --exe \
@@ -105,7 +121,31 @@ bash src/compiler/semantic-core/build.sh
 #   --ref src/compiler/frontend-cli/bin/Release/net10.0/Antlr4.Runtime.Standard.dll
 ```
 
-Stage 1 semantic execution (no Java, koltc or legacy frontend):
+The test target fixture and the exact SDK/MSBuild-selected compile-reference list are
+prepared in stage 0 by `tests/semantic-core/run-stage1.sh` (ordinary C# reference/runtime twin
+`TargetLibrary` and `TargetContext.ktproj` `DumpSemanticCompileRefs`).
+
+### Stage 1 — compile/run user .kolt source with pre-built compatible dependencies
+
+No Java, `koltc`, Gradle, KLIB projection or legacy-frontend fallback participates. Use the
+exact semicolon-separated compile-reference list selected for the target:
+
+```sh
+# 1. Bind real .kolt source with the #59 AST/core and emit BIR via the explicit bridge:
+dotnet build/semantic-core/Kolt.Semantic.dll tests/semantic-core/fixtures/clr/positive/add.kolt \
+  --compile-refs "<compile-refs>" --emit-bir <out.bir.json>
+
+# 2. Lower BIR -> CIR with the existing backend (exact CLR identity preserved):
+dotnet build/bir2cir-bin/bir2cir.dll <cir-dir> \
+  --compile-refs "<compile-refs>" <out.bir.json>
+
+# 3. Emit CIL with the existing emitter:
+dotnet build/ilemit-bin/ilemit.dll <out-dir> <assembly-name> \
+  --compile-refs "<compile-refs>" --runtime-refs "<runtime-refs>" \
+  --target-framework-moniker ".NETCoreApp,Version=v10.0" <cir-dir>/*.cir.json
+```
+
+Semantic-only inspection (no bridge) remains available:
 
 ```sh
 dotnet build/semantic-core/Kolt.Semantic.dll tests/semantic-core/fixtures/positive/identity.kolt
@@ -113,18 +153,27 @@ dotnet build/semantic-core/Kolt.Semantic.dll tests/semantic-core/fixtures/clr/po
   --compile-refs "<semicolon-separated target compile references>"
 ```
 
-Gate (builds stage 0, builds one ordinary CLR reference library + runtime twin, obtains the
-compile-reference set through the SDK/MSBuild target, then runs positive/negative cases under
-a sanitized environment with `java`/`koltc` tripwires and an imported-code execution marker):
+On a binding error the core/adapter prints the source-located diagnostic and exits 1 without
+writing BIR or any assembly; the backend stages are not entered.
+
+Gates:
 
 ```sh
+# Existing semantic-core behaviour gate (step 02/03 cases preserved):
 bash tests/semantic-core/run.sh
+# Step-04 stage-1 end-to-end gate: stage-0 setup, then sanitized stage-1 compile -> CIL ->
+# inspect/execute (add.kolt -> 42; choose-bool.kolt -> 20) and refusal path:
+bash tests/semantic-core/run-stage1.sh
 ```
 
 ## Boundaries
 
+Step 04 covers only the bounded single-file primitive slice through the temporary explicit
+BIR bridge and existing backend (static CLR call with primitive arguments, observable result).
 Not in this slice: general overload engine beyond exact decoded signatures, full reference/
-runtime twin coverage, `Kolt.Private.Stdlib` or separate Kolt-library import, BIR/CIR emission
-or dependency, CIL output, control flow/CFG, locals/arrays/operators, grammar expansion,
-package/import resolution beyond explicit member imports, or Roslyn performance measurement.
-The legacy production/bootstrap path and its tests are unchanged.
+runtime twin coverage, `Kolt.Private.Stdlib` or separate Kolt-library import, control flow/CFG
+(Fib/sumSquares in full), multi-file linking, `IntArray`/`println` from stdlib metadata,
+locals/arrays/operators, grammar expansion, package/import resolution beyond explicit member
+imports, SDK cutover, backend replacement, Roslyn performance measurement or full-repository
+regression proof. Model, binder and importer remain independent of BIR/CIR; the bridge is
+temporary and explicit. The legacy production/bootstrap path and its tests are unchanged.

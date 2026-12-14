@@ -1,12 +1,15 @@
 /*
- * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02/step-03 slices).
+ * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02/step-03/step-04 slices).
  * Reads one authored .kolt file and optionally an explicit target compile-reference list, binds
  * the #59 typed AST and prints the bound model (exit 0) or source-located diagnostics and a
- * refusal (exit 1). No legacy frontend, Java, BIR or CIL path participates in this execution.
+ * refusal (exit 1). With the explicit `--emit-bir <path>` selection it also asks the temporary
+ * bridge to write BIR from the completed bound model; nothing is written on refusal. No legacy
+ * frontend, Java, BIR semantic resolution or CIL path participates in this execution.
  */
 
 package Kolt.Semantic
 
+import Kolt.Bridge.emitBir
 import System.Environment
 import System.IO.File
 
@@ -168,19 +171,46 @@ fun printModel(model: BoundFile) {
 }
 
 fun main(args: Array<String>) {
-    if (args.size != 1 && args.size != 3) {
-        println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>]")
+    var inputPath: String? = null
+    var compileReferencesArg: String? = null
+    var birOutputPath: String? = null
+    var argIndex = 0
+    while (argIndex < args.size) {
+        val arg = args[argIndex]
+        if (arg == "--compile-refs") {
+            if (argIndex + 1 >= args.size) {
+                println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>] [--emit-bir <out.bir.json>]")
+                Environment.ExitCode = 2
+                return
+            }
+            compileReferencesArg = args[argIndex + 1]
+            argIndex = argIndex + 2
+        } else if (arg == "--emit-bir") {
+            if (argIndex + 1 >= args.size) {
+                println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>] [--emit-bir <out.bir.json>]")
+                Environment.ExitCode = 2
+                return
+            }
+            birOutputPath = args[argIndex + 1]
+            argIndex = argIndex + 2
+        } else if (inputPath == null) {
+            inputPath = arg
+            argIndex = argIndex + 1
+        } else {
+            println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>] [--emit-bir <out.bir.json>]")
+            Environment.ExitCode = 2
+            return
+        }
+    }
+    if (inputPath == null) {
+        println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>] [--emit-bir <out.bir.json>]")
         Environment.ExitCode = 2
         return
     }
     var compileReferencePaths = mutableListOf<String>()
-    if (args.size == 3) {
-        if (args[1] != "--compile-refs") {
-            println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>]")
-            Environment.ExitCode = 2
-            return
-        }
-        val parts = args[2].split(";")
+    val refsText = compileReferencesArg
+    if (refsText != null) {
+        val parts = refsText.split(";")
         var partIndex = 0
         while (partIndex < parts.size) {
             if (parts[partIndex].length > 0) {
@@ -189,7 +219,7 @@ fun main(args: Array<String>) {
             partIndex = partIndex + 1
         }
     }
-    val path = args[0]
+    val path = inputPath
     if (!File.Exists(path)) {
         println("DIAGNOSTIC id=KSE0000 severity=error span=0:0 location=" + path + ":1:1 message=input file not found")
         println("RESULT bound=false diagnostics=1")
@@ -205,6 +235,10 @@ fun main(args: Array<String>) {
         Environment.ExitCode = 1
     } else {
         printModel(model)
+        val outputPath = birOutputPath
+        if (outputPath != null) {
+            emitBir(model, outputPath)
+        }
         println("RESULT bound=true diagnostics=0")
         Environment.ExitCode = 0
     }
