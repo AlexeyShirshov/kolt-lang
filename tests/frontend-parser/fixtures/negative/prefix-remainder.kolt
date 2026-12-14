@@ -1,0 +1,5 @@
+fun healthy(): Int = 1
+
+class Unexpected {
+    fun value(): Int = 2
+}
