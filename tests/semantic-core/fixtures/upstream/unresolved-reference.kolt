@@ -1,0 +1,6 @@
+// Adapted from JetBrains/kotlin v2.4.21 (9180ce6a7a7d3627f88b424717583f28ddca052d)
+// compiler/testData/diagnostics/tests/Unresolved.kt: the unresolved name expression
+// is placed in a return statement of the step-02 slice (fun identity(value: Int): Int).
+fun identity(value: Int): Int {
+    return missing
+}

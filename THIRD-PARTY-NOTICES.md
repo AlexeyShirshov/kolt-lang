@@ -11,6 +11,7 @@ pins in a given build.
 | Component | Used by | License | Project |
 |---|---|---|---|
 | Kotlin compiler (`kotlin-compiler-embeddable`) and the bundled Kotlin runtime/stdlib/reflection it carries | `kotc` (the Kotlin frontend) | Apache-2.0 | https://github.com/JetBrains/kotlin |
+| Kotlin compiler K2/FIR source (adapted portions in `src/compiler/semantic-core`; upstream v2.4.21, commit `9180ce6a7a7d3627f88b424717583f28ddca052d`) | `Kolt.Semantic` core | Apache-2.0 | https://github.com/JetBrains/kotlin |
 | Kotlin standard library (`kotlin-stdlib`, vendored jar) | `kotc` | Apache-2.0 | https://github.com/JetBrains/kotlin |
 | kotlinx.coroutines (bundled transitively with the Kotlin compiler) | `kotc` | Apache-2.0 | https://github.com/Kotlin/kotlinx.coroutines |
 | JetBrains Java annotations (`org.jetbrains:annotations`, bundled with the Kotlin compiler) | `kotc` | Apache-2.0 | https://github.com/JetBrains/java-annotations |

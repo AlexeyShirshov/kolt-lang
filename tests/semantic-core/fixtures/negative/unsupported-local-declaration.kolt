@@ -1,0 +1,4 @@
+fun local(value: Int): Int {
+    val copy = value
+    return value
+}
