@@ -28,6 +28,7 @@ set -euo pipefail
 # Repo root: the runtime-stdlib allowance below anchors to the exact canonical input assembly
 # path ($ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll), not to a filename substring.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CANONICAL_RT="$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll"
 
 # Known runtime-safe compiler defects (substring -> reason). Keys are narrow fixture/method or
 # emitted-type identifiers so they only mask the documented shape.
@@ -39,8 +40,8 @@ declare -A ILVERIFY_XFAIL=(
 # runtime fixtures validate the resulting stack-buffer writes, reads, bounds behavior, Span interop and byref aliasing.
 # Two forms are allowed:
 #   * ILVERIFY_UNVERIFIABLE — legacy method-level entries (substring -> reason) that retain their documented
-#     multi-occurrence method semantics; the classifier additionally requires `Error [Unverifiable]` and the exact
-#     `Instruction cannot be verified.` suffix.
+#     multi-occurrence method semantics; the classifier requires `Error [Unverifiable]` and the method key in the
+#     method-identity field. The verifier message suffix is not part of this identity.
 #   * ILVERIFY_UNVERIFIABLE_EXACT — occurrence-specific entries matched by WHOLE-LINE EQUALITY (both path
 #     boundaries and the exact suffix bound by the key) and at most once per input set; a recognized line that
 #     merely contains the key inside another field, a prefixed path, another method/offset/kind, or a duplicate
@@ -117,6 +118,29 @@ declare -A MATCHED_UNMANAGED_POINTER=()
 declare -A MATCHED_SPAN_RETURN=()
 
 FINDING_CLASS=""
+legacy_method_segment() { # <line> -> 0 and LEGACY_METHOD_SEGMENT when the diagnostic field is closed and has a method segment
+	local line="$1" rest field="" ch depth=0 i found=0
+	LEGACY_METHOD_SEGMENT=""
+	[[ "$line" == *"[Unverifiable]: ["* ]] || return 1
+	rest="${line#*\[Unverifiable\]: \[}"
+	for ((i=0; i<${#rest}; i++)); do
+		ch="${rest:i:1}"
+		if [[ "$ch" == "[" ]]; then
+			depth=$((depth+1))
+		elif [[ "$ch" == "]" ]]; then
+			if (( depth == 0 )); then
+				found=1
+				break
+			fi
+			depth=$((depth-1))
+		fi
+		field+="$ch"
+	done
+	(( found )) || return 1
+	[[ "$field" == *" : "* ]] || return 1
+	LEGACY_METHOD_SEGMENT="${field#* : }"
+	return 0
+}
 classify_finding() { # <finding line> -> 0 if classified, setting FINDING_CLASS and recording its key
 	local line="$1" key
 	FINDING_CLASS=""
@@ -150,14 +174,16 @@ classify_finding() { # <finding line> -> 0 if classified, setting FINDING_CLASS 
 			FINDING_CLASS="UNVERIFIABLE"
 			return 0
 		done
-		# Legacy method-level entries: documented substring + exact-suffix, multi-occurrence semantics.
-		for key in "${!ILVERIFY_UNVERIFIABLE[@]}"; do
-			[[ "$line" == *"$key"* ]] || continue
-			[[ "$line" == *" Instruction cannot be verified." ]] || continue
-			MATCHED_UNVERIFIABLE["$key"]=1
-			FINDING_CLASS="UNVERIFIABLE"
-			return 0
-		done
+		# Legacy method-level entries: compare within the actual diagnostic field/method segment
+		# (not the whole line), so a field-shaped message cannot borrow the allowance.
+		if legacy_method_segment "$line"; then
+			for key in "${!ILVERIFY_UNVERIFIABLE[@]}"; do
+				[[ "$LEGACY_METHOD_SEGMENT" == "$key"* ]] || continue
+				MATCHED_UNVERIFIABLE["$key"]=1
+				FINDING_CLASS="UNVERIFIABLE"
+				return 0
+			done
+		fi
 	fi
 	for key in "${!ILVERIFY_XFAIL[@]}"; do
 		[[ "$line" == *"$key"* ]] || continue
@@ -170,11 +196,13 @@ classify_finding() { # <finding line> -> 0 if classified, setting FINDING_CLASS 
 
 rc=0
 verification_incomplete=0
+canonical_rt_verified=0
 for dll in "${DLLS[@]}"; do
 	[[ -f "$dll" ]] || { echo "ilverify: MISSING $dll"; rc=1; verification_incomplete=1; continue; }
 	bindir="$(dirname "$dll")"
 	# Use an absolute input so the completion footer identifies precisely this assembly.
 	dll="$(cd "$bindir" && pwd)/$(basename "$dll")"
+	[[ "$dll" == "$CANONICAL_RT" ]] && canonical_rt_verified=1
 	verifier_status=0
 	out="$(dotnet "$ILV" "$dll" -r "$RTDIR/*.dll" -r "$bindir/*.dll" 2>&1)" || verifier_status=$?
 	mapfile -t findings < <(grep -E '^(\[(IL|MD)\]: Error|Error \[)' <<<"$out" || true)
@@ -271,7 +299,14 @@ if (( audit )); then
 		echo "FIXED     ilverify:$key — fixed; remove it from the xfail list"
 		rc=1
 	done
-	audit_keys=("${!ILVERIFY_UNVERIFIABLE[@]}" "${!ILVERIFY_UNVERIFIABLE_EXACT[@]}")
+	audit_keys=("${!ILVERIFY_UNVERIFIABLE[@]}")
+	# The four exact rt keys can only be matched by the canonical rt input; an audit over a
+	# synthetic or subset input set (the harness self-test, packaged-sdk subset) must not report
+	# them FIXED merely because that input is not part of the set. The complete emitted-set audit
+	# always includes the canonical rt input and therefore still checks them as dead keys.
+	if (( canonical_rt_verified )); then
+		audit_keys+=("${!ILVERIFY_UNVERIFIABLE_EXACT[@]}")
+	fi
 	if (( ${#audit_keys[@]} )); then
 		mapfile -t audit_keys < <(printf '%s\n' "${audit_keys[@]}" | LC_ALL=C sort)
 	fi
