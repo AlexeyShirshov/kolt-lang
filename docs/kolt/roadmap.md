@@ -5,20 +5,22 @@ Status: preliminary planning. The issue tracker is the source of truth for curre
 | Milestone | Direction | Issues | Intended outcome |
 |---|---|---|---|
 | [0.1.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/1) | Project Foundation (released) | #1–#5, #38, #43 | Project identity, documented goals, reproducible baseline build/CI, audit, benchmarks and repository layout |
-| [0.2.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/2) | Performance & .NET Frontend Foundation | #46, #48, #49, #51, #58–#62 | Hard C# execution/allocation parity gate; experiments; owned C# frontend with explicit Java-free SDK path for a bounded subset |
-| [0.3.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/3) | Type System, Linear Types & Ownership | #6–#11 | Value/reference semantics, CLR representations and lowering, ownership and move checks, separate compilation on the C# frontend |
-| [0.4.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/4) | Borrow Checker and Lifetime Analysis | #12–#14 | Checked aliasing, lifetime and escape contracts, including external call boundaries |
+| [0.2.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/2) | Performance & .NET Compiler Foundation | #46, #48, #49, #51, #58–#62, #65 | Bounded JVM-free consumer compilation; Kolt-authored K2/FIR semantic core; existing performance gate |
+| [0.3.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/3) | JVM-free Self-Hosting | #80–#90 | Repeated self-compilation of real compiler and required stdlib on .NET; only required language features; Roslyn compiler benchmarks |
+| [0.3.1](https://github.com/AlexeyShirshov/kolt-lang/milestone/13) | Runtime Performance Parity with C# | #91 | All five original workloads independently meet C# elapsed and allocation gates using self-hosted compiler |
+| [0.4.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/4) | Type System, Ownership & Borrow Checking | #6–#14 | Value/reference and linear/affine types, ownership, moves, checked aliasing, lifetime and escape contracts |
 | [0.5.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/5) | Static Resource Verification | #15–#17 | Resource obligations, error-path verification and representative adapters |
 | [0.6.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/6) | Allocation Control and Effect System | #18–#20 | Precise allocation contracts, transitive checks and agent diagnostics |
 | [0.7.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/7) | Deterministic Memory Management | #21–#23 | Checked native allocation/reclamation, cleanup lowering and allocator evaluation |
 | [0.8.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/8) | Ownership-aware Standard Library | #24–#26 | Strings/slices, buffers, vectors and maps with lifetime contracts |
+| 0.8.1 (planned) | Full Kotlin Source Compatibility | #92 | Complete pinned K2 source/semantic and portable stdlib parity; unchanged .kt sources and upstream conformance tests; preserve additive Kolt extensions |
 | [0.9.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/9) | Safe .NET Interoperability | #27–#29 | Defined managed boundaries, checked metadata and integration tests |
 | [0.10.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/10) | NativeAOT and Performance Optimization | #30–#32 | Validated AOT feasibility, measured optimizations and controlled comparisons |
 | [0.11.0](https://github.com/AlexeyShirshov/kolt-lang/milestone/11) | GC-free Runtime Research | #33–#35 | Runtime dependency audit and feasibility assessment or constrained GC-free prototype |
 
 ## Development order
 
-[ADR 0002](adr/0002-dotnet-frontend.md) establishes the C#/.NET frontend as the target. The former 0.2.1 plan is consolidated into 0.2.0 (#58–#62); #6–#8 move to 0.3.0 with #9–#11. The two frontend spikes are evidence, not production safety implementations. Do not build production ownership twice. See the [frontend foundation contract](frontend-foundation.md) for the first executable subset, metadata/import strategy, migration and exit criteria. Full JVM-free stdlib bootstrap and default cutover are subsequent staged work, not a claim of 0.2.0.
+[ADR 0002](adr/0002-dotnet-frontend.md) records the dated decisions: a Kolt-authored K2/FIR semantic core, direct CLR metadata, staged self-hosting, and Roslyn as compiler performance baseline. #61/#62 deliver a bounded JVM-free consumer path; #80–#90 establish repeated self-hosting using actual compiler/stdlib requirements, without requiring full Kotlin parity. #91 is the independent C# runtime parity checkpoint before #6–#14. Complete Kotlin source compatibility after 0.8.0 in #92, planned for 0.8.1. See the [frontend foundation contract](frontend-foundation.md) for the first executable subset; later dated ADR decisions supersede its historical architecture assumptions.
 
 #46 remains a hard 0.2.0 release blocker: every original workload must independently meet C# median elapsed-time and managed-allocation parity (ratios no greater than 1.00), with equivalent outputs and controlled measurements. The frontend transition cannot relax this gate. Preserve the optimized backend and demonstrate no avoidable regression on the new shared subset.
 
