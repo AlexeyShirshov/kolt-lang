@@ -72,3 +72,23 @@ Following [experiment #65](https://github.com/AlexeyShirshov/kolt-lang/issues/65
 Progress from stage 0 (legacy compiler builds the successor) to stage 1 (successor compiles supported user programs without Java), then stage 2 (successor rebuilds its own Kolt components and eventually its complete Kolt core and required standard-library artifacts). Demonstrate repeatable rebuilds and correctness before claiming full self-hosting. Do not retire the legacy compiler until its replacement and remaining dependencies are validated.
 
 The original exact target-reference metadata policy, source-located diagnostics, bounded 0.2.0 executable subset, #46 performance gate and existing correctness gates remain in force. Verify typed cross-language APIs, separate compilation, generated IL and negative cases. Measure compiler resource costs separately from generated-program performance. Audit serialized metadata and inline/default body carriers before removing legacy contracts.
+
+
+---
+
+## 2026-12-14 — Direct CLR metadata consumption in Kolt
+
+Status: Accepted.
+
+### Decision
+
+The owner revises the metadata infrastructure decision in the preceding incremental self-hosting entry. Do not introduce a separate C# abstraction over `System.Reflection.Metadata` for the successor compiler. The Kolt semantic core references the standard .NET assembly directly and implements the metadata-to-symbol mapping required by its supported semantic slice. Grow this implementation with actual binder needs rather than designing a general-purpose metadata API in advance.
+
+- Cancel #60 as a standalone task and transfer its necessary target-reference selection, declaration identity, interop and validation requirements to #61. #61 owns the complete bounded semantic slice, including metadata import; #62 depends on #61 rather than #60.
+- Demonstrate direct CLR interop from Kolt. If an actual limitation is found, reproduce it and fix the smallest general language/toolchain capability needed. Do not introduce a temporary C# metadata adapter without evidence and an explicit decision.
+- Preserve the exact target compile-reference policy, metadata-only reading, existing declaration carriers where sufficient, separate-compilation tests, explicit diagnostics for missing facts, and narrowly justified transitional manifest policy. The historical reference to #60 for validating metadata gaps now refers to #61.
+- The C# ANTLR parser/typed AST, stage-0 bootstrap, temporary explicit BIR bridge, independent successor backend direction and #46 performance gate remain unchanged.
+
+### Rationale
+
+The standard .NET library already provides low-level metadata reading. The language-specific mapping into Kolt symbols belongs with the semantic core. A separately designed C# facade would add a premature abstraction and could conceal gaps in Kolt's CLR interop. This decision does not claim that every required API is already callable from Kolt; #61 must demonstrate that with real code and report or resolve actual blockers.
