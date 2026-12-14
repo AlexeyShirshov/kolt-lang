@@ -1,8 +1,8 @@
 /*
- * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02 slice).
- * Reads one authored .kolt file, binds the #59 typed AST and prints the bound model
- * (exit 0) or source-located diagnostics and a refusal (exit 1). No legacy frontend,
- * Java, BIR or CIL path participates in this execution.
+ * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02/step-03 slices).
+ * Reads one authored .kolt file and optionally an explicit target compile-reference list, binds
+ * the #59 typed AST and prints the bound model (exit 0) or source-located diagnostics and a
+ * refusal (exit 1). No legacy frontend, Java, BIR or CIL path participates in this execution.
  */
 
 package Kolt.Semantic
@@ -27,6 +27,54 @@ fun printDiagnostics(source: String, diagnostics: List<SemanticDiagnostic>) {
                 " message=" + diagnostic.message
         )
         i = i + 1
+    }
+}
+
+fun printCall(call: BoundCall, ownerFunctionId: String) {
+    val resolved = call.resolved
+    var argumentTypes = "-"
+    if (resolved.argumentTypes.size > 0) {
+        argumentTypes = ""
+        var typeIndex = 0
+        while (typeIndex < resolved.argumentTypes.size) {
+            if (typeIndex > 0) {
+                argumentTypes = argumentTypes + ","
+            }
+            argumentTypes = argumentTypes + resolved.argumentTypes[typeIndex].name
+            typeIndex = typeIndex + 1
+        }
+    }
+    println(
+        "CALL owner=" + ownerFunctionId +
+            " span=" + formatSpan(call.span) +
+            " callee=" + call.calleeName +
+            " signature=\"" + resolved.logicalSignature() + "\"" +
+            " clrAssembly=" + resolved.assemblyName +
+            " clrAssemblyVersion=" + resolved.assemblyVersion +
+            " clrOwner=" + resolved.owner +
+            " clrSignature=\"" + resolved.clrSignature() + "\"" +
+            " argTypes=" + argumentTypes
+    )
+    var argumentIndex = 0
+    while (argumentIndex < call.arguments.size) {
+        val argument = call.arguments[argumentIndex]
+        val prefix = "ARG owner=" + ownerFunctionId +
+            " callSpan=" + formatSpan(call.span) +
+            " index=" + argumentIndex.toString() +
+            " span=" + formatSpan(argument.span) +
+            " type=" + argument.type.name
+        if (argument is BoundNameReference) {
+            println(
+                prefix + " kind=name" +
+                    " name=" + argument.name +
+                    " decl=" + argument.resolved.declarationId
+            )
+        } else if (argument is BoundIntLiteral) {
+            println(prefix + " kind=int literal=" + argument.value.toString())
+        } else if (argument is BoundBoolLiteral) {
+            println(prefix + " kind=bool literal=" + argument.value.toString())
+        }
+        argumentIndex = argumentIndex + 1
     }
 }
 
@@ -104,6 +152,14 @@ fun printModel(model: BoundFile) {
                         " valueType=" + value.type.name +
                         " literal=" + value.value.toString()
                 )
+            } else if (value is BoundCall) {
+                println(
+                    "RETURN owner=" + symbol.declarationId +
+                        " span=" + formatSpan(boundReturn.span) +
+                        " valueKind=call valueSpan=" + formatSpan(value.span) +
+                        " valueType=" + value.type.name
+                )
+                printCall(value, symbol.declarationId)
             }
             returnIndex = returnIndex + 1
         }
@@ -112,10 +168,26 @@ fun printModel(model: BoundFile) {
 }
 
 fun main(args: Array<String>) {
-    if (args.size != 1) {
-        println("usage: Kolt.Semantic <file.kolt>")
+    if (args.size != 1 && args.size != 3) {
+        println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>]")
         Environment.ExitCode = 2
         return
+    }
+    var compileReferencePaths = mutableListOf<String>()
+    if (args.size == 3) {
+        if (args[1] != "--compile-refs") {
+            println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>]")
+            Environment.ExitCode = 2
+            return
+        }
+        val parts = args[2].split(";")
+        var partIndex = 0
+        while (partIndex < parts.size) {
+            if (parts[partIndex].length > 0) {
+                compileReferencePaths.add(parts[partIndex])
+            }
+            partIndex = partIndex + 1
+        }
     }
     val path = args[0]
     if (!File.Exists(path)) {
@@ -125,7 +197,7 @@ fun main(args: Array<String>) {
         return
     }
     val source = File.ReadAllText(path)
-    val result = analyzeSource(path, source)
+    val result = analyzeSource(path, source, compileReferencePaths)
     val model = result.model
     if (model == null || result.diagnostics.size > 0) {
         printDiagnostics(source, result.diagnostics)

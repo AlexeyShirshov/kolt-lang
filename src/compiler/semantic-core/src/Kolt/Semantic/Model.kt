@@ -1,5 +1,5 @@
 /*
- * Kolt-authored bound semantic model for the bounded #61 step-02 slice.
+ * Kolt-authored bound semantic model for the bounded #61 step-02/step-03 slices.
  * The representation is independent of BIR/CIR and of the legacy JVM frontend.
  */
 
@@ -35,6 +35,13 @@ class BoundBoolLiteral(
     span: SourceSpan,
     val value: Boolean
 ) : BoundExpression(span, logicalBooleanType())
+
+class BoundCall(
+    span: SourceSpan,
+    val calleeName: String,
+    val arguments: List<BoundExpression>,
+    val resolved: ClrMethodSymbol
+) : BoundExpression(span, resolved.returnType)
 
 class BoundReturn(
     val span: SourceSpan,

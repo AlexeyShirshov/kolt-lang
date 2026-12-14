@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural assertions for the semantic-core step-02 CLI output."""
+"""Structural assertions for the semantic-core step-02/step-03 CLI output."""
 import re
 import sys
 from pathlib import Path
@@ -45,7 +45,7 @@ def parse_output(text):
             assert parsed["model"] is None, "duplicate MODEL line"
             parsed["model"] = fields(raw)
         elif raw.startswith("FUNCTION "):
-            current = {"line": raw, "params": [], "returns": [], "refs": [], **fields(raw)}
+            current = {"line": raw, "params": [], "returns": [], "refs": [], "calls": [], **fields(raw)}
             parsed["functions"].append(current)
         elif raw.startswith("PARAM "):
             assert current is not None, "PARAM without FUNCTION"
@@ -56,6 +56,16 @@ def parse_output(text):
         elif raw.startswith("REF "):
             assert current is not None, "REF without FUNCTION"
             current["refs"].append({"line": raw, **fields(raw)})
+        elif raw.startswith("CALL "):
+            assert current is not None, "CALL without FUNCTION"
+            current["calls"].append({"line": raw, "args": [], **fields(raw)})
+        elif raw.startswith("ARG "):
+            assert current is not None, "ARG without FUNCTION"
+            assert current["calls"], "ARG without CALL"
+            entry = {"line": raw, **fields(raw)}
+            matching = [call for call in current["calls"] if call["span"] == entry.get("callSpan")]
+            assert matching, f"ARG callSpan {entry.get('callSpan')} has no matching CALL"
+            matching[-1]["args"].append(entry)
         elif raw.startswith("DIAGNOSTIC "):
             entry = {"line": raw, **fields(raw)}
             marker = " message="
@@ -119,7 +129,10 @@ def check_positive(fixture_path, output_path):
                 assert return_entry["valueType"] == "Unit"
                 continue
             value_text = slice_source(source, parse_span(return_entry["valueSpan"]))
-            assert return_entry["valueType"] in ("Int", "Boolean")
+            if value_kind == "call":
+                assert return_entry["valueType"] in ("Int", "Boolean", "Unit")
+            else:
+                assert return_entry["valueType"] in ("Int", "Boolean")
 
         for reference in function["refs"]:
             reference_count += 1
@@ -140,10 +153,103 @@ def check_positive(fixture_path, output_path):
                 1 for r in function["returns"] if r["valueKind"] == "name"
             ), "name return without exactly one REF line"
 
+        validate_calls(function, source)
+
     for name, decls in all_param_decls.items():
         assert len(decls) == len(set(decls)), f"duplicate declaration identity for parameter {name}: {decls}"
 
     print(f"OK positive fixture={fixture_path} functions={len(parsed['functions'])} refs={reference_count}")
+
+
+def validate_calls(function, source):
+    params_by_name = {}
+    for parameter in function["params"]:
+        params_by_name.setdefault(parameter["name"], []).append(parameter)
+    call_returns = [
+        r for r in function["returns"]
+        if r.get("valueKind") == "call"
+    ]
+    assert len(call_returns) == len(function["calls"]), "call return without exactly one CALL line"
+    for index, call in enumerate(function["calls"]):
+        assert call["owner"] == function["decl"]
+        assert call["callee"]
+        assert call["signature"]
+        assert call["clrAssembly"]
+        assert call["clrAssemblyVersion"]
+        assert call["clrOwner"]
+        assert call["clrSignature"]
+        assert "decl" not in call, "CLR call must not carry a fabricated Kolt declaration identity"
+        call_span = parse_span(call["span"])
+        call_text = slice_source(source, call_span)
+        assert call_text.startswith(call["callee"]), (
+            f"call span {call['span']} slice {call_text!r} does not start with {call['callee']!r}"
+        )
+        matching_return = [
+            r for r in call_returns
+            if r.get("valueSpan") == call["span"]
+        ]
+        assert len(matching_return) == 1, (
+            f"CALL span {call['span']} does not match exactly one call return valueSpan"
+        )
+        expected_arg_types = [] if call["argTypes"] == "-" else call["argTypes"].split(",")
+        assert len(call["args"]) == len(expected_arg_types), (
+            f"CALL {call['callee']} argTypes={call['argTypes']} has {len(call['args'])} ARG lines"
+        )
+        for arg_index, argument in enumerate(call["args"]):
+            assert int(argument["index"]) == arg_index
+            assert argument["owner"] == function["decl"]
+            assert argument["callSpan"] == call["span"]
+            assert argument["type"] == expected_arg_types[arg_index]
+            argument_text = slice_source(source, parse_span(argument["span"]))
+            kind = argument["kind"]
+            if kind == "name":
+                assert argument_text == argument["name"]
+                matches = params_by_name.get(argument["name"], [])
+                assert len(matches) == 1, (
+                    f"call argument {argument['name']} matched params {matches}"
+                )
+                assert argument["decl"] == matches[0]["decl"]
+                assert argument["type"] == matches[0]["type"]
+            elif kind == "int":
+                assert argument_text.replace("_", "") == argument["literal"]
+                assert argument["type"] == "Int"
+            elif kind == "bool":
+                assert argument_text == argument["literal"]
+                assert argument["type"] == "Boolean"
+            else:
+                raise AssertionError(f"unexpected ARG kind {kind}")
+
+
+def check_positive_clr(
+    fixture_path,
+    output_path,
+    expected_callee,
+    expected_signature,
+    expected_assembly,
+    expected_assembly_version,
+    expected_owner,
+    expected_clr_signature,
+    expected_call_text,
+    expected_arg_types,
+):
+    check_positive(fixture_path, output_path)
+    source = fixture_path.read_text()
+    parsed = parse_output(output_path.read_text())
+    calls = [call for function in parsed["functions"] for call in function["calls"]]
+    assert len(calls) == 1, f"expected exactly one CALL line, found {len(calls)}"
+    call = calls[0]
+    assert call["callee"] == expected_callee
+    assert call["signature"] == expected_signature
+    assert call["clrAssembly"] == expected_assembly
+    assert call["clrAssemblyVersion"] == expected_assembly_version
+    assert call["clrOwner"] == expected_owner
+    assert call["clrSignature"] == expected_clr_signature
+    assert call["argTypes"] == expected_arg_types
+    assert slice_source(source, parse_span(call["span"])) == expected_call_text
+    print(
+        f"OK positive-clr fixture={fixture_path} callee={expected_callee} "
+        f"assembly={expected_assembly} owner={expected_owner} signature={expected_clr_signature}"
+    )
 
 
 def check_negative(fixture_path, output_path, expected_id, expected_token, expected_message):
@@ -193,13 +299,39 @@ def check_negative(fixture_path, output_path, expected_id, expected_token, expec
 
 def main():
     if len(sys.argv) < 4:
-        print("usage: verify.py positive <fixture> <output> | negative <fixture> <output> <id> <token> <message-substring>", file=sys.stderr)
+        print(
+            "usage: verify.py positive <fixture> <output> | "
+            "positive-clr <fixture> <output> <callee> <logical-signature> <clr-assembly> "
+            "<clr-assembly-version> <clr-owner> <clr-signature> <call-text> <arg-types> | "
+            "negative <fixture> <output> <id> <token> <message-substring>",
+            file=sys.stderr,
+        )
         sys.exit(2)
     mode = sys.argv[1]
     fixture_path = Path(sys.argv[2])
     output_path = Path(sys.argv[3])
     if mode == "positive":
         check_positive(fixture_path, output_path)
+    elif mode == "positive-clr":
+        if len(sys.argv) < 12:
+            print(
+                "positive-clr mode needs <callee> <logical-signature> <clr-assembly> "
+                "<clr-assembly-version> <clr-owner> <clr-signature> <call-text> <arg-types>",
+                file=sys.stderr,
+            )
+            sys.exit(2)
+        check_positive_clr(
+            fixture_path,
+            output_path,
+            sys.argv[4],
+            sys.argv[5],
+            sys.argv[6],
+            sys.argv[7],
+            sys.argv[8],
+            sys.argv[9],
+            sys.argv[10],
+            sys.argv[11],
+        )
     elif mode == "negative":
         if len(sys.argv) < 7:
             print("negative mode needs <id> <token> <message-substring>", file=sys.stderr)

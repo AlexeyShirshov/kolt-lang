@@ -2,7 +2,8 @@
 
 This component is a Kolt-authored semantic core whose relevant algorithms are adapted from
 the K2/FIR implementation of the Kotlin compiler revision pinned by the inherited bootstrap
-compiler. It is not a full FIR port; only the bounded step-02 slice is adapted.
+compiler. It is not a full FIR port; only the bounded step-02 (AST consumption and local
+binding) and step-03 (target CLR metadata import and call binding) slices are adapted.
 
 ## Upstream source revision
 
@@ -21,7 +22,7 @@ compiler. It is not a full FIR port; only the bounded step-02 slice is adapted.
 
 Each adapted Kolt file retains the upstream Apache-2.0 copyright header and records its
 upstream path in its header. Adaptations are simplified to the primitive, single-file
-step-02 slice; no PSI/LightTree, JVM, IDE or multiplatform infrastructure was ported.
+step-02/step-03 slices; no PSI/LightTree, JVM, IDE or multiplatform infrastructure was ported.
 
 | Kolt file (this component) | Upstream path @ `9180ce6a…` | Upstream lines / elements | Kolt modifications and deviations |
 |---|---|---|---|
@@ -31,11 +32,15 @@ step-02 slice; no PSI/LightTree, JVM, IDE or multiplatform infrastructure was po
 | `src/Kolt/Semantic/TowerDataElementsForName.kt` | `compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/tower/FirTowerResolveTask.kt`; `compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/tower/TowerLevels.kt` | `TowerDataElementsForName.reversedFilteredLocalScopes` (lines 35–58); local-scope enumeration (line 154); `ScopeBasedTowerLevel.processPropertiesByName` (lines 481–495) | Uses Kolt lists and `String` names; iterates local scopes from innermost to outermost filtered by `mayContainName`, returning candidates from the first matching scope (FIR tower-level stopping semantics). Non-local levels, implicit receivers, extensions and functions/calls omitted. |
 | `src/Kolt/Semantic/Symbols.kt` | `compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/FirCallableSymbol.kt`, `FirFunctionSymbol.kt`, `FirVariableSymbol.kt` | `FirCallableSymbol` (20), `FirFunctionSymbol` (35), `FirVariableSymbol` (27) | Minimal symbol model: declaration id, name, logical primitive type, source spans, owner declaration id. CallableId/FqName, lazy resolve phases, generic frames, receivers/contexts, status/contracts and annotations omitted. |
 | `src/Kolt/Semantic/ReturnTypeChecker.kt` | `compiler/fir/checkers/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirFunctionReturnTypeMismatchChecker.kt`; `compiler/fir/checkers/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirFunctionReturnChecker.kt` | Return type mismatch check (lines 31–137, `isSubtypeForTypeMismatch` at 89); `checkHasReturnIfBlock` (lines 23–45) | `isSubtypeForTypeMismatch`/`fullyExpandedType`/smart-cast/nullability logic is reduced to exact logical-type identity for non-nullable `Int`/`Boolean`/`Unit`. Return completeness checks presence of a `return` statement for non-`Unit` block bodies without the FIR CFG/dead-code analysis. |
+| `src/Kolt/Semantic/FirImportScope.kt` | `compiler/fir/providers/src/org/jetbrains/kotlin/fir/scopes/impl/FirExplicitSimpleImportingScope.kt`; `compiler/fir/providers/src/org/jetbrains/kotlin/fir/scopes/impl/FirAbstractImportingScope.kt` | `FirExplicitSimpleImportingScope.simpleImports` grouped by imported simple name (lines 15–25); `FirAbstractImportingScope.getStaticsScope` (lines 32–40) and `processCallablesFromImportsByName`/`processFunctionsByName` (lines 94–137: a class-qualified import resolves through the owner's statics scope and retains static callables) | Uses Kolt lists and plain strings; explicit simple imports of the form `Namespace.Type.Member` bind the public static callable family of one ordinary CLR owner type from the target compile-reference metadata. Star imports, aliases, top-level package callables, conflict resolvers, receivers, FIR sessions and imported-symbol copying are omitted. Exact applicability filtering for the narrow primitive signature slice lives in `AstBinder`; no full FIR overload resolver is ported. |
 
 The binder (`src/Kolt/Semantic/AstBinder.kt`) performs traversal and conversion from the #59
 typed AST records to these symbols; it is Kolt-authored glue for this component, not a
-parallel C# binder. It imports only `Kolt.Frontend` AST/admission types (and Roslyn
-`TextSpan` for span copying) through CLR references.
+parallel C# binder. It imports `Kolt.Frontend` AST/admission types, Roslyn `TextSpan` for span
+copying, and `System.Reflection.Metadata` / `System.Reflection.PortableExecutable` metadata
+types through CLR references. `ClrMetadata.kt` is Kolt-authored direct metadata import code;
+it builds CLR member identities without a C# metadata facade and without loading or executing
+the imported assemblies.
 
 ## Dependency closure
 
@@ -50,9 +55,15 @@ parallel C# binder. It imports only `Kolt.Frontend` AST/admission types (and Ros
   - `Microsoft.CodeAnalysis.dll` 5.12.0 (Roslyn public text/diagnostic API types used by the
     #59 AST spans/diagnostics; no fork).
   - `Antlr4.Runtime.Standard.dll` 4.13.1 (runtime dependency of the #59 parser library).
+  - .NET 10 shared-framework BCL metadata APIs (`System.Reflection.Metadata.dll`,
+    `System.Reflection.PortableExecutable` types) read directly from Kolt for the step-03
+    target metadata slice; no new package or C# metadata wrapper/facade is introduced.
 - Runtime stage 1 (semantic analysis): Kolt stdlib (`Kolt.Stdlib.dll`, copied by `kolt.sh`)
-  plus the three reference assemblies above; no JVM, `koltc`, legacy frontend, BIR or CIR
-  executable participates (verified by the test script's `java`/`koltc` tripwires).
+  plus the three reference assemblies above and the .NET 10 BCL metadata APIs; no JVM,
+  `koltc`, legacy frontend, BIR or CIR executable participates (verified by the test script's
+  `java`/`koltc` tripwires). Target compile references are input data read metadata-only with
+  `PEReader`/`MetadataReader`; the core never loads, executes or copies imported assemblies
+  and never reads a runtime twin as a compile reference (verified by the execution marker).
 - Independent of BIR/CIR: the model and binder import no BIR/CIR types or schemas.
 
 No upstream Kotlin compiler code is embedded or executed by this component; only the
@@ -64,7 +75,9 @@ adapted source files above are Kolt source compiled by stage 0.
   the upstream JetBrains copyright headers and their "Apache 2.0 license … license/LICENSE.txt"
   notice; the repository's `LICENSE` contains the full Apache License 2.0.
 - `THIRD-PARTY-NOTICES.md` records the Kotlin compiler/FIR source attribution and the pinned
-  v2.4.21 commit used for the adaptation.
+  v2.4.21 commit used for the adaptation (its `src/compiler/semantic-core` row covers both
+  step-02 and step-03 adapted portions; the exact step-03 upstream file hashes are pinned in
+  the step evidence manifest alongside step-02's manifest).
 - No new third-party package or binary is redistributed by this component; the referenced
   #59 frontend and its NuGet dependencies are already recorded in `src/compiler/frontend` and
   `THIRD-PARTY-NOTICES.md`.
@@ -72,7 +85,8 @@ adapted source files above are Kolt source compiled by stage 0.
 ## Adapted upstream test coverage
 
 The gate `tests/semantic-core/run.sh` includes adapted upstream test shapes (with adaptation
-comments in the fixture files) plus authored slice-boundary refusal tests:
+comments in the fixture files) plus authored slice-boundary refusal tests and authored
+step-03 target CLR metadata cases:
 
 | Fixture (under `tests/semantic-core/fixtures/`) | Upstream source @ `9180ce6a…` | Adaptation / expected result |
 |---|---|---|
@@ -82,22 +96,40 @@ comments in the fixture files) plus authored slice-boundary refusal tests:
 | `negative/missing-return.kolt` | `compiler/testData/diagnostics/tests/FunctionReturnTypes.kt` line 35 (`intEmpty(): Int { <!NO_RETURN_IN_FUNCTION_WITH_BLOCK_BODY!> }`) | Adapted to a parameterized empty block; expected refusal `KSE0004` (missing return for non-`Unit`) with no bound model. |
 | `positive/identity.kolt`, `positive/two-functions.kolt`, `positive/boolean.kolt`, `positive/unit-return.kolt` | Authored step-02 candidate / identity cases | Positive bound-model and exact-declaration identity coverage (including same parameter name in two functions resolving to distinct declaration IDs, Boolean and Unit return handling). |
 | `negative/unsupported-binary-expression.kolt`, `unsupported-local-declaration.kolt`, `unsupported-type.kolt` | Authored step-02 slice-boundary cases | Unsupported forms reaching the new path must be refused with source-located `KSE0002` and no bound model. |
+| `clr/positive/add.kolt`, `choose-int.kolt`, `choose-bool.kolt`, `noop.kolt`; `clr/negative/*.kolt` | Authored step-03 target CLR metadata cases (not upstream test files) | Positive: selected target CLR member identity (assembly/version/owner/decoded signature), original call and argument spans, same-name/same-arity `Choose(Int)` vs `Choose(Boolean)` selection, Unit/void call. Negative: incompatible decoded signature, wrong arity, unresolved callee/import, ambiguity, runtime-twin-only overload/import, framework-only/no compile references. The CLR reference and runtime twin are built by `tests/semantic-core/clr-library/`; the compile-reference set is selected by SDK/MSBuild; an imported-code execution marker and `java`/`koltc` tripwires stay clean. |
 
 The upstream test files use Kotlin compiler diagnostic markers (`<!…!>`), which are not
 part of the step-02 slice; adaptations preserve the semantic case while expressing it in the
 supported `.kolt` syntax and asserting the corresponding Kolt semantic diagnostic ID/span.
+No new upstream test file was adapted for step 03: its target metadata behavior is
+#61-specific and covered by the authored CLR cases above while the step-02 adapted upstream
+fixtures remain in the same gate unchanged.
 
 ## Known deviations and limits of the slice
 
-- Only top-level functions in one file; no packages/imports resolution (imports refused),
-  no classes/objects, no locals, no calls/overloads, no control flow or CFG, no operators,
-  no nullable/generic types, no stdlib or CLR metadata import (later step).
+- Only top-level functions in one file; explicit member imports
+  `import Namespace.Type.Member` naming public static non-generic CLR methods with decoded
+  primitive `Int32`/`Boolean`/`Void` signatures are supported. Package declarations do not
+  import top-level Kolt libraries; star/alias/type-only imports, Kolt function calls, local
+  declarations, classes/objects, control flow/CFG, operators, arrays, nullable/generic types,
+  stdlib/KLIB import and a general overload engine are not supported. Step 03 selects only
+  by exact decoded signature for the narrow primitive slice and rejects missing, incompatible
+  or ambiguous members without guessing.
+- Target metadata is read directly from the explicitly supplied target compile-reference
+  files via `System.Reflection.Metadata`; no compiler-environment or runtime-twin assembly
+  participates, and imported code is never executed. The model remains independent of BIR/CIR.
 - Logical primitive types are exact non-nullable `Int`/`Boolean`/`Unit`; there is no
   subtyping, integer literal type approximation or smart-cast handling beyond the FIR
   checker adaptation described above.
 - Diagnostics use Kolt semantic IDs `KSE*` and #59 `KFE*` pass-through; FIR diagnostic
-  names/messages are not reproduced verbatim.
-- Declaration identity is a source-span-bound deterministic id
+  names/messages are not reproduced verbatim. Step 03 adds `KSE0007` (import/member missing in
+  target compile references), `KSE0008` (no applicable public static CLR member),
+  `KSE0009` (ambiguous CLR member) and `KSE0010` (unreadable/non-assembly target compile
+  reference); metadata-derived names are sanitized before output.
+- Declaration identity for Kolt source declarations is a source-span-bound deterministic id
   (`kolt-source-v1:<sourcePath>#<logicalName>@<span.start>:<span.length>[/param/<index>@<nameSpan>]`)
-  for this single-file slice; it is not the final cross-module identity scheme.
-- No performance measurement (Roslyn comparison) is in this step.
+  for this single-file slice; it is not the final cross-module identity scheme. Ordinary CLR
+  members retain their CLR identity (`clrAssembly`, `clrAssemblyVersion`, `clrOwner`,
+  `clrSignature`) and are never assigned a fabricated Kolt declaration identity.
+- No BIR/CIR adapter, CIL output, separate-compilation Kolt library, full reference/runtime
+  twin machinery or performance measurement (Roslyn comparison) is in this step.

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IncludeTargetLibrary)' != 'false'">
+    <Reference Include="TargetLibrary">
+      <HintPath>$(TargetLibraryRef)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Import Project="../../../eng/KotlinClr.targets" />
+  <Target Name="DumpSemanticCompileRefs" DependsOnTargets="KoltResolveReferenceSets">
+    <Error Condition="'$(SemanticCompileRefsFile)' == ''" Text="SemanticCompileRefsFile is required" />
+    <WriteLinesToFile File="$(SemanticCompileRefsFile)" Lines="$(_KoltCompileReferences)" Overwrite="true" />
+  </Target>
+</Project>

@@ -1,0 +1,5 @@
+import TargetLib.MathOps.RuntimeOnly
+
+fun ok(): Unit {
+    return
+}

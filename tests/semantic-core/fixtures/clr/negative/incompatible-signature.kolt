@@ -1,0 +1,5 @@
+import TargetLib.MathOps.Pick
+
+fun wrong(): Int {
+    return Pick(1)
+}

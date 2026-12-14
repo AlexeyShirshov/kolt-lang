@@ -1,12 +1,12 @@
 /*
- * Kolt-authored semantic binder for the bounded #61 step-02 slice.
+ * Kolt-authored semantic binder for the bounded #61 step-02/step-03 slices.
  * Input: the real #59 typed AST obtained through the typed CLR API
  * (Kolt.Frontend.KoltFrontend.CheckExecutable -> ExecutableCheckResult.SourceFile).
- * Output: a bound model with logical signatures, exact source declaration links and
- * original AST spans, or source-located semantic diagnostics.
+ * Output: a bound model with logical signatures, exact source declaration links,
+ * original AST spans and target CLR call identities, or source-located semantic diagnostics.
  *
- * The name-resolution and return-checking algorithms are adapted from FIR sources
- * pinned in PROVENANCE.md; the model has no dependency on BIR/CIR.
+ * The name-resolution, return-checking and import-scope mechanisms are adapted from FIR
+ * sources pinned in PROVENANCE.md; the model has no dependency on BIR/CIR.
  */
 
 package Kolt.Semantic
@@ -40,7 +40,8 @@ fun spanOf(span: TextSpan): SourceSpan = SourceSpan(span.Start, span.Length)
 
 class AstBinder(
     val sourcePath: String,
-    val sourceText: String
+    val sourceText: String,
+    val compileReferencePaths: List<String>
 ) {
     val diagnostics: MutableList<SemanticDiagnostic> = mutableListOf<SemanticDiagnostic>()
 
@@ -84,15 +85,51 @@ class AstBinder(
         }
 
         val packageName = file.PackageName
+        val importPaths = mutableListOf<String>()
         var importIndex = 0
         while (importIndex < file.Imports.Count) {
-            val importDecl = file.Imports[importIndex]
-            report(
-                "KSE0002",
-                spanOf(importDecl.Span),
-                "import declarations are not supported in the step-02 slice"
-            )
+            importPaths.add(file.Imports[importIndex].Path)
             importIndex = importIndex + 1
+        }
+        val importResolutions = resolveClrImports(importPaths, compileReferencePaths)
+        var metadataErrorIndex = 0
+        while (metadataErrorIndex < importResolutions.metadataErrors.size) {
+            report(
+                "KSE0010",
+                SourceSpan(0, 0),
+                importResolutions.metadataErrors[metadataErrorIndex]
+            )
+            metadataErrorIndex = metadataErrorIndex + 1
+        }
+        val importBindings = mutableListOf<ClrImportBinding>()
+        importIndex = 0
+        while (importIndex < file.Imports.Count) {
+            val importDecl = file.Imports[importIndex]
+            val resolution = importResolutions.resolutions[importIndex]
+            if (resolution.error != null) {
+                report("KSE0007", spanOf(importDecl.Span), resolution.error)
+            } else {
+                val memberName = resolution.memberName
+                val owner = resolution.owner
+                if (memberName != null && owner != null) {
+                    importBindings.add(ClrImportBinding(memberName, owner, resolution.candidates))
+                } else {
+                    report(
+                        "KSE0007",
+                        spanOf(importDecl.Span),
+                        "unresolved or unsupported CLR member import '" + sanitizeMetadataName(importDecl.Path) + "'"
+                    )
+                }
+            }
+            importIndex = importIndex + 1
+        }
+        val importScope = FirImportScope(importBindings)
+
+        val declaredFunctionNames = mutableListOf<String>()
+        var declaredIndex = 0
+        while (declaredIndex < file.Functions.Count) {
+            declaredFunctionNames.add(file.Functions[declaredIndex].Name)
+            declaredIndex = declaredIndex + 1
         }
 
         val boundFunctions = mutableListOf<BoundFunction>()
@@ -100,7 +137,13 @@ class AstBinder(
         var fi = 0
         while (fi < file.Functions.Count) {
             val functionDecl = file.Functions[fi]
-            val bound = bindFunction(functionDecl, packageName, seenFunctionNames)
+            val bound = bindFunction(
+                functionDecl,
+                packageName,
+                seenFunctionNames,
+                importScope,
+                declaredFunctionNames
+            )
             if (bound != null) {
                 boundFunctions.add(bound)
             }
@@ -116,7 +159,9 @@ class AstBinder(
     private fun bindFunction(
         functionDecl: FunctionDecl,
         packageName: String?,
-        seenFunctionNames: MutableList<String>
+        seenFunctionNames: MutableList<String>,
+        importScope: FirImportScope,
+        declaredFunctionNames: List<String>
     ): BoundFunction? {
         val functionSpan = spanOf(functionDecl.Span)
         val nameSpan = spanOf(functionDecl.NameSpan)
@@ -216,7 +261,15 @@ class AstBinder(
             val statement = functionDecl.Body[statementIndex]
             if (statement is ReturnStmt) {
                 hasReturn = true
-                bindReturn(statement, returnType, towerDataContext, functionDeclarationId, boundReturns)
+                bindReturn(
+                    statement,
+                    returnType,
+                    towerDataContext,
+                    functionDeclarationId,
+                    boundReturns,
+                    importScope,
+                    declaredFunctionNames
+                )
             } else {
                 reportUnsupportedStatement(statement)
             }
@@ -256,7 +309,9 @@ class AstBinder(
         expectedReturnType: LogicalType,
         towerDataContext: FirTowerDataContext,
         ownerFunctionId: String,
-        boundReturns: MutableList<BoundReturn>
+        boundReturns: MutableList<BoundReturn>,
+        importScope: FirImportScope,
+        declaredFunctionNames: List<String>
     ) {
         val returnSpan = spanOf(statement.Span)
         val valueExpression = statement.Value
@@ -292,8 +347,17 @@ class AstBinder(
         } else if (valueExpression is BoolLiteral) {
             boundValue = BoundBoolLiteral(valueSpan, valueExpression.Value)
         } else if (valueExpression is CallExpr) {
-            report("KSE0002", valueSpan, "call expressions are not supported in the step-02 slice")
-            return
+            val boundCall = bindCall(
+                valueExpression,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                declaredFunctionNames
+            )
+            if (boundCall == null) {
+                return
+            }
+            boundValue = boundCall
         } else if (valueExpression is MemberAccessExpr) {
             report("KSE0002", valueSpan, "member access expressions are not supported in the step-02 slice")
             return
@@ -329,6 +393,119 @@ class AstBinder(
         boundReturns.add(BoundReturn(returnSpan, bound))
     }
 
+    private fun bindCall(
+        call: CallExpr,
+        towerDataContext: FirTowerDataContext,
+        ownerFunctionId: String,
+        importScope: FirImportScope,
+        declaredFunctionNames: List<String>
+    ): BoundCall? {
+        val callSpan = spanOf(call.Span)
+        val boundArguments = mutableListOf<BoundExpression>()
+        var argumentIndex = 0
+        while (argumentIndex < call.Arguments.Count) {
+            val argumentExpression = call.Arguments[argumentIndex]
+            val argumentSpan = spanOf(argumentExpression.Span)
+            if (argumentExpression is NameExpr) {
+                val referenceName = argumentExpression.Name
+                val lookup = resolveLocalPropertyByTower(referenceName, towerDataContext)
+                if (!lookup.found) {
+                    report("KSE0001", argumentSpan, "unresolved reference '" + referenceName + "'")
+                    return null
+                }
+                if (lookup.candidates.size != 1) {
+                    report("KSE0006", argumentSpan, "ambiguous reference '" + referenceName + "'")
+                    return null
+                }
+                boundArguments.add(
+                    BoundNameReference(argumentSpan, referenceName, lookup.candidates[0], ownerFunctionId)
+                )
+            } else if (argumentExpression is IntLiteral) {
+                boundArguments.add(BoundIntLiteral(argumentSpan, argumentExpression.Value))
+            } else if (argumentExpression is BoolLiteral) {
+                boundArguments.add(BoundBoolLiteral(argumentSpan, argumentExpression.Value))
+            } else {
+                report("KSE0002", argumentSpan, "call argument expression is not supported in the step-03 slice")
+                return null
+            }
+            argumentIndex = argumentIndex + 1
+        }
+
+        if (containsName(declaredFunctionNames, call.CalleeName)) {
+            report(
+                "KSE0002",
+                callSpan,
+                "calls to Kotlin functions are not supported in the step-03 slice: '" + call.CalleeName + "'"
+            )
+            return null
+        }
+
+        val lookup = importScope.processFunctionsByName(call.CalleeName)
+        if (!lookup.found || lookup.candidates.size == 0) {
+            report(
+                "KSE0008",
+                callSpan,
+                "no applicable public static CLR member for call '" + call.CalleeName +
+                    "' in target compile references"
+            )
+            return null
+        }
+
+        val applicable = mutableListOf<ClrMethodSymbol>()
+        var candidateIndex = 0
+        while (candidateIndex < lookup.candidates.size) {
+            val candidate = lookup.candidates[candidateIndex]
+            var matches = candidate.supported && candidate.argumentTypes.size == boundArguments.size
+            if (matches) {
+                var argIndex = 0
+                while (argIndex < boundArguments.size) {
+                    if (candidate.argumentTypes[argIndex].name != boundArguments[argIndex].type.name) {
+                        matches = false
+                    }
+                    argIndex = argIndex + 1
+                }
+            }
+            if (matches) {
+                applicable.add(candidate)
+            }
+            candidateIndex = candidateIndex + 1
+        }
+
+        if (applicable.size == 0) {
+            report(
+                "KSE0008",
+                callSpan,
+                "no applicable public static CLR member for call '" + call.CalleeName +
+                    "' with argument types (" + argumentTypesText(boundArguments) +
+                    ") in target compile references"
+            )
+            return null
+        }
+        if (applicable.size > 1) {
+            report(
+                "KSE0009",
+                callSpan,
+                "ambiguous public static CLR member for call '" + call.CalleeName +
+                    "': " + applicable.size.toString() + " applicable declarations"
+            )
+            return null
+        }
+        return BoundCall(callSpan, call.CalleeName, boundArguments, applicable[0])
+    }
+
+    private fun argumentTypesText(arguments: List<BoundExpression>): String {
+        var text = ""
+        var i = 0
+        while (i < arguments.size) {
+            if (i > 0) {
+                text = text + ", "
+            }
+            text = text + arguments[i].type.name
+            i = i + 1
+        }
+        return text
+    }
+
     private fun reportUnsupportedStatement(statement: Stmt) {
         val statementSpan = spanOf(statement.Span)
         if (statement is LocalDecl) {
@@ -348,6 +525,14 @@ class AstBinder(
 }
 
 fun analyzeSource(sourcePath: String, sourceText: String): BindResult {
-    val binder = AstBinder(sourcePath, sourceText)
+    return analyzeSource(sourcePath, sourceText, emptyList())
+}
+
+fun analyzeSource(
+    sourcePath: String,
+    sourceText: String,
+    compileReferencePaths: List<String>
+): BindResult {
+    val binder = AstBinder(sourcePath, sourceText, compileReferencePaths)
     return binder.bind()
 }
