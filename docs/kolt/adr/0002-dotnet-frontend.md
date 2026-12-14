@@ -120,3 +120,19 @@ Establish reproducible compiler benchmarks beginning with #61. Pin the compiler/
 ### Architectural techniques to evaluate and adopt
 
 Use both compiler projects as engineering references, not just as sources of algorithms or benchmark numbers. From K2/FIR, prioritize phased resolution, explicit semantic state, reusable symbol/type and control-flow infrastructure, and on-demand resolution for tooling. From Roslyn, evaluate immutable compilation/source snapshots, structural sharing, fine-grained semantic queries, dependency-driven incremental computation and invalidation, and deterministic parallel processing of independent work. Adapt these techniques to Kolt's ownership/lifetime semantics and .NET execution model; do not copy JVM or IDE infrastructure just to retain an upstream implementation detail. Keep mutable construction state private to a compilation/session where appropriate; ensure published results are coherent and reusable. Require evidence for performance trade-offs rather than assuming that every upstream optimization transfers unchanged. #61 establishes the necessary boundaries and a bounded working implementation; later tasks can add and measure full incremental compilation and tooling without replacing the semantic core.
+
+
+---
+
+## 2026-12-14 — Kotlin source-compatible superset and language-parity release gate
+
+Status: Accepted.
+
+The owner sets Kotlin source compatibility as an explicit product requirement. This supersedes the earlier statement that Kolt is not a Kotlin compatibility product. The bounded 0.2.0 executable subset remains unchanged; 0.3.0 must achieve language parity and JVM-free self-hosting before introducing new ownership/linear-type semantics in 0.4.0.
+
+- Kolt must accept unchanged valid Kotlin source, including ordinary .kt files, for the pinned K2 revision and corresponding language-version/feature settings, with available .NET target dependencies, and preserve observable Kotlin behavior. No mandatory Kolt-specific annotations, syntax changes, ownership rules or source workarounds for existing Kotlin programs.
+- Cover the complete applicable language grammar and semantics, feature interactions, portable Kotlin standard-library contracts and separate compilation. The #80 compatibility matrix and #90 release gate require original applicable upstream tests and representative unmodified Kotlin projects to compile and execute correctly on .NET; zero known unresolved in-scope compatibility defects at acceptance.
+- Java/JVM, Android, JS, Native-specific APIs/binaries and third-party compiler plugins are distinct external platform/dependency compatibility concerns, not grounds to omit a Kotlin language feature. Inventory and report these gaps explicitly; do not claim arbitrary platform-specific applications run on CLR without their dependencies. The pinned version, supported target contracts and test coverage must be stated; future upstream versions are not automatically covered.
+- Subsequent Kolt syntax and semantics must be additive or explicitly opt-in where necessary. Preserve ordinary Kotlin programs and keep the compatibility test suite as a regression gate for every new ownership, linear-type or other extension.
+
+The source-compatibility goal does not replace the Roslyn compiler-performance target, #46 generated-code gates, direct CLR metadata decision or incremental self-hosting architecture. This is a requirement and release criterion, not a claim that compatibility has already been achieved.
