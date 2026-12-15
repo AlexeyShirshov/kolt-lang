@@ -43,3 +43,8 @@ benchmarks/out/
 
 # DocFX generated website
 /docs/_site/
+
+# PDCA evidence (local-only logs/builds/pins) — status records stay tracked
+/.pdca/*
+!/.pdca/status/
+!/.pdca/status/*.md
