@@ -16,6 +16,11 @@ Gates that produce the evidence:
 - `tests/semantic-core/run-stage1.sh` — execution gate (bound model → explicit
   `--emit-bir` bridge → `bir2cir` → `ilemit` → CIL execution on stage 1, with
   java/koltc/gradle/dll2klib tripwires clean; refusals assert no BIR/assembly output).
+- `tests/differential-step13/` — differential gate for the Fib/sumSquares kernel
+  only (step 13, S-13.1): stage 1 (JVM-free sanitized segment, tripwires clean) vs
+  the JVM legacy frontend as a separate oracle (`koltc` via `scripts/kolt.sh`),
+  pairwise-equal observable results through one ExecRunner host; see its
+  `README.md`/`RESULTS.md`. The JVM frontend is not part of stage 1 or a fallback.
 
 ## Exact supported syntax (bounded slice)
 
@@ -102,9 +107,13 @@ Generation claims above are grounded in BIR/CIR/IL inspection inside
 `run-stage1.sh` (exact `nativeMethodKey`/`declarationId` transfer, MethodDef vs
 MemberRef tokens, decoded signatures) plus executed observable results (runner
 `RESULT=` lines and entry-point stdout). Differential checks against the JVM legacy
-frontend were not re-run for the step-12 constructs; expected values are the shared
-Kotlin semantics hand-derived per case and asserted against executed CIL. No claim is
-made for forms listed as open below.
+frontend are credited for the Fib/sumSquares kernel by `tests/differential-step13/`
+(pairwise-equal stage-1 vs JVM-oracle observable results at fib inputs
+0, 1, 2, 10, 15, 20 and sumSquares inputs 0, 1, 3, 10, 20, 100, including
+`fib(10)=55` and `sumSquares(10)=285`, with a distinguishing negative control);
+they were not re-run for the step-12 constructs, whose expected values are the
+shared Kotlin semantics hand-derived per case and asserted against executed CIL.
+No claim is made for forms listed as open below.
 
 ## Explicitly open / not claimed by this slice
 
