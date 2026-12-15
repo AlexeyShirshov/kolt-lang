@@ -46,6 +46,7 @@ upstream test coverage are recorded in [`PROVENANCE.md`](PROVENANCE.md).
 | `src/Kolt/Semantic/AstBinder.kt` | Consumes the real #59 typed AST through the CLR API for one or more `.kolt` files; binds packages/imports, functions, scopes, returns, if/while statements, initialized locals/assignments, Unit expression statements, IntArray construction/size/index operations, binary operations, references, same-file and explicitly imported cross-file Kotlin calls, selected stdlib function calls and target CLR calls |
 | `src/Kolt/Semantic/Main.kt` | CLI adapter for one or more source files printing the bound model/flow facts or diagnostics; optional explicit `--emit-bir` (single file) or `--emit-bir-dir` (one BIR per source) selection |
 | `src/Kolt/Bridge/BirAdapter.kt` | Temporary explicit bound-model → BIR JSON bridge (functions with declaration identity and `main` entry point, params, returns, if/while statements, initialized variables, local/element assignments, expression statements, local references/binary ops, IntArray construction with exact constructor declaration identity, array length/get/set, same-file/cross-file source calls with exact `declarationId`, selected stdlib and separately compiled Kolt library calls with exact carrier `declarationId`, CLR calls with exact `nativeMethodKey`); no semantic resolution, flow analysis or physical lowering |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Step-16 A-02 evaluation on the accepted revision: session/boundary ownership, inputs and facts per boundary, bridge handoff, and a per-technique assessment (applied / partial / absent-with-deferral-reason) bound to operating code and gate evidence |
 | `build.sh` | Stage-0 build of the Kolt core into `build/semantic-core/` |
 
 ## Supported input slice
@@ -542,4 +543,6 @@ classes/generics/nullability, SDK cutover, backend replacement, Roslyn performan
 or full-repository regression proof remain outside this slice. Flow facts cover the structured
 `return`/`if`/`while` slice (no general CFG/throws). Model, binder and importer remain
 independent of BIR/CIR; the bridge is temporary and explicit. The legacy production/bootstrap
-path and its tests are unchanged.
+path and its tests are unchanged. The step-16 A-02 architecture evaluation
+(session/resolution/dependency boundaries and per-technique status) is
+published in [`ARCHITECTURE.md`](ARCHITECTURE.md).
