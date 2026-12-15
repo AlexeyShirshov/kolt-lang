@@ -71,6 +71,14 @@ python3 tests/exec-perf-step11/measure.py \
   --results-md tests/exec-perf-step11/RESULTS.md
 ```
 
+## Applicability to later revisions (Step 17)
+
+`APPLICABILITY.md` records whether these Step 11 measurements may be reused
+for artifacts rebuilt from a later product revision, by normalized-IL and
+execution-condition comparison (`compare_applicability.py`). It reuses the
+Step 11 numbers only where equivalence is established per workload; it is
+not a re-measurement and does not repeat the Step 10 compiler baseline.
+
 ## Bounds and non-claims
 
 - Kernel scope only (Fib, sumSquares at the pinned inputs); no claim about
