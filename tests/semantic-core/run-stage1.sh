@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step-04/step-05/step-06/step-07/step-08/step-09 stage-1 gate for issue-61.
+# Step-04/step-05/step-06/step-07/step-08/step-09/step-14 stage-1 gate for issue-61.
 #
 # Stage 0 (Java/koltc/Gradle/KLIB projection allowed, recorded): build the Kolt-authored
 # semantic core + temporary BIR bridge with the inherited toolchain, build the ordinary CLR
@@ -72,6 +72,36 @@ CLR_COMPILE_REFS="$(paste -sd ';' "$CLR_WORK/compile-refs.txt")"
 PRIVATE_STDLIB_REF="$(grep -F '/Kolt.Private.Stdlib.dll' "$CLR_WORK/compile-refs.txt" | head -n1)"
 [[ -s "$PRIVATE_STDLIB_REF" ]] || die "MSBuild-selected compile references did not include Kolt.Private.Stdlib.dll"
 echo "target_compile_refs: count=$(wc -l < "$CLR_WORK/compile-refs.txt") sha256=$(sha256sum "$CLR_WORK/compile-refs.txt" | awk '{print $1}') target_ref=$CLR_REF_DLL runtime_twin=$CLR_RUNTIME_DLL private_stdlib=$PRIVATE_STDLIB_REF"
+
+# Step 14 (issue-61 A-06): producer-bearing compile-reference sets are obtained ONLY by
+# re-running the DumpSemanticCompileRefs target with the producer as an MSBuild
+# Reference (SemanticProducerRef/SemanticProducerRef2 in TargetContext.ktproj), so
+# RAR selects the whole set. Never append a producer path to $CLR_COMPILE_REFS after
+# selection for a credited consumer case; the paste below only serializes the exact
+# file MSBuild wrote.
+dump_semantic_refs() { # <out-file> <obj-subdir> <producer1> [producer2]
+	local out_file="$1" obj_dir="$2" prod1="$3" prod2="${4:-}"
+	local -a props=(
+		-p:TargetLibraryRef="$CLR_REF_DLL"
+		-p:SemanticCompileRefsFile="$out_file"
+		-p:IncludeTargetLibrary=true
+		-p:SemanticProducerRef="$prod1"
+		-p:BaseIntermediateOutputPath="$CLR_WORK/obj/$obj_dir/"
+		-p:BaseOutputPath="$CLR_WORK/bin/$obj_dir/"
+	)
+	if [[ -n "$prod2" ]]; then
+		props+=(-p:SemanticProducerRef2="$prod2")
+	fi
+	dotnet restore "$TARGET_CONTEXT_PROJ" "${props[@]}" -v q --nologo
+	dotnet msbuild "$TARGET_CONTEXT_PROJ" -nologo -t:DumpSemanticCompileRefs "${props[@]}"
+	grep -Fqx "$prod1" "$out_file" \
+		|| die "MSBuild-selected compile references did not include producer $prod1"
+	if [[ -n "$prod2" ]]; then
+		grep -Fqx "$prod2" "$out_file" \
+			|| die "MSBuild-selected compile references did not include producer $prod2"
+	fi
+	echo "selected_compile_refs(step14): file=$out_file count=$(wc -l < "$out_file") sha256=$(sha256sum "$out_file" | awk '{print $1}')"
+}
 
 RUNNER_OUT="$WORK/stage1-runner"
 dotnet build "$HERE/stage1-runner/Stage1Runner.csproj" -c Release -o "$RUNNER_OUT" -v q --nologo \
@@ -633,8 +663,11 @@ STEP08_BOOL_DECL="$(cat "$STAGE1/producer-mathbool/decl.txt")"
 STEP08_CONFLICT_DLL="$STAGE1/producer-conflict/app/KoltMathConflictLib.dll"
 [[ -s "$STEP08_PROD_DLL" && -s "$STEP08_BOOL_DLL" && -s "$STEP08_CONFLICT_DLL" ]] || die "step08: producer assemblies missing"
 [[ -n "$STEP08_PROD_DECL" && -n "$STEP08_BOOL_DECL" ]] || die "step08: producer declaration identities missing"
-STEP08_REFS="$CLR_COMPILE_REFS;$STEP08_PROD_DLL"
-STEP08_BOTH_REFS="$CLR_COMPILE_REFS;$STEP08_PROD_DLL;$STEP08_BOOL_DLL"
+# Step 14: the credited consumer sets come from MSBuild-selected dump files.
+dump_semantic_refs "$CLR_WORK/compile-refs-step08.txt" step08ctx "$STEP08_PROD_DLL"
+dump_semantic_refs "$CLR_WORK/compile-refs-step08-both.txt" step08bothctx "$STEP08_PROD_DLL" "$STEP08_BOOL_DLL"
+STEP08_REFS="$(paste -sd ';' "$CLR_WORK/compile-refs-step08.txt")"
+STEP08_BOTH_REFS="$(paste -sd ';' "$CLR_WORK/compile-refs-step08-both.txt")"
 STEP08_RUNTIME_REFS="$CLR_RUNTIME_DLL;$STEP08_RUNTIME_STDLIB;$STEP08_PROD_DLL"
 
 echo "== semantic-core-stage1: step08 app without producer source (Kolt metadata + CLR Add) =="
@@ -650,6 +683,11 @@ echo "case=step08-main stage1-adapter rc=$rc"
 [[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP08_MAIN_DIR/adapter.log"; die "step08-main: adapter failed"; }
 sed 's/^/  | /' "$STEP08_MAIN_DIR/adapter.log"
 python3 "$HERE/verify_step08.py" app-model "$STEP08_FIXTURES/app/main.kolt" "$STEP08_MAIN_DIR/adapter.log" "$STEP08_PROD_DECL" "$STEP08_PROD_DLL"
+# Step 14 (S-14.1): provenance — selected dump contains all three dependency kinds
+# exactly once, runtime twin absent, and the bound declaration's metadata source is
+# a path inside that MSBuild-selected set.
+python3 "$HERE/verify_step14.py" dump "$CLR_WORK/compile-refs-step08.txt" "$STEP08_PROD_DLL" "$CLR_REF_DLL" "$PRIVATE_STDLIB_REF" "$CLR_RUNTIME_DLL"
+python3 "$HERE/verify_step14.py" model-source "$STEP08_MAIN_DIR/adapter.log" "$CLR_WORK/compile-refs-step08.txt"
 python3 "$HERE/verify_step08.py" bir "$STEP08_MAIN_DIR/main.bir.json" "$STEP08_PROD_DECL"
 rc=0
 run_stage1 "$STEP08_MAIN_DIR/bir2cir.log" "$BIR2CIR_DLL" "$STEP08_MAIN_DIR/cir" \
@@ -760,8 +798,9 @@ step08_refusal() { # <case> <expected-id> <token> <message> <refs> <source>
 	[[ ! -e "$marker" ]] || die "step08-refusal-$case_name: target code executed on a semantic error"
 }
 
-# Runtime-twin control: the producer assembly exists on disk (the runtime twin) but is
-# deliberately absent from the selected compile references; it must not substitute.
+# Runtime-twin control / step-14 S-14.3 refusal: the producer assembly exists on disk
+# (the runtime twin) but is absent from the MSBuild-selected compile references; the
+# same import/call must refuse with a span diagnostic and no BIR, never bind.
 [[ -s "$STEP08_PROD_DLL" ]] || die "step08: producer runtime twin missing for twin-only control"
 if printf '%s' "$CLR_COMPILE_REFS" | tr ';' '\n' | grep -Fqx "$STEP08_PROD_DLL"; then
 	die "step08: producer assembly unexpectedly present in base compile references"
@@ -770,10 +809,14 @@ step08_refusal missing-producer KSE0007 "math.sumSquares" "CLR type 'math' was n
 	"$CLR_COMPILE_REFS" "$STEP08_FIXTURES/app/main.kolt"
 step08_refusal no-applicable-metadata KSE0025 "sumSquares(flag)" "no applicable Kolt library function declaration" \
 	"$STEP08_REFS" "$STEP08_FIXTURES/app/bool-caller.kolt"
+dump_semantic_refs "$CLR_WORK/compile-refs-carrierless.txt" carrierlessctx "$CARRIERLESS_DLL"
+CARRIERLESS_REFS="$(paste -sd ';' "$CLR_WORK/compile-refs-carrierless.txt")"
+dump_semantic_refs "$CLR_WORK/compile-refs-conflict.txt" conflictctx "$STEP08_PROD_DLL" "$STEP08_CONFLICT_DLL"
+CONFLICT_REFS="$(paste -sd ';' "$CLR_WORK/compile-refs-conflict.txt")"
 step08_refusal carrierless-identity KSE0024 "math.sumSquares" "has no KotlinDeclarationIdentity carrier" \
-	"$CLR_COMPILE_REFS;$CARRIERLESS_DLL" "$STEP08_FIXTURES/app/main.kolt"
+	"$CARRIERLESS_REFS" "$STEP08_FIXTURES/app/main.kolt"
 step08_refusal conflicting-producers KSE0024 "math.sumSquares" "conflicting Kolt library function declarations" \
-	"$CLR_COMPILE_REFS;$STEP08_PROD_DLL;$STEP08_CONFLICT_DLL" "$STEP08_FIXTURES/app/main.kolt"
+	"$CONFLICT_REFS" "$STEP08_FIXTURES/app/main.kolt"
 
 echo "== semantic-core-stage1: separately compiled recursive Fib library consumed without producer source (step 09) =="
 STEP09_FIXTURES="$FIXTURES/step09"
@@ -828,7 +871,9 @@ STEP09_PROD_DECL="$(cat "$STAGE1/producer-fiblib/decl.txt")"
 STEP09_CONFLICT_DLL="$STAGE1/producer-fibconflict/app/KoltFibConflictLib.dll"
 [[ -s "$STEP09_PROD_DLL" && -s "$STEP09_CONFLICT_DLL" ]] || die "step09: fib producer assemblies missing"
 [[ -n "$STEP09_PROD_DECL" ]] || die "step09: fib producer declaration identity missing"
-STEP09_REFS="$CLR_COMPILE_REFS;$STEP09_PROD_DLL"
+# Step 14: fib consumer set likewise comes from an MSBuild-selected dump file.
+dump_semantic_refs "$CLR_WORK/compile-refs-step09.txt" step09ctx "$STEP09_PROD_DLL"
+STEP09_REFS="$(paste -sd ';' "$CLR_WORK/compile-refs-step09.txt")"
 STEP09_RUNTIME_REFS="$CLR_RUNTIME_DLL;$STEP09_RUNTIME_STDLIB;$STEP09_PROD_DLL"
 
 step09_compile_app() { # <name> <refs> <bir-out> <log-out>
@@ -852,6 +897,8 @@ STAGE1_MARKER="$STEP09_MAIN_MARKER"
 step09_compile_app step09-main "$STEP09_REFS" "$STEP09_MAIN_DIR/main.bir.json" "$STEP09_MAIN_DIR/adapter.log"
 sed 's/^/  | /' "$STEP09_MAIN_DIR/adapter.log"
 python3 "$HERE/verify_step09.py" app-model "$STEP09_FIXTURES/app/main.kolt" "$STEP09_MAIN_DIR/adapter.log" "$STEP09_PROD_DECL" "$STEP09_PROD_DLL"
+python3 "$HERE/verify_step14.py" dump "$CLR_WORK/compile-refs-step09.txt" "$STEP09_PROD_DLL" "$CLR_REF_DLL" "$PRIVATE_STDLIB_REF" "$CLR_RUNTIME_DLL"
+python3 "$HERE/verify_step14.py" model-source "$STEP09_MAIN_DIR/adapter.log" "$CLR_WORK/compile-refs-step09.txt"
 python3 "$HERE/verify_step09.py" bir "$STEP09_MAIN_DIR/main.bir.json" "$STEP09_PROD_DECL"
 rc=0
 run_stage1 "$STEP09_MAIN_DIR/bir2cir.log" "$BIR2CIR_DLL" "$STEP09_MAIN_DIR/cir" \
@@ -886,7 +933,8 @@ sed 's/^/  | /' "$STEP09_MAIN_DIR/run-entry.log"
 [[ "$(cat "$STEP09_MAIN_DIR/run-entry.log")" == "55" ]] || die "step09-main: expected observable stdout line 55"
 
 # Reference order never changes selection: producer-first vs producer-last refs
-# must yield identical model output and BIR.
+# must yield identical model output and BIR. (Binder order probe only, not
+# selection evidence: the credited set above is the MSBuild-selected file.)
 step09_compile_app step09-main-order-first "$STEP09_PROD_DLL;$CLR_COMPILE_REFS" \
 	"$STEP09_MAIN_DIR/order-first.bir.json" "$STEP09_MAIN_DIR/order-first.log"
 cmp "$STEP09_MAIN_DIR/adapter.log" "$STEP09_MAIN_DIR/order-first.log" \
@@ -904,8 +952,10 @@ step08_refusal missing-fib-producer KSE0007 "fibmath.fib" "CLR type 'fibmath' wa
 	"$CLR_COMPILE_REFS" "$STEP09_FIXTURES/app/main.kolt"
 step08_refusal no-applicable-fib-metadata KSE0025 "fib(true)" "no applicable Kolt library function declaration" \
 	"$STEP09_REFS" "$STEP09_FIXTURES/negative/no-applicable.kolt"
+dump_semantic_refs "$CLR_WORK/compile-refs-fib-conflict.txt" fibconflictctx "$STEP09_PROD_DLL" "$STEP09_CONFLICT_DLL"
+FIB_CONFLICT_REFS="$(paste -sd ';' "$CLR_WORK/compile-refs-fib-conflict.txt")"
 step08_refusal conflicting-fib-producers KSE0024 "fibmath.fib" "conflicting Kolt library function declarations" \
-	"$CLR_COMPILE_REFS;$STEP09_PROD_DLL;$STEP09_CONFLICT_DLL" "$STEP09_FIXTURES/app/main.kolt"
+	"$FIB_CONFLICT_REFS" "$STEP09_FIXTURES/app/main.kolt"
 step08_refusal conflicting-fib-producers-reversed KSE0024 "fibmath.fib" "conflicting Kolt library function declarations" \
 	"$CLR_COMPILE_REFS;$STEP09_CONFLICT_DLL;$STEP09_PROD_DLL" "$STEP09_FIXTURES/app/main.kolt"
 
@@ -1080,11 +1130,13 @@ array_refusal step12-duplicate "$STEP12_FIXTURES/negative/duplicate-local.kolt" 
 array_refusal step12-cond-if "$STEP12_FIXTURES/negative/cond-if-type.kolt" KSE0012 "value" "if condition must be Boolean but found Int"
 array_refusal step12-cond-while "$STEP12_FIXTURES/negative/cond-while-type.kolt" KSE0012 "total" "while condition must be Boolean but found Int"
 array_refusal step12-ownership "$STEP12_FIXTURES/negative/ownership.kolt" KFE0003 "move" "ownership modifier 'move' is not supported"
-array_refusal step12-malformed-carrier "$STEP08_FIXTURES/app/main.kolt" KSE0024 "math.sumSquares" "carrier is malformed" "$CLR_COMPILE_REFS;$MALFORMED_DLL"
+dump_semantic_refs "$CLR_WORK/compile-refs-malformed.txt" malformedctx "$MALFORMED_DLL"
+MALFORMED_REFS="$(paste -sd ';' "$CLR_WORK/compile-refs-malformed.txt")"
+array_refusal step12-malformed-carrier "$STEP08_FIXTURES/app/main.kolt" KSE0024 "math.sumSquares" "carrier is malformed" "$MALFORMED_REFS"
 
 if [[ -s "$TRIPWIRE_LOG" ]]; then
 	echo "semantic-core-stage1: stage-1 execution invoked a prohibited tool:" >&2
 	cat "$TRIPWIRE_LOG" >&2
 	exit 1
 fi
-echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 + two-file/two-package println(Int) 285 stage-1 compile -> CIL -> execution; step08 separate Kolt library (stdout 285, combined=327 with CLR Add) + Boolean signature discrimination; step09 separately compiled recursive fib library consumed without producer source (stdout 55, ref-order identical model+BIR, KSE0007/KSE0025/KSE0024 fib refusals in both ref orders); step12 definite-assignment/shadowing/unary/if-expr/modulo/implicit-Unit execution + observable short-circuit stdout 7,7,1011 + KSE0027/KSE0016/KSE0002/KSE0005/KSE0012/KFE0003 refusals no BIR + malformed-carrier KSE0024 refusal no BIR; wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 + step07 KSE0020/KSE0021/KSE0022/KSE0011/KSE0008 + step08 KSE0024/KSE0025 refusals no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"
+echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 + two-file/two-package println(Int) 285 stage-1 compile -> CIL -> execution; step08 separate Kolt library (stdout 285, combined=327 with CLR Add) + Boolean signature discrimination; step09 separately compiled recursive fib library consumed without producer source (stdout 55, ref-order identical model+BIR, KSE0007/KSE0025/KSE0024 fib refusals in both ref orders); step12 definite-assignment/shadowing/unary/if-expr/modulo/implicit-Unit execution + observable short-circuit stdout 7,7,1011 + KSE0027/KSE0016/KSE0002/KSE0005/KSE0012/KFE0003 refusals no BIR + malformed-carrier KSE0024 refusal no BIR; wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 + step07 KSE0020/KSE0021/KSE0022/KSE0011/KSE0008 + step08 KSE0024/KSE0025 refusals no BIR/assembly; step14 MSBuild-selected provenance (producer+Kolt.Private.Stdlib+CLR ref exactly once in dump, model sourcePath in selected set, refusal on selected set without producer); java/koltc/gradle/dll2klib tripwire clean)"

@@ -10,6 +10,20 @@
       <Private>false</Private>
     </Reference>
   </ItemGroup>
+  <!-- Step 14 (issue-61 A-06): a separately compiled Kolt producer enters the selected
+       compile-reference set only as an MSBuild Reference chosen by RAR, never by a
+       script appending a path after DumpSemanticCompileRefs has run. Empty by
+       default, so existing consumers of this target context are unchanged. -->
+  <ItemGroup Condition="'$(SemanticProducerRef)' != ''">
+    <Reference Include="$(SemanticProducerRef)">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(SemanticProducerRef2)' != ''">
+    <Reference Include="$(SemanticProducerRef2)">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
   <Import Project="../../../eng/KotlinClr.targets" />
   <Target Name="DumpSemanticCompileRefs" DependsOnTargets="KoltResolveReferenceSets">
     <Error Condition="'$(SemanticCompileRefsFile)' == ''" Text="SemanticCompileRefsFile is required" />

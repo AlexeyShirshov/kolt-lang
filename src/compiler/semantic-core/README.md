@@ -305,7 +305,10 @@ bash src/compiler/semantic-core/build.sh
 The test target fixture and the exact SDK/MSBuild-selected compile-reference list are
 prepared in stage 0 by `tests/semantic-core/run-stage1.sh` (ordinary C# reference/runtime twin
 `TargetLibrary` and `TargetContext.ktproj` `DumpSemanticCompileRefs`), together with the
-test-only stage-1 runner.
+test-only stage-1 runner. A separately compiled Kolt producer enters the selected set the
+same way — as an MSBuild `Reference` (`-p:SemanticProducerRef=…`, optionally
+`-p:SemanticProducerRef2=…`) chosen by RAR before `DumpSemanticCompileRefs` writes the
+list — never by appending a DLL path to the list after selection (step 14, issue-61 A-06).
 
 ### Stage 1 — compile/run user .kolt source with pre-built compatible dependencies
 
