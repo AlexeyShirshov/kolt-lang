@@ -1,15 +1,18 @@
 /*
- * Temporary explicit bound-model -> BIR bridge for #61 step 04.
+ * Temporary explicit bound-model -> BIR bridge for #61 step 04/step 05.
  *
  * This file is the ONLY part of the Kolt semantic component that knows the BIR wire
  * vocabulary. The bound model (Kolt.Semantic.Model) and the metadata importer stay
  * independent of BIR/CIR. The bridge translates already-bound model facts into an
  * ordinary BIR document for the existing backend:
- *   - functions, parameters, returns and primitive literal/name/call expressions;
- *   - for each bound CLR call the exact already-selected CLR identity: owner type and
- *     assembly, method name, logical signature, and the portable CLR declaration key
- *     (`nativeMethodKey`) that lets bir2cir locate the exact MethodDef without choosing
- *     an overload again.
+ *   - functions (with their source declaration identity), parameters, returns and
+ *     primitive literal/name/call/binary expressions;
+ *   - bound if statements and their then/else blocks;
+ *   - calls to same-file functions carrying the exact source declaration identity
+ *     (`declarationId`) resolved by the core, and calls to target CLR members carrying
+ *     the exact already-selected CLR identity (`nativeMethodKey`);
+ *   - flow facts already computed by the core (the structured if/return shape is copied
+ *     verbatim; the bridge performs no reachability analysis).
  * It performs no semantic resolution and emits no physical lowering (that stays in
  * bir2cir) or IL (that stays in ilemit).
  */
@@ -18,12 +21,16 @@ package Kolt.Bridge
 
 import Kolt.Semantic.BoundFile
 import Kolt.Semantic.BoundFunction
+import Kolt.Semantic.BoundStatement
 import Kolt.Semantic.BoundReturn
+import Kolt.Semantic.BoundIf
 import Kolt.Semantic.BoundExpression
 import Kolt.Semantic.BoundNameReference
 import Kolt.Semantic.BoundIntLiteral
 import Kolt.Semantic.BoundBoolLiteral
 import Kolt.Semantic.BoundCall
+import Kolt.Semantic.BoundKotlinCall
+import Kolt.Semantic.BoundBinary
 import Kolt.Semantic.LogicalType
 import System.IO.File
 
@@ -143,7 +150,7 @@ private fun facadeName(sourcePath: String, packageName: String?): String {
     return facade
 }
 
-private fun birExpression(expression: BoundExpression): String {
+private fun birExpression(expression: BoundExpression, fileClass: String): String {
     if (expression is BoundNameReference) {
         return "{\"k\":\"local\",\"name\":" + adapterJsonString(expression.name) +
             ",\"sty\":" + birLogicalType(expression.type) + "}"
@@ -156,6 +163,38 @@ private fun birExpression(expression: BoundExpression): String {
         val literal = if (expression.value) "true" else "false"
         return "{\"k\":\"const\",\"type\":" + birLogicalType(expression.type) +
             ",\"value\":" + literal + "}"
+    }
+    if (expression is BoundBinary) {
+        return "{\"k\":\"binOp\",\"op\":" + adapterJsonString(expression.operator) +
+            ",\"lhs\":" + birExpression(expression.left, fileClass) +
+            ",\"rhs\":" + birExpression(expression.right, fileClass) + "}"
+    }
+    if (expression is BoundKotlinCall) {
+        val resolved = expression.resolved
+        var text = "{\"k\":\"callStatic\",\"owner\":{\"t\":\"fqn\",\"name\":" +
+            adapterJsonString(fileClass) + "}" +
+            ",\"method\":" + adapterJsonString(resolved.name) +
+            ",\"declarationId\":" + adapterJsonString(resolved.declarationId) +
+            ",\"sig\":["
+        var i = 0
+        while (i < resolved.parameters.size) {
+            if (i > 0) {
+                text = text + ","
+            }
+            text = text + birLogicalType(resolved.parameters[i].type)
+            i = i + 1
+        }
+        text = text + "],\"args\":["
+        i = 0
+        while (i < expression.arguments.size) {
+            if (i > 0) {
+                text = text + ","
+            }
+            text = text + birExpression(expression.arguments[i], fileClass)
+            i = i + 1
+        }
+        text = text + "],\"sty\":" + birLogicalType(expression.type) + "}"
+        return text
     }
     if (expression is BoundCall) {
         val resolved = expression.resolved
@@ -187,7 +226,7 @@ private fun birExpression(expression: BoundExpression): String {
             if (i > 0) {
                 text = text + ","
             }
-            text = text + birExpression(expression.arguments[i])
+            text = text + birExpression(expression.arguments[i], fileClass)
             i = i + 1
         }
         text = text + "],\"nativeMethodKey\":" + adapterJsonString(resolved.clrDeclarationKey) +
@@ -197,17 +236,40 @@ private fun birExpression(expression: BoundExpression): String {
     return "{\"k\":\"const\",\"type\":{\"t\":\"fqn\",\"name\":\"kotlin.Unit\"},\"value\":null}"
 }
 
-private fun birReturn(boundReturn: BoundReturn): String {
-    val value = boundReturn.value
-    if (value == null) {
-        return "{\"k\":\"return\"}"
+private fun birStatements(statements: List<BoundStatement>, fileClass: String): String {
+    var text = "["
+    var i = 0
+    while (i < statements.size) {
+        if (i > 0) {
+            text = text + ","
+        }
+        val statement = statements[i]
+        if (statement is BoundReturn) {
+            val value = statement.value
+            if (value == null) {
+                text = text + "{\"k\":\"return\"}"
+            } else {
+                text = text + "{\"k\":\"return\",\"value\":" + birExpression(value, fileClass) + "}"
+            }
+        } else if (statement is BoundIf) {
+            text = text + "{\"k\":\"if\",\"branches\":[" +
+                "{\"cond\":" + birExpression(statement.condition, fileClass) +
+                ",\"body\":" + birStatements(statement.thenBody, fileClass) + "}"
+            val elseBody = statement.elseBody
+            if (elseBody != null) {
+                text = text + ",{\"else\":true,\"body\":" + birStatements(elseBody, fileClass) + "}"
+            }
+            text = text + "]}"
+        }
+        i = i + 1
     }
-    return "{\"k\":\"return\",\"value\":" + birExpression(value) + "}"
+    return text + "]"
 }
 
-private fun birFunction(function: BoundFunction): String {
+private fun birFunction(function: BoundFunction, fileClass: String): String {
     val symbol = function.symbol
     var text = "{\"name\":" + adapterJsonString(symbol.name) +
+        ",\"declarationId\":" + adapterJsonString(symbol.declarationId) +
         ",\"static\":true,\"override\":false,\"virtual\":false,\"vis\":\"public\"" +
         ",\"params\":["
     var i = 0
@@ -220,16 +282,9 @@ private fun birFunction(function: BoundFunction): String {
             ",\"type\":" + birLogicalType(parameter.type) + "}"
         i = i + 1
     }
-    text = text + "],\"ret\":" + birLogicalType(symbol.returnType) + ",\"body\":["
-    i = 0
-    while (i < function.returns.size) {
-        if (i > 0) {
-            text = text + ","
-        }
-        text = text + birReturn(function.returns[i])
-        i = i + 1
-    }
-    return text + "]}"
+    text = text + "],\"ret\":" + birLogicalType(symbol.returnType) +
+        ",\"body\":" + birStatements(function.body, fileClass) + "}"
+    return text
 }
 
 fun emitBir(model: BoundFile, outputPath: String) {
@@ -240,7 +295,7 @@ fun emitBir(model: BoundFile, outputPath: String) {
         if (i > 0) {
             text = text + ","
         }
-        text = text + birFunction(model.functions[i])
+        text = text + birFunction(model.functions[i], fileClass)
         i = i + 1
     }
     text = text + "],\"properties\":[],\"types\":[],\"refTypes\":[],\"typeAliases\":[]}"

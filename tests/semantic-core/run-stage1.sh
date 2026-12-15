@@ -150,6 +150,42 @@ compile_and_emit() { # <case> <source> <assembly-name> <type> <runner-args...>
 	[[ ! -e "$STAGE1_MARKER" ]] || die "$case_name: target code executed during compilation"
 }
 
+compile_recursive_case() { # <case> <source> <assembly-name> <function> <param> <file-class> <expected-if> <expected-calls>
+	local case_name="$1"
+	local source="$2"
+	local assembly_name="$3"
+	local function_name="$4"
+	local param_name="$5"
+	local file_class="$6"
+	local expected_if="$7"
+	local expected_calls="$8"
+	local case_dir="$STAGE1/$case_name"
+	mkdir -p "$case_dir/cir" "$case_dir/app"
+	local bir="$case_dir/$(basename "${source%.kolt}").bir.json"
+	local rc=0
+	run_stage1 "$case_dir/adapter.log" "$CORE_DLL" "$source" --compile-refs "$CLR_COMPILE_REFS" --emit-bir "$bir" || rc=$?
+	echo "case=$case_name stage1-adapter rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/adapter.log"; die "$case_name: adapter failed"; }
+	sed 's/^/  | /' "$case_dir/adapter.log"
+	python3 "$HERE/verify_step05.py" model "$source" "$case_dir/adapter.log" "$function_name" "$param_name" "$expected_if" "$expected_calls"
+	[[ -s "$bir" ]] || die "$case_name: adapter did not write BIR"
+	python3 "$HERE/verify_step05.py" bir "$bir" "$function_name" "$file_class" "$param_name" "$expected_calls"
+	rc=0
+	run_stage1 "$case_dir/bir2cir.log" "$BIR2CIR_DLL" "$case_dir/cir" --compile-refs "$CLR_COMPILE_REFS" "$bir" || rc=$?
+	echo "case=$case_name stage1-bir2cir rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/bir2cir.log"; die "$case_name: bir2cir failed"; }
+	python3 "$HERE/verify_step05.py" cir "$case_dir/cir" "$function_name" "$file_class" "$expected_calls"
+	rc=0
+	run_stage1 "$case_dir/ilemit.log" "$ILEMIT_DLL" "$case_dir/app" "$assembly_name" \
+		--compile-refs "$CLR_COMPILE_REFS" --runtime-refs "$CLR_RUNTIME_DLL" \
+		--target-framework-moniker ".NETCoreApp,Version=v10.0" "$case_dir/cir/"*.cir.json || rc=$?
+	echo "case=$case_name stage1-ilemit rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/ilemit.log"; die "$case_name: ilemit failed"; }
+	[[ -s "$case_dir/app/$assembly_name.dll" ]] || die "$case_name: ilemit did not emit $assembly_name.dll"
+	cp "$CLR_RUNTIME_DLL" "$case_dir/app/TargetLibrary.dll"
+	[[ ! -e "$STAGE1_MARKER" ]] || die "$case_name: target code executed during compilation"
+}
+
 echo "== semantic-core-stage1: add.kolt (Int, Int) -> CIL -> execution =="
 ADD_SOURCE="$FIXTURES/clr/positive/add.kolt"
 compile_and_emit add "$ADD_SOURCE" AddProgram
@@ -202,6 +238,60 @@ if grep -Fqx "Choose(Int)" "$STAGE1_MARKER"; then
 	die "choose-bool: wrong Int overload executed"
 fi
 
+echo "== semantic-core-stage1: fib.kolt (Int) recursive branching -> CIL -> execution =="
+STAGE1_MARKER="$WORK/fib.marker"
+rm -f "$STAGE1_MARKER"
+FIB_SOURCE="$FIXTURES/positive/fib.kolt"
+compile_recursive_case fib "$FIB_SOURCE" FibProgram fib n FibKt 1 2
+rc=0
+run_stage1 "$STAGE1/fib/inspect.log" "$RUNNER_DLL" inspect "$STAGE1/fib/app/FibProgram.dll" || rc=$?
+echo "case=fib stage1-inspect rc=$rc"
+[[ "$rc" -eq 0 ]] || die "fib: inspection failed"
+sed 's/^/  | /' "$STAGE1/fib/inspect.log"
+grep -Fq "METHOD type=FibKt name=fib sig=(System.Int32):System.Int32" "$STAGE1/fib/inspect.log" \
+	|| die "fib: missing emitted method"
+grep -Fq "CALLTOKEN type=FibKt method=fib" "$STAGE1/fib/inspect.log" \
+	|| die "fib: recursive call missing"
+[[ "$(grep -F "CALLTOKEN type=FibKt method=fib" "$STAGE1/fib/inspect.log" | grep -Fc "target=fib")" -eq 2 ]] \
+	|| die "fib: expected two direct recursive call tokens"
+if grep -Fq "MEMBERREF parent=FibKt name=fib" "$STAGE1/fib/inspect.log"; then
+	die "fib: recursive call emitted as MemberRef instead of direct MethodDef"
+fi
+for spec in "0:0" "1:1" "10:55"; do
+	arg="${spec%%:*}"
+	expected="${spec##*:}"
+	rc=0
+	run_stage1 "$STAGE1/fib/run-$arg.log" "$RUNNER_DLL" run "$STAGE1/fib/app" FibProgram.dll FibKt fib "$expected" "int:$arg" || rc=$?
+	echo "case=fib run($arg) rc=$rc"
+	sed 's/^/  | /' "$STAGE1/fib/run-$arg.log"
+	[[ "$rc" -eq 0 ]] || die "fib: execution ($arg) did not produce expected result"
+	grep -Fq "RESULT=$expected EXPECTED=$expected" "$STAGE1/fib/run-$arg.log" \
+		|| die "fib: missing expected result for $arg"
+done
+
+echo "== semantic-core-stage1: triangular.kolt (different function name) -> CIL -> execution =="
+STAGE1_MARKER="$WORK/triangular.marker"
+rm -f "$STAGE1_MARKER"
+TRIANGULAR_SOURCE="$FIXTURES/positive/triangular.kolt"
+compile_recursive_case triangular "$TRIANGULAR_SOURCE" TriangularProgram triangular n TriangularKt 1 1
+rc=0
+run_stage1 "$STAGE1/triangular/inspect.log" "$RUNNER_DLL" inspect "$STAGE1/triangular/app/TriangularProgram.dll" || rc=$?
+echo "case=triangular stage1-inspect rc=$rc"
+[[ "$rc" -eq 0 ]] || die "triangular: inspection failed"
+grep -Fq "METHOD type=TriangularKt name=triangular sig=(System.Int32):System.Int32" "$STAGE1/triangular/inspect.log" \
+	|| die "triangular: missing emitted method"
+grep -Fq "CALLTOKEN type=TriangularKt method=triangular" "$STAGE1/triangular/inspect.log" \
+	|| die "triangular: recursive call missing"
+if grep -Fq "MEMBERREF parent=TriangularKt name=triangular" "$STAGE1/triangular/inspect.log"; then
+	die "triangular: recursive call emitted as MemberRef instead of direct MethodDef"
+fi
+rc=0
+run_stage1 "$STAGE1/triangular/run.log" "$RUNNER_DLL" run "$STAGE1/triangular/app" TriangularProgram.dll TriangularKt triangular 15 int:5 || rc=$?
+echo "case=triangular stage1-run rc=$rc"
+sed 's/^/  | /' "$STAGE1/triangular/run.log"
+[[ "$rc" -eq 0 ]] || die "triangular: execution did not produce expected result"
+grep -Fq "RESULT=15 EXPECTED=15" "$STAGE1/triangular/run.log" || die "triangular: missing expected result line"
+
 echo "== semantic-core-stage1: refusal path (binding error -> span diagnostic, no BIR/assembly) =="
 REFUSAL_DIR="$STAGE1/refusal"
 mkdir -p "$REFUSAL_DIR"
@@ -220,9 +310,27 @@ if [[ "$(find "$REFUSAL_DIR" -type f ! -name adapter.log | wc -l)" -ne 0 ]]; the
 fi
 [[ ! -e "$STAGE1_MARKER" ]] || die "refusal: target code executed on a binding error"
 
+echo "== semantic-core-stage1: incomplete-return refusal (reachable path without return) =="
+INCOMPLETE_DIR="$STAGE1/incomplete-return"
+mkdir -p "$INCOMPLETE_DIR"
+STAGE1_MARKER="$WORK/incomplete-return.marker"
+rm -f "$STAGE1_MARKER"
+INCOMPLETE_SOURCE="$FIXTURES/negative/incomplete-return.kolt"
+rc=0
+run_stage1 "$INCOMPLETE_DIR/adapter.log" "$CORE_DLL" "$INCOMPLETE_SOURCE" --compile-refs "$CLR_COMPILE_REFS" --emit-bir "$INCOMPLETE_DIR/refused.bir.json" || rc=$?
+echo "case=incomplete-return stage1-adapter rc=$rc"
+sed 's/^/  | /' "$INCOMPLETE_DIR/adapter.log"
+[[ "$rc" -eq 1 ]] || die "incomplete-return: expected exit 1, got $rc"
+python3 "$HERE/verify.py" negative "$INCOMPLETE_SOURCE" "$INCOMPLETE_DIR/adapter.log" KSE0004 "fun incomplete" "missing return in function 'incomplete'"
+[[ ! -e "$INCOMPLETE_DIR/refused.bir.json" ]] || die "incomplete-return: adapter issued a BIR file on a semantic error"
+if [[ "$(find "$INCOMPLETE_DIR" -type f ! -name adapter.log | wc -l)" -ne 0 ]]; then
+	die "incomplete-return: unexpected output files were issued on a semantic error"
+fi
+[[ ! -e "$STAGE1_MARKER" ]] || die "incomplete-return: target code executed on a semantic error"
+
 if [[ -s "$TRIPWIRE_LOG" ]]; then
 	echo "semantic-core-stage1: stage-1 execution invoked a prohibited tool:" >&2
 	cat "$TRIPWIRE_LOG" >&2
 	exit 1
 fi
-echo "semantic-core-stage1: GREEN (add + choose-bool stage-1 compile -> CIL -> exact execution; refusal no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"
+echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 stage-1 compile -> CIL -> execution; wrong-arity + incomplete-return refusal no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"

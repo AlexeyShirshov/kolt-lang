@@ -5,12 +5,13 @@
  * Copyright 2010-2021 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  *
- * Kolt adaptation for the bounded #61 step-02 slice: compare the resolved return expression
+ * Kolt adaptation for the bounded #61 step-02/step-05 slices: compare the resolved return expression
  * type with the function's return type (the FIR checker uses isSubtypeForTypeMismatch and
  * fullyExpandedType; this slice has only non-nullable primitive Int/Boolean/Unit logical types,
- * so exact logical-type identity is the corresponding subtype check), and require a return
- * statement for non-Unit block bodies (FirFunctionReturnChecker.checkHasReturnIfBlock,
- * without the CFG/dead-code analysis of the full checker).
+ * so exact logical-type identity is the corresponding subtype check). Return completeness follows
+ * FirFunctionReturnChecker.checkHasReturnIfBlock: upstream asks whether the control-flow graph's
+ * exit BlockExitNode is dead; the bounded slice has structured return/if statements only (no loops,
+ * throws or lambdas), so an equivalent reachability check is computed over the bound statement tree.
  */
 
 package Kolt.Semantic
@@ -27,4 +28,32 @@ fun checkReturnExpressionType(actual: LogicalType, expected: LogicalType): Retur
 
 fun functionRequiresReturn(returnType: LogicalType): Boolean {
     return returnType.name != "Unit"
+}
+
+// Flow fact for the bounded structured slice: can execution reach the end of this statement
+// (or statement list) without returning? Adapted from the FIR CFG exit-node reachability check
+// (FirFunctionReturnChecker.checkHasReturnIfBlock); unconditional return terminates the list.
+fun statementMayCompleteNormally(statement: BoundStatement): Boolean {
+    if (statement is BoundReturn) {
+        return false
+    }
+    if (statement is BoundIf) {
+        val elseBody = statement.elseBody
+        if (elseBody == null) {
+            return true
+        }
+        return blockMayCompleteNormally(statement.thenBody) || blockMayCompleteNormally(elseBody)
+    }
+    return true
+}
+
+fun blockMayCompleteNormally(body: List<BoundStatement>): Boolean {
+    var i = 0
+    while (i < body.size) {
+        if (!statementMayCompleteNormally(body[i])) {
+            return false
+        }
+        i = i + 1
+    }
+    return true
 }

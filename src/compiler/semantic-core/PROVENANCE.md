@@ -3,9 +3,12 @@
 This component is a Kolt-authored semantic core whose relevant algorithms are adapted from
 the K2/FIR implementation of the Kotlin compiler revision pinned by the inherited bootstrap
 compiler. It is not a full FIR port; only the bounded step-02 (AST consumption and local
-binding) and step-03 (target CLR metadata import and call binding) slices are adapted.
+binding), step-03 (target CLR metadata import and call binding) and step-05 (reachable-path
+return completeness extensions) slices are adapted, together with a Kolt-authored bounded
+branching/recursion rule slice developed under the same pinned revision.
 Step 04 adds a Kolt-authored temporary explicit bridge (`src/Kolt/Bridge/BirAdapter.kt`) from
-the bound model to BIR JSON for the existing backend; it is component glue, not an upstream
+the bound model to BIR JSON for the existing backend; step 05 extends it to serialize bound
+if/binary/same-file-call statements and expressions. It is component glue, not an upstream
 FIR adaptation, and adds no new upstream file or third-party package.
 
 ## Upstream source revision
@@ -34,7 +37,7 @@ step-02/step-03 slices; no PSI/LightTree, JVM, IDE or multiplatform infrastructu
 | `src/Kolt/Semantic/FirTowerDataContext.kt` | `compiler/fir/semantics/src/org/jetbrains/kotlin/fir/declarations/ImplicitReceiverUtils.kt`; `compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/BodyResolveContext.kt` | `FirTowerDataContext.localScopes`/`addLocalScope` (lines 93, 141–147); `withParameters`/`forFunctionBody` (lines 864–902) | Represents only the ordered local-scope stack; receivers, context parameters, implicit values, local variable scope cache and tower modes omitted. The binder mirrors `forFunctionBody`/`withParameters` by storing every value parameter into a fresh local scope before body resolution. |
 | `src/Kolt/Semantic/TowerDataElementsForName.kt` | `compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/tower/FirTowerResolveTask.kt`; `compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/tower/TowerLevels.kt` | `TowerDataElementsForName.reversedFilteredLocalScopes` (lines 35–58); local-scope enumeration (line 154); `ScopeBasedTowerLevel.processPropertiesByName` (lines 481–495) | Uses Kolt lists and `String` names; iterates local scopes from innermost to outermost filtered by `mayContainName`, returning candidates from the first matching scope (FIR tower-level stopping semantics). Non-local levels, implicit receivers, extensions and functions/calls omitted. |
 | `src/Kolt/Semantic/Symbols.kt` | `compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/FirCallableSymbol.kt`, `FirFunctionSymbol.kt`, `FirVariableSymbol.kt` | `FirCallableSymbol` (20), `FirFunctionSymbol` (35), `FirVariableSymbol` (27) | Minimal symbol model: declaration id, name, logical primitive type, source spans, owner declaration id. CallableId/FqName, lazy resolve phases, generic frames, receivers/contexts, status/contracts and annotations omitted. |
-| `src/Kolt/Semantic/ReturnTypeChecker.kt` | `compiler/fir/checkers/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirFunctionReturnTypeMismatchChecker.kt`; `compiler/fir/checkers/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirFunctionReturnChecker.kt` | Return type mismatch check (lines 31–137, `isSubtypeForTypeMismatch` at 89); `checkHasReturnIfBlock` (lines 23–45) | `isSubtypeForTypeMismatch`/`fullyExpandedType`/smart-cast/nullability logic is reduced to exact logical-type identity for non-nullable `Int`/`Boolean`/`Unit`. Return completeness checks presence of a `return` statement for non-`Unit` block bodies without the FIR CFG/dead-code analysis. |
+| `src/Kolt/Semantic/ReturnTypeChecker.kt` | `compiler/fir/checkers/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirFunctionReturnTypeMismatchChecker.kt`; `compiler/fir/checkers/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirFunctionReturnChecker.kt` | Return type mismatch check (lines 31–137, `isSubtypeForTypeMismatch` at 89); `checkHasReturnIfBlock` (lines 23–45) | `isSubtypeForTypeMismatch`/`fullyExpandedType`/smart-cast/nullability logic is reduced to exact logical-type identity for non-nullable `Int`/`Boolean`/`Unit`. Step 02 checked only presence of a `return` statement; step 05 extends this to structured reachable-path completeness (`statementMayCompleteNormally`/`blockMayCompleteNormally`) corresponding to the upstream CFG exit `BlockExitNode` deadness test, for the bounded `return`/`if` slice without loops, throws, lambdas or a general CFG. |
 | `src/Kolt/Semantic/FirImportScope.kt` | `compiler/fir/providers/src/org/jetbrains/kotlin/fir/scopes/impl/FirExplicitSimpleImportingScope.kt`; `compiler/fir/providers/src/org/jetbrains/kotlin/fir/scopes/impl/FirAbstractImportingScope.kt` | `FirExplicitSimpleImportingScope.simpleImports` grouped by imported simple name (lines 15–25); `FirAbstractImportingScope.getStaticsScope` (lines 32–40) and `processCallablesFromImportsByName`/`processFunctionsByName` (lines 94–137: a class-qualified import resolves through the owner's statics scope and retains static callables) | Uses Kolt lists and plain strings; explicit simple imports of the form `Namespace.Type.Member` bind the public static callable family of one ordinary CLR owner type from the target compile-reference metadata. Star imports, aliases, top-level package callables, conflict resolvers, receivers, FIR sessions and imported-symbol copying are omitted. Exact applicability filtering for the narrow primitive signature slice lives in `AstBinder`; no full FIR overload resolver is ported. |
 
 The binder (`src/Kolt/Semantic/AstBinder.kt`) performs traversal and conversion from the #59
@@ -49,18 +52,65 @@ raw generic/return/parameter signature shape over the supported primitive slots,
 owner leaf list) so the temporary bridge can pass the already-selected declaration identity
 (`nativeMethodKey`) to `bir2cir` without overload re-selection.
 
-## Temporary bound-model → BIR bridge (step 04)
+## Temporary bound-model → BIR bridge (step 04/step 05)
 
 `src/Kolt/Bridge/BirAdapter.kt` is the only file in this component that writes BIR JSON. It
-reads the completed `BoundFile` model (no metadata re-read, no semantic lookup) and emits
-functions, parameters, returns, primitive literals, local references and bound CLR calls; for
-each call it emits the bound model's exact owner/assembly/method/signature facts together with
-`nativeMethodKey` from `ClrMethodSymbol.clrDeclarationKey`. It performs no physical CLR
-lowering (that stays in `bir2cir`) and no IL emission (that stays in `ilemit`). The model,
-binder and metadata importer still import no BIR/CIR types or schemas. On any binding refusal
-the CLI does not invoke the bridge and writes no BIR file. BIR JSON string encoding uses plain
-Kolt string building; the metadata key helper uses the .NET BCL `System.Convert`/`System.Text.Encoding`
-types already in the framework reference set.
+reads the completed `BoundFile` model (no metadata re-read, no semantic lookup and no flow
+analysis) and emits functions with their source `declarationId`, parameters, returns, if
+statements and branches, primitive literals, local references, binary operations, same-file
+calls and bound CLR calls; for each same-file call it emits the already-bound exact source
+declaration identity (`declarationId` of the resolved `FirNamedFunctionSymbol`), and for each
+CLR call the bound model's exact owner/assembly/method/signature facts together with
+`nativeMethodKey` from `ClrMethodSymbol.clrDeclarationKey`. The reachable-path flow facts are
+computed in the core (`ReturnTypeChecker.kt`); the bridge copies the bound statement structure
+verbatim. It performs no physical CLR lowering (that stays in `bir2cir`) and no IL emission
+(that stays in `ilemit`). The model, binder and metadata importer still import no BIR/CIR
+types or schemas. On any binding refusal the CLI does not invoke the bridge and writes no BIR
+file. BIR JSON string encoding uses plain Kolt string building; the metadata key helper uses
+the .NET BCL `System.Convert`/`System.Text.Encoding` types already in the framework reference
+set.
+
+## Step-05 semantic rules, provenance and upstream coverage
+
+Step 05 develops the accepted FIR-ported semantic core under the same pinned revision
+`JetBrains/kotlin v2.4.21@9180ce6a7a7d3627f88b424717583f28ddca052d`:
+
+- **Reachable-path return completeness** (`ReturnTypeChecker.kt`) extends the existing
+  adaptation of `FirFunctionReturnChecker.kt` (pinned hash `98e8a53e…` in
+  `.pdca/issue-61/rv1/step-02/upstream-files.sha256`): upstream reports
+  `NO_RETURN_IN_FUNCTION_WITH_BLOCK_BODY` when the CFG exit `BlockExitNode` is not dead; the
+  bounded statement-tree reachability check is the equivalent for `return`/`if` without loops,
+  throws or lambdas. This raises `KSE0004` on a reachable path that ends without a required
+  return (e.g. `if` without `else`) and accepts `if`/`else` when no path falls through.
+- **Branching and expression rules** (`AstBinder.kt`, `Model.kt`, `Main.kt`): Kolt-authored
+  bounded rules for Kotlin source semantics — `if` statements with Boolean condition, then/else
+  statement blocks, primitive binary operators on `Int` (`+`, `-`, `*`, `/`, `%` → `Int`;
+  `<`, `<=`, `>`, `>=`, `==`, `!=` → `Boolean`; Boolean `==`, `!=` → `Boolean`) and same-file
+  function calls. The call rule binds a declared top-level function by exact name, arity and
+  logical argument types to its `FirNamedFunctionSymbol` declaration identity (supporting
+  recursion and forward references because signatures are bound before bodies), reporting
+  `KSE0011` when no declaration applies and `KSE0012` for a non-Boolean condition. These rules
+  follow Kotlin's primitive operator/call semantics and the FIR port's symbol/declaration
+  identity shape; they are not a copy of new upstream files, and no general overload/conflict
+  resolver or full FIR call-resolution port is claimed. Operator/type combinations outside
+  this bounded slice (e.g. logical `&&`/`||`, unary operators, wrong operand types) are
+  refused with `KSE0002`.
+- **Flow/bridge boundary**: binding and reachability facts belong to the core and the model;
+  `BirAdapter.kt` only serializes bound facts (including `declarationId` for same-file calls).
+  The model and importer remain independent of BIR/CIR. On refusal no model, BIR or assembly is
+  produced.
+- **Upstream test coverage**: the authored fixture `tests/semantic-core/fixtures/negative/incomplete-return.kolt`
+  carries provenance comments for `compiler/testData/diagnostics/tests/FunctionReturnTypes.kt`
+  lines 94–129 (`blockReturnValueTypeMatch9` / `blockNoReturnIfEmptyIf` /
+  `blockNoReturnIfUnitInOneBranch`, `NO_RETURN_IN_FUNCTION_WITH_BLOCK_BODY`; upstream file
+  hash `8f7c85bc…`, pinned in step-02 manifest) and adapts the reachable-path incomplete
+  return shape to the parameterized slice. `positive/fib.kolt` is the #61 matrix `Fib(10)=55`
+  example; `positive/triangular.kolt` is an authored different-name recursive case (semantic
+  probe for general rules, not a name/workload special case). `tests/semantic-core/verify_step05.py`
+  and the extended `run-stage1.sh` are authored #61 step-05 checks. The existing step-02
+  adapted upstream fixtures remain in the gate unchanged; the step-02 slice-boundary
+  `unsupported-binary-expression.kolt` fixture was updated from `value + 1` (now supported) to
+  `value && value` (still refused with `KSE0002`) to keep covering unsupported binary forms.
 
 ## Dependency closure
 
@@ -78,15 +128,17 @@ types already in the framework reference set.
   - .NET 10 shared-framework BCL metadata APIs (`System.Reflection.Metadata.dll`,
     `System.Reflection.PortableExecutable` types) read directly from Kolt for the step-03
     target metadata slice; no new package or C# metadata wrapper/facade is introduced.
-- Runtime stage 1 (semantic analysis and step-04 compilation): Kolt stdlib (`Kolt.Stdlib.dll`,
-  copied by `kolt.sh`) plus the three reference assemblies above and the .NET 10 BCL metadata
-  APIs; no JVM, `koltc`, Gradle, KLIB projection or legacy frontend participates (verified by
-  the test scripts' `java`/`koltc`/`gradle`/`dll2klib` tripwires). Target compile references
-  are input data read metadata-only with `PEReader`/`MetadataReader`; the core never loads,
-  executes or copies imported assemblies and never reads a runtime twin as a compile reference
-  (verified by the execution marker). Step-04 stage 1 then uses the pre-built .NET backend
-  tools (`build/bir2cir-bin/bir2cir.dll`, `build/ilemit-bin/ilemit.dll`) which consume the
-  emitted BIR/CIR documents; stage-1 compilation does not invoke stage-0 construction tools.
+- Runtime stage 1 (semantic analysis and step-04/step-05 compilation): Kolt stdlib
+  (`Kolt.Stdlib.dll`, copied by `kolt.sh`) plus the three reference assemblies above and the
+  .NET 10 BCL metadata APIs; no JVM, `koltc`, Gradle, KLIB projection or legacy frontend
+  participates (verified by the test scripts' `java`/`koltc`/`gradle`/`dll2klib` tripwires).
+  Target compile references are input data read metadata-only with
+  `PEReader`/`MetadataReader`; the core never loads, executes or copies imported assemblies
+  and never reads a runtime twin as a compile reference (verified by the execution marker).
+  Stage-1 compilation uses the pre-built .NET backend tools
+  (`build/bir2cir-bin/bir2cir.dll`, `build/ilemit-bin/ilemit.dll`) which consume the emitted
+  BIR/CIR documents; stage-1 compilation does not invoke stage-0 construction tools. The
+  step-05 branching/recursion case (`fib.kolt`) requires no CLR target import.
 - Independent of BIR/CIR: the model and binder import no BIR/CIR types or schemas. The
   temporary bridge (`Kolt.Bridge.BirAdapter`) is the explicit exception for wire emission only.
 
@@ -122,6 +174,8 @@ step-03 target CLR metadata cases:
 | `negative/unsupported-binary-expression.kolt`, `unsupported-local-declaration.kolt`, `unsupported-type.kolt` | Authored step-02 slice-boundary cases | Unsupported forms reaching the new path must be refused with source-located `KSE0002` and no bound model. |
 | `clr/positive/add.kolt`, `choose-int.kolt`, `choose-bool.kolt`, `noop.kolt`; `clr/negative/*.kolt` | Authored step-03 target CLR metadata cases (not upstream test files) | Positive: selected target CLR member identity (assembly/version/owner/decoded signature), original call and argument spans, same-name/same-arity `Choose(Int)` vs `Choose(Boolean)` selection, Unit/void call. Negative: incompatible decoded signature, wrong arity, unresolved callee/import, ambiguity, runtime-twin-only overload/import, framework-only/no compile references. The CLR reference and runtime twin are built by `tests/semantic-core/clr-library/`; the compile-reference set is selected by SDK/MSBuild; an imported-code execution marker and `java`/`koltc` tripwires stay clean. |
 | `tests/semantic-core/run-stage1.sh`, `verify_stage1.py`, `stage1-runner/` | Authored step-04 stage-1 gate and test host (not upstream test files) | Reuses `add.kolt` and `choose-bool.kolt` through the explicit `--emit-bir` bridge -> `bir2cir` -> `ilemit`, asserts exact `nativeMethodKey`/CIR `memberRef`/emitted MemberRef and IL call target, executes the compiled programs against the target runtime twin (`sum(20,22) == 42`; `choose(true) == 20` with only `Choose(Boolean)` observed), and asserts a binding error (`wrong-arity.kolt`) yields a source-located `KSE0008` with no BIR or assembly output. |
+| `negative/incomplete-return.kolt` | `compiler/testData/diagnostics/tests/FunctionReturnTypes.kt` lines 94–129 (`blockReturnValueTypeMatch9` / `blockNoReturnIfEmptyIf` / `blockNoReturnIfUnitInOneBranch`, `NO_RETURN_IN_FUNCTION_WITH_BLOCK_BODY`) | Reachable-path incomplete return after an `if` without `else`; expected refusal `KSE0004` at the function span with no model/BIR/assembly. |
+| `positive/fib.kolt`, `positive/triangular.kolt`, `tests/semantic-core/verify_step05.py`, extended `run-stage1.sh` | Authored step-05 #61 cases (not upstream test files; `fib` is the #61 matrix example) | Single-file recursive branching programs compiled through the explicit bridge -> `bir2cir` -> `ilemit`: `fib(0)=0`, `fib(1)=1`, `fib(10)=55`; `triangular(5)=15` with a different name/shape; model/BIR/CIR assertions check Boolean condition, binary ops, direct recursive MethodDef call/reference-declaration link (`declarationId`/local slot), and `incomplete-return.kolt` refusal with no BIR/assembly. |
 
 The upstream test files use Kotlin compiler diagnostic markers (`<!…!>`), which are not
 part of the step-02 slice; adaptations preserve the semantic case while expressing it in the
@@ -134,12 +188,17 @@ fixtures remain in the same gate unchanged.
 
 - Only top-level functions in one file; explicit member imports
   `import Namespace.Type.Member` naming public static non-generic CLR methods with decoded
-  primitive `Int32`/`Boolean`/`Void` signatures are supported. Package declarations do not
-  import top-level Kolt libraries; star/alias/type-only imports, Kolt function calls, local
-  declarations, classes/objects, control flow/CFG, operators, arrays, nullable/generic types,
-  stdlib/KLIB import and a general overload engine are not supported. Step 03 selects only
-  by exact decoded signature for the narrow primitive slice and rejects missing, incompatible
-  or ambiguous members without guessing.
+  primitive `Int32`/`Boolean`/`Void` signatures are supported. Step 05 adds block `if`
+  statements with Boolean conditions, `Int` arithmetic/comparison and Boolean/Int equality
+  binary expressions, same-file calls (including recursion/forward references) bound to exact
+  source declaration identities, and structured reachable-path return completeness. Package
+  declarations do not import top-level Kolt libraries; star/alias/type-only imports, `while`,
+  `if` expressions, local declarations/assignment, unary/logical operators, arrays,
+  classes/objects, general CFG/loops/throws, nullable/generic types, stdlib/KLIB import and a
+  general overload engine are not supported. Step 03 selects only by exact decoded signature
+  for the narrow primitive slice and rejects missing, incompatible or ambiguous members
+  without guessing; step-05 same-file calls require exact arity/logical types (`KSE0011`) and
+  `if` conditions require `Boolean` (`KSE0012`).
 - Target metadata is read directly from the explicitly supplied target compile-reference
   files via `System.Reflection.Metadata`; no compiler-environment or runtime-twin assembly
   participates, and imported code is never executed during semantic import/metadata reading
@@ -158,9 +217,9 @@ fixtures remain in the same gate unchanged.
   for this single-file slice; it is not the final cross-module identity scheme. Ordinary CLR
   members retain their CLR identity (`clrAssembly`, `clrAssemblyVersion`, `clrOwner`,
   `clrSignature`) and are never assigned a fabricated Kolt declaration identity.
-- Step 04 adds only the temporary explicit bound-model → BIR bridge and the bounded stage-1
-  primitive compile/execute slice; there is still no control-flow breadth (Fib/sumSquares in
-  full), multi-file linking, stdlib/`IntArray`/`println` import, separate-compilation Kolt
-  library, SDK cutover, backend replacement, full reference/runtime twin machinery, full
-  regression proof or performance measurement (Roslyn comparison). The legacy path is
-  unchanged.
+- Step 04/05 add the temporary explicit bound-model → BIR bridge and the bounded stage-1
+  primitive compile/execute slice including single-file recursive branching (`fib.kolt` ->
+  `fib(10)=55`); there is still no `while`, arrays/`sumSquares`, `println`/stdlib metadata
+  import, multi-file linking, separate-compilation Kolt library, full control-flow matrix,
+  SDK cutover, backend replacement, full reference/runtime twin machinery, full regression
+  proof or performance measurement (Roslyn comparison). The legacy path is unchanged.

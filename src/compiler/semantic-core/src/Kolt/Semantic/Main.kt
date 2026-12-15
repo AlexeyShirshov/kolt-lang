@@ -1,5 +1,5 @@
 /*
- * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02/step-03/step-04 slices).
+ * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02/step-03/step-05 slices).
  * Reads one authored .kolt file and optionally an explicit target compile-reference list, binds
  * the #59 typed AST and prints the bound model (exit 0) or source-located diagnostics and a
  * refusal (exit 1). With the explicit `--emit-bir <path>` selection it also asks the temporary
@@ -15,6 +15,13 @@ import System.IO.File
 
 fun formatSpan(span: SourceSpan): String {
     return span.start.toString() + ":" + span.length.toString()
+}
+
+fun boolText(value: Boolean): String {
+    if (value) {
+        return "true"
+    }
+    return "false"
 }
 
 fun printDiagnostics(source: String, diagnostics: List<SemanticDiagnostic>) {
@@ -33,20 +40,54 @@ fun printDiagnostics(source: String, diagnostics: List<SemanticDiagnostic>) {
     }
 }
 
+fun argumentTypesText(types: List<LogicalType>): String {
+    if (types.size == 0) {
+        return "-"
+    }
+    var text = ""
+    var i = 0
+    while (i < types.size) {
+        if (i > 0) {
+            text = text + ","
+        }
+        text = text + types[i].name
+        i = i + 1
+    }
+    return text
+}
+
+fun printArgument(argument: BoundExpression, ownerFunctionId: String, callSpan: SourceSpan, index: Int) {
+    val prefix = "ARG owner=" + ownerFunctionId +
+        " callSpan=" + formatSpan(callSpan) +
+        " index=" + index.toString() +
+        " span=" + formatSpan(argument.span) +
+        " type=" + argument.type.name
+    if (argument is BoundNameReference) {
+        println(
+            prefix + " kind=name" +
+                " name=" + argument.name +
+                " decl=" + argument.resolved.declarationId
+        )
+    } else if (argument is BoundIntLiteral) {
+        println(prefix + " kind=int literal=" + argument.value.toString())
+    } else if (argument is BoundBoolLiteral) {
+        println(prefix + " kind=bool literal=" + boolText(argument.value))
+    } else if (argument is BoundBinary) {
+        println(prefix + " kind=binary")
+        printExpressionDetails(argument, ownerFunctionId)
+    } else if (argument is BoundKotlinCall) {
+        println(prefix + " kind=kotlin_call")
+        printExpressionDetails(argument, ownerFunctionId)
+    } else if (argument is BoundCall) {
+        println(prefix + " kind=clr_call")
+        printCall(argument, ownerFunctionId)
+    } else {
+        println(prefix + " kind=expression")
+    }
+}
+
 fun printCall(call: BoundCall, ownerFunctionId: String) {
     val resolved = call.resolved
-    var argumentTypes = "-"
-    if (resolved.argumentTypes.size > 0) {
-        argumentTypes = ""
-        var typeIndex = 0
-        while (typeIndex < resolved.argumentTypes.size) {
-            if (typeIndex > 0) {
-                argumentTypes = argumentTypes + ","
-            }
-            argumentTypes = argumentTypes + resolved.argumentTypes[typeIndex].name
-            typeIndex = typeIndex + 1
-        }
-    }
     println(
         "CALL owner=" + ownerFunctionId +
             " span=" + formatSpan(call.span) +
@@ -56,28 +97,161 @@ fun printCall(call: BoundCall, ownerFunctionId: String) {
             " clrAssemblyVersion=" + resolved.assemblyVersion +
             " clrOwner=" + resolved.owner +
             " clrSignature=\"" + resolved.clrSignature() + "\"" +
-            " argTypes=" + argumentTypes
+            " argTypes=" + argumentTypesText(resolved.argumentTypes)
     )
     var argumentIndex = 0
     while (argumentIndex < call.arguments.size) {
-        val argument = call.arguments[argumentIndex]
-        val prefix = "ARG owner=" + ownerFunctionId +
-            " callSpan=" + formatSpan(call.span) +
-            " index=" + argumentIndex.toString() +
-            " span=" + formatSpan(argument.span) +
-            " type=" + argument.type.name
-        if (argument is BoundNameReference) {
-            println(
-                prefix + " kind=name" +
-                    " name=" + argument.name +
-                    " decl=" + argument.resolved.declarationId
-            )
-        } else if (argument is BoundIntLiteral) {
-            println(prefix + " kind=int literal=" + argument.value.toString())
-        } else if (argument is BoundBoolLiteral) {
-            println(prefix + " kind=bool literal=" + argument.value.toString())
-        }
+        printArgument(call.arguments[argumentIndex], ownerFunctionId, call.span, argumentIndex)
         argumentIndex = argumentIndex + 1
+    }
+}
+
+fun printKotlinCall(call: BoundKotlinCall, ownerFunctionId: String) {
+    val resolved = call.resolved
+    var argumentTypes = mutableListOf<LogicalType>()
+    var typeIndex = 0
+    while (typeIndex < resolved.parameters.size) {
+        argumentTypes.add(resolved.parameters[typeIndex].type)
+        typeIndex = typeIndex + 1
+    }
+    println(
+        "KOTLIN_CALL owner=" + ownerFunctionId +
+            " span=" + formatSpan(call.span) +
+            " callee=" + call.calleeName +
+            " decl=" + resolved.declarationId +
+            " signature=\"" + resolved.logicalSignature() + "\"" +
+            " argTypes=" + argumentTypesText(argumentTypes)
+    )
+    var argumentIndex = 0
+    while (argumentIndex < call.arguments.size) {
+        printArgument(call.arguments[argumentIndex], ownerFunctionId, call.span, argumentIndex)
+        argumentIndex = argumentIndex + 1
+    }
+}
+
+fun printBinary(binary: BoundBinary, ownerFunctionId: String) {
+    println(
+        "BINARY owner=" + ownerFunctionId +
+            " span=" + formatSpan(binary.span) +
+            " op=" + binary.operator +
+            " type=" + binary.type.name +
+            " lhsType=" + binary.left.type.name +
+            " rhsType=" + binary.right.type.name
+    )
+    printExpressionDetails(binary.left, ownerFunctionId)
+    printExpressionDetails(binary.right, ownerFunctionId)
+}
+
+fun printExpressionDetails(expression: BoundExpression, ownerFunctionId: String) {
+    if (expression is BoundNameReference) {
+        println(
+            "REF name=" + expression.name +
+                " decl=" + expression.resolved.declarationId +
+                " kind=parameter owner=" + expression.ownerFunctionId +
+                " span=" + formatSpan(expression.span) +
+                " type=" + expression.type.name
+        )
+    } else if (expression is BoundCall) {
+        printCall(expression, ownerFunctionId)
+    } else if (expression is BoundKotlinCall) {
+        printKotlinCall(expression, ownerFunctionId)
+    } else if (expression is BoundBinary) {
+        printBinary(expression, ownerFunctionId)
+    }
+}
+
+fun printReturn(boundReturn: BoundReturn, ownerFunctionId: String) {
+    val value = boundReturn.value
+    val spanText = " owner=" + ownerFunctionId + " span=" + formatSpan(boundReturn.span)
+    if (value == null) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=unit valueSpan=- valueType=Unit"
+        )
+    } else if (value is BoundNameReference) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=name valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+        printExpressionDetails(value, ownerFunctionId)
+    } else if (value is BoundIntLiteral) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=int valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name +
+                " literal=" + value.value.toString()
+        )
+    } else if (value is BoundBoolLiteral) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=bool valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name +
+                " literal=" + boolText(value.value)
+        )
+    } else if (value is BoundCall) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=call valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+        printCall(value, ownerFunctionId)
+    } else if (value is BoundKotlinCall) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=kotlin_call valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+        printKotlinCall(value, ownerFunctionId)
+    } else if (value is BoundBinary) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=binary valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+        printBinary(value, ownerFunctionId)
+    } else {
+        println(
+            "RETURN" + spanText +
+                " valueKind=expression valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+    }
+}
+
+fun printStatements(ownerFunctionId: String, statements: List<BoundStatement>) {
+    var i = 0
+    while (i < statements.size) {
+        val statement = statements[i]
+        if (statement is BoundReturn) {
+            printReturn(statement, ownerFunctionId)
+        } else if (statement is BoundIf) {
+            printIf(statement, ownerFunctionId)
+        }
+        i = i + 1
+    }
+}
+
+fun printIf(statement: BoundIf, ownerFunctionId: String) {
+    val elseBody = statement.elseBody
+    val hasElse = elseBody != null
+    val thenCan = blockMayCompleteNormally(statement.thenBody)
+    var elseCanText = "-"
+    if (elseBody != null) {
+        elseCanText = boolText(blockMayCompleteNormally(elseBody))
+    }
+    println(
+        "IF owner=" + ownerFunctionId +
+            " span=" + formatSpan(statement.span) +
+            " conditionType=" + statement.condition.type.name +
+            " hasElse=" + boolText(hasElse) +
+            " thenCanCompleteNormally=" + boolText(thenCan) +
+            " elseCanCompleteNormally=" + elseCanText
+    )
+    printExpressionDetails(statement.condition, ownerFunctionId)
+    printStatements(ownerFunctionId, statement.thenBody)
+    if (elseBody != null) {
+        printStatements(ownerFunctionId, elseBody)
     }
 }
 
@@ -97,7 +271,8 @@ fun printModel(model: BoundFile) {
                 " span=" + formatSpan(symbol.sourceSpan) +
                 " nameSpan=" + formatSpan(symbol.nameSpan) +
                 " returnType=" + symbol.returnType.name +
-                " returnTypeSpan=" + formatSpan(symbol.returnTypeSpan)
+                " returnTypeSpan=" + formatSpan(symbol.returnTypeSpan) +
+                " flowCanCompleteNormally=" + boolText(boundFunction.canCompleteNormally)
         )
         var parameterIndex = 0
         while (parameterIndex < boundFunction.parameters.size) {
@@ -115,57 +290,7 @@ fun printModel(model: BoundFile) {
             )
             parameterIndex = parameterIndex + 1
         }
-        var returnIndex = 0
-        while (returnIndex < boundFunction.returns.size) {
-            val boundReturn = boundFunction.returns[returnIndex]
-            val value = boundReturn.value
-            if (value == null) {
-                println(
-                    "RETURN owner=" + symbol.declarationId +
-                        " span=" + formatSpan(boundReturn.span) +
-                        " valueKind=unit valueSpan=- valueType=Unit"
-                )
-            } else if (value is BoundNameReference) {
-                println(
-                    "RETURN owner=" + symbol.declarationId +
-                        " span=" + formatSpan(boundReturn.span) +
-                        " valueKind=name valueSpan=" + formatSpan(value.span) +
-                        " valueType=" + value.type.name
-                )
-                println(
-                    "REF name=" + value.name +
-                        " decl=" + value.resolved.declarationId +
-                        " kind=parameter owner=" + value.ownerFunctionId +
-                        " span=" + formatSpan(value.span) +
-                        " type=" + value.type.name
-                )
-            } else if (value is BoundIntLiteral) {
-                println(
-                    "RETURN owner=" + symbol.declarationId +
-                        " span=" + formatSpan(boundReturn.span) +
-                        " valueKind=int valueSpan=" + formatSpan(value.span) +
-                        " valueType=" + value.type.name +
-                        " literal=" + value.value.toString()
-                )
-            } else if (value is BoundBoolLiteral) {
-                println(
-                    "RETURN owner=" + symbol.declarationId +
-                        " span=" + formatSpan(boundReturn.span) +
-                        " valueKind=bool valueSpan=" + formatSpan(value.span) +
-                        " valueType=" + value.type.name +
-                        " literal=" + value.value.toString()
-                )
-            } else if (value is BoundCall) {
-                println(
-                    "RETURN owner=" + symbol.declarationId +
-                        " span=" + formatSpan(boundReturn.span) +
-                        " valueKind=call valueSpan=" + formatSpan(value.span) +
-                        " valueType=" + value.type.name
-                )
-                printCall(value, symbol.declarationId)
-            }
-            returnIndex = returnIndex + 1
-        }
+        printStatements(symbol.declarationId, boundFunction.body)
         functionIndex = functionIndex + 1
     }
 }

@@ -1,5 +1,5 @@
 /*
- * Kolt-authored bound semantic model for the bounded #61 step-02/step-03 slices.
+ * Kolt-authored bound semantic model for the bounded #61 slice (step 02–step 05).
  * The representation is independent of BIR/CIR and of the legacy JVM frontend.
  */
 
@@ -43,10 +43,34 @@ class BoundCall(
     val resolved: ClrMethodSymbol
 ) : BoundExpression(span, resolved.returnType)
 
+class BoundKotlinCall(
+    span: SourceSpan,
+    val calleeName: String,
+    val arguments: List<BoundExpression>,
+    val resolved: FirNamedFunctionSymbol
+) : BoundExpression(span, resolved.returnType)
+
+class BoundBinary(
+    span: SourceSpan,
+    val operator: String,
+    val left: BoundExpression,
+    val right: BoundExpression,
+    type: LogicalType
+) : BoundExpression(span, type)
+
+abstract class BoundStatement(val span: SourceSpan)
+
 class BoundReturn(
-    val span: SourceSpan,
+    span: SourceSpan,
     val value: BoundExpression?
-)
+) : BoundStatement(span)
+
+class BoundIf(
+    span: SourceSpan,
+    val condition: BoundExpression,
+    val thenBody: List<BoundStatement>,
+    val elseBody: List<BoundStatement>?
+) : BoundStatement(span)
 
 class BoundParameter(
     val symbol: FirVariableSymbol,
@@ -56,13 +80,19 @@ class BoundParameter(
 class BoundFunction(
     val symbol: FirNamedFunctionSymbol,
     val parameters: List<BoundParameter>,
-    val returns: List<BoundReturn>
+    val body: List<BoundStatement>,
+    val canCompleteNormally: Boolean
 )
 
 class BoundFile(
     val sourcePath: String,
     val packageName: String?,
     val functions: List<BoundFunction>
+)
+
+class BoundSignature(
+    val symbol: FirNamedFunctionSymbol,
+    val parameters: List<BoundParameter>
 )
 
 class BindResult(

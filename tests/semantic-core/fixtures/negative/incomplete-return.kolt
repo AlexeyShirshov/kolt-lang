@@ -1,0 +1,10 @@
+// Adapted from JetBrains/kotlin v2.4.21 (9180ce6a7a7d3627f88b424717583f28ddca052d)
+// compiler/testData/diagnostics/tests/FunctionReturnTypes.kt lines 94-129
+// (blockReturnValueTypeMatch9 / blockNoReturnIfEmptyIf /
+// blockNoReturnIfUnitInOneBranch: NO_RETURN_IN_FUNCTION_WITH_BLOCK_BODY):
+// the reachable-path incomplete return shape is adapted to the parameterized slice.
+fun incomplete(value: Int): Int {
+    if (value < 2) {
+        return value
+    }
+}

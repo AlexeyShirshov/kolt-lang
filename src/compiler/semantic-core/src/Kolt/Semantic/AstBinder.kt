@@ -1,12 +1,14 @@
 /*
- * Kolt-authored semantic binder for the bounded #61 step-02/step-03 slices.
+ * Kolt-authored semantic binder for the bounded #61 step-02/step-03/step-05 slices.
  * Input: the real #59 typed AST obtained through the typed CLR API
- * (Kolt.Frontend.KoltFrontend.CheckExecutable -> ExecutableCheckResult.SourceFile).
+ * (KoltFrontend.CheckExecutable -> ExecutableCheckResult.SourceFile).
  * Output: a bound model with logical signatures, exact source declaration links,
- * original AST spans and target CLR call identities, or source-located semantic diagnostics.
+ * original AST spans, target CLR call identities, conditional statements, binary
+ * operations, same-file recursive/general Kotlin calls and return-reachability flow
+ * facts, or source-located semantic diagnostics.
  *
- * The name-resolution, return-checking and import-scope mechanisms are adapted from FIR
- * sources pinned in PROVENANCE.md; the model has no dependency on BIR/CIR.
+ * The name-resolution, return-checking, call-applicability and flow mechanisms are
+ * adapted from FIR sources pinned in PROVENANCE.md; the model has no dependency on BIR/CIR.
  */
 
 package Kolt.Semantic
@@ -125,29 +127,29 @@ class AstBinder(
         }
         val importScope = FirImportScope(importBindings)
 
-        val declaredFunctionNames = mutableListOf<String>()
-        var declaredIndex = 0
-        while (declaredIndex < file.Functions.Count) {
-            declaredFunctionNames.add(file.Functions[declaredIndex].Name)
-            declaredIndex = declaredIndex + 1
-        }
-
-        val boundFunctions = mutableListOf<BoundFunction>()
+        // First pass: bind every function signature/symbol so calls (including recursion and
+        // forward references) resolve to an exact source declaration identity.
+        val signatures = mutableListOf<BoundSignature?>()
         val seenFunctionNames = mutableListOf<String>()
         var fi = 0
         while (fi < file.Functions.Count) {
             val functionDecl = file.Functions[fi]
-            val bound = bindFunction(
-                functionDecl,
-                packageName,
-                seenFunctionNames,
-                importScope,
-                declaredFunctionNames
-            )
-            if (bound != null) {
-                boundFunctions.add(bound)
-            }
+            signatures.add(bindSignature(functionDecl, packageName, seenFunctionNames))
             fi = fi + 1
+        }
+
+        val boundFunctions = mutableListOf<BoundFunction>()
+        var bodyIndex = 0
+        while (bodyIndex < file.Functions.Count) {
+            val functionDecl = file.Functions[bodyIndex]
+            val signature = signatures[bodyIndex]
+            if (signature != null) {
+                val bound = bindFunctionBody(functionDecl, signature, importScope, signatures)
+                if (bound != null) {
+                    boundFunctions.add(bound)
+                }
+            }
+            bodyIndex = bodyIndex + 1
         }
 
         if (diagnostics.size > 0) {
@@ -156,13 +158,11 @@ class AstBinder(
         return BindResult(BoundFile(sourcePath, packageName, boundFunctions), diagnostics)
     }
 
-    private fun bindFunction(
+    private fun bindSignature(
         functionDecl: FunctionDecl,
         packageName: String?,
-        seenFunctionNames: MutableList<String>,
-        importScope: FirImportScope,
-        declaredFunctionNames: List<String>
-    ): BoundFunction? {
+        seenFunctionNames: MutableList<String>
+    ): BoundSignature? {
         val functionSpan = spanOf(functionDecl.Span)
         val nameSpan = spanOf(functionDecl.NameSpan)
         val logicalName = if (packageName != null) packageName + "." + functionDecl.Name else functionDecl.Name
@@ -173,7 +173,7 @@ class AstBinder(
             report(
                 "KSE0005",
                 nameSpan,
-                "overloads and duplicate functions are not supported in the step-02 slice: '" + functionDecl.Name + "'"
+                "overloads and duplicate functions are not supported in the bounded slice: '" + functionDecl.Name + "'"
             )
         }
         seenFunctionNames.add(functionDecl.Name)
@@ -188,7 +188,7 @@ class AstBinder(
                 report(
                     "KSE0002",
                     returnTypeSpan,
-                    "unsupported return type '" + returnTypeRef.Name + "' in the step-02 slice (supported: Int, Boolean, Unit)"
+                    "unsupported return type '" + returnTypeRef.Name + "' in the bounded slice (supported: Int, Boolean, Unit)"
                 )
                 return null
             }
@@ -208,7 +208,7 @@ class AstBinder(
                 report(
                     "KSE0002",
                     parameterTypeSpan,
-                    "unsupported parameter type '" + parameter.Type.Name + "' in the step-02 slice (supported: Int, Boolean)"
+                    "unsupported parameter type '" + parameter.Type.Name + "' in the bounded slice (supported: Int, Boolean)"
                 )
                 return null
             }
@@ -239,49 +239,9 @@ class AstBinder(
             report(
                 "KSE0002",
                 spanOf(expressionBody.Span),
-                "expression-body functions are not supported in the step-02 slice"
+                "expression-body functions are not supported in the bounded slice"
             )
             return null
-        }
-
-        // Adapted FIR forFunctionBody/withParameters: every parameter is stored in a fresh
-        // local scope before the body is resolved (BodyResolveContext.kt).
-        var parameterScope = newFirLocalScope()
-        var scopeIndex = 0
-        while (scopeIndex < parameterSymbols.size) {
-            parameterScope = parameterScope.storeVariable(parameterSymbols[scopeIndex])
-            scopeIndex = scopeIndex + 1
-        }
-        val towerDataContext = newFirTowerDataContext().addLocalScope(parameterScope)
-
-        val boundReturns = mutableListOf<BoundReturn>()
-        var hasReturn = false
-        var statementIndex = 0
-        while (statementIndex < functionDecl.Body.Count) {
-            val statement = functionDecl.Body[statementIndex]
-            if (statement is ReturnStmt) {
-                hasReturn = true
-                bindReturn(
-                    statement,
-                    returnType,
-                    towerDataContext,
-                    functionDeclarationId,
-                    boundReturns,
-                    importScope,
-                    declaredFunctionNames
-                )
-            } else {
-                reportUnsupportedStatement(statement)
-            }
-            statementIndex = statementIndex + 1
-        }
-
-        if (functionRequiresReturn(returnType) && !hasReturn) {
-            report(
-                "KSE0004",
-                functionSpan,
-                "missing return in function '" + functionDecl.Name + "' with return type " + returnType.name
-            )
         }
 
         val boundParameters = mutableListOf<BoundParameter>()
@@ -290,7 +250,6 @@ class AstBinder(
             boundParameters.add(BoundParameter(parameterSymbols[i], i))
             i = i + 1
         }
-
         val functionSymbol = FirNamedFunctionSymbol(
             functionDeclarationId,
             functionDecl.Name,
@@ -301,7 +260,175 @@ class AstBinder(
             nameSpan,
             functionSpan
         )
-        return BoundFunction(functionSymbol, boundParameters, boundReturns)
+        return BoundSignature(functionSymbol, boundParameters)
+    }
+
+    private fun bindFunctionBody(
+        functionDecl: FunctionDecl,
+        signature: BoundSignature,
+        importScope: FirImportScope,
+        signatures: List<BoundSignature?>
+    ): BoundFunction? {
+        val symbol = signature.symbol
+        val parameterSymbols = symbol.parameters
+        // Adapted FIR forFunctionBody/withParameters: every parameter is stored in a fresh
+        // local scope before the body is resolved (BodyResolveContext.kt).
+        var parameterScope = newFirLocalScope()
+        var scopeIndex = 0
+        while (scopeIndex < parameterSymbols.size) {
+            parameterScope = parameterScope.storeVariable(parameterSymbols[scopeIndex])
+            scopeIndex = scopeIndex + 1
+        }
+        val towerDataContext = newFirTowerDataContext().addLocalScope(parameterScope)
+
+        val boundStatements = mutableListOf<BoundStatement>()
+        var statementIndex = 0
+        while (statementIndex < functionDecl.Body.Count) {
+            val statement = functionDecl.Body[statementIndex]
+            val boundStatement = bindStatement(
+                statement,
+                symbol.returnType,
+                towerDataContext,
+                symbol.declarationId,
+                importScope,
+                signatures
+            )
+            if (boundStatement != null) {
+                boundStatements.add(boundStatement)
+            }
+            statementIndex = statementIndex + 1
+        }
+
+        val canCompleteNormally = blockMayCompleteNormally(boundStatements)
+        if (functionRequiresReturn(symbol.returnType) && canCompleteNormally) {
+            report(
+                "KSE0004",
+                symbol.sourceSpan,
+                "missing return in function '" + symbol.name + "' with return type " + symbol.returnType.name
+            )
+        }
+
+        return BoundFunction(symbol, signature.parameters, boundStatements, canCompleteNormally)
+    }
+
+    private fun bindStatement(
+        statement: Stmt,
+        expectedReturnType: LogicalType,
+        towerDataContext: FirTowerDataContext,
+        ownerFunctionId: String,
+        importScope: FirImportScope,
+        signatures: List<BoundSignature?>
+    ): BoundStatement? {
+        if (statement is ReturnStmt) {
+            return bindReturn(
+                statement,
+                expectedReturnType,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+        }
+        if (statement is IfStmt) {
+            return bindIf(
+                statement,
+                expectedReturnType,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+        }
+        reportUnsupportedStatement(statement)
+        return null
+    }
+
+    private fun bindStatementList(
+        statements: List<Stmt>,
+        expectedReturnType: LogicalType,
+        towerDataContext: FirTowerDataContext,
+        ownerFunctionId: String,
+        importScope: FirImportScope,
+        signatures: List<BoundSignature?>
+    ): List<BoundStatement> {
+        val result = mutableListOf<BoundStatement>()
+        var i = 0
+        while (i < statements.size) {
+            val bound = bindStatement(
+                statements[i],
+                expectedReturnType,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (bound != null) {
+                result.add(bound)
+            }
+            i = i + 1
+        }
+        return result
+    }
+
+    private fun bindIf(
+        statement: IfStmt,
+        expectedReturnType: LogicalType,
+        towerDataContext: FirTowerDataContext,
+        ownerFunctionId: String,
+        importScope: FirImportScope,
+        signatures: List<BoundSignature?>
+    ): BoundIf? {
+        val statementSpan = spanOf(statement.Span)
+        val condition = bindExpression(
+            statement.Condition,
+            towerDataContext,
+            ownerFunctionId,
+            importScope,
+            signatures
+        )
+        if (condition == null) {
+            return null
+        }
+        if (condition.type.name != "Boolean") {
+            report(
+                "KSE0012",
+                condition.span,
+                "if condition must be Boolean but found " + condition.type.name
+            )
+        }
+        val thenStatements = mutableListOf<Stmt>()
+        var thenIndex = 0
+        while (thenIndex < statement.ThenBody.Count) {
+            thenStatements.add(statement.ThenBody[thenIndex])
+            thenIndex = thenIndex + 1
+        }
+        val thenBody = bindStatementList(
+            thenStatements,
+            expectedReturnType,
+            towerDataContext,
+            ownerFunctionId,
+            importScope,
+            signatures
+        )
+        val elseDecl = statement.ElseBody
+        var elseBody: List<BoundStatement>? = null
+        if (elseDecl != null) {
+            val elseStatements = mutableListOf<Stmt>()
+            var elseIndex = 0
+            while (elseIndex < elseDecl.Count) {
+                elseStatements.add(elseDecl[elseIndex])
+                elseIndex = elseIndex + 1
+            }
+            elseBody = bindStatementList(
+                elseStatements,
+                expectedReturnType,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+        }
+        return BoundIf(statementSpan, condition, thenBody, elseBody)
     }
 
     private fun bindReturn(
@@ -309,10 +436,9 @@ class AstBinder(
         expectedReturnType: LogicalType,
         towerDataContext: FirTowerDataContext,
         ownerFunctionId: String,
-        boundReturns: MutableList<BoundReturn>,
         importScope: FirImportScope,
-        declaredFunctionNames: List<String>
-    ) {
+        signatures: List<BoundSignature?>
+    ): BoundReturn? {
         val returnSpan = spanOf(statement.Span)
         val valueExpression = statement.Value
         if (valueExpression == null) {
@@ -324,65 +450,24 @@ class AstBinder(
                     "return type mismatch: expected " + check.expected.name + " but found " + check.actual.name
                 )
             }
-            boundReturns.add(BoundReturn(returnSpan, null))
-            return
+            return BoundReturn(returnSpan, null)
         }
 
         val valueSpan = spanOf(valueExpression.Span)
-        var boundValue: BoundExpression? = null
-        if (valueExpression is NameExpr) {
-            val referenceName = valueExpression.Name
-            val lookup = resolveLocalPropertyByTower(referenceName, towerDataContext)
-            if (!lookup.found) {
-                report("KSE0001", valueSpan, "unresolved reference '" + referenceName + "'")
-                return
-            }
-            if (lookup.candidates.size != 1) {
-                report("KSE0006", valueSpan, "ambiguous reference '" + referenceName + "'")
-                return
-            }
-            boundValue = BoundNameReference(valueSpan, referenceName, lookup.candidates[0], ownerFunctionId)
-        } else if (valueExpression is IntLiteral) {
-            boundValue = BoundIntLiteral(valueSpan, valueExpression.Value)
-        } else if (valueExpression is BoolLiteral) {
-            boundValue = BoundBoolLiteral(valueSpan, valueExpression.Value)
-        } else if (valueExpression is CallExpr) {
-            val boundCall = bindCall(
-                valueExpression,
-                towerDataContext,
-                ownerFunctionId,
-                importScope,
-                declaredFunctionNames
-            )
-            if (boundCall == null) {
-                return
-            }
-            boundValue = boundCall
-        } else if (valueExpression is MemberAccessExpr) {
-            report("KSE0002", valueSpan, "member access expressions are not supported in the step-02 slice")
-            return
-        } else if (valueExpression is IndexExpr) {
-            report("KSE0002", valueSpan, "index expressions are not supported in the step-02 slice")
-            return
-        } else if (valueExpression is BinaryExpr) {
-            report("KSE0002", valueSpan, "binary expressions are not supported in the step-02 slice")
-            return
-        } else if (valueExpression is UnaryExpr) {
-            report("KSE0002", valueSpan, "unary expressions are not supported in the step-02 slice")
-            return
-        } else if (valueExpression is IfExpr) {
-            report("KSE0002", valueSpan, "if expressions are not supported in the step-02 slice")
-            return
-        } else if (valueExpression is ErrorExpr) {
-            report("KSE0002", valueSpan, "error expression is not supported in the step-02 slice")
-            return
-        } else {
-            report("KSE0002", valueSpan, "unsupported return expression in the step-02 slice")
-            return
+        val boundValue = bindExpression(
+            valueExpression,
+            towerDataContext,
+            ownerFunctionId,
+            importScope,
+            signatures
+        )
+        if (boundValue == null) {
+            // Keep the return statement in the reachability shape so an expression error does
+            // not additionally report the function as missing its return (diagnostics still
+            // refuse the model and no BIR is emitted).
+            return BoundReturn(returnSpan, null)
         }
-
-        val bound = boundValue
-        val check = checkReturnExpressionType(bound.type, expectedReturnType)
+        val check = checkReturnExpressionType(boundValue.type, expectedReturnType)
         if (!check.compatible) {
             report(
                 "KSE0003",
@@ -390,7 +475,118 @@ class AstBinder(
                 "return type mismatch: expected " + check.expected.name + " but found " + check.actual.name
             )
         }
-        boundReturns.add(BoundReturn(returnSpan, bound))
+        return BoundReturn(returnSpan, boundValue)
+    }
+
+    private fun bindExpression(
+        expression: Expr,
+        towerDataContext: FirTowerDataContext,
+        ownerFunctionId: String,
+        importScope: FirImportScope,
+        signatures: List<BoundSignature?>
+    ): BoundExpression? {
+        val span = spanOf(expression.Span)
+        if (expression is NameExpr) {
+            val referenceName = expression.Name
+            val lookup = resolveLocalPropertyByTower(referenceName, towerDataContext)
+            if (!lookup.found) {
+                report("KSE0001", span, "unresolved reference '" + referenceName + "'")
+                return null
+            }
+            if (lookup.candidates.size != 1) {
+                report("KSE0006", span, "ambiguous reference '" + referenceName + "'")
+                return null
+            }
+            return BoundNameReference(span, referenceName, lookup.candidates[0], ownerFunctionId)
+        }
+        if (expression is IntLiteral) {
+            return BoundIntLiteral(span, expression.Value)
+        }
+        if (expression is BoolLiteral) {
+            return BoundBoolLiteral(span, expression.Value)
+        }
+        if (expression is CallExpr) {
+            return bindCall(expression, towerDataContext, ownerFunctionId, importScope, signatures)
+        }
+        if (expression is BinaryExpr) {
+            return bindBinaryExpression(expression, towerDataContext, ownerFunctionId, importScope, signatures)
+        }
+        if (expression is MemberAccessExpr) {
+            report("KSE0002", span, "member access expressions are not supported in the bounded slice")
+            return null
+        }
+        if (expression is IndexExpr) {
+            report("KSE0002", span, "index expressions are not supported in the bounded slice")
+            return null
+        }
+        if (expression is UnaryExpr) {
+            report("KSE0002", span, "unary expressions are not supported in the bounded slice")
+            return null
+        }
+        if (expression is IfExpr) {
+            report("KSE0002", span, "if expressions are not supported in the bounded slice")
+            return null
+        }
+        if (expression is ErrorExpr) {
+            report("KSE0002", span, "error expression is not supported in the bounded slice")
+            return null
+        }
+        report("KSE0002", span, "unsupported expression in the bounded slice")
+        return null
+    }
+
+    private fun bindBinaryExpression(
+        expression: BinaryExpr,
+        towerDataContext: FirTowerDataContext,
+        ownerFunctionId: String,
+        importScope: FirImportScope,
+        signatures: List<BoundSignature?>
+    ): BoundExpression? {
+        val span = spanOf(expression.Span)
+        val left = bindExpression(expression.Left, towerDataContext, ownerFunctionId, importScope, signatures)
+        if (left == null) {
+            return null
+        }
+        val right = bindExpression(expression.Right, towerDataContext, ownerFunctionId, importScope, signatures)
+        if (right == null) {
+            return null
+        }
+        val op = expression.Operator
+        val leftType = left.type.name
+        val rightType = right.type.name
+        if (leftType == "Int" && rightType == "Int") {
+            if (op == "+" || op == "-" || op == "*" || op == "/" || op == "%") {
+                return BoundBinary(span, op, left, right, logicalIntType())
+            }
+            if (op == "<" || op == "<=" || op == ">" || op == ">=" || op == "==" || op == "!=") {
+                return BoundBinary(span, op, left, right, logicalBooleanType())
+            }
+        }
+        if (leftType == "Boolean" && rightType == "Boolean" && (op == "==" || op == "!=")) {
+            return BoundBinary(span, op, left, right, logicalBooleanType())
+        }
+        report(
+            "KSE0002",
+            span,
+            "binary expressions are not supported in the step-05 slice for operator '" + op +
+                "' with operand types (" + leftType + ", " + rightType + ")"
+        )
+        return null
+    }
+
+    private fun findDeclaredFunction(
+        signatures: List<BoundSignature?>,
+        name: String
+    ): BoundSignature? {
+        var i = 0
+        while (i < signatures.size) {
+            val signature = signatures[i]
+            if (signature != null && signature.symbol.name == name) {
+                return signature
+            }
+            i = i + 1
+        }
+        return null
     }
 
     private fun bindCall(
@@ -398,46 +594,51 @@ class AstBinder(
         towerDataContext: FirTowerDataContext,
         ownerFunctionId: String,
         importScope: FirImportScope,
-        declaredFunctionNames: List<String>
-    ): BoundCall? {
+        signatures: List<BoundSignature?>
+    ): BoundExpression? {
         val callSpan = spanOf(call.Span)
         val boundArguments = mutableListOf<BoundExpression>()
         var argumentIndex = 0
         while (argumentIndex < call.Arguments.Count) {
             val argumentExpression = call.Arguments[argumentIndex]
             val argumentSpan = spanOf(argumentExpression.Span)
-            if (argumentExpression is NameExpr) {
-                val referenceName = argumentExpression.Name
-                val lookup = resolveLocalPropertyByTower(referenceName, towerDataContext)
-                if (!lookup.found) {
-                    report("KSE0001", argumentSpan, "unresolved reference '" + referenceName + "'")
-                    return null
-                }
-                if (lookup.candidates.size != 1) {
-                    report("KSE0006", argumentSpan, "ambiguous reference '" + referenceName + "'")
-                    return null
-                }
-                boundArguments.add(
-                    BoundNameReference(argumentSpan, referenceName, lookup.candidates[0], ownerFunctionId)
-                )
-            } else if (argumentExpression is IntLiteral) {
-                boundArguments.add(BoundIntLiteral(argumentSpan, argumentExpression.Value))
-            } else if (argumentExpression is BoolLiteral) {
-                boundArguments.add(BoundBoolLiteral(argumentSpan, argumentExpression.Value))
-            } else {
-                report("KSE0002", argumentSpan, "call argument expression is not supported in the step-03 slice")
+            val boundArgument = bindExpression(
+                argumentExpression,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (boundArgument == null) {
                 return null
             }
+            boundArguments.add(boundArgument)
             argumentIndex = argumentIndex + 1
         }
 
-        if (containsName(declaredFunctionNames, call.CalleeName)) {
-            report(
-                "KSE0002",
-                callSpan,
-                "calls to Kotlin functions are not supported in the step-03 slice: '" + call.CalleeName + "'"
-            )
-            return null
+        val declared = findDeclaredFunction(signatures, call.CalleeName)
+        if (declared != null) {
+            val target = declared.symbol
+            var matches = boundArguments.size == target.parameters.size
+            if (matches) {
+                var argIndex = 0
+                while (argIndex < boundArguments.size) {
+                    if (boundArguments[argIndex].type.name != target.parameters[argIndex].type.name) {
+                        matches = false
+                    }
+                    argIndex = argIndex + 1
+                }
+            }
+            if (!matches) {
+                report(
+                    "KSE0011",
+                    callSpan,
+                    "no applicable Kotlin function declaration for call '" + call.CalleeName +
+                        "' with argument types (" + argumentTypesText(boundArguments) + ")"
+                )
+                return null
+            }
+            return BoundKotlinCall(callSpan, call.CalleeName, boundArguments, target)
         }
 
         val lookup = importScope.processFunctionsByName(call.CalleeName)
@@ -509,17 +710,17 @@ class AstBinder(
     private fun reportUnsupportedStatement(statement: Stmt) {
         val statementSpan = spanOf(statement.Span)
         if (statement is LocalDecl) {
-            report("KSE0002", statementSpan, "local declarations are not supported in the step-02 slice")
+            report("KSE0002", statementSpan, "local declarations are not supported in the bounded slice")
         } else if (statement is AssignmentStmt) {
-            report("KSE0002", statementSpan, "assignments are not supported in the step-02 slice")
+            report("KSE0002", statementSpan, "assignments are not supported in the bounded slice")
         } else if (statement is ExpressionStmt) {
-            report("KSE0002", statementSpan, "expression statements are not supported in the step-02 slice")
+            report("KSE0002", statementSpan, "expression statements are not supported in the bounded slice")
         } else if (statement is IfStmt) {
-            report("KSE0002", statementSpan, "if statements are not supported in the step-02 slice")
+            report("KSE0002", statementSpan, "if statements are not supported in the bounded slice")
         } else if (statement is WhileStmt) {
-            report("KSE0002", statementSpan, "while statements are not supported in the step-02 slice")
+            report("KSE0002", statementSpan, "while statements are not supported in the bounded slice")
         } else {
-            report("KSE0002", statementSpan, "unsupported statement in the step-02 slice")
+            report("KSE0002", statementSpan, "unsupported statement in the bounded slice")
         }
     }
 }
