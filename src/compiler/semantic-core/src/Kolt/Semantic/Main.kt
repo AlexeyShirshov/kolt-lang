@@ -1,5 +1,5 @@
 /*
- * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02/step-07 slices).
+ * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02/step-08 slices).
  * Reads one or more authored .kolt source files in one compilation and optionally an explicit
  * target compile-reference list, binds the #59 typed AST and prints the bound model (exit 0) or
  * source-located diagnostics and a refusal (exit 1). With the explicit `--emit-bir <path>`
@@ -97,6 +97,9 @@ fun printArgument(argument: BoundExpression, ownerFunctionId: String, callSpan: 
     } else if (argument is BoundStdlibCall) {
         println(prefix + " kind=stdlib_call")
         printStdlibCall(argument, ownerFunctionId)
+    } else if (argument is BoundMetadataCall) {
+        println(prefix + " kind=metadata_call")
+        printMetadataCall(argument, ownerFunctionId)
     } else if (argument is BoundArrayGet) {
         println(prefix + " kind=array_get")
         printArrayGet(argument, ownerFunctionId)
@@ -197,11 +200,84 @@ fun printStdlibCall(call: BoundStdlibCall, ownerFunctionId: String) {
         } else if (argument is BoundStdlibCall) {
             println(prefix + " kind=stdlib_call")
             printStdlibCall(argument, ownerFunctionId)
+        } else if (argument is BoundMetadataCall) {
+            println(prefix + " kind=metadata_call")
+            printMetadataCall(argument, ownerFunctionId)
         } else {
             println(prefix + " kind=expression")
         }
         argumentIndex = argumentIndex + 1
     }
+}
+
+fun printMetadataCall(call: BoundMetadataCall, ownerFunctionId: String) {
+    val resolved = call.resolved
+    println(
+        "METADATA_CALL owner=" + ownerFunctionId +
+            " span=" + formatSpan(call.span) +
+            " callee=" + call.calleeName +
+            " decl=" + resolved.declarationId +
+            " logicalName=" + resolved.logicalName +
+            " logicalSignature=\"" + resolved.logicalSignature + "\"" +
+            " assembly=" + resolved.assemblyName +
+            " assemblyVersion=" + resolved.assemblyVersion +
+            " sourcePath=" + resolved.sourcePath +
+            " clrOwner=" + resolved.owner +
+            " clrMethod=" + resolved.metadataName +
+            " clrSignature=\"" + resolved.clrSignature + "\"" +
+            " argTypes=" + argumentTypesText(resolved.parameterTypes)
+    )
+    var argumentIndex = 0
+    while (argumentIndex < call.arguments.size) {
+        val argument = call.arguments[argumentIndex]
+        val prefix = "METADATA_ARG owner=" + ownerFunctionId +
+            " callSpan=" + formatSpan(call.span) +
+            " index=" + argumentIndex.toString() +
+            " span=" + formatSpan(argument.span) +
+            " type=" + argument.type.name
+        if (argument is BoundNameReference) {
+            println(
+                prefix + " kind=name name=" + argument.name +
+                    " decl=" + argument.resolved.declarationId
+            )
+        } else if (argument is BoundIntLiteral) {
+            println(prefix + " kind=int literal=" + argument.value.toString())
+        } else if (argument is BoundBoolLiteral) {
+            println(prefix + " kind=bool literal=" + boolText(argument.value))
+        } else if (argument is BoundKotlinCall) {
+            println(prefix + " kind=kotlin_call")
+            printKotlinCall(argument, ownerFunctionId)
+        } else if (argument is BoundMetadataCall) {
+            println(prefix + " kind=metadata_call")
+            printMetadataCall(argument, ownerFunctionId)
+        } else if (argument is BoundBinary) {
+            println(prefix + " kind=binary")
+            printBinary(argument, ownerFunctionId)
+        } else if (argument is BoundStdlibCall) {
+            println(prefix + " kind=stdlib_call")
+            printStdlibCall(argument, ownerFunctionId)
+        } else {
+            println(prefix + " kind=expression")
+        }
+        argumentIndex = argumentIndex + 1
+    }
+}
+
+fun printMetadataFunctionDeclaration(declaration: MetadataFunctionDeclaration) {
+    println(
+        "METADATA_FUNCTION logicalName=" + declaration.logicalName +
+            " logicalSignature=\"" + declaration.logicalSignature + "\"" +
+            " name=" + declaration.sourceName +
+            " package=" + declaration.sourcePackage +
+            " owner=" + declaration.owner +
+            " method=" + declaration.metadataName +
+            " decl=" + declaration.declarationId +
+            " assembly=" + declaration.assemblyName +
+            " assemblyVersion=" + declaration.assemblyVersion +
+            " sourcePath=" + declaration.sourcePath +
+            " clrSignature=\"" + declaration.clrSignature + "\"" +
+            " returnType=" + declaration.returnType.name
+    )
 }
 
 fun printStdlibFunctionDeclaration(declaration: StdlibFunctionDeclaration) {
@@ -252,6 +328,8 @@ fun printExpressionDetails(expression: BoundExpression, ownerFunctionId: String)
         printCall(expression, ownerFunctionId)
     } else if (expression is BoundStdlibCall) {
         printStdlibCall(expression, ownerFunctionId)
+    } else if (expression is BoundMetadataCall) {
+        printMetadataCall(expression, ownerFunctionId)
     } else if (expression is BoundKotlinCall) {
         printKotlinCall(expression, ownerFunctionId)
     } else if (expression is BoundBinary) {
@@ -366,6 +444,13 @@ fun printReturn(boundReturn: BoundReturn, ownerFunctionId: String) {
                 " valueType=" + value.type.name
         )
         printStdlibCall(value, ownerFunctionId)
+    } else if (value is BoundMetadataCall) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=metadata_call valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+        printMetadataCall(value, ownerFunctionId)
     } else if (value is BoundBinary) {
         println(
             "RETURN" + spanText +
@@ -565,6 +650,17 @@ fun printModelBody(model: BoundFile, stdlib: IntArrayDeclarations?) {
         )
         importIndex = importIndex + 1
     }
+    importIndex = 0
+    while (importIndex < model.metadataImports.size) {
+        val binding = model.metadataImports[importIndex]
+        println(
+            "METADATA_IMPORT path=" + binding.path +
+                " span=" + formatSpan(binding.span) +
+                " simpleName=" + binding.simpleName +
+                " candidateCount=" + binding.declarations.size.toString()
+        )
+        importIndex = importIndex + 1
+    }
     var functionIndex = 0
     while (functionIndex < model.functions.size) {
         val boundFunction = model.functions[functionIndex]
@@ -604,6 +700,7 @@ fun printModelBody(model: BoundFile, stdlib: IntArrayDeclarations?) {
 fun printCompilation(compilation: BoundCompilation) {
     var printedIntArray = false
     var printedStdlibFunctions = false
+    var printedMetadataFunctions = false
     var fileIndex = 0
     while (fileIndex < compilation.files.size) {
         val model = compilation.files[fileIndex]
@@ -624,6 +721,14 @@ fun printCompilation(compilation: BoundCompilation) {
                 stdlibIndex = stdlibIndex + 1
             }
             printedStdlibFunctions = true
+        }
+        if (!printedMetadataFunctions && compilation.metadataFunctions.size > 0) {
+            var metadataIndex = 0
+            while (metadataIndex < compilation.metadataFunctions.size) {
+                printMetadataFunctionDeclaration(compilation.metadataFunctions[metadataIndex])
+                metadataIndex = metadataIndex + 1
+            }
+            printedMetadataFunctions = true
         }
         printModelBody(model, stdlibForFile)
         fileIndex = fileIndex + 1

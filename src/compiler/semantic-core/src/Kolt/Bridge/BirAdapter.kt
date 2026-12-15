@@ -1,5 +1,5 @@
 /*
- * Temporary explicit bound-model -> BIR bridge for #61 step 04/step 05/step 06/step 07.
+ * Temporary explicit bound-model -> BIR bridge for #61 step 04/step 05/step 06/step 07/step 08.
  *
  * This file is the ONLY part of the Kolt semantic component that knows the BIR wire
  * vocabulary. The bound model (Kolt.Semantic.Model) and the metadata importer stay
@@ -12,7 +12,9 @@
  *   - IntArray size/index reads and writes and IntArray construction carrying the exact
  *     declaration identity resolved by the core from target compile references;
  *   - calls to same-file functions carrying the exact source declaration identity
- *     (`declarationId`) resolved by the core, and calls to target CLR members carrying
+ *     (`declarationId`) resolved by the core, calls to separately compiled Kolt library
+ *     and selected stdlib functions carrying the exact metadata carrier declaration
+ *     identity resolved by the core, and calls to target CLR members carrying
  *     the exact already-selected CLR identity (`nativeMethodKey`);
  *   - flow facts already computed by the core (the structured if/while/return shape is
  *     copied verbatim; the bridge performs no reachability analysis).
@@ -38,6 +40,7 @@ import Kolt.Semantic.BoundIntLiteral
 import Kolt.Semantic.BoundBoolLiteral
 import Kolt.Semantic.BoundCall
 import Kolt.Semantic.BoundStdlibCall
+import Kolt.Semantic.BoundMetadataCall
 import Kolt.Semantic.BoundKotlinCall
 import Kolt.Semantic.BoundBinary
 import Kolt.Semantic.BoundArrayGet
@@ -234,6 +237,32 @@ private fun birExpression(expression: BoundExpression, fileClass: String): Strin
         return text
     }
     if (expression is BoundStdlibCall) {
+        val resolved = expression.resolved
+        var text = "{\"k\":\"callStatic\",\"owner\":null" +
+            ",\"method\":" + adapterJsonString(resolved.metadataName) +
+            ",\"sig\":["
+        var i = 0
+        while (i < resolved.parameterTypes.size) {
+            if (i > 0) {
+                text = text + ","
+            }
+            text = text + birLogicalType(resolved.parameterTypes[i])
+            i = i + 1
+        }
+        text = text + "],\"args\":["
+        i = 0
+        while (i < expression.arguments.size) {
+            if (i > 0) {
+                text = text + ","
+            }
+            text = text + birExpression(expression.arguments[i], fileClass)
+            i = i + 1
+        }
+        text = text + "],\"declarationId\":" + adapterJsonString(resolved.declarationId) +
+            ",\"sty\":" + birLogicalType(expression.type) + "}"
+        return text
+    }
+    if (expression is BoundMetadataCall) {
         val resolved = expression.resolved
         var text = "{\"k\":\"callStatic\",\"owner\":null" +
             ",\"method\":" + adapterJsonString(resolved.metadataName) +

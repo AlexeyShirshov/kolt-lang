@@ -11,14 +11,18 @@ branching/recursion/loop/local/IntArray rule slice developed under the same pinn
 new upstream file adaptation; step 07 extends the same core with one multi-file/two-package
 compilation, explicit source/stdlib imports, Unit expression statements and direct
 `Kolt.Private.Stdlib` top-level function metadata resolution, all Kolt-authored and adding no
-new upstream file adaptation).
+new upstream file adaptation; step 08 extends the same core with separately compiled Kolt
+library top-level function metadata resolution from producer assembly carriers in the exact
+target compile references, also Kolt-authored and adding no new upstream file adaptation).
 Step 04 adds a Kolt-authored temporary explicit bridge (`src/Kolt/Bridge/BirAdapter.kt`) from
 the bound model to BIR JSON for the existing backend; step 05 extends it to serialize bound
 if/binary/same-file-call statements and expressions; step 06 extends it to serialize bound
 while/var/setLocal/array operations and the resolved `IntArray` constructor declaration
 identity; step 07 extends it to serialize cross-file source calls by declaring owner and exact
 source `declarationId`, selected stdlib calls by the exact carrier `declarationId`, Unit
-expression statements and the `main` entry-point flag. It is component glue, not an upstream
+expression statements and the `main` entry-point flag; step 08 extends it to serialize calls
+to separately compiled Kolt library functions by the exact producer carrier `declarationId`
+resolved by the core from producer assembly metadata. It is component glue, not an upstream
 FIR adaptation, and adds no new upstream file or third-party package.
 
 ## Upstream source revision
@@ -62,7 +66,7 @@ raw generic/return/parameter signature shape over the supported primitive slots,
 owner leaf list) so the temporary bridge can pass the already-selected declaration identity
 (`nativeMethodKey`) to `bir2cir` without overload re-selection.
 
-## Temporary bound-model → BIR bridge (step 04/step 05/step 06/step 07)
+## Temporary bound-model → BIR bridge (step 04/step 05/step 06/step 07/step 08)
 
 `src/Kolt/Bridge/BirAdapter.kt` is the only file in this component that writes BIR JSON. It
 reads the completed `BoundFile` model (no metadata re-read, no semantic lookup and no flow
@@ -74,7 +78,10 @@ declaration identity (`declarationId` of the resolved `FirNamedFunctionSymbol`),
 call the bound model's exact owner/assembly/method/signature facts together with
 `nativeMethodKey` from `ClrMethodSymbol.clrDeclarationKey`, for a selected stdlib function
 call (`BoundStdlibCall`) the exact carrier declaration identity resolved by the core from
-`Kolt.Private.Stdlib` metadata (`callStatic ... declarationId=<carrier id>`), for a cross-file
+`Kolt.Private.Stdlib` metadata (`callStatic ... declarationId=<carrier id>`), for a separately
+compiled Kolt library call (`BoundMetadataCall`) the exact producer carrier declaration
+identity resolved by the core from the producer assembly in the target compile references
+(`callStatic ... declarationId=<producer carrier id>`, owner `null`), for a cross-file
 source call the declaring facade owner and already-bound source `declarationId`, and for
 `IntArray(size)` the exact constructor declaration identity resolved by the core from the
 target compile references (`new.constructorDeclarationId`); array length/get/set lower to BIR
@@ -311,6 +318,7 @@ step-03 target CLR metadata cases:
 | `positive/fib.kolt`, `positive/triangular.kolt`, `tests/semantic-core/verify_step05.py`, extended `run-stage1.sh` | Authored step-05 #61 cases (not upstream test files; `fib` is the #61 matrix example) | Single-file recursive branching programs compiled through the explicit bridge -> `bir2cir` -> `ilemit`: `fib(0)=0`, `fib(1)=1`, `fib(10)=55`; `triangular(5)=15` with a different name/shape; model/BIR/CIR assertions check Boolean condition, binary ops, direct recursive MethodDef call/reference-declaration link (`declarationId`/local slot), and `incomplete-return.kolt` refusal with no BIR/assembly. |
 | `positive/sum-squares.kolt`, `positive/array-loop.kolt`, `negative/array-index-type.kolt`, `negative/array-value-type.kolt`, `negative/array-read-index-type.kolt`, `tests/semantic-core/verify_step06.py`, extended `run-stage1.sh` | Authored step-06 #61 cases (not upstream test files; `sumSquares` is the #61 matrix kernel from `docs/kolt/frontend-foundation.md`) | Single-file while/local/IntArray programs compiled through the explicit bridge -> `bir2cir` -> `ilemit`: `sumSquares(0)=0`, `sumSquares(3)=5`, `sumSquares(10)=285`; `windowSum(5)=19` with a different name/shape; model/BIR/CIR/IL assertions check `STDLIB` exact `Kolt.Private.Stdlib` declaration identities, `STDLIB` source path from the MSBuild compile-reference manifest, local/mutable/while/array spans and types, `new.constructorDeclarationId`, `arrayLen/arrayGet/arraySet`, `while` loop with backward branch `ldlen/ldelem.i4/stelem.i4`; refusals `KSE0014`/`KSE0015` span diagnostics and `KSE0019` for a reference set without `Kolt.Private.Stdlib.dll`, all with no BIR/assembly. |
 | `fixtures/step07/main.kolt`, `fixtures/step07/math.kolt`, `fixtures/step07/negative/*`, `tests/semantic-core/verify_step07.py`, extended `run-stage1.sh` | Authored step-07 #61 cases (not upstream test files) | Two-file/two-package program (`app.main` explicitly imports `math.sumSquares`, calls it with `10`, and prints the Int result via `println(Int)` resolved from `Kolt.Private.Stdlib` metadata): forward and reversed input orders produce identical model/BIR, emit direct cross-file `sumSquares` MethodDef call and `Kolt.Stdlib:kotlin.io.ConsoleKt.println(System.Object)`, and the compiled program's observable stdout is `285`. Refusals cover unresolved/ambiguous source imports (`KSE0020`/`KSE0005`), no applicable source/stdlib declaration (`KSE0011`/`KSE0022`), missing import call (`KSE0008`) and missing binding stdlib facts (`KSE0021`) with spans and no BIR/assembly. |
+| `fixtures/step08/library/math.kolt`, `fixtures/step08/library-bool/mathbool.kolt`, `fixtures/step08/app/main.kolt`, `fixtures/step08/app/bool-caller.kolt`, `carrierless-library/`, `tests/semantic-core/verify_step08.py`, extended `run-stage1.sh` | Authored step-08 #61 cases (not upstream test files) | Real separate compilation: the producer `math.sumSquares(Int)` is built first to its own assembly (`KoltMathLib`), then the consuming app is compiled on stage 1 **without the producer source**, resolving `import math.sumSquares` from the producer assembly metadata carrier in the exact target compile references and calling both it (`sumSquares(10)`) and one supported ordinary CLR static method (`Add(20, 22)`) through the explicit BIR bridge to executable CIL (observable stdout `285`; `combined(10)=327`). Model/BIR/CIR/IL assertions check the producer-side logical declaration identity verbatim (matching the producer compilation, distinct from physical CLR identity `KoltMathLib`/`math.MathKt`/`sumSquares(System.Int32): System.Int32`), exact assembly/owner/decoded signature for both calls, no fabricated Kolt identity for the ordinary CLR member, and no local MethodDef lowering. A same-name/same-arity Boolean producer (`math.sumSquares(Boolean)`) discriminates by decoded signature in the core. Refusals with spans and no BIR/assembly: missing producer in compile references (`KSE0007`, runtime-twin-only never substitutes), no applicable metadata declaration (`KSE0025`), carrierless identity fact (`KSE0024`) and conflicting producers (`KSE0024`). |
 
 The upstream test files use Kotlin compiler diagnostic markers (`<!…!>`), which are not
 part of the step-02 slice; adaptations preserve the semantic case while expressing it in the
@@ -335,11 +343,17 @@ fixtures remain in the same gate unchanged.
   compilation with explicit source imports/order-independent declaration selection, Unit
   expression statements, a Unit `main` entry point, and selected `kotlin.io` top-level
   function metadata resolution (including `println(Int)` on nullable `Any?`) with exact
-  carrier identity propagated to emission. Package declarations do not import separately
+  carrier identity propagated to emission. Step 08 adds one bounded separately compiled
+  Kolt library slice: an exported top-level primitive function of a producer assembly in
+  the exact target compile-reference set (e.g. `math.sumSquares(Int): Int`) resolved from
+  its `KotlinDeclarationIdentity` metadata carrier, with signature discrimination in the
+  core and missing/malformed/conflicting identity facts refused (`KSE0024`–`KSE0026`).
+  Package declarations do not import separately
   compiled Kolt libraries; star/alias/type-only imports, non-Unit or non-call expression
   statements, default-import packages beyond bounded `kotlin.io`, `if` expressions,
-  unary/logical operators, full operator/scope/definite-assignment matrices, separate
-  Kolt-library import, classes/objects, general CFG/throws, nullable/generic types beyond the
+  unary/logical operators, full operator/scope/definite-assignment matrices, broader
+  separate-compilation/Kolt-library matrices,
+  classes/objects, general CFG/throws, nullable/generic types beyond the
   bounded `Any?` stdlib parameter applicability, general stdlib/KLIB import and a general
   overload engine are not supported. Step 03 selects only by exact decoded signature for the
   narrow primitive slice and rejects missing, incompatible or ambiguous members without
@@ -363,7 +377,10 @@ fixtures remain in the same gate unchanged.
   reference); step 06 adds `KSE0013`–`KSE0019`; step 07 adds `KSE0020` (unresolved/ambiguous
   source import or conflicting explicit imports), `KSE0021` (selected stdlib function facts
   unavailable/malformed/conflicting), `KSE0022` (no applicable selected stdlib declaration) and
-  `KSE0023` (ambiguous applicable selected stdlib declaration); metadata-derived names are
+  `KSE0023` (ambiguous applicable selected stdlib declaration); step 08 adds `KSE0024`
+  (separately compiled Kolt library import failed: missing/malformed/conflicting identity
+  fact), `KSE0025` (no applicable Kolt library declaration for a call) and `KSE0026`
+  (ambiguous applicable Kolt library declaration); metadata-derived names are
   sanitized before output.
 - Declaration identity for Kolt source declarations is a source-span-bound deterministic id
   (`kolt-source-v1:<sourcePath>#<logicalName>@<span.start>:<span.length>[/param/<index>@<nameSpan>][/local@<nameSpan.start>:<nameSpan.length>]`)
@@ -371,13 +388,19 @@ fixtures remain in the same gate unchanged.
   Ordinary CLR members retain their CLR identity (`clrAssembly`, `clrAssemblyVersion`,
   `clrOwner`, `clrSignature`) and are never assigned a fabricated Kolt declaration identity;
   stdlib `IntArray` and selected top-level stdlib function declarations carry their trusted
-  `kolt-declaration-v1:` carrier identities.
-- Step 04/05/06/07 add the temporary explicit bound-model → BIR bridge and the bounded
+  `kolt-declaration-v1:` carrier identities; separately compiled Kolt library functions
+  (step 08) carry the producer-side carrier identity verbatim from the producer assembly
+  metadata, independent of any process-local descriptor in the consuming compilation and
+  distinct from the physical CLR identity (assembly/owner/decoded signature).
+- Step 04/05/06/07/08 add the temporary explicit bound-model → BIR bridge and the bounded
   stage-1 primitive compile/execute slice including single-file recursive branching (`fib.kolt`
   -> `fib(10)=55`), while/local/IntArray execution (`sum-squares.kolt` -> `sumSquares(10)=285`,
-  indexed array read/write), and one multi-file/two-package program with explicit source
+  indexed array read/write), one multi-file/two-package program with explicit source
   import and `println(Int)` selected from exact stdlib metadata (`fixtures/step07` -> observable
-  stdout `285`); there is still no separate-compilation Kolt library/cross-module scenario,
-  full control-flow/definite-assignment matrix, SDK cutover, backend replacement, full
+  stdout `285`), and one bounded separate-compilation scenario (`fixtures/step08`: producer
+  Kolt library assembly + consuming app without producer source, Kolt library call plus one
+  supported ordinary CLR call -> observable stdout `285`, `combined(10)=327`); broader
+  separate-compilation/Kolt-library matrices, full control-flow/definite-assignment matrix,
+  SDK cutover, backend replacement, full
   reference/runtime twin machinery, full regression proof or performance measurement (Roslyn
-  comparison). The legacy path is unchanged.
+  comparison) remain outside this slice. The legacy path is unchanged.

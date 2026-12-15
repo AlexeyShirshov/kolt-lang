@@ -50,7 +50,7 @@ class IntArrayResolution(
     val error: String?
 )
 
-private class DecodedCarrier(
+class DecodedCarrier(
     val found: Boolean,
     val format: String,
     val declarationId: String,
@@ -75,7 +75,7 @@ private class IntArrayCandidate(
     val error: String?
 )
 
-private fun joinMetadataName(namespaceText: String, nameText: String): String {
+fun joinMetadataName(namespaceText: String, nameText: String): String {
     if (namespaceText.length == 0) {
         return nameText
     }
@@ -196,7 +196,7 @@ private fun attributeTypeName(reader: MetadataReader, attribute: CustomAttribute
     return ""
 }
 
-private fun findDeclarationIdentityCarrier(
+fun findDeclarationIdentityCarrier(
     reader: MetadataReader,
     attributes: CustomAttributeHandleCollection
 ): DecodedCarrier {
@@ -586,7 +586,7 @@ class StdlibFunctionFamilyResolution(
     val bindingAssemblySeen: Boolean
 )
 
-private class DecodedStdlibStaticSignature(
+class DecodedStdlibStaticSignature(
     val supported: Boolean,
     val parameterBaseTypes: List<String>,
     val parameterLogicalTypes: List<LogicalType>,
@@ -595,7 +595,7 @@ private class DecodedStdlibStaticSignature(
     val clrReturnType: String
 )
 
-private fun decodeStdlibStaticFunctionSignature(
+fun decodeStdlibStaticFunctionSignature(
     reader: MetadataReader,
     method: MethodDefinition
 ): DecodedStdlibStaticSignature {
@@ -707,7 +707,7 @@ private fun decodeStdlibStaticFunctionSignature(
     )
 }
 
-private fun stdlibParameterNames(reader: MetadataReader, method: MethodDefinition, count: Int): List<String> {
+fun stdlibParameterNames(reader: MetadataReader, method: MethodDefinition, count: Int): List<String> {
     val names = mutableListOf<String>()
     var index = 0
     while (index < count) {
@@ -727,7 +727,7 @@ private fun stdlibParameterNames(reader: MetadataReader, method: MethodDefinitio
     return names
 }
 
-private fun stdlibParameterNullable(reader: MetadataReader, method: MethodDefinition, index: Int): Boolean {
+fun stdlibParameterNullable(reader: MetadataReader, method: MethodDefinition, index: Int): Boolean {
     for (parameterHandle in method.GetParameters()) {
         val parameter = reader.GetParameter(parameterHandle)
         if (parameter.SequenceNumber != index + 1) {

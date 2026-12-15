@@ -1,5 +1,5 @@
 /*
- * Kolt-authored bound semantic model for the bounded #61 slice (step 02–step 07).
+ * Kolt-authored bound semantic model for the bounded #61 slice (step 02–step 08).
  * The representation is independent of BIR/CIR and of the legacy JVM frontend.
  */
 
@@ -48,6 +48,13 @@ class BoundStdlibCall(
     val calleeName: String,
     val arguments: List<BoundExpression>,
     val resolved: StdlibFunctionDeclaration
+) : BoundExpression(span, resolved.returnType)
+
+class BoundMetadataCall(
+    span: SourceSpan,
+    val calleeName: String,
+    val arguments: List<BoundExpression>,
+    val resolved: MetadataFunctionDeclaration
 ) : BoundExpression(span, resolved.returnType)
 
 class BoundKotlinCall(
@@ -160,18 +167,27 @@ class BoundStdlibImport(
     val declarations: List<StdlibFunctionDeclaration>
 )
 
+class BoundMetadataImport(
+    val path: String,
+    val span: SourceSpan,
+    val simpleName: String,
+    val declarations: List<MetadataFunctionDeclaration>
+)
+
 class BoundFile(
     val sourcePath: String,
     val packageName: String?,
     val functions: List<BoundFunction>,
     val intArrayDeclarations: IntArrayDeclarations?,
     val sourceImports: List<BoundSourceImport> = emptyList(),
-    val stdlibImports: List<BoundStdlibImport> = emptyList()
+    val stdlibImports: List<BoundStdlibImport> = emptyList(),
+    val metadataImports: List<BoundMetadataImport> = emptyList()
 )
 
 class BoundCompilation(
     val files: List<BoundFile>,
-    val stdlibFunctions: List<StdlibFunctionDeclaration>
+    val stdlibFunctions: List<StdlibFunctionDeclaration>,
+    val metadataFunctions: List<MetadataFunctionDeclaration> = emptyList()
 )
 
 class BoundSignature(

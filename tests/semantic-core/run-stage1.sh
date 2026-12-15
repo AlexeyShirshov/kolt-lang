@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step-04/step-05/step-06/step-07 stage-1 gate for issue-61.
+# Step-04/step-05/step-06/step-07/step-08 stage-1 gate for issue-61.
 #
 # Stage 0 (Java/koltc/Gradle/KLIB projection allowed, recorded): build the Kolt-authored
 # semantic core + temporary BIR bridge with the inherited toolchain, build the ordinary CLR
@@ -78,6 +78,14 @@ dotnet build "$HERE/stage1-runner/Stage1Runner.csproj" -c Release -o "$RUNNER_OU
 	-p:BaseIntermediateOutputPath="$WORK/stage1-runner-obj/" -p:BaseOutputPath="$WORK/stage1-runner-bin/"
 RUNNER_DLL="$RUNNER_OUT/Stage1Runner.dll"
 [[ -s "$RUNNER_DLL" ]] || die "stage-1 runner was not built"
+
+echo "== semantic-core-stage1: stage-0 carrierless identity fixture (step 08 refusal control) =="
+CARRIERLESS_WORK="$CLR_WORK/carrierless"
+dotnet build "$HERE/carrierless-library/CarrierlessMath.csproj" -c Release -o "$CARRIERLESS_WORK" -v q --nologo \
+	-p:BaseIntermediateOutputPath="$CLR_WORK/obj/carrierless/" -p:BaseOutputPath="$CLR_WORK/bin/carrierless/"
+CARRIERLESS_DLL="$CARRIERLESS_WORK/CarrierlessMath.dll"
+[[ -s "$CARRIERLESS_DLL" ]] || die "carrierless fixture was not built"
+echo "carrierless: $CARRIERLESS_DLL ($(wc -c < "$CARRIERLESS_DLL") bytes)"
 
 # ---- stage 1: sanitized compiler path with tripwires (no Java/koltc/Gradle/KLIB projection) ----
 DOTNET_BIN="$(command -v dotnet)"
@@ -560,9 +568,208 @@ step07_refusal missing-import-call KSE0008 "sumSquares(10)" "no applicable publi
 step07_refusal stdlib-missing-binding KSE0021 "kotlin.io.println" "Kolt.Private.Stdlib was not found in target compile references" no-private \
 	"$STEP07_FIXTURES/negative/stdlib-import-missing-binding.kolt"
 
+echo "== semantic-core-stage1: separately compiled Kolt library + ordinary CLR call (step 08) =="
+STEP08_FIXTURES="$FIXTURES/step08"
+STEP08_RUNTIME_STDLIB="$STEP07_RUNTIME_STDLIB"
+[[ -s "$STEP08_RUNTIME_STDLIB" ]] || die "step08: runtime Kolt.Stdlib.dll is missing: $STEP08_RUNTIME_STDLIB"
+[[ -s "$CARRIERLESS_DLL" ]] || die "step08: carrierless fixture is missing"
+
+step08_build_producer() { # <name> <source> <assembly> <type> <expected> <argspec...>
+	local name="$1"
+	local source="$2"
+	local assembly_name="$3"
+	local type_name="$4"
+	local expected="$5"
+	shift 5
+	local dir="$STAGE1/producer-$name"
+	mkdir -p "$dir/cir" "$dir/app"
+	local marker="$WORK/producer-$name.marker"
+	rm -f "$marker"
+	STAGE1_MARKER="$marker"
+	local rc=0
+	run_stage1 "$dir/adapter.log" "$CORE_DLL" "$source" --compile-refs "$CLR_COMPILE_REFS" --emit-bir "$dir/producer.bir.json" || rc=$?
+	echo "case=producer-$name stage1-adapter rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$dir/adapter.log"; die "producer-$name: adapter failed"; }
+	python3 "$HERE/verify_step08.py" producer-decl "$dir/adapter.log" > "$dir/decl.txt"
+	rc=0
+	run_stage1 "$dir/bir2cir.log" "$BIR2CIR_DLL" "$dir/cir" --compile-refs "$CLR_COMPILE_REFS" "$dir/producer.bir.json" || rc=$?
+	echo "case=producer-$name stage1-bir2cir rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$dir/bir2cir.log"; die "producer-$name: bir2cir failed"; }
+	rc=0
+	run_stage1 "$dir/ilemit.log" "$ILEMIT_DLL" "$dir/app" "$assembly_name" \
+		--compile-refs "$CLR_COMPILE_REFS" --runtime-refs "$CLR_RUNTIME_DLL" \
+		--target-framework-moniker ".NETCoreApp,Version=v10.0" "$dir/cir/"*.cir.json || rc=$?
+	echo "case=producer-$name stage1-ilemit rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$dir/ilemit.log"; die "producer-$name: ilemit failed"; }
+	[[ -s "$dir/app/$assembly_name.dll" ]] || die "producer-$name: ilemit did not emit $assembly_name.dll"
+	cp "$STEP08_RUNTIME_STDLIB" "$dir/app/Kolt.Stdlib.dll"
+	[[ ! -e "$marker" ]] || die "producer-$name: target code executed during compilation"
+	rc=0
+	run_stage1 "$dir/run.log" "$RUNNER_DLL" run "$dir/app" "$assembly_name.dll" "$type_name" sumSquares "$expected" "$@" || rc=$?
+	echo "case=producer-$name run-direct rc=$rc"
+	sed 's/^/  | /' "$dir/run.log"
+	[[ "$rc" -eq 0 ]] || die "producer-$name: direct execution did not produce expected result"
+	grep -Fq "RESULT=$expected EXPECTED=$expected" "$dir/run.log" || die "producer-$name: missing expected result line"
+	echo "producer-$name: assembly=$assembly_name.dll decl=$(cat "$dir/decl.txt")"
+}
+
+mkdir -p "$WORK/conflict-src"
+cp "$STEP08_FIXTURES/library/math.kolt" "$WORK/conflict-src/math.kolt"
+step08_build_producer mathlib "$STEP08_FIXTURES/library/math.kolt" KoltMathLib math.MathKt 285 int:10
+step08_build_producer mathbool "$STEP08_FIXTURES/library-bool/mathbool.kolt" KoltMathBoolLib math.MathboolKt 1 bool:true
+step08_build_producer conflict "$WORK/conflict-src/math.kolt" KoltMathConflictLib math.MathKt 285 int:10
+STEP08_PROD_DLL="$STAGE1/producer-mathlib/app/KoltMathLib.dll"
+STEP08_PROD_DECL="$(cat "$STAGE1/producer-mathlib/decl.txt")"
+STEP08_BOOL_DLL="$STAGE1/producer-mathbool/app/KoltMathBoolLib.dll"
+STEP08_BOOL_DECL="$(cat "$STAGE1/producer-mathbool/decl.txt")"
+STEP08_CONFLICT_DLL="$STAGE1/producer-conflict/app/KoltMathConflictLib.dll"
+[[ -s "$STEP08_PROD_DLL" && -s "$STEP08_BOOL_DLL" && -s "$STEP08_CONFLICT_DLL" ]] || die "step08: producer assemblies missing"
+[[ -n "$STEP08_PROD_DECL" && -n "$STEP08_BOOL_DECL" ]] || die "step08: producer declaration identities missing"
+STEP08_REFS="$CLR_COMPILE_REFS;$STEP08_PROD_DLL"
+STEP08_BOTH_REFS="$CLR_COMPILE_REFS;$STEP08_PROD_DLL;$STEP08_BOOL_DLL"
+STEP08_RUNTIME_REFS="$CLR_RUNTIME_DLL;$STEP08_RUNTIME_STDLIB;$STEP08_PROD_DLL"
+
+echo "== semantic-core-stage1: step08 app without producer source (Kolt metadata + CLR Add) =="
+STEP08_MAIN_DIR="$STAGE1/step08-main"
+mkdir -p "$STEP08_MAIN_DIR/cir" "$STEP08_MAIN_DIR/app"
+STEP08_MAIN_MARKER="$WORK/step08-main.marker"
+rm -f "$STEP08_MAIN_MARKER"
+STAGE1_MARKER="$STEP08_MAIN_MARKER"
+rc=0
+run_stage1 "$STEP08_MAIN_DIR/adapter.log" "$CORE_DLL" "$STEP08_FIXTURES/app/main.kolt" \
+	--compile-refs "$STEP08_REFS" --emit-bir "$STEP08_MAIN_DIR/main.bir.json" || rc=$?
+echo "case=step08-main stage1-adapter rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP08_MAIN_DIR/adapter.log"; die "step08-main: adapter failed"; }
+sed 's/^/  | /' "$STEP08_MAIN_DIR/adapter.log"
+python3 "$HERE/verify_step08.py" app-model "$STEP08_FIXTURES/app/main.kolt" "$STEP08_MAIN_DIR/adapter.log" "$STEP08_PROD_DECL" "$STEP08_PROD_DLL"
+python3 "$HERE/verify_step08.py" bir "$STEP08_MAIN_DIR/main.bir.json" "$STEP08_PROD_DECL"
+rc=0
+run_stage1 "$STEP08_MAIN_DIR/bir2cir.log" "$BIR2CIR_DLL" "$STEP08_MAIN_DIR/cir" \
+	--compile-refs "$STEP08_REFS" "$STEP08_MAIN_DIR/main.bir.json" || rc=$?
+echo "case=step08-main stage1-bir2cir rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP08_MAIN_DIR/bir2cir.log"; die "step08-main: bir2cir failed"; }
+python3 "$HERE/verify_step08.py" cir "$STEP08_MAIN_DIR/cir" KoltMathLib math.MathKt
+rc=0
+run_stage1 "$STEP08_MAIN_DIR/ilemit.log" "$ILEMIT_DLL" "$STEP08_MAIN_DIR/app" SeparateApp \
+	--compile-refs "$STEP08_REFS" --runtime-refs "$STEP08_RUNTIME_REFS" \
+	--target-framework-moniker ".NETCoreApp,Version=v10.0" "$STEP08_MAIN_DIR/cir/"*.cir.json || rc=$?
+echo "case=step08-main stage1-ilemit rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP08_MAIN_DIR/ilemit.log"; die "step08-main: ilemit failed"; }
+[[ -s "$STEP08_MAIN_DIR/app/SeparateApp.dll" ]] || die "step08-main: ilemit did not emit SeparateApp.dll"
+cp "$STEP08_PROD_DLL" "$STEP08_MAIN_DIR/app/KoltMathLib.dll"
+cp "$CLR_RUNTIME_DLL" "$STEP08_MAIN_DIR/app/TargetLibrary.dll"
+cp "$STEP08_RUNTIME_STDLIB" "$STEP08_MAIN_DIR/app/Kolt.Stdlib.dll"
+printf '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}\n' \
+	> "$STEP08_MAIN_DIR/app/SeparateApp.runtimeconfig.json"
+[[ ! -e "$STEP08_MAIN_MARKER" ]] || die "step08-main: target code executed during compilation"
+rc=0
+run_stage1 "$STEP08_MAIN_DIR/inspect.log" "$RUNNER_DLL" inspect "$STEP08_MAIN_DIR/app/SeparateApp.dll" || rc=$?
+echo "case=step08-main stage1-inspect rc=$rc"
+[[ "$rc" -eq 0 ]] || die "step08-main: inspection failed"
+python3 "$HERE/verify_step08.py" il "$STEP08_MAIN_DIR/inspect.log" KoltMathLib math.MathKt
+[[ ! -e "$STEP08_MAIN_MARKER" ]] || die "step08-main: inspection unexpectedly executed target code"
+rc=0
+run_stage1 "$STEP08_MAIN_DIR/run-entry.log" "$STEP08_MAIN_DIR/app/SeparateApp.dll" || rc=$?
+echo "case=step08-main stage1-run-entrypoint rc=$rc"
+sed 's/^/  | /' "$STEP08_MAIN_DIR/run-entry.log"
+[[ "$rc" -eq 0 ]] || die "step08-main: entry-point execution did not produce observable output"
+[[ "$(cat "$STEP08_MAIN_DIR/run-entry.log")" == "285" ]] || die "step08-main: expected observable stdout line 285"
+rc=0
+run_stage1 "$STEP08_MAIN_DIR/run-combined.log" "$RUNNER_DLL" run "$STEP08_MAIN_DIR/app" SeparateApp.dll app.MainKt combined 327 int:10 || rc=$?
+echo "case=step08-main stage1-run-combined rc=$rc"
+sed 's/^/  | /' "$STEP08_MAIN_DIR/run-combined.log"
+[[ "$rc" -eq 0 ]] || die "step08-main: combined execution did not produce expected result"
+grep -Fq "RESULT=327 EXPECTED=327" "$STEP08_MAIN_DIR/run-combined.log" || die "step08-main: missing combined result line"
+grep -Fqx "Add" "$STEP08_MAIN_MARKER" || die "step08-main: ordinary CLR Add body was not observed"
+
+echo "== semantic-core-stage1: step08 same-name signature discrimination (Boolean producer) =="
+STEP08_BOOL_DIR="$STAGE1/step08-bool"
+mkdir -p "$STEP08_BOOL_DIR/cir" "$STEP08_BOOL_DIR/app"
+STEP08_BOOL_MARKER="$WORK/step08-bool.marker"
+rm -f "$STEP08_BOOL_MARKER"
+STAGE1_MARKER="$STEP08_BOOL_MARKER"
+rc=0
+run_stage1 "$STEP08_BOOL_DIR/adapter.log" "$CORE_DLL" "$STEP08_FIXTURES/app/bool-caller.kolt" \
+	--compile-refs "$STEP08_BOTH_REFS" --emit-bir "$STEP08_BOOL_DIR/bool.bir.json" || rc=$?
+echo "case=step08-bool stage1-adapter rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP08_BOOL_DIR/adapter.log"; die "step08-bool: adapter failed"; }
+python3 "$HERE/verify_step08.py" bool-model "$STEP08_FIXTURES/app/bool-caller.kolt" "$STEP08_BOOL_DIR/adapter.log" "$STEP08_BOOL_DECL"
+rc=0
+run_stage1 "$STEP08_BOOL_DIR/bir2cir.log" "$BIR2CIR_DLL" "$STEP08_BOOL_DIR/cir" \
+	--compile-refs "$STEP08_BOTH_REFS" "$STEP08_BOOL_DIR/bool.bir.json" || rc=$?
+echo "case=step08-bool stage1-bir2cir rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP08_BOOL_DIR/bir2cir.log"; die "step08-bool: bir2cir failed"; }
+python3 "$HERE/verify_step08.py" cir-bool "$STEP08_BOOL_DIR/cir"
+rc=0
+run_stage1 "$STEP08_BOOL_DIR/ilemit.log" "$ILEMIT_DLL" "$STEP08_BOOL_DIR/app" BoolApp \
+	--compile-refs "$STEP08_BOTH_REFS" --runtime-refs "$CLR_RUNTIME_DLL;$STEP08_BOOL_DLL" \
+	--target-framework-moniker ".NETCoreApp,Version=v10.0" "$STEP08_BOOL_DIR/cir/"*.cir.json || rc=$?
+echo "case=step08-bool stage1-ilemit rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP08_BOOL_DIR/ilemit.log"; die "step08-bool: ilemit failed"; }
+[[ -s "$STEP08_BOOL_DIR/app/BoolApp.dll" ]] || die "step08-bool: ilemit did not emit BoolApp.dll"
+cp "$STEP08_BOOL_DLL" "$STEP08_BOOL_DIR/app/KoltMathBoolLib.dll"
+cp "$CLR_RUNTIME_DLL" "$STEP08_BOOL_DIR/app/TargetLibrary.dll"
+[[ ! -e "$STEP08_BOOL_MARKER" ]] || die "step08-bool: target code executed during compilation"
+rc=0
+run_stage1 "$STEP08_BOOL_DIR/inspect.log" "$RUNNER_DLL" inspect "$STEP08_BOOL_DIR/app/BoolApp.dll" || rc=$?
+echo "case=step08-bool stage1-inspect rc=$rc"
+[[ "$rc" -eq 0 ]] || die "step08-bool: inspection failed"
+python3 "$HERE/verify_step08.py" il-bool "$STEP08_BOOL_DIR/inspect.log"
+for spec in "true:1" "false:2"; do
+	arg="${spec%%:*}"
+	expected="${spec##*:}"
+	rc=0
+	run_stage1 "$STEP08_BOOL_DIR/run-$arg.log" "$RUNNER_DLL" run "$STEP08_BOOL_DIR/app" BoolApp.dll app.BoolCallerKt pickByFlag "$expected" "bool:$arg" || rc=$?
+	echo "case=step08-bool run($arg) rc=$rc"
+	sed 's/^/  | /' "$STEP08_BOOL_DIR/run-$arg.log"
+	[[ "$rc" -eq 0 ]] || die "step08-bool: execution ($arg) did not produce expected result"
+	grep -Fq "RESULT=$expected EXPECTED=$expected" "$STEP08_BOOL_DIR/run-$arg.log" \
+		|| die "step08-bool: missing expected result for $arg"
+done
+
+step08_refusal() { # <case> <expected-id> <token> <message> <refs> <source>
+	local case_name="$1"
+	local expected_id="$2"
+	local expected_token="$3"
+	local expected_message="$4"
+	local refs="$5"
+	local source="$6"
+	local dir="$STAGE1/step08-refusal-$case_name"
+	mkdir -p "$dir"
+	local marker="$WORK/step08-refusal-$case_name.marker"
+	rm -f "$marker"
+	STAGE1_MARKER="$marker"
+	local rc=0
+	run_stage1 "$dir/adapter.log" "$CORE_DLL" "$source" --compile-refs "$refs" --emit-bir "$dir/refused.bir.json" || rc=$?
+	echo "case=step08-refusal-$case_name stage1-adapter rc=$rc"
+	sed 's/^/  | /' "$dir/adapter.log"
+	[[ "$rc" -eq 1 ]] || die "step08-refusal-$case_name: expected exit 1, got $rc"
+	python3 "$HERE/verify_step08.py" negative "$dir/adapter.log" "$expected_id" "$expected_token" "$expected_message" "$source"
+	[[ ! -e "$dir/refused.bir.json" ]] || die "step08-refusal-$case_name: adapter issued a BIR file on a semantic error"
+	if [[ "$(find "$dir" -type f ! -name adapter.log | wc -l)" -ne 0 ]]; then
+		die "step08-refusal-$case_name: unexpected output files were issued on a semantic error"
+	fi
+	[[ ! -e "$marker" ]] || die "step08-refusal-$case_name: target code executed on a semantic error"
+}
+
+# Runtime-twin control: the producer assembly exists on disk (the runtime twin) but is
+# deliberately absent from the selected compile references; it must not substitute.
+[[ -s "$STEP08_PROD_DLL" ]] || die "step08: producer runtime twin missing for twin-only control"
+if printf '%s' "$CLR_COMPILE_REFS" | tr ';' '\n' | grep -Fqx "$STEP08_PROD_DLL"; then
+	die "step08: producer assembly unexpectedly present in base compile references"
+fi
+step08_refusal missing-producer KSE0007 "math.sumSquares" "CLR type 'math' was not found in target compile references" \
+	"$CLR_COMPILE_REFS" "$STEP08_FIXTURES/app/main.kolt"
+step08_refusal no-applicable-metadata KSE0025 "sumSquares(flag)" "no applicable Kolt library function declaration" \
+	"$STEP08_REFS" "$STEP08_FIXTURES/app/bool-caller.kolt"
+step08_refusal carrierless-identity KSE0024 "math.sumSquares" "has no KotlinDeclarationIdentity carrier" \
+	"$CLR_COMPILE_REFS;$CARRIERLESS_DLL" "$STEP08_FIXTURES/app/main.kolt"
+step08_refusal conflicting-producers KSE0024 "math.sumSquares" "conflicting Kolt library function declarations" \
+	"$CLR_COMPILE_REFS;$STEP08_PROD_DLL;$STEP08_CONFLICT_DLL" "$STEP08_FIXTURES/app/main.kolt"
+
 if [[ -s "$TRIPWIRE_LOG" ]]; then
 	echo "semantic-core-stage1: stage-1 execution invoked a prohibited tool:" >&2
 	cat "$TRIPWIRE_LOG" >&2
 	exit 1
 fi
-echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 + two-file/two-package println(Int) 285 stage-1 compile -> CIL -> execution; wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 + step07 KSE0020/KSE0021/KSE0022/KSE0011/KSE0008 refusals no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"
+echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 + two-file/two-package println(Int) 285 stage-1 compile -> CIL -> execution; step08 separate Kolt library (stdout 285, combined=327 with CLR Add) + Boolean signature discrimination; wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 + step07 KSE0020/KSE0021/KSE0022/KSE0011/KSE0008 + step08 KSE0024/KSE0025 refusals no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"

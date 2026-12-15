@@ -1,4 +1,4 @@
-# Kolt-authored semantic core (#61, step-02/step-03/step-04/step-05/step-06/step-07 slice)
+# Kolt-authored semantic core (#61, step-02/step-03/step-04/step-05/step-06/step-07/step-08 slice)
 
 This component is the first production-shaped Kolt-authored consumer of the #59 typed AST.
 It is built by the inherited stage-0 toolchain (`scripts/kolt.sh`) into `Kolt.Semantic.dll`
@@ -18,7 +18,13 @@ directly from the exact SDK/MSBuild compile-reference metadata (including the ma
 multi-file/two-package compilation: `main.kolt` explicitly imports a typed function from
 `math.kolt` through a source declaration and prints its Int result with `println(Int)`
 resolved from the exact `Kolt.Private.Stdlib` metadata; executing the emitted CIL writes the
-observable stdout line `285`. The semantic model, binder and metadata importer remain
+observable stdout line `285`. Step 08 extends the same path to real separate compilation: a
+Kolt library is built first (`sumSquares` compiled to its own assembly), then a stage-1
+application importing `math.sumSquares` is compiled **without the producer source**, resolving
+the declaration from the producer assembly metadata carrier in the target compile references,
+and calling both that Kolt library function and an ordinary CLR static method (`Add`) through
+the explicit BIR bridge to executable CIL (observable stdout `285`; `combined(10) = 327`).
+The semantic model, binder and metadata importer remain
 independent of BIR/CIR; only the separate bridge file knows BIR JSON vocabulary.
 
 Provenance, upstream FIR revision, adaptations, dependency closure, licensing and adapted
@@ -35,10 +41,11 @@ upstream test coverage are recorded in [`PROVENANCE.md`](PROVENANCE.md).
 | `src/Kolt/Semantic/FirImportScope.kt` | Adapted FIR explicit-simple-import/statics-scope lookup shape for imported CLR callable families |
 | `src/Kolt/Semantic/ClrMetadata.kt` | Direct `System.Reflection.Metadata` target compile-reference reader, decoded primitive signature check, CLR member identity and exact portable CLR declaration key |
 | `src/Kolt/Semantic/StdlibMetadata.kt` | Direct `System.Reflection.Metadata` resolution of the bounded `kotlin.IntArray` declaration facts and selected top-level stdlib function families (e.g. `kotlin.io.println`) from `Kolt.Private.Stdlib` in the exact target compile references: carrier validation (`KotlinDeclarationIdentityAttribute`, `bir-msgpack/1`), decoded instance/static signatures, logical package/function/signature and CLR identity |
+| `src/Kolt/Semantic/KoltLibraryMetadata.kt` | Step-08 direct `System.Reflection.Metadata` resolution of exported top-level functions from separately compiled Kolt library assemblies in the exact target compile-reference set: shared carrier/signature decoders from `StdlibMetadata.kt`, producer-side logical declaration identity verbatim, decoded signature discrimination, conflicting/missing identity facts as explicit errors |
 | `src/Kolt/Semantic/ReturnTypeChecker.kt` | Adapted FIR return expression/return completeness checks and structured reachable-path flow facts for the bounded primitive slice (a `while` may complete normally) |
 | `src/Kolt/Semantic/AstBinder.kt` | Consumes the real #59 typed AST through the CLR API for one or more `.kolt` files; binds packages/imports, functions, scopes, returns, if/while statements, initialized locals/assignments, Unit expression statements, IntArray construction/size/index operations, binary operations, references, same-file and explicitly imported cross-file Kotlin calls, selected stdlib function calls and target CLR calls |
 | `src/Kolt/Semantic/Main.kt` | CLI adapter for one or more source files printing the bound model/flow facts or diagnostics; optional explicit `--emit-bir` (single file) or `--emit-bir-dir` (one BIR per source) selection |
-| `src/Kolt/Bridge/BirAdapter.kt` | Temporary explicit bound-model → BIR JSON bridge (functions with declaration identity and `main` entry point, params, returns, if/while statements, initialized variables, local/element assignments, expression statements, local references/binary ops, IntArray construction with exact constructor declaration identity, array length/get/set, same-file/cross-file source calls with exact `declarationId`, selected stdlib calls with exact carrier `declarationId`, CLR calls with exact `nativeMethodKey`); no semantic resolution, flow analysis or physical lowering |
+| `src/Kolt/Bridge/BirAdapter.kt` | Temporary explicit bound-model → BIR JSON bridge (functions with declaration identity and `main` entry point, params, returns, if/while statements, initialized variables, local/element assignments, expression statements, local references/binary ops, IntArray construction with exact constructor declaration identity, array length/get/set, same-file/cross-file source calls with exact `declarationId`, selected stdlib and separately compiled Kolt library calls with exact carrier `declarationId`, CLR calls with exact `nativeMethodKey`); no semantic resolution, flow analysis or physical lowering |
 | `build.sh` | Stage-0 build of the Kolt core into `build/semantic-core/` |
 
 ## Supported input slice
@@ -72,7 +79,10 @@ explicit imports, containing top-level functions with:
   file order does not affect binding: files are processed in sorted path order and imports
   select by exact package-qualified declaration name;
 - explicit imports of source declarations (`import package.function`), selected top-level
-  stdlib functions (`import kotlin.io.println`) and explicit member imports
+  stdlib functions (`import kotlin.io.println`), exported top-level functions of a separately
+  compiled Kolt library assembly present in the target compile-reference set
+  (`import math.sumSquares`, resolved from the producer assembly metadata carrier; the
+  producer source is not an input of the consuming compilation), and explicit member imports
   `import Namespace.Type.Member` naming a public static non-generic method family of one
   ordinary CLR owner type in the target compile-reference set; the bounded Kotlin default
   import package `kotlin.io` resolves unqualified top-level calls such as `println(Int)` from
@@ -132,6 +142,25 @@ Missing, malformed, unsupported or conflicting binding metadata raises `KSE0021`
 `KSE0023` with a source span and writes no BIR/assembly. No transitional manifest was needed
 for step 07: the matching binding assembly provides the required carrier directly.
 
+For separately compiled Kolt libraries (step 08), `KoltLibraryMetadata.kt` resolves an
+exported top-level function (`import math.sumSquares`) directly from a producer assembly in
+the exact target compile-reference set: public static non-generic methods whose namespace is
+the logical package and which carry a valid `KotlinDeclarationIdentityAttribute` carrier
+(`bir-msgpack/1`, decoded by the shared step-06/07 decoder) are candidates. The logical
+declaration identity is the producer-side carrier identity verbatim — independent of any
+process-local metadata handle in the consuming compilation and distinct from the physical CLR
+identity (assembly/owner/decoded signature, e.g. `KoltMathLib`, `math.MathKt`,
+`sumSquares(System.Int32): System.Int32`). Candidates of one logical name are distinguished
+by their decoded signature in the core; the bridge copies only the selected carrier identity
+into BIR (`callStatic ... declarationId=...`) and the backend preserves that selection to
+emission. A namespace/name-matched member without a valid carrier, conflicting declarations
+for one logical signature, or a malformed carrier raises `KSE0024`; a call with no applicable
+candidate raises `KSE0025` and an ambiguous applicable set `KSE0026` — each with a source span
+and no BIR/assembly. A member present only in a runtime twin never substitutes for a missing
+compile reference. Ordinary CLR members keep the step-03 path and never gain a fabricated
+Kolt identity. No transitional manifest was needed for step 08: the producer assembly carries
+the required identity directly.
+
 For the temporary BIR bridge, a bound CLR call also carries the exact portable CLR
 declaration key computed from that same selected `MethodDefinition` (owner assembly full
 name, owner metadata name, raw method name and raw signature shape). `--emit-bir` writes BIR
@@ -142,7 +171,10 @@ carries the already-bound `declarationId` of its source declaration and its decl
 owner (`fileClass`); `bir2cir` binds it to the local MethodDef across all BIR inputs (the
 emitted CIL call is a direct MethodDef call token, not a MemberRef). A selected stdlib call
 carries the exact carrier `declarationId` from the metadata facts; the backend preserves that
-selection to the runtime stdlib member reference. `--emit-bir-dir` writes one BIR file per
+selection to the runtime stdlib member reference. A call to a separately compiled Kolt
+library function likewise carries only the exact producer carrier `declarationId` (owner
+`null`, logical signature); the backend preserves that selection to the producer assembly
+member reference. `--emit-bir-dir` writes one BIR file per
 source file in the compilation. No BIR or assembly is written on refusal.
 
 The bound model exposes:
@@ -163,8 +195,10 @@ The bound model exposes:
   (write) entries carrying original spans, logical types and the resolved stdlib declaration
   identities (`ctorDecl`, `getterDecl`, `getDecl`, `setDecl`);
 - `SOURCE_IMPORT` entries for explicit source imports (path, import span, simple name,
-  target declaration identity, logical name and target source path/package) and
-  `STDLIB_IMPORT` entries for explicit stdlib imports (path, span, candidate count);
+  target declaration identity, logical name and target source path/package),
+  `STDLIB_IMPORT` entries for explicit stdlib imports (path, span, candidate count) and
+  `METADATA_IMPORT` entries for separately compiled Kolt library imports (path, span, simple
+  name, candidate count);
 - `STDLIB_FUNCTION` entries for selected stdlib function declarations (logical name/signature,
   package, facade owner, metadata method name, carrier declaration id, binding assembly/version,
   exact compile-ref source path, decoded CLR signature, return type);
@@ -175,6 +209,10 @@ The bound model exposes:
   `clrAssemblyVersion`, `clrOwner`, `clrSignature`), never a fabricated Kolt declaration
   identity; `STDLIB_CALL` entries carry the selected logical declaration, carrier declaration
   id, binding assembly/version/source path, CLR owner/method/signature and argument types;
+  `METADATA_FUNCTION`/`METADATA_CALL` entries for separately compiled Kolt library declarations
+  carry the producer carrier declaration id, logical name/signature, producer
+  assembly/version/exact compile-ref source path, CLR owner/method/decoded signature and
+  argument types, with `METADATA_ARG` argument spans and resolved types;
 - `EXPR_STMT` entries for Unit-typed expression statements with statement span and bound
   expression details; `STDLIB_ARG`/`ARG` entries with argument spans, resolved types and (for
   names) the exact parameter declaration identity;
@@ -220,6 +258,9 @@ statement is refused. There is no legacy-frontend or Java fallback in the semant
 | `KSE0021` | Selected standard-library function declaration facts could not be resolved from `Kolt.Private.Stdlib` in target compile references (missing binding/import declaration/malformed or conflicting metadata) |
 | `KSE0022` | No applicable selected standard-library function declaration for a call (wrong arity or incompatible argument types) |
 | `KSE0023` | Ambiguous applicable selected standard-library function declaration for a call |
+| `KSE0024` | Separately compiled Kolt library import failed: missing/malformed/conflicting `KotlinDeclarationIdentity` fact in target compile references (no guessing) |
+| `KSE0025` | No applicable separately compiled Kolt library function declaration for a call (wrong arity or incompatible decoded signature) |
+| `KSE0026` | Ambiguous applicable separately compiled Kolt library function declaration for a call |
 | `KSE0000` | Input file not found (CLI usage) |
 | `KFE*` | #59 parser/admission diagnostics passed through on refusal |
 
@@ -298,6 +339,51 @@ dotnet build/ilemit-bin/ilemit.dll <out-dir> MultiFileProgram \
 dotnet <out-dir>/MultiFileProgram.dll   # writes: 285
 ```
 
+The step-08 case is real separate compilation of the same `sumSquares` example. First build
+the Kolt library dependency to its own assembly (this is a consumer-side stage-1 compilation
+of the library source, not part of the stage-0 toolchain build above; `<compile-refs>` is the
+exact SDK/MSBuild-selected set including `Kolt.Private.Stdlib.dll`, and
+`<runtime-refs-with-Kolt.Stdlib.dll>` includes the runtime stdlib twin):
+
+```sh
+# 1a. Bind the producer library source alone and emit its BIR:
+dotnet build/semantic-core/Kolt.Semantic.dll \
+  tests/semantic-core/fixtures/step08/library/math.kolt \
+  --compile-refs "<compile-refs>" --emit-bir <lib.bir.json>
+
+# 1b. Lower + emit the producer dependency assembly:
+dotnet build/bir2cir-bin/bir2cir.dll <lib-cir-dir> --compile-refs "<compile-refs>" <lib.bir.json>
+dotnet build/ilemit-bin/ilemit.dll <lib-out-dir> KoltMathLib \
+  --compile-refs "<compile-refs>" --runtime-refs "<runtime-refs-with-Kolt.Stdlib.dll>" \
+  --target-framework-moniker ".NETCoreApp,Version=v10.0" <lib-cir-dir>/*.cir.json
+# (copy Kolt.Stdlib.dll beside KoltMathLib.dll in <lib-out-dir> for execution checks)
+```
+
+Then compile the consuming application **without the producer source**: the only source input
+is the application file, and the producer assembly joins the compile-reference set
+(`<compile-refs-with-lib>` = `<compile-refs>;<lib-out-dir>/KoltMathLib.dll`):
+
+```sh
+# 2a. Bind only the app source (import math.sumSquares resolves from producer metadata)
+#     and call both the Kolt library function and ordinary CLR Add(20, 22):
+dotnet build/semantic-core/Kolt.Semantic.dll \
+  tests/semantic-core/fixtures/step08/app/main.kolt \
+  --compile-refs "<compile-refs-with-lib>" --emit-bir <app.bir.json>
+
+# 2b. Lower + emit the application (runtime refs include the producer dependency,
+#     the ordinary CLR runtime twin and Kolt.Stdlib.dll):
+dotnet build/bir2cir-bin/bir2cir.dll <app-cir-dir> \
+  --compile-refs "<compile-refs-with-lib>" <app.bir.json>
+dotnet build/ilemit-bin/ilemit.dll <app-out-dir> SeparateApp \
+  --compile-refs "<compile-refs-with-lib>" \
+  --runtime-refs "<runtime-refs-with-lib-and-target-and-Kolt.Stdlib.dll>" \
+  --target-framework-moniker ".NETCoreApp,Version=v10.0" <app-cir-dir>/*.cir.json
+
+# 2c. Run the compiled entry point (copy KoltMathLib.dll, the ordinary CLR runtime
+#     twin and Kolt.Stdlib.dll beside SeparateApp.dll, plus a runtimeconfig.json):
+dotnet <app-out-dir>/SeparateApp.dll   # writes: 285
+```
+
 The same single-file commands run for the other stage-1 cases (`add.kolt`, `choose-bool.kolt`,
 `fib.kolt`, `triangular.kolt`, `array-loop.kolt`); `fib.kolt` uses no CLR target import, so any
 compile-reference list works, while `add.kolt`/`choose-bool.kolt`/`sum-squares.kolt`/
@@ -331,8 +417,11 @@ bash tests/semantic-core/run.sh
 # fib(1)=1, fib(10)=55; triangular.kolt -> triangular(5)=15; sum-squares.kolt ->
 # sumSquares(0)=0, sumSquares(3)=5, sumSquares(10)=285; array-loop.kolt ->
 # windowSum(5)=19; step07 multi-file/two-package main+math -> observable stdout 285
-# in forward/reversed input order with identical model/BIR), wrong-arity/incomplete-return/
-# IntArray type and stdlib-metadata/step07 import/call refusals (span diagnostics, no BIR/assembly):
+# in forward/reversed input order with identical model/BIR; step08 separate compilation:
+# producer KoltMathLib built first, app compiled without producer source -> observable
+# stdout 285, combined(10)=327 with ordinary CLR Add, Boolean-signature discrimination),
+# wrong-arity/incomplete-return/IntArray type and stdlib-metadata/step07/step08
+# import/call refusals (span diagnostics, no BIR/assembly):
 bash tests/semantic-core/run-stage1.sh
 ```
 
@@ -349,8 +438,14 @@ selected `kotlin.io` top-level functions) bound from exact `Kolt.Private.Stdlib`
 the logical declaration/CLR/carrier identity preserved to emission, reachable-path return
 completeness (a `while` may complete normally), and the existing static CLR call path, all
 through the temporary explicit BIR bridge and existing backend; a Unit `main` is the emitted
-entry point. Full operator/scope/definite-assignment matrices, `if` expressions, unary or
-logical operators, separate-compilation Kolt libraries and cross-project scenarios, arbitrary
+entry point. Step 08 adds the bounded separate-compilation slice: one exported primitive
+top-level function of a separately compiled Kolt library (`math.sumSquares(Int): Int`)
+resolved from producer metadata carriers in the exact compile-reference set — without the
+producer source in the consuming compilation — called alongside one already-supported
+ordinary CLR static method, with producer logical identity preserved verbatim to emission and
+missing/conflicting identity facts refused by span diagnostics. Full operator/scope/definite-assignment matrices, `if` expressions, unary or
+logical operators, broader separate-compilation/Kolt library matrices (program-level
+workloads, metaclasses, reference/runtime twin matrices, all overloads) and general cross-project scenarios, arbitrary
 default-import packages beyond bounded `kotlin.io`, general overload resolution,
 classes/generics/nullability, SDK cutover, backend replacement, Roslyn performance measurement
 or full-repository regression proof remain outside this slice. Flow facts cover the structured

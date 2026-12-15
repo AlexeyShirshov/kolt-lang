@@ -1,9 +1,9 @@
 /*
- * Kolt-authored semantic binder for the bounded #61 step-02/step-03/step-05/step-06/step-07 slices.
+ * Kolt-authored semantic binder for the bounded #61 step-02/step-03/step-05/step-06/step-07/step-08 slices.
  * Input: the real #59 typed AST obtained through the typed CLR API
  * (KoltFrontend.CheckExecutable -> ExecutableCheckResult.SourceFile) for one or more source files.
  * Output: a bound model with logical signatures, exact source declaration links, package/import
- * bindings (source, selected stdlib and target CLR), original AST spans, target CLR call
+ * bindings (source, selected stdlib, separately compiled Kolt library metadata and target CLR), original AST spans, target CLR call
  * identities, conditional/while statements, initialized local declarations, assignments and
  * Unit expression statements, IntArray construction/size/index operations resolved from target
  * compile references, binary operations, same-file/imported Kotlin calls, selected stdlib
@@ -59,6 +59,7 @@ class ParsedFileState(
     var importScope: FirImportScope = FirImportScope(emptyList())
     val sourceImports: MutableList<BoundSourceImport> = mutableListOf<BoundSourceImport>()
     val stdlibImports: MutableList<BoundStdlibImport> = mutableListOf<BoundStdlibImport>()
+    val metadataImports: MutableList<BoundMetadataImport> = mutableListOf<BoundMetadataImport>()
     val clrSlots: MutableList<ClrImportSlot> = mutableListOf<ClrImportSlot>()
     val clrBindings: MutableList<ClrImportBinding> = mutableListOf<ClrImportBinding>()
 }
@@ -78,6 +79,8 @@ class AstBinder(
     private val modulePackages: MutableList<String> = mutableListOf<String>()
     private val usedStdlibFunctions: MutableList<StdlibFunctionDeclaration> = mutableListOf<StdlibFunctionDeclaration>()
     private val stdlibResolutionCache: MutableMap<String, StdlibFunctionFamilyResolution> = mutableMapOf<String, StdlibFunctionFamilyResolution>()
+    private val usedMetadataFunctions: MutableList<MetadataFunctionDeclaration> = mutableListOf<MetadataFunctionDeclaration>()
+    private val metadataResolutionCache: MutableMap<String, MetadataFunctionFamilyResolution> = mutableMapOf<String, MetadataFunctionFamilyResolution>()
 
     private fun report(id: String, span: SourceSpan, message: String) {
         diagnostics.add(SemanticDiagnostic(id, message, span, currentSourcePath))
@@ -207,6 +210,31 @@ class AstBinder(
         return resolution
     }
 
+    private fun resolveMetadataFamily(packageName: String, functionName: String): MetadataFunctionFamilyResolution {
+        val key = packageName + "|" + functionName
+        val cached = metadataResolutionCache[key]
+        if (cached != null) {
+            return cached
+        }
+        val resolution = resolveMetadataFunctionFamily(compileReferencePaths, packageName, functionName)
+        metadataResolutionCache[key] = resolution
+        return resolution
+    }
+
+    private fun addUsedMetadataDeclaration(declaration: MetadataFunctionDeclaration) {
+        var i = 0
+        while (i < usedMetadataFunctions.size) {
+            val existing = usedMetadataFunctions[i]
+            if (existing.declarationId == declaration.declarationId &&
+                existing.clrSignature == declaration.clrSignature &&
+                existing.assemblyName == declaration.assemblyName) {
+                return
+            }
+            i = i + 1
+        }
+        usedMetadataFunctions.add(declaration)
+    }
+
     private fun addUsedStdlibDeclaration(declaration: StdlibFunctionDeclaration) {
         var i = 0
         while (i < usedStdlibFunctions.size) {
@@ -326,6 +354,80 @@ class AstBinder(
             i = i + 1
         }
         state.stdlibImports.add(binding)
+    }
+
+    private fun addMetadataImportByName(
+        state: ParsedFileState,
+        simpleName: String,
+        binding: BoundMetadataImport
+    ) {
+        var i = 0
+        while (i < state.metadataImports.size) {
+            val existing = state.metadataImports[i]
+            if (existing.simpleName == simpleName && existing !== binding) {
+                var same = existing.declarations.size == binding.declarations.size
+                if (same) {
+                    var d = 0
+                    while (d < existing.declarations.size) {
+                        if (existing.declarations[d].declarationId != binding.declarations[d].declarationId ||
+                            existing.declarations[d].clrSignature != binding.declarations[d].clrSignature ||
+                            existing.declarations[d].assemblyName != binding.declarations[d].assemblyName) {
+                            same = false
+                        }
+                        d = d + 1
+                    }
+                }
+                if (!same) {
+                    report(
+                        "KSE0020",
+                        binding.span,
+                        "ambiguous Kolt library import for simple name '" + simpleName + "': '" +
+                            sanitizeMetadataName(binding.path) + "' conflicts with '" +
+                            sanitizeMetadataName(existing.path) + "'"
+                    )
+                }
+            }
+            i = i + 1
+        }
+        i = 0
+        while (i < state.sourceImports.size) {
+            if (state.sourceImports[i].simpleName == simpleName) {
+                report(
+                    "KSE0020",
+                    binding.span,
+                    "ambiguous import for simple name '" + simpleName + "': Kolt library import '" +
+                        sanitizeMetadataName(binding.path) + "' conflicts with source import '" +
+                        sanitizeMetadataName(state.sourceImports[i].path) + "'"
+                )
+            }
+            i = i + 1
+        }
+        i = 0
+        while (i < state.stdlibImports.size) {
+            if (state.stdlibImports[i].simpleName == simpleName) {
+                report(
+                    "KSE0020",
+                    binding.span,
+                    "ambiguous import for simple name '" + simpleName + "': Kolt library import '" +
+                        sanitizeMetadataName(binding.path) + "' conflicts with standard-library import '" +
+                        sanitizeMetadataName(state.stdlibImports[i].path) + "'"
+                )
+            }
+            i = i + 1
+        }
+        i = 0
+        while (i < state.clrBindings.size) {
+            if (state.clrBindings[i].simpleName == simpleName) {
+                report(
+                    "KSE0020",
+                    binding.span,
+                    "ambiguous import for simple name '" + simpleName + "': Kolt library import '" +
+                        sanitizeMetadataName(binding.path) + "' conflicts with CLR import"
+                )
+            }
+            i = i + 1
+        }
+        state.metadataImports.add(binding)
     }
 
     fun bind(): BindResult {
@@ -472,9 +574,34 @@ class AstBinder(
                         }
                     }
                 } else {
-                    val resolutionIndex = allClrPaths.size
-                    allClrPaths.add(path)
-                    state.clrSlots.add(ClrImportSlot(path, importSpan, resolutionIndex))
+                    // Separately compiled Kolt library (step 08): resolve the logical
+                    // import from producer metadata carriers in the exact target compile
+                    // references. A carrier-bearing namespace/name match binds here; a
+                    // malformed/missing/conflicting identity fact is a KSE0024 refusal.
+                    // No match at all falls through to the existing CLR import path
+                    // unchanged (ordinary CLR members never gain a Kolt identity).
+                    var metadataHandled = false
+                    if (splitPackage != null) {
+                        val metadataResolution = resolveMetadataFamily(splitPackage, simpleName)
+                        if (metadataResolution.error != null) {
+                            report(
+                                "KSE0024",
+                                importSpan,
+                                "Kolt library import '" + sanitizeMetadataName(path) + "' failed: " +
+                                    metadataResolution.error
+                            )
+                            metadataHandled = true
+                        } else if (metadataResolution.candidates.size > 0) {
+                            val binding = BoundMetadataImport(path, importSpan, simpleName, metadataResolution.candidates)
+                            addMetadataImportByName(state, simpleName, binding)
+                            metadataHandled = true
+                        }
+                    }
+                    if (!metadataHandled) {
+                        val resolutionIndex = allClrPaths.size
+                        allClrPaths.add(path)
+                        state.clrSlots.add(ClrImportSlot(path, importSpan, resolutionIndex))
+                    }
                 }
                 importIndex = importIndex + 1
             }
@@ -535,6 +662,18 @@ class AstBinder(
                                 }
                                 sourceIndex = sourceIndex + 1
                             }
+                            sourceIndex = 0
+                            while (sourceIndex < state.metadataImports.size) {
+                                if (state.metadataImports[sourceIndex].simpleName == memberName) {
+                                    report(
+                                        "KSE0020",
+                                        state.metadataImports[sourceIndex].span,
+                                        "ambiguous import for simple name '" + memberName +
+                                            "': Kolt library import conflicts with CLR import"
+                                    )
+                                }
+                                sourceIndex = sourceIndex + 1
+                            }
                         } else {
                             report(
                                 "KSE0007",
@@ -583,7 +722,8 @@ class AstBinder(
                     boundFunctions,
                     resolvedIntArrayDeclarations,
                     state.sourceImports,
-                    state.stdlibImports
+                    state.stdlibImports,
+                    state.metadataImports
                 )
             )
             fileIndex = fileIndex + 1
@@ -592,7 +732,7 @@ class AstBinder(
         if (diagnostics.size > 0) {
             return BindResult(null, diagnostics)
         }
-        return BindResult(BoundCompilation(boundFiles, usedStdlibFunctions), diagnostics)
+        return BindResult(BoundCompilation(boundFiles, usedStdlibFunctions, usedMetadataFunctions), diagnostics)
     }
 
     private fun bindSignature(
@@ -1520,6 +1660,95 @@ class AstBinder(
         return found
     }
 
+    private fun selectMetadataCall(
+        callSpan: SourceSpan,
+        calleeName: String,
+        boundArguments: List<BoundExpression>,
+        candidates: List<MetadataFunctionDeclaration>
+    ): BoundExpression? {
+        val applicable = mutableListOf<MetadataFunctionDeclaration>()
+        var candidateIndex = 0
+        while (candidateIndex < candidates.size) {
+            val candidate = candidates[candidateIndex]
+            var matches = candidate.parameterTypes.size == boundArguments.size
+            if (matches) {
+                var argIndex = 0
+                while (argIndex < boundArguments.size) {
+                    if (!isAssignableArgument(
+                            boundArguments[argIndex].type,
+                            candidate.parameterTypes[argIndex]
+                        )
+                    ) {
+                        matches = false
+                    }
+                    argIndex = argIndex + 1
+                }
+            }
+            if (matches) {
+                applicable.add(candidate)
+            }
+            candidateIndex = candidateIndex + 1
+        }
+        if (applicable.size == 0) {
+            report(
+                "KSE0025",
+                callSpan,
+                "no applicable Kolt library function declaration for call '" + calleeName +
+                    "' with argument types (" + argumentTypesText(boundArguments) +
+                    ") in target compile references"
+            )
+            return null
+        }
+        if (applicable.size > 1) {
+            report(
+                "KSE0026",
+                callSpan,
+                "ambiguous Kolt library function declaration for call '" + calleeName +
+                    "': " + applicable.size.toString() + " applicable declarations"
+            )
+            return null
+        }
+        val selected = applicable[0]
+        addUsedMetadataDeclaration(selected)
+        return BoundMetadataCall(callSpan, calleeName, boundArguments, selected)
+    }
+
+    private fun findMetadataImport(simpleName: String): BoundMetadataImport? {
+        val state = currentFileState
+        if (state == null) {
+            return null
+        }
+        var found: BoundMetadataImport? = null
+        var i = 0
+        while (i < state.metadataImports.size) {
+            val binding = state.metadataImports[i]
+            if (binding.simpleName == simpleName) {
+                if (found == null) {
+                    found = binding
+                } else {
+                    val first = found
+                    var same = first.declarations.size == binding.declarations.size
+                    if (same) {
+                        var d = 0
+                        while (d < first.declarations.size) {
+                            if (first.declarations[d].declarationId != binding.declarations[d].declarationId ||
+                                first.declarations[d].clrSignature != binding.declarations[d].clrSignature ||
+                                first.declarations[d].assemblyName != binding.declarations[d].assemblyName) {
+                                same = false
+                            }
+                            d = d + 1
+                        }
+                    }
+                    if (!same) {
+                        return null
+                    }
+                }
+            }
+            i = i + 1
+        }
+        return found
+    }
+
     private fun bindCall(
         call: CallExpr,
         towerDataContext: FirTowerDataContext,
@@ -1559,6 +1788,11 @@ class AstBinder(
         val stdlibImport = findStdlibImport(call.CalleeName)
         if (stdlibImport != null) {
             return selectStdlibCall(callSpan, call.CalleeName, boundArguments, stdlibImport.declarations)
+        }
+
+        val metadataImport = findMetadataImport(call.CalleeName)
+        if (metadataImport != null) {
+            return selectMetadataCall(callSpan, call.CalleeName, boundArguments, metadataImport.declarations)
         }
 
         val lookup = importScope.processFunctionsByName(call.CalleeName)
