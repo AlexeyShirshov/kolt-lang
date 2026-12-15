@@ -1,5 +1,5 @@
 /*
- * Kolt-authored bound semantic model for the bounded #61 slice (step 02–step 06).
+ * Kolt-authored bound semantic model for the bounded #61 slice (step 02–step 07).
  * The representation is independent of BIR/CIR and of the legacy JVM frontend.
  */
 
@@ -41,6 +41,13 @@ class BoundCall(
     val calleeName: String,
     val arguments: List<BoundExpression>,
     val resolved: ClrMethodSymbol
+) : BoundExpression(span, resolved.returnType)
+
+class BoundStdlibCall(
+    span: SourceSpan,
+    val calleeName: String,
+    val arguments: List<BoundExpression>,
+    val resolved: StdlibFunctionDeclaration
 ) : BoundExpression(span, resolved.returnType)
 
 class BoundKotlinCall(
@@ -122,6 +129,11 @@ class BoundArraySet(
     val setDeclaration: StdlibMemberDeclaration
 ) : BoundStatement(span)
 
+class BoundExpressionStatement(
+    span: SourceSpan,
+    val expression: BoundExpression
+) : BoundStatement(span)
+
 class BoundParameter(
     val symbol: FirVariableSymbol,
     val index: Int
@@ -134,11 +146,32 @@ class BoundFunction(
     val canCompleteNormally: Boolean
 )
 
+class BoundSourceImport(
+    val path: String,
+    val span: SourceSpan,
+    val simpleName: String,
+    val target: FirNamedFunctionSymbol
+)
+
+class BoundStdlibImport(
+    val path: String,
+    val span: SourceSpan,
+    val simpleName: String,
+    val declarations: List<StdlibFunctionDeclaration>
+)
+
 class BoundFile(
     val sourcePath: String,
     val packageName: String?,
     val functions: List<BoundFunction>,
-    val intArrayDeclarations: IntArrayDeclarations?
+    val intArrayDeclarations: IntArrayDeclarations?,
+    val sourceImports: List<BoundSourceImport> = emptyList(),
+    val stdlibImports: List<BoundStdlibImport> = emptyList()
+)
+
+class BoundCompilation(
+    val files: List<BoundFile>,
+    val stdlibFunctions: List<StdlibFunctionDeclaration>
 )
 
 class BoundSignature(
@@ -147,9 +180,12 @@ class BoundSignature(
 )
 
 class BindResult(
-    val model: BoundFile?,
+    val compilation: BoundCompilation?,
     val diagnostics: List<SemanticDiagnostic>
-)
+) {
+    val model: BoundFile?
+        get() = if (compilation != null && compilation.files.size == 1) compilation.files[0] else null
+}
 
 class SourceLineIndex(val source: String) {
     fun lineColumn(offset: Int): String {

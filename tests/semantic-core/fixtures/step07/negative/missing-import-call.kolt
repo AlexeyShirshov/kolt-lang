@@ -1,0 +1,5 @@
+package app
+
+fun compute(): Int {
+    return sumSquares(10)
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step-04/step-05/step-06 stage-1 gate for issue-61.
+# Step-04/step-05/step-06/step-07 stage-1 gate for issue-61.
 #
 # Stage 0 (Java/koltc/Gradle/KLIB projection allowed, recorded): build the Kolt-authored
 # semantic core + temporary BIR bridge with the inherited toolchain, build the ordinary CLR
@@ -456,9 +456,113 @@ STAGE1_MARKER="$WORK/refusal-stdlib-absent.marker"
 rm -f "$STAGE1_MARKER"
 array_refusal stdlib-absent "$SUM_SQUARES_SOURCE" KSE0019 "IntArray(n)" "not found in Kolt.Private.Stdlib within target compile references" "$NO_PRIVATE_REFS"
 
+echo "== semantic-core-stage1: two-file/two-package program with println(Int) (step 07) =="
+STEP07_FIXTURES="$FIXTURES/step07"
+STEP07_RUNTIME_STDLIB="$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll"
+[[ -s "$STEP07_RUNTIME_STDLIB" ]] || die "step07: runtime Kolt.Stdlib.dll is missing: $STEP07_RUNTIME_STDLIB"
+
+step07_compile_and_run() { # <case_name> <source...>
+	local case_name="$1"
+	shift
+	local case_dir="$STAGE1/$case_name"
+	mkdir -p "$case_dir/bir" "$case_dir/cir" "$case_dir/app"
+	local marker="$WORK/$case_name.marker"
+	rm -f "$marker"
+	STAGE1_MARKER="$marker"
+	local rc=0
+	run_stage1 "$case_dir/adapter.log" "$CORE_DLL" "$@" --compile-refs "$CLR_COMPILE_REFS" --emit-bir-dir "$case_dir/bir" || rc=$?
+	echo "case=$case_name stage1-adapter rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/adapter.log"; die "$case_name: adapter failed"; }
+	python3 "$HERE/verify_step07.py" model "$STEP07_FIXTURES/main.kolt" "$STEP07_FIXTURES/math.kolt" "$case_dir/adapter.log" "$PRIVATE_STDLIB_REF"
+	python3 "$HERE/verify_step07.py" bir "$case_dir/bir" "$STEP07_FIXTURES/main.kolt"
+	rc=0
+	run_stage1 "$case_dir/bir2cir.log" "$BIR2CIR_DLL" "$case_dir/cir" --compile-refs "$CLR_COMPILE_REFS" "$case_dir/bir/"*.bir.json || rc=$?
+	echo "case=$case_name stage1-bir2cir rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/bir2cir.log"; die "$case_name: bir2cir failed"; }
+	python3 "$HERE/verify_step07.py" cir "$case_dir/cir"
+	rc=0
+	run_stage1 "$case_dir/ilemit.log" "$ILEMIT_DLL" "$case_dir/app" MultiFileProgram 		--compile-refs "$CLR_COMPILE_REFS" --runtime-refs "$CLR_RUNTIME_DLL;$STEP07_RUNTIME_STDLIB" 		--target-framework-moniker ".NETCoreApp,Version=v10.0" "$case_dir/cir/"*.cir.json || rc=$?
+	echo "case=$case_name stage1-ilemit rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/ilemit.log"; die "$case_name: ilemit failed"; }
+	[[ -s "$case_dir/app/MultiFileProgram.dll" ]] || die "$case_name: ilemit did not emit MultiFileProgram.dll"
+	cp "$CLR_RUNTIME_DLL" "$case_dir/app/TargetLibrary.dll"
+	cp "$STEP07_RUNTIME_STDLIB" "$case_dir/app/Kolt.Stdlib.dll"
+	printf '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}\n' \
+		> "$case_dir/app/MultiFileProgram.runtimeconfig.json"
+	[[ ! -e "$marker" ]] || die "$case_name: target code executed during compilation"
+	rc=0
+	run_stage1 "$case_dir/inspect.log" "$RUNNER_DLL" inspect "$case_dir/app/MultiFileProgram.dll" || rc=$?
+	echo "case=$case_name stage1-inspect rc=$rc"
+	[[ "$rc" -eq 0 ]] || die "$case_name: inspection failed"
+	sed 's/^/  | /' "$case_dir/inspect.log"
+	python3 "$HERE/verify_step07.py" il "$case_dir/inspect.log"
+	rc=0
+	run_stage1 "$case_dir/run.log" "$case_dir/app/MultiFileProgram.dll" || rc=$?
+	echo "case=$case_name stage1-run rc=$rc"
+	sed 's/^/  | /' "$case_dir/run.log"
+	[[ "$rc" -eq 0 ]] || die "$case_name: execution did not produce observable output"
+	[[ "$(cat "$case_dir/run.log")" == "285" ]] || die "$case_name: expected observable stdout line 285"
+	[[ ! -e "$marker" ]] || die "$case_name: target library code unexpectedly executed"
+}
+
+step07_compile_and_run step07-forward "$STEP07_FIXTURES/main.kolt" "$STEP07_FIXTURES/math.kolt"
+step07_compile_and_run step07-reverse "$STEP07_FIXTURES/math.kolt" "$STEP07_FIXTURES/main.kolt"
+cmp "$STAGE1/step07-forward/adapter.log" "$STAGE1/step07-reverse/adapter.log" \
+	|| die "step07: model output differs by input file order"
+for bir_file in main.bir.json math.bir.json; do
+	cmp "$STAGE1/step07-forward/bir/$bir_file" "$STAGE1/step07-reverse/bir/$bir_file" \
+		|| die "step07: $bir_file differs by input file order"
+done
+echo "step07: forward/reverse input order identical model+BIR; observable stdout=285"
+
+step07_refusal() { # <case_name> <expected_id> <expected_token> <expected_message> <refs_mode> <source...>
+	local case_name="$1"
+	local expected_id="$2"
+	local expected_token="$3"
+	local expected_message="$4"
+	local refs_mode="$5"
+	shift 5
+	local -a sources=("$@")
+	local refs="$CLR_COMPILE_REFS"
+	if [[ "$refs_mode" == "no-private" ]]; then
+		refs="$NO_PRIVATE_REFS"
+	fi
+	local dir="$STAGE1/step07-refusal-$case_name"
+	mkdir -p "$dir/bir"
+	local marker="$WORK/step07-refusal-$case_name.marker"
+	rm -f "$marker"
+	STAGE1_MARKER="$marker"
+	local rc=0
+	run_stage1 "$dir/adapter.log" "$CORE_DLL" "${sources[@]}" --compile-refs "$refs" --emit-bir-dir "$dir/bir" || rc=$?
+	echo "case=step07-refusal-$case_name stage1-adapter rc=$rc"
+	sed 's/^/  | /' "$dir/adapter.log"
+	[[ "$rc" -eq 1 ]] || die "step07-refusal-$case_name: expected exit 1, got $rc"
+	python3 "$HERE/verify_step07.py" negative "$dir/adapter.log" "$expected_id" "$expected_token" "$expected_message" "${sources[@]}"
+	if [[ "$(find "$dir" -type f ! -name adapter.log | wc -l)" -ne 0 ]]; then
+		die "step07-refusal-$case_name: unexpected output files were issued on a semantic error"
+	fi
+	[[ ! -e "$marker" ]] || die "step07-refusal-$case_name: target code executed on a semantic error"
+}
+
+step07_refusal unresolved-import KSE0020 "math.missing" "unresolved source import" selected \
+	"$STEP07_FIXTURES/negative/unresolved-import.kolt" "$STEP07_FIXTURES/math.kolt"
+step07_refusal ambiguous-import KSE0020 "dup.twice" "ambiguous source import" selected \
+	"$STEP07_FIXTURES/negative/ambiguous-import.kolt" "$STEP07_FIXTURES/negative/dup-a.kolt" "$STEP07_FIXTURES/negative/dup-b.kolt"
+python3 "$HERE/verify_step07.py" negative "$STAGE1/step07-refusal-ambiguous-import/adapter.log" \
+	KSE0005 "twice" "duplicate function declaration 'dup.twice' across source files" \
+	"$STEP07_FIXTURES/negative/ambiguous-import.kolt" "$STEP07_FIXTURES/negative/dup-a.kolt" "$STEP07_FIXTURES/negative/dup-b.kolt"
+step07_refusal no-applicable-source KSE0011 "sumSquares(true)" "no applicable Kotlin function declaration" selected \
+	"$STEP07_FIXTURES/negative/no-applicable-source.kolt" "$STEP07_FIXTURES/math.kolt"
+step07_refusal no-applicable-stdlib KSE0022 "println(sumSquares(10), sumSquares(3))" "no applicable standard-library function declaration" selected \
+	"$STEP07_FIXTURES/negative/no-applicable-stdlib.kolt" "$STEP07_FIXTURES/math.kolt"
+step07_refusal missing-import-call KSE0008 "sumSquares(10)" "no applicable public static CLR member for call 'sumSquares'" selected \
+	"$STEP07_FIXTURES/negative/missing-import-call.kolt" "$STEP07_FIXTURES/math.kolt"
+step07_refusal stdlib-missing-binding KSE0021 "kotlin.io.println" "Kolt.Private.Stdlib was not found in target compile references" no-private \
+	"$STEP07_FIXTURES/negative/stdlib-import-missing-binding.kolt"
+
 if [[ -s "$TRIPWIRE_LOG" ]]; then
 	echo "semantic-core-stage1: stage-1 execution invoked a prohibited tool:" >&2
 	cat "$TRIPWIRE_LOG" >&2
 	exit 1
 fi
-echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 stage-1 compile -> CIL -> execution; wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 refusals no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"
+echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 + two-file/two-package println(Int) 285 stage-1 compile -> CIL -> execution; wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 + step07 KSE0020/KSE0021/KSE0022/KSE0011/KSE0008 refusals no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"

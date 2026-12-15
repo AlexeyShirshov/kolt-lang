@@ -1,5 +1,5 @@
 /*
- * Temporary explicit bound-model -> BIR bridge for #61 step 04/step 05/step 06.
+ * Temporary explicit bound-model -> BIR bridge for #61 step 04/step 05/step 06/step 07.
  *
  * This file is the ONLY part of the Kolt semantic component that knows the BIR wire
  * vocabulary. The bound model (Kolt.Semantic.Model) and the metadata importer stay
@@ -31,11 +31,13 @@ import Kolt.Semantic.BoundWhile
 import Kolt.Semantic.BoundLocalDecl
 import Kolt.Semantic.BoundLocalAssign
 import Kolt.Semantic.BoundArraySet
+import Kolt.Semantic.BoundExpressionStatement
 import Kolt.Semantic.BoundExpression
 import Kolt.Semantic.BoundNameReference
 import Kolt.Semantic.BoundIntLiteral
 import Kolt.Semantic.BoundBoolLiteral
 import Kolt.Semantic.BoundCall
+import Kolt.Semantic.BoundStdlibCall
 import Kolt.Semantic.BoundKotlinCall
 import Kolt.Semantic.BoundBinary
 import Kolt.Semantic.BoundArrayGet
@@ -76,6 +78,12 @@ private fun birLogicalType(type: LogicalType): String {
     }
     if (type.name == "IntArray") {
         return "{\"t\":\"fqn\",\"name\":\"kotlin.IntArray\"}"
+    }
+    if (type.name == "Any?") {
+        return "{\"t\":\"nullable\",\"of\":{\"t\":\"fqn\",\"name\":\"kotlin.Any\"}}"
+    }
+    if (type.name == "Any") {
+        return "{\"t\":\"fqn\",\"name\":\"kotlin.Any\"}"
     }
     return "{\"t\":\"fqn\",\"name\":\"kotlin.Unit\"}"
 }
@@ -199,8 +207,9 @@ private fun birExpression(expression: BoundExpression, fileClass: String): Strin
     }
     if (expression is BoundKotlinCall) {
         val resolved = expression.resolved
+        val targetFileClass = facadeName(resolved.sourcePath, resolved.packageName)
         var text = "{\"k\":\"callStatic\",\"owner\":{\"t\":\"fqn\",\"name\":" +
-            adapterJsonString(fileClass) + "}" +
+            adapterJsonString(targetFileClass) + "}" +
             ",\"method\":" + adapterJsonString(resolved.name) +
             ",\"declarationId\":" + adapterJsonString(resolved.declarationId) +
             ",\"sig\":["
@@ -222,6 +231,32 @@ private fun birExpression(expression: BoundExpression, fileClass: String): Strin
             i = i + 1
         }
         text = text + "],\"sty\":" + birLogicalType(expression.type) + "}"
+        return text
+    }
+    if (expression is BoundStdlibCall) {
+        val resolved = expression.resolved
+        var text = "{\"k\":\"callStatic\",\"owner\":null" +
+            ",\"method\":" + adapterJsonString(resolved.metadataName) +
+            ",\"sig\":["
+        var i = 0
+        while (i < resolved.parameterTypes.size) {
+            if (i > 0) {
+                text = text + ","
+            }
+            text = text + birLogicalType(resolved.parameterTypes[i])
+            i = i + 1
+        }
+        text = text + "],\"args\":["
+        i = 0
+        while (i < expression.arguments.size) {
+            if (i > 0) {
+                text = text + ","
+            }
+            text = text + birExpression(expression.arguments[i], fileClass)
+            i = i + 1
+        }
+        text = text + "],\"declarationId\":" + adapterJsonString(resolved.declarationId) +
+            ",\"sty\":" + birLogicalType(expression.type) + "}"
         return text
     }
     if (expression is BoundCall) {
@@ -304,6 +339,9 @@ private fun birStatements(statements: List<BoundStatement>, fileClass: String): 
                 ",\"index\":" + birExpression(statement.index, fileClass) +
                 ",\"value\":" + birExpression(statement.value, fileClass) +
                 ",\"elem\":{\"t\":\"fqn\",\"name\":\"kotlin.Int\"}}}"
+        } else if (statement is BoundExpressionStatement) {
+            text = text + "{\"k\":\"exprStmt\",\"expr\":" +
+                birExpression(statement.expression, fileClass) + "}"
         }
         i = i + 1
     }
@@ -327,7 +365,11 @@ private fun birFunction(function: BoundFunction, fileClass: String): String {
         i = i + 1
     }
     text = text + "],\"ret\":" + birLogicalType(symbol.returnType) +
-        ",\"body\":" + birStatements(function.body, fileClass) + "}"
+        ",\"body\":" + birStatements(function.body, fileClass)
+    if (symbol.name == "main" && function.parameters.size == 0 && symbol.returnType.name == "Unit") {
+        text = text + ",\"entryPoint\":true"
+    }
+    text = text + "}"
     return text
 }
 

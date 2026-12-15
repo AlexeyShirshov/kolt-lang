@@ -1,16 +1,18 @@
 /*
- * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02/step-03/step-05/step-06 slices).
- * Reads one authored .kolt file and optionally an explicit target compile-reference list, binds
- * the #59 typed AST and prints the bound model (exit 0) or source-located diagnostics and a
- * refusal (exit 1). With the explicit `--emit-bir <path>` selection it also asks the temporary
- * bridge to write BIR from the completed bound model; nothing is written on refusal. No legacy
- * frontend, Java, BIR semantic resolution or CIL path participates in this execution.
+ * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02/step-07 slices).
+ * Reads one or more authored .kolt source files in one compilation and optionally an explicit
+ * target compile-reference list, binds the #59 typed AST and prints the bound model (exit 0) or
+ * source-located diagnostics and a refusal (exit 1). With the explicit `--emit-bir <path>`
+ * (single file) or `--emit-bir-dir <dir>` (one BIR file per source) selection it also asks the
+ * temporary bridge to write BIR from the completed bound model; nothing is written on refusal.
+ * No legacy frontend, Java, BIR semantic resolution or CIL path participates in this execution.
  */
 
 package Kolt.Semantic
 
 import Kolt.Bridge.emitBir
 import System.Environment
+import System.IO.Directory
 import System.IO.File
 
 fun formatSpan(span: SourceSpan): String {
@@ -24,11 +26,22 @@ fun boolText(value: Boolean): String {
     return "false"
 }
 
-fun printDiagnostics(source: String, diagnostics: List<SemanticDiagnostic>) {
-    val lineIndex = SourceLineIndex(source)
+fun sourceTextFor(inputs: List<SourceInput>, path: String): String {
+    var i = 0
+    while (i < inputs.size) {
+        if (inputs[i].sourcePath == path) {
+            return inputs[i].sourceText
+        }
+        i = i + 1
+    }
+    return ""
+}
+
+fun printDiagnostics(inputs: List<SourceInput>, diagnostics: List<SemanticDiagnostic>) {
     var i = 0
     while (i < diagnostics.size) {
         val diagnostic = diagnostics[i]
+        val lineIndex = SourceLineIndex(sourceTextFor(inputs, diagnostic.sourcePath))
         val location = lineIndex.lineColumn(diagnostic.span.start)
         println(
             "DIAGNOSTIC id=" + diagnostic.id +
@@ -81,6 +94,9 @@ fun printArgument(argument: BoundExpression, ownerFunctionId: String, callSpan: 
     } else if (argument is BoundCall) {
         println(prefix + " kind=clr_call")
         printCall(argument, ownerFunctionId)
+    } else if (argument is BoundStdlibCall) {
+        println(prefix + " kind=stdlib_call")
+        printStdlibCall(argument, ownerFunctionId)
     } else if (argument is BoundArrayGet) {
         println(prefix + " kind=array_get")
         printArrayGet(argument, ownerFunctionId)
@@ -138,6 +154,73 @@ fun printKotlinCall(call: BoundKotlinCall, ownerFunctionId: String) {
     }
 }
 
+fun printStdlibCall(call: BoundStdlibCall, ownerFunctionId: String) {
+    val resolved = call.resolved
+    println(
+        "STDLIB_CALL owner=" + ownerFunctionId +
+            " span=" + formatSpan(call.span) +
+            " callee=" + call.calleeName +
+            " decl=" + resolved.declarationId +
+            " logicalName=" + resolved.logicalName +
+            " logicalSignature=\"" + resolved.logicalSignature + "\"" +
+            " assembly=" + resolved.assemblyName +
+            " assemblyVersion=" + resolved.assemblyVersion +
+            " sourcePath=" + resolved.sourcePath +
+            " clrOwner=" + resolved.owner +
+            " clrMethod=" + resolved.metadataName +
+            " clrSignature=\"" + resolved.clrSignature + "\"" +
+            " argTypes=" + argumentTypesText(resolved.parameterTypes)
+    )
+    var argumentIndex = 0
+    while (argumentIndex < call.arguments.size) {
+        val argument = call.arguments[argumentIndex]
+        val prefix = "STDLIB_ARG owner=" + ownerFunctionId +
+            " callSpan=" + formatSpan(call.span) +
+            " index=" + argumentIndex.toString() +
+            " span=" + formatSpan(argument.span) +
+            " type=" + argument.type.name
+        if (argument is BoundNameReference) {
+            println(
+                prefix + " kind=name name=" + argument.name +
+                    " decl=" + argument.resolved.declarationId
+            )
+        } else if (argument is BoundIntLiteral) {
+            println(prefix + " kind=int literal=" + argument.value.toString())
+        } else if (argument is BoundBoolLiteral) {
+            println(prefix + " kind=bool literal=" + boolText(argument.value))
+        } else if (argument is BoundKotlinCall) {
+            println(prefix + " kind=kotlin_call")
+            printKotlinCall(argument, ownerFunctionId)
+        } else if (argument is BoundBinary) {
+            println(prefix + " kind=binary")
+            printBinary(argument, ownerFunctionId)
+        } else if (argument is BoundStdlibCall) {
+            println(prefix + " kind=stdlib_call")
+            printStdlibCall(argument, ownerFunctionId)
+        } else {
+            println(prefix + " kind=expression")
+        }
+        argumentIndex = argumentIndex + 1
+    }
+}
+
+fun printStdlibFunctionDeclaration(declaration: StdlibFunctionDeclaration) {
+    println(
+        "STDLIB_FUNCTION logicalName=" + declaration.logicalName +
+            " logicalSignature=\"" + declaration.logicalSignature + "\"" +
+            " name=" + declaration.sourceName +
+            " package=" + declaration.sourcePackage +
+            " owner=" + declaration.owner +
+            " method=" + declaration.metadataName +
+            " decl=" + declaration.declarationId +
+            " assembly=" + declaration.assemblyName +
+            " assemblyVersion=" + declaration.assemblyVersion +
+            " sourcePath=" + declaration.sourcePath +
+            " clrSignature=\"" + declaration.clrSignature + "\"" +
+            " returnType=" + declaration.returnType.name
+    )
+}
+
 fun printBinary(binary: BoundBinary, ownerFunctionId: String) {
     println(
         "BINARY owner=" + ownerFunctionId +
@@ -167,6 +250,8 @@ fun printExpressionDetails(expression: BoundExpression, ownerFunctionId: String)
         )
     } else if (expression is BoundCall) {
         printCall(expression, ownerFunctionId)
+    } else if (expression is BoundStdlibCall) {
+        printStdlibCall(expression, ownerFunctionId)
     } else if (expression is BoundKotlinCall) {
         printKotlinCall(expression, ownerFunctionId)
     } else if (expression is BoundBinary) {
@@ -274,6 +359,13 @@ fun printReturn(boundReturn: BoundReturn, ownerFunctionId: String) {
                 " valueType=" + value.type.name
         )
         printKotlinCall(value, ownerFunctionId)
+    } else if (value is BoundStdlibCall) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=stdlib_call valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+        printStdlibCall(value, ownerFunctionId)
     } else if (value is BoundBinary) {
         println(
             "RETURN" + spanText +
@@ -327,9 +419,20 @@ fun printStatements(ownerFunctionId: String, statements: List<BoundStatement>) {
             printLocalAssign(statement, ownerFunctionId)
         } else if (statement is BoundArraySet) {
             printArraySet(statement, ownerFunctionId)
+        } else if (statement is BoundExpressionStatement) {
+            printExpressionStatement(statement, ownerFunctionId)
         }
         i = i + 1
     }
+}
+
+fun printExpressionStatement(statement: BoundExpressionStatement, ownerFunctionId: String) {
+    println(
+        "EXPR_STMT owner=" + ownerFunctionId +
+            " span=" + formatSpan(statement.span) +
+            " type=" + statement.expression.type.name
+    )
+    printExpressionDetails(statement.expression, ownerFunctionId)
 }
 
 fun printWhile(statement: BoundWhile, ownerFunctionId: String) {
@@ -423,23 +526,44 @@ fun printIf(statement: BoundIf, ownerFunctionId: String) {
     }
 }
 
-fun printModel(model: BoundFile) {
-    val packageName = model.packageName
-    val packageText = if (packageName != null) packageName else "-"
-    println("MODEL path=" + model.sourcePath + " package=" + packageText)
-    val intArray = model.intArrayDeclarations
-    if (intArray != null) {
+fun printModelBody(model: BoundFile, stdlib: IntArrayDeclarations?) {
+    if (stdlib != null) {
         println(
-            "STDLIB type=" + intArray.owner +
-                " assembly=" + intArray.assemblyName +
-                " assemblyVersion=" + intArray.assemblyVersion +
-                " sourcePath=" + intArray.sourcePath +
-                " typeDecl=" + intArray.typeDeclarationId +
-                " ctorDecl=" + intArray.constructorDecl.declarationId +
-                " sizeGetterDecl=" + intArray.sizeGetterDecl.declarationId +
-                " getDecl=" + intArray.getDecl.declarationId +
-                " setDecl=" + intArray.setDecl.declarationId
+            "STDLIB type=" + stdlib.owner +
+                " assembly=" + stdlib.assemblyName +
+                " assemblyVersion=" + stdlib.assemblyVersion +
+                " sourcePath=" + stdlib.sourcePath +
+                " typeDecl=" + stdlib.typeDeclarationId +
+                " ctorDecl=" + stdlib.constructorDecl.declarationId +
+                " sizeGetterDecl=" + stdlib.sizeGetterDecl.declarationId +
+                " getDecl=" + stdlib.getDecl.declarationId +
+                " setDecl=" + stdlib.setDecl.declarationId
         )
+    }
+    var importIndex = 0
+    while (importIndex < model.sourceImports.size) {
+        val binding = model.sourceImports[importIndex]
+        println(
+            "SOURCE_IMPORT path=" + binding.path +
+                " span=" + formatSpan(binding.span) +
+                " simpleName=" + binding.simpleName +
+                " targetDecl=" + binding.target.declarationId +
+                " targetLogical=" + binding.target.logicalName +
+                " targetPath=" + binding.target.sourcePath +
+                " targetPackage=" + (binding.target.packageName ?: "-")
+        )
+        importIndex = importIndex + 1
+    }
+    importIndex = 0
+    while (importIndex < model.stdlibImports.size) {
+        val binding = model.stdlibImports[importIndex]
+        println(
+            "STDLIB_IMPORT path=" + binding.path +
+                " span=" + formatSpan(binding.span) +
+                " simpleName=" + binding.simpleName +
+                " candidateCount=" + binding.declarations.size.toString()
+        )
+        importIndex = importIndex + 1
     }
     var functionIndex = 0
     while (functionIndex < model.functions.size) {
@@ -477,16 +601,74 @@ fun printModel(model: BoundFile) {
     }
 }
 
+fun printCompilation(compilation: BoundCompilation) {
+    var printedIntArray = false
+    var printedStdlibFunctions = false
+    var fileIndex = 0
+    while (fileIndex < compilation.files.size) {
+        val model = compilation.files[fileIndex]
+        val packageName = model.packageName
+        val packageText = if (packageName != null) packageName else "-"
+        println("MODEL path=" + model.sourcePath + " package=" + packageText)
+        var stdlibForFile: IntArrayDeclarations? = null
+        if (!printedIntArray) {
+            stdlibForFile = model.intArrayDeclarations
+            if (stdlibForFile != null) {
+                printedIntArray = true
+            }
+        }
+        if (!printedStdlibFunctions && compilation.stdlibFunctions.size > 0) {
+            var stdlibIndex = 0
+            while (stdlibIndex < compilation.stdlibFunctions.size) {
+                printStdlibFunctionDeclaration(compilation.stdlibFunctions[stdlibIndex])
+                stdlibIndex = stdlibIndex + 1
+            }
+            printedStdlibFunctions = true
+        }
+        printModelBody(model, stdlibForFile)
+        fileIndex = fileIndex + 1
+    }
+}
+
+fun sourceStem(path: String): String {
+    var slash = -1
+    var i = 0
+    while (i < path.length) {
+        val ch = path.substring(i, i + 1)
+        if (ch == "/" || ch == "\\") {
+            slash = i
+        }
+        i = i + 1
+    }
+    var name = path
+    if (slash >= 0 && slash + 1 < path.length) {
+        name = path.substring(slash + 1, path.length)
+    }
+    var dot = -1
+    i = 0
+    while (i < name.length) {
+        if (name.substring(i, i + 1) == ".") {
+            dot = i
+        }
+        i = i + 1
+    }
+    if (dot > 0) {
+        return name.substring(0, dot)
+    }
+    return name
+}
+
 fun main(args: Array<String>) {
-    var inputPath: String? = null
+    var inputPaths = mutableListOf<String>()
     var compileReferencesArg: String? = null
     var birOutputPath: String? = null
+    var birOutputDir: String? = null
     var argIndex = 0
     while (argIndex < args.size) {
         val arg = args[argIndex]
         if (arg == "--compile-refs") {
             if (argIndex + 1 >= args.size) {
-                println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>] [--emit-bir <out.bir.json>]")
+                println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>]")
                 Environment.ExitCode = 2
                 return
             }
@@ -494,23 +676,37 @@ fun main(args: Array<String>) {
             argIndex = argIndex + 2
         } else if (arg == "--emit-bir") {
             if (argIndex + 1 >= args.size) {
-                println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>] [--emit-bir <out.bir.json>]")
+                println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>]")
                 Environment.ExitCode = 2
                 return
             }
             birOutputPath = args[argIndex + 1]
             argIndex = argIndex + 2
-        } else if (inputPath == null) {
-            inputPath = arg
-            argIndex = argIndex + 1
+        } else if (arg == "--emit-bir-dir") {
+            if (argIndex + 1 >= args.size) {
+                println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>]")
+                Environment.ExitCode = 2
+                return
+            }
+            birOutputDir = args[argIndex + 1]
+            argIndex = argIndex + 2
         } else {
-            println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>] [--emit-bir <out.bir.json>]")
-            Environment.ExitCode = 2
-            return
+            inputPaths.add(arg)
+            argIndex = argIndex + 1
         }
     }
-    if (inputPath == null) {
-        println("usage: Kolt.Semantic <file.kolt> [--compile-refs <path;path;...>] [--emit-bir <out.bir.json>]")
+    if (inputPaths.size == 0) {
+        println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>]")
+        Environment.ExitCode = 2
+        return
+    }
+    if (birOutputPath != null && birOutputDir != null) {
+        println("usage: Kolt.Semantic: --emit-bir and --emit-bir-dir cannot be combined")
+        Environment.ExitCode = 2
+        return
+    }
+    if (birOutputPath != null && inputPaths.size > 1) {
+        println("usage: Kolt.Semantic: --emit-bir requires a single source; use --emit-bir-dir for multiple sources")
         Environment.ExitCode = 2
         return
     }
@@ -526,25 +722,62 @@ fun main(args: Array<String>) {
             partIndex = partIndex + 1
         }
     }
-    val path = inputPath
-    if (!File.Exists(path)) {
-        println("DIAGNOSTIC id=KSE0000 severity=error span=0:0 location=" + path + ":1:1 message=input file not found")
+    var missingPath: String? = null
+    var inputIndex = 0
+    while (inputIndex < inputPaths.size) {
+        if (!File.Exists(inputPaths[inputIndex])) {
+            missingPath = inputPaths[inputIndex]
+        }
+        inputIndex = inputIndex + 1
+    }
+    val missing = missingPath
+    if (missing != null) {
+        println("DIAGNOSTIC id=KSE0000 severity=error span=0:0 location=" + missing + ":1:1 message=input file not found")
         println("RESULT bound=false diagnostics=1")
         Environment.ExitCode = 2
         return
     }
-    val source = File.ReadAllText(path)
-    val result = analyzeSource(path, source, compileReferencePaths)
-    val model = result.model
-    if (model == null || result.diagnostics.size > 0) {
-        printDiagnostics(source, result.diagnostics)
+    var inputs = mutableListOf<SourceInput>()
+    inputIndex = 0
+    while (inputIndex < inputPaths.size) {
+        val path = inputPaths[inputIndex]
+        inputs.add(SourceInput(path, File.ReadAllText(path)))
+        inputIndex = inputIndex + 1
+    }
+    val result = analyzeSources(inputs, compileReferencePaths)
+    val compilation = result.compilation
+    if (compilation == null || result.diagnostics.size > 0) {
+        printDiagnostics(inputs, result.diagnostics)
         println("RESULT bound=false diagnostics=" + result.diagnostics.size.toString())
         Environment.ExitCode = 1
     } else {
-        printModel(model)
+        printCompilation(compilation)
         val outputPath = birOutputPath
         if (outputPath != null) {
-            emitBir(model, outputPath)
+            emitBir(compilation.files[0], outputPath)
+        }
+        val outputDir = birOutputDir
+        if (outputDir != null) {
+            Directory.CreateDirectory(outputDir)
+            val usedStems = mutableListOf<String>()
+            var fileIndex = 0
+            while (fileIndex < compilation.files.size) {
+                val model = compilation.files[fileIndex]
+                var stem = sourceStem(model.sourcePath)
+                if (stem.length == 0) {
+                    stem = "file" + fileIndex.toString()
+                }
+                var candidateStem = stem
+                var suffix = 1
+                while (usedStems.contains(candidateStem)) {
+                    suffix = suffix + 1
+                    candidateStem = stem + "-" + suffix.toString()
+                }
+                usedStems.add(candidateStem)
+                val path = outputDir + "/" + candidateStem + ".bir.json"
+                emitBir(model, path)
+                fileIndex = fileIndex + 1
+            }
         }
         println("RESULT bound=true diagnostics=0")
         Environment.ExitCode = 0

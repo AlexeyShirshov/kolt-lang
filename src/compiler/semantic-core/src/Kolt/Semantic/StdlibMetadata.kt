@@ -549,3 +549,495 @@ fun resolveIntArrayDeclarations(referencePaths: List<String>): IntArrayResolutio
     }
     return IntArrayResolution(declarations, null)
 }
+
+/*
+ * Step-07 extension: direct metadata resolution of selected top-level stdlib functions
+ * (e.g. kotlin.io.println) from the matching Kolt.Private.Stdlib binding assembly in the
+ * exact target compile-reference set. The logical package is the binding facade namespace;
+ * the logical function name is the metadata method name; the decoded static CLR signature
+ * and the KotlinDeclarationIdentity carrier are validated directly. Runtime stdlib twins
+ * and runtime-only assemblies are never consulted, and no declaration is guessed by name
+ * or arity alone. Missing, malformed, unsupported or conflicting declarations are explicit
+ * resolution errors, never a fallback.
+ */
+
+class StdlibFunctionDeclaration(
+    val assemblyName: String,
+    val assemblyVersion: String,
+    val sourcePath: String,
+    val sourcePackage: String,
+    val sourceName: String,
+    val logicalName: String,
+    val owner: String,
+    val metadataName: String,
+    val declarationId: String,
+    val parameterNames: List<String>,
+    val parameterTypes: List<LogicalType>,
+    val returnType: LogicalType,
+    val clrParameterTypes: List<String>,
+    val clrReturnType: String,
+    val clrSignature: String,
+    val logicalSignature: String
+)
+
+class StdlibFunctionFamilyResolution(
+    val candidates: List<StdlibFunctionDeclaration>,
+    val error: String?,
+    val bindingAssemblySeen: Boolean
+)
+
+private class DecodedStdlibStaticSignature(
+    val supported: Boolean,
+    val parameterBaseTypes: List<String>,
+    val parameterLogicalTypes: List<LogicalType>,
+    val returnType: LogicalType,
+    val clrParameterTypes: List<String>,
+    val clrReturnType: String
+)
+
+private fun decodeStdlibStaticFunctionSignature(
+    reader: MetadataReader,
+    method: MethodDefinition
+): DecodedStdlibStaticSignature {
+    val blob = reader.GetBlobReader(method.Signature)
+    val header = blob.ReadSignatureHeader()
+    val rawHeader = header.RawValue.toInt()
+    val callingConvention = rawHeader and 15
+    if (callingConvention != 0 || header.IsInstance || header.IsGeneric || header.HasExplicitThis) {
+        return DecodedStdlibStaticSignature(
+            false, emptyList(), emptyList(), logicalUnitType(), emptyList(), "<unsupported>"
+        )
+    }
+    val parameterCount = blob.ReadCompressedInteger()
+    if (parameterCount < 0 || parameterCount > 16) {
+        return DecodedStdlibStaticSignature(
+            false, emptyList(), emptyList(), logicalUnitType(), emptyList(), "<unsupported>"
+        )
+    }
+    val parameterBaseTypes = mutableListOf<String>()
+    val parameterLogicalTypes = mutableListOf<LogicalType>()
+    val clrParameterTypes = mutableListOf<String>()
+    var returnType = logicalUnitType()
+    var clrReturnType = "<unsupported>"
+    var supported = true
+    var index = 0
+    while (index <= parameterCount) {
+        val code = blob.ReadSignatureTypeCode()
+        var baseName = ""
+        var logical = logicalUnitType()
+        var clrName = "<unsupported>"
+        var typeSupported = true
+        if (code == SignatureTypeCode.Void) {
+            baseName = "Unit"
+            logical = logicalUnitType()
+            clrName = "System.Void"
+        } else if (code == SignatureTypeCode.Int32) {
+            baseName = "Int"
+            logical = logicalIntType()
+            clrName = "System.Int32"
+        } else if (code == SignatureTypeCode.Boolean) {
+            baseName = "Boolean"
+            logical = logicalBooleanType()
+            clrName = "System.Boolean"
+        } else if (code == SignatureTypeCode.Object) {
+            baseName = "Any"
+            logical = LogicalType("Any")
+            clrName = "System.Object"
+        } else if (code == SignatureTypeCode.TypeHandle) {
+            val handle = blob.ReadTypeHandle()
+            val kind = handle.Kind
+            val row = MetadataTokens.GetRowNumber(handle)
+            var typeName = ""
+            if (kind == HandleKind.TypeDefinition) {
+                val typeDefinition = reader.GetTypeDefinition(MetadataTokens.TypeDefinitionHandle(row))
+                typeName = joinMetadataName(reader.GetString(typeDefinition.Namespace), reader.GetString(typeDefinition.Name))
+            } else if (kind == HandleKind.TypeReference) {
+                val typeReference = reader.GetTypeReference(MetadataTokens.TypeReferenceHandle(row))
+                typeName = joinMetadataName(reader.GetString(typeReference.Namespace), reader.GetString(typeReference.Name))
+            }
+            clrName = typeName
+            if (typeName == "kotlin.Int" || typeName == "System.Int32") {
+                baseName = "Int"
+                logical = logicalIntType()
+            } else if (typeName == "kotlin.Boolean" || typeName == "System.Boolean") {
+                baseName = "Boolean"
+                logical = logicalBooleanType()
+            } else if (typeName == "kotlin.Unit" || typeName == "System.Void") {
+                baseName = "Unit"
+                logical = logicalUnitType()
+            } else if (typeName == "kotlin.Any" || typeName == "System.Object") {
+                baseName = "Any"
+                logical = LogicalType("Any")
+            } else {
+                typeSupported = false
+                baseName = "Unsupported"
+                logical = logicalUnitType()
+                clrName = typeName
+            }
+        } else {
+            typeSupported = false
+            baseName = "Unsupported"
+            logical = logicalUnitType()
+            clrName = "<" + code.toString() + ">"
+        }
+        if (!typeSupported) {
+            supported = false
+        }
+        if (index == 0) {
+            if (code == SignatureTypeCode.Void || baseName == "Unit") {
+                returnType = logicalUnitType()
+            } else {
+                returnType = logical
+            }
+            clrReturnType = clrName
+        } else {
+            parameterBaseTypes.add(baseName)
+            parameterLogicalTypes.add(logical)
+            clrParameterTypes.add(clrName)
+        }
+        index = index + 1
+    }
+    if (!supported || blob.RemainingBytes != 0) {
+        return DecodedStdlibStaticSignature(
+            false, emptyList(), emptyList(), logicalUnitType(), emptyList(), "<unsupported>"
+        )
+    }
+    return DecodedStdlibStaticSignature(
+        true, parameterBaseTypes, parameterLogicalTypes, returnType, clrParameterTypes, clrReturnType
+    )
+}
+
+private fun stdlibParameterNames(reader: MetadataReader, method: MethodDefinition, count: Int): List<String> {
+    val names = mutableListOf<String>()
+    var index = 0
+    while (index < count) {
+        var name = ""
+        for (parameterHandle in method.GetParameters()) {
+            val parameter = reader.GetParameter(parameterHandle)
+            if (parameter.SequenceNumber == index + 1) {
+                name = reader.GetString(parameter.Name)
+            }
+        }
+        if (name.length == 0) {
+            name = "p" + index.toString()
+        }
+        names.add(sanitizeMetadataName(name))
+        index = index + 1
+    }
+    return names
+}
+
+private fun stdlibParameterNullable(reader: MetadataReader, method: MethodDefinition, index: Int): Boolean {
+    for (parameterHandle in method.GetParameters()) {
+        val parameter = reader.GetParameter(parameterHandle)
+        if (parameter.SequenceNumber != index + 1) {
+            continue
+        }
+        for (attributeHandle in parameter.GetCustomAttributes()) {
+            val attribute = reader.GetCustomAttribute(attributeHandle)
+            if (attributeTypeName(reader, attribute) == "System.Runtime.CompilerServices.NullableAttribute") {
+                return true
+            }
+        }
+    }
+    return false
+}
+
+private fun sameStdlibFunctionDeclaration(left: StdlibFunctionDeclaration, right: StdlibFunctionDeclaration): Boolean {
+    if (left.assemblyName != right.assemblyName || left.assemblyVersion != right.assemblyVersion ||
+        left.owner != right.owner || left.metadataName != right.metadataName ||
+        left.declarationId != right.declarationId || left.logicalSignature != right.logicalSignature ||
+        left.clrSignature != right.clrSignature) {
+        return false
+    }
+    return true
+}
+
+private fun addStdlibCandidate(
+    target: MutableList<StdlibFunctionDeclaration>,
+    candidate: StdlibFunctionDeclaration
+) {
+    var i = 0
+    while (i < target.size) {
+        if (sameStdlibFunctionDeclaration(target[i], candidate)) {
+            return
+        }
+        i = i + 1
+    }
+    target.add(candidate)
+}
+
+private class StdlibFunctionCandidate(
+    val candidates: List<StdlibFunctionDeclaration>?,
+    val error: String?
+)
+
+private fun buildStdlibFunctionCandidates(
+    reader: MetadataReader,
+    typeDefinition: TypeDefinition,
+    packageName: String,
+    functionName: String,
+    assemblyName: String,
+    assemblyVersion: String,
+    referencePath: String
+): StdlibFunctionCandidate {
+    val namespaceText = reader.GetString(typeDefinition.Namespace)
+    val typeNameText = reader.GetString(typeDefinition.Name)
+    val fullOwner = sanitizeMetadataName(joinMetadataName(namespaceText, typeNameText))
+    val candidates = mutableListOf<StdlibFunctionDeclaration>()
+    var matchedMethods = 0
+    var unsupportedMethods = 0
+    for (methodHandle in typeDefinition.GetMethods()) {
+        val method = reader.GetMethodDefinition(methodHandle)
+        val rawMethodName = reader.GetString(method.Name)
+        if (rawMethodName != functionName) {
+            continue
+        }
+        val attributes = method.Attributes.value__
+        val access = attributes and 7
+        val isPublic = access == 6
+        val isStatic = (attributes and 16) != 0
+        val isSpecial = ((attributes and 2048) != 0) || ((attributes and 4096) != 0)
+        val genericParameterCount = method.GetGenericParameters().Count
+        if (!isPublic || !isStatic || isSpecial || genericParameterCount != 0) {
+            continue
+        }
+        matchedMethods = matchedMethods + 1
+        val carrier = findDeclarationIdentityCarrier(reader, method.GetCustomAttributes())
+        if (carrier.error != null) {
+            return StdlibFunctionCandidate(
+                null,
+                "standard-library function '" + sanitizeMetadataName(packageName + "." + functionName) +
+                    "' carrier is malformed: " + carrier.error
+            )
+        }
+        if (!carrier.found || carrier.declarationId.length == 0) {
+            return StdlibFunctionCandidate(
+                null,
+                "standard-library function '" + sanitizeMetadataName(packageName + "." + functionName) +
+                    "' has no KotlinDeclarationIdentity carrier in Kolt.Private.Stdlib"
+            )
+        }
+        val decoded = decodeStdlibStaticFunctionSignature(reader, method)
+        if (!decoded.supported) {
+            unsupportedMethods = unsupportedMethods + 1
+            continue
+        }
+        val safeMethodName = sanitizeMetadataName(rawMethodName)
+        val safePackage = sanitizeMetadataName(packageName)
+        val safeSourceName = safeMethodName
+        val logicalName = if (safePackage.length == 0) safeSourceName else safePackage + "." + safeSourceName
+        val parameterNames = stdlibParameterNames(reader, method, decoded.parameterBaseTypes.size)
+        val parameterTypes = mutableListOf<LogicalType>()
+        var parameterIndex = 0
+        while (parameterIndex < decoded.parameterLogicalTypes.size) {
+            var parameterType = decoded.parameterLogicalTypes[parameterIndex]
+            if (parameterType.name == "Any" && stdlibParameterNullable(reader, method, parameterIndex)) {
+                parameterType = logicalAnyType()
+            }
+            parameterTypes.add(parameterType)
+            parameterIndex = parameterIndex + 1
+        }
+        var logicalSignature = logicalName + "("
+        parameterIndex = 0
+        while (parameterIndex < parameterTypes.size) {
+            if (parameterIndex > 0) {
+                logicalSignature = logicalSignature + ", "
+            }
+            var parameterName = "p" + parameterIndex.toString()
+            if (parameterIndex < parameterNames.size) {
+                parameterName = parameterNames[parameterIndex]
+            }
+            logicalSignature = logicalSignature + parameterName + ": " + parameterTypes[parameterIndex].name
+            parameterIndex = parameterIndex + 1
+        }
+        logicalSignature = logicalSignature + "): " + decoded.returnType.name
+        var clrSignature = safeMethodName + "("
+        parameterIndex = 0
+        while (parameterIndex < decoded.clrParameterTypes.size) {
+            if (parameterIndex > 0) {
+                clrSignature = clrSignature + ", "
+            }
+            clrSignature = clrSignature + decoded.clrParameterTypes[parameterIndex]
+            parameterIndex = parameterIndex + 1
+        }
+        clrSignature = clrSignature + "): " + decoded.clrReturnType
+        candidates.add(
+            StdlibFunctionDeclaration(
+                assemblyName,
+                assemblyVersion,
+                referencePath,
+                safePackage,
+                safeSourceName,
+                logicalName,
+                fullOwner,
+                safeMethodName,
+                carrier.declarationId,
+                parameterNames,
+                parameterTypes,
+                decoded.returnType,
+                decoded.clrParameterTypes,
+                decoded.clrReturnType,
+                clrSignature,
+                logicalSignature
+            )
+        )
+    }
+    if (candidates.size == 0 && unsupportedMethods > 0) {
+        return StdlibFunctionCandidate(
+            null,
+            "standard-library function '" + sanitizeMetadataName(packageName + "." + functionName) +
+                "' has no supported signature in Kolt.Private.Stdlib"
+        )
+    }
+    if (matchedMethods == 0) {
+        return StdlibFunctionCandidate(null, null)
+    }
+    return StdlibFunctionCandidate(candidates, null)
+}
+
+private fun readStdlibFunctionCandidate(
+    reader: MetadataReader,
+    packageName: String,
+    functionName: String,
+    referencePath: String
+): StdlibFunctionCandidate {
+    val assemblyDefinition = reader.GetAssemblyDefinition()
+    val assemblyName = sanitizeMetadataName(reader.GetString(assemblyDefinition.Name))
+    val assemblyVersion = sanitizeMetadataName(assemblyDefinition.Version.toString())
+    val merged = mutableListOf<StdlibFunctionDeclaration>()
+    for (typeHandle in reader.TypeDefinitions) {
+        val typeDefinition = reader.GetTypeDefinition(typeHandle)
+        if (typeDefinition.IsNested) {
+            continue
+        }
+        val visibility = typeDefinition.Attributes.value__ and 7
+        if (visibility != 1) {
+            continue
+        }
+        val namespaceText = reader.GetString(typeDefinition.Namespace)
+        if (namespaceText != packageName) {
+            continue
+        }
+        val candidate = buildStdlibFunctionCandidates(
+            reader, typeDefinition, packageName, functionName, assemblyName, assemblyVersion, referencePath
+        )
+        if (candidate.error != null) {
+            return candidate
+        }
+        val candidateList = candidate.candidates
+        if (candidateList != null) {
+            var candidateIndex = 0
+            while (candidateIndex < candidateList.size) {
+                addStdlibCandidate(merged, candidateList[candidateIndex])
+                candidateIndex = candidateIndex + 1
+            }
+        }
+    }
+    return StdlibFunctionCandidate(merged, null)
+}
+
+fun resolveStdlibFunctionFamily(
+    referencePaths: List<String>,
+    packageName: String,
+    functionName: String
+): StdlibFunctionFamilyResolution {
+    val selected = mutableListOf<StdlibFunctionDeclaration>()
+    var selectedLoaded = false
+    var conflict = ""
+    var bindingAssemblySeen = false
+    var readErrorCount = 0
+    var referenceIndex = 0
+    while (referenceIndex < referencePaths.size) {
+        val referencePath = referencePaths[referenceIndex]
+        if (referencePath.length > 0) {
+            try {
+                val stream = File.OpenRead(referencePath)
+                try {
+                    val peReader = PEReader(stream)
+                    try {
+                        val reader = peReader.GetMetadataReader()
+                        if (reader.IsAssembly) {
+                            val assemblyDefinition = reader.GetAssemblyDefinition()
+                            val rawAssemblyName = reader.GetString(assemblyDefinition.Name)
+                            if (rawAssemblyName == "Kolt.Private.Stdlib") {
+                                bindingAssemblySeen = true
+                                val candidate = readStdlibFunctionCandidate(
+                                    reader, packageName, functionName, referencePath
+                                )
+                                if (candidate.error != null) {
+                                    if (conflict.length == 0) {
+                                        conflict = candidate.error
+                                    }
+                                } else {
+                                    val declarations = candidate.candidates
+                                    if (declarations != null) {
+                                        if (declarations.size > 0) {
+                                            if (!selectedLoaded) {
+                                                var copyIndex = 0
+                                                while (copyIndex < declarations.size) {
+                                                    selected.add(declarations[copyIndex])
+                                                    copyIndex = copyIndex + 1
+                                                }
+                                                selectedLoaded = true
+                                            } else {
+                                                var checkIndex = 0
+                                                while (checkIndex < declarations.size) {
+                                                    var found = false
+                                                    var existingIndex = 0
+                                                    while (existingIndex < selected.size) {
+                                                        if (sameStdlibFunctionDeclaration(
+                                                                selected[existingIndex], declarations[checkIndex]
+                                                            )
+                                                        ) {
+                                                            found = true
+                                                        }
+                                                        existingIndex = existingIndex + 1
+                                                    }
+                                                    if (!found) {
+                                                        conflict = "conflicting standard-library function declarations in Kolt.Private.Stdlib references"
+                                                    }
+                                                    checkIndex = checkIndex + 1
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } finally {
+                        peReader.Dispose()
+                    }
+                } finally {
+                    stream.Dispose()
+                }
+            } catch (exception: Exception) {
+                readErrorCount = readErrorCount + 1
+            }
+        }
+        referenceIndex = referenceIndex + 1
+    }
+    if (conflict.length > 0) {
+        return StdlibFunctionFamilyResolution(
+            emptyList(),
+            "standard-library function declaration resolution failed: " + conflict,
+            bindingAssemblySeen
+        )
+    }
+    if (!bindingAssemblySeen) {
+        if (readErrorCount > 0) {
+            return StdlibFunctionFamilyResolution(
+                emptyList(),
+                "Kolt.Private.Stdlib was not found in target compile references (unreadable references: " +
+                    readErrorCount.toString() + ")",
+                bindingAssemblySeen
+            )
+        }
+        return StdlibFunctionFamilyResolution(
+            emptyList(),
+            "Kolt.Private.Stdlib was not found in target compile references",
+            bindingAssemblySeen
+        )
+    }
+    return StdlibFunctionFamilyResolution(selected, null, bindingAssemblySeen)
+}

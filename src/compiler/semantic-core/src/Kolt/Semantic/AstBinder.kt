@@ -1,13 +1,13 @@
 /*
- * Kolt-authored semantic binder for the bounded #61 step-02/step-03/step-05/step-06 slices.
+ * Kolt-authored semantic binder for the bounded #61 step-02/step-03/step-05/step-06/step-07 slices.
  * Input: the real #59 typed AST obtained through the typed CLR API
- * (KoltFrontend.CheckExecutable -> ExecutableCheckResult.SourceFile).
- * Output: a bound model with logical signatures, exact source declaration links,
- * original AST spans, target CLR call identities, conditional/while statements,
- * initialized local declarations and assignments, IntArray construction/size/index
- * operations resolved from target compile references, binary operations, same-file
- * recursive/general Kotlin calls and return-reachability flow facts, or
- * source-located semantic diagnostics.
+ * (KoltFrontend.CheckExecutable -> ExecutableCheckResult.SourceFile) for one or more source files.
+ * Output: a bound model with logical signatures, exact source declaration links, package/import
+ * bindings (source, selected stdlib and target CLR), original AST spans, target CLR call
+ * identities, conditional/while statements, initialized local declarations, assignments and
+ * Unit expression statements, IntArray construction/size/index operations resolved from target
+ * compile references, binary operations, same-file/imported Kotlin calls, selected stdlib
+ * function calls and return-reachability flow facts, or source-located semantic diagnostics.
  *
  * The name-resolution, return-checking, call-applicability and flow mechanisms are
  * adapted from FIR sources pinned in PROVENANCE.md; the model has no dependency on BIR/CIR.
@@ -44,18 +44,43 @@ fun spanOf(span: TextSpan): SourceSpan = SourceSpan(span.Start, span.Length)
 
 class BindScopeState(var towerDataContext: FirTowerDataContext)
 
+class SourceInput(val sourcePath: String, val sourceText: String)
+
+class ModuleFunctionEntry(val signature: BoundSignature, val filePath: String)
+
+class ClrImportSlot(val path: String, val span: SourceSpan, val resolutionIndex: Int)
+
+class ParsedFileState(
+    val input: SourceInput,
+    val file: SourceFile,
+    val packageName: String?
+) {
+    val signatures: MutableList<BoundSignature?> = mutableListOf<BoundSignature?>()
+    var importScope: FirImportScope = FirImportScope(emptyList())
+    val sourceImports: MutableList<BoundSourceImport> = mutableListOf<BoundSourceImport>()
+    val stdlibImports: MutableList<BoundStdlibImport> = mutableListOf<BoundStdlibImport>()
+    val clrSlots: MutableList<ClrImportSlot> = mutableListOf<ClrImportSlot>()
+    val clrBindings: MutableList<ClrImportBinding> = mutableListOf<ClrImportBinding>()
+}
+
 class AstBinder(
-    val sourcePath: String,
-    val sourceText: String,
+    val inputs: List<SourceInput>,
     val compileReferencePaths: List<String>
 ) {
     val diagnostics: MutableList<SemanticDiagnostic> = mutableListOf<SemanticDiagnostic>()
+    private var currentSourcePath: String = ""
+    private var currentSourceText: String = ""
+    private var currentFileState: ParsedFileState? = null
     private var intArrayResolutionLoaded: Boolean = false
     private var intArrayResolution: IntArrayResolution? = null
     private var resolvedIntArrayDeclarations: IntArrayDeclarations? = null
+    private val moduleFunctions: MutableList<ModuleFunctionEntry> = mutableListOf<ModuleFunctionEntry>()
+    private val modulePackages: MutableList<String> = mutableListOf<String>()
+    private val usedStdlibFunctions: MutableList<StdlibFunctionDeclaration> = mutableListOf<StdlibFunctionDeclaration>()
+    private val stdlibResolutionCache: MutableMap<String, StdlibFunctionFamilyResolution> = mutableMapOf<String, StdlibFunctionFamilyResolution>()
 
     private fun report(id: String, span: SourceSpan, message: String) {
-        diagnostics.add(SemanticDiagnostic(id, message, span, sourcePath))
+        diagnostics.add(SemanticDiagnostic(id, message, span, currentSourcePath))
     }
 
     private fun intArrayDeclarations(usageSpan: SourceSpan, usage: String): IntArrayDeclarations? {
@@ -92,100 +117,482 @@ class AstBinder(
         return false
     }
 
-    fun bind(): BindResult {
-        val check = KoltFrontend.CheckExecutable(sourceText, sourcePath)
-        val admissionDiagnostics = mutableListOf<SemanticDiagnostic>()
-        var di = 0
-        val returnedDiagnostics = check.Diagnostics
-        while (di < returnedDiagnostics.Length) {
-            val diagnostic = returnedDiagnostics[di]
-            val diagnosticSpan = diagnostic.Location.SourceSpan
-            admissionDiagnostics.add(
-                SemanticDiagnostic(
-                    diagnostic.Id,
-                    diagnostic.GetMessage(),
-                    SourceSpan(diagnosticSpan.Start, diagnosticSpan.Length),
-                    sourcePath
+    private fun startsWithPrefix(text: String, prefix: String): Boolean {
+        if (text.length < prefix.length) {
+            return false
+        }
+        var i = 0
+        while (i < prefix.length) {
+            if (text.substring(i, i + 1) != prefix.substring(i, i + 1)) {
+                return false
+            }
+            i = i + 1
+        }
+        return true
+    }
+
+    private fun lastDotIndex(text: String): Int {
+        var lastDot = -1
+        var i = 0
+        while (i < text.length) {
+            if (text.substring(i, i + 1) == ".") {
+                lastDot = i
+            }
+            i = i + 1
+        }
+        return lastDot
+    }
+
+    private fun packagePrefixOf(importPath: String): String? {
+        val lastDot = lastDotIndex(importPath)
+        if (lastDot <= 0) {
+            return null
+        }
+        return importPath.substring(0, lastDot)
+    }
+
+    private fun simpleNameOf(importPath: String): String {
+        val lastDot = lastDotIndex(importPath)
+        if (lastDot < 0) {
+            return importPath
+        }
+        return importPath.substring(lastDot + 1, importPath.length)
+    }
+
+    private fun isKotlinStdlibPackage(packageName: String): Boolean {
+        return packageName == "kotlin" || startsWithPrefix(packageName, "kotlin.")
+    }
+
+    private fun sortedSourceInputs(): List<SourceInput> {
+        val sorted = mutableListOf<SourceInput>()
+        var copyIndex = 0
+        while (copyIndex < inputs.size) {
+            sorted.add(inputs[copyIndex])
+            copyIndex = copyIndex + 1
+        }
+        var i = 1
+        while (i < sorted.size) {
+            val item = sorted[i]
+            var j = i - 1
+            while (j >= 0 && sorted[j].sourcePath > item.sourcePath) {
+                sorted[j + 1] = sorted[j]
+                j = j - 1
+            }
+            sorted[j + 1] = item
+            i = i + 1
+        }
+        return sorted
+    }
+
+    private fun findModuleFunctionsByLogicalName(logicalName: String): List<ModuleFunctionEntry> {
+        val result = mutableListOf<ModuleFunctionEntry>()
+        var i = 0
+        while (i < moduleFunctions.size) {
+            if (moduleFunctions[i].signature.symbol.logicalName == logicalName) {
+                result.add(moduleFunctions[i])
+            }
+            i = i + 1
+        }
+        return result
+    }
+
+    private fun resolveStdlibFamily(packageName: String, functionName: String): StdlibFunctionFamilyResolution {
+        val key = packageName + "|" + functionName
+        val cached = stdlibResolutionCache[key]
+        if (cached != null) {
+            return cached
+        }
+        val resolution = resolveStdlibFunctionFamily(compileReferencePaths, packageName, functionName)
+        stdlibResolutionCache[key] = resolution
+        return resolution
+    }
+
+    private fun addUsedStdlibDeclaration(declaration: StdlibFunctionDeclaration) {
+        var i = 0
+        while (i < usedStdlibFunctions.size) {
+            val existing = usedStdlibFunctions[i]
+            if (existing.declarationId == declaration.declarationId &&
+                existing.clrSignature == declaration.clrSignature &&
+                existing.assemblyName == declaration.assemblyName) {
+                return
+            }
+            i = i + 1
+        }
+        usedStdlibFunctions.add(declaration)
+    }
+
+    private fun addSourceImportByName(
+        state: ParsedFileState,
+        simpleName: String,
+        binding: BoundSourceImport
+    ) {
+        var i = 0
+        while (i < state.sourceImports.size) {
+            val existing = state.sourceImports[i]
+            if (existing.simpleName == simpleName && existing !== binding &&
+                existing.target.declarationId != binding.target.declarationId) {
+                report(
+                    "KSE0020",
+                    binding.span,
+                    "ambiguous source import '" + sanitizeMetadataName(binding.path) + "': simple name '" + simpleName +
+                        "' is already bound to '" + sanitizeMetadataName(existing.path) + "'"
                 )
-            )
-            di = di + 1
+            }
+            i = i + 1
         }
+        i = 0
+        while (i < state.stdlibImports.size) {
+            if (state.stdlibImports[i].simpleName == simpleName) {
+                report(
+                    "KSE0020",
+                    binding.span,
+                    "ambiguous import for simple name '" + simpleName + "': source import '" +
+                        sanitizeMetadataName(binding.path) + "' conflicts with standard-library import '" +
+                        sanitizeMetadataName(state.stdlibImports[i].path) + "'"
+                )
+            }
+            i = i + 1
+        }
+        i = 0
+        while (i < state.clrBindings.size) {
+            if (state.clrBindings[i].simpleName == simpleName) {
+                report(
+                    "KSE0020",
+                    binding.span,
+                    "ambiguous import for simple name '" + simpleName + "': source import '" +
+                        sanitizeMetadataName(binding.path) + "' conflicts with CLR import"
+                )
+            }
+            i = i + 1
+        }
+        state.sourceImports.add(binding)
+    }
 
-        val file = check.SourceFile
-        if (check.HasErrors || file == null) {
-            return BindResult(null, admissionDiagnostics)
-        }
-
-        val packageName = file.PackageName
-        val importPaths = mutableListOf<String>()
-        var importIndex = 0
-        while (importIndex < file.Imports.Count) {
-            importPaths.add(file.Imports[importIndex].Path)
-            importIndex = importIndex + 1
-        }
-        val importResolutions = resolveClrImports(importPaths, compileReferencePaths)
-        var metadataErrorIndex = 0
-        while (metadataErrorIndex < importResolutions.metadataErrors.size) {
-            report(
-                "KSE0010",
-                SourceSpan(0, 0),
-                importResolutions.metadataErrors[metadataErrorIndex]
-            )
-            metadataErrorIndex = metadataErrorIndex + 1
-        }
-        val importBindings = mutableListOf<ClrImportBinding>()
-        importIndex = 0
-        while (importIndex < file.Imports.Count) {
-            val importDecl = file.Imports[importIndex]
-            val resolution = importResolutions.resolutions[importIndex]
-            if (resolution.error != null) {
-                report("KSE0007", spanOf(importDecl.Span), resolution.error)
-            } else {
-                val memberName = resolution.memberName
-                val owner = resolution.owner
-                if (memberName != null && owner != null) {
-                    importBindings.add(ClrImportBinding(memberName, owner, resolution.candidates))
-                } else {
+    private fun addStdlibImportByName(
+        state: ParsedFileState,
+        simpleName: String,
+        binding: BoundStdlibImport
+    ) {
+        var i = 0
+        while (i < state.stdlibImports.size) {
+            val existing = state.stdlibImports[i]
+            if (existing.simpleName == simpleName && existing !== binding) {
+                var same = existing.declarations.size == binding.declarations.size
+                if (same) {
+                    var d = 0
+                    while (d < existing.declarations.size) {
+                        if (existing.declarations[d].declarationId != binding.declarations[d].declarationId ||
+                            existing.declarations[d].clrSignature != binding.declarations[d].clrSignature) {
+                            same = false
+                        }
+                        d = d + 1
+                    }
+                }
+                if (!same) {
                     report(
-                        "KSE0007",
-                        spanOf(importDecl.Span),
-                        "unresolved or unsupported CLR member import '" + sanitizeMetadataName(importDecl.Path) + "'"
+                        "KSE0020",
+                        binding.span,
+                        "ambiguous standard-library import for simple name '" + simpleName + "': '" +
+                            sanitizeMetadataName(binding.path) + "' conflicts with '" +
+                            sanitizeMetadataName(existing.path) + "'"
                     )
                 }
             }
-            importIndex = importIndex + 1
+            i = i + 1
         }
-        val importScope = FirImportScope(importBindings)
-
-        // First pass: bind every function signature/symbol so calls (including recursion and
-        // forward references) resolve to an exact source declaration identity.
-        val signatures = mutableListOf<BoundSignature?>()
-        val seenFunctionNames = mutableListOf<String>()
-        var fi = 0
-        while (fi < file.Functions.Count) {
-            val functionDecl = file.Functions[fi]
-            signatures.add(bindSignature(functionDecl, packageName, seenFunctionNames))
-            fi = fi + 1
+        i = 0
+        while (i < state.sourceImports.size) {
+            if (state.sourceImports[i].simpleName == simpleName) {
+                report(
+                    "KSE0020",
+                    binding.span,
+                    "ambiguous import for simple name '" + simpleName + "': standard-library import '" +
+                        sanitizeMetadataName(binding.path) + "' conflicts with source import '" +
+                        sanitizeMetadataName(state.sourceImports[i].path) + "'"
+                )
+            }
+            i = i + 1
         }
+        i = 0
+        while (i < state.clrBindings.size) {
+            if (state.clrBindings[i].simpleName == simpleName) {
+                report(
+                    "KSE0020",
+                    binding.span,
+                    "ambiguous import for simple name '" + simpleName + "': standard-library import '" +
+                        sanitizeMetadataName(binding.path) + "' conflicts with CLR import"
+                )
+            }
+            i = i + 1
+        }
+        state.stdlibImports.add(binding)
+    }
 
-        val boundFunctions = mutableListOf<BoundFunction>()
-        var bodyIndex = 0
-        while (bodyIndex < file.Functions.Count) {
-            val functionDecl = file.Functions[bodyIndex]
-            val signature = signatures[bodyIndex]
-            if (signature != null) {
-                val bound = bindFunctionBody(functionDecl, signature, importScope, signatures)
-                if (bound != null) {
-                    boundFunctions.add(bound)
+    fun bind(): BindResult {
+        val sortedInputs = sortedSourceInputs()
+        val parsedFiles = mutableListOf<ParsedFileState>()
+        val admissionDiagnostics = mutableListOf<SemanticDiagnostic>()
+        var inputIndex = 0
+        while (inputIndex < sortedInputs.size) {
+            val input = sortedInputs[inputIndex]
+            val check = KoltFrontend.CheckExecutable(input.sourceText, input.sourcePath)
+            var di = 0
+            val returnedDiagnostics = check.Diagnostics
+            while (di < returnedDiagnostics.Length) {
+                val diagnostic = returnedDiagnostics[di]
+                val diagnosticSpan = diagnostic.Location.SourceSpan
+                admissionDiagnostics.add(
+                    SemanticDiagnostic(
+                        diagnostic.Id,
+                        diagnostic.GetMessage(),
+                        SourceSpan(diagnosticSpan.Start, diagnosticSpan.Length),
+                        input.sourcePath
+                    )
+                )
+                di = di + 1
+            }
+            val file = check.SourceFile
+            if (!check.HasErrors && file != null) {
+                val state = ParsedFileState(input, file, file.PackageName)
+                parsedFiles.add(state)
+                val packageName = file.PackageName
+                if (packageName != null && packageName.length > 0 && !containsName(modulePackages, packageName)) {
+                    modulePackages.add(packageName)
                 }
             }
-            bodyIndex = bodyIndex + 1
+            inputIndex = inputIndex + 1
+        }
+        if (admissionDiagnostics.size > 0) {
+            return BindResult(null, admissionDiagnostics)
+        }
+
+        // First pass: bind every function signature/symbol across all source files so calls
+        // (including recursion, forward and cross-file references) resolve to an exact source
+        // declaration identity independent of input file order.
+        var fileIndex = 0
+        while (fileIndex < parsedFiles.size) {
+            val state = parsedFiles[fileIndex]
+            currentSourcePath = state.input.sourcePath
+            currentSourceText = state.input.sourceText
+            val seenFunctionNames = mutableListOf<String>()
+            var fi = 0
+            while (fi < state.file.Functions.Count) {
+                val signature = bindSignature(state.file.Functions[fi], state.packageName, seenFunctionNames)
+                state.signatures.add(signature)
+                if (signature != null) {
+                    moduleFunctions.add(ModuleFunctionEntry(signature, state.input.sourcePath))
+                }
+                fi = fi + 1
+            }
+            fileIndex = fileIndex + 1
+        }
+
+        val seenLogicalNames = mutableListOf<String>()
+        val seenLogicalPaths = mutableListOf<String>()
+        var moduleIndex = 0
+        while (moduleIndex < moduleFunctions.size) {
+            val entry = moduleFunctions[moduleIndex]
+            val seenIndex = seenLogicalNames.indexOf(entry.signature.symbol.logicalName)
+            if (seenIndex >= 0) {
+                if (seenLogicalPaths[seenIndex] != entry.filePath) {
+                    currentSourcePath = entry.filePath
+                    report(
+                        "KSE0005",
+                        entry.signature.symbol.nameSpan,
+                        "duplicate function declaration '" + entry.signature.symbol.logicalName + "' across source files"
+                    )
+                }
+            } else {
+                seenLogicalNames.add(entry.signature.symbol.logicalName)
+                seenLogicalPaths.add(entry.filePath)
+            }
+            moduleIndex = moduleIndex + 1
+        }
+
+        // Resolve each file's imports: source declarations in this compilation, selected stdlib
+        // top-level functions from Kolt.Private.Stdlib metadata, or existing CLR member imports.
+        val allClrPaths = mutableListOf<String>()
+        fileIndex = 0
+        while (fileIndex < parsedFiles.size) {
+            val state = parsedFiles[fileIndex]
+            currentSourcePath = state.input.sourcePath
+            currentSourceText = state.input.sourceText
+            var importIndex = 0
+            while (importIndex < state.file.Imports.Count) {
+                val importDecl = state.file.Imports[importIndex]
+                val path = importDecl.Path
+                val importSpan = spanOf(importDecl.Span)
+                val simpleName = simpleNameOf(path)
+                val logicalMatches = findModuleFunctionsByLogicalName(path)
+                val splitPackage = packagePrefixOf(path)
+                val inSourcePackage = splitPackage != null && containsName(modulePackages, splitPackage)
+                if (logicalMatches.size > 0 || inSourcePackage) {
+                    if (logicalMatches.size == 1) {
+                        val target = logicalMatches[0].signature.symbol
+                        val binding = BoundSourceImport(path, importSpan, simpleName, target)
+                        addSourceImportByName(state, simpleName, binding)
+                    } else if (logicalMatches.size > 1) {
+                        report(
+                            "KSE0020",
+                            importSpan,
+                            "ambiguous source import '" + sanitizeMetadataName(path) + "': " +
+                                logicalMatches.size.toString() + " declarations in this compilation"
+                        )
+                    } else {
+                        report(
+                            "KSE0020",
+                            importSpan,
+                            "unresolved source import '" + sanitizeMetadataName(path) +
+                                "' in source packages of this compilation"
+                        )
+                    }
+                } else if (splitPackage != null && isKotlinStdlibPackage(splitPackage)) {
+                    if (simpleName.length == 0) {
+                        report(
+                            "KSE0021",
+                            importSpan,
+                            "unresolved or unsupported standard-library import '" + sanitizeMetadataName(path) + "'"
+                        )
+                    } else {
+                        val resolution = resolveStdlibFamily(splitPackage, simpleName)
+                        var problem = resolution.error
+                        if (problem == null && resolution.candidates.size == 0) {
+                            problem = "standard-library function '" + sanitizeMetadataName(path) +
+                                "' was not found in Kolt.Private.Stdlib within target compile references"
+                        }
+                        if (problem != null) {
+                            report(
+                                "KSE0021",
+                                importSpan,
+                                "standard-library import '" + sanitizeMetadataName(path) + "' failed: " + problem
+                            )
+                        } else {
+                            val binding = BoundStdlibImport(path, importSpan, simpleName, resolution.candidates)
+                            addStdlibImportByName(state, simpleName, binding)
+                        }
+                    }
+                } else {
+                    val resolutionIndex = allClrPaths.size
+                    allClrPaths.add(path)
+                    state.clrSlots.add(ClrImportSlot(path, importSpan, resolutionIndex))
+                }
+                importIndex = importIndex + 1
+            }
+            fileIndex = fileIndex + 1
+        }
+
+        if (allClrPaths.size > 0) {
+            val importResolutions = resolveClrImports(allClrPaths, compileReferencePaths)
+            if (parsedFiles.size > 0) {
+                currentSourcePath = parsedFiles[0].input.sourcePath
+            }
+            var metadataErrorIndex = 0
+            while (metadataErrorIndex < importResolutions.metadataErrors.size) {
+                report(
+                    "KSE0010",
+                    SourceSpan(0, 0),
+                    importResolutions.metadataErrors[metadataErrorIndex]
+                )
+                metadataErrorIndex = metadataErrorIndex + 1
+            }
+            fileIndex = 0
+            while (fileIndex < parsedFiles.size) {
+                val state = parsedFiles[fileIndex]
+                currentSourcePath = state.input.sourcePath
+                var slotIndex = 0
+                while (slotIndex < state.clrSlots.size) {
+                    val slot = state.clrSlots[slotIndex]
+                    val resolution = importResolutions.resolutions[slot.resolutionIndex]
+                    if (resolution.error != null) {
+                        report("KSE0007", slot.span, resolution.error)
+                    } else {
+                        val memberName = resolution.memberName
+                        val owner = resolution.owner
+                        if (memberName != null && owner != null) {
+                            val binding = ClrImportBinding(memberName, owner, resolution.candidates)
+                            state.clrBindings.add(binding)
+                            var sourceIndex = 0
+                            while (sourceIndex < state.sourceImports.size) {
+                                if (state.sourceImports[sourceIndex].simpleName == memberName) {
+                                    report(
+                                        "KSE0020",
+                                        state.sourceImports[sourceIndex].span,
+                                        "ambiguous import for simple name '" + memberName +
+                                            "': source import conflicts with CLR import"
+                                    )
+                                }
+                                sourceIndex = sourceIndex + 1
+                            }
+                            sourceIndex = 0
+                            while (sourceIndex < state.stdlibImports.size) {
+                                if (state.stdlibImports[sourceIndex].simpleName == memberName) {
+                                    report(
+                                        "KSE0020",
+                                        state.stdlibImports[sourceIndex].span,
+                                        "ambiguous import for simple name '" + memberName +
+                                            "': standard-library import conflicts with CLR import"
+                                    )
+                                }
+                                sourceIndex = sourceIndex + 1
+                            }
+                        } else {
+                            report(
+                                "KSE0007",
+                                slot.span,
+                                "unresolved or unsupported CLR member import '" + sanitizeMetadataName(slot.path) + "'"
+                            )
+                        }
+                    }
+                    slotIndex = slotIndex + 1
+                }
+                fileIndex = fileIndex + 1
+            }
+        }
+
+        fileIndex = 0
+        while (fileIndex < parsedFiles.size) {
+            val state = parsedFiles[fileIndex]
+            state.importScope = FirImportScope(state.clrBindings)
+            fileIndex = fileIndex + 1
+        }
+
+        val boundFiles = mutableListOf<BoundFile>()
+        fileIndex = 0
+        while (fileIndex < parsedFiles.size) {
+            val state = parsedFiles[fileIndex]
+            currentSourcePath = state.input.sourcePath
+            currentSourceText = state.input.sourceText
+            currentFileState = state
+            val boundFunctions = mutableListOf<BoundFunction>()
+            var bodyIndex = 0
+            while (bodyIndex < state.file.Functions.Count) {
+                val functionDecl = state.file.Functions[bodyIndex]
+                val signature = state.signatures[bodyIndex]
+                if (signature != null) {
+                    val bound = bindFunctionBody(functionDecl, signature, state.importScope, state.signatures)
+                    if (bound != null) {
+                        boundFunctions.add(bound)
+                    }
+                }
+                bodyIndex = bodyIndex + 1
+            }
+            boundFiles.add(
+                BoundFile(
+                    state.input.sourcePath,
+                    state.packageName,
+                    boundFunctions,
+                    resolvedIntArrayDeclarations,
+                    state.sourceImports,
+                    state.stdlibImports
+                )
+            )
+            fileIndex = fileIndex + 1
         }
 
         if (diagnostics.size > 0) {
             return BindResult(null, diagnostics)
         }
-        return BindResult(BoundFile(sourcePath, packageName, boundFunctions, resolvedIntArrayDeclarations), diagnostics)
+        return BindResult(BoundCompilation(boundFiles, usedStdlibFunctions), diagnostics)
     }
 
     private fun bindSignature(
@@ -196,7 +603,7 @@ class AstBinder(
         val functionSpan = spanOf(functionDecl.Span)
         val nameSpan = spanOf(functionDecl.NameSpan)
         val logicalName = if (packageName != null) packageName + "." + functionDecl.Name else functionDecl.Name
-        val functionDeclarationId = "kolt-source-v1:" + sourcePath + "#" + logicalName +
+        val functionDeclarationId = "kolt-source-v1:" + currentSourcePath + "#" + logicalName +
             "@" + functionSpan.start.toString() + ":" + functionSpan.length.toString()
 
         if (containsName(seenFunctionNames, functionDecl.Name)) {
@@ -289,7 +696,9 @@ class AstBinder(
             returnType,
             returnTypeSpan,
             nameSpan,
-            functionSpan
+            functionSpan,
+            currentSourcePath,
+            packageName
         )
         return BoundSignature(functionSymbol, boundParameters)
     }
@@ -386,6 +795,29 @@ class AstBinder(
         }
         if (statement is AssignmentStmt) {
             return bindAssignment(statement, scopeState, ownerFunctionId, importScope, signatures)
+        }
+        if (statement is ExpressionStmt) {
+            val expression = bindExpression(
+                statement.Expression,
+                scopeState.towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (expression == null) {
+                return null
+            }
+            val statementSpan = spanOf(statement.Span)
+            if (expression.type.name != "Unit") {
+                report(
+                    "KSE0002",
+                    statementSpan,
+                    "expression statement must have type Unit but found " + expression.type.name +
+                        " in the bounded slice"
+                )
+                return null
+            }
+            return BoundExpressionStatement(statementSpan, expression)
         }
         reportUnsupportedStatement(statement)
         return null
@@ -951,6 +1383,143 @@ class AstBinder(
         return null
     }
 
+    private fun bindSourceCall(
+        callSpan: SourceSpan,
+        calleeName: String,
+        target: FirNamedFunctionSymbol,
+        boundArguments: List<BoundExpression>
+    ): BoundExpression? {
+        var matches = boundArguments.size == target.parameters.size
+        if (matches) {
+            var argIndex = 0
+            while (argIndex < boundArguments.size) {
+                if (boundArguments[argIndex].type.name != target.parameters[argIndex].type.name) {
+                    matches = false
+                }
+                argIndex = argIndex + 1
+            }
+        }
+        if (!matches) {
+            report(
+                "KSE0011",
+                callSpan,
+                "no applicable Kotlin function declaration for call '" + calleeName +
+                    "' with argument types (" + argumentTypesText(boundArguments) + ")"
+            )
+            return null
+        }
+        return BoundKotlinCall(callSpan, calleeName, boundArguments, target)
+    }
+
+    private fun selectStdlibCall(
+        callSpan: SourceSpan,
+        calleeName: String,
+        boundArguments: List<BoundExpression>,
+        candidates: List<StdlibFunctionDeclaration>
+    ): BoundExpression? {
+        val applicable = mutableListOf<StdlibFunctionDeclaration>()
+        var candidateIndex = 0
+        while (candidateIndex < candidates.size) {
+            val candidate = candidates[candidateIndex]
+            var matches = candidate.parameterTypes.size == boundArguments.size
+            if (matches) {
+                var argIndex = 0
+                while (argIndex < boundArguments.size) {
+                    if (!isAssignableArgument(
+                            boundArguments[argIndex].type,
+                            candidate.parameterTypes[argIndex]
+                        )
+                    ) {
+                        matches = false
+                    }
+                    argIndex = argIndex + 1
+                }
+            }
+            if (matches) {
+                applicable.add(candidate)
+            }
+            candidateIndex = candidateIndex + 1
+        }
+        if (applicable.size == 0) {
+            report(
+                "KSE0022",
+                callSpan,
+                "no applicable standard-library function declaration for call '" + calleeName +
+                    "' with argument types (" + argumentTypesText(boundArguments) +
+                    ") in Kolt.Private.Stdlib target compile references"
+            )
+            return null
+        }
+        if (applicable.size > 1) {
+            report(
+                "KSE0023",
+                callSpan,
+                "ambiguous standard-library function declaration for call '" + calleeName +
+                    "': " + applicable.size.toString() + " applicable declarations"
+            )
+            return null
+        }
+        val selected = applicable[0]
+        addUsedStdlibDeclaration(selected)
+        return BoundStdlibCall(callSpan, calleeName, boundArguments, selected)
+    }
+
+    private fun findSourceImport(simpleName: String): BoundSourceImport? {
+        val state = currentFileState
+        if (state == null) {
+            return null
+        }
+        var found: BoundSourceImport? = null
+        var i = 0
+        while (i < state.sourceImports.size) {
+            val binding = state.sourceImports[i]
+            if (binding.simpleName == simpleName) {
+                if (found == null) {
+                    found = binding
+                } else if (found.target.declarationId != binding.target.declarationId) {
+                    return null
+                }
+            }
+            i = i + 1
+        }
+        return found
+    }
+
+    private fun findStdlibImport(simpleName: String): BoundStdlibImport? {
+        val state = currentFileState
+        if (state == null) {
+            return null
+        }
+        var found: BoundStdlibImport? = null
+        var i = 0
+        while (i < state.stdlibImports.size) {
+            val binding = state.stdlibImports[i]
+            if (binding.simpleName == simpleName) {
+                if (found == null) {
+                    found = binding
+                } else {
+                    val first = found
+                    var same = first.declarations.size == binding.declarations.size
+                    if (same) {
+                        var d = 0
+                        while (d < first.declarations.size) {
+                            if (first.declarations[d].declarationId != binding.declarations[d].declarationId ||
+                                first.declarations[d].clrSignature != binding.declarations[d].clrSignature) {
+                                same = false
+                            }
+                            d = d + 1
+                        }
+                    }
+                    if (!same) {
+                        return null
+                    }
+                }
+            }
+            i = i + 1
+        }
+        return found
+    }
+
     private fun bindCall(
         call: CallExpr,
         towerDataContext: FirTowerDataContext,
@@ -963,7 +1532,6 @@ class AstBinder(
         var argumentIndex = 0
         while (argumentIndex < call.Arguments.Count) {
             val argumentExpression = call.Arguments[argumentIndex]
-            val argumentSpan = spanOf(argumentExpression.Span)
             val boundArgument = bindExpression(
                 argumentExpression,
                 towerDataContext,
@@ -980,27 +1548,61 @@ class AstBinder(
 
         val declared = findDeclaredFunction(signatures, call.CalleeName)
         if (declared != null) {
-            val target = declared.symbol
-            var matches = boundArguments.size == target.parameters.size
-            if (matches) {
-                var argIndex = 0
-                while (argIndex < boundArguments.size) {
-                    if (boundArguments[argIndex].type.name != target.parameters[argIndex].type.name) {
-                        matches = false
+            return bindSourceCall(callSpan, call.CalleeName, declared.symbol, boundArguments)
+        }
+
+        val sourceImport = findSourceImport(call.CalleeName)
+        if (sourceImport != null) {
+            return bindSourceCall(callSpan, call.CalleeName, sourceImport.target, boundArguments)
+        }
+
+        val stdlibImport = findStdlibImport(call.CalleeName)
+        if (stdlibImport != null) {
+            return selectStdlibCall(callSpan, call.CalleeName, boundArguments, stdlibImport.declarations)
+        }
+
+        val lookup = importScope.processFunctionsByName(call.CalleeName)
+        if (lookup.found && lookup.candidates.size > 0) {
+            val applicable = mutableListOf<ClrMethodSymbol>()
+            var candidateIndex = 0
+            while (candidateIndex < lookup.candidates.size) {
+                val candidate = lookup.candidates[candidateIndex]
+                var matches = candidate.supported && candidate.argumentTypes.size == boundArguments.size
+                if (matches) {
+                    var argIndex = 0
+                    while (argIndex < boundArguments.size) {
+                        if (candidate.argumentTypes[argIndex].name != boundArguments[argIndex].type.name) {
+                            matches = false
+                        }
+                        argIndex = argIndex + 1
                     }
-                    argIndex = argIndex + 1
                 }
+                if (matches) {
+                    applicable.add(candidate)
+                }
+                candidateIndex = candidateIndex + 1
             }
-            if (!matches) {
+
+            if (applicable.size == 0) {
                 report(
-                    "KSE0011",
+                    "KSE0008",
                     callSpan,
-                    "no applicable Kotlin function declaration for call '" + call.CalleeName +
-                        "' with argument types (" + argumentTypesText(boundArguments) + ")"
+                    "no applicable public static CLR member for call '" + call.CalleeName +
+                        "' with argument types (" + argumentTypesText(boundArguments) +
+                        ") in target compile references"
                 )
                 return null
             }
-            return BoundKotlinCall(callSpan, call.CalleeName, boundArguments, target)
+            if (applicable.size > 1) {
+                report(
+                    "KSE0009",
+                    callSpan,
+                    "ambiguous public static CLR member for call '" + call.CalleeName +
+                        "': " + applicable.size.toString() + " applicable declarations"
+                )
+                return null
+            }
+            return BoundCall(callSpan, call.CalleeName, boundArguments, applicable[0])
         }
 
         if (call.CalleeName == "IntArray") {
@@ -1028,57 +1630,30 @@ class AstBinder(
             return BoundIntArrayNew(callSpan, sizeArgument, declarations)
         }
 
-        val lookup = importScope.processFunctionsByName(call.CalleeName)
-        if (!lookup.found || lookup.candidates.size == 0) {
+        // Kotlin default-import package for the bounded stdlib slice: resolve the top-level
+        // function family from the exact Kolt.Private.Stdlib binding metadata in the target
+        // compile references (never from runtime assemblies or name/arity substitution).
+        val defaultStdlib = resolveStdlibFamily("kotlin.io", call.CalleeName)
+        if (defaultStdlib.error != null) {
             report(
-                "KSE0008",
+                "KSE0021",
                 callSpan,
-                "no applicable public static CLR member for call '" + call.CalleeName +
-                    "' in target compile references"
+                "standard-library declaration resolution failed for call '" + call.CalleeName +
+                    "': " + defaultStdlib.error
             )
             return null
+        }
+        if (defaultStdlib.candidates.size > 0) {
+            return selectStdlibCall(callSpan, call.CalleeName, boundArguments, defaultStdlib.candidates)
         }
 
-        val applicable = mutableListOf<ClrMethodSymbol>()
-        var candidateIndex = 0
-        while (candidateIndex < lookup.candidates.size) {
-            val candidate = lookup.candidates[candidateIndex]
-            var matches = candidate.supported && candidate.argumentTypes.size == boundArguments.size
-            if (matches) {
-                var argIndex = 0
-                while (argIndex < boundArguments.size) {
-                    if (candidate.argumentTypes[argIndex].name != boundArguments[argIndex].type.name) {
-                        matches = false
-                    }
-                    argIndex = argIndex + 1
-                }
-            }
-            if (matches) {
-                applicable.add(candidate)
-            }
-            candidateIndex = candidateIndex + 1
-        }
-
-        if (applicable.size == 0) {
-            report(
-                "KSE0008",
-                callSpan,
-                "no applicable public static CLR member for call '" + call.CalleeName +
-                    "' with argument types (" + argumentTypesText(boundArguments) +
-                    ") in target compile references"
-            )
-            return null
-        }
-        if (applicable.size > 1) {
-            report(
-                "KSE0009",
-                callSpan,
-                "ambiguous public static CLR member for call '" + call.CalleeName +
-                    "': " + applicable.size.toString() + " applicable declarations"
-            )
-            return null
-        }
-        return BoundCall(callSpan, call.CalleeName, boundArguments, applicable[0])
+        report(
+            "KSE0008",
+            callSpan,
+            "no applicable public static CLR member for call '" + call.CalleeName +
+                "' in target compile references"
+        )
+        return null
     }
 
     private fun argumentTypesText(arguments: List<BoundExpression>): String {
@@ -1112,6 +1687,11 @@ class AstBinder(
     }
 }
 
+fun analyzeSources(inputs: List<SourceInput>, compileReferencePaths: List<String>): BindResult {
+    val binder = AstBinder(inputs, compileReferencePaths)
+    return binder.bind()
+}
+
 fun analyzeSource(sourcePath: String, sourceText: String): BindResult {
     return analyzeSource(sourcePath, sourceText, emptyList())
 }
@@ -1121,6 +1701,7 @@ fun analyzeSource(
     sourceText: String,
     compileReferencePaths: List<String>
 ): BindResult {
-    val binder = AstBinder(sourcePath, sourceText, compileReferencePaths)
-    return binder.bind()
+    val inputs = mutableListOf<SourceInput>()
+    inputs.add(SourceInput(sourcePath, sourceText))
+    return analyzeSources(inputs, compileReferencePaths)
 }

@@ -5,10 +5,10 @@
  * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  *
- * Kolt adaptation for the bounded #61 step-02/step-06 slices: a minimal FIR-style symbol model
- * carrying the source declaration identity, logical type, mutability and authored source span.
- * Generic frames, receiver/context parameters, status, contracts and lazy resolve phases
- * are intentionally omitted; see PROVENANCE.md.
+ * Kolt adaptation for the bounded #61 step-02/step-07 slices: a minimal FIR-style symbol model
+ * carrying the source declaration identity, logical type, mutability, authored source span and
+ * source file/package for cross-file call selection. Generic frames, receiver/context parameters,
+ * status, contracts and lazy resolve phases are intentionally omitted; see PROVENANCE.md.
  */
 
 package Kolt.Semantic
@@ -19,6 +19,7 @@ fun logicalIntType(): LogicalType = LogicalType("Int")
 fun logicalBooleanType(): LogicalType = LogicalType("Boolean")
 fun logicalUnitType(): LogicalType = LogicalType("Unit")
 fun logicalIntArrayType(): LogicalType = LogicalType("IntArray")
+fun logicalAnyType(): LogicalType = LogicalType("Any?")
 
 fun resolveLogicalType(typeName: String): LogicalType? {
     if (typeName == "Int") {
@@ -31,6 +32,15 @@ fun resolveLogicalType(typeName: String): LogicalType? {
         return logicalUnitType()
     }
     return null
+}
+
+// Bounded applicability of a source expression to a stdlib parameter: exact logical type, or the
+// nullable Any parameter of selected stdlib functions (Kotlin value types are assignable to Any?).
+fun isAssignableArgument(argument: LogicalType, parameter: LogicalType): Boolean {
+    if (argument.name == parameter.name) {
+        return true
+    }
+    return parameter.name == "Any?" || parameter.name == "Any"
 }
 
 fun resolveLocalDeclaredType(typeName: String): LogicalType? {
@@ -72,7 +82,9 @@ class FirNamedFunctionSymbol(
     val returnType: LogicalType,
     val returnTypeSpan: SourceSpan,
     val nameSpan: SourceSpan,
-    span: SourceSpan
+    span: SourceSpan,
+    val sourcePath: String,
+    val packageName: String?
 ) : FirBasedSymbol(declarationId, name, span) {
     fun logicalSignature(): String {
         var text = logicalName + "("
