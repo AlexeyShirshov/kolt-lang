@@ -1,4 +1,4 @@
-# Kolt-authored semantic core (#61, step-02/step-03/step-04/step-05/step-06/step-07/step-08 slice)
+# Kolt-authored semantic core (#61, step-02/step-03/step-04/step-05/step-06/step-07/step-08/step-09 slice)
 
 This component is the first production-shaped Kolt-authored consumer of the #59 typed AST.
 It is built by the inherited stage-0 toolchain (`scripts/kolt.sh`) into `Kolt.Semantic.dll`
@@ -384,6 +384,54 @@ dotnet build/ilemit-bin/ilemit.dll <app-out-dir> SeparateApp \
 dotnet <app-out-dir>/SeparateApp.dll   # writes: 285
 ```
 
+The step-09 case is the recursive `fib` workload of step 05 moved across the same
+separate-compilation boundary: the producer library (recursive `fibmath.fib`, recursion
+internal to the producer assembly) is built first to its own assembly, then the consuming
+application is compiled on stage 1 **without the producer source**. The three command
+groups stay separate — bootstrap (stage-0 toolchain build, above), obtaining the
+dependency (1a/1b below, a consumer-side stage-1 compilation of the library source), and
+compiling the application (2a–2c):
+
+```sh
+# 1a. Bind the fib producer library source alone and emit its BIR:
+dotnet build/semantic-core/Kolt.Semantic.dll \
+  tests/semantic-core/fixtures/step09/library/fib.kolt \
+  --compile-refs "<compile-refs>" --emit-bir <fib-lib.bir.json>
+
+# 1b. Lower + emit the producer dependency assembly:
+dotnet build/bir2cir-bin/bir2cir.dll <fib-lib-cir-dir> --compile-refs "<compile-refs>" <fib-lib.bir.json>
+dotnet build/ilemit-bin/ilemit.dll <fib-lib-out-dir> KoltFibLib \
+  --compile-refs "<compile-refs>" --runtime-refs "<runtime-refs-with-Kolt.Stdlib.dll>" \
+  --target-framework-moniker ".NETCoreApp,Version=v10.0" <fib-lib-cir-dir>/*.cir.json
+# (copy Kolt.Stdlib.dll beside KoltFibLib.dll in <fib-lib-out-dir> for execution checks)
+```
+
+Then compile the consuming application **without the producer source**: the only source
+input is the application file, and the producer assembly joins the compile-reference set
+(`<compile-refs-with-fib-lib>` = `<compile-refs>;<fib-lib-out-dir>/KoltFibLib.dll`):
+
+```sh
+# 2a. Bind only the app source (import fibmath.fib resolves from producer metadata;
+#     the producer declaration identity is carried verbatim, distinct from the
+#     physical CLR assembly/owner/signature; compile-reference order never selects):
+dotnet build/semantic-core/Kolt.Semantic.dll \
+  tests/semantic-core/fixtures/step09/app/main.kolt \
+  --compile-refs "<compile-refs-with-fib-lib>" --emit-bir <fib-app.bir.json>
+
+# 2b. Lower + emit the application (runtime refs include the producer dependency,
+#     the ordinary CLR runtime twin and Kolt.Stdlib.dll):
+dotnet build/bir2cir-bin/bir2cir.dll <fib-app-cir-dir> \
+  --compile-refs "<compile-refs-with-fib-lib>" <fib-app.bir.json>
+dotnet build/ilemit-bin/ilemit.dll <fib-app-out-dir> FibSeparateApp \
+  --compile-refs "<compile-refs-with-fib-lib>" \
+  --runtime-refs "<runtime-refs-with-fib-lib-and-target-and-Kolt.Stdlib.dll>" \
+  --target-framework-moniker ".NETCoreApp,Version=v10.0" <fib-app-cir-dir>/*.cir.json
+
+# 2c. Run the compiled entry point (copy KoltFibLib.dll, the ordinary CLR runtime
+#     twin and Kolt.Stdlib.dll beside FibSeparateApp.dll, plus a runtimeconfig.json):
+dotnet <fib-app-out-dir>/FibSeparateApp.dll   # writes: 55
+```
+
 The same single-file commands run for the other stage-1 cases (`add.kolt`, `choose-bool.kolt`,
 `fib.kolt`, `triangular.kolt`, `array-loop.kolt`); `fib.kolt` uses no CLR target import, so any
 compile-reference list works, while `add.kolt`/`choose-bool.kolt`/`sum-squares.kolt`/
@@ -419,7 +467,9 @@ bash tests/semantic-core/run.sh
 # windowSum(5)=19; step07 multi-file/two-package main+math -> observable stdout 285
 # in forward/reversed input order with identical model/BIR; step08 separate compilation:
 # producer KoltMathLib built first, app compiled without producer source -> observable
-# stdout 285, combined(10)=327 with ordinary CLR Add, Boolean-signature discrimination),
+# stdout 285, combined(10)=327 with ordinary CLR Add, Boolean-signature discrimination;
+# step09 separately compiled recursive fib library consumed without producer source ->
+# observable stdout 55, producer-first/producer-last compile refs identical model+BIR),
 # wrong-arity/incomplete-return/IntArray type and stdlib-metadata/step07/step08
 # import/call refusals (span diagnostics, no BIR/assembly):
 bash tests/semantic-core/run-stage1.sh
@@ -443,7 +493,13 @@ top-level function of a separately compiled Kolt library (`math.sumSquares(Int):
 resolved from producer metadata carriers in the exact compile-reference set — without the
 producer source in the consuming compilation — called alongside one already-supported
 ordinary CLR static method, with producer logical identity preserved verbatim to emission and
-missing/conflicting identity facts refused by span diagnostics. Full operator/scope/definite-assignment matrices, `if` expressions, unary or
+missing/conflicting identity facts refused by span diagnostics. Step 09 adds no new
+resolution rule: the same separate-compilation path now also carries the recursive
+`fibmath.fib(Int): Int` producer workload (recursion internal to the producer assembly)
+to `fib(10)=55` in a consumer compiled without the producer source, with
+compile-reference order proven irrelevant to selection and to model/BIR output;
+unresolvable, inapplicable and conflicting fib declarations are refused by the same
+span diagnostics (`KSE0007`/`KSE0025`/`KSE0024`) in either reference order. Full operator/scope/definite-assignment matrices, `if` expressions, unary or
 logical operators, broader separate-compilation/Kolt library matrices (program-level
 workloads, metaclasses, reference/runtime twin matrices, all overloads) and general cross-project scenarios, arbitrary
 default-import packages beyond bounded `kotlin.io`, general overload resolution,

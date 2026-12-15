@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step-04/step-05/step-06/step-07/step-08 stage-1 gate for issue-61.
+# Step-04/step-05/step-06/step-07/step-08/step-09 stage-1 gate for issue-61.
 #
 # Stage 0 (Java/koltc/Gradle/KLIB projection allowed, recorded): build the Kolt-authored
 # semantic core + temporary BIR bridge with the inherited toolchain, build the ordinary CLR
@@ -767,9 +767,143 @@ step08_refusal carrierless-identity KSE0024 "math.sumSquares" "has no KotlinDecl
 step08_refusal conflicting-producers KSE0024 "math.sumSquares" "conflicting Kolt library function declarations" \
 	"$CLR_COMPILE_REFS;$STEP08_PROD_DLL;$STEP08_CONFLICT_DLL" "$STEP08_FIXTURES/app/main.kolt"
 
+echo "== semantic-core-stage1: separately compiled recursive Fib library consumed without producer source (step 09) =="
+STEP09_FIXTURES="$FIXTURES/step09"
+STEP09_RUNTIME_STDLIB="$STEP08_RUNTIME_STDLIB"
+
+step09_build_producer() { # <name> <source> <assembly> <type> <function> <expected> <argspec...>
+	local name="$1"
+	local source="$2"
+	local assembly_name="$3"
+	local type_name="$4"
+	local function_name="$5"
+	local expected="$6"
+	shift 6
+	local dir="$STAGE1/producer-$name"
+	mkdir -p "$dir/cir" "$dir/app"
+	local marker="$WORK/producer-$name.marker"
+	rm -f "$marker"
+	STAGE1_MARKER="$marker"
+	local rc=0
+	run_stage1 "$dir/adapter.log" "$CORE_DLL" "$source" --compile-refs "$CLR_COMPILE_REFS" --emit-bir "$dir/producer.bir.json" || rc=$?
+	echo "case=producer-$name stage1-adapter rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$dir/adapter.log"; die "producer-$name: adapter failed"; }
+	python3 "$HERE/verify_step09.py" producer-decl "$dir/adapter.log" > "$dir/decl.txt"
+	rc=0
+	run_stage1 "$dir/bir2cir.log" "$BIR2CIR_DLL" "$dir/cir" --compile-refs "$CLR_COMPILE_REFS" "$dir/producer.bir.json" || rc=$?
+	echo "case=producer-$name stage1-bir2cir rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$dir/bir2cir.log"; die "producer-$name: bir2cir failed"; }
+	rc=0
+	run_stage1 "$dir/ilemit.log" "$ILEMIT_DLL" "$dir/app" "$assembly_name" \
+		--compile-refs "$CLR_COMPILE_REFS" --runtime-refs "$CLR_RUNTIME_DLL" \
+		--target-framework-moniker ".NETCoreApp,Version=v10.0" "$dir/cir/"*.cir.json || rc=$?
+	echo "case=producer-$name stage1-ilemit rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$dir/ilemit.log"; die "producer-$name: ilemit failed"; }
+	[[ -s "$dir/app/$assembly_name.dll" ]] || die "producer-$name: ilemit did not emit $assembly_name.dll"
+	cp "$STEP09_RUNTIME_STDLIB" "$dir/app/Kolt.Stdlib.dll"
+	[[ ! -e "$marker" ]] || die "producer-$name: target code executed during compilation"
+	rc=0
+	run_stage1 "$dir/run.log" "$RUNNER_DLL" run "$dir/app" "$assembly_name.dll" "$type_name" "$function_name" "$expected" "$@" || rc=$?
+	echo "case=producer-$name run-direct rc=$rc"
+	sed 's/^/  | /' "$dir/run.log"
+	[[ "$rc" -eq 0 ]] || die "producer-$name: direct execution did not produce expected result"
+	grep -Fq "RESULT=$expected EXPECTED=$expected" "$dir/run.log" || die "producer-$name: missing expected result line"
+	echo "producer-$name: assembly=$assembly_name.dll decl=$(cat "$dir/decl.txt")"
+}
+
+mkdir -p "$WORK/conflict-src09"
+cp "$STEP09_FIXTURES/library/fib.kolt" "$WORK/conflict-src09/fib.kolt"
+step09_build_producer fiblib "$STEP09_FIXTURES/library/fib.kolt" KoltFibLib fibmath.FibKt fib 55 int:10
+step09_build_producer fibconflict "$WORK/conflict-src09/fib.kolt" KoltFibConflictLib fibmath.FibKt fib 55 int:10
+STEP09_PROD_DLL="$STAGE1/producer-fiblib/app/KoltFibLib.dll"
+STEP09_PROD_DECL="$(cat "$STAGE1/producer-fiblib/decl.txt")"
+STEP09_CONFLICT_DLL="$STAGE1/producer-fibconflict/app/KoltFibConflictLib.dll"
+[[ -s "$STEP09_PROD_DLL" && -s "$STEP09_CONFLICT_DLL" ]] || die "step09: fib producer assemblies missing"
+[[ -n "$STEP09_PROD_DECL" ]] || die "step09: fib producer declaration identity missing"
+STEP09_REFS="$CLR_COMPILE_REFS;$STEP09_PROD_DLL"
+STEP09_RUNTIME_REFS="$CLR_RUNTIME_DLL;$STEP09_RUNTIME_STDLIB;$STEP09_PROD_DLL"
+
+step09_compile_app() { # <name> <refs> <bir-out> <log-out>
+	local name="$1"
+	local refs="$2"
+	local bir_out="$3"
+	local log_out="$4"
+	local rc=0
+	run_stage1 "$log_out" "$CORE_DLL" "$STEP09_FIXTURES/app/main.kolt" \
+		--compile-refs "$refs" --emit-bir "$bir_out" || rc=$?
+	echo "case=$name stage1-adapter rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$log_out"; die "$name: adapter failed"; }
+}
+
+echo "== semantic-core-stage1: step09 app without fib producer source (Kolt metadata fib(10)=55) =="
+STEP09_MAIN_DIR="$STAGE1/step09-main"
+mkdir -p "$STEP09_MAIN_DIR/cir" "$STEP09_MAIN_DIR/app"
+STEP09_MAIN_MARKER="$WORK/step09-main.marker"
+rm -f "$STEP09_MAIN_MARKER"
+STAGE1_MARKER="$STEP09_MAIN_MARKER"
+step09_compile_app step09-main "$STEP09_REFS" "$STEP09_MAIN_DIR/main.bir.json" "$STEP09_MAIN_DIR/adapter.log"
+sed 's/^/  | /' "$STEP09_MAIN_DIR/adapter.log"
+python3 "$HERE/verify_step09.py" app-model "$STEP09_FIXTURES/app/main.kolt" "$STEP09_MAIN_DIR/adapter.log" "$STEP09_PROD_DECL" "$STEP09_PROD_DLL"
+python3 "$HERE/verify_step09.py" bir "$STEP09_MAIN_DIR/main.bir.json" "$STEP09_PROD_DECL"
+rc=0
+run_stage1 "$STEP09_MAIN_DIR/bir2cir.log" "$BIR2CIR_DLL" "$STEP09_MAIN_DIR/cir" \
+	--compile-refs "$STEP09_REFS" "$STEP09_MAIN_DIR/main.bir.json" || rc=$?
+echo "case=step09-main stage1-bir2cir rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP09_MAIN_DIR/bir2cir.log"; die "step09-main: bir2cir failed"; }
+python3 "$HERE/verify_step09.py" cir "$STEP09_MAIN_DIR/cir"
+rc=0
+run_stage1 "$STEP09_MAIN_DIR/ilemit.log" "$ILEMIT_DLL" "$STEP09_MAIN_DIR/app" FibSeparateApp \
+	--compile-refs "$STEP09_REFS" --runtime-refs "$STEP09_RUNTIME_REFS" \
+	--target-framework-moniker ".NETCoreApp,Version=v10.0" "$STEP09_MAIN_DIR/cir/"*.cir.json || rc=$?
+echo "case=step09-main stage1-ilemit rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP09_MAIN_DIR/ilemit.log"; die "step09-main: ilemit failed"; }
+[[ -s "$STEP09_MAIN_DIR/app/FibSeparateApp.dll" ]] || die "step09-main: ilemit did not emit FibSeparateApp.dll"
+cp "$STEP09_PROD_DLL" "$STEP09_MAIN_DIR/app/KoltFibLib.dll"
+cp "$CLR_RUNTIME_DLL" "$STEP09_MAIN_DIR/app/TargetLibrary.dll"
+cp "$STEP09_RUNTIME_STDLIB" "$STEP09_MAIN_DIR/app/Kolt.Stdlib.dll"
+printf '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}\n' \
+	> "$STEP09_MAIN_DIR/app/FibSeparateApp.runtimeconfig.json"
+[[ ! -e "$STEP09_MAIN_MARKER" ]] || die "step09-main: target code executed during compilation"
+rc=0
+run_stage1 "$STEP09_MAIN_DIR/inspect.log" "$RUNNER_DLL" inspect "$STEP09_MAIN_DIR/app/FibSeparateApp.dll" || rc=$?
+echo "case=step09-main stage1-inspect rc=$rc"
+[[ "$rc" -eq 0 ]] || die "step09-main: inspection failed"
+python3 "$HERE/verify_step09.py" il "$STEP09_MAIN_DIR/inspect.log"
+[[ ! -e "$STEP09_MAIN_MARKER" ]] || die "step09-main: inspection unexpectedly executed target code"
+rc=0
+run_stage1 "$STEP09_MAIN_DIR/run-entry.log" "$STEP09_MAIN_DIR/app/FibSeparateApp.dll" || rc=$?
+echo "case=step09-main stage1-run-entrypoint rc=$rc"
+sed 's/^/  | /' "$STEP09_MAIN_DIR/run-entry.log"
+[[ "$rc" -eq 0 ]] || die "step09-main: entry-point execution did not produce observable output"
+[[ "$(cat "$STEP09_MAIN_DIR/run-entry.log")" == "55" ]] || die "step09-main: expected observable stdout line 55"
+
+# Reference order never changes selection: producer-first vs producer-last refs
+# must yield identical model output and BIR.
+step09_compile_app step09-main-order-first "$STEP09_PROD_DLL;$CLR_COMPILE_REFS" \
+	"$STEP09_MAIN_DIR/order-first.bir.json" "$STEP09_MAIN_DIR/order-first.log"
+cmp "$STEP09_MAIN_DIR/adapter.log" "$STEP09_MAIN_DIR/order-first.log" \
+	|| die "step09: model output differs by compile-reference order"
+cmp "$STEP09_MAIN_DIR/main.bir.json" "$STEP09_MAIN_DIR/order-first.bir.json" \
+	|| die "step09: BIR differs by compile-reference order"
+echo "step09: producer-first/producer-last compile refs identical model+BIR; observable stdout=55"
+
+# Runtime-twin control: the fib producer assembly exists on disk (the runtime
+# twin) but is deliberately absent from the selected compile references.
+if printf '%s' "$CLR_COMPILE_REFS" | tr ';' '\n' | grep -Fqx "$STEP09_PROD_DLL"; then
+	die "step09: fib producer assembly unexpectedly present in base compile references"
+fi
+step08_refusal missing-fib-producer KSE0007 "fibmath.fib" "CLR type 'fibmath' was not found in target compile references" \
+	"$CLR_COMPILE_REFS" "$STEP09_FIXTURES/app/main.kolt"
+step08_refusal no-applicable-fib-metadata KSE0025 "fib(true)" "no applicable Kolt library function declaration" \
+	"$STEP09_REFS" "$STEP09_FIXTURES/negative/no-applicable.kolt"
+step08_refusal conflicting-fib-producers KSE0024 "fibmath.fib" "conflicting Kolt library function declarations" \
+	"$CLR_COMPILE_REFS;$STEP09_PROD_DLL;$STEP09_CONFLICT_DLL" "$STEP09_FIXTURES/app/main.kolt"
+step08_refusal conflicting-fib-producers-reversed KSE0024 "fibmath.fib" "conflicting Kolt library function declarations" \
+	"$CLR_COMPILE_REFS;$STEP09_CONFLICT_DLL;$STEP09_PROD_DLL" "$STEP09_FIXTURES/app/main.kolt"
+
 if [[ -s "$TRIPWIRE_LOG" ]]; then
 	echo "semantic-core-stage1: stage-1 execution invoked a prohibited tool:" >&2
 	cat "$TRIPWIRE_LOG" >&2
 	exit 1
 fi
-echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 + two-file/two-package println(Int) 285 stage-1 compile -> CIL -> execution; step08 separate Kolt library (stdout 285, combined=327 with CLR Add) + Boolean signature discrimination; wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 + step07 KSE0020/KSE0021/KSE0022/KSE0011/KSE0008 + step08 KSE0024/KSE0025 refusals no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"
+echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 + two-file/two-package println(Int) 285 stage-1 compile -> CIL -> execution; step08 separate Kolt library (stdout 285, combined=327 with CLR Add) + Boolean signature discrimination; step09 separately compiled recursive fib library consumed without producer source (stdout 55, ref-order identical model+BIR, KSE0007/KSE0025/KSE0024 fib refusals in both ref orders); wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 + step07 KSE0020/KSE0021/KSE0022/KSE0011/KSE0008 + step08 KSE0024/KSE0025 refusals no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"

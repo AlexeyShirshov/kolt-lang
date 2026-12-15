@@ -1,0 +1,7 @@
+package app
+
+import fibmath.fib
+
+fun main(): Unit {
+    println(fib(10))
+}
