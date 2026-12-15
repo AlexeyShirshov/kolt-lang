@@ -172,7 +172,11 @@ class BoundSourceImport(
     val path: String,
     val span: SourceSpan,
     val simpleName: String,
-    val target: FirNamedFunctionSymbol
+    val target: FirNamedFunctionSymbol,
+    // Step 15: every declaration this import binds. A single explicit import of an
+    // overloaded name binds all overloads with distinct parameter signatures;
+    // `target` remains the first declaration for existing model consumers.
+    val targets: List<FirNamedFunctionSymbol>
 )
 
 class BoundStdlibImport(

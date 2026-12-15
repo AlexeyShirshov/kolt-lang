@@ -1,0 +1,14 @@
+fun pick(value: Int): Int {
+    return value + 1000
+}
+
+fun pick(flag: Boolean): Int {
+    if (flag) {
+        return 2000
+    }
+    return 3000
+}
+
+fun usePick(): Int {
+    return pick(5) + pick(true)
+}

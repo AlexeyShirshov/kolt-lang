@@ -216,10 +216,43 @@ static class Program
         var context = new DirectoryLoadContext(Path.GetFullPath(directory));
         var assembly = context.LoadFromAssemblyPath(Path.GetFullPath(Path.Combine(directory, assemblyFile)));
         var type = assembly.GetType(typeName, throwOnError: true);
-        var method = type.GetMethod(methodName, BindingFlags.Public | BindingFlags.Static);
-        if (method == null)
+        // Step 15: select by exact parameter types derived from the argument specs
+        // (int:/bool:), never by name alone -- same-name overloads are ambiguous by name.
+        MethodInfo method = null;
+        var candidates = 0;
+        foreach (var candidate in type.GetMethods(BindingFlags.Public | BindingFlags.Static))
         {
-            Console.Error.WriteLine("runner: method not found: " + typeName + "." + methodName);
+            if (candidate.Name != methodName)
+            {
+                continue;
+            }
+            var candidateParameters = candidate.GetParameters();
+            if (candidateParameters.Length != specs.Length)
+            {
+                continue;
+            }
+            var matches = true;
+            for (var i = 0; i < specs.Length; i++)
+            {
+                var kind = specs[i].Substring(0, specs[i].IndexOf(':'));
+                if (kind == "int" && candidateParameters[i].ParameterType != typeof(int))
+                {
+                    matches = false;
+                }
+                if (kind == "bool" && candidateParameters[i].ParameterType != typeof(bool))
+                {
+                    matches = false;
+                }
+            }
+            if (matches)
+            {
+                method = candidate;
+                candidates++;
+            }
+        }
+        if (candidates != 1)
+        {
+            Console.Error.WriteLine("runner: expected exactly one applicable method " + typeName + "." + methodName + " for " + specs.Length + " argument(s), found " + candidates);
             return 2;
         }
         var parameters = method.GetParameters();

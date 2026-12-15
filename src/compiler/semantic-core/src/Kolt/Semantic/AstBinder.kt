@@ -274,6 +274,63 @@ class AstBinder(
         return result
     }
 
+    // Step 15: overload identity for source declarations is the parameter-type list.
+    // Two declarations with the same name are overloads only when their parameter
+    // type lists differ; identical parameter lists are duplicates (KSE0005), exactly
+    // as before overload support. Return type alone never distinguishes.
+    private fun parameterTypesKey(symbol: FirNamedFunctionSymbol): String {
+        var text = ""
+        var i = 0
+        while (i < symbol.parameters.size) {
+            if (i > 0) {
+                text = text + ","
+            }
+            text = text + symbol.parameters[i].type.name
+            i = i + 1
+        }
+        return text
+    }
+
+    private fun targetsHaveDuplicateSignature(targets: List<FirNamedFunctionSymbol>): Boolean {
+        var i = 0
+        while (i < targets.size) {
+            var j = i + 1
+            while (j < targets.size) {
+                if (parameterTypesKey(targets[i]) == parameterTypesKey(targets[j])) {
+                    return true
+                }
+                j = j + 1
+            }
+            i = i + 1
+        }
+        return false
+    }
+
+    private fun sameSourceTargets(
+        first: List<FirNamedFunctionSymbol>,
+        second: List<FirNamedFunctionSymbol>
+    ): Boolean {
+        if (first.size != second.size) {
+            return false
+        }
+        var i = 0
+        while (i < first.size) {
+            var found = false
+            var j = 0
+            while (j < second.size) {
+                if (second[j].declarationId == first[i].declarationId) {
+                    found = true
+                }
+                j = j + 1
+            }
+            if (!found) {
+                return false
+            }
+            i = i + 1
+        }
+        return true
+    }
+
     private fun resolveStdlibFamily(packageName: String, functionName: String): StdlibFunctionFamilyResolution {
         val key = packageName + "|" + functionName
         val cached = stdlibResolutionCache[key]
@@ -333,7 +390,7 @@ class AstBinder(
         while (i < state.sourceImports.size) {
             val existing = state.sourceImports[i]
             if (existing.simpleName == simpleName && existing !== binding &&
-                existing.target.declarationId != binding.target.declarationId) {
+                !sameSourceTargets(existing.targets, binding.targets)) {
                 report(
                     "KSE0020",
                     binding.span,
@@ -551,10 +608,10 @@ class AstBinder(
             val state = parsedFiles[fileIndex]
             currentSourcePath = state.input.sourcePath
             currentSourceText = state.input.sourceText
-            val seenFunctionNames = mutableListOf<String>()
+            val seenFunctionSignatures = mutableListOf<String>()
             var fi = 0
             while (fi < state.file.Functions.Count) {
-                val signature = bindSignature(state.file.Functions[fi], state.packageName, seenFunctionNames)
+                val signature = bindSignature(state.file.Functions[fi], state.packageName, seenFunctionSignatures)
                 state.signatures.add(signature)
                 if (signature != null) {
                     moduleFunctions.add(ModuleFunctionEntry(signature, state.input.sourcePath))
@@ -564,12 +621,17 @@ class AstBinder(
             fileIndex = fileIndex + 1
         }
 
-        val seenLogicalNames = mutableListOf<String>()
+        // Step 15: cross-file duplicates are keyed by logical name + parameter types.
+        // Same name with different parameter types across files is an overload (allowed);
+        // the identical signature in another file remains the KSE0005 duplicate below.
+        val seenLogicalSignatures = mutableListOf<String>()
         val seenLogicalPaths = mutableListOf<String>()
         var moduleIndex = 0
         while (moduleIndex < moduleFunctions.size) {
             val entry = moduleFunctions[moduleIndex]
-            val seenIndex = seenLogicalNames.indexOf(entry.signature.symbol.logicalName)
+            val signatureKey = entry.signature.symbol.logicalName + "(" +
+                parameterTypesKey(entry.signature.symbol) + ")"
+            val seenIndex = seenLogicalSignatures.indexOf(signatureKey)
             if (seenIndex >= 0) {
                 if (seenLogicalPaths[seenIndex] != entry.filePath) {
                     currentSourcePath = entry.filePath
@@ -580,7 +642,7 @@ class AstBinder(
                     )
                 }
             } else {
-                seenLogicalNames.add(entry.signature.symbol.logicalName)
+                seenLogicalSignatures.add(signatureKey)
                 seenLogicalPaths.add(entry.filePath)
             }
             moduleIndex = moduleIndex + 1
@@ -604,17 +666,24 @@ class AstBinder(
                 val splitPackage = packagePrefixOf(path)
                 val inSourcePackage = splitPackage != null && containsName(modulePackages, splitPackage)
                 if (logicalMatches.size > 0 || inSourcePackage) {
-                    if (logicalMatches.size == 1) {
-                        val target = logicalMatches[0].signature.symbol
-                        val binding = BoundSourceImport(path, importSpan, simpleName, target)
-                        addSourceImportByName(state, simpleName, binding)
-                    } else if (logicalMatches.size > 1) {
-                        report(
-                            "KSE0020",
-                            importSpan,
-                            "ambiguous source import '" + sanitizeMetadataName(path) + "': " +
-                                logicalMatches.size.toString() + " declarations in this compilation"
-                        )
+                    if (logicalMatches.size >= 1) {
+                        val targets = mutableListOf<FirNamedFunctionSymbol>()
+                        var matchIndex = 0
+                        while (matchIndex < logicalMatches.size) {
+                            targets.add(logicalMatches[matchIndex].signature.symbol)
+                            matchIndex = matchIndex + 1
+                        }
+                        if (targetsHaveDuplicateSignature(targets)) {
+                            report(
+                                "KSE0020",
+                                importSpan,
+                                "ambiguous source import '" + sanitizeMetadataName(path) + "': " +
+                                    logicalMatches.size.toString() + " declarations in this compilation"
+                            )
+                        } else {
+                            val binding = BoundSourceImport(path, importSpan, simpleName, targets[0], targets)
+                            addSourceImportByName(state, simpleName, binding)
+                        }
                     } else {
                         report(
                             "KSE0020",
@@ -813,22 +882,13 @@ class AstBinder(
     private fun bindSignature(
         functionDecl: FunctionDecl,
         packageName: String?,
-        seenFunctionNames: MutableList<String>
+        seenFunctionSignatures: MutableList<String>
     ): BoundSignature? {
         val functionSpan = spanOf(functionDecl.Span)
         val nameSpan = spanOf(functionDecl.NameSpan)
         val logicalName = if (packageName != null) packageName + "." + functionDecl.Name else functionDecl.Name
         val functionDeclarationId = "kolt-source-v1:" + currentSourcePath + "#" + logicalName +
             "@" + functionSpan.start.toString() + ":" + functionSpan.length.toString()
-
-        if (containsName(seenFunctionNames, functionDecl.Name)) {
-            report(
-                "KSE0005",
-                nameSpan,
-                "overloads and duplicate functions are not supported in the bounded slice: '" + functionDecl.Name + "'"
-            )
-        }
-        seenFunctionNames.add(functionDecl.Name)
 
         val returnTypeRef = functionDecl.ReturnType
         var returnType = logicalUnitType()
@@ -886,6 +946,28 @@ class AstBinder(
             )
             parameterIndex = parameterIndex + 1
         }
+
+        // Step 15: same-file overloads are allowed when the parameter-type list
+        // differs; an identical name + parameter-type list is a duplicate (KSE0005).
+        var signatureKey = functionDecl.Name + "("
+        var signatureIndex = 0
+        while (signatureIndex < parameterSymbols.size) {
+            if (signatureIndex > 0) {
+                signatureKey = signatureKey + ","
+            }
+            signatureKey = signatureKey + parameterSymbols[signatureIndex].type.name
+            signatureIndex = signatureIndex + 1
+        }
+        signatureKey = signatureKey + ")"
+        if (containsName(seenFunctionSignatures, signatureKey)) {
+            report(
+                "KSE0005",
+                nameSpan,
+                "duplicate function declaration '" + functionDecl.Name +
+                    "' with identical parameter signature in the bounded slice"
+            )
+        }
+        seenFunctionSignatures.add(signatureKey)
 
         val expressionBody = functionDecl.ExpressionBody
         if (expressionBody != null) {
@@ -1140,8 +1222,27 @@ class AstBinder(
         }
         val elseDefinite = copyIds(definiteAssigned)
         val elseMaybe = copyIds(maybeAssigned)
-        definiteAssigned = intersectIds(thenDefinite, elseDefinite)
-        maybeAssigned = unionIds(thenMaybe, elseMaybe)
+        // Step 15: only branches that can complete normally reach the join. A branch that
+        // always returns (e.g. `if (flag) { return 1 } else { value = 9 }`) contributes
+        // nothing at the join, so the other branch's assignments alone decide definite
+        // assignment after the `if`; a missing `else` is the incoming path, which always
+        // can complete. When neither branch completes, the join is unreachable and the
+        // incoming sets are kept.
+        val thenCompletes = blockMayCompleteNormally(thenBody)
+        val elseCompletes = elseBody == null || blockMayCompleteNormally(elseBody)
+        if (thenCompletes && elseCompletes) {
+            definiteAssigned = intersectIds(thenDefinite, elseDefinite)
+            maybeAssigned = unionIds(thenMaybe, elseMaybe)
+        } else if (thenCompletes) {
+            definiteAssigned = copyIds(thenDefinite)
+            maybeAssigned = copyIds(thenMaybe)
+        } else if (elseCompletes) {
+            definiteAssigned = copyIds(elseDefinite)
+            maybeAssigned = copyIds(elseMaybe)
+        } else {
+            definiteAssigned = copyIds(incomingDefinite)
+            maybeAssigned = copyIds(incomingMaybe)
+        }
         return BoundIf(statementSpan, condition, thenBody, elseBody)
     }
 
@@ -1709,38 +1810,51 @@ class AstBinder(
         return null
     }
 
-    private fun findDeclaredFunction(
+    private fun findDeclaredFunctions(
         signatures: List<BoundSignature?>,
         name: String
-    ): BoundSignature? {
+    ): List<FirNamedFunctionSymbol> {
+        val result = mutableListOf<FirNamedFunctionSymbol>()
         var i = 0
         while (i < signatures.size) {
             val signature = signatures[i]
             if (signature != null && signature.symbol.name == name) {
-                return signature
+                result.add(signature.symbol)
             }
             i = i + 1
         }
-        return null
+        return result
     }
 
-    private fun bindSourceCall(
+    // Step 15: select among same-name source declarations by exact signature
+    // (arity + argument types). Never by name or declaration order: zero applicable
+    // declarations is KSE0011, more than one is KSE0006, both at the call span.
+    private fun selectSourceCall(
         callSpan: SourceSpan,
         calleeName: String,
-        target: FirNamedFunctionSymbol,
+        targets: List<FirNamedFunctionSymbol>,
         boundArguments: List<BoundExpression>
     ): BoundExpression? {
-        var matches = boundArguments.size == target.parameters.size
-        if (matches) {
-            var argIndex = 0
-            while (argIndex < boundArguments.size) {
-                if (boundArguments[argIndex].type.name != target.parameters[argIndex].type.name) {
-                    matches = false
+        val applicable = mutableListOf<FirNamedFunctionSymbol>()
+        var targetIndex = 0
+        while (targetIndex < targets.size) {
+            val target = targets[targetIndex]
+            var matches = boundArguments.size == target.parameters.size
+            if (matches) {
+                var argIndex = 0
+                while (argIndex < boundArguments.size) {
+                    if (boundArguments[argIndex].type.name != target.parameters[argIndex].type.name) {
+                        matches = false
+                    }
+                    argIndex = argIndex + 1
                 }
-                argIndex = argIndex + 1
             }
+            if (matches) {
+                applicable.add(target)
+            }
+            targetIndex = targetIndex + 1
         }
-        if (!matches) {
+        if (applicable.size == 0) {
             report(
                 "KSE0011",
                 callSpan,
@@ -1749,7 +1863,16 @@ class AstBinder(
             )
             return null
         }
-        return BoundKotlinCall(callSpan, calleeName, boundArguments, target)
+        if (applicable.size > 1) {
+            report(
+                "KSE0006",
+                callSpan,
+                "ambiguous Kotlin function declaration for call '" + calleeName +
+                    "': " + applicable.size.toString() + " applicable declarations"
+            )
+            return null
+        }
+        return BoundKotlinCall(callSpan, calleeName, boundArguments, applicable[0])
     }
 
     private fun selectStdlibCall(
@@ -1817,7 +1940,7 @@ class AstBinder(
             if (binding.simpleName == simpleName) {
                 if (found == null) {
                     found = binding
-                } else if (found.target.declarationId != binding.target.declarationId) {
+                } else if (!sameSourceTargets(found.targets, binding.targets)) {
                     return null
                 }
             }
@@ -1976,14 +2099,14 @@ class AstBinder(
             argumentIndex = argumentIndex + 1
         }
 
-        val declared = findDeclaredFunction(signatures, call.CalleeName)
-        if (declared != null) {
-            return bindSourceCall(callSpan, call.CalleeName, declared.symbol, boundArguments)
+        val declared = findDeclaredFunctions(signatures, call.CalleeName)
+        if (declared.size > 0) {
+            return selectSourceCall(callSpan, call.CalleeName, declared, boundArguments)
         }
 
         val sourceImport = findSourceImport(call.CalleeName)
         if (sourceImport != null) {
-            return bindSourceCall(callSpan, call.CalleeName, sourceImport.target, boundArguments)
+            return selectSourceCall(callSpan, call.CalleeName, sourceImport.targets, boundArguments)
         }
 
         val stdlibImport = findStdlibImport(call.CalleeName)

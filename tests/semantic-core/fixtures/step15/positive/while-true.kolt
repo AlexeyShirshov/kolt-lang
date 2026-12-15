@@ -1,0 +1,19 @@
+fun firstHit(limit: Int): Int {
+    var i = 0
+    while (true) {
+        i = i + 1
+        if (i >= limit) {
+            return i * 100
+        }
+    }
+}
+
+fun countdownFrom(start: Int): Int {
+    var i = start
+    while (true) {
+        if (i <= 0) {
+            return 0
+        }
+        i = i - 1
+    }
+}

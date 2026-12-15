@@ -1,4 +1,4 @@
-# Kolt-authored semantic core (#61, step-02/step-03/step-04/step-05/step-06/step-07/step-08/step-09/step-12 slice)
+# Kolt-authored semantic core (#61, step-02/step-03/step-04/step-05/step-06/step-07/step-08/step-09/step-12/step-15 slice)
 
 This component is the first production-shaped Kolt-authored consumer of the #59 typed AST.
 It is built by the inherited stage-0 toolchain (`scripts/kolt.sh`) into `Kolt.Semantic.dll`
@@ -42,7 +42,7 @@ upstream test coverage are recorded in [`PROVENANCE.md`](PROVENANCE.md).
 | `src/Kolt/Semantic/ClrMetadata.kt` | Direct `System.Reflection.Metadata` target compile-reference reader, decoded primitive signature check, CLR member identity and exact portable CLR declaration key |
 | `src/Kolt/Semantic/StdlibMetadata.kt` | Direct `System.Reflection.Metadata` resolution of the bounded `kotlin.IntArray` declaration facts and selected top-level stdlib function families (e.g. `kotlin.io.println`) from `Kolt.Private.Stdlib` in the exact target compile references: carrier validation (`KotlinDeclarationIdentityAttribute`, `bir-msgpack/1`), decoded instance/static signatures, logical package/function/signature and CLR identity |
 | `src/Kolt/Semantic/KoltLibraryMetadata.kt` | Step-08 direct `System.Reflection.Metadata` resolution of exported top-level functions from separately compiled Kolt library assemblies in the exact target compile-reference set: shared carrier/signature decoders from `StdlibMetadata.kt`, producer-side logical declaration identity verbatim, decoded signature discrimination, conflicting/missing identity facts as explicit errors |
-| `src/Kolt/Semantic/ReturnTypeChecker.kt` | Adapted FIR return expression/return completeness checks and structured reachable-path flow facts for the bounded primitive slice (a `while` may complete normally) |
+| `src/Kolt/Semantic/ReturnTypeChecker.kt` | Adapted FIR return expression/return completeness checks and structured reachable-path flow facts for the bounded primitive slice (a non-literal `while` may complete normally; a literal `while (true)` never does) |
 | `src/Kolt/Semantic/AstBinder.kt` | Consumes the real #59 typed AST through the CLR API for one or more `.kolt` files; binds packages/imports, functions, scopes, returns, if/while statements, initialized locals/assignments, Unit expression statements, IntArray construction/size/index operations, binary operations, references, same-file and explicitly imported cross-file Kotlin calls, selected stdlib function calls and target CLR calls |
 | `src/Kolt/Semantic/Main.kt` | CLI adapter for one or more source files printing the bound model/flow facts or diagnostics; optional explicit `--emit-bir` (single file) or `--emit-bir-dir` (one BIR per source) selection |
 | `src/Kolt/Bridge/BirAdapter.kt` | Temporary explicit bound-model → BIR JSON bridge (functions with declaration identity and `main` entry point, params, returns, if/while statements, initialized variables, local/element assignments, expression statements, local references/binary ops, IntArray construction with exact constructor declaration identity, array length/get/set, same-file/cross-file source calls with exact `declarationId`, selected stdlib and separately compiled Kolt library calls with exact carrier `declarationId`, CLR calls with exact `nativeMethodKey`); no semantic resolution, flow analysis or physical lowering |
@@ -67,7 +67,9 @@ explicit imports, containing top-level functions with:
   `var name: Int`): the type must be declared (an untyped uninitialized declaration is refused
   `KSE0002`), and definite-assignment analysis governs reads and `val` assignment — a read
   before definite assignment is refused `KSE0027` (branch joins intersect the definite sets of
-  both branches; a `while` body does not make a variable definite after the loop), a second
+  the branches that can complete normally — nested joins compose, and a branch that always
+  returns contributes nothing at the join; a `while` body does not make a variable definite
+  after the loop), a second
   assignment to a `val` (including one that may already have been assigned on some path) is
   refused `KSE0016`, a same-scope duplicate declaration is refused `KSE0005`, while a nested
   block may shadow an outer local or parameter with its own declaration identity) and
@@ -86,6 +88,10 @@ explicit imports, containing top-level functions with:
 - calls to another top-level function declared in the same file (including the enclosing
   function itself / recursion and forward references) or explicitly imported from another
   `.kolt` file/package in the same compilation with exact argument count and logical types;
+  same-name declarations in the compilation are overloads when their parameter-type lists
+  differ (step 15) and are selected by exact signature — never by name or declaration order;
+  zero applicable overloads is `KSE0011` and more than one is `KSE0006`, both at the call span,
+  while an identical name + parameter-type list remains a duplicate (`KSE0005`);
   the bound call keeps the exact `FirNamedFunctionSymbol` source declaration identity. Input
   file order does not affect binding: files are processed in sorted path order and imports
   select by exact package-qualified declaration name;
@@ -108,7 +114,9 @@ explicit imports, containing top-level functions with:
 Return completeness is a core flow fact: a non-`Unit` function must not have a reachable path
 that reaches the end of the body without a `return` (`if` without `else` may complete normally;
 `if`/`else` completes normally only if at least one branch can; a `while` loop is conservatively
-treated as possibly completing normally because its condition may be false on entry). Incomplete
+treated as possibly completing normally because its condition may be false on entry, except a
+literal `while (true)`, which has no false edge and no `break` in this slice and therefore
+never completes normally — execution returns from its body or does not terminate). Incomplete
 return yields `KSE0004` with a source range and no bound model/BIR/assembly. The flow fact is
 computed in the core (`ReturnTypeChecker.kt`: `statementMayCompleteNormally`/
 `blockMayCompleteNormally`) and exposed on the model (`FUNCTION ... flowCanCompleteNormally=...`,
@@ -238,7 +246,7 @@ immutable locals (including a second assignment to a `val` that may already be a
 some path), reads before definite assignment, expression
 statements, unsupported assignment targets, unsupported
 unary/`if`-expression/`&&`/`||` operand-type combinations, nested/lambda calls, unsupported types,
-duplicate names/overloads, unresolved or ambiguous source/standard-library imports, missing
+duplicate declarations (identical name + parameter types), unresolved or ambiguous source/standard-library imports, missing
 or ambiguous applicable stdlib declaration, wrong Kotlin-call/IntArray-constructor arity or
 argument types, incompatible array index/receiver/value types, non-Boolean `if`/`while`
 conditions, incomplete returns and unresolved/ambiguous local names. A non-Unit expression
@@ -252,8 +260,8 @@ statement is refused. There is no legacy-frontend or Java fallback in the semant
 | `KSE0002` | Unsupported construct/type/operator/call argument in the bounded slice |
 | `KSE0003` | Return type mismatch |
 | `KSE0004` | Missing return on a reachable path in a non-`Unit` function |
-| `KSE0005` | Duplicate declaration/parameter or overload in the slice |
-| `KSE0006` | Ambiguous local reference |
+| `KSE0005` | Duplicate declaration/parameter, or duplicate function declaration with identical name + parameter types |
+| `KSE0006` | Ambiguous local reference, or ambiguous source-function call (multiple applicable overloads) |
 | `KSE0007` | Unresolved/unsupported CLR member import or missing public static member/type in target compile references |
 | `KSE0008` | No applicable public static CLR member for a call (missing, wrong arity or incompatible decoded signature) |
 | `KSE0009` | Ambiguous public static CLR member selection (multiple applicable CLR identities) |
@@ -274,7 +282,7 @@ statement is refused. There is no legacy-frontend or Java fallback in the semant
 | `KSE0024` | Separately compiled Kolt library import failed: missing/malformed/conflicting `KotlinDeclarationIdentity` fact in target compile references (no guessing) |
 | `KSE0025` | No applicable separately compiled Kolt library function declaration for a call (wrong arity or incompatible decoded signature) |
 | `KSE0026` | Ambiguous applicable separately compiled Kolt library function declaration for a call |
-| `KSE0027` | Variable used before definite assignment (branch joins intersect; loop bodies do not definite-assign after the loop) |
+| `KSE0027` | Variable used before definite assignment (branch joins intersect over normally-completing branches; loop bodies do not definite-assign after the loop) |
 | `KSE0028` | `if` expression branches have incompatible types |
 | `KSE0000` | Input file not found (CLI usage) |
 | `KFE*` | #59 parser/admission diagnostics passed through on refusal |
@@ -504,7 +512,7 @@ binary expressions, same-file and explicitly imported cross-file calls/recursion
 source declaration identity, Unit-typed expression statements, `println(Int)` (and other
 selected `kotlin.io` top-level functions) bound from exact `Kolt.Private.Stdlib` metadata with
 the logical declaration/CLR/carrier identity preserved to emission, reachable-path return
-completeness (a `while` may complete normally), and the existing static CLR call path, all
+completeness (a non-literal `while` may complete normally), and the existing static CLR call path, all
 through the temporary explicit BIR bridge and existing backend; a Unit `main` is the emitted
 entry point. Step 08 adds the bounded separate-compilation slice: one exported primitive
 top-level function of a separately compiled Kolt library (`math.sumSquares(Int): Int`)
@@ -523,9 +531,13 @@ definite-assignment analysis at branch joins and loop entry (`KSE0027`), nested-
 shadowing with distinct declaration identities (the bridge renames colliding BIR locals by
 declaration span), unary `-`/`+`/`!`, typed `if` expressions (`KSE0028`), and short-circuit
 `&&`/`||` proven by observable `println` effects in executed CIL; per-row fixture coverage for
-the whole #61 matrix is published in [`COVERAGE.md`](COVERAGE.md). Full operator/scope/definite-assignment matrices beyond these forms, broader separate-compilation/Kolt library matrices (program-level
-workloads, metaclasses, reference/runtime twin matrices, all overloads) and general cross-project scenarios, arbitrary
-default-import packages beyond bounded `kotlin.io`, general overload resolution,
+the whole #61 matrix is published in [`COVERAGE.md`](COVERAGE.md). Step 15 closes the three
+remaining A-01 matrix gaps for this slice: nested-branch definite assignment (joins over
+normally-completing branches only), return completeness through a literal `while (true)`, and
+single-arity source overloads selected by exact signature (`KSE0011`/`KSE0006` when there is
+not exactly one applicable declaration). Full operator/scope/definite-assignment matrices beyond these forms, broader separate-compilation/Kolt library matrices (program-level
+workloads, metaclasses, reference/runtime twin matrices, metadata-carrier overload families) and general cross-project scenarios, arbitrary
+default-import packages beyond bounded `kotlin.io`, general overload resolution beyond exact logical-type matching (conversions, defaults, varargs),
 classes/generics/nullability, SDK cutover, backend replacement, Roslyn performance measurement
 or full-repository regression proof remain outside this slice. Flow facts cover the structured
 `return`/`if`/`while` slice (no general CFG/throws). Model, binder and importer remain

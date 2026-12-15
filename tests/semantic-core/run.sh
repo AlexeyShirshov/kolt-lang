@@ -287,6 +287,30 @@ negative_case step12-cond-if-type step12/negative/cond-if-type.kolt KSE0012 "val
 negative_case step12-cond-while-type step12/negative/cond-while-type.kolt KSE0012 "total" "while condition must be Boolean but found Int"
 negative_case step12-ownership step12/negative/ownership.kolt KFE0003 "move" "ownership modifier 'move' is not supported"
 
+step15_positive_case() { # <name> <fixture-relative> [refs]
+	local name="$1"
+	local fixture="$FIXTURES/$2"
+	local output="$WORK/$name.out"
+	local rc=0
+	if [[ "${3:-}" == "refs" ]]; then
+		run_core "$output" "$fixture" --compile-refs "$CLR_COMPILE_REFS" || rc=$?
+	else
+		run_core "$output" "$fixture" || rc=$?
+	fi
+	echo "case=$name kind=step15-positive fixture=$2 rc=$rc"
+	sed 's/^/  | /' "$output"
+	[[ "$rc" -eq 0 ]] || die "$name: expected exit 0, got $rc"
+	python3 "$HERE/verify_step15.py" positive "$fixture" "$output"
+}
+
+echo "== semantic-core: step-15 matrix-gap cases (nested definite assignment, while(true) completeness, source overloads) =="
+step15_positive_case step15-nested-branches step15/positive/nested-branches.kolt
+step15_positive_case step15-while-true step15/positive/while-true.kolt
+step15_positive_case step15-overloads step15/positive/overloads.kolt
+negative_case step15-nested-missing step15/negative/nested-missing.kolt KSE0027 "value" "used before definite assignment"
+negative_case step15-while-reachable-exit step15/negative/while-reachable-exit.kolt KSE0004 "fun maybeHit" "missing return in function 'maybeHit'"
+negative_clr_case step15-overload-no-applicable step15/negative/overload-no-applicable.kolt KSE0011 "pick(IntArray(3))" "no applicable Kotlin function declaration for call 'pick'" selected
+
 if [[ -s "$KOLT_SEMANTIC_TRIPWIRE" ]]; then
 	echo "semantic-core: stage-1 execution invoked java/koltc:" >&2
 	cat "$KOLT_SEMANTIC_TRIPWIRE" >&2
@@ -297,4 +321,4 @@ if [[ -e "$TARGET_MARKER" ]]; then
 	cat "$TARGET_MARKER" >&2
 	exit 1
 fi
-echo "semantic-core: GREEN (5 positive + 6 negative + 4 positive-clr + 9 negative-clr + 8 step12-positive + 16 step12-negative cases; java/koltc tripwire clean; imported target code unexecuted)"
+echo "semantic-core: GREEN (5 positive + 6 negative + 4 positive-clr + 9 negative-clr + 8 step12-positive + 16 step12-negative + 3 step15-positive + 3 step15-negative cases; java/koltc tripwire clean; imported target code unexecuted)"

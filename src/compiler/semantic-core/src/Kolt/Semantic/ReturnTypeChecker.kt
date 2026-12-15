@@ -13,7 +13,10 @@
  * exit BlockExitNode is dead; the bounded slice has structured return/if/while statements only
  * (no throws or lambdas), so an equivalent reachability check is computed over the bound statement
  * tree. A `while` loop is conservatively treated as possibly completing normally (its condition may
- * be false on entry; no constant folding), matching the ordinary CFG edge to the loop exit.
+ * be false on entry). The one constant case modelled here (step 15) is the literal `while (true)`:
+ * in this slice there is no `break`, so a literal-true loop has no edge to the statement after it —
+ * execution either returns from the body or iterates forever — and therefore cannot complete
+ * normally. Every non-literal condition keeps the conservative possibly-false treatment.
  */
 
 package Kolt.Semantic
@@ -35,7 +38,9 @@ fun functionRequiresReturn(returnType: LogicalType): Boolean {
 // Flow fact for the bounded structured slice: can execution reach the end of this statement
 // (or statement list) without returning? Adapted from the FIR CFG exit-node reachability check
 // (FirFunctionReturnChecker.checkHasReturnIfBlock); unconditional return terminates the list.
-// A while statement can always exit its condition check, so it may complete normally.
+// A `while` statement whose condition is not the literal `true` can always exit its condition
+// check, so it may complete normally. A literal `while (true)` has no false edge and (in this
+// slice, without `break`) no edge past the loop at all, so it never completes normally.
 fun statementMayCompleteNormally(statement: BoundStatement): Boolean {
     if (statement is BoundReturn) {
         return false
@@ -48,6 +53,10 @@ fun statementMayCompleteNormally(statement: BoundStatement): Boolean {
         return blockMayCompleteNormally(statement.thenBody) || blockMayCompleteNormally(elseBody)
     }
     if (statement is BoundWhile) {
+        val condition = statement.condition
+        if (condition is BoundBoolLiteral && condition.value) {
+            return false
+        }
         return true
     }
     return true

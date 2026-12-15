@@ -1134,9 +1134,88 @@ dump_semantic_refs "$CLR_WORK/compile-refs-malformed.txt" malformedctx "$MALFORM
 MALFORMED_REFS="$(paste -sd ';' "$CLR_WORK/compile-refs-malformed.txt")"
 array_refusal step12-malformed-carrier "$STEP08_FIXTURES/app/main.kolt" KSE0024 "math.sumSquares" "carrier is malformed" "$MALFORMED_REFS"
 
+echo "== semantic-core-stage1: step-15 matrix-gap execution cases (nested definite assignment, while(true) completeness, source overloads) =="
+STEP15_FIXTURES="$FIXTURES/step15"
+
+step15_compile_case() { # <case> <fixture-file> <bir-case> <assembly> <file-class>
+	local case_name="$1"
+	local source="$STEP15_FIXTURES/positive/$2"
+	local bir_case="$3"
+	local assembly_name="$4"
+	local file_class="$5"
+	local case_dir="$STAGE1/$case_name"
+	mkdir -p "$case_dir/cir" "$case_dir/app"
+	local bir="$case_dir/$2.bir.json"
+	local marker="$WORK/$case_name.marker"
+	rm -f "$marker"
+	STAGE1_MARKER="$marker"
+	local rc=0
+	run_stage1 "$case_dir/adapter.log" "$CORE_DLL" "$source" --compile-refs "$CLR_COMPILE_REFS" --emit-bir "$bir" || rc=$?
+	echo "case=$case_name stage1-adapter rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/adapter.log"; die "$case_name: adapter failed"; }
+	python3 "$HERE/verify_step15.py" positive "$source" "$case_dir/adapter.log"
+	python3 "$HERE/verify_step15.py" "$bir_case" "$bir"
+	grep -Fq "\"fileClass\":\"$file_class\"" "$bir" || die "$case_name: BIR fileClass mismatch"
+	rc=0
+	run_stage1 "$case_dir/bir2cir.log" "$BIR2CIR_DLL" "$case_dir/cir" --compile-refs "$CLR_COMPILE_REFS" "$bir" || rc=$?
+	echo "case=$case_name stage1-bir2cir rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/bir2cir.log"; die "$case_name: bir2cir failed"; }
+	rc=0
+	run_stage1 "$case_dir/ilemit.log" "$ILEMIT_DLL" "$case_dir/app" "$assembly_name" \
+		--compile-refs "$CLR_COMPILE_REFS" --runtime-refs "$CLR_RUNTIME_DLL" \
+		--target-framework-moniker ".NETCoreApp,Version=v10.0" "$case_dir/cir/"*.cir.json || rc=$?
+	echo "case=$case_name stage1-ilemit rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/ilemit.log"; die "$case_name: ilemit failed"; }
+	[[ -s "$case_dir/app/$assembly_name.dll" ]] || die "$case_name: ilemit did not emit $assembly_name.dll"
+	cp "$CLR_RUNTIME_DLL" "$case_dir/app/TargetLibrary.dll"
+	[[ ! -e "$marker" ]] || die "$case_name: target code executed during compilation"
+}
+
+step15_run_case() { # <case> <assembly> <type> <function> <expected> [runner-args...]
+	local case_name="$1"
+	local assembly_name="$2"
+	local type_name="$3"
+	local function_name="$4"
+	local expected="$5"
+	shift 5
+	local case_dir="$STAGE1/$case_name"
+	local rc=0
+	run_stage1 "$case_dir/run-$function_name-$expected.log" "$RUNNER_DLL" run "$case_dir/app" "$assembly_name.dll" "$type_name" "$function_name" "$expected" "$@" || rc=$?
+	echo "case=$case_name run $function_name($*) rc=$rc expected=$expected"
+	sed 's/^/  | /' "$case_dir/run-$function_name-$expected.log"
+	[[ "$rc" -eq 0 ]] || die "$case_name: $function_name execution did not produce expected result"
+	grep -Fq "RESULT=$expected EXPECTED=$expected" "$case_dir/run-$function_name-$expected.log" \
+		|| die "$case_name: missing expected result line for $function_name"
+}
+
+step15_compile_case nested-branches nested-branches.kolt bir-nested NestedBranchesProgram NestedBranchesKt
+step15_run_case nested-branches NestedBranchesProgram NestedBranchesKt nestedValue 10 bool:true bool:true
+step15_run_case nested-branches NestedBranchesProgram NestedBranchesKt nestedValue 20 bool:true bool:false
+step15_run_case nested-branches NestedBranchesProgram NestedBranchesKt nestedValue 30 bool:false bool:true
+step15_run_case nested-branches NestedBranchesProgram NestedBranchesKt nestedValue 40 bool:false bool:false
+step15_run_case nested-branches NestedBranchesProgram NestedBranchesKt returningBranch 1 bool:true
+step15_run_case nested-branches NestedBranchesProgram NestedBranchesKt returningBranch 9 bool:false
+
+step15_compile_case while-true while-true.kolt bir-while-true WhileTrueProgram WhileTrueKt
+step15_run_case while-true WhileTrueProgram WhileTrueKt firstHit 100 int:1
+step15_run_case while-true WhileTrueProgram WhileTrueKt firstHit 300 int:3
+step15_run_case while-true WhileTrueProgram WhileTrueKt countdownFrom 0 int:4
+step15_run_case while-true WhileTrueProgram WhileTrueKt countdownFrom 0 int:0
+
+step15_compile_case overloads overloads.kolt bir-overloads OverloadsProgram OverloadsKt
+step15_run_case overloads OverloadsProgram OverloadsKt pick 1005 int:5
+step15_run_case overloads OverloadsProgram OverloadsKt pick 2000 bool:true
+step15_run_case overloads OverloadsProgram OverloadsKt pick 3000 bool:false
+step15_run_case overloads OverloadsProgram OverloadsKt usePick 3005
+
+echo "== semantic-core-stage1: step-15 refusal cases issue no BIR (nested definite assignment / reachable loop exit / no applicable overload) =="
+array_refusal step15-nested-missing "$STEP15_FIXTURES/negative/nested-missing.kolt" KSE0027 "value" "used before definite assignment"
+array_refusal step15-while-reachable-exit "$STEP15_FIXTURES/negative/while-reachable-exit.kolt" KSE0004 "fun maybeHit" "missing return in function 'maybeHit'"
+array_refusal step15-overload-no-applicable "$STEP15_FIXTURES/negative/overload-no-applicable.kolt" KSE0011 "pick(IntArray(3))" "no applicable Kotlin function declaration for call 'pick'"
+
 if [[ -s "$TRIPWIRE_LOG" ]]; then
 	echo "semantic-core-stage1: stage-1 execution invoked a prohibited tool:" >&2
 	cat "$TRIPWIRE_LOG" >&2
 	exit 1
 fi
-echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 + two-file/two-package println(Int) 285 stage-1 compile -> CIL -> execution; step08 separate Kolt library (stdout 285, combined=327 with CLR Add) + Boolean signature discrimination; step09 separately compiled recursive fib library consumed without producer source (stdout 55, ref-order identical model+BIR, KSE0007/KSE0025/KSE0024 fib refusals in both ref orders); step12 definite-assignment/shadowing/unary/if-expr/modulo/implicit-Unit execution + observable short-circuit stdout 7,7,1011 + KSE0027/KSE0016/KSE0002/KSE0005/KSE0012/KFE0003 refusals no BIR + malformed-carrier KSE0024 refusal no BIR; wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 + step07 KSE0020/KSE0021/KSE0022/KSE0011/KSE0008 + step08 KSE0024/KSE0025 refusals no BIR/assembly; step14 MSBuild-selected provenance (producer+Kolt.Private.Stdlib+CLR ref exactly once in dump, model sourcePath in selected set, refusal on selected set without producer); java/koltc/gradle/dll2klib tripwire clean)"
+echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 + two-file/two-package println(Int) 285 stage-1 compile -> CIL -> execution; step08 separate Kolt library (stdout 285, combined=327 with CLR Add) + Boolean signature discrimination; step09 separately compiled recursive fib library consumed without producer source (stdout 55, ref-order identical model+BIR, KSE0007/KSE0025/KSE0024 fib refusals in both ref orders); step12 definite-assignment/shadowing/unary/if-expr/modulo/implicit-Unit execution + observable short-circuit stdout 7,7,1011 + KSE0027/KSE0016/KSE0002/KSE0005/KSE0012/KFE0003 refusals no BIR + malformed-carrier KSE0024 refusal no BIR; wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 + step07 KSE0020/KSE0021/KSE0022/KSE0011/KSE0008 + step08 KSE0024/KSE0025 refusals no BIR/assembly; step14 MSBuild-selected provenance (producer+Kolt.Private.Stdlib+CLR ref exactly once in dump, model sourcePath in selected set, refusal on selected set without producer); step15 nested definite assignment (10/20/30/40 + returning branch 1/9), while(true) return completeness (firstHit 100/300, countdownFrom 0) and Kolt-source single-arity overloads (pick Int 1005/Boolean 2000/3000, usePick 3005) execution + KSE0027/KSE0004/KSE0011 refusals no BIR; java/koltc/gradle/dll2klib tripwire clean)"
