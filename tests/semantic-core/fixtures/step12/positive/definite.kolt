@@ -1,0 +1,22 @@
+fun counted(): Int {
+    val start: Int
+    start = 5
+    var i = 0
+    var acc = 0
+    while (i < 3) {
+        acc = acc + start
+        i = i + 1
+    }
+    return acc
+}
+
+fun loopTotal(): Int {
+    var total: Int
+    total = 0
+    var i = 0
+    while (i < 4) {
+        total = total + i
+        i = i + 1
+    }
+    return total
+}

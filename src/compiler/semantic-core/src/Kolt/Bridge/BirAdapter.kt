@@ -43,6 +43,9 @@ import Kolt.Semantic.BoundStdlibCall
 import Kolt.Semantic.BoundMetadataCall
 import Kolt.Semantic.BoundKotlinCall
 import Kolt.Semantic.BoundBinary
+import Kolt.Semantic.BoundUnary
+import Kolt.Semantic.BoundIfExpression
+import Kolt.Semantic.FirVariableSymbol
 import Kolt.Semantic.BoundArrayGet
 import Kolt.Semantic.BoundArraySize
 import Kolt.Semantic.BoundIntArrayNew
@@ -174,9 +177,74 @@ private fun facadeName(sourcePath: String, packageName: String?): String {
     return facade
 }
 
+// Serialization-only local-name allocation for the function currently being emitted
+// (step 12): BIR locals are addressed by name, so when two distinct bound declarations
+// in one function share a source name (shadowing), every declaration with that name is
+// emitted under a span-unique name derived from its bound declaration identity spans.
+// Functions without a name collision keep the plain source names unchanged. This maps
+// already-bound declaration identities to emission names; it performs no resolution.
+private var activeBirLocalNames: MutableMap<String, String> = mutableMapOf<String, String>()
+
+private fun birNameFor(symbol: FirVariableSymbol): String {
+    val mapped = activeBirLocalNames[symbol.declarationId]
+    if (mapped != null) {
+        return mapped
+    }
+    return symbol.name
+}
+
+private fun collectBirLocalSymbols(statements: List<BoundStatement>, result: MutableList<FirVariableSymbol>) {
+    var i = 0
+    while (i < statements.size) {
+        val statement = statements[i]
+        if (statement is BoundLocalDecl) {
+            result.add(statement.symbol)
+        } else if (statement is BoundIf) {
+            collectBirLocalSymbols(statement.thenBody, result)
+            val elseBody = statement.elseBody
+            if (elseBody != null) {
+                collectBirLocalSymbols(elseBody, result)
+            }
+        } else if (statement is BoundWhile) {
+            collectBirLocalSymbols(statement.body, result)
+        }
+        i = i + 1
+    }
+}
+
+private fun buildBirLocalNames(function: BoundFunction): MutableMap<String, String> {
+    val symbols = mutableListOf<FirVariableSymbol>()
+    var i = 0
+    while (i < function.parameters.size) {
+        symbols.add(function.parameters[i].symbol)
+        i = i + 1
+    }
+    collectBirLocalSymbols(function.body, symbols)
+    val result = mutableMapOf<String, String>()
+    i = 0
+    while (i < symbols.size) {
+        val symbol = symbols[i]
+        var collides = false
+        var j = 0
+        while (j < symbols.size) {
+            if (symbols[j].name == symbol.name && symbols[j].declarationId != symbol.declarationId) {
+                collides = true
+            }
+            j = j + 1
+        }
+        if (collides) {
+            result[symbol.declarationId] = symbol.name + "_shadow_" + symbol.nameSpan.start.toString()
+        } else {
+            result[symbol.declarationId] = symbol.name
+        }
+        i = i + 1
+    }
+    return result
+}
+
 private fun birExpression(expression: BoundExpression, fileClass: String): String {
     if (expression is BoundNameReference) {
-        return "{\"k\":\"local\",\"name\":" + adapterJsonString(expression.name) +
+        return "{\"k\":\"local\",\"name\":" + adapterJsonString(birNameFor(expression.resolved)) +
             ",\"sty\":" + birLogicalType(expression.type) + "}"
     }
     if (expression is BoundIntLiteral) {
@@ -189,9 +257,37 @@ private fun birExpression(expression: BoundExpression, fileClass: String): Strin
             ",\"value\":" + literal + "}"
     }
     if (expression is BoundBinary) {
+        // Short-circuit operators serialize to BIR conditional nodes (the legacy BIR form for
+        // &&/||): the right operand is emitted only on the path that needs it, so its effects
+        // are genuinely skipped. A binOp &&/|| would evaluate both sides in the backend.
+        if (expression.operator == "&&") {
+            return "{\"k\":\"cond\",\"type\":" + birLogicalType(expression.type) +
+                ",\"cond\":" + birExpression(expression.left, fileClass) +
+                ",\"then\":" + birExpression(expression.right, fileClass) +
+                ",\"else\":{\"k\":\"const\",\"type\":{\"t\":\"fqn\",\"name\":\"kotlin.Boolean\"},\"value\":false}}"
+        }
+        if (expression.operator == "||") {
+            return "{\"k\":\"cond\",\"type\":" + birLogicalType(expression.type) +
+                ",\"cond\":" + birExpression(expression.left, fileClass) +
+                ",\"then\":{\"k\":\"const\",\"type\":{\"t\":\"fqn\",\"name\":\"kotlin.Boolean\"},\"value\":true}" +
+                ",\"else\":" + birExpression(expression.right, fileClass) + "}"
+        }
         return "{\"k\":\"binOp\",\"op\":" + adapterJsonString(expression.operator) +
             ",\"lhs\":" + birExpression(expression.left, fileClass) +
             ",\"rhs\":" + birExpression(expression.right, fileClass) + "}"
+    }
+    if (expression is BoundUnary) {
+        if (expression.operator == "+") {
+            return birExpression(expression.operand, fileClass)
+        }
+        return "{\"k\":\"unaryOp\",\"op\":" + adapterJsonString(expression.operator) +
+            ",\"e\":" + birExpression(expression.operand, fileClass) + "}"
+    }
+    if (expression is BoundIfExpression) {
+        return "{\"k\":\"cond\",\"type\":" + birLogicalType(expression.type) +
+            ",\"cond\":" + birExpression(expression.condition, fileClass) +
+            ",\"then\":" + birExpression(expression.thenBranch, fileClass) +
+            ",\"else\":" + birExpression(expression.elseBranch, fileClass) + "}"
     }
     if (expression is BoundArrayGet) {
         return "{\"k\":\"arrayGet\",\"array\":" + birExpression(expression.array, fileClass) +
@@ -356,11 +452,15 @@ private fun birStatements(statements: List<BoundStatement>, fileClass: String): 
             text = text + "{\"k\":\"while\",\"cond\":" + birExpression(statement.condition, fileClass) +
                 ",\"body\":" + birStatements(statement.body, fileClass) + "}"
         } else if (statement is BoundLocalDecl) {
-            text = text + "{\"k\":\"var\",\"name\":" + adapterJsonString(statement.symbol.name) +
-                ",\"type\":" + birLogicalType(statement.symbol.type) +
-                ",\"init\":" + birExpression(statement.initializer, fileClass) + "}"
+            text = text + "{\"k\":\"var\",\"name\":" + adapterJsonString(birNameFor(statement.symbol)) +
+                ",\"type\":" + birLogicalType(statement.symbol.type)
+            val initializer = statement.initializer
+            if (initializer != null) {
+                text = text + ",\"init\":" + birExpression(initializer, fileClass)
+            }
+            text = text + "}"
         } else if (statement is BoundLocalAssign) {
-            text = text + "{\"k\":\"setLocal\",\"name\":" + adapterJsonString(statement.target.name) +
+            text = text + "{\"k\":\"setLocal\",\"name\":" + adapterJsonString(birNameFor(statement.target)) +
                 ",\"value\":" + birExpression(statement.value, fileClass) + "}"
         } else if (statement is BoundArraySet) {
             text = text + "{\"k\":\"exprStmt\",\"expr\":{\"k\":\"arraySet\"" +
@@ -378,6 +478,7 @@ private fun birStatements(statements: List<BoundStatement>, fileClass: String): 
 }
 
 private fun birFunction(function: BoundFunction, fileClass: String): String {
+    activeBirLocalNames = buildBirLocalNames(function)
     val symbol = function.symbol
     var text = "{\"name\":" + adapterJsonString(symbol.name) +
         ",\"declarationId\":" + adapterJsonString(symbol.declarationId) +
@@ -389,7 +490,7 @@ private fun birFunction(function: BoundFunction, fileClass: String): String {
             text = text + ","
         }
         val parameter = function.parameters[i].symbol
-        text = text + "{\"name\":" + adapterJsonString(parameter.name) +
+        text = text + "{\"name\":" + adapterJsonString(birNameFor(parameter)) +
             ",\"type\":" + birLogicalType(parameter.type) + "}"
         i = i + 1
     }
@@ -399,6 +500,7 @@ private fun birFunction(function: BoundFunction, fileClass: String): String {
         text = text + ",\"entryPoint\":true"
     }
     text = text + "}"
+    activeBirLocalNames = mutableMapOf<String, String>()
     return text
 }
 

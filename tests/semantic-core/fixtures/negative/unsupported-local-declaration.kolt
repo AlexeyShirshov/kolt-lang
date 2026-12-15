@@ -1,4 +1,4 @@
 fun local(value: Int): Int {
-    val copy: Int
+    val copy
     return value
 }

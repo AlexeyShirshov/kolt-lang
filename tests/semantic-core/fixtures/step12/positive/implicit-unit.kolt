@@ -1,0 +1,11 @@
+fun announce(value: Int) {
+    println(value)
+}
+
+fun touch(value: Int) {
+    val copy = value
+}
+
+fun main() {
+    announce(42)
+}

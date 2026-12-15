@@ -81,6 +81,81 @@ class AstBinder(
     private val stdlibResolutionCache: MutableMap<String, StdlibFunctionFamilyResolution> = mutableMapOf<String, StdlibFunctionFamilyResolution>()
     private val usedMetadataFunctions: MutableList<MetadataFunctionDeclaration> = mutableListOf<MetadataFunctionDeclaration>()
     private val metadataResolutionCache: MutableMap<String, MetadataFunctionFamilyResolution> = mutableMapOf<String, MetadataFunctionFamilyResolution>()
+    // Bounded definite-assignment state for the function body currently being bound
+    // (step 12): declaration ids definitely assigned (resp. assigned on some path)
+    // reaching the current point. Branch/loop binding snapshots and merges these
+    // lists; expressions never assign locals, so a single sequential pass suffices.
+    private var definiteAssigned: MutableList<String> = mutableListOf<String>()
+    private var maybeAssigned: MutableList<String> = mutableListOf<String>()
+
+    private fun containsId(ids: List<String>, id: String): Boolean {
+        var i = 0
+        while (i < ids.size) {
+            if (ids[i] == id) {
+                return true
+            }
+            i = i + 1
+        }
+        return false
+    }
+
+    private fun addId(ids: MutableList<String>, id: String) {
+        if (!containsId(ids, id)) {
+            ids.add(id)
+        }
+    }
+
+    private fun copyIds(ids: List<String>): MutableList<String> {
+        val result = mutableListOf<String>()
+        var i = 0
+        while (i < ids.size) {
+            result.add(ids[i])
+            i = i + 1
+        }
+        return result
+    }
+
+    private fun intersectIds(first: List<String>, second: List<String>): MutableList<String> {
+        val result = mutableListOf<String>()
+        var i = 0
+        while (i < first.size) {
+            if (containsId(second, first[i])) {
+                result.add(first[i])
+            }
+            i = i + 1
+        }
+        return result
+    }
+
+    private fun unionIds(first: List<String>, second: List<String>): MutableList<String> {
+        val result = copyIds(first)
+        var i = 0
+        while (i < second.size) {
+            addId(result, second[i])
+            i = i + 1
+        }
+        return result
+    }
+
+    private fun markAssigned(declarationId: String) {
+        addId(definiteAssigned, declarationId)
+        addId(maybeAssigned, declarationId)
+    }
+
+    private fun topScopeContainsName(towerDataContext: FirTowerDataContext, name: String): Boolean {
+        if (towerDataContext.localScopes.size == 0) {
+            return false
+        }
+        val topScope = towerDataContext.localScopes[towerDataContext.localScopes.size - 1]
+        var i = 0
+        while (i < topScope.properties.size) {
+            if (topScope.properties[i].name == name) {
+                return true
+            }
+            i = i + 1
+        }
+        return false
+    }
 
     private fun report(id: String, span: SourceSpan, message: String) {
         diagnostics.add(SemanticDiagnostic(id, message, span, currentSourcePath))
@@ -861,6 +936,13 @@ class AstBinder(
         }
         val parameterTower = newFirTowerDataContext().addLocalScope(parameterScope)
         val bodyScopeState = BindScopeState(parameterTower.addLocalScope(newFirLocalScope()))
+        definiteAssigned = mutableListOf<String>()
+        maybeAssigned = mutableListOf<String>()
+        var seedIndex = 0
+        while (seedIndex < parameterSymbols.size) {
+            markAssigned(parameterSymbols[seedIndex].declarationId)
+            seedIndex = seedIndex + 1
+        }
 
         val boundStatements = mutableListOf<BoundStatement>()
         var statementIndex = 0
@@ -1022,6 +1104,8 @@ class AstBinder(
             thenStatements.add(statement.ThenBody[thenIndex])
             thenIndex = thenIndex + 1
         }
+        val incomingDefinite = copyIds(definiteAssigned)
+        val incomingMaybe = copyIds(maybeAssigned)
         val thenScope = BindScopeState(scopeState.towerDataContext.addLocalScope(newFirLocalScope()))
         val thenBody = bindStatementList(
             thenStatements,
@@ -1031,6 +1115,10 @@ class AstBinder(
             importScope,
             signatures
         )
+        val thenDefinite = copyIds(definiteAssigned)
+        val thenMaybe = copyIds(maybeAssigned)
+        definiteAssigned = copyIds(incomingDefinite)
+        maybeAssigned = copyIds(incomingMaybe)
         val elseDecl = statement.ElseBody
         var elseBody: List<BoundStatement>? = null
         if (elseDecl != null) {
@@ -1050,6 +1138,10 @@ class AstBinder(
                 signatures
             )
         }
+        val elseDefinite = copyIds(definiteAssigned)
+        val elseMaybe = copyIds(maybeAssigned)
+        definiteAssigned = intersectIds(thenDefinite, elseDefinite)
+        maybeAssigned = unionIds(thenMaybe, elseMaybe)
         return BoundIf(statementSpan, condition, thenBody, elseBody)
     }
 
@@ -1085,6 +1177,8 @@ class AstBinder(
             bodyStatements.add(statement.Body[bodyIndex])
             bodyIndex = bodyIndex + 1
         }
+        val incomingDefinite = copyIds(definiteAssigned)
+        val incomingMaybe = copyIds(maybeAssigned)
         val bodyScope = BindScopeState(scopeState.towerDataContext.addLocalScope(newFirLocalScope()))
         val body = bindStatementList(
             bodyStatements,
@@ -1094,6 +1188,9 @@ class AstBinder(
             importScope,
             signatures
         )
+        val bodyMaybe = copyIds(maybeAssigned)
+        definiteAssigned = copyIds(incomingDefinite)
+        maybeAssigned = unionIds(incomingMaybe, bodyMaybe)
         return BoundWhile(statementSpan, condition, body)
     }
 
@@ -1106,8 +1203,7 @@ class AstBinder(
     ): BoundStatement? {
         val statementSpan = spanOf(statement.Span)
         val nameSpan = spanOf(statement.NameSpan)
-        val existing = resolveLocalPropertyByTower(statement.Name, scopeState.towerDataContext)
-        if (existing.found) {
+        if (topScopeContainsName(scopeState.towerDataContext, statement.Name)) {
             report("KSE0005", nameSpan, "duplicate local declaration '" + statement.Name + "'")
             return null
         }
@@ -1136,8 +1232,26 @@ class AstBinder(
         }
         val initializerExpression = statement.Initializer
         if (initializerExpression == null) {
-            report("KSE0002", statementSpan, "local declarations without an initializer are not supported in the bounded slice")
-            return null
+            val declaredKnown = declaredType
+            if (declaredKnown == null) {
+                report("KSE0002", statementSpan, "local declarations without an initializer are not supported in the bounded slice")
+                return null
+            }
+            val pendingDeclarationId = ownerFunctionId + "/local@" +
+                nameSpan.start.toString() + ":" + nameSpan.length.toString()
+            val pendingSymbol = FirVariableSymbol(
+                pendingDeclarationId,
+                statement.Name,
+                declaredKnown,
+                nameSpan,
+                declaredTypeSpan,
+                statementSpan,
+                ownerFunctionId,
+                false,
+                statement.IsMutable
+            )
+            scopeState.towerDataContext = scopeState.towerDataContext.storeVariableInTopScope(pendingSymbol)
+            return BoundLocalDecl(statementSpan, pendingSymbol, true, null, null)
         }
         val initializer = bindExpression(
             initializerExpression,
@@ -1182,6 +1296,7 @@ class AstBinder(
             statement.IsMutable
         )
         scopeState.towerDataContext = scopeState.towerDataContext.storeVariableInTopScope(symbol)
+        markAssigned(symbol.declarationId)
         val hasDeclaredType = declaredTypeRef != null
         return BoundLocalDecl(statementSpan, symbol, hasDeclaredType, initializer, initializerSpan)
     }
@@ -1207,8 +1322,18 @@ class AstBinder(
                 return null
             }
             val symbol = lookup.candidates[0]
-            if (!symbol.isMutable) {
-                report("KSE0016", targetSpan, "cannot assign to immutable local '" + target.Name + "'")
+            val alreadyDefinite = containsId(definiteAssigned, symbol.declarationId)
+            val alreadyMaybe = containsId(maybeAssigned, symbol.declarationId)
+            if (!symbol.isMutable && (alreadyDefinite || alreadyMaybe)) {
+                if (alreadyDefinite) {
+                    report("KSE0016", targetSpan, "cannot assign to immutable local '" + target.Name + "'")
+                } else {
+                    report(
+                        "KSE0016",
+                        targetSpan,
+                        "cannot assign to immutable local '" + target.Name + "': it may already have been assigned"
+                    )
+                }
                 return null
             }
             val valueExpression = statement.Value
@@ -1232,6 +1357,7 @@ class AstBinder(
                 )
                 return null
             }
+            markAssigned(symbol.declarationId)
             return BoundLocalAssign(statementSpan, symbol, targetSpan, value)
         }
         if (target is IndexExpr) {
@@ -1368,7 +1494,12 @@ class AstBinder(
                 report("KSE0006", span, "ambiguous reference '" + referenceName + "'")
                 return null
             }
-            return BoundNameReference(span, referenceName, lookup.candidates[0], ownerFunctionId)
+            val resolvedSymbol = lookup.candidates[0]
+            if (!resolvedSymbol.isParameter && !containsId(definiteAssigned, resolvedSymbol.declarationId)) {
+                report("KSE0027", span, "variable '" + referenceName + "' is used before definite assignment")
+                return null
+            }
+            return BoundNameReference(span, referenceName, resolvedSymbol, ownerFunctionId)
         }
         if (expression is IntLiteral) {
             return BoundIntLiteral(span, expression.Value)
@@ -1454,12 +1585,79 @@ class AstBinder(
             return BoundArrayGet(span, arrayExpression, index, declarations.getDecl)
         }
         if (expression is UnaryExpr) {
-            report("KSE0002", span, "unary expressions are not supported in the bounded slice")
+            val operand = bindExpression(
+                expression.Operand,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (operand == null) {
+                return null
+            }
+            val op = expression.Operator
+            if (op == "!" && operand.type.name == "Boolean") {
+                return BoundUnary(span, op, operand, logicalBooleanType())
+            }
+            if ((op == "-" || op == "+") && operand.type.name == "Int") {
+                return BoundUnary(span, op, operand, logicalIntType())
+            }
+            report(
+                "KSE0002",
+                span,
+                "unary expression '" + op + "' is not supported in the bounded slice for operand type " +
+                    operand.type.name
+            )
             return null
         }
         if (expression is IfExpr) {
-            report("KSE0002", span, "if expressions are not supported in the bounded slice")
-            return null
+            val condition = bindExpression(
+                expression.Condition,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (condition == null) {
+                return null
+            }
+            if (condition.type.name != "Boolean") {
+                report(
+                    "KSE0012",
+                    condition.span,
+                    "if condition must be Boolean but found " + condition.type.name
+                )
+            }
+            val thenBranch = bindExpression(
+                expression.ThenBranch,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (thenBranch == null) {
+                return null
+            }
+            val elseBranch = bindExpression(
+                expression.ElseBranch,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (elseBranch == null) {
+                return null
+            }
+            if (thenBranch.type.name != elseBranch.type.name) {
+                report(
+                    "KSE0028",
+                    span,
+                    "if expression branches have incompatible types: " + thenBranch.type.name +
+                        " and " + elseBranch.type.name
+                )
+                return null
+            }
+            return BoundIfExpression(span, condition, thenBranch, elseBranch, thenBranch.type)
         }
         if (expression is ErrorExpr) {
             report("KSE0002", span, "error expression is not supported in the bounded slice")
@@ -1497,6 +1695,9 @@ class AstBinder(
             }
         }
         if (leftType == "Boolean" && rightType == "Boolean" && (op == "==" || op == "!=")) {
+            return BoundBinary(span, op, left, right, logicalBooleanType())
+        }
+        if (leftType == "Boolean" && rightType == "Boolean" && (op == "&&" || op == "||")) {
             return BoundBinary(span, op, left, right, logicalBooleanType())
         }
         report(

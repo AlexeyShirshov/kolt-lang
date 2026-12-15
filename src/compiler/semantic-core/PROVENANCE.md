@@ -321,6 +321,8 @@ step-03 target CLR metadata cases:
 | `fixtures/step08/library/math.kolt`, `fixtures/step08/library-bool/mathbool.kolt`, `fixtures/step08/app/main.kolt`, `fixtures/step08/app/bool-caller.kolt`, `carrierless-library/`, `tests/semantic-core/verify_step08.py`, extended `run-stage1.sh` | Authored step-08 #61 cases (not upstream test files) | Real separate compilation: the producer `math.sumSquares(Int)` is built first to its own assembly (`KoltMathLib`), then the consuming app is compiled on stage 1 **without the producer source**, resolving `import math.sumSquares` from the producer assembly metadata carrier in the exact target compile references and calling both it (`sumSquares(10)`) and one supported ordinary CLR static method (`Add(20, 22)`) through the explicit BIR bridge to executable CIL (observable stdout `285`; `combined(10)=327`). Model/BIR/CIR/IL assertions check the producer-side logical declaration identity verbatim (matching the producer compilation, distinct from physical CLR identity `KoltMathLib`/`math.MathKt`/`sumSquares(System.Int32): System.Int32`), exact assembly/owner/decoded signature for both calls, no fabricated Kolt identity for the ordinary CLR member, and no local MethodDef lowering. A same-name/same-arity Boolean producer (`math.sumSquares(Boolean)`) discriminates by decoded signature in the core. Refusals with spans and no BIR/assembly: missing producer in compile references (`KSE0007`, runtime-twin-only never substitutes), no applicable metadata declaration (`KSE0025`), carrierless identity fact (`KSE0024`) and conflicting producers (`KSE0024`). |
 | `fixtures/step09/library/fib.kolt`, `fixtures/step09/app/main.kolt`, `fixtures/step09/negative/no-applicable.kolt`, `tests/semantic-core/verify_step09.py`, extended `run-stage1.sh` | Authored step-09 #61 cases (not upstream test files; `fib` is the #61 matrix example, already supported generically since steps 05/08 — no step-09 resolution rule added) | The recursive step-05 workload across the step-08 separate-compilation boundary: producer `fibmath.fib(Int): Int` (recursion internal to the producer assembly) is built first to `KoltFibLib`, then the consuming app is compiled on stage 1 **without the producer source**, resolving `import fibmath.fib` directly from producer metadata in the exact SDK/MSBuild compile references and executing cross-module `fib(10)=55` through the explicit BIR bridge to CIL (observable stdout `55`; together with the step-08 section of the same gate, `sumSquares(10)=285`). Model/BIR/CIR/IL assertions check the producer-side logical declaration identity verbatim (extracted from the producer compilation, distinct from physical CLR identity `KoltFibLib`/`fibmath.FibKt`/`fib(System.Int32): System.Int32`), exact assembly/owner/decoded signature, and no local MethodDef lowering; producer-first and producer-last compile-reference orders yield identical model/BIR. Refusals with spans and no BIR/assembly, in either reference order: missing fib producer in compile references (`KSE0007`, runtime-twin-only never substitutes), no applicable fib declaration for `fib(true)` (`KSE0025`), conflicting fib producers (`KSE0024`). |
 
+| `fixtures/step12/positive/*`, `fixtures/step12/negative/*`, `tests/semantic-core/verify_step12.py`, extended `run.sh`/`run-stage1.sh`, `COVERAGE.md` | Authored step-12 #61 matrix-gap cases (not upstream test files; no new upstream source or test file adapted — the adapted FIR scope/return-checker shapes from steps 02/05 now also carry the bounded definite-assignment and shadowing rules) | Typed uninitialized `val`/`var` with definite assignment at branch joins and loop entry, nested-block shadowing with distinct declaration identities, unary `-`/`+`/`!`, typed `if` expressions and short-circuit `&&`/`\|\|` (serialized to BIR `cond`, since the backend has no `&&`/`\|\|` binop form) are bound in the core and executed through the bridge -> `bir2cir` -> `ilemit`: `branchValue(true/false)=10/32`, `shadowed(5/-3)=6005/-3003`, `counted()=15`, `loopTotal()=6`, `negate(±7)=∓7`, `invert(true)=false`, `mixed(5/-3)=0/8`, `pick(true/false)=10/32`, `absolute(-9)=9`, `safeDivide(0/2)=2/1`, `divideOr(0/100)=3/4`, and observable short-circuit stdout `7,7,1011` from `shortcircuit-main.kolt`. Refusals with spans and no BIR/assembly: pre-definite-assignment reads (`KSE0027`, including read-after-loop), `val` reassignment/second assignment/branch assignment (`KSE0016`), same-scope duplicates (`KSE0005`), out-of-scope and use-before-declaration names (`KSE0001`), initializer/assignment type mismatch (`KSE0013`), unsupported `&&`/`!` operand types (`KSE0002`), `if`-expression branch mismatch (`KSE0028`), non-Boolean `if`/`while` conditions (`KSE0012`, `cond-if-type.kolt`/`cond-while-type.kolt`), ownership modifiers through the emission path (`KFE0003` passthrough, `ownership.kolt`, no BIR) and a present-but-malformed declaration carrier (`malformed-library/`, `KSE0024`, no BIR); executed `%` (`modulo.kolt`: `17 % 5 = 2`, `-17 % 5 = -2`) and implicit-`Unit` declarations (`implicit-unit.kolt`, entry `main` stdout `42`) close the remaining matrix-row evidence. `COVERAGE.md` publishes the exact supported syntax and the per-row fixture mapping for the whole #61 matrix, with explicitly open forms listed. |
+
 The upstream test files use Kotlin compiler diagnostic markers (`<!…!>`), which are not
 part of the step-02 slice; adaptations preserve the semantic case while expressing it in the
 supported `.kolt` syntax and asserting the corresponding Kolt semantic diagnostic ID/span.
@@ -355,8 +357,11 @@ fixtures remain in the same gate unchanged.
   compile-reference order proven irrelevant to selection and output.
   Package declarations do not import separately
   compiled Kolt libraries; star/alias/type-only imports, non-Unit or non-call expression
-  statements, default-import packages beyond bounded `kotlin.io`, `if` expressions,
-  unary/logical operators, full operator/scope/definite-assignment matrices, broader
+  statements, default-import packages beyond bounded `kotlin.io`; step 12 adds typed
+  `if` expressions, unary `-`/`+`/`!`, short-circuit `&&`/`||` on `Boolean` operands and a
+  bounded definite-assignment/shadowing matrix (branch-join intersection, loop-entry
+  non-propagation, nested-block shadowing; see `COVERAGE.md` for the exact tested forms and
+  the explicitly open remainder), broader
   separate-compilation/Kolt-library matrices,
   classes/objects, general CFG/throws, nullable/generic types beyond the
   bounded `Any?` stdlib parameter applicability, general stdlib/KLIB import and a general
@@ -385,7 +390,9 @@ fixtures remain in the same gate unchanged.
   `KSE0023` (ambiguous applicable selected stdlib declaration); step 08 adds `KSE0024`
   (separately compiled Kolt library import failed: missing/malformed/conflicting identity
   fact), `KSE0025` (no applicable Kolt library declaration for a call) and `KSE0026`
-  (ambiguous applicable Kolt library declaration); metadata-derived names are
+  (ambiguous applicable Kolt library declaration); step 12 adds `KSE0027` (variable used
+  before definite assignment) and `KSE0028` (`if` expression branches have incompatible
+  types); metadata-derived names are
   sanitized before output.
 - Declaration identity for Kolt source declarations is a source-span-bound deterministic id
   (`kolt-source-v1:<sourcePath>#<logicalName>@<span.start>:<span.length>[/param/<index>@<nameSpan>][/local@<nameSpan.start>:<nameSpan.length>]`)
@@ -405,7 +412,8 @@ fixtures remain in the same gate unchanged.
   stdout `285`), and one bounded separate-compilation scenario (`fixtures/step08`: producer
   Kolt library assembly + consuming app without producer source, Kolt library call plus one
   supported ordinary CLR call -> observable stdout `285`, `combined(10)=327`); broader
-  separate-compilation/Kolt-library matrices, full control-flow/definite-assignment matrix,
+  separate-compilation/Kolt-library matrices, full control-flow/definite-assignment matrix
+  beyond the bounded step-12 forms in `COVERAGE.md`,
   SDK cutover, backend replacement, full
   reference/runtime twin machinery, full regression proof or performance measurement (Roslyn
   comparison) remain outside this slice. The legacy path is unchanged.

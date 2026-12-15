@@ -1,0 +1,18 @@
+fun branchValue(flag: Boolean): Int {
+    val value: Int
+    if (flag) {
+        value = 10
+    } else {
+        value = 32
+    }
+    return value
+}
+
+fun shadowed(seed: Int): Int {
+    var total = seed
+    if (seed > 0) {
+        val seed = seed + 1
+        total = seed
+    }
+    return total * 1000 + seed
+}

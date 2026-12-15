@@ -88,6 +88,12 @@ fun printArgument(argument: BoundExpression, ownerFunctionId: String, callSpan: 
     } else if (argument is BoundBinary) {
         println(prefix + " kind=binary")
         printExpressionDetails(argument, ownerFunctionId)
+    } else if (argument is BoundUnary) {
+        println(prefix + " kind=unary")
+        printExpressionDetails(argument, ownerFunctionId)
+    } else if (argument is BoundIfExpression) {
+        println(prefix + " kind=if_expression")
+        printExpressionDetails(argument, ownerFunctionId)
     } else if (argument is BoundKotlinCall) {
         println(prefix + " kind=kotlin_call")
         printExpressionDetails(argument, ownerFunctionId)
@@ -310,6 +316,31 @@ fun printBinary(binary: BoundBinary, ownerFunctionId: String) {
     printExpressionDetails(binary.right, ownerFunctionId)
 }
 
+fun printUnary(unary: BoundUnary, ownerFunctionId: String) {
+    println(
+        "UNARY owner=" + ownerFunctionId +
+            " span=" + formatSpan(unary.span) +
+            " op=" + unary.operator +
+            " type=" + unary.type.name +
+            " operandType=" + unary.operand.type.name
+    )
+    printExpressionDetails(unary.operand, ownerFunctionId)
+}
+
+fun printIfExpression(expression: BoundIfExpression, ownerFunctionId: String) {
+    println(
+        "IF_EXPR owner=" + ownerFunctionId +
+            " span=" + formatSpan(expression.span) +
+            " type=" + expression.type.name +
+            " conditionType=" + expression.condition.type.name +
+            " thenType=" + expression.thenBranch.type.name +
+            " elseType=" + expression.elseBranch.type.name
+    )
+    printExpressionDetails(expression.condition, ownerFunctionId)
+    printExpressionDetails(expression.thenBranch, ownerFunctionId)
+    printExpressionDetails(expression.elseBranch, ownerFunctionId)
+}
+
 fun printExpressionDetails(expression: BoundExpression, ownerFunctionId: String) {
     if (expression is BoundNameReference) {
         var kindText = "local"
@@ -334,6 +365,10 @@ fun printExpressionDetails(expression: BoundExpression, ownerFunctionId: String)
         printKotlinCall(expression, ownerFunctionId)
     } else if (expression is BoundBinary) {
         printBinary(expression, ownerFunctionId)
+    } else if (expression is BoundUnary) {
+        printUnary(expression, ownerFunctionId)
+    } else if (expression is BoundIfExpression) {
+        printIfExpression(expression, ownerFunctionId)
     } else if (expression is BoundArrayGet) {
         printArrayGet(expression, ownerFunctionId)
     } else if (expression is BoundArraySize) {
@@ -458,6 +493,20 @@ fun printReturn(boundReturn: BoundReturn, ownerFunctionId: String) {
                 " valueType=" + value.type.name
         )
         printBinary(value, ownerFunctionId)
+    } else if (value is BoundUnary) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=unary valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+        printUnary(value, ownerFunctionId)
+    } else if (value is BoundIfExpression) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=if_expression valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+        printIfExpression(value, ownerFunctionId)
     } else if (value is BoundArrayGet) {
         println(
             "RETURN" + spanText +
@@ -538,6 +587,8 @@ fun printLocalDecl(statement: BoundLocalDecl, ownerFunctionId: String) {
     if (statement.hasDeclaredType) {
         typeSpanText = formatSpan(symbol.typeSpan)
     }
+    val initializer = statement.initializer
+    val initializerSpan = statement.initializerSpan
     println(
         "LOCAL owner=" + ownerFunctionId +
             " name=" + symbol.name +
@@ -547,10 +598,12 @@ fun printLocalDecl(statement: BoundLocalDecl, ownerFunctionId: String) {
             " span=" + formatSpan(statement.span) +
             " nameSpan=" + formatSpan(symbol.nameSpan) +
             " typeSpan=" + typeSpanText +
-            " initSpan=" + formatSpan(statement.initializerSpan) +
-            " initType=" + statement.initializer.type.name
+            " initSpan=" + (if (initializerSpan == null) "-" else formatSpan(initializerSpan)) +
+            " initType=" + (if (initializer == null) "-" else initializer.type.name)
     )
-    printExpressionDetails(statement.initializer, ownerFunctionId)
+    if (initializer != null) {
+        printExpressionDetails(initializer, ownerFunctionId)
+    }
 }
 
 fun printLocalAssign(statement: BoundLocalAssign, ownerFunctionId: String) {

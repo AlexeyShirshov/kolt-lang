@@ -87,6 +87,14 @@ CARRIERLESS_DLL="$CARRIERLESS_WORK/CarrierlessMath.dll"
 [[ -s "$CARRIERLESS_DLL" ]] || die "carrierless fixture was not built"
 echo "carrierless: $CARRIERLESS_DLL ($(wc -c < "$CARRIERLESS_DLL") bytes)"
 
+echo "== semantic-core-stage1: stage-0 malformed-carrier identity fixture (step 12 refusal control) =="
+MALFORMED_WORK="$CLR_WORK/malformed"
+dotnet build "$HERE/malformed-library/MalformedMath.csproj" -c Release -o "$MALFORMED_WORK" -v q --nologo \
+	-p:BaseIntermediateOutputPath="$CLR_WORK/obj/malformed/" -p:BaseOutputPath="$CLR_WORK/bin/malformed/"
+MALFORMED_DLL="$MALFORMED_WORK/KoltMathMalformed.dll"
+[[ -s "$MALFORMED_DLL" ]] || die "malformed-carrier fixture was not built"
+echo "malformed-carrier: $MALFORMED_DLL ($(wc -c < "$MALFORMED_DLL") bytes)"
+
 # ---- stage 1: sanitized compiler path with tripwires (no Java/koltc/Gradle/KLIB projection) ----
 DOTNET_BIN="$(command -v dotnet)"
 DOTNET_DIR="$(dirname "$DOTNET_BIN")"
@@ -901,9 +909,182 @@ step08_refusal conflicting-fib-producers KSE0024 "fibmath.fib" "conflicting Kolt
 step08_refusal conflicting-fib-producers-reversed KSE0024 "fibmath.fib" "conflicting Kolt library function declarations" \
 	"$CLR_COMPILE_REFS;$STEP09_CONFLICT_DLL;$STEP09_PROD_DLL" "$STEP09_FIXTURES/app/main.kolt"
 
+echo "== semantic-core-stage1: step-12 matrix-gap execution cases (definite assignment, shadowing, unary, if-expr, short-circuit) =="
+STEP12_FIXTURES="$FIXTURES/step12"
+
+step12_compile_case() { # <case> <fixture-file> <bir-case> <assembly> <file-class>
+	local case_name="$1"
+	local source="$STEP12_FIXTURES/positive/$2"
+	local bir_case="$3"
+	local assembly_name="$4"
+	local file_class="$5"
+	local case_dir="$STAGE1/$case_name"
+	mkdir -p "$case_dir/cir" "$case_dir/app"
+	local bir="$case_dir/$2.bir.json"
+	local marker="$WORK/$case_name.marker"
+	rm -f "$marker"
+	STAGE1_MARKER="$marker"
+	local rc=0
+	run_stage1 "$case_dir/adapter.log" "$CORE_DLL" "$source" --compile-refs "$CLR_COMPILE_REFS" --emit-bir "$bir" || rc=$?
+	echo "case=$case_name stage1-adapter rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/adapter.log"; die "$case_name: adapter failed"; }
+	python3 "$HERE/verify_step12.py" positive "$source" "$case_dir/adapter.log"
+	python3 "$HERE/verify_step12.py" "$bir_case" "$bir"
+	grep -Fq "\"fileClass\":\"$file_class\"" "$bir" || die "$case_name: BIR fileClass mismatch"
+	rc=0
+	run_stage1 "$case_dir/bir2cir.log" "$BIR2CIR_DLL" "$case_dir/cir" --compile-refs "$CLR_COMPILE_REFS" "$bir" || rc=$?
+	echo "case=$case_name stage1-bir2cir rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/bir2cir.log"; die "$case_name: bir2cir failed"; }
+	rc=0
+	run_stage1 "$case_dir/ilemit.log" "$ILEMIT_DLL" "$case_dir/app" "$assembly_name" \
+		--compile-refs "$CLR_COMPILE_REFS" --runtime-refs "$CLR_RUNTIME_DLL" \
+		--target-framework-moniker ".NETCoreApp,Version=v10.0" "$case_dir/cir/"*.cir.json || rc=$?
+	echo "case=$case_name stage1-ilemit rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/ilemit.log"; die "$case_name: ilemit failed"; }
+	[[ -s "$case_dir/app/$assembly_name.dll" ]] || die "$case_name: ilemit did not emit $assembly_name.dll"
+	cp "$CLR_RUNTIME_DLL" "$case_dir/app/TargetLibrary.dll"
+	[[ ! -e "$marker" ]] || die "$case_name: target code executed during compilation"
+}
+
+step12_run_case() { # <case> <assembly> <type> <function> <expected> [runner-args...]
+	local case_name="$1"
+	local assembly_name="$2"
+	local type_name="$3"
+	local function_name="$4"
+	local expected="$5"
+	shift 5
+	local case_dir="$STAGE1/$case_name"
+	local rc=0
+	run_stage1 "$case_dir/run-$function_name-$expected.log" "$RUNNER_DLL" run "$case_dir/app" "$assembly_name.dll" "$type_name" "$function_name" "$expected" "$@" || rc=$?
+	echo "case=$case_name run $function_name($*) rc=$rc expected=$expected"
+	sed 's/^/  | /' "$case_dir/run-$function_name-$expected.log"
+	[[ "$rc" -eq 0 ]] || die "$case_name: $function_name execution did not produce expected result"
+	grep -Fq "RESULT=$expected EXPECTED=$expected" "$case_dir/run-$function_name-$expected.log" \
+		|| die "$case_name: missing expected result line for $function_name"
+}
+
+step12_compile_case branches branches.kolt bir-branches BranchesProgram BranchesKt
+step12_run_case branches BranchesProgram BranchesKt branchValue 10 bool:true
+step12_run_case branches BranchesProgram BranchesKt branchValue 32 bool:false
+step12_run_case branches BranchesProgram BranchesKt shadowed 6005 int:5
+step12_run_case branches BranchesProgram BranchesKt shadowed -3003 int:-3
+
+step12_compile_case definite definite.kolt bir-definite DefiniteProgram DefiniteKt
+step12_run_case definite DefiniteProgram DefiniteKt counted 15
+step12_run_case definite DefiniteProgram DefiniteKt loopTotal 6
+
+step12_compile_case unary unary.kolt bir-unary UnaryProgram UnaryKt
+step12_run_case unary UnaryProgram UnaryKt negate -7 int:7
+step12_run_case unary UnaryProgram UnaryKt negate 7 int:-7
+step12_run_case unary UnaryProgram UnaryKt invert false bool:true
+step12_run_case unary UnaryProgram UnaryKt mixed 0 int:5
+step12_run_case unary UnaryProgram UnaryKt mixed 8 int:-3
+
+step12_compile_case ifexpr ifexpr.kolt bir-ifexpr IfexprProgram IfexprKt
+step12_run_case ifexpr IfexprProgram IfexprKt pick 10 bool:true
+step12_run_case ifexpr IfexprProgram IfexprKt pick 32 bool:false
+step12_run_case ifexpr IfexprProgram IfexprKt absolute 9 int:-9
+
+step12_compile_case shortcircuit shortcircuit.kolt bir-shortcircuit ShortcircuitProgram ShortcircuitKt
+step12_run_case shortcircuit ShortcircuitProgram ShortcircuitKt safeDivide 2 int:0
+step12_run_case shortcircuit ShortcircuitProgram ShortcircuitKt safeDivide 1 int:2
+step12_run_case shortcircuit ShortcircuitProgram ShortcircuitKt divideOr 3 int:0
+step12_run_case shortcircuit ShortcircuitProgram ShortcircuitKt divideOr 4 int:100
+
+step12_compile_case modulo modulo.kolt bir-modulo ModuloProgram ModuloKt
+step12_run_case modulo ModuloProgram ModuloKt remainder 2 int:17 int:5
+step12_run_case modulo ModuloProgram ModuloKt remainder -2 int:-17 int:5
+step12_run_case modulo ModuloProgram ModuloKt remainderVariant 7 int:20
+
+echo "== semantic-core-stage1: step-12 observable short-circuit (println side effect skipped/produced) =="
+STEP12_MAIN_DIR="$STAGE1/step12-shortcircuit-main"
+mkdir -p "$STEP12_MAIN_DIR/cir" "$STEP12_MAIN_DIR/app"
+STEP12_MAIN_MARKER="$WORK/step12-shortcircuit-main.marker"
+rm -f "$STEP12_MAIN_MARKER"
+STAGE1_MARKER="$STEP12_MAIN_MARKER"
+rc=0
+run_stage1 "$STEP12_MAIN_DIR/adapter.log" "$CORE_DLL" "$STEP12_FIXTURES/positive/shortcircuit-main.kolt" \
+	--compile-refs "$CLR_COMPILE_REFS" --emit-bir "$STEP12_MAIN_DIR/shortcircuit-main.bir.json" || rc=$?
+echo "case=step12-shortcircuit-main stage1-adapter rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP12_MAIN_DIR/adapter.log"; die "step12-shortcircuit-main: adapter failed"; }
+python3 "$HERE/verify_step12.py" positive "$STEP12_FIXTURES/positive/shortcircuit-main.kolt" "$STEP12_MAIN_DIR/adapter.log"
+python3 "$HERE/verify_step12.py" bir-shortcircuit-main "$STEP12_MAIN_DIR/shortcircuit-main.bir.json"
+rc=0
+run_stage1 "$STEP12_MAIN_DIR/bir2cir.log" "$BIR2CIR_DLL" "$STEP12_MAIN_DIR/cir" \
+	--compile-refs "$CLR_COMPILE_REFS" "$STEP12_MAIN_DIR/shortcircuit-main.bir.json" || rc=$?
+echo "case=step12-shortcircuit-main stage1-bir2cir rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP12_MAIN_DIR/bir2cir.log"; die "step12-shortcircuit-main: bir2cir failed"; }
+rc=0
+run_stage1 "$STEP12_MAIN_DIR/ilemit.log" "$ILEMIT_DLL" "$STEP12_MAIN_DIR/app" ShortcircuitMainProgram \
+	--compile-refs "$CLR_COMPILE_REFS" --runtime-refs "$CLR_RUNTIME_DLL;$STEP07_RUNTIME_STDLIB" \
+	--target-framework-moniker ".NETCoreApp,Version=v10.0" "$STEP12_MAIN_DIR/cir/"*.cir.json || rc=$?
+echo "case=step12-shortcircuit-main stage1-ilemit rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP12_MAIN_DIR/ilemit.log"; die "step12-shortcircuit-main: ilemit failed"; }
+[[ -s "$STEP12_MAIN_DIR/app/ShortcircuitMainProgram.dll" ]] || die "step12-shortcircuit-main: ilemit did not emit ShortcircuitMainProgram.dll"
+cp "$CLR_RUNTIME_DLL" "$STEP12_MAIN_DIR/app/TargetLibrary.dll"
+cp "$STEP07_RUNTIME_STDLIB" "$STEP12_MAIN_DIR/app/Kolt.Stdlib.dll"
+printf '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}\n' \
+	> "$STEP12_MAIN_DIR/app/ShortcircuitMainProgram.runtimeconfig.json"
+[[ ! -e "$STEP12_MAIN_MARKER" ]] || die "step12-shortcircuit-main: target code executed during compilation"
+rc=0
+run_stage1 "$STEP12_MAIN_DIR/run.log" "$STEP12_MAIN_DIR/app/ShortcircuitMainProgram.dll" || rc=$?
+echo "case=step12-shortcircuit-main stage1-run rc=$rc"
+sed 's/^/  | /' "$STEP12_MAIN_DIR/run.log"
+[[ "$rc" -eq 0 ]] || die "step12-shortcircuit-main: execution failed"
+[[ "$(cat "$STEP12_MAIN_DIR/run.log")" == $'7\n7\n1011' ]] \
+	|| die "step12-shortcircuit-main: expected stdout '7','7','1011' (mark() skipped by false&& and true||, produced by true&& and false||)"
+
+echo "== semantic-core-stage1: step-12 implicit-Unit main (no return-type annotation) =="
+STEP12_IU_DIR="$STAGE1/step12-implicit-unit"
+mkdir -p "$STEP12_IU_DIR/cir" "$STEP12_IU_DIR/app"
+STEP12_IU_MARKER="$WORK/step12-implicit-unit.marker"
+rm -f "$STEP12_IU_MARKER"
+STAGE1_MARKER="$STEP12_IU_MARKER"
+rc=0
+run_stage1 "$STEP12_IU_DIR/adapter.log" "$CORE_DLL" "$STEP12_FIXTURES/positive/implicit-unit.kolt" \
+	--compile-refs "$CLR_COMPILE_REFS" --emit-bir "$STEP12_IU_DIR/implicit-unit.bir.json" || rc=$?
+echo "case=step12-implicit-unit stage1-adapter rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP12_IU_DIR/adapter.log"; die "step12-implicit-unit: adapter failed"; }
+python3 "$HERE/verify_step12.py" positive "$STEP12_FIXTURES/positive/implicit-unit.kolt" "$STEP12_IU_DIR/adapter.log"
+python3 "$HERE/verify_step12.py" bir-implicit-unit "$STEP12_IU_DIR/implicit-unit.bir.json"
+rc=0
+run_stage1 "$STEP12_IU_DIR/bir2cir.log" "$BIR2CIR_DLL" "$STEP12_IU_DIR/cir" \
+	--compile-refs "$CLR_COMPILE_REFS" "$STEP12_IU_DIR/implicit-unit.bir.json" || rc=$?
+echo "case=step12-implicit-unit stage1-bir2cir rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP12_IU_DIR/bir2cir.log"; die "step12-implicit-unit: bir2cir failed"; }
+rc=0
+run_stage1 "$STEP12_IU_DIR/ilemit.log" "$ILEMIT_DLL" "$STEP12_IU_DIR/app" ImplicitUnitProgram \
+	--compile-refs "$CLR_COMPILE_REFS" --runtime-refs "$CLR_RUNTIME_DLL;$STEP07_RUNTIME_STDLIB" \
+	--target-framework-moniker ".NETCoreApp,Version=v10.0" "$STEP12_IU_DIR/cir/"*.cir.json || rc=$?
+echo "case=step12-implicit-unit stage1-ilemit rc=$rc"
+[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$STEP12_IU_DIR/ilemit.log"; die "step12-implicit-unit: ilemit failed"; }
+[[ -s "$STEP12_IU_DIR/app/ImplicitUnitProgram.dll" ]] || die "step12-implicit-unit: ilemit did not emit ImplicitUnitProgram.dll"
+cp "$CLR_RUNTIME_DLL" "$STEP12_IU_DIR/app/TargetLibrary.dll"
+cp "$STEP07_RUNTIME_STDLIB" "$STEP12_IU_DIR/app/Kolt.Stdlib.dll"
+printf '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}\n' \
+	> "$STEP12_IU_DIR/app/ImplicitUnitProgram.runtimeconfig.json"
+[[ ! -e "$STEP12_IU_MARKER" ]] || die "step12-implicit-unit: target code executed during compilation"
+rc=0
+run_stage1 "$STEP12_IU_DIR/run.log" "$STEP12_IU_DIR/app/ImplicitUnitProgram.dll" || rc=$?
+echo "case=step12-implicit-unit stage1-run rc=$rc"
+sed 's/^/  | /' "$STEP12_IU_DIR/run.log"
+[[ "$rc" -eq 0 ]] || die "step12-implicit-unit: execution failed"
+[[ "$(cat "$STEP12_IU_DIR/run.log")" == "42" ]] \
+	|| die "step12-implicit-unit: expected observable stdout 42 from implicit-Unit main"
+
+echo "== semantic-core-stage1: step-12 refusal cases issue no BIR (definite assignment / val / operand types) =="
+array_refusal step12-def-read "$STEP12_FIXTURES/negative/definite-read.kolt" KSE0027 "value" "used before definite assignment"
+array_refusal step12-val-reassign "$STEP12_FIXTURES/negative/val-reassign.kolt" KSE0016 "value" "cannot assign to immutable local 'value'"
+array_refusal step12-logical-type "$STEP12_FIXTURES/negative/logical-operand-type.kolt" KSE0002 "flag && 1" "binary expressions are not supported"
+array_refusal step12-duplicate "$STEP12_FIXTURES/negative/duplicate-local.kolt" KSE0005 "value" "duplicate local declaration 'value'"
+array_refusal step12-cond-if "$STEP12_FIXTURES/negative/cond-if-type.kolt" KSE0012 "value" "if condition must be Boolean but found Int"
+array_refusal step12-cond-while "$STEP12_FIXTURES/negative/cond-while-type.kolt" KSE0012 "total" "while condition must be Boolean but found Int"
+array_refusal step12-ownership "$STEP12_FIXTURES/negative/ownership.kolt" KFE0003 "move" "ownership modifier 'move' is not supported"
+array_refusal step12-malformed-carrier "$STEP08_FIXTURES/app/main.kolt" KSE0024 "math.sumSquares" "carrier is malformed" "$CLR_COMPILE_REFS;$MALFORMED_DLL"
+
 if [[ -s "$TRIPWIRE_LOG" ]]; then
 	echo "semantic-core-stage1: stage-1 execution invoked a prohibited tool:" >&2
 	cat "$TRIPWIRE_LOG" >&2
 	exit 1
 fi
-echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 + two-file/two-package println(Int) 285 stage-1 compile -> CIL -> execution; step08 separate Kolt library (stdout 285, combined=327 with CLR Add) + Boolean signature discrimination; step09 separately compiled recursive fib library consumed without producer source (stdout 55, ref-order identical model+BIR, KSE0007/KSE0025/KSE0024 fib refusals in both ref orders); wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 + step07 KSE0020/KSE0021/KSE0022/KSE0011/KSE0008 + step08 KSE0024/KSE0025 refusals no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"
+echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 + two-file/two-package println(Int) 285 stage-1 compile -> CIL -> execution; step08 separate Kolt library (stdout 285, combined=327 with CLR Add) + Boolean signature discrimination; step09 separately compiled recursive fib library consumed without producer source (stdout 55, ref-order identical model+BIR, KSE0007/KSE0025/KSE0024 fib refusals in both ref orders); step12 definite-assignment/shadowing/unary/if-expr/modulo/implicit-Unit execution + observable short-circuit stdout 7,7,1011 + KSE0027/KSE0016/KSE0002/KSE0005/KSE0012/KFE0003 refusals no BIR + malformed-carrier KSE0024 refusal no BIR; wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 + step07 KSE0020/KSE0021/KSE0022/KSE0011/KSE0008 + step08 KSE0024/KSE0025 refusals no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"

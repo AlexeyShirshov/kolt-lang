@@ -72,6 +72,21 @@ class BoundBinary(
     type: LogicalType
 ) : BoundExpression(span, type)
 
+class BoundUnary(
+    span: SourceSpan,
+    val operator: String,
+    val operand: BoundExpression,
+    type: LogicalType
+) : BoundExpression(span, type)
+
+class BoundIfExpression(
+    span: SourceSpan,
+    val condition: BoundExpression,
+    val thenBranch: BoundExpression,
+    val elseBranch: BoundExpression,
+    type: LogicalType
+) : BoundExpression(span, type)
+
 class BoundArrayGet(
     span: SourceSpan,
     val array: BoundExpression,
@@ -116,8 +131,8 @@ class BoundLocalDecl(
     span: SourceSpan,
     val symbol: FirVariableSymbol,
     val hasDeclaredType: Boolean,
-    val initializer: BoundExpression,
-    val initializerSpan: SourceSpan
+    val initializer: BoundExpression?,
+    val initializerSpan: SourceSpan?
 ) : BoundStatement(span)
 
 class BoundLocalAssign(

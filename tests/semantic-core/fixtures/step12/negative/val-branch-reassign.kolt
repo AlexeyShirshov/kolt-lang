@@ -1,0 +1,8 @@
+fun branchTwice(flag: Boolean): Int {
+    val value: Int
+    if (flag) {
+        value = 1
+    }
+    value = 2
+    return value
+}

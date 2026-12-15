@@ -1,0 +1,8 @@
+fun pick(flag: Boolean): Int {
+    return if (flag) 10 else 32
+}
+
+fun absolute(value: Int): Int {
+    val chosen = if (value > 0) value else -value
+    return chosen
+}

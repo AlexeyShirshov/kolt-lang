@@ -1,0 +1,15 @@
+fun negate(value: Int): Int {
+    return -value
+}
+
+fun invert(flag: Boolean): Boolean {
+    return !flag
+}
+
+fun mixed(value: Int): Int {
+    var result = -value + +5
+    if (!invert(false)) {
+        result = result + 1
+    }
+    return result
+}

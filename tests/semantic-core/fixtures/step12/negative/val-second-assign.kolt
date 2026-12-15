@@ -1,0 +1,6 @@
+fun twice(): Int {
+    val value: Int
+    value = 1
+    value = 2
+    return value
+}

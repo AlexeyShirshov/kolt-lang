@@ -218,7 +218,7 @@ echo "== semantic-core: negative/refusal cases =="
 negative_case unresolved-name upstream/unresolved-reference.kolt KSE0001 "missing" "unresolved reference 'missing'"
 negative_case return-type-mismatch upstream/function-return-types-mismatch.kolt KSE0003 "value" "return type mismatch: expected Unit but found Int"
 negative_case unsupported-binary negative/unsupported-binary-expression.kolt KSE0002 "value && value" "binary expressions are not supported"
-negative_case unsupported-local negative/unsupported-local-declaration.kolt KSE0002 "val copy: Int" "local declarations without an initializer are not supported"
+negative_case unsupported-local negative/unsupported-local-declaration.kolt KSE0002 "val copy" "local declarations without an initializer are not supported"
 negative_case unsupported-type negative/unsupported-type.kolt KSE0002 "Long" "unsupported parameter type 'Long'"
 negative_case missing-return negative/missing-return.kolt KSE0004 "fun empty" "missing return in function 'empty'"
 
@@ -245,6 +245,48 @@ negative_clr_case clr-runtime-only-import "$ADJ/runtime-only-import.kolt" KSE000
 negative_clr_case clr-framework-only-import "$ADJ/runtime-only-import.kolt" KSE0007 "TargetLib.MathOps.RuntimeOnly" "CLR type 'TargetLib.MathOps' was not found" framework "$ADJ"
 negative_clr_case clr-no-compile-refs "$ADJ/no-compile-refs.kolt" KSE0007 "TargetLib.MathOps.Add" "was not found in target compile references" none "$ADJ"
 
+step12_positive_case() { # <name> <fixture-relative> [refs]
+	local name="$1"
+	local fixture="$FIXTURES/$2"
+	local output="$WORK/$name.out"
+	local rc=0
+	if [[ "${3:-}" == "refs" ]]; then
+		run_core "$output" "$fixture" --compile-refs "$CLR_COMPILE_REFS" || rc=$?
+	else
+		run_core "$output" "$fixture" || rc=$?
+	fi
+	echo "case=$name kind=step12-positive fixture=$2 rc=$rc"
+	sed 's/^/  | /' "$output"
+	[[ "$rc" -eq 0 ]] || die "$name: expected exit 0, got $rc"
+	python3 "$HERE/verify_step12.py" positive "$fixture" "$output"
+}
+
+echo "== semantic-core: step-12 matrix-gap cases (val/var, definite assignment, shadowing, unary, if-expr, &&/||) =="
+step12_positive_case step12-branches step12/positive/branches.kolt
+step12_positive_case step12-definite step12/positive/definite.kolt
+step12_positive_case step12-ifexpr step12/positive/ifexpr.kolt
+step12_positive_case step12-unary step12/positive/unary.kolt
+step12_positive_case step12-shortcircuit step12/positive/shortcircuit.kolt
+step12_positive_case step12-shortcircuit-main step12/positive/shortcircuit-main.kolt refs
+step12_positive_case step12-modulo step12/positive/modulo.kolt
+step12_positive_case step12-implicit-unit step12/positive/implicit-unit.kolt refs
+negative_case step12-definite-read step12/negative/definite-read.kolt KSE0027 "value" "used before definite assignment"
+negative_case step12-definite-loop-read step12/negative/definite-loop-read.kolt KSE0027 "total" "used before definite assignment"
+negative_case step12-val-reassign step12/negative/val-reassign.kolt KSE0016 "value" "cannot assign to immutable local 'value'"
+negative_case step12-val-second-assign step12/negative/val-second-assign.kolt KSE0016 "value" "cannot assign to immutable local 'value'"
+negative_case step12-val-branch-reassign step12/negative/val-branch-reassign.kolt KSE0016 "value" "cannot assign to immutable local 'value': it may already have been assigned"
+negative_case step12-duplicate-local step12/negative/duplicate-local.kolt KSE0005 "value" "duplicate local declaration 'value'"
+negative_case step12-out-of-scope step12/negative/out-of-scope.kolt KSE0001 "inner" "unresolved reference 'inner'"
+negative_case step12-use-before-decl step12/negative/use-before-decl.kolt KSE0001 "second" "unresolved reference 'second'"
+negative_case step12-incompatible-initializer step12/negative/incompatible-initializer.kolt KSE0013 "1" "local initializer type mismatch"
+negative_case step12-incompatible-assign step12/negative/incompatible-assign.kolt KSE0013 "true" "assignment type mismatch"
+negative_case step12-logical-operand-type step12/negative/logical-operand-type.kolt KSE0002 "flag && 1" "binary expressions are not supported"
+negative_case step12-unary-operand-type step12/negative/unary-operand-type.kolt KSE0002 "!value" "unary expression '!' is not supported"
+negative_case step12-ifexpr-branch-mismatch step12/negative/ifexpr-branch-mismatch.kolt KSE0028 "10 else true" "if expression branches have incompatible types"
+negative_case step12-cond-if-type step12/negative/cond-if-type.kolt KSE0012 "value" "if condition must be Boolean but found Int"
+negative_case step12-cond-while-type step12/negative/cond-while-type.kolt KSE0012 "total" "while condition must be Boolean but found Int"
+negative_case step12-ownership step12/negative/ownership.kolt KFE0003 "move" "ownership modifier 'move' is not supported"
+
 if [[ -s "$KOLT_SEMANTIC_TRIPWIRE" ]]; then
 	echo "semantic-core: stage-1 execution invoked java/koltc:" >&2
 	cat "$KOLT_SEMANTIC_TRIPWIRE" >&2
@@ -255,4 +297,4 @@ if [[ -e "$TARGET_MARKER" ]]; then
 	cat "$TARGET_MARKER" >&2
 	exit 1
 fi
-echo "semantic-core: GREEN (5 positive + 6 negative + 4 positive-clr + 9 negative-clr cases; java/koltc tripwire clean; imported target code unexecuted)"
+echo "semantic-core: GREEN (5 positive + 6 negative + 4 positive-clr + 9 negative-clr + 8 step12-positive + 16 step12-negative cases; java/koltc tripwire clean; imported target code unexecuted)"

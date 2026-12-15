@@ -1,4 +1,4 @@
-# Kolt-authored semantic core (#61, step-02/step-03/step-04/step-05/step-06/step-07/step-08/step-09 slice)
+# Kolt-authored semantic core (#61, step-02/step-03/step-04/step-05/step-06/step-07/step-08/step-09/step-12 slice)
 
 This component is the first production-shaped Kolt-authored consumer of the #59 typed AST.
 It is built by the inherited stage-0 toolchain (`scripts/kolt.sh`) into `Kolt.Semantic.dll`
@@ -63,15 +63,26 @@ explicit imports, containing top-level functions with:
   declarations, assignments and Unit-typed expression statements);
 - initialized local `val`/`var` declarations (`val name = expr`, `var name: Int = expr`, with
   logical type inference from the initializer or an explicit `Int`/`Boolean`/`IntArray` type;
-  a declaration without an initializer and block-scope matrix/definite-assignment beyond this
-  slice are refused) and assignments to mutable locals or `IntArray` elements;
+  step 12 adds declarations with an explicit type and no initializer (`val name: Int`,
+  `var name: Int`): the type must be declared (an untyped uninitialized declaration is refused
+  `KSE0002`), and definite-assignment analysis governs reads and `val` assignment — a read
+  before definite assignment is refused `KSE0027` (branch joins intersect the definite sets of
+  both branches; a `while` body does not make a variable definite after the loop), a second
+  assignment to a `val` (including one that may already have been assigned on some path) is
+  refused `KSE0016`, a same-scope duplicate declaration is refused `KSE0005`, while a nested
+  block may shadow an outer local or parameter with its own declaration identity) and
+  assignments to mutable locals or `IntArray` elements;
 - the bounded `IntArray` slice: `IntArray(size)` construction (one `Int` argument), `.size`
   on an `IntArray`, indexed read `array[index]` and indexed write `array[index] = value`
   with an `Int` index and `Int` element value; incompatible receiver/index/value types yield
   source-located semantic diagnostics;
-- value expressions: name references, integer/boolean literals, supported calls, and binary
+- value expressions: name references, integer/boolean literals, supported calls, binary
   expressions on `Int` (`+`, `-`, `*`, `/`, `%` → `Int`; `<`, `<=`, `>`, `>=`, `==`, `!=` →
-  `Boolean`) or equality on `Boolean` (`==`, `!=` → `Boolean`);
+  `Boolean`), equality on `Boolean` (`==`, `!=` → `Boolean`), short-circuit `&&`/`||` on
+  `Boolean` operands (step 12; the bridge serializes them to BIR `cond` nodes so the right
+  operand — and its effects — genuinely evaluate only when needed), unary `-`/`+` on `Int`
+  and `!` on `Boolean` (step 12), and typed `if` expressions `if (cond) expr else expr` whose
+  `Boolean` condition and branch types must match (step 12, `KSE0028` on branch mismatch);
 - calls to another top-level function declared in the same file (including the enclosing
   function itself / recursion and forward references) or explicitly imported from another
   `.kolt` file/package in the same compilation with exact argument count and logical types;
@@ -222,9 +233,11 @@ The bound model exposes:
 Anything else reaching the binder is refused explicitly with a source-located diagnostic and
 no bound model is output: unsupported imports, unresolved or inconsistent target CLR members
 or `IntArray` stdlib facts, unreadable/malformed target compile references, expression-body
-functions, uninitialized local declarations, assignment to immutable locals, expression
-statements, unsupported assignment targets, `if` expressions, unary operators, logical
-`&&`/`||` or unsupported operator/type combinations, nested/lambda calls, unsupported types,
+functions, local declarations with neither an initializer nor an explicit type, assignment to
+immutable locals (including a second assignment to a `val` that may already be assigned on
+some path), reads before definite assignment, expression
+statements, unsupported assignment targets, unsupported
+unary/`if`-expression/`&&`/`||` operand-type combinations, nested/lambda calls, unsupported types,
 duplicate names/overloads, unresolved or ambiguous source/standard-library imports, missing
 or ambiguous applicable stdlib declaration, wrong Kotlin-call/IntArray-constructor arity or
 argument types, incompatible array index/receiver/value types, non-Boolean `if`/`while`
@@ -261,6 +274,8 @@ statement is refused. There is no legacy-frontend or Java fallback in the semant
 | `KSE0024` | Separately compiled Kolt library import failed: missing/malformed/conflicting `KotlinDeclarationIdentity` fact in target compile references (no guessing) |
 | `KSE0025` | No applicable separately compiled Kolt library function declaration for a call (wrong arity or incompatible decoded signature) |
 | `KSE0026` | Ambiguous applicable separately compiled Kolt library function declaration for a call |
+| `KSE0027` | Variable used before definite assignment (branch joins intersect; loop bodies do not definite-assign after the loop) |
+| `KSE0028` | `if` expression branches have incompatible types |
 | `KSE0000` | Input file not found (CLI usage) |
 | `KFE*` | #59 parser/admission diagnostics passed through on refusal |
 
@@ -499,8 +514,13 @@ resolution rule: the same separate-compilation path now also carries the recursi
 to `fib(10)=55` in a consumer compiled without the producer source, with
 compile-reference order proven irrelevant to selection and to model/BIR output;
 unresolvable, inapplicable and conflicting fib declarations are refused by the same
-span diagnostics (`KSE0007`/`KSE0025`/`KSE0024`) in either reference order. Full operator/scope/definite-assignment matrices, `if` expressions, unary or
-logical operators, broader separate-compilation/Kolt library matrices (program-level
+span diagnostics (`KSE0007`/`KSE0025`/`KSE0024`) in either reference order. Step 12 closes the
+matrix gaps for locals/scope and primitive expressions: typed uninitialized `val`/`var` with
+definite-assignment analysis at branch joins and loop entry (`KSE0027`), nested-block
+shadowing with distinct declaration identities (the bridge renames colliding BIR locals by
+declaration span), unary `-`/`+`/`!`, typed `if` expressions (`KSE0028`), and short-circuit
+`&&`/`||` proven by observable `println` effects in executed CIL; per-row fixture coverage for
+the whole #61 matrix is published in [`COVERAGE.md`](COVERAGE.md). Full operator/scope/definite-assignment matrices beyond these forms, broader separate-compilation/Kolt library matrices (program-level
 workloads, metaclasses, reference/runtime twin matrices, all overloads) and general cross-project scenarios, arbitrary
 default-import packages beyond bounded `kotlin.io`, general overload resolution,
 classes/generics/nullability, SDK cutover, backend replacement, Roslyn performance measurement
