@@ -1,5 +1,5 @@
 /*
- * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02/step-03/step-05 slices).
+ * Command-line adapter for the Kolt-authored semantic core (bounded #61 step-02/step-03/step-05/step-06 slices).
  * Reads one authored .kolt file and optionally an explicit target compile-reference list, binds
  * the #59 typed AST and prints the bound model (exit 0) or source-located diagnostics and a
  * refusal (exit 1). With the explicit `--emit-bir <path>` selection it also asks the temporary
@@ -81,6 +81,15 @@ fun printArgument(argument: BoundExpression, ownerFunctionId: String, callSpan: 
     } else if (argument is BoundCall) {
         println(prefix + " kind=clr_call")
         printCall(argument, ownerFunctionId)
+    } else if (argument is BoundArrayGet) {
+        println(prefix + " kind=array_get")
+        printArrayGet(argument, ownerFunctionId)
+    } else if (argument is BoundArraySize) {
+        println(prefix + " kind=array_len")
+        printArraySize(argument, ownerFunctionId)
+    } else if (argument is BoundIntArrayNew) {
+        println(prefix + " kind=array_new")
+        printIntArrayNew(argument, ownerFunctionId)
     } else {
         println(prefix + " kind=expression")
     }
@@ -144,10 +153,15 @@ fun printBinary(binary: BoundBinary, ownerFunctionId: String) {
 
 fun printExpressionDetails(expression: BoundExpression, ownerFunctionId: String) {
     if (expression is BoundNameReference) {
+        var kindText = "local"
+        if (expression.resolved.isParameter) {
+            kindText = "parameter"
+        }
         println(
             "REF name=" + expression.name +
                 " decl=" + expression.resolved.declarationId +
-                " kind=parameter owner=" + expression.ownerFunctionId +
+                " kind=" + kindText +
+                " owner=" + expression.ownerFunctionId +
                 " span=" + formatSpan(expression.span) +
                 " type=" + expression.type.name
         )
@@ -157,7 +171,64 @@ fun printExpressionDetails(expression: BoundExpression, ownerFunctionId: String)
         printKotlinCall(expression, ownerFunctionId)
     } else if (expression is BoundBinary) {
         printBinary(expression, ownerFunctionId)
+    } else if (expression is BoundArrayGet) {
+        printArrayGet(expression, ownerFunctionId)
+    } else if (expression is BoundArraySize) {
+        printArraySize(expression, ownerFunctionId)
+    } else if (expression is BoundIntArrayNew) {
+        printIntArrayNew(expression, ownerFunctionId)
     }
+}
+
+fun printArrayGet(expression: BoundArrayGet, ownerFunctionId: String) {
+    val getter = expression.getDeclaration
+    println(
+        "ARRAY_GET owner=" + ownerFunctionId +
+            " span=" + formatSpan(expression.span) +
+            " arraySpan=" + formatSpan(expression.array.span) +
+            " arrayType=" + expression.array.type.name +
+            " indexSpan=" + formatSpan(expression.index.span) +
+            " indexType=" + expression.index.type.name +
+            " resultType=" + expression.type.name +
+            " elemType=Int" +
+            " getDecl=" + getter.declarationId +
+            " getSig=\"" + getter.logicalSignature + "\""
+    )
+    printExpressionDetails(expression.array, ownerFunctionId)
+    printExpressionDetails(expression.index, ownerFunctionId)
+}
+
+fun printArraySize(expression: BoundArraySize, ownerFunctionId: String) {
+    val getter = expression.sizeGetter
+    println(
+        "ARRAY_LEN owner=" + ownerFunctionId +
+            " span=" + formatSpan(expression.span) +
+            " receiverSpan=" + formatSpan(expression.receiverSpan) +
+            " receiverType=" + expression.receiver.type.name +
+            " resultType=" + expression.type.name +
+            " member=" + getter.sourceName +
+            " getter=" + getter.metadataName +
+            " getterDecl=" + getter.declarationId +
+            " getterSig=\"" + getter.logicalSignature + "\""
+    )
+    printExpressionDetails(expression.receiver, ownerFunctionId)
+}
+
+fun printIntArrayNew(expression: BoundIntArrayNew, ownerFunctionId: String) {
+    val declarations = expression.declarations
+    val constructor = declarations.constructorDecl
+    println(
+        "ARRAY_NEW owner=" + ownerFunctionId +
+            " span=" + formatSpan(expression.span) +
+            " sizeSpan=" + formatSpan(expression.sizeArgument.span) +
+            " sizeType=" + expression.sizeArgument.type.name +
+            " resultType=" + expression.type.name +
+            " ownerType=" + declarations.owner +
+            " typeDecl=" + declarations.typeDeclarationId +
+            " ctorDecl=" + constructor.declarationId +
+            " ctorSig=\"" + constructor.logicalSignature + "\""
+    )
+    printExpressionDetails(expression.sizeArgument, ownerFunctionId)
 }
 
 fun printReturn(boundReturn: BoundReturn, ownerFunctionId: String) {
@@ -210,6 +281,27 @@ fun printReturn(boundReturn: BoundReturn, ownerFunctionId: String) {
                 " valueType=" + value.type.name
         )
         printBinary(value, ownerFunctionId)
+    } else if (value is BoundArrayGet) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=array_get valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+        printArrayGet(value, ownerFunctionId)
+    } else if (value is BoundArraySize) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=array_len valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+        printArraySize(value, ownerFunctionId)
+    } else if (value is BoundIntArrayNew) {
+        println(
+            "RETURN" + spanText +
+                " valueKind=array_new valueSpan=" + formatSpan(value.span) +
+                " valueType=" + value.type.name
+        )
+        printIntArrayNew(value, ownerFunctionId)
     } else {
         println(
             "RETURN" + spanText +
@@ -227,9 +319,85 @@ fun printStatements(ownerFunctionId: String, statements: List<BoundStatement>) {
             printReturn(statement, ownerFunctionId)
         } else if (statement is BoundIf) {
             printIf(statement, ownerFunctionId)
+        } else if (statement is BoundWhile) {
+            printWhile(statement, ownerFunctionId)
+        } else if (statement is BoundLocalDecl) {
+            printLocalDecl(statement, ownerFunctionId)
+        } else if (statement is BoundLocalAssign) {
+            printLocalAssign(statement, ownerFunctionId)
+        } else if (statement is BoundArraySet) {
+            printArraySet(statement, ownerFunctionId)
         }
         i = i + 1
     }
+}
+
+fun printWhile(statement: BoundWhile, ownerFunctionId: String) {
+    println(
+        "WHILE owner=" + ownerFunctionId +
+            " span=" + formatSpan(statement.span) +
+            " conditionType=" + statement.condition.type.name +
+            " canCompleteNormally=" + boolText(statementMayCompleteNormally(statement)) +
+            " bodyCanCompleteNormally=" + boolText(blockMayCompleteNormally(statement.body))
+    )
+    printExpressionDetails(statement.condition, ownerFunctionId)
+    printStatements(ownerFunctionId, statement.body)
+}
+
+fun printLocalDecl(statement: BoundLocalDecl, ownerFunctionId: String) {
+    val symbol = statement.symbol
+    var typeSpanText = "-"
+    if (statement.hasDeclaredType) {
+        typeSpanText = formatSpan(symbol.typeSpan)
+    }
+    println(
+        "LOCAL owner=" + ownerFunctionId +
+            " name=" + symbol.name +
+            " mutable=" + boolText(symbol.isMutable) +
+            " type=" + symbol.type.name +
+            " decl=" + symbol.declarationId +
+            " span=" + formatSpan(statement.span) +
+            " nameSpan=" + formatSpan(symbol.nameSpan) +
+            " typeSpan=" + typeSpanText +
+            " initSpan=" + formatSpan(statement.initializerSpan) +
+            " initType=" + statement.initializer.type.name
+    )
+    printExpressionDetails(statement.initializer, ownerFunctionId)
+}
+
+fun printLocalAssign(statement: BoundLocalAssign, ownerFunctionId: String) {
+    println(
+        "ASSIGN owner=" + ownerFunctionId +
+            " span=" + formatSpan(statement.span) +
+            " target=" + statement.target.name +
+            " targetSpan=" + formatSpan(statement.targetSpan) +
+            " targetDecl=" + statement.target.declarationId +
+            " targetType=" + statement.target.type.name +
+            " valueSpan=" + formatSpan(statement.value.span) +
+            " valueType=" + statement.value.type.name
+    )
+    printExpressionDetails(statement.value, ownerFunctionId)
+}
+
+fun printArraySet(statement: BoundArraySet, ownerFunctionId: String) {
+    val setter = statement.setDeclaration
+    println(
+        "ARRAY_SET owner=" + ownerFunctionId +
+            " span=" + formatSpan(statement.span) +
+            " targetSpan=" + formatSpan(statement.targetSpan) +
+            " arraySpan=" + formatSpan(statement.array.span) +
+            " arrayType=" + statement.array.type.name +
+            " indexSpan=" + formatSpan(statement.index.span) +
+            " indexType=" + statement.index.type.name +
+            " valueSpan=" + formatSpan(statement.value.span) +
+            " valueType=" + statement.value.type.name +
+            " elemType=Int" +
+            " setDecl=" + setter.declarationId +
+            " setSig=\"" + setter.logicalSignature + "\""
+    )
+    printExpressionDetails(statement.array, ownerFunctionId)
+    printExpressionDetails(statement.index, ownerFunctionId)
+    printExpressionDetails(statement.value, ownerFunctionId)
 }
 
 fun printIf(statement: BoundIf, ownerFunctionId: String) {
@@ -259,6 +427,20 @@ fun printModel(model: BoundFile) {
     val packageName = model.packageName
     val packageText = if (packageName != null) packageName else "-"
     println("MODEL path=" + model.sourcePath + " package=" + packageText)
+    val intArray = model.intArrayDeclarations
+    if (intArray != null) {
+        println(
+            "STDLIB type=" + intArray.owner +
+                " assembly=" + intArray.assemblyName +
+                " assemblyVersion=" + intArray.assemblyVersion +
+                " sourcePath=" + intArray.sourcePath +
+                " typeDecl=" + intArray.typeDeclarationId +
+                " ctorDecl=" + intArray.constructorDecl.declarationId +
+                " sizeGetterDecl=" + intArray.sizeGetterDecl.declarationId +
+                " getDecl=" + intArray.getDecl.declarationId +
+                " setDecl=" + intArray.setDecl.declarationId
+        )
+    }
     var functionIndex = 0
     while (functionIndex < model.functions.size) {
         val boundFunction = model.functions[functionIndex]

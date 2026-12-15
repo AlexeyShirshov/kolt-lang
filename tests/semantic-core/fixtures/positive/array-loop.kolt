@@ -1,0 +1,9 @@
+fun windowSum(seed: Int): Int {
+    val buffer = IntArray(4)
+    var k = 0
+    while (k < buffer.size) {
+        buffer[k] = seed + k * k
+        k = k + 1
+    }
+    return buffer[0] + buffer[3]
+}

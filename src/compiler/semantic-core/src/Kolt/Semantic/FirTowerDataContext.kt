@@ -24,6 +24,20 @@ class FirTowerDataContext(val localScopes: List<FirLocalScope>) {
         next.add(localScope)
         return FirTowerDataContext(next)
     }
+
+    fun storeVariableInTopScope(variable: FirVariableSymbol): FirTowerDataContext {
+        if (localScopes.size == 0) {
+            return addLocalScope(newFirLocalScope().storeVariable(variable))
+        }
+        val next = mutableListOf<FirLocalScope>()
+        var i = 0
+        while (i < localScopes.size - 1) {
+            next.add(localScopes[i])
+            i = i + 1
+        }
+        next.add(localScopes[localScopes.size - 1].storeVariable(variable))
+        return FirTowerDataContext(next)
+    }
 }
 
 fun newFirTowerDataContext(): FirTowerDataContext {

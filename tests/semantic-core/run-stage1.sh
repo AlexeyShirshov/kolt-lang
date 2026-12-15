@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step-04 stage-1 gate for issue-61.
+# Step-04/step-05/step-06 stage-1 gate for issue-61.
 #
 # Stage 0 (Java/koltc/Gradle/KLIB projection allowed, recorded): build the Kolt-authored
 # semantic core + temporary BIR bridge with the inherited toolchain, build the ordinary CLR
@@ -69,7 +69,9 @@ fi
 grep -Fq "/packs/Microsoft.NETCore.App.Ref/" "$CLR_WORK/compile-refs.txt" \
 	|| die "MSBuild-selected compile references did not include the SDK targeting pack"
 CLR_COMPILE_REFS="$(paste -sd ';' "$CLR_WORK/compile-refs.txt")"
-echo "target_compile_refs: count=$(wc -l < "$CLR_WORK/compile-refs.txt") sha256=$(sha256sum "$CLR_WORK/compile-refs.txt" | awk '{print $1}') target_ref=$CLR_REF_DLL runtime_twin=$CLR_RUNTIME_DLL"
+PRIVATE_STDLIB_REF="$(grep -F '/Kolt.Private.Stdlib.dll' "$CLR_WORK/compile-refs.txt" | head -n1)"
+[[ -s "$PRIVATE_STDLIB_REF" ]] || die "MSBuild-selected compile references did not include Kolt.Private.Stdlib.dll"
+echo "target_compile_refs: count=$(wc -l < "$CLR_WORK/compile-refs.txt") sha256=$(sha256sum "$CLR_WORK/compile-refs.txt" | awk '{print $1}') target_ref=$CLR_REF_DLL runtime_twin=$CLR_RUNTIME_DLL private_stdlib=$PRIVATE_STDLIB_REF"
 
 RUNNER_OUT="$WORK/stage1-runner"
 dotnet build "$HERE/stage1-runner/Stage1Runner.csproj" -c Release -o "$RUNNER_OUT" -v q --nologo \
@@ -184,6 +186,66 @@ compile_recursive_case() { # <case> <source> <assembly-name> <function> <param> 
 	[[ -s "$case_dir/app/$assembly_name.dll" ]] || die "$case_name: ilemit did not emit $assembly_name.dll"
 	cp "$CLR_RUNTIME_DLL" "$case_dir/app/TargetLibrary.dll"
 	[[ ! -e "$STAGE1_MARKER" ]] || die "$case_name: target code executed during compilation"
+}
+
+compile_array_case() { # <case> <source> <assembly-name> <function> <file-class> <array-var> <index-var> <state-var|-> <get-count>
+	local case_name="$1"
+	local source="$2"
+	local assembly_name="$3"
+	local function_name="$4"
+	local file_class="$5"
+	local array_var="$6"
+	local index_var="$7"
+	local state_var="$8"
+	local get_count="$9"
+	local case_dir="$STAGE1/$case_name"
+	mkdir -p "$case_dir/cir" "$case_dir/app"
+	local bir="$case_dir/$(basename "${source%.kolt}").bir.json"
+	local rc=0
+	run_stage1 "$case_dir/adapter.log" "$CORE_DLL" "$source" --compile-refs "$CLR_COMPILE_REFS" --emit-bir "$bir" || rc=$?
+	echo "case=$case_name stage1-adapter rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/adapter.log"; die "$case_name: adapter failed"; }
+	sed 's/^/  | /' "$case_dir/adapter.log"
+	python3 "$HERE/verify_step06.py" model "$source" "$case_dir/adapter.log" "$function_name" "$PRIVATE_STDLIB_REF"
+	[[ -s "$bir" ]] || die "$case_name: adapter did not write BIR"
+	python3 "$HERE/verify_step06.py" bir "$bir" "$function_name" "$file_class" "$array_var" "$index_var" "$state_var" "$get_count" "kolt-declaration-v1:fdafaacf0927da3e42dbe0466a3a9ce40128ace7cf6f193430b7637be25e0658"
+	rc=0
+	run_stage1 "$case_dir/bir2cir.log" "$BIR2CIR_DLL" "$case_dir/cir" --compile-refs "$CLR_COMPILE_REFS" "$bir" || rc=$?
+	echo "case=$case_name stage1-bir2cir rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/bir2cir.log"; die "$case_name: bir2cir failed"; }
+	python3 "$HERE/verify_step06.py" cir "$case_dir/cir" "$function_name" "$file_class" "$array_var" "$index_var" "$state_var" "$get_count"
+	rc=0
+	run_stage1 "$case_dir/ilemit.log" "$ILEMIT_DLL" "$case_dir/app" "$assembly_name" \
+		--compile-refs "$CLR_COMPILE_REFS" --runtime-refs "$CLR_RUNTIME_DLL" \
+		--target-framework-moniker ".NETCoreApp,Version=v10.0" "$case_dir/cir/"*.cir.json || rc=$?
+	echo "case=$case_name stage1-ilemit rc=$rc"
+	[[ "$rc" -eq 0 ]] || { sed 's/^/  | /' "$case_dir/ilemit.log"; die "$case_name: ilemit failed"; }
+	[[ -s "$case_dir/app/$assembly_name.dll" ]] || die "$case_name: ilemit did not emit $assembly_name.dll"
+	[[ ! -e "$STAGE1_MARKER" ]] || die "$case_name: target code executed during compilation"
+}
+
+array_refusal() { # <case> <source> <expected-id> <expected-token> <expected-message> [compile-refs]
+	local case_name="$1"
+	local source="$2"
+	local expected_id="$3"
+	local expected_token="$4"
+	local expected_message="$5"
+	local refs="${6:-$CLR_COMPILE_REFS}"
+	local dir="$STAGE1/refusal-$case_name"
+	mkdir -p "$dir"
+	STAGE1_MARKER="$WORK/refusal-$case_name.marker"
+	rm -f "$STAGE1_MARKER"
+	local rc=0
+	run_stage1 "$dir/adapter.log" "$CORE_DLL" "$source" --compile-refs "$refs" --emit-bir "$dir/refused.bir.json" || rc=$?
+	echo "case=refusal-$case_name stage1-adapter rc=$rc"
+	sed 's/^/  | /' "$dir/adapter.log"
+	[[ "$rc" -eq 1 ]] || die "refusal-$case_name: expected exit 1, got $rc"
+	python3 "$HERE/verify.py" negative "$source" "$dir/adapter.log" "$expected_id" "$expected_token" "$expected_message"
+	[[ ! -e "$dir/refused.bir.json" ]] || die "refusal-$case_name: adapter issued a BIR file on a semantic error"
+	if [[ "$(find "$dir" -type f ! -name adapter.log | wc -l)" -ne 0 ]]; then
+		die "refusal-$case_name: unexpected output files were issued on a semantic error"
+	fi
+	[[ ! -e "$STAGE1_MARKER" ]] || die "refusal-$case_name: target code executed on a semantic error"
 }
 
 echo "== semantic-core-stage1: add.kolt (Int, Int) -> CIL -> execution =="
@@ -328,9 +390,75 @@ if [[ "$(find "$INCOMPLETE_DIR" -type f ! -name adapter.log | wc -l)" -ne 0 ]]; 
 fi
 [[ ! -e "$STAGE1_MARKER" ]] || die "incomplete-return: target code executed on a semantic error"
 
+echo "== semantic-core-stage1: sum-squares.kolt (while + locals + IntArray) -> CIL -> execution =="
+STAGE1_MARKER="$WORK/sum-squares.marker"
+rm -f "$STAGE1_MARKER"
+SUM_SQUARES_SOURCE="$FIXTURES/positive/sum-squares.kolt"
+compile_array_case sum-squares "$SUM_SQUARES_SOURCE" SumSquaresProgram sumSquares SumSquaresKt values i total 1
+rc=0
+run_stage1 "$STAGE1/sum-squares/inspect.log" "$RUNNER_DLL" inspect "$STAGE1/sum-squares/app/SumSquaresProgram.dll" || rc=$?
+echo "case=sum-squares stage1-inspect rc=$rc"
+[[ "$rc" -eq 0 ]] || die "sum-squares: inspection failed"
+sed 's/^/  | /' "$STAGE1/sum-squares/inspect.log"
+grep -Fq "METHOD type=SumSquaresKt name=sumSquares sig=(System.Int32):System.Int32" "$STAGE1/sum-squares/inspect.log" \
+	|| die "sum-squares: missing emitted method"
+python3 "$HERE/verify_step06.py" il "$STAGE1/sum-squares/inspect.log" SumSquaresKt sumSquares
+[[ ! -e "$STAGE1_MARKER" ]] || die "sum-squares: inspection unexpectedly executed target code"
+for spec in "0:0" "3:5" "10:285"; do
+	arg="${spec%%:*}"
+	expected="${spec##*:}"
+	rc=0
+	run_stage1 "$STAGE1/sum-squares/run-$arg.log" "$RUNNER_DLL" run "$STAGE1/sum-squares/app" SumSquaresProgram.dll SumSquaresKt sumSquares "$expected" "int:$arg" || rc=$?
+	echo "case=sum-squares run($arg) rc=$rc"
+	sed 's/^/  | /' "$STAGE1/sum-squares/run-$arg.log"
+	[[ "$rc" -eq 0 ]] || die "sum-squares: execution ($arg) did not produce expected result"
+	grep -Fq "RESULT=$expected EXPECTED=$expected" "$STAGE1/sum-squares/run-$arg.log" \
+		|| die "sum-squares: missing expected result for $arg"
+done
+[[ ! -e "$STAGE1_MARKER" ]] || die "sum-squares: target library code unexpectedly executed"
+
+echo "== semantic-core-stage1: array-loop.kolt (different function name/shape) -> CIL -> execution =="
+STAGE1_MARKER="$WORK/array-loop.marker"
+rm -f "$STAGE1_MARKER"
+ARRAY_LOOP_SOURCE="$FIXTURES/positive/array-loop.kolt"
+compile_array_case array-loop "$ARRAY_LOOP_SOURCE" ArrayLoopProgram windowSum ArrayLoopKt buffer k - 2
+rc=0
+run_stage1 "$STAGE1/array-loop/inspect.log" "$RUNNER_DLL" inspect "$STAGE1/array-loop/app/ArrayLoopProgram.dll" || rc=$?
+echo "case=array-loop stage1-inspect rc=$rc"
+[[ "$rc" -eq 0 ]] || die "array-loop: inspection failed"
+sed 's/^/  | /' "$STAGE1/array-loop/inspect.log"
+grep -Fq "METHOD type=ArrayLoopKt name=windowSum sig=(System.Int32):System.Int32" "$STAGE1/array-loop/inspect.log" \
+	|| die "array-loop: missing emitted method"
+python3 "$HERE/verify_step06.py" il "$STAGE1/array-loop/inspect.log" ArrayLoopKt windowSum
+rc=0
+run_stage1 "$STAGE1/array-loop/run.log" "$RUNNER_DLL" run "$STAGE1/array-loop/app" ArrayLoopProgram.dll ArrayLoopKt windowSum 19 int:5 || rc=$?
+echo "case=array-loop stage1-run rc=$rc"
+sed 's/^/  | /' "$STAGE1/array-loop/run.log"
+[[ "$rc" -eq 0 ]] || die "array-loop: execution did not produce expected result"
+grep -Fq "RESULT=19 EXPECTED=19" "$STAGE1/array-loop/run.log" || die "array-loop: missing expected result line"
+[[ ! -e "$STAGE1_MARKER" ]] || die "array-loop: target library code unexpectedly executed"
+
+echo "== semantic-core-stage1: IntArray typed refusals (span diagnostic, no BIR/assembly) =="
+array_refusal array-index-type "$FIXTURES/negative/array-index-type.kolt" KSE0014 "true" "array index must be Int"
+array_refusal array-value-type "$FIXTURES/negative/array-value-type.kolt" KSE0015 "false" "array element value must be Int"
+array_refusal array-read-index-type "$FIXTURES/negative/array-read-index-type.kolt" KSE0014 "false" "array index must be Int"
+
+echo "== semantic-core-stage1: stdlib metadata control (no Kolt.Private.Stdlib -> KSE0019, no guessing) =="
+NO_PRIVATE_REFS_FILE="$WORK/compile-refs-no-private-stdlib.txt"
+grep -v -F '/Kolt.Private.Stdlib.dll' "$CLR_WORK/compile-refs.txt" > "$NO_PRIVATE_REFS_FILE"
+if grep -Fq '/Kolt.Private.Stdlib.dll' "$NO_PRIVATE_REFS_FILE"; then
+	die "stdlib control: failed to remove Kolt.Private.Stdlib.dll from compile references"
+fi
+grep -Fq '/Kolt.Stdlib.dll' "$NO_PRIVATE_REFS_FILE" \
+	|| die "stdlib control: runtime Kolt.Stdlib.dll was not in the filtered reference set"
+NO_PRIVATE_REFS="$(paste -sd ';' "$NO_PRIVATE_REFS_FILE")"
+STAGE1_MARKER="$WORK/refusal-stdlib-absent.marker"
+rm -f "$STAGE1_MARKER"
+array_refusal stdlib-absent "$SUM_SQUARES_SOURCE" KSE0019 "IntArray(n)" "not found in Kolt.Private.Stdlib within target compile references" "$NO_PRIVATE_REFS"
+
 if [[ -s "$TRIPWIRE_LOG" ]]; then
 	echo "semantic-core-stage1: stage-1 execution invoked a prohibited tool:" >&2
 	cat "$TRIPWIRE_LOG" >&2
 	exit 1
 fi
-echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 stage-1 compile -> CIL -> execution; wrong-arity + incomplete-return refusal no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"
+echo "semantic-core-stage1: GREEN (add + choose-bool + fib(10)=55 + triangular(5)=15 + sumSquares(0)=0/(3)=5/(10)=285 + windowSum(5)=19 stage-1 compile -> CIL -> execution; wrong-arity + incomplete-return + KSE0014/KSE0015/KSE0019 refusals no BIR/assembly; java/koltc/gradle/dll2klib tripwire clean)"

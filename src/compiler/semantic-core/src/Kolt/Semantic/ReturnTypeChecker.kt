@@ -5,13 +5,15 @@
  * Copyright 2010-2021 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  *
- * Kolt adaptation for the bounded #61 step-02/step-05 slices: compare the resolved return expression
- * type with the function's return type (the FIR checker uses isSubtypeForTypeMismatch and
- * fullyExpandedType; this slice has only non-nullable primitive Int/Boolean/Unit logical types,
+ * Kolt adaptation for the bounded #61 step-02/step-05/step-06 slices: compare the resolved return
+ * expression type with the function's return type (the FIR checker uses isSubtypeForTypeMismatch and
+ * fullyExpandedType; this slice has only non-nullable Int/Boolean/Unit/IntArray logical types,
  * so exact logical-type identity is the corresponding subtype check). Return completeness follows
  * FirFunctionReturnChecker.checkHasReturnIfBlock: upstream asks whether the control-flow graph's
- * exit BlockExitNode is dead; the bounded slice has structured return/if statements only (no loops,
- * throws or lambdas), so an equivalent reachability check is computed over the bound statement tree.
+ * exit BlockExitNode is dead; the bounded slice has structured return/if/while statements only
+ * (no throws or lambdas), so an equivalent reachability check is computed over the bound statement
+ * tree. A `while` loop is conservatively treated as possibly completing normally (its condition may
+ * be false on entry; no constant folding), matching the ordinary CFG edge to the loop exit.
  */
 
 package Kolt.Semantic
@@ -33,6 +35,7 @@ fun functionRequiresReturn(returnType: LogicalType): Boolean {
 // Flow fact for the bounded structured slice: can execution reach the end of this statement
 // (or statement list) without returning? Adapted from the FIR CFG exit-node reachability check
 // (FirFunctionReturnChecker.checkHasReturnIfBlock); unconditional return terminates the list.
+// A while statement can always exit its condition check, so it may complete normally.
 fun statementMayCompleteNormally(statement: BoundStatement): Boolean {
     if (statement is BoundReturn) {
         return false
@@ -43,6 +46,9 @@ fun statementMayCompleteNormally(statement: BoundStatement): Boolean {
             return true
         }
         return blockMayCompleteNormally(statement.thenBody) || blockMayCompleteNormally(elseBody)
+    }
+    if (statement is BoundWhile) {
+        return true
     }
     return true
 }

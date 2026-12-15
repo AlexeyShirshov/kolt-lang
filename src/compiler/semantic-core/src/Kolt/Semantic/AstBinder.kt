@@ -1,11 +1,13 @@
 /*
- * Kolt-authored semantic binder for the bounded #61 step-02/step-03/step-05 slices.
+ * Kolt-authored semantic binder for the bounded #61 step-02/step-03/step-05/step-06 slices.
  * Input: the real #59 typed AST obtained through the typed CLR API
  * (KoltFrontend.CheckExecutable -> ExecutableCheckResult.SourceFile).
  * Output: a bound model with logical signatures, exact source declaration links,
- * original AST spans, target CLR call identities, conditional statements, binary
- * operations, same-file recursive/general Kotlin calls and return-reachability flow
- * facts, or source-located semantic diagnostics.
+ * original AST spans, target CLR call identities, conditional/while statements,
+ * initialized local declarations and assignments, IntArray construction/size/index
+ * operations resolved from target compile references, binary operations, same-file
+ * recursive/general Kotlin calls and return-reachability flow facts, or
+ * source-located semantic diagnostics.
  *
  * The name-resolution, return-checking, call-applicability and flow mechanisms are
  * adapted from FIR sources pinned in PROVENANCE.md; the model has no dependency on BIR/CIR.
@@ -40,15 +42,43 @@ import Microsoft.CodeAnalysis.Text.TextSpan
 
 fun spanOf(span: TextSpan): SourceSpan = SourceSpan(span.Start, span.Length)
 
+class BindScopeState(var towerDataContext: FirTowerDataContext)
+
 class AstBinder(
     val sourcePath: String,
     val sourceText: String,
     val compileReferencePaths: List<String>
 ) {
     val diagnostics: MutableList<SemanticDiagnostic> = mutableListOf<SemanticDiagnostic>()
+    private var intArrayResolutionLoaded: Boolean = false
+    private var intArrayResolution: IntArrayResolution? = null
+    private var resolvedIntArrayDeclarations: IntArrayDeclarations? = null
 
     private fun report(id: String, span: SourceSpan, message: String) {
         diagnostics.add(SemanticDiagnostic(id, message, span, sourcePath))
+    }
+
+    private fun intArrayDeclarations(usageSpan: SourceSpan, usage: String): IntArrayDeclarations? {
+        if (!intArrayResolutionLoaded) {
+            intArrayResolution = resolveIntArrayDeclarations(compileReferencePaths)
+            intArrayResolutionLoaded = true
+        }
+        val loaded = intArrayResolution
+        var errorText = "kotlin.IntArray declaration resolution failed"
+        var declarations: IntArrayDeclarations? = null
+        if (loaded != null) {
+            if (loaded.error != null) {
+                errorText = loaded.error
+            } else {
+                declarations = loaded.declarations
+            }
+        }
+        if (declarations == null) {
+            report("KSE0019", usageSpan, "kotlin.IntArray declaration resolution failed for " + usage + ": " + errorText)
+            return null
+        }
+        resolvedIntArrayDeclarations = declarations
+        return declarations
     }
 
     private fun containsName(names: List<String>, name: String): Boolean {
@@ -155,7 +185,7 @@ class AstBinder(
         if (diagnostics.size > 0) {
             return BindResult(null, diagnostics)
         }
-        return BindResult(BoundFile(sourcePath, packageName, boundFunctions), diagnostics)
+        return BindResult(BoundFile(sourcePath, packageName, boundFunctions, resolvedIntArrayDeclarations), diagnostics)
     }
 
     private fun bindSignature(
@@ -228,7 +258,8 @@ class AstBinder(
                     parameterTypeSpan,
                     parameterSpan,
                     functionDeclarationId,
-                    true
+                    true,
+                    false
                 )
             )
             parameterIndex = parameterIndex + 1
@@ -279,7 +310,8 @@ class AstBinder(
             parameterScope = parameterScope.storeVariable(parameterSymbols[scopeIndex])
             scopeIndex = scopeIndex + 1
         }
-        val towerDataContext = newFirTowerDataContext().addLocalScope(parameterScope)
+        val parameterTower = newFirTowerDataContext().addLocalScope(parameterScope)
+        val bodyScopeState = BindScopeState(parameterTower.addLocalScope(newFirLocalScope()))
 
         val boundStatements = mutableListOf<BoundStatement>()
         var statementIndex = 0
@@ -288,7 +320,7 @@ class AstBinder(
             val boundStatement = bindStatement(
                 statement,
                 symbol.returnType,
-                towerDataContext,
+                bodyScopeState,
                 symbol.declarationId,
                 importScope,
                 signatures
@@ -314,7 +346,7 @@ class AstBinder(
     private fun bindStatement(
         statement: Stmt,
         expectedReturnType: LogicalType,
-        towerDataContext: FirTowerDataContext,
+        scopeState: BindScopeState,
         ownerFunctionId: String,
         importScope: FirImportScope,
         signatures: List<BoundSignature?>
@@ -323,7 +355,7 @@ class AstBinder(
             return bindReturn(
                 statement,
                 expectedReturnType,
-                towerDataContext,
+                scopeState.towerDataContext,
                 ownerFunctionId,
                 importScope,
                 signatures
@@ -333,11 +365,27 @@ class AstBinder(
             return bindIf(
                 statement,
                 expectedReturnType,
-                towerDataContext,
+                scopeState,
                 ownerFunctionId,
                 importScope,
                 signatures
             )
+        }
+        if (statement is WhileStmt) {
+            return bindWhile(
+                statement,
+                expectedReturnType,
+                scopeState,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+        }
+        if (statement is LocalDecl) {
+            return bindLocalDecl(statement, scopeState, ownerFunctionId, importScope, signatures)
+        }
+        if (statement is AssignmentStmt) {
+            return bindAssignment(statement, scopeState, ownerFunctionId, importScope, signatures)
         }
         reportUnsupportedStatement(statement)
         return null
@@ -346,7 +394,7 @@ class AstBinder(
     private fun bindStatementList(
         statements: List<Stmt>,
         expectedReturnType: LogicalType,
-        towerDataContext: FirTowerDataContext,
+        scopeState: BindScopeState,
         ownerFunctionId: String,
         importScope: FirImportScope,
         signatures: List<BoundSignature?>
@@ -357,7 +405,7 @@ class AstBinder(
             val bound = bindStatement(
                 statements[i],
                 expectedReturnType,
-                towerDataContext,
+                scopeState,
                 ownerFunctionId,
                 importScope,
                 signatures
@@ -373,7 +421,7 @@ class AstBinder(
     private fun bindIf(
         statement: IfStmt,
         expectedReturnType: LogicalType,
-        towerDataContext: FirTowerDataContext,
+        scopeState: BindScopeState,
         ownerFunctionId: String,
         importScope: FirImportScope,
         signatures: List<BoundSignature?>
@@ -381,7 +429,7 @@ class AstBinder(
         val statementSpan = spanOf(statement.Span)
         val condition = bindExpression(
             statement.Condition,
-            towerDataContext,
+            scopeState.towerDataContext,
             ownerFunctionId,
             importScope,
             signatures
@@ -402,10 +450,11 @@ class AstBinder(
             thenStatements.add(statement.ThenBody[thenIndex])
             thenIndex = thenIndex + 1
         }
+        val thenScope = BindScopeState(scopeState.towerDataContext.addLocalScope(newFirLocalScope()))
         val thenBody = bindStatementList(
             thenStatements,
             expectedReturnType,
-            towerDataContext,
+            thenScope,
             ownerFunctionId,
             importScope,
             signatures
@@ -419,16 +468,266 @@ class AstBinder(
                 elseStatements.add(elseDecl[elseIndex])
                 elseIndex = elseIndex + 1
             }
+            val elseScope = BindScopeState(scopeState.towerDataContext.addLocalScope(newFirLocalScope()))
             elseBody = bindStatementList(
                 elseStatements,
                 expectedReturnType,
-                towerDataContext,
+                elseScope,
                 ownerFunctionId,
                 importScope,
                 signatures
             )
         }
         return BoundIf(statementSpan, condition, thenBody, elseBody)
+    }
+
+    private fun bindWhile(
+        statement: WhileStmt,
+        expectedReturnType: LogicalType,
+        scopeState: BindScopeState,
+        ownerFunctionId: String,
+        importScope: FirImportScope,
+        signatures: List<BoundSignature?>
+    ): BoundWhile? {
+        val statementSpan = spanOf(statement.Span)
+        val condition = bindExpression(
+            statement.Condition,
+            scopeState.towerDataContext,
+            ownerFunctionId,
+            importScope,
+            signatures
+        )
+        if (condition == null) {
+            return null
+        }
+        if (condition.type.name != "Boolean") {
+            report(
+                "KSE0012",
+                condition.span,
+                "while condition must be Boolean but found " + condition.type.name
+            )
+        }
+        val bodyStatements = mutableListOf<Stmt>()
+        var bodyIndex = 0
+        while (bodyIndex < statement.Body.Count) {
+            bodyStatements.add(statement.Body[bodyIndex])
+            bodyIndex = bodyIndex + 1
+        }
+        val bodyScope = BindScopeState(scopeState.towerDataContext.addLocalScope(newFirLocalScope()))
+        val body = bindStatementList(
+            bodyStatements,
+            expectedReturnType,
+            bodyScope,
+            ownerFunctionId,
+            importScope,
+            signatures
+        )
+        return BoundWhile(statementSpan, condition, body)
+    }
+
+    private fun bindLocalDecl(
+        statement: LocalDecl,
+        scopeState: BindScopeState,
+        ownerFunctionId: String,
+        importScope: FirImportScope,
+        signatures: List<BoundSignature?>
+    ): BoundStatement? {
+        val statementSpan = spanOf(statement.Span)
+        val nameSpan = spanOf(statement.NameSpan)
+        val existing = resolveLocalPropertyByTower(statement.Name, scopeState.towerDataContext)
+        if (existing.found) {
+            report("KSE0005", nameSpan, "duplicate local declaration '" + statement.Name + "'")
+            return null
+        }
+        val declaredTypeRef = statement.DeclaredType
+        var declaredType: LogicalType? = null
+        var declaredTypeSpan = SourceSpan(nameSpan.start + nameSpan.length, 0)
+        if (declaredTypeRef != null) {
+            declaredTypeSpan = spanOf(declaredTypeRef.Span)
+            val resolvedType = resolveLocalDeclaredType(declaredTypeRef.Name)
+            if (resolvedType == null) {
+                report(
+                    "KSE0002",
+                    declaredTypeSpan,
+                    "unsupported local type '" + declaredTypeRef.Name +
+                        "' in the bounded slice (supported: Int, Boolean, IntArray)"
+                )
+                return null
+            }
+            if (resolvedType.name == "IntArray") {
+                val facts = intArrayDeclarations(declaredTypeSpan, "local type IntArray")
+                if (facts == null) {
+                    return null
+                }
+            }
+            declaredType = resolvedType
+        }
+        val initializerExpression = statement.Initializer
+        if (initializerExpression == null) {
+            report("KSE0002", statementSpan, "local declarations without an initializer are not supported in the bounded slice")
+            return null
+        }
+        val initializer = bindExpression(
+            initializerExpression,
+            scopeState.towerDataContext,
+            ownerFunctionId,
+            importScope,
+            signatures
+        )
+        if (initializer == null) {
+            return null
+        }
+        val initializerSpan = spanOf(initializerExpression.Span)
+        val declared = declaredType
+        var localType = initializer.type
+        if (declared != null) {
+            if (declared.name != initializer.type.name) {
+                report(
+                    "KSE0013",
+                    initializerSpan,
+                    "local initializer type mismatch: expected " + declared.name +
+                        " but found " + initializer.type.name
+                )
+                return null
+            }
+            localType = declared
+        }
+        if (localType.name == "Unit") {
+            report("KSE0002", statementSpan, "local declarations of type Unit are not supported in the bounded slice")
+            return null
+        }
+        val declarationId = ownerFunctionId + "/local@" +
+            nameSpan.start.toString() + ":" + nameSpan.length.toString()
+        val symbol = FirVariableSymbol(
+            declarationId,
+            statement.Name,
+            localType,
+            nameSpan,
+            declaredTypeSpan,
+            statementSpan,
+            ownerFunctionId,
+            false,
+            statement.IsMutable
+        )
+        scopeState.towerDataContext = scopeState.towerDataContext.storeVariableInTopScope(symbol)
+        val hasDeclaredType = declaredTypeRef != null
+        return BoundLocalDecl(statementSpan, symbol, hasDeclaredType, initializer, initializerSpan)
+    }
+
+    private fun bindAssignment(
+        statement: AssignmentStmt,
+        scopeState: BindScopeState,
+        ownerFunctionId: String,
+        importScope: FirImportScope,
+        signatures: List<BoundSignature?>
+    ): BoundStatement? {
+        val statementSpan = spanOf(statement.Span)
+        val target = statement.Target
+        if (target is NameExpr) {
+            val targetSpan = spanOf(target.Span)
+            val lookup = resolveLocalPropertyByTower(target.Name, scopeState.towerDataContext)
+            if (!lookup.found) {
+                report("KSE0001", targetSpan, "unresolved reference '" + target.Name + "'")
+                return null
+            }
+            if (lookup.candidates.size != 1) {
+                report("KSE0006", targetSpan, "ambiguous reference '" + target.Name + "'")
+                return null
+            }
+            val symbol = lookup.candidates[0]
+            if (!symbol.isMutable) {
+                report("KSE0016", targetSpan, "cannot assign to immutable local '" + target.Name + "'")
+                return null
+            }
+            val valueExpression = statement.Value
+            val value = bindExpression(
+                valueExpression,
+                scopeState.towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (value == null) {
+                return null
+            }
+            val valueSpan = spanOf(valueExpression.Span)
+            if (value.type.name != symbol.type.name) {
+                report(
+                    "KSE0013",
+                    valueSpan,
+                    "assignment type mismatch: expected " + symbol.type.name +
+                        " but found " + value.type.name
+                )
+                return null
+            }
+            return BoundLocalAssign(statementSpan, symbol, targetSpan, value)
+        }
+        if (target is IndexExpr) {
+            val targetSpan = spanOf(target.Span)
+            val arrayExpression = bindExpression(
+                target.Receiver,
+                scopeState.towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (arrayExpression == null) {
+                return null
+            }
+            val indexExpression = target.Index
+            val index = bindExpression(
+                indexExpression,
+                scopeState.towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (index == null) {
+                return null
+            }
+            val valueExpression = statement.Value
+            val value = bindExpression(
+                valueExpression,
+                scopeState.towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (value == null) {
+                return null
+            }
+            if (arrayExpression.type.name != "IntArray") {
+                report(
+                    "KSE0014",
+                    arrayExpression.span,
+                    "array index receiver must be IntArray but found " + arrayExpression.type.name
+                )
+                return null
+            }
+            if (index.type.name != "Int") {
+                report(
+                    "KSE0014",
+                    spanOf(indexExpression.Span),
+                    "array index must be Int but found " + index.type.name
+                )
+                return null
+            }
+            if (value.type.name != "Int") {
+                report(
+                    "KSE0015",
+                    spanOf(valueExpression.Span),
+                    "array element value must be Int but found " + value.type.name
+                )
+                return null
+            }
+            val declarations = intArrayDeclarations(targetSpan, "array element assignment")
+            if (declarations == null) {
+                return null
+            }
+            return BoundArraySet(statementSpan, targetSpan, arrayExpression, index, value, declarations.setDecl)
+        }
+        report("KSE0002", statementSpan, "unsupported assignment target in the bounded slice")
+        return null
     }
 
     private fun bindReturn(
@@ -512,12 +811,75 @@ class AstBinder(
             return bindBinaryExpression(expression, towerDataContext, ownerFunctionId, importScope, signatures)
         }
         if (expression is MemberAccessExpr) {
-            report("KSE0002", span, "member access expressions are not supported in the bounded slice")
+            val receiver = bindExpression(
+                expression.Receiver,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (receiver == null) {
+                return null
+            }
+            val memberSpan = spanOf(expression.MemberSpan)
+            if (receiver.type.name == "IntArray" && expression.MemberName == "size") {
+                val declarations = intArrayDeclarations(span, "IntArray.size")
+                if (declarations == null) {
+                    return null
+                }
+                return BoundArraySize(span, receiver, spanOf(expression.Receiver.Span), declarations.sizeGetterDecl)
+            }
+            report(
+                "KSE0017",
+                memberSpan,
+                "unsupported member access '" + expression.MemberName + "' on type " + receiver.type.name +
+                    " in the bounded slice (supported: IntArray.size)"
+            )
             return null
         }
         if (expression is IndexExpr) {
-            report("KSE0002", span, "index expressions are not supported in the bounded slice")
-            return null
+            val arrayExpression = bindExpression(
+                expression.Receiver,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (arrayExpression == null) {
+                return null
+            }
+            val indexExpression = expression.Index
+            val index = bindExpression(
+                indexExpression,
+                towerDataContext,
+                ownerFunctionId,
+                importScope,
+                signatures
+            )
+            if (index == null) {
+                return null
+            }
+            if (arrayExpression.type.name != "IntArray") {
+                report(
+                    "KSE0014",
+                    arrayExpression.span,
+                    "array index receiver must be IntArray but found " + arrayExpression.type.name
+                )
+                return null
+            }
+            if (index.type.name != "Int") {
+                report(
+                    "KSE0014",
+                    spanOf(indexExpression.Span),
+                    "array index must be Int but found " + index.type.name
+                )
+                return null
+            }
+            val declarations = intArrayDeclarations(span, "array element read")
+            if (declarations == null) {
+                return null
+            }
+            return BoundArrayGet(span, arrayExpression, index, declarations.getDecl)
         }
         if (expression is UnaryExpr) {
             report("KSE0002", span, "unary expressions are not supported in the bounded slice")
@@ -568,7 +930,7 @@ class AstBinder(
         report(
             "KSE0002",
             span,
-            "binary expressions are not supported in the step-05 slice for operator '" + op +
+            "binary expressions are not supported in the bounded slice for operator '" + op +
                 "' with operand types (" + leftType + ", " + rightType + ")"
         )
         return null
@@ -639,6 +1001,31 @@ class AstBinder(
                 return null
             }
             return BoundKotlinCall(callSpan, call.CalleeName, boundArguments, target)
+        }
+
+        if (call.CalleeName == "IntArray") {
+            val declarations = intArrayDeclarations(callSpan, "IntArray constructor")
+            if (declarations == null) {
+                return null
+            }
+            if (boundArguments.size != 1) {
+                report(
+                    "KSE0018",
+                    callSpan,
+                    "IntArray constructor expects (Int) but found arity " + boundArguments.size.toString()
+                )
+                return null
+            }
+            val sizeArgument = boundArguments[0]
+            if (sizeArgument.type.name != "Int") {
+                report(
+                    "KSE0018",
+                    sizeArgument.span,
+                    "IntArray size argument must be Int but found " + sizeArgument.type.name
+                )
+                return null
+            }
+            return BoundIntArrayNew(callSpan, sizeArgument, declarations)
         }
 
         val lookup = importScope.processFunctionsByName(call.CalleeName)

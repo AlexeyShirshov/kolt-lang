@@ -218,7 +218,7 @@ echo "== semantic-core: negative/refusal cases =="
 negative_case unresolved-name upstream/unresolved-reference.kolt KSE0001 "missing" "unresolved reference 'missing'"
 negative_case return-type-mismatch upstream/function-return-types-mismatch.kolt KSE0003 "value" "return type mismatch: expected Unit but found Int"
 negative_case unsupported-binary negative/unsupported-binary-expression.kolt KSE0002 "value && value" "binary expressions are not supported"
-negative_case unsupported-local negative/unsupported-local-declaration.kolt KSE0002 "val copy = value" "local declarations are not supported"
+negative_case unsupported-local negative/unsupported-local-declaration.kolt KSE0002 "val copy: Int" "local declarations without an initializer are not supported"
 negative_case unsupported-type negative/unsupported-type.kolt KSE0002 "Long" "unsupported parameter type 'Long'"
 negative_case missing-return negative/missing-return.kolt KSE0004 "fun empty" "missing return in function 'empty'"
 

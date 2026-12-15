@@ -5,8 +5,8 @@
  * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  *
- * Kolt adaptation for the bounded #61 step-02 slice: a minimal FIR-style symbol model
- * carrying the source declaration identity, logical type and authored source span.
+ * Kolt adaptation for the bounded #61 step-02/step-06 slices: a minimal FIR-style symbol model
+ * carrying the source declaration identity, logical type, mutability and authored source span.
  * Generic frames, receiver/context parameters, status, contracts and lazy resolve phases
  * are intentionally omitted; see PROVENANCE.md.
  */
@@ -18,6 +18,7 @@ class LogicalType(val name: String)
 fun logicalIntType(): LogicalType = LogicalType("Int")
 fun logicalBooleanType(): LogicalType = LogicalType("Boolean")
 fun logicalUnitType(): LogicalType = LogicalType("Unit")
+fun logicalIntArrayType(): LogicalType = LogicalType("IntArray")
 
 fun resolveLogicalType(typeName: String): LogicalType? {
     if (typeName == "Int") {
@@ -28,6 +29,19 @@ fun resolveLogicalType(typeName: String): LogicalType? {
     }
     if (typeName == "Unit") {
         return logicalUnitType()
+    }
+    return null
+}
+
+fun resolveLocalDeclaredType(typeName: String): LogicalType? {
+    if (typeName == "Int") {
+        return logicalIntType()
+    }
+    if (typeName == "Boolean") {
+        return logicalBooleanType()
+    }
+    if (typeName == "IntArray") {
+        return logicalIntArrayType()
     }
     return null
 }
@@ -46,7 +60,8 @@ class FirVariableSymbol(
     val typeSpan: SourceSpan,
     span: SourceSpan,
     val ownerDeclarationId: String,
-    val isParameter: Boolean
+    val isParameter: Boolean,
+    val isMutable: Boolean
 ) : FirBasedSymbol(declarationId, name, span)
 
 class FirNamedFunctionSymbol(

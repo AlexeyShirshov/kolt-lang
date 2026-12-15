@@ -1,5 +1,5 @@
 /*
- * Temporary explicit bound-model -> BIR bridge for #61 step 04/step 05.
+ * Temporary explicit bound-model -> BIR bridge for #61 step 04/step 05/step 06.
  *
  * This file is the ONLY part of the Kolt semantic component that knows the BIR wire
  * vocabulary. The bound model (Kolt.Semantic.Model) and the metadata importer stay
@@ -7,12 +7,15 @@
  * ordinary BIR document for the existing backend:
  *   - functions (with their source declaration identity), parameters, returns and
  *     primitive literal/name/call/binary expressions;
- *   - bound if statements and their then/else blocks;
+ *   - bound if/while statements and their blocks, initialized local variables and
+ *     local/element assignments;
+ *   - IntArray size/index reads and writes and IntArray construction carrying the exact
+ *     declaration identity resolved by the core from target compile references;
  *   - calls to same-file functions carrying the exact source declaration identity
  *     (`declarationId`) resolved by the core, and calls to target CLR members carrying
  *     the exact already-selected CLR identity (`nativeMethodKey`);
- *   - flow facts already computed by the core (the structured if/return shape is copied
- *     verbatim; the bridge performs no reachability analysis).
+ *   - flow facts already computed by the core (the structured if/while/return shape is
+ *     copied verbatim; the bridge performs no reachability analysis).
  * It performs no semantic resolution and emits no physical lowering (that stays in
  * bir2cir) or IL (that stays in ilemit).
  */
@@ -24,6 +27,10 @@ import Kolt.Semantic.BoundFunction
 import Kolt.Semantic.BoundStatement
 import Kolt.Semantic.BoundReturn
 import Kolt.Semantic.BoundIf
+import Kolt.Semantic.BoundWhile
+import Kolt.Semantic.BoundLocalDecl
+import Kolt.Semantic.BoundLocalAssign
+import Kolt.Semantic.BoundArraySet
 import Kolt.Semantic.BoundExpression
 import Kolt.Semantic.BoundNameReference
 import Kolt.Semantic.BoundIntLiteral
@@ -31,6 +38,9 @@ import Kolt.Semantic.BoundBoolLiteral
 import Kolt.Semantic.BoundCall
 import Kolt.Semantic.BoundKotlinCall
 import Kolt.Semantic.BoundBinary
+import Kolt.Semantic.BoundArrayGet
+import Kolt.Semantic.BoundArraySize
+import Kolt.Semantic.BoundIntArrayNew
 import Kolt.Semantic.LogicalType
 import System.IO.File
 
@@ -63,6 +73,9 @@ private fun birLogicalType(type: LogicalType): String {
     }
     if (type.name == "Boolean") {
         return "{\"t\":\"fqn\",\"name\":\"kotlin.Boolean\"}"
+    }
+    if (type.name == "IntArray") {
+        return "{\"t\":\"fqn\",\"name\":\"kotlin.IntArray\"}"
     }
     return "{\"t\":\"fqn\",\"name\":\"kotlin.Unit\"}"
 }
@@ -169,6 +182,21 @@ private fun birExpression(expression: BoundExpression, fileClass: String): Strin
             ",\"lhs\":" + birExpression(expression.left, fileClass) +
             ",\"rhs\":" + birExpression(expression.right, fileClass) + "}"
     }
+    if (expression is BoundArrayGet) {
+        return "{\"k\":\"arrayGet\",\"array\":" + birExpression(expression.array, fileClass) +
+            ",\"index\":" + birExpression(expression.index, fileClass) +
+            ",\"elem\":{\"t\":\"fqn\",\"name\":\"kotlin.Int\"}}"
+    }
+    if (expression is BoundArraySize) {
+        return "{\"k\":\"arrayLen\",\"array\":" + birExpression(expression.receiver, fileClass) + "}"
+    }
+    if (expression is BoundIntArrayNew) {
+        return "{\"k\":\"new\",\"type\":{\"t\":\"fqn\",\"name\":\"kotlin.IntArray\"}" +
+            ",\"argTypes\":[{\"t\":\"fqn\",\"name\":\"kotlin.Int\"}]" +
+            ",\"args\":[" + birExpression(expression.sizeArgument, fileClass) + "]" +
+            ",\"constructorDeclarationId\":" + adapterJsonString(expression.declarations.constructorDecl.declarationId) +
+            ",\"memberSignature\":[{\"t\":\"fqn\",\"name\":\"kotlin.Int\"}]}"
+    }
     if (expression is BoundKotlinCall) {
         val resolved = expression.resolved
         var text = "{\"k\":\"callStatic\",\"owner\":{\"t\":\"fqn\",\"name\":" +
@@ -260,6 +288,22 @@ private fun birStatements(statements: List<BoundStatement>, fileClass: String): 
                 text = text + ",{\"else\":true,\"body\":" + birStatements(elseBody, fileClass) + "}"
             }
             text = text + "]}"
+        } else if (statement is BoundWhile) {
+            text = text + "{\"k\":\"while\",\"cond\":" + birExpression(statement.condition, fileClass) +
+                ",\"body\":" + birStatements(statement.body, fileClass) + "}"
+        } else if (statement is BoundLocalDecl) {
+            text = text + "{\"k\":\"var\",\"name\":" + adapterJsonString(statement.symbol.name) +
+                ",\"type\":" + birLogicalType(statement.symbol.type) +
+                ",\"init\":" + birExpression(statement.initializer, fileClass) + "}"
+        } else if (statement is BoundLocalAssign) {
+            text = text + "{\"k\":\"setLocal\",\"name\":" + adapterJsonString(statement.target.name) +
+                ",\"value\":" + birExpression(statement.value, fileClass) + "}"
+        } else if (statement is BoundArraySet) {
+            text = text + "{\"k\":\"exprStmt\",\"expr\":{\"k\":\"arraySet\"" +
+                ",\"array\":" + birExpression(statement.array, fileClass) +
+                ",\"index\":" + birExpression(statement.index, fileClass) +
+                ",\"value\":" + birExpression(statement.value, fileClass) +
+                ",\"elem\":{\"t\":\"fqn\",\"name\":\"kotlin.Int\"}}}"
         }
         i = i + 1
     }

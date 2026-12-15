@@ -1,5 +1,5 @@
 /*
- * Kolt-authored bound semantic model for the bounded #61 slice (step 02–step 05).
+ * Kolt-authored bound semantic model for the bounded #61 slice (step 02–step 06).
  * The representation is independent of BIR/CIR and of the legacy JVM frontend.
  */
 
@@ -58,6 +58,26 @@ class BoundBinary(
     type: LogicalType
 ) : BoundExpression(span, type)
 
+class BoundArrayGet(
+    span: SourceSpan,
+    val array: BoundExpression,
+    val index: BoundExpression,
+    val getDeclaration: StdlibMemberDeclaration
+) : BoundExpression(span, logicalIntType())
+
+class BoundArraySize(
+    span: SourceSpan,
+    val receiver: BoundExpression,
+    val receiverSpan: SourceSpan,
+    val sizeGetter: StdlibMemberDeclaration
+) : BoundExpression(span, logicalIntType())
+
+class BoundIntArrayNew(
+    span: SourceSpan,
+    val sizeArgument: BoundExpression,
+    val declarations: IntArrayDeclarations
+) : BoundExpression(span, logicalIntArrayType())
+
 abstract class BoundStatement(val span: SourceSpan)
 
 class BoundReturn(
@@ -70,6 +90,36 @@ class BoundIf(
     val condition: BoundExpression,
     val thenBody: List<BoundStatement>,
     val elseBody: List<BoundStatement>?
+) : BoundStatement(span)
+
+class BoundWhile(
+    span: SourceSpan,
+    val condition: BoundExpression,
+    val body: List<BoundStatement>
+) : BoundStatement(span)
+
+class BoundLocalDecl(
+    span: SourceSpan,
+    val symbol: FirVariableSymbol,
+    val hasDeclaredType: Boolean,
+    val initializer: BoundExpression,
+    val initializerSpan: SourceSpan
+) : BoundStatement(span)
+
+class BoundLocalAssign(
+    span: SourceSpan,
+    val target: FirVariableSymbol,
+    val targetSpan: SourceSpan,
+    val value: BoundExpression
+) : BoundStatement(span)
+
+class BoundArraySet(
+    span: SourceSpan,
+    val targetSpan: SourceSpan,
+    val array: BoundExpression,
+    val index: BoundExpression,
+    val value: BoundExpression,
+    val setDeclaration: StdlibMemberDeclaration
 ) : BoundStatement(span)
 
 class BoundParameter(
@@ -87,7 +137,8 @@ class BoundFunction(
 class BoundFile(
     val sourcePath: String,
     val packageName: String?,
-    val functions: List<BoundFunction>
+    val functions: List<BoundFunction>,
+    val intArrayDeclarations: IntArrayDeclarations?
 )
 
 class BoundSignature(

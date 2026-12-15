@@ -1,0 +1,5 @@
+fun badRead(): Int {
+    val data = IntArray(2)
+    data[0] = 5
+    return data[false]
+}
