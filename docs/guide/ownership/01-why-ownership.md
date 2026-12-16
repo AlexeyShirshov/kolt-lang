@@ -8,7 +8,20 @@ In C# and Go, a garbage collector can reclaim an object once it becomes unreacha
 
 Suppose a function returns an array to a pool while another part of the program still holds a reference to that array. The garbage collector will not catch the mistake. The array still exists, but the pool may give it to another renter who changes its contents.
 
-We want to catch these mistakes at compile time, before the program runs.
+## Tracked
+
+Kolt’s **Tracked** type system tracks each buffer lease separately. The pool can rent the same array to another owner immediately after its return. A new lease never restores access through the old one.
+
+| Step | What Kolt checks |
+| --- | --- |
+| Rent the buffer | The lease has an owner. |
+| Lend it for reading | While a reader still needs the buffer, the owner cannot modify or return it. |
+| Transfer ownership | The recipient takes on the obligation to return the buffer. |
+| Return it to the pool | A second return or a read through the expired lease is invalid. |
+
+**Deterministic release** means that the program ends the resource lifetime at a defined point on each execution path. An error path can return a buffer earlier than the success path. The compiler checks both branches at compile time. Only one runs.
+
+The GC can manage the storage of a CLR array while Kolt tracks its lease. Returning the buffer ends the lease. The pool can still use the array’s storage.
 
 ## Terms
 

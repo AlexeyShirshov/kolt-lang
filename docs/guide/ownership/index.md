@@ -4,7 +4,11 @@
 
 **For experienced C# and Go developers who are new to ownership.** No type-theory background is required. Seven sequential lessons with exercises.
 
-An ordinary compiler checks whether a method exists and whether an argument has the right type. A compiler with checked ownership can also detect attempts to read a closed file, access a buffer after returning it to a pool, and other resource-usage errors.
+## Tracked types
+
+**Tracked** is Kolt’s type system for ownership, borrowing and resource lifetimes. For each value of a tracked type, the compiler checks who owns it, who may read or modify its data and where it is safe to release the resource.
+
+When ownership of a buffer changes, the compiler continues tracking the same buffer. Once the buffer is returned to its pool, the former owner loses access even if the array still exists. [Lesson 1 walks through this example](01-why-ownership.md#tracked).
 
 You will learn to distinguish memory reachability from resource authority, read moves and borrows, recognize affine versus linear use, understand why the compiler analyzes control flow, and evaluate performance claims.
 
@@ -26,6 +30,7 @@ Each lesson introduces the motivation and terms, explains the mechanism, compare
 
 At the call site, `give` transfers ownership and `lend` grants temporary access. An `owned T` parameter receives ownership. A `given T` result transfers ownership to the caller.
 
+| Tracked type | The compiler checks access rights and lifetimes for each value of this type on every control-flow path. |
 | Owner passes | Function parameter | What the function receives | What the owner can do |
 | --- | --- | --- | --- |
 | `give x` | `owned T` | Ownership of the resource | No further use of the transferred value |

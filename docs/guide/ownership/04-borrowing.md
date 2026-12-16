@@ -37,7 +37,7 @@ In `pass(give x)`, the caller transfers `x` to `pass` and continues after the ca
 
 **Which operations are allowed?** *Mutable* grants permission to write. This Kolt model requires exclusive access for writing. Otherwise a reader could observe an array halfway through a sort. *Mutable borrow* and *exclusive mutable borrow* therefore name the same mode, `borrowed mutable`. The borrower holds the right to write even while only reading.
 
-**What representation does the method require?** In the notation below, the `managed` prefix requires a CLR object such as an `int[]`. It can qualify either mode.
+**What representation does the method require?** In the notation below, the `managed` prefix requires a CLR object such as an `int[]`. It can qualify either mode. The [Tracked](01-why-ownership.md#tracked) type system still tracks the owner and borrows of that array. Requiring a CLR representation does not imply `escape`.
 
 The table describes **function input parameters**. Both borrowing modes preserve lifetime control. If external code may retain a reference indefinitely, see [Escape](#escape).
 
