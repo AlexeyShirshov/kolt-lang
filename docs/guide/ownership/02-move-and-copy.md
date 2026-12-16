@@ -55,7 +55,7 @@ A checked move allows exactly one valid owner in this simple exclusive-ownership
 
 ## Managed NoEscape and Managed Escape
 
-For .NET calls, ask two more questions. Does the method require a CLR object (`managed`)? Can it retain a reference (`escape`)? Compare two calls with an `int[]` in the proposed Kolt model.
+For .NET calls, ask two more questions. Does the method require a CLR object (`managed`)? Can an external reference cause Kolt to lose lifetime control (`escape`)? Compare two calls with an `int[]` in the proposed Kolt model.
 
 ### Managed NoEscape
 
@@ -182,7 +182,7 @@ val p = Point(10, 20)        // Point is a copyable type.
 val q = p                    // Copy; p and q are valid.
 
 val a: owned Buffer = rentBuffer(1024) // a owns the buffer.
-val b = move(a)              // Transfer; no second buffer allocation implied.
+val b: owned Buffer = move(a)              // Transfer; no second buffer allocation implied.
 release(move(b))
 // print(a.size)             // If uncommented: error, a was moved.
 ```

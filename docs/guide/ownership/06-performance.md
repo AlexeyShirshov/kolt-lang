@@ -74,15 +74,15 @@ Compare equivalent work with controlled execution time, managed/native allocatio
 
 ## Where should the array live?
 
-In [lesson 4](04-borrowing.md) the owner reads the array after `Array.Sort` returns. To choose storage, first ask whether the method requires a CLR object. Then check whether a reference can outlive the call. Consider every use over the array's lifetime.
+In [lesson 4](04-borrowing.md) the owner reads the array after `Array.Sort` returns. To choose storage, first ask whether the method requires a CLR object. Then check whether Kolt retains lifetime control. Consider every use over the array's lifetime.
 
 | Experimental policy | Example | Who reclaims storage? |
 | --- | --- | --- |
 | Unmanaged | Sorting can use a `Span<int>` over a native buffer. | Kolt releases the buffer when ownership ends. |
 | Managed NoEscape | `Array.Sort` requires an `int[]`. Every call has a verified or explicitly trusted contract that prevents retention. | The experiment tests whether a modified GC can return storage to the allocator on a signal from Kolt. |
-| Managed Escape | An external method retains the `int[]` or its contract is unknown. | The array starts on the ordinary managed heap. The GC tracks reachability, including through the retained reference. |
+| Managed Escape | An external method retains the `int[]` after an explicit `escape`. | The array starts on the ordinary managed heap. The GC tracks reachability, including through the retained reference. |
 
-If the same array later goes to `External.Save`, the sort still satisfies its `noescape` contract. We choose Managed Escape for the array as a whole. This preserves its identity without copying between calls.
+If the same array later goes to `External.Save(escape(numbers))`, the sort still satisfies its `noescape` contract. We choose Managed Escape for the array as a whole. This preserves its identity without copying between calls.
 
 [Compare the Managed NoEscape and Managed Escape timelines](02-move-and-copy.md)
 

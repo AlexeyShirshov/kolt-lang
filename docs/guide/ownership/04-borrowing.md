@@ -6,6 +6,51 @@
 
 A checksum function needs to read a buffer, not take responsibility for returning it. Moving ownership into every helper would be inconvenient; cloning a buffer for every read would waste memory. We need temporary access without transferring ownership.
 
+## Ordinary Kotlin and explicit ownership in Kolt
+
+**Ownership** determines who is responsible for a resource and who may transfer it or end its use. Compare two functions that return the array they receive.
+
+### Ordinary Kotlin without an ownership contract
+
+```kotlin
+fun pass(numbers: IntArray): IntArray {
+    return numbers
+}
+
+fun example() {
+    val a = intArrayOf(3, 1, 2)
+    val b = pass(a)
+    b[0] = 9
+    println(a[0]) // 9
+}
+```
+
+Both variables refer to the same array. An ordinary `return numbers` leaves `a` usable. We call this code without an ownership contract. The term `managed` describes a separate requirement for a CLR representation. Support for individual Kotlin constructs depends on the compiler version.
+
+### Kolt with explicit ownership transfer
+
+The following Kolt pseudocode illustrates proposed rules. The 0.2.0 compiler may not accept this notation.
+
+```kotlin
+fun pass(numbers: owned IntArray): owned IntArray {
+    return move(numbers)
+}
+
+fun example() {
+    val a: owned IntArray = intArrayOf(3, 1, 2)
+    val b: owned IntArray = pass(move(a))
+    // a[0]  Invalid. Ownership was transferred to pass.
+    b[0] = 9
+    release(move(b))
+}
+```
+
+The owner changes twice. First `move(a)` transfers the array to the parameter `numbers`. Then `return move(numbers)` transfers it to the recipient `b`. The compiler can track responsibility at each step. Finally `release` consumes the owner and ends the resource lifetime.
+
+**Why is there no `escape` here?** In this lesson, `escape` means losing the ability to prove when storage can be safely reclaimed. Returning to a known new owner preserves that guarantee. In general allocation analysis, *escape* can also refer to crossing a function boundary.
+
+Ordinary Kotlin has no implicit ownership transfer here. Once a parameter or result is declared `owned`, omitting a required `move` is an error in this model. This prevents accidental loss of checking.
+
 ## Terms
 
 **Who owns the data?** The owner keeps ownership throughout a borrow. *Borrowed* means temporarily available to someone else. The word alone says nothing about writing. Kolt examples use two access modes.
@@ -25,11 +70,11 @@ A checksum function needs to read a buffer, not take responsibility for returnin
 | `managed noescape borrow` | Read | Read | Yes |
 | `managed noescape borrowMut` | Read and write | No access to the same region | Yes |
 
-In all four cases the owner retains ownership and cannot release the data while the borrow is active.
+In all four cases the owner retains ownership and cannot transfer ownership or release the data while the borrow is active.
 
 ### Can a mutable array be shared?
 
-Yes. Two functions read the same CLR array `[3, 1, 2]` at the same time. One computes the sum and the other finds the minimum. Each has a `managed borrow` contract. Sorting must wait until both borrows end. The owner can then pass the same array to `Array.Sort` under a `managed borrowMut` contract. On return, the owner sees `[1, 2, 3]`.
+Yes. Two functions read the same CLR array `[3, 1, 2]` at the same time. One computes the sum and the other finds the minimum. Each has a `managed noescape borrow` contract. Sorting must wait until both borrows end. The owner can then pass the same array to `Array.Sort` under a `managed noescape borrowMut` contract. On return, the owner sees `[1, 2, 3]`.
 
 The array was mutable throughout. Access permissions changed. This model has no separate `shared mutable borrow` mode. Shared mutation through locks or atomic operations would require its own contract.
 
@@ -39,7 +84,7 @@ The array was mutable throughout. Access permissions changed. This model has no 
 | --- | --- |
 | Lifetime | The interval during which a reference is valid. |
 | `noescape` | No reference to the argument remains accessible through the call after return. |
-| `escape` | A reference crosses the call boundary, for example through a static field. |
+| `escape` | Kolt loses the ability to prove when memory can safely be reclaimed, for example when external code retains a reference indefinitely. |
 | Borrow checker | Compiler analysis that checks lifetimes and conflicting access. |
 
 Even a method that only reads an array could retain a reference. Both scoped borrow modes at the .NET boundary therefore require a verified or explicitly trusted `noescape` contract. The word `managed` alone gives no such guarantee.
@@ -99,7 +144,7 @@ static Span<int> Invalid()
 }
 ```
 
-The ref struct and scoped rules cover important forms of escape. But a read-only view does not make the backing storage immutable:
+C# uses `ref struct` and `scoped` to restrict how far a reference may travel. But a read-only view does not make the backing storage immutable:
 
 ```csharp
 byte[] data = { 10, 20 };
@@ -135,53 +180,44 @@ fmt.Println(view[0]) // 99
 
 ## How it works in Kolt
 
-*Kolt design model.*
+### Borrowing within Kolt
 
-`borrow` denotes a shared borrow; `borrowMut` denotes an exclusive mutable borrow:
+Declarations specify what each function receives. The calls show which permission the owner grants.
 
 ```kotlin
-fun checksum(data: borrow Buffer): Int { ... }
-fun fill(data: borrowMut Buffer) { ... }
+fun fill(data: noescape borrowMut Buffer): Unit { ... }
+fun checksum(data: noescape borrow Buffer): Int { ... }
+fun release(data: owned Buffer): Unit { ... }
 
-val buffer = rentBuffer(1024)
+val buffer: owned Buffer = rentBuffer(1024)
 fill(borrowMut(buffer))
-val total = checksum(borrow(buffer))
+val total: Int = checksum(borrow(buffer))
 release(move(buffer))
-print(total)
 ```
 
-Neither `fill` nor `checksum` takes ownership of the buffer. The caller retains ownership until `release`. The compiler rejects the following code because `view` is used after the buffer is released:
+Here `noescape` limits access to the call. The ordinary integer returned by `checksum` retains no buffer reference. Releasing the buffer while a borrow is still needed is invalid.
 
 ```kotlin
-val buffer = rentBuffer(1024)
-val view = borrow(buffer)
-release(move(buffer)) // Compile-time error: the borrow is still in use.
+val buffer: owned Buffer = rentBuffer(1024)
+val view: borrow Buffer = borrow(buffer)
+release(move(buffer)) // Invalid. The next line uses view.
 print(view[0])
 ```
 
 ## What happens when we call System.Array.Sort?
 
-Consider two calls with the same array. This pseudocode illustrates a proposed .NET interop contract. The terms below describe the design under study in 0.2.0.
+[Experiment #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) considers the `Array.Sort<int>(int[])` overload. The first line models a contract Kolt must verify or explicitly trust. These ownership annotations do not appear in the .NET signature.
 
 ```kotlin
-val numbers = intArrayOf(3, 1, 2)
-System.Array.Sort(numbers)
-val first = numbers[0]  // 1. The owner can read the array again.
+external fun System.Array.Sort(data: managed noescape borrowMut IntArray): Unit
+
+val numbers: managed owned IntArray = intArrayOf(3, 1, 2)
+System.Array.Sort(borrowMut(numbers))
+val first: Int = numbers[0]  // 1
+release(move(numbers))
 ```
 
-[Experiment #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) models the `Array.Sort<int>(int[])` overload as **`managed noescape borrowMut`**. Three questions explain the contract.
-
-| Question | Answer for sorting |
-| --- | --- |
-| What does the method accept? | `managed` requires a real CLR array of type `int[]`. An `IntPtr` to the elements alone is insufficient. |
-| Who owns the array? | With `borrowMut`, the owner grants exclusive access to modify elements for the duration of the call. |
-| May the method retain a reference? | `noescape` guarantees that no reference obtained through this call remains accessible through the callee or its outputs after the call ends. |
-
-The borrow ends when `Sort` returns. The owner reads the first element of the same array. Transferring ownership with `move` would have made the original binding unavailable.
-
-Now replace the sort with `External.Save(numbers)`. Suppose the method stores the reference in a static field. Even if it only reads elements, external code can still reach the array after the call. This is an **escape**. The owner can no longer assume exclusive access or safely release storage immediately after its own last use.
-
-The `int[]` signature alone says nothing about retention. Without a verified or explicitly trusted contract, assume a possible escape. That assumption does not transfer ownership to the method. If the caller requires a scoped borrow, reject the call or pass an independent copy when the operation permits it.
+The method requires a CLR array (`managed`) and may modify its elements (`borrowMut`) for the duration of the call (`noescape`). The owner reads the first element after sorting and only then ends ownership. In these examples `release` marks the end of ownership. Immediate reclamation of CLR array storage is still under investigation.
 
 ### Managed NoEscape
 
@@ -192,6 +228,22 @@ int[]        ├── 3, 1, 2 ─┴── 1, 2, 3 ───┤
 ```
 
 The owner still uses the array after `Sort` returns. The right edge marks the last use in this example. [#34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) tests whether storage can be reclaimed at that point.
+
+## When Kolt loses control of the lifetime
+
+Now an external method stores the array in a static field. This example marks the exit from deterministic ownership explicitly.
+
+```kotlin
+external fun External.Save(data: managed escape IntArray): Unit
+
+val numbers: managed owned IntArray = intArrayOf(3, 1, 2)
+External.Save(escape(numbers))
+// release(move(numbers))  Invalid. Lifetime control has been lost.
+```
+
+The syntax `escape(numbers)` is provisional. In this example it consumes the local ownership right. Unlike `move`, it leaves no new owner that the compiler can track. The array must already be in ordinary GC-managed storage at the handoff. The GC then tracks reachability. Retention alone does not establish a memory leak.
+
+Safe code cannot silently turn a borrow into an `escape`. A method with unknown retention behavior cannot receive a scoped borrow. A resource that requires explicit close also needs a contract naming who will close it. GC alone cannot provide that guarantee.
 
 ### Managed Escape
 
@@ -207,6 +259,14 @@ A static field keeps the array alive after `Save` returns and local use ends. Th
 [How these contracts affect array storage](06-performance.md)
 
 ## Check your understanding
+
+How do `return numbers`, `return move(numbers)` and `External.Save(escape(numbers))` differ?
+
+<details><summary>Answer</summary>
+
+Ordinary Kotlin preserves access through the original reference. A move establishes a new tracked owner. Escape gives up the guarantee of deterministic reclamation.
+
+</details>
 
 Does ReadOnlySpan ensure the underlying array never changes? Can an arbitrary external function safely receive a temporary borrow if it may retain the reference?
 

@@ -37,7 +37,8 @@ A successful compilation in an example proves only the relevant supported rule, 
 | Affine / linear | At most once / exactly once consumption under the specified rules. |
 | Borrow | Temporarily permitted access without taking ownership. |
 | Lifetime | Period/region for which access is valid, as constrained by the language. |
-| Escape | Reference reaches a place or use beyond its allowed lifetime. |
+| Ownership | The contract identifying who is responsible for a resource and can transfer or end ownership. |
+| Escape | Loss of the guarantee of deterministic reclamation. With `return move(x)` the owner changes and control is preserved. See [lesson 4](04-borrowing.md). |
 | CFG | Graph of possible control-flow edges used for static analysis. |
 | Typestate | Type-level description of the valid states and transitions of a resource. |
 | RAII / Drop | Resource cleanup tied to a value's destruction under defined execution rules. |
