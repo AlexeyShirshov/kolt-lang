@@ -92,18 +92,18 @@ fun rentBuffer(size: Int): owned Buffer
 fun release(buffer: owned Buffer): Unit
 ```
 
-These signatures show the contracts, not the implementations. `owned Buffer` denotes a value that owns the buffer: rentBuffer transfers ownership to the caller, and release accepts ownership and returns the buffer to the pool. The `move` operation explicitly transfers ownership.
+These signatures show the contracts, not the implementations. `owned Buffer` denotes a value that owns the buffer: rentBuffer transfers ownership to the caller, and release accepts ownership and returns the buffer to the pool. The `give` operation explicitly transfers ownership.
 
 ```kotlin
-val buffer = rentBuffer(1024)
+val buffer: owned Buffer = rentBuffer(1024)
 buffer[0] = 42
-release(move(buffer))
+release(give buffer)
 print(buffer[0]) // Compile-time error: buffer was moved.
 ```
 
-Before the release call, buffer holds the owning value. With move, that value is transferred to release. The compiler marks the original value as moved and rejects the last line. It rejects a second `release(move(buffer))` for the same reason.
+Before the release call, buffer holds the owning value. With `give`, that value is transferred to release. The compiler marks the original value as moved and rejects the last line. It rejects a second `release(give buffer)` for the same reason.
 
-The difference from ordinary Kotlin is not the release call but the checked owned contract and move operation. The check happens at compile time, independently of the garbage collector. The next lesson explains copying and moving in detail.
+The difference from ordinary Kotlin is not the release call but the checked owned contract and `give` operation (a move). The check happens at compile time, independently of the garbage collector. The next lesson explains copying and moving in detail.
 
 ## Check your understanding
 

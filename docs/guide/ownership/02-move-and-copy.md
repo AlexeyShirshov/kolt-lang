@@ -33,14 +33,16 @@ b                      ├── copy 3 ───→ 5 ─────┤
 
 Copy the number from `a` to `b`. Changing `b` leaves 3 in `a`. A shallow copy of a struct can still share an array through its reference fields.
 
-### move
+### give (move)
+
+On the right side of `=`, `give a` transfers ownership to a new variable and execution continues. As a standalone statement, `give a` returns ownership to the caller and exits the function.
 
 ```text
 a            ├── buffer A ─┤ access ends
 b                          ├── buffer A ─┤ release(A)
 ```
 
-At `move(a)`, responsibility for the same buffer passes to `b`. Release it exactly once.
+In `val b: owned Buffer = give a`, responsibility for the same buffer passes to `b`. Release it exactly once.
 
 ### clone
 
@@ -78,7 +80,7 @@ int[]        ├─────────── reachable ──────�
 
 A static field keeps the array alive after `Save` returns and local use ends. The array becomes eligible for collection once no strong path from a GC root remains. Collection time is unspecified.
 
-[Lesson 4](04-borrowing.md) compares `borrow` and `borrowMut` and explains the sort contract. [Lesson 6](06-performance.md) considers all calls when choosing storage.
+[Lesson 4](04-borrowing.md) compares `borrowed` and `borrowed mutable` and explains the sort contract. [Lesson 6](06-performance.md) considers all calls when choosing storage.
 
 ## How familiar languages handle it
 
@@ -182,12 +184,12 @@ val p = Point(10, 20)        // Point is a copyable type.
 val q = p                    // Copy; p and q are valid.
 
 val a: owned Buffer = rentBuffer(1024) // a owns the buffer.
-val b: owned Buffer = move(a)              // Transfer; no second buffer allocation implied.
-release(move(b))
+val b: owned Buffer = give a              // Transfer; no second buffer allocation implied.
+release(give b)
 // print(a.size)             // If uncommented: error, a was moved.
 ```
 
-The compiler checks whether the type permits copying and whether the original value is still available. The assignment `q = p` copies the `Point`, whereas `move(a)` transfers ownership of the buffer and makes the original value unavailable. If the type provides `clone`, that operation duplicates the value according to the type's rules — for example, by allocating separate storage for the buffer's data.
+The compiler checks whether the type permits copying and whether the original value is still available. The assignment `q = p` copies the `Point`, whereas `give a` transfers ownership of the buffer and makes the original value unavailable. If the type provides `clone`, that operation duplicates the value according to the type's rules — for example, by allocating separate storage for the buffer's data.
 
 ## Check your understanding
 

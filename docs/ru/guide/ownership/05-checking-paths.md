@@ -89,11 +89,11 @@ return f.Close()
 fun acquire(): owned Resource
 fun consume(resource: owned Resource): Unit
 
-val r = acquire()
+val r: owned Resource = acquire()
 if (flag) {
-    consume(move(r))
+    consume(give r)
 }
-consume(move(r)) // Ошибка: r может быть уже перемещён.
+consume(give r) // Ошибка: r может быть уже перемещён.
 ```
 
 Компилятор отклоняет второй вызов `consume`: на одной из веток `r` уже перемещён. Исправление — убрать первый вызов и завершить работу с ресурсом один раз после условия.

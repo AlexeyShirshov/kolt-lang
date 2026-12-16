@@ -64,18 +64,18 @@ The function signatures use the types introduced in previous lessons:
 
 ```kotlin
 fun rent(size: Int): owned Buffer
-fun fill(data: borrowMut Buffer): Unit
-fun checksum(data: borrow Buffer): Int
+fun fill(data: noescape borrowed mutable Buffer): Unit
+fun checksum(data: noescape borrowed Buffer): Int
 fun publish(data: owned Buffer): Unit
 ```
 
 In this example, `publish` takes ownership on all covered execution paths, including failure. The API contract defines its error handling.
 
 ```kotlin
-val message = rent(1024)
-fill(borrowMut(message))
-val digest = checksum(borrow(message))
-publish(move(message))
+val message: owned Buffer = rent(1024)
+fill(lend mutable message)
+val digest = checksum(lend message)
+publish(give message)
 print(digest)
 // message is no longer available to this caller.
 ```

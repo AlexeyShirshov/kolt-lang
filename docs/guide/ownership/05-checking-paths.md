@@ -89,11 +89,11 @@ The `consume` function takes an owning value and finishes using the resource:
 fun acquire(): owned Resource
 fun consume(resource: owned Resource): Unit
 
-val r = acquire()
+val r: owned Resource = acquire()
 if (flag) {
-    consume(move(r))
+    consume(give r)
 }
-consume(move(r)) // Compile-time error: r may already be moved.
+consume(give r) // Compile-time error: r may already be moved.
 ```
 
 The compiler rejects the second `consume` call: on one path, `r` is already moved. To fix the code, remove the first call and consume the resource once after the conditional.

@@ -61,8 +61,8 @@ Go может не копировать элементы, передавая с�
 ```kotlin
 withArena { arena ->
     val ast = parse(source, arena)
-    val bound = bind(borrow(ast), arena)
-    emit(borrow(bound))
+    val bound = bind(lend ast, arena)
+    emit(lend bound)
 } // Здесь можно освободить память арены.
 ```
 

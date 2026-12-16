@@ -26,6 +26,18 @@ Each lesson introduces the motivation and terms, explains the mechanism, compare
 
 A successful compilation in an example proves only the relevant supported rule, not arbitrary program correctness. The current Kolt release does not provide the full ownership/linear/lifetime system described here.
 
+## Reading `give` and `lend`
+
+Read a call from the owner’s perspective. `give` transfers ownership and `lend` grants temporary access. The signature describes the recipient’s rights. `owned` means ownership and `borrowed` grants temporary read access.
+
+| Owner passes | Function parameter | What the function receives | What the owner can do |
+| --- | --- | --- | --- |
+| `give x` | `owned T` | Ownership of the resource | No further use of the transferred value |
+| `lend x` | `borrowed T` | Temporary read access | Read and allow other readers |
+| `lend mutable x` | `borrowed mutable T` | Exclusive read and write access | Access the same region only after the borrow ends |
+
+In `pass(give x)`, the caller transfers `x` to `pass` and continues after the call. As a standalone statement, `give x` exits the current function and transfers ownership of the result to its caller. Ordinary `return x` retains Kotlin behavior for a result without an ownership contract.
+
 ## Glossary
 
 | Term | Meaning in this course |
@@ -38,7 +50,7 @@ A successful compilation in an example proves only the relevant supported rule, 
 | Borrow | Temporarily permitted access without taking ownership. |
 | Lifetime | Period/region for which access is valid, as constrained by the language. |
 | Ownership | The contract identifying who is responsible for a resource and can transfer or end ownership. |
-| Escape | Loss of the guarantee of deterministic reclamation. With `return move(x)` the owner changes and control is preserved. See [lesson 4](04-borrowing.md). |
+| Escape | Loss of the guarantee of deterministic reclamation. With `give x` the owner changes and control is preserved. See [lesson 4](04-borrowing.md). |
 | CFG | Graph of possible control-flow edges used for static analysis. |
 | Typestate | Type-level description of the valid states and transitions of a resource. |
 | RAII / Drop | Resource cleanup tied to a value's destruction under defined execution rules. |

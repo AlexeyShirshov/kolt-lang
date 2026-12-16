@@ -64,18 +64,18 @@ Helper-функции получают срезы. Договорённость:
 
 ```kotlin
 fun rent(size: Int): owned Buffer
-fun fill(data: borrowMut Buffer): Unit
-fun checksum(data: borrow Buffer): Int
+fun fill(data: noescape borrowed mutable Buffer): Unit
+fun checksum(data: noescape borrowed Buffer): Int
 fun publish(data: owned Buffer): Unit
 ```
 
 В этом примере `publish` принимает владение на всех рассматриваемых путях исполнения, в том числе при ошибке. Контракт API определяет обработку ошибок.
 
 ```kotlin
-val message = rent(1024)
-fill(borrowMut(message))
-val digest = checksum(borrow(message))
-publish(move(message))
+val message: owned Buffer = rent(1024)
+fill(lend mutable message)
+val digest = checksum(lend message)
+publish(give message)
 print(digest)
 // message больше недоступно этому вызывающему.
 ```

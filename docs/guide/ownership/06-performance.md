@@ -61,8 +61,8 @@ An example of using an arena with a checked lifetime in a compiler pipeline:
 ```kotlin
 withArena { arena ->
     val ast = parse(source, arena)
-    val bound = bind(borrow(ast), arena)
-    emit(borrow(bound))
+    val bound = bind(lend ast, arena)
+    emit(lend bound)
 } // Arena storage can be reclaimed here.
 ```
 
