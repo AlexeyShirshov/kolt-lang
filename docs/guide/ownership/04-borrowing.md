@@ -8,18 +8,39 @@ A checksum function needs to read a buffer, not take responsibility for returnin
 
 ## Terms
 
-| Term | Meaning |
-|---|---|
-| Borrowing | The general term for temporary access without transferring ownership. |
-| `borrow` — shared borrow | Multiple borrowers may read the same region at once. No one may write to it while shared borrows are active. |
-| `borrowMut` — mutable borrow (also called an exclusive mutable borrow) | The borrower may read and write. While `borrowMut` is active, no one else, including the owner, may read or write the same region. |
-| Lifetime | The interval or region in which a reference may validly be used. |
-| Managed | The call requires a CLR object of the specified type. |
-| NoEscape | No reference obtained through the call remains available through it after return. |
-| Escape | A reference crosses the call boundary, for example through a static field. This is valid if the object lives long enough. |
-| Borrow checker | Compiler analysis enforcing borrowing, aliasing and lifetime rules. |
+**Who owns the data?** The owner keeps ownership throughout a borrow. *Borrowed* means temporarily available to someone else. The word alone says nothing about writing. Kolt examples use two access modes.
 
-In this model, a mutable borrow is always exclusive. The word `exclusive` makes that guarantee explicit. There is no separate `shared mutable borrow` mode. Even if the holder of `borrowMut` only reads the array, another reader of the same region must wait until the borrow ends.
+**Who can access the same region at the same time?** *Shared* allows multiple readers. *Exclusive* gives a single borrower sole access. These conditions exclude each other for the same region at the same time.
+
+**Which operations are allowed?** *Mutable* grants permission to write. This Kolt model requires exclusive access for writing. Otherwise a reader could observe an array halfway through a sort. *Mutable borrow* and *exclusive mutable borrow* therefore name the same mode, `borrowMut`. The borrower holds the right to write even while only reading.
+
+**What representation does the method require?** In the notation below, the `managed` prefix requires a CLR object such as an `int[]`. It can qualify either mode. These are proposed contract descriptions, not syntax implemented in 0.2.0.
+
+| Contract | Borrower access | Everyone else, including the owner | CLR object required |
+| --- | --- | --- | --- |
+| `borrow` (shared) | Read | Read | No such requirement |
+| `borrowMut` (exclusive, mutable) | Read and write | No access to the same region | No such requirement |
+| `managed borrow` | Read | Read | Yes |
+| `managed borrowMut` | Read and write | No access to the same region | Yes |
+
+In all four cases the owner retains ownership and cannot release the data while the borrow is active.
+
+### Can a mutable array be shared?
+
+Yes. Two functions read the same CLR array `[3, 1, 2]` at the same time. One computes the sum and the other finds the minimum. Each has a `managed borrow` contract. Sorting must wait until both borrows end. The owner can then pass the same array to `Array.Sort` under a `managed borrowMut` contract. On return, the owner sees `[1, 2, 3]`.
+
+The array was mutable throughout. Access permissions changed. This model has no separate `shared mutable borrow` mode. Shared mutation through locks or atomic operations would require its own contract.
+
+### Can a reference outlive the call?
+
+| Term | Meaning |
+| --- | --- |
+| Lifetime | The interval during which a reference is valid. |
+| `noescape` | No reference to the argument remains accessible through the call after return. |
+| `escape` | A reference crosses the call boundary, for example through a static field. |
+| Borrow checker | Compiler analysis that checks lifetimes and conflicting access. |
+
+Even a method that only reads an array could retain a reference. Both scoped borrow modes at the .NET boundary therefore require a verified or explicitly trusted `noescape` contract. The word `managed` alone gives no such guarantee.
 
 ## How it works
 
@@ -146,7 +167,7 @@ System.Array.Sort(numbers)
 val first = numbers[0]  // 1. The owner can read the array again.
 ```
 
-[Experiment #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) models the `Array.Sort<int>(int[])` overload as **managed borrow mut**. Three questions explain the contract.
+[Experiment #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) models the `Array.Sort<int>(int[])` overload as **`managed borrowMut`**. Three questions explain the contract.
 
 | Question | Answer for sorting |
 | --- | --- |
