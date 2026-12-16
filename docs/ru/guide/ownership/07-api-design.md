@@ -67,7 +67,7 @@ Helper-функции получают срезы. Договорённость:
 Сигнатуры функций используют типы из предыдущих уроков:
 
 ```kotlin
-fun rent(size: Int): owned Buffer
+fun rent(size: Int): given Buffer
 fun fill(data: noescape borrowed mutable Buffer): Unit
 fun checksum(data: noescape borrowed Buffer): Int
 fun publish(data: owned Buffer): Unit

@@ -86,11 +86,11 @@ func readClosedFile() error {
 Сигнатуры функций работы с буфером:
 
 ```kotlin
-fun rentBuffer(size: Int): owned Buffer
+fun rentBuffer(size: Int): given Buffer
 fun release(buffer: owned Buffer): Unit
 ```
 
-Здесь показаны контракты функций, без их реализации. `owned Buffer` означает, что значение владеет буфером: rentBuffer передаёт владение вызывающему коду, а release принимает владение и возвращает буфер в пул. С помощью `give` мы явно указываем, что передаём владение.
+`rentBuffer` отдаёт буфер вызывающему коду (`given Buffer`). Функция `release` принимает буфер во владение (`owned Buffer`) и возвращает его в пул.
 
 ```kotlin
 val buffer: owned Buffer = rentBuffer(1024)

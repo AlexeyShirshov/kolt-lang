@@ -10,7 +10,7 @@ A checksum function needs to read a buffer, not take responsibility for returnin
 
 **Ownership** determines who is responsible for a resource and who may transfer it or end its use.
 
-Read a call from the owner’s perspective. `give` transfers ownership and `lend` grants temporary access. The signature describes the recipient’s rights. `owned` means ownership and `borrowed` grants temporary read access.
+At the call site, `give` transfers ownership and `lend` grants temporary access. An `owned T` parameter receives ownership. A `given T` result transfers ownership to the caller.
 
 | Owner passes | Function parameter | What the function receives | What the owner can do |
 | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ Inside pass                   numbers ── give numbers ──┐
 After return                                            b
 ```
 
-There is one array. On input, `owned` describes the function’s right to the argument. On output, `owned` describes the caller’s right to the result.
+The same array passes from `a` to `numbers` and then from `numbers` to `b`.
 
 ### lend → borrowed
 
@@ -200,9 +200,7 @@ Both variables refer to the same array. An ordinary `return numbers` leaves `a` 
 ### Kolt with explicit ownership transfer
 
 ```kotlin
-fun pass(
-    numbers: owned IntArray  // On entry, pass takes ownership.
-): owned IntArray {          // On return, the caller takes ownership.
+fun pass(numbers: owned IntArray): given IntArray {
     give numbers
 }
 
@@ -215,11 +213,11 @@ fun example() {
 }
 ```
 
-**`owned` describes the rights of whoever receives the value.** Inside the parentheses, the recipient is `pass`. After the parentheses, the result type tells the caller what it receives. The statement `give numbers` exits the function, and `b` becomes the new owner in this example.
+`given IntArray` describes the result. The statement `give numbers` exits the function and transfers the array to the caller. Now `b` owns the array.
 
 **Why is there no `escape` here?** `escape` means losing the ability to prove when storage can be safely reclaimed. Returning to a known new owner preserves that guarantee. In general allocation analysis, *escape* can also refer to crossing a function boundary.
 
-Ordinary Kotlin has no implicit ownership transfer here. Once a parameter or result is declared `owned`, omitting a required `give` is an error. This prevents accidental loss of checking.
+For an `owned` parameter, the caller writes `pass(give a)`. For a `given` result, the function ends with `give numbers`.
 
 ## How it works in Kolt
 

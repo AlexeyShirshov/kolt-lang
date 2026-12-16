@@ -94,7 +94,7 @@ return f.Close()
 Функция `consume` принимает владеющее значение и завершает работу с ресурсом:
 
 ```kotlin
-fun acquire(): owned Resource
+fun acquire(): given Resource
 fun consume(resource: owned Resource): Unit
 
 val r: owned Resource = acquire()

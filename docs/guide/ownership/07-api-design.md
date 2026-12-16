@@ -67,7 +67,7 @@ The helper functions receive slices. The agreement is that they do not keep the 
 The function signatures use the types introduced in previous lessons:
 
 ```kotlin
-fun rent(size: Int): owned Buffer
+fun rent(size: Int): given Buffer
 fun fill(data: noescape borrowed mutable Buffer): Unit
 fun checksum(data: noescape borrowed Buffer): Int
 fun publish(data: owned Buffer): Unit

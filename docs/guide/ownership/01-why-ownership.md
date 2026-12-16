@@ -86,11 +86,11 @@ If the file was opened and closed successfully, Read returns an error. Go permit
 The buffer API signatures are:
 
 ```kotlin
-fun rentBuffer(size: Int): owned Buffer
+fun rentBuffer(size: Int): given Buffer
 fun release(buffer: owned Buffer): Unit
 ```
 
-These signatures show the contracts, not the implementations. `owned Buffer` denotes a value that owns the buffer: rentBuffer transfers ownership to the caller, and release accepts ownership and returns the buffer to the pool. The `give` operation explicitly transfers ownership.
+`rentBuffer` gives the caller ownership of the buffer (`given Buffer`). The `release` function takes ownership (`owned Buffer`) and returns the buffer to the pool.
 
 ```kotlin
 val buffer: owned Buffer = rentBuffer(1024)

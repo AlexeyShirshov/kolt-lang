@@ -24,7 +24,7 @@ Each lesson introduces the motivation and terms, explains the mechanism, compare
 
 ## Reading `give` and `lend`
 
-Read a call from the owner’s perspective. `give` transfers ownership and `lend` grants temporary access. The signature describes the recipient’s rights. `owned` means ownership and `borrowed` grants temporary read access.
+At the call site, `give` transfers ownership and `lend` grants temporary access. An `owned T` parameter receives ownership. A `given T` result transfers ownership to the caller.
 
 | Owner passes | Function parameter | What the function receives | What the owner can do |
 | --- | --- | --- | --- |

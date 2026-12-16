@@ -94,7 +94,7 @@ This fragment from a function returning error compiles. A defer after a successf
 The `consume` function takes an owning value and finishes using the resource:
 
 ```kotlin
-fun acquire(): owned Resource
+fun acquire(): given Resource
 fun consume(resource: owned Resource): Unit
 
 val r: owned Resource = acquire()
