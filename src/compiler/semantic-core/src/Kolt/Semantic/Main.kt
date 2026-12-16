@@ -5,15 +5,24 @@
  * source-located diagnostics and a refusal (exit 1). With the explicit `--emit-bir <path>`
  * (single file) or `--emit-bir-dir <dir>` (one BIR file per source) selection it also asks the
  * temporary bridge to write BIR from the completed bound model; nothing is written on refusal.
+ * With the explicit `--experimental-intake` selection it instead hands the same completed bound
+ * model to the in-process experimental intake consumer, without BIR/CIR construction, serialization,
+ * legacy tool invocation or fallback; with the explicit `--experimental-direct-pe <out.dll>`
+ * selection it lowers and emits a new CIL/PE assembly from the live bound model in the same
+ * process without BIR/CIR construction/serialization, legacy tool invocation or fallback. Without
+ * either selection the default behavior is unchanged.
  * No legacy frontend, Java, BIR semantic resolution or CIL path participates in this execution.
  */
 
 package Kolt.Semantic
 
 import Kolt.Bridge.emitBir
+import Kolt.Experimental.runExperimentalIntake
+import Kolt.Experimental.runExperimentalDirectPe
 import System.Environment
 import System.IO.Directory
 import System.IO.File
+import System.Runtime.CompilerServices.RuntimeHelpers
 
 fun formatSpan(span: SourceSpan): String {
     return span.start.toString() + ":" + span.length.toString()
@@ -821,12 +830,14 @@ fun main(args: Array<String>) {
     var compileReferencesArg: String? = null
     var birOutputPath: String? = null
     var birOutputDir: String? = null
+    var experimentalIntake = false
+    var directPeOutputPath: String? = null
     var argIndex = 0
     while (argIndex < args.size) {
         val arg = args[argIndex]
         if (arg == "--compile-refs") {
             if (argIndex + 1 >= args.size) {
-                println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>]")
+                println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>] [--experimental-intake] [--experimental-direct-pe <out.dll>]")
                 Environment.ExitCode = 2
                 return
             }
@@ -834,7 +845,7 @@ fun main(args: Array<String>) {
             argIndex = argIndex + 2
         } else if (arg == "--emit-bir") {
             if (argIndex + 1 >= args.size) {
-                println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>]")
+                println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>] [--experimental-intake] [--experimental-direct-pe <out.dll>]")
                 Environment.ExitCode = 2
                 return
             }
@@ -842,11 +853,22 @@ fun main(args: Array<String>) {
             argIndex = argIndex + 2
         } else if (arg == "--emit-bir-dir") {
             if (argIndex + 1 >= args.size) {
-                println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>]")
+                println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>] [--experimental-intake] [--experimental-direct-pe <out.dll>]")
                 Environment.ExitCode = 2
                 return
             }
             birOutputDir = args[argIndex + 1]
+            argIndex = argIndex + 2
+        } else if (arg == "--experimental-intake") {
+            experimentalIntake = true
+            argIndex = argIndex + 1
+        } else if (arg == "--experimental-direct-pe") {
+            if (argIndex + 1 >= args.size) {
+                println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>] [--experimental-intake] [--experimental-direct-pe <out.dll>]")
+                Environment.ExitCode = 2
+                return
+            }
+            directPeOutputPath = args[argIndex + 1]
             argIndex = argIndex + 2
         } else {
             inputPaths.add(arg)
@@ -854,12 +876,32 @@ fun main(args: Array<String>) {
         }
     }
     if (inputPaths.size == 0) {
-        println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>]")
+        println("usage: Kolt.Semantic <file.kolt>... [--compile-refs <path;path;...>] [--emit-bir <out.bir.json> | --emit-bir-dir <dir>] [--experimental-intake] [--experimental-direct-pe <out.dll>]")
         Environment.ExitCode = 2
         return
     }
     if (birOutputPath != null && birOutputDir != null) {
         println("usage: Kolt.Semantic: --emit-bir and --emit-bir-dir cannot be combined")
+        Environment.ExitCode = 2
+        return
+    }
+    if (experimentalIntake && (birOutputPath != null || birOutputDir != null)) {
+        println("usage: Kolt.Semantic: --experimental-intake cannot be combined with --emit-bir or --emit-bir-dir")
+        Environment.ExitCode = 2
+        return
+    }
+    if (experimentalIntake && directPeOutputPath != null) {
+        println("usage: Kolt.Semantic: --experimental-intake and --experimental-direct-pe cannot be combined")
+        Environment.ExitCode = 2
+        return
+    }
+    if (directPeOutputPath != null && (birOutputPath != null || birOutputDir != null)) {
+        println("usage: Kolt.Semantic: --experimental-direct-pe cannot be combined with --emit-bir or --emit-bir-dir")
+        Environment.ExitCode = 2
+        return
+    }
+    if (directPeOutputPath != null && directPeOutputPath.length == 0) {
+        println("usage: Kolt.Semantic: --experimental-direct-pe requires an output path")
         Environment.ExitCode = 2
         return
     }
@@ -902,12 +944,61 @@ fun main(args: Array<String>) {
         inputs.add(SourceInput(path, File.ReadAllText(path)))
         inputIndex = inputIndex + 1
     }
+    if (experimentalIntake) {
+        println("SELECTION route=experimental-intake explicit=true")
+    }
+    val directPePath = directPeOutputPath
+    if (directPePath != null) {
+        println("SELECTION route=experimental-direct-pe explicit=true output=" + directPePath)
+    }
     val result = analyzeSources(inputs, compileReferencePaths)
     val compilation = result.compilation
     if (compilation == null || result.diagnostics.size > 0) {
         printDiagnostics(inputs, result.diagnostics)
         println("RESULT bound=false diagnostics=" + result.diagnostics.size.toString())
         Environment.ExitCode = 1
+    } else if (experimentalIntake) {
+        val processId = Environment.ProcessId
+        val compilationIdentity = RuntimeHelpers.GetHashCode(compilation)
+        println(
+            "PROVENANCE producer=Kolt.Semantic.analyzeSources process=" + processId.toString() +
+                " compilationObject=" + compilationIdentity.toString() +
+                " files=" + compilation.files.size.toString()
+        )
+        val outcome = runExperimentalIntake(compilation, processId, compilationIdentity)
+        if (outcome.succeeded) {
+            println("OUTCOME route=experimental-intake outcome=consumed errors=0")
+            println("RESULT route=experimental-intake bound=true consumed=true diagnostics=0")
+            Environment.ExitCode = 0
+        } else {
+            println("OUTCOME route=experimental-intake outcome=explicit-failure errors=" + outcome.errorCount.toString())
+            println("RESULT route=experimental-intake bound=true consumed=false experimental_errors=" + outcome.errorCount.toString())
+            Environment.ExitCode = 1
+        }
+    } else if (directPePath != null) {
+        val processId = Environment.ProcessId
+        val compilationIdentity = RuntimeHelpers.GetHashCode(compilation)
+        println(
+            "PROVENANCE producer=Kolt.Semantic.analyzeSources process=" + processId.toString() +
+                " compilationObject=" + compilationIdentity.toString() +
+                " files=" + compilation.files.size.toString()
+        )
+        val outcome = runExperimentalDirectPe(
+            compilation,
+            processId,
+            compilationIdentity,
+            directPePath,
+            compileReferencePaths
+        )
+        if (outcome.succeeded) {
+            println("OUTCOME route=experimental-direct-pe outcome=emitted errors=0")
+            println("RESULT route=experimental-direct-pe bound=true consumed=true emitted=true diagnostics=0")
+            Environment.ExitCode = 0
+        } else {
+            println("OUTCOME route=experimental-direct-pe outcome=explicit-failure errors=" + outcome.errorCount.toString())
+            println("RESULT route=experimental-direct-pe bound=true consumed=false experimental_errors=" + outcome.errorCount.toString())
+            Environment.ExitCode = 1
+        }
     } else {
         printCompilation(compilation)
         val outputPath = birOutputPath
