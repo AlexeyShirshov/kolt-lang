@@ -10,14 +10,16 @@ A checksum function needs to read a buffer, not take responsibility for returnin
 
 | Term | Meaning |
 |---|---|
-| Borrow | Temporary permission to access a value without receiving ownership. |
-| Shared borrow | Read access, compatible with other readers of the same region. |
-| Exclusive mutable borrow | Permission to change a region without conflicting access to that region. |
+| Borrowing | The general term for temporary access without transferring ownership. |
+| `borrow` — shared borrow | Multiple borrowers may read the same region at once. No one may write to it while shared borrows are active. |
+| `borrowMut` — mutable borrow (also called an exclusive mutable borrow) | The borrower may read and write. While `borrowMut` is active, no one else, including the owner, may read or write the same region. |
 | Lifetime | The interval or region in which a reference may validly be used. |
 | Managed | The call requires a CLR object of the specified type. |
 | NoEscape | No reference obtained through the call remains available through it after return. |
 | Escape | A reference crosses the call boundary, for example through a static field. This is valid if the object lives long enough. |
 | Borrow checker | Compiler analysis enforcing borrowing, aliasing and lifetime rules. |
+
+In this model, a mutable borrow is always exclusive. The word `exclusive` makes that guarantee explicit. There is no separate `shared mutable borrow` mode. Even if the holder of `borrowMut` only reads the array, another reader of the same region must wait until the borrow ends.
 
 ## How it works
 
