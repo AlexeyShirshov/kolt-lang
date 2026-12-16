@@ -16,12 +16,14 @@ A checksum function needs to read a buffer, not take responsibility for returnin
 
 **What representation does the method require?** In the notation below, the `managed` prefix requires a CLR object such as an `int[]`. It can qualify either mode. These are proposed contract descriptions, not syntax implemented in 0.2.0.
 
+**May the method retain a reference?** The table shows call-scoped borrows. `noescape` applies to both `borrow` and `borrowMut`, with or without `managed`. It prevents access through the call from surviving its return. Write permission is a separate question.
+
 | Contract | Borrower access | Everyone else, including the owner | CLR object required |
 | --- | --- | --- | --- |
-| `borrow` (shared) | Read | Read | No such requirement |
-| `borrowMut` (exclusive, mutable) | Read and write | No access to the same region | No such requirement |
-| `managed borrow` | Read | Read | Yes |
-| `managed borrowMut` | Read and write | No access to the same region | Yes |
+| `noescape borrow` (shared) | Read | Read | No such requirement |
+| `noescape borrowMut` (exclusive, mutable) | Read and write | No access to the same region | No such requirement |
+| `managed noescape borrow` | Read | Read | Yes |
+| `managed noescape borrowMut` | Read and write | No access to the same region | Yes |
 
 In all four cases the owner retains ownership and cannot release the data while the borrow is active.
 
@@ -167,7 +169,7 @@ System.Array.Sort(numbers)
 val first = numbers[0]  // 1. The owner can read the array again.
 ```
 
-[Experiment #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) models the `Array.Sort<int>(int[])` overload as **`managed borrowMut`**. Three questions explain the contract.
+[Experiment #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) models the `Array.Sort<int>(int[])` overload as **`managed noescape borrowMut`**. Three questions explain the contract.
 
 | Question | Answer for sorting |
 | --- | --- |
