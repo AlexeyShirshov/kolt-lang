@@ -84,6 +84,8 @@ In [lesson 4](04-borrowing.md) the owner reads the array after `Array.Sort` retu
 
 If the same array later goes to `External.Save`, the sort still satisfies its `noescape` contract. We choose Managed Escape for the array as a whole. This preserves its identity without copying between calls.
 
+[Compare the Managed NoEscape and Managed Escape timelines](02-move-and-copy.md)
+
 **What [experiment #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) tests.** In 0.2.0 this is a research question. The plan is to load a standalone build of Microsoft's GC modified for Managed NoEscape into stock CoreCLR. The JIT and standard library stay unchanged. Other managed objects continue to use the ordinary collection algorithm.
 
 After the owner's last use, we must establish that no live references to the array or its elements remain, including those tracked by the runtime. Only then can the allocator reclaim the storage. The experiment checks whether that storage is available for a new allocation before the next collection. Returning a live array to a pool and returning pages to the operating system are separate measurements.

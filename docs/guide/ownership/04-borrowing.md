@@ -14,7 +14,9 @@ A checksum function needs to read a buffer, not take responsibility for returnin
 | Shared borrow | Read access, compatible with other readers of the same region. |
 | Exclusive mutable borrow | Permission to change a region without conflicting access to that region. |
 | Lifetime | The interval or region in which a reference may validly be used. |
-| Escape | A reference reaches a place where it can be used beyond its permitted lifetime. |
+| Managed | The call requires a CLR object of the specified type. |
+| NoEscape | No reference obtained through the call remains available through it after return. |
+| Escape | A reference crosses the call boundary, for example through a static field. This is valid if the object lives long enough. |
 | Borrow checker | Compiler analysis enforcing borrowing, aliasing and lifetime rules. |
 
 ## How it works
@@ -23,12 +25,25 @@ A simple borrowing discipline allows several readers or one exclusive writer of 
 
 Consider a view into a growable buffer. If the buffer reallocates, the view may point to old storage. If the owner is released while the view is still needed, the view becomes invalid.
 
+Time runs from left to right. The top row shows the owner’s access to the data.
+
+### borrow
+
 ```text
-Owner:  ├───────────────────────────────┤ release
-Borrow:        ├────────────┤
-               valid access
-                            owner can resume exclusive access
+Owner        ├── read ────────────────┬── write ───┤
+Reader               ├── read ────────┤
 ```
+
+Both can read the same data. The owner can modify it after the last borrowed read.
+
+### borrowMut
+
+```text
+Owner        ├───────┤ access suspended     ├──────┤
+Writer               ├── read and write ────┤
+```
+
+The owner remains responsible for the buffer. During the exclusive borrow, all access to this region goes through that borrow.
 
 A compiler can determine when a borrow is no longer needed, possibly before the lexical block ends. Returning a view of a caller-owned input may be valid under a lifetime contract; returning a view of memory released on return is not. Lifetime constraints do not themselves extend the life of storage.
 
@@ -142,6 +157,27 @@ The borrow ends when `Sort` returns. The owner reads the first element of the sa
 Now replace the sort with `External.Save(numbers)`. Suppose the method stores the reference in a static field. Even if it only reads elements, external code can still reach the array after the call. This is an **escape**. The owner can no longer assume exclusive access or safely release storage immediately after its own last use.
 
 The `int[]` signature alone says nothing about retention. Without a verified or explicitly trusted contract, assume a possible escape. That assumption does not transfer ownership to the method. If the caller requires a scoped borrow, reject the call or pass an independent copy when the operation permits it.
+
+### Managed NoEscape
+
+```text
+Owner        ├────┤ pause ├── reads 1 ───┤
+Array.Sort        ├───────┤
+int[]        ├── 3, 1, 2 ─┴── 1, 2, 3 ───┤
+```
+
+The owner still uses the array after `Sort` returns. The right edge marks the last use in this example. [#34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) tests whether storage can be reclaimed at that point.
+
+### Managed Escape
+
+```text
+Local use    ├───────────────┤
+External.Save     ├───────┤
+.NET field            ├── retains reference ─────→
+int[]        ├─────────── reachable ─────────────→
+```
+
+A static field keeps the array alive after `Save` returns and local use ends. The array becomes eligible for collection once no strong path from a GC root remains. Collection time is unspecified.
 
 [How these contracts affect array storage](06-performance.md)
 
