@@ -119,7 +119,31 @@ release(move(buffer)) // Compile-time error: the borrow is still in use.
 print(view[0])
 ```
 
-For calls to .NET code, the checker needs a verified or explicitly trusted contract about whether the called code may retain a reference. Read-only is not the same as nonescaping. The exact interoperability boundary is future design work.
+## What happens when we call System.Array.Sort?
+
+Consider two calls with the same array. This pseudocode illustrates a proposed .NET interop contract. The terms below describe the design under study in 0.2.0.
+
+```kotlin
+val numbers = intArrayOf(3, 1, 2)
+System.Array.Sort(numbers)
+val first = numbers[0]  // 1. The owner can read the array again.
+```
+
+[Experiment #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) models the `Array.Sort<int>(int[])` overload as **managed borrow mut**. Three questions explain the contract.
+
+| Question | Answer for sorting |
+| --- | --- |
+| What does the method accept? | `managed` requires a real CLR array of type `int[]`. An `IntPtr` to the elements alone is insufficient. |
+| Who owns the array? | With `borrowMut`, the owner grants exclusive access to modify elements for the duration of the call. |
+| May the method retain a reference? | `noescape` guarantees that no reference obtained through this call remains accessible through the callee or its outputs after the call ends. |
+
+The borrow ends when `Sort` returns. The owner reads the first element of the same array. Transferring ownership with `move` would have made the original binding unavailable.
+
+Now replace the sort with `External.Save(numbers)`. Suppose the method stores the reference in a static field. Even if it only reads elements, external code can still reach the array after the call. This is an **escape**. The owner can no longer assume exclusive access or safely release storage immediately after its own last use.
+
+The `int[]` signature alone says nothing about retention. Without a verified or explicitly trusted contract, assume a possible escape. That assumption does not transfer ownership to the method. If the caller requires a scoped borrow, reject the call or pass an independent copy when the operation permits it.
+
+[How these contracts affect array storage](06-performance.md)
 
 ## Check your understanding
 

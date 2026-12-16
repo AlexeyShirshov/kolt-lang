@@ -72,6 +72,22 @@ Ownership does not imply stack placement, free moves, zero allocations or a GC-f
 
 Compare equivalent work with controlled execution time, managed/native allocation counts and bytes, GC measurements and memory footprint. Kolt's [baseline](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/benchmarks-baseline.md) measures the inherited compiler, not benefits of future ownership. [#46](https://github.com/AlexeyShirshov/kolt-lang/issues/46) requires C# parity before production ownership work.
 
+## Where should the array live?
+
+In [lesson 4](04-borrowing.md) the owner reads the array after `Array.Sort` returns. To choose storage, first ask whether the method requires a CLR object. Then check whether a reference can outlive the call. Consider every use over the array's lifetime.
+
+| Experimental policy | Example | Who reclaims storage? |
+| --- | --- | --- |
+| Unmanaged | Sorting can use a `Span<int>` over a native buffer. | Kolt releases the buffer when ownership ends. |
+| Managed NoEscape | `Array.Sort` requires an `int[]`. Every call has a verified or explicitly trusted contract that prevents retention. | The experiment tests whether a modified GC can return storage to the allocator on a signal from Kolt. |
+| Managed Escape | An external method retains the `int[]` or its contract is unknown. | The array starts on the ordinary managed heap. The GC tracks reachability, including through the retained reference. |
+
+If the same array later goes to `External.Save`, the sort still satisfies its `noescape` contract. We choose Managed Escape for the array as a whole. This preserves its identity without copying between calls.
+
+**What [experiment #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) tests.** In 0.2.0 this is a research question. The plan is to load a standalone build of Microsoft's GC modified for Managed NoEscape into stock CoreCLR. The JIT and standard library stay unchanged. Other managed objects continue to use the ordinary collection algorithm.
+
+After the owner's last use, we must establish that no live references to the array or its elements remain, including those tracked by the runtime. Only then can the allocator reclaim the storage. The experiment checks whether that storage is available for a new allocation before the next collection. Returning a live array to a pool and returning pages to the operating system are separate measurements.
+
 ## Check your understanding
 
 A function performs no managed allocations but calls a native allocator ten times. Is it allocation-free? Does it guarantee no GC pause?
