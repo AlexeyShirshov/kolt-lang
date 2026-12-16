@@ -68,8 +68,8 @@ Helper-функции получают срезы. Договорённость:
 
 ```kotlin
 fun rent(size: Int): given Buffer
-fun fill(data: noescape borrowed mutable Buffer): Unit
-fun checksum(data: noescape borrowed Buffer): Int
+fun fill(data: borrowed mutable Buffer): Unit
+fun checksum(data: borrowed Buffer): Int
 fun publish(data: owned Buffer): Unit
 ```
 

@@ -55,7 +55,7 @@ In `pass(give x)`, the caller transfers `x` to `pass` and continues after the ca
 | Borrow | Temporarily permitted access without taking ownership. |
 | Lifetime | Period/region for which access is valid, as constrained by the language. |
 | Ownership | The contract identifying who is responsible for a resource and can transfer or end ownership. |
-| Escape | Loss of the guarantee of deterministic reclamation. With `give x` the owner changes and control is preserved. See [lesson 4](04-borrowing.md). |
+| [Escape](04-borrowing.md#escape) | Loss of the guarantee of deterministic reclamation. With `give x` the owner changes and control is preserved. See [lesson 4](04-borrowing.md). |
 | CFG | Graph of possible control-flow edges used for static analysis. |
 | Typestate | Type-level description of the valid states and transitions of a resource. |
 | RAII / Drop | Resource cleanup tied to a value's destruction under defined execution rules. |

@@ -38,7 +38,7 @@ In [lesson 4](04-borrowing.md) the owner reads the array after `Array.Sort` retu
 | Managed NoEscape | `Array.Sort` requires an `int[]`. Every call has a verified or explicitly trusted contract that prevents retention. | The experiment tests whether a modified GC can return storage to the allocator on a signal from Kolt. |
 | Managed Escape | An external method retains the `int[]` after an explicit `escape`. | The array starts on the ordinary managed heap. The GC tracks reachability, including through the retained reference. |
 
-If the same array later goes to `External.Save(escape(numbers))`, the sort still satisfies its `noescape` contract. We choose Managed Escape for the array as a whole. This preserves its identity without copying between calls.
+If the same array later goes to `External.Save(escape(numbers))`, the sort itself still retains no reference. We choose Managed Escape for the array as a whole. This preserves its identity without copying between calls.
 
 [Compare the Managed NoEscape and Managed Escape timelines](02-move-and-copy.md)
 

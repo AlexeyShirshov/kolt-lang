@@ -39,33 +39,43 @@ In `pass(give x)`, the caller transfers `x` to `pass` and continues after the ca
 
 **What representation does the method require?** In the notation below, the `managed` prefix requires a CLR object such as an `int[]`. It can qualify either mode.
 
-**May the method retain a reference?** The table shows call-scoped borrows. `noescape` applies to both `borrowed` and `borrowed mutable`, with or without `managed`. It prevents access through the call from surviving its return. Write permission is a separate question.
+The table describes **function input parameters**. Both borrowing modes preserve lifetime control. If external code may retain a reference indefinitely, see [Escape](#escape).
 
-| Contract | Borrower access | Everyone else, including the owner | CLR object required |
+| Input parameter | Borrower access | Everyone else, including the owner | CLR object required |
 | --- | --- | --- | --- |
-| `noescape borrowed` (shared) | Read | Read | No such requirement |
-| `noescape borrowed mutable` (exclusive, mutable) | Read and write | No access to the same region | No such requirement |
-| `managed noescape borrowed` | Read | Read | Yes |
-| `managed noescape borrowed mutable` | Read and write | No access to the same region | Yes |
+| `borrowed` (shared) | Read | Read | No such requirement |
+| `borrowed mutable` (exclusive, mutable) | Read and write | No access to the same region | No such requirement |
+| `managed borrowed` | Read | Read | Yes |
+| `managed borrowed mutable` | Read and write | No access to the same region | Yes |
 
 In all four cases the owner retains ownership and cannot transfer ownership or release the data while the borrow is active.
 
 ### Can a mutable array be shared?
 
-Yes. Two functions read the same CLR array `[3, 1, 2]` at the same time. One computes the sum and the other finds the minimum. Each has a `managed noescape borrowed` contract. Sorting must wait until both borrows end. The owner can then pass the same array to `Array.Sort` under a `managed noescape borrowed mutable` contract. On return, the owner sees `[1, 2, 3]`.
+Yes. Two functions read the same CLR array `[3, 1, 2]` at the same time. One computes the sum and the other finds the minimum. Each has a `managed borrowed` contract. Sorting must wait until both borrows end. The owner can then pass the same array to `Array.Sort` under a `managed borrowed mutable` contract. On return, the owner sees `[1, 2, 3]`.
 
 The array was mutable throughout. Access permissions changed. This model has no separate `shared mutable borrow` mode. Shared mutation through locks or atomic operations would require its own contract.
 
-### Can a reference outlive the call?
+### Escape
+
+**`escape` means Kolt loses the ability to prove when it is safe to reclaim storage.** For example, an external method may keep an array reference in a static field indefinitely. After that call the owner cannot release the array at will.
+
+| Operation | Who tracks the lifetime? |
+| --- | --- |
+| `give` transfers ownership | Kolt tracks the new owner. |
+| A function returns `lent` or `lent mutable` | Kolt ties the result to its source and limits access accordingly. |
+| `escape(numbers)` hands the array to external code | Kolt loses control of the array’s lifetime. The GC tracks reachability. |
+
+This is why the borrowing table has no `escape borrowed` row. Borrowing preserves lifetime control. The .NET boundary uses the separate `managed escape IntArray` contract to relinquish that control. See the [External.Save example](#externalsave).
+
+**Why does the compiler use `noescape`?** This internal analysis result means no access to the argument survives through a particular call. It is omitted from signatures. A `lent` result can outlive the call while Kolt still tracks the borrow. External calls require verified or explicitly trusted retention information. The `int[]` type alone cannot supply it.
+
+### Lifetimes and access checks
 
 | Term | Meaning |
 | --- | --- |
 | Lifetime | The interval during which a reference is valid. |
-| `noescape` | No reference to the argument remains accessible through the call after return. |
-| `escape` | Kolt loses the ability to prove when memory can safely be reclaimed, for example when external code retains a reference indefinitely. |
 | Borrow checker | Compiler analysis that checks lifetimes and conflicting access. |
-
-Even a method that only reads an array could retain a reference. Both scoped borrow modes at the .NET boundary therefore require a verified or explicitly trusted `noescape` contract. The word `managed` alone gives no such guarantee.
 
 ## How it works
 
@@ -247,8 +257,8 @@ For an `owned` parameter, the caller writes `pass(give a)`. For a `given` result
 Declarations specify what each function receives. The calls show which permission the owner grants.
 
 ```kotlin
-fun fill(data: noescape borrowed mutable Buffer): Unit { ... }
-fun checksum(data: noescape borrowed Buffer): Int { ... }
+fun fill(data: borrowed mutable Buffer): Unit { ... }
+fun checksum(data: borrowed Buffer): Int { ... }
 fun release(data: owned Buffer): Unit { ... }
 
 val buffer: owned Buffer = rentBuffer(1024)
@@ -257,7 +267,7 @@ val total: Int = checksum(lend buffer)
 release(give buffer)
 ```
 
-Here `noescape` limits access to the call. The ordinary integer returned by `checksum` retains no buffer reference. Releasing the buffer while a borrow is still needed is invalid.
+Neither `fill` nor `checksum` retains access to the buffer after returning. The ordinary integer returned by `checksum` retains no buffer reference. Releasing the buffer while a borrow is still needed is invalid.
 
 ```kotlin
 val buffer: owned Buffer = rentBuffer(1024)
@@ -285,13 +295,13 @@ writer[0] = 9
 release(give numbers)
 ```
 
-After the last read through `reader`, the owner can grant exclusive access to `writer`. After the last write, the owner releases the array. Both functions tie the result to `data`. The parameter cannot be `noescape` because access survives the call. This borrow remains tracked. Returning a view of a local array destroyed on exit would be invalid.
+After the last read through `reader`, the owner can grant exclusive access to `writer`. After the last write, the owner releases the array. Both functions tie the result to `data`. The `lent` result preserves access after return, and Kolt tracks it until its last use. Returning a view of a local array destroyed on exit would be invalid.
 
 ### One array, two .NET contracts
 
 ```kotlin
-external fun Stats.Sum(data: managed noescape borrowed IntArray): Int
-external fun System.Array.Sort(data: managed noescape borrowed mutable IntArray): Unit
+external fun Stats.Sum(data: managed borrowed IntArray): Int
+external fun System.Array.Sort(data: managed borrowed mutable IntArray): Unit
 
 val numbers: managed owned IntArray = intArrayOf(3, 1, 2)
 val sum: Int = Stats.Sum(lend numbers)        // 6
@@ -300,11 +310,11 @@ val first: Int = numbers[0]                  // 1
 release(give numbers)
 ```
 
-In the signature, `managed` requires a CLR array and `noescape` limits access to the call. The owner uses `lend` for reading and `lend mutable` for sorting. Both calls preserve ownership. Only `release(give numbers)` transfers it.
+Both methods require a CLR array and use it only during the call. The owner uses `lend` for reading and `lend mutable` for sorting. Both calls preserve ownership. Only `release(give numbers)` transfers it.
 
 [Issue #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) uses a trusted contract for `Array.Sort<int>(int[])`. The .NET signature alone carries no ownership information.
 
-## When Kolt loses control of the lifetime
+## External.Save
 
 Now an external method stores the array in a static field. This example marks the exit from deterministic ownership explicitly.
 
