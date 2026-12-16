@@ -34,6 +34,16 @@ For an operation requiring a valid owner, the checker needs availability on ever
 
 At the join, neither the ability to consume nor the absence of an obligation is guaranteed. Loops may require repeated analysis until the facts stabilize. Reference provenance matters too: changing a variable's value cannot revive aliases to its previous resource. If a view can refer to either A or B, the checker must account for both origins or reject the unsupported construct.
 
+The same kind of analysis checks transaction states:
+
+```text
+Open ──commit succeeds──> Committed ──finish──> Done
+  ├────rollback─────────> RolledBack ──finish──> Done
+  └────commit fails─────> Explicit error state
+```
+
+A real API must define the remaining obligation on failure, whether cleanup is automatic, and which exceptional paths are checked. Checking legal transitions is not proof of database success.
+
 ## How familiar languages handle it
 
 ### C#: definite assignment
@@ -81,8 +91,6 @@ This fragment from a function returning error compiles. A defer after a successf
 
 ## How it works in Kolt
 
-*Kolt design model.*
-
 The `consume` function takes an owning value and finishes using the resource:
 
 ```kotlin
@@ -97,16 +105,6 @@ consume(give r) // Compile-time error: r may already be moved.
 ```
 
 The compiler rejects the second `consume` call: on one path, `r` is already moved. To fix the code, remove the first call and consume the resource once after the conditional.
-
-The same kind of analysis checks transaction states:
-
-```text
-Open ──commit succeeds──> Committed ──finish──> Done
-  ├────rollback─────────> RolledBack ──finish──> Done
-  └────commit fails─────> Explicit error state
-```
-
-A real API must define the remaining obligation on failure, whether cleanup is automatic, and which exceptional paths are checked. Checking legal transitions is not proof of database success.
 
 ## Check your understanding
 

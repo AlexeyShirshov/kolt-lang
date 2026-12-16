@@ -83,8 +83,6 @@ If the file was opened and closed successfully, Read returns an error. Go permit
 
 ## How it works in Kolt
 
-*Kolt design model.*
-
 The buffer API signatures are:
 
 ```kotlin

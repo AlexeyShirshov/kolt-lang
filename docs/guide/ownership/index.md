@@ -20,11 +20,7 @@ You will learn to distinguish memory reachability from resource authority, read 
 
 ## How to use the examples
 
-**Implementation status.** This course describes the Kolt ownership design model. The examples explain the syntax and rules of that model; the current compiler does not yet implement them in full. Kolt examples are not runnable programs.
-
 Each lesson introduces the motivation and terms, explains the mechanism, compares C# and Go and their limitations, and then explains Kolt's rules. C# and Go fragments use ordinary language semantics; place Go statements inside a function with the appropriate imports. Intentional errors are labeled.
-
-A successful compilation in an example proves only the relevant supported rule, not arbitrary program correctness. The current Kolt release does not provide the full ownership/linear/lifetime system described here.
 
 ## Reading `give` and `lend`
 
@@ -58,6 +54,6 @@ In `pass(give x)`, the caller transfers `x` to `pass` and continues after the ca
 
 ## Primary sources and next steps
 
-The lessons link to official Go and .NET material near the relevant concepts. Continue with the [.NET buffer ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), or the [Kolt design principles](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/design-principles.md) for planned features.
+The lessons link to official Go and .NET material near the relevant concepts. Continue with the [.NET buffer ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), or the [Kolt design principles](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/design-principles.md).
 
 [Start lesson 1 →](01-why-ownership.md)
