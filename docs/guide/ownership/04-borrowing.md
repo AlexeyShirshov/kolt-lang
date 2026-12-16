@@ -20,6 +20,17 @@ At the call site, `give` transfers ownership and `lend` grants temporary access.
 
 In `pass(give x)`, the caller transfers `x` to `pass` and continues after the call. As a standalone statement, `give x` exits the current function and transfers ownership of the result to its caller. Ordinary `return x` retains Kotlin behavior for a result without an ownership contract.
 
+### What does the caller receive?
+
+| Result type | Caller’s rights |
+| --- | --- |
+| `given T` | Takes ownership and responsibility for the resource. |
+| `lent T` | May read temporarily. The source retains ownership. |
+| `lent mutable T` | May read and write temporarily with exclusive access. The source retains ownership. |
+| `T` | Ordinary Kotlin result without an explicit ownership contract. |
+
+`borrowed` describes temporary access received through a parameter. `lent` describes temporary access returned to the caller. The result cannot outlive its source.
+
 ### What `mutable` changes
 
 **Who can access the same region at the same time?** *Shared* allows multiple readers. *Exclusive* gives a single borrower sole access. These conditions exclude each other for the same region at the same time.
@@ -93,6 +104,16 @@ Writer               ├── read and write ────┤
 The owner remains responsible for the buffer. During the exclusive borrow, all access to this region goes through that borrow.
 
 A compiler can determine when a borrow is no longer needed, possibly before the lexical block ends. Returning a view of a caller-owned input may be valid under a lifetime contract; returning a view of memory released on return is not. Lifetime constraints do not themselves extend the life of storage.
+
+### Lifetime of a `lent` result
+
+```text
+Owner        ├─────────────────────────────────────┤
+Call to view     ├──────────┤
+Lent result                 ├──── read ──────┤
+```
+
+The call ends before the last use of the borrowed result. The owner remains known throughout.
 
 ### Managed NoEscape
 
@@ -244,6 +265,27 @@ val view: borrowed Buffer = lend buffer
 release(give buffer) // Invalid. The next line uses view.
 print(view[0])
 ```
+
+### Returning temporary access
+
+```kotlin
+fun view(data: borrowed IntArray): lent IntArray {
+    return lend data
+}
+
+fun edit(data: borrowed mutable IntArray): lent mutable IntArray {
+    return lend mutable data
+}
+
+val numbers: owned IntArray = intArrayOf(3, 1, 2)
+val reader: borrowed IntArray = view(lend numbers)
+val first = reader[0]
+val writer: borrowed mutable IntArray = edit(lend mutable numbers)
+writer[0] = 9
+release(give numbers)
+```
+
+After the last read through `reader`, the owner can grant exclusive access to `writer`. After the last write, the owner releases the array. Both functions tie the result to `data`. The parameter cannot be `noescape` because access survives the call. This borrow remains tracked. Returning a view of a local array destroyed on exit would be invalid.
 
 ### One array, two .NET contracts
 

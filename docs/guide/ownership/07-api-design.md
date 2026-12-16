@@ -86,6 +86,10 @@ print(digest)
 
 The compiler rejects references retained beyond their lifetime, mutations of the buffer during a conflicting borrow, and uses of moved values. Passing a native borrow to arbitrary .NET code must not silently extend its lifetime. Options include a checked/trusted synchronous contract, verified retention until I/O completes, valid transfer, or independent copied data.
 
+### Which result type fits?
+
+Use `given Buffer` when the caller must return the buffer to the pool. If the original owner keeps the buffer, use `lent Buffer` for reading or `lent mutable Buffer` for editing. Identify the parameter or receiver that bounds the result lifetime. See [lesson 4](04-borrowing.md).
+
 ## Check your understanding
 
 Choose a role for each operation:

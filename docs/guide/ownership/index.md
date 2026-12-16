@@ -34,6 +34,15 @@ At the call site, `give` transfers ownership and `lend` grants temporary access.
 
 In `pass(give x)`, the caller transfers `x` to `pass` and continues after the call. As a standalone statement, `give x` exits the current function and transfers ownership of the result to its caller. Ordinary `return x` retains Kotlin behavior for a result without an ownership contract.
 
+### What does the caller receive?
+
+| Result type | Caller’s rights |
+| --- | --- |
+| `given T` | Takes ownership and responsibility for the resource. |
+| `lent T` | May read temporarily. The source retains ownership. |
+| `lent mutable T` | May read and write temporarily with exclusive access. The source retains ownership. |
+| `T` | Ordinary Kotlin result without an explicit ownership contract. |
+
 ## Glossary
 
 | Term | Meaning in this course |
