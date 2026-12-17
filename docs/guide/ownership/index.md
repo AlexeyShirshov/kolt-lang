@@ -10,6 +10,8 @@
 
 When ownership of a buffer changes, the compiler continues tracking the same buffer. Once the buffer is returned to its pool, the former owner loses access even if the array still exists. [Lesson 1 walks through this example](01-why-ownership.md#tracked).
 
+**Composite types.** A struct or union is automatically `tracked` if any field in the struct or in any union variant has a `tracked` type, including through nested types.
+
 You will learn to distinguish memory reachability from resource authority, read moves and borrows, recognize affine versus linear use, understand why the compiler analyzes control flow, and evaluate performance claims.
 
 ## Lessons
