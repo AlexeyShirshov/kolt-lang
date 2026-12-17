@@ -47,3 +47,5 @@ If the handler recovers, execution continues after the block. A function that ha
 - Returning `Ok` runs only `defer`. Entering a handler alone does not trigger rollback in the enclosing scope.
 
 This example assumes rollback and disposal cannot fail and that a failed commit leaves the transaction available for rollback.
+
+See also [how to distinguish `Ok(null)` from `Err` in a user lookup](nullability.md).

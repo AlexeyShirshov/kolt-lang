@@ -4,3 +4,5 @@
   href: ownership/
 - name: "Ошибки и Result"
   href: errors.md
+- name: "Nullable-типы и владение"
+  href: nullability.md
