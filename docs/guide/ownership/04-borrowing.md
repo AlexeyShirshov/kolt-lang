@@ -314,6 +314,25 @@ Both methods require a CLR array and use it only during the call. The owner uses
 
 [Issue #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) uses a trusted contract for `Array.Sort<int>(int[])`. The .NET signature alone carries no ownership information.
 
+### Sorting native memory with Span
+
+The selected overload determines whether Kolt needs a CLR array. `Array.Sort<int>(int[])` requires one. [`MemoryExtensions.Sort<int>(Span<int>)`](https://learn.microsoft.com/dotnet/api/system.memoryextensions.sort) can sort a contiguous region of native memory in place.
+
+```kotlin
+fun process(numbers: borrowed mutable IntArray) {
+    System.MemoryExtensions.Sort<Int>(lend mutable numbers)
+}
+
+val numbers: owned IntArray = intArrayOf(3, 1, 2)
+process(lend mutable numbers)
+println(numbers[0]) // 1
+release(give numbers)
+```
+
+For a verified or trusted synchronous call that retains no access, Kolt maps `Span<int>` to `borrowed mutable IntArray` and `ReadOnlySpan<int>` to `borrowed IntArray`. Neither requires `managed`. The owner keeps the storage alive throughout the call. The span type alone cannot establish a retention contract for arbitrary external code.
+
+The IL path can construct the span directly. In the proposed native path, `process` calls a managed adapter via reverse P/Invoke with a pointer and an element count. The adapter constructs the span and calls .NET on the same thread. GC pauses can apply during managed execution. Native storage needs no pinning or element copy. If the pointer came from a movable CLR array, keep the array pinned throughout native use, including the callback.
+
 ## External.Save
 
 Now an external method stores the array in a static field. This example marks the exit from deterministic ownership explicitly.
@@ -344,7 +363,7 @@ Does ReadOnlySpan ensure the underlying array never changes? Can an arbitrary ex
 
 <details><summary>Answer</summary>
 
-No. The span restricts mutation through that view, not all aliases. A retained reference needs a sufficient lifetime contract, a valid ownership transfer, or independent storage. The compiler cannot assume that unknown external code respects the contract.
+No. ReadOnlySpan restricts mutation through that view, not all aliases. A retained reference needs a sufficient lifetime contract, a valid ownership transfer, or independent storage. The compiler cannot assume that unknown external code respects the contract.
 
 </details>
 
