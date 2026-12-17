@@ -6,3 +6,5 @@
   href: errors.md
 - name: "Nullable-типы и владение"
   href: nullability.md
+- name: "Асинхронные вызовы и задачи .NET"
+  href: async.md

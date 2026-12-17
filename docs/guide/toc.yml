@@ -8,3 +8,5 @@
   href: errors.md
 - name: "Nullable types and ownership"
   href: nullability.md
+- name: "Async calls and .NET tasks"
+  href: async.md
