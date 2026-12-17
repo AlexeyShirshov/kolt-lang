@@ -6,6 +6,8 @@
 
 [Nullable types and ownership](nullability.md) explains how to distinguish absence from failure and safely transfer a resource.
 
+[Async calls and .NET tasks](async.md) explains the proposed suspension rules and when to call `await()`.
+
 ## Use the current compiler
 
 [Calling .NET libraries](dotnet-interop.md) — the inherited frontend's interop model. The [language and SDK reference](../reference/index.md) describes current limitations.
