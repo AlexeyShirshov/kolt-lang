@@ -14,7 +14,7 @@ Many managed programs allocate temporary objects or defensively copy data becaus
 | Native allocation | Storage acquired outside the ordinary managed heap. |
 | Deterministic release | Releasing a resource at a defined program event, under specified execution rules. |
 | Arena | Storage allocated in larger blocks and reclaimed together when its lifetime ends. |
-| Allocation effect | A proposed contract describing which allocation operations a function may perform, including through calls. |
+| Allocation effect | A contract describing which allocation operations a function may perform, including through calls. |
 
 ## How it works
 
@@ -27,6 +27,24 @@ Acquire arena → parse → bind → analyze → emit → release arena
 ```
 
 All references into the arena must end before release. The arena itself does not enforce that.
+
+## Where should the array live?
+
+In [lesson 4](04-borrowing.md) the owner reads the array after `Array.Sort` returns. To choose storage, first ask whether the method requires a CLR object. Then check whether Kolt retains lifetime control. Consider every use over the array's lifetime.
+
+| Experimental policy | Example | Who reclaims storage? |
+| --- | --- | --- |
+| Unmanaged | Sorting can use a `Span<int>` over a native buffer. | Kolt releases the buffer when ownership ends. |
+| Managed NoEscape | `Array.Sort` requires an `int[]`. Every call has a verified or explicitly trusted contract that prevents retention. | The experiment tests whether a modified GC can return storage to the allocator on a signal from Kolt. |
+| Managed Escape | An external method retains the `int[]` after an explicit `escape`. | The array starts on the ordinary managed heap. The GC tracks reachability, including through the retained reference. |
+
+If the same array later goes to `External.Save(escape(numbers))`, the sort itself still retains no reference. We choose Managed Escape for the array as a whole. This preserves its identity without copying between calls.
+
+[Compare the Managed NoEscape and Managed Escape timelines](02-move-and-copy.md)
+
+**Testing reclamation.** [Issue #34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) tests whether a standalone build of Microsoft’s GC can reclaim array storage without changes to CoreCLR, the JIT or the standard library.
+
+After the owner's last use, we must establish that no live references to the array or its elements remain, including those tracked by the runtime. Only then can the allocator reclaim the storage. The experiment checks whether that storage is available for a new allocation before the next collection. Returning a live array to a pool and returning pages to the operating system are separate measurements.
 
 ## How familiar languages handle it
 
@@ -54,23 +72,21 @@ Both languages can already implement efficient designs. The additional benefit s
 
 ## How it works in Kolt
 
-*Kolt design model.*
-
 An example of using an arena with a checked lifetime in a compiler pipeline:
 
 ```kotlin
 withArena { arena ->
     val ast = parse(source, arena)
-    val bound = bind(borrow(ast), arena)
-    emit(borrow(bound))
+    val bound = bind(lend ast, arena)
+    emit(lend bound)
 } // Arena storage can be reclaimed here.
 ```
 
-In this example, `parse` and `bind` allocate temporary data in the arena. The compiler checks that references to these data do not survive the arena's release. The output from `emit` does not depend on released storage: it resides separately or is transferred under a valid ownership contract. Allocation-effect contracts are intended to cover managed and native allocations; their precise rules remain under development.
+In this example, `parse` and `bind` allocate temporary data in the arena. The compiler checks that references to these data do not survive the arena's release. The output from `emit` does not depend on released storage: it resides separately or is transferred under a valid ownership contract. Allocation-effect contracts are intended to cover managed and native allocations.
 
 Ownership does not imply stack placement, free moves, zero allocations or a GC-free process. On .NET, arbitrary managed objects cannot be manually freed because a source binding moved. Native allocation, cleanup, synchronization, cache locality and bounds checks still have costs. NativeAOT also does not automatically remove GC.
 
-Compare equivalent work with controlled execution time, managed/native allocation counts and bytes, GC measurements and memory footprint. Kolt's [baseline](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/benchmarks-baseline.md) measures the inherited compiler, not benefits of future ownership. [#46](https://github.com/AlexeyShirshov/kolt-lang/issues/46) requires C# parity before production ownership work.
+Compare elapsed time, managed and native allocation volume, memory usage and GC time under identical workloads. See the [Kolt baseline](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/benchmarks-baseline.md) and [C# comparison](https://github.com/AlexeyShirshov/kolt-lang/issues/46).
 
 ## Check your understanding
 

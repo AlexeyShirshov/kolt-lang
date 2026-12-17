@@ -22,13 +22,65 @@ A shallow copy duplicates the outer representation, including any references it 
 
 Consider a value representing a buffer. Its representation might be a pointer, length and capacity. Duplicating those fields does not duplicate the storage or the right to release it.
 
+Time runs from left to right. Each row shows when a value is available.
+
+### copy
+
 ```text
-Shallow copy: a ──> storage <── b   (two references)
-Deep copy:    a ──> storage A      b ──> storage B
-Move:         a [invalid]          b ──> original storage
+a            ├──── value 3 ───────────────────┤
+b                      ├── copy 3 ───→ 5 ─────┤
 ```
 
+Copy the number from `a` to `b`. Changing `b` leaves 3 in `a`. A shallow copy of a struct can still share an array through its reference fields.
+
+### give (move)
+
+On the right side of `=`, `give a` transfers ownership to a new variable and execution continues. As a standalone statement, `give a` returns ownership to the caller and exits the function.
+
+```text
+a            ├── buffer A ─┤ access ends
+b                          ├── buffer A ─┤ release(A)
+```
+
+In `val b: owned Buffer = give a`, responsibility for the same buffer passes to `b`. Release it exactly once.
+
+### clone
+
+```text
+a            ├──── buffer A ─────────────────┤ release(A)
+b                      ├── buffer B ─┤ release(B)
+```
+
+Here the `clone` contract specifies a deep copy. Releasing B leaves A intact.
+
 A checked move allows exactly one valid owner in this simple exclusive-ownership model. It does not necessarily move bytes physically; the compiler may optimize representation copies. Copying a value is not a claim about stack placement, immutability or runtime cost. Function calls and returns can also copy or transfer according to their contracts.
+
+## Managed NoEscape and Managed Escape
+
+For .NET calls, ask two more questions. Does the method require a CLR object (`managed`)? Can an external reference cause Kolt to lose lifetime control (`escape`)? Compare two calls with an `int[]`.
+
+### Managed NoEscape
+
+```text
+Owner        ├────┤ pause ├── reads 1 ───┤
+Array.Sort        ├───────┤
+int[]        ├── 3, 1, 2 ─┴── 1, 2, 3 ───┤
+```
+
+The owner still uses the array after `Sort` returns. The right edge marks the last use in this example. [#34](https://github.com/AlexeyShirshov/kolt-lang/issues/34) tests whether storage can be reclaimed at that point.
+
+### Managed Escape
+
+```text
+Local use    ├───────────────┤
+External.Save     ├───────┤
+.NET field            ├── retains reference ─────→
+int[]        ├─────────── reachable ─────────────→
+```
+
+A static field keeps the array alive after `Save` returns and local use ends. The array becomes eligible for collection once no strong path from a GC root remains. Collection time is unspecified.
+
+[Lesson 4](04-borrowing.md) compares `borrowed` and `borrowed mutable` and explains the sort contract. [Lesson 6](06-performance.md) considers all calls when choosing storage.
 
 ## How familiar languages handle it
 
@@ -123,8 +175,6 @@ Ordinary compilation permits assignment; the copylocks analyzer used by go vet c
 
 ## How it works in Kolt
 
-*Kolt design model.*
-
 In this example, `Point` is a copyable type and `owned Buffer` is a non-copyable owning type:
 
 ```kotlin
@@ -132,12 +182,12 @@ val p = Point(10, 20)        // Point is a copyable type.
 val q = p                    // Copy; p and q are valid.
 
 val a: owned Buffer = rentBuffer(1024) // a owns the buffer.
-val b = move(a)              // Transfer; no second buffer allocation implied.
-release(move(b))
+val b: owned Buffer = give a              // Transfer; no second buffer allocation implied.
+release(give b)
 // print(a.size)             // If uncommented: error, a was moved.
 ```
 
-The compiler checks whether the type permits copying and whether the original value is still available. The assignment `q = p` copies the `Point`, whereas `move(a)` transfers ownership of the buffer and makes the original value unavailable. If the type provides `clone`, that operation duplicates the value according to the type's rules — for example, by allocating separate storage for the buffer's data.
+The compiler checks whether the type permits copying and whether the original value is still available. The assignment `q = p` copies the `Point`, whereas `give a` transfers ownership of the buffer and makes the original value unavailable. If the type provides `clone`, that operation duplicates the value according to the type's rules — for example, by allocating separate storage for the buffer's data.
 
 ## Check your understanding
 

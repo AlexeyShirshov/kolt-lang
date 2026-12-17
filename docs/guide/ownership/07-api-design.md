@@ -28,6 +28,12 @@ Decide the role of each operation before choosing syntax:
 
 The error contract matters: if a send fails, who owns the message? A valid protocol either returns the obligation to the caller, or completes it according to the agreed rules.
 
+```text
+rent ──→ message ──┬── lend mutable ──→ fill
+                  ├── lend ──────────→ checksum
+                  └── give ──────────→ publish
+```
+
 ## How familiar languages handle it
 
 ### C#: useful types, but manual ownership contracts
@@ -58,31 +64,31 @@ The helper functions receive slices. The agreement is that they do not keep the 
 
 ## How it works in Kolt
 
-*Kolt design model.*
-
 The function signatures use the types introduced in previous lessons:
 
 ```kotlin
-fun rent(size: Int): owned Buffer
-fun fill(data: borrowMut Buffer): Unit
-fun checksum(data: borrow Buffer): Int
+fun rent(size: Int): given Buffer
+fun fill(data: borrowed mutable Buffer): Unit
+fun checksum(data: borrowed Buffer): Int
 fun publish(data: owned Buffer): Unit
 ```
 
 In this example, `publish` takes ownership on all covered execution paths, including failure. The API contract defines its error handling.
 
 ```kotlin
-val message = rent(1024)
-fill(borrowMut(message))
-val digest = checksum(borrow(message))
-publish(move(message))
+val message: owned Buffer = rent(1024)
+fill(lend mutable message)
+val digest = checksum(lend message)
+publish(give message)
 print(digest)
 // message is no longer available to this caller.
 ```
 
 The compiler rejects references retained beyond their lifetime, mutations of the buffer during a conflicting borrow, and uses of moved values. Passing a native borrow to arbitrary .NET code must not silently extend its lifetime. Options include a checked/trusted synchronous contract, verified retention until I/O completes, valid transfer, or independent copied data.
 
-This course does not decide the syntax, memory layout, destructor semantics or complete interop rules. Those are separate [Kolt design tasks](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/roadmap.md).
+### Which result type fits?
+
+Use `given Buffer` when the caller must return the buffer to the pool. If the original owner keeps the buffer, use `lent Buffer` for reading or `lent mutable Buffer` for editing. Identify the parameter or receiver that bounds the result lifetime. See [lesson 4](04-borrowing.md).
 
 ## Check your understanding
 
@@ -104,7 +110,7 @@ Choose a role for each operation:
 
 </details>
 
-In C# and Go, developers document these rules and check them in code review. In the Kolt design model, the compiler enforces them for checked code.
+In C# and Go, developers document these rules and check them in code review. In Kolt, function signatures express these rules.
 
 Further reading: [.NET memory ownership guidelines](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [Go sync.Pool](https://pkg.go.dev/sync#Pool), [Kolt design principles](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/design-principles.md).
 

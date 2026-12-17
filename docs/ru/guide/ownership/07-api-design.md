@@ -28,6 +28,12 @@
 
 Важен контракт ошибки: кто владеет сообщением, если отправка не удалась? Правильный протокол либо возвращает обязательство вызывающему, либо завершает его по согласованным правилам.
 
+```text
+rent ──→ message ──┬── lend mutable ──→ fill
+                  ├── lend ──────────→ checksum
+                  └── give ──────────→ publish
+```
+
 ## Как это устроено в знакомых языках
 
 ### C#: полезные типы, но ручные контракты владения
@@ -58,31 +64,31 @@ Helper-функции получают срезы. Договорённость:
 
 ## Как это выглядит в Kolt
 
-*Проектная модель Kolt.*
-
 Сигнатуры функций используют типы из предыдущих уроков:
 
 ```kotlin
-fun rent(size: Int): owned Buffer
-fun fill(data: borrowMut Buffer): Unit
-fun checksum(data: borrow Buffer): Int
+fun rent(size: Int): given Buffer
+fun fill(data: borrowed mutable Buffer): Unit
+fun checksum(data: borrowed Buffer): Int
 fun publish(data: owned Buffer): Unit
 ```
 
 В этом примере `publish` принимает владение на всех рассматриваемых путях исполнения, в том числе при ошибке. Контракт API определяет обработку ошибок.
 
 ```kotlin
-val message = rent(1024)
-fill(borrowMut(message))
-val digest = checksum(borrow(message))
-publish(move(message))
+val message: owned Buffer = rent(1024)
+fill(lend mutable message)
+val digest = checksum(lend message)
+publish(give message)
 print(digest)
 // message больше недоступно этому вызывающему.
 ```
 
 Компилятор отклоняет сохранение ссылки за пределами её времени жизни, изменение буфера при активном конфликтующем заимствовании и использование перемещённого значения. Нельзя молча продлевать lifetime нативного заимствования при вызове произвольного .NET-кода. Возможны проверенный/доверенный синхронный контракт, проверяемое удержание до завершения I/O, корректная передача или независимая копия.
 
-Курс не определяет окончательный синтаксис, layout памяти, деструкторы и все правила interop. Это отдельные [задачи дизайна Kolt](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/roadmap.md).
+### Как выбрать тип результата?
+
+Если получатель должен вернуть буфер в пул, выбери `given Buffer`. Если буфер остаётся у владельца, используй `lent Buffer` для чтения или `lent mutable Buffer` для изменения. Укажи, какой параметр или объект ограничивает время жизни результата. См. [урок 4](04-borrowing.md).
 
 ## Проверь себя
 
@@ -104,7 +110,7 @@ print(digest)
 
 </details>
 
-В C# и Go эти правила описывают в документации и проверяют при ревью. В проектной модели Kolt для проверяемого кода их проверяет компилятор.
+В C# и Go эти правила описывают в документации и проверяют при ревью. В Kolt эти правила выражены в сигнатурах функций.
 
 Дополнительное чтение: [владение памятью .NET](https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines), [sync.Pool в Go](https://pkg.go.dev/sync#Pool), [принципы дизайна Kolt](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/design-principles.md).
 

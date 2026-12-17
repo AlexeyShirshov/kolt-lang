@@ -30,6 +30,19 @@ Acquire → owner A ──transfer──> owner B ──finish──> no obligat
 
 Two holders cannot both consume the same exclusive token. For a linear token, a covered return with an outstanding token is also invalid. The language may permit implicit destruction to satisfy an obligation, or require explicit completion. It must specify error paths, abort and nontermination; exactly once is not a promise that a crashed process finishes every operation.
 
+### Why use `give tx`?
+
+The parameter `tx: linear Transaction` in the signature of `commit` means that the function takes ownership of the transaction rather than a temporary reference to it. The call `commit(give tx)` explicitly transfers ownership from the caller to `commit`.
+
+```text
+Before the call:
+  caller's tx → transaction
+
+After ownership transfer:
+  caller's tx [unavailable]
+  commit's tx → same transaction
+```
+
 ## How familiar languages handle it
 
 ### C#: using
@@ -58,8 +71,6 @@ Automatic destruction, even when it releases memory, is not proof of completing 
 
 ## How it works in Kolt
 
-*Kolt design model.*
-
 The `openTransaction` function returns a linear value. One of two functions accepts it: `commit` or `rollback`. This example covers only successful completion of those operations.
 
 ```kotlin
@@ -67,55 +78,33 @@ fun openTransaction(): linear Transaction
 fun commit(tx: linear Transaction): Unit
 fun rollback(tx: linear Transaction): Unit
 
-val tx = openTransaction()
+val tx: linear Transaction = openTransaction()
 if (success) {
-    commit(move(tx))
+    commit(give tx)
 } else {
-    rollback(move(tx))
+    rollback(give tx)
 }
 ```
 
-### Why use `move(tx)`?
-
-The parameter `tx: linear Transaction` in the signature of `commit` means that the function takes ownership of the transaction rather than a temporary reference to it. The call `commit(move(tx))` explicitly transfers ownership from the caller to `commit`.
-
-```text
-Before the call:
-  caller's tx → transaction
-
-After ownership transfer:
-  caller's tx [unavailable]
-  commit's tx → same transaction
-```
-
-The transaction is not copied. `move` does not commit the transaction or release the resource: it transfers ownership. The `commit` function now handles completion of the transaction. The compiler also checks its implementation: a linear parameter cannot simply be abandoned.
+The transaction is not copied. `give` does not commit the transaction or release the resource: it transfers ownership. The `commit` function now handles completion of the transaction. The compiler also checks its implementation: a linear parameter cannot simply be abandoned.
 
 ```kotlin
-val tx = openTransaction()
-commit(move(tx))
+val tx: linear Transaction = openTransaction()
+commit(give tx)
 
 tx.execute("SELECT 1") // Error: tx has already been moved.
-rollback(move(tx))     // Error: repeated transfer of tx.
+rollback(give tx)     // Error: repeated transfer of tx.
 ```
 
-### Why make the transfer explicit?
+### Why write `give` at the call site?
 
-The function signature already contains a linear parameter, so the compiler can infer the transfer without an extra word at the call site. Two syntactic approaches are possible:
-
-| Call | What the developer sees |
-|---|---|
-| `commit(move(tx))` | Ownership transfer is visible at the call site. |
-| `commit(tx)` | The developer must inspect the signature to determine whether ownership is transferred. |
-
-Both approaches can enforce the same safety rules. The course uses explicit `move` so the reader can immediately see why the original value becomes unavailable after the call. The final syntax requirements remain a language-design decision.
+`commit(give tx)` makes it clear that `tx` is unavailable afterwards. This model rejects `commit(tx)` for an owning linear parameter. A function that only reads the transaction state accepts `borrowed Transaction`. Calling `inspect(lend tx)` keeps ownership with the caller.
 
 ### What does the linear type check?
 
-`move` prevents subsequent use of the transferred value. The linear type adds another requirement: the value must be transferred or completed on every checked path.
+`give` prevents subsequent use of the transferred value. The linear type adds another requirement: the value must be transferred or completed on every checked path.
 
 In the `if/else` example, the compiler checks both branches: `commit` receives ownership on the first path and `rollback` on the second. After the conditional, the caller no longer owns the transaction. Removing `else` leaves a path with an unfinished linear value, which the compiler detects.
-
-The example covers successful operations. Commit failure handling and implicit cleanup rules remain separate Kolt design questions.
 
 ## Check your understanding
 
