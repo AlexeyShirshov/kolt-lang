@@ -4,3 +4,5 @@
   href: ownership/
 - name: "Calling .NET"
   href: dotnet-interop.md
+- name: "Errors and Result"
+  href: errors.md
