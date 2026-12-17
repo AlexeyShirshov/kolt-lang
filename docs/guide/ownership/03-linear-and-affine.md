@@ -30,9 +30,19 @@ Acquire → owner A ──transfer──> owner B ──finish──> no obligat
 
 Two holders cannot both consume the same exclusive token. For a linear token, a covered return with an outstanding token is also invalid. The language may permit implicit destruction to satisfy an obligation, or require explicit completion. It must specify error paths, abort and nontermination; exactly once is not a promise that a crashed process finishes every operation.
 
+### How do `obligated` and `owned` differ?
+
+`owned` identifies who owns a particular value. The `obligated` class modifier assigns an obligation to each instance. Type theory calls this requirement linearity.
+
+```kotlin
+obligated class Transaction
+```
+
+In this example the owner must commit, roll back, or transfer ownership together with that obligation. If a function only reads the state through a `borrowed Transaction` parameter, the owner still owes completion.
+
 ### Why use `give tx`?
 
-The parameter `tx: linear Transaction` in the signature of `commit` means that the function takes ownership of the transaction rather than a temporary reference to it. The call `commit(give tx)` explicitly transfers ownership from the caller to `commit`.
+The parameter `tx: owned Transaction` in the signature of `commit` means that the function takes ownership of the transaction rather than a temporary reference to it. The call `commit(give tx)` explicitly transfers ownership from the caller to `commit`.
 
 ```text
 Before the call:
@@ -71,14 +81,14 @@ Automatic destruction, even when it releases memory, is not proof of completing 
 
 ## How it works in Kolt
 
-The `openTransaction` function returns a linear value. One of two functions accepts it: `commit` or `rollback`. This example covers only successful completion of those operations.
+`given Transaction` transfers ownership of the result to the caller. The compiler infers the type of `tx` and preserves the obligation declared on `Transaction`. For simplicity, assume that `commit` and `rollback` succeed and each completes the entire resource protocol.
 
 ```kotlin
-fun openTransaction(): linear Transaction
-fun commit(tx: linear Transaction): Unit
-fun rollback(tx: linear Transaction): Unit
+fun openTransaction(): given Transaction
+fun commit(tx: owned Transaction): Unit
+fun rollback(tx: owned Transaction): Unit
 
-val tx: linear Transaction = openTransaction()
+val tx = openTransaction()
 if (success) {
     commit(give tx)
 } else {
@@ -89,7 +99,7 @@ if (success) {
 The transaction is not copied. `give` does not commit the transaction or release the resource: it transfers ownership. The `commit` function now handles completion of the transaction. The compiler also checks its implementation: a linear parameter cannot simply be abandoned.
 
 ```kotlin
-val tx: linear Transaction = openTransaction()
+val tx = openTransaction()
 commit(give tx)
 
 tx.execute("SELECT 1") // Error: tx has already been moved.
@@ -105,6 +115,10 @@ rollback(give tx)     // Error: repeated transfer of tx.
 `give` prevents subsequent use of the transferred value. The linear type adds another requirement: the value must be transferred or completed on every checked path.
 
 In the `if/else` example, the compiler checks both branches: `commit` receives ownership on the first path and `rollback` on the second. After the conditional, the caller no longer owns the transaction. Removing `else` leaves a path with an unfinished linear value, which the compiler detects.
+
+### Existing .NET classes
+
+An external Kolt contract can declare a CLR type `obligated` without changing its assembly. For example, a strict `DbTransaction` contract can require two steps. A successful `Commit()` or `Rollback()` resolves the transaction. The owner still owes a call to `Dispose()`. The contract specifies exceptional outcomes separately.
 
 ## Check your understanding
 

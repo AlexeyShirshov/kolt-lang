@@ -56,6 +56,7 @@ In `pass(give x)`, the caller transfers `x` to `pass` and continues after the ca
 | Alias | Another reference/view to the same storage or resource. |
 | Move | Transfer ownership; previous binding is no longer valid as owner. |
 | Copy / clone | Duplicate a copyable value / perform explicit type-defined duplication. |
+| [`obligated`](03-linear-and-affine.md) | Class modifier. The owner of each instance must complete its protocol or transfer the obligation with ownership. |
 | Affine / linear | At most once / exactly once consumption under the specified rules. |
 | Borrow | Temporarily permitted access without taking ownership. |
 | Lifetime | Period/region for which access is valid, as constrained by the language. |
