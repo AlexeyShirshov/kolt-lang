@@ -2,3 +2,7 @@
   href: index.md
 - name: "Владение и линейные типы"
   href: ownership/
+- name: "Ошибки и Result"
+  href: errors.md
+- name: "Nullable-типы и владение"
+  href: nullability.md

@@ -4,3 +4,7 @@
   href: ownership/
 - name: "Calling .NET"
   href: dotnet-interop.md
+- name: "Errors and Result"
+  href: errors.md
+- name: "Nullable types and ownership"
+  href: nullability.md

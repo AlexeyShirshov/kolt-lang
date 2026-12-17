@@ -10,6 +10,8 @@
 
 When ownership of a buffer changes, the compiler continues tracking the same buffer. Once the buffer is returned to its pool, the former owner loses access even if the array still exists. [Lesson 1 walks through this example](01-why-ownership.md#tracked).
 
+**Composite types.** A struct or union is automatically `tracked` if any field in the struct or in any union variant has a `tracked` type, including through nested types.
+
 You will learn to distinguish memory reachability from resource authority, read moves and borrows, recognize affine versus linear use, understand why the compiler analyzes control flow, and evaluate performance claims.
 
 ## Lessons
@@ -56,6 +58,7 @@ In `pass(give x)`, the caller transfers `x` to `pass` and continues after the ca
 | Alias | Another reference/view to the same storage or resource. |
 | Move | Transfer ownership; previous binding is no longer valid as owner. |
 | Copy / clone | Duplicate a copyable value / perform explicit type-defined duplication. |
+| [`obligated`](03-linear-and-affine.md) | Class modifier. The owner of each instance must complete its protocol or transfer the obligation with ownership. |
 | Affine / linear | At most once / exactly once consumption under the specified rules. |
 | Borrow | Temporarily permitted access without taking ownership. |
 | Lifetime | Period/region for which access is valid, as constrained by the language. |
