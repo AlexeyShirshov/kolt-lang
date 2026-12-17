@@ -8,6 +8,7 @@ ADRs record consequential decisions for Kolt. An accepted decision is a project 
 |---|---|---|
 | [0001](0001-dotkt-and-dotnet.md) | Accepted (foundation; frontend amended by 0002) | Build on DotKt and target .NET |
 | [0002](0002-dotnet-frontend.md) | Accepted (implementation pending) | Own the C#/.NET frontend; retain the DotKt backend |
+| [0003](0003-stdlib-reuse.md) | Accepted (validation pending) | Reuse Kotlin common sources and separate ownership contracts from platform bindings |
 
 ## Open decision areas
 
