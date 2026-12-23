@@ -20,6 +20,8 @@ fun message(): String {
 
 ## 8.2 Контракт managed
 
+Названия `Unmanaged`, `Managed NoEscape` и `Managed Escape` обозначают области размещения в архитектуре Kolt (ADR 0005). В грамматике нет ключевых слов для выбора кучи. `tracked` характеризует контроль владения. Даже для вызова с доказанным `noescape` язык не гарантирует немедленного освобождения памяти CLR.
+
 ```antlr
 managedOwner
     : 'managed' ownedType

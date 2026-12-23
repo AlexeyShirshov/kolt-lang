@@ -20,6 +20,8 @@ An import brings an accessible type from a referenced assembly into scope. A cal
 
 ## 8.2 Managed representation
 
+`Unmanaged`, `Managed NoEscape` and `Managed Escape` name placement domains in the Kolt architecture (ADR 0005). The grammar has no heap selectors. `tracked` describes ownership tracking. Even when a call has a proven `noescape` property, the language does not guarantee immediate reclamation of CLR storage.
+
 ```antlr
 managedOwner
     : 'managed' ownedType
