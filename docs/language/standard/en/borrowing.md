@@ -1,6 +1,6 @@
 # 2. Borrowing and lifetimes
 
-[Kolt language extensions](index.md) · [Русский](../ru/borrowing.md) · Working draft
+[Draft specification](index.md) · [Русский](../ru/borrowing.md) · Working draft
 
 ```ebnf
 borrowParameter = "borrowed" [ "mutable" ] type
@@ -33,3 +33,5 @@ The write to `a[0]` is a compile-time error. The subsequent read through `v` req
 A `lent T` result permits reading. `lent mutable T` requires exclusive access to the source and permits writing. Neither result may outlive its source or grant more rights than the source provides. Returning a loan of a local resource destroyed on exit is an error.
 
 [1. Ownership transfer](ownership.md)
+
+[Proposals](../../proposals/en/index.md) · [Design decisions](../../decisions/en/index.md)

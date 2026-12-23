@@ -1,6 +1,6 @@
 # 3. Linear types and obligations
 
-[Kolt language extensions](index.md) · [Русский](../ru/linear.md) · Working draft
+[Draft specification](index.md) · [Русский](../ru/linear.md) · Working draft
 
 ```ebnf
 obligatedClass = "obligated" classDeclaration
@@ -38,3 +38,5 @@ Each reachable exit must discharge the obligation or pass it to another owner. D
 Open questions include how to declare terminal operations and who owns the transaction if completion fails. This clause covers normal exits only.
 
 [1. Ownership transfer](ownership.md) · [2. Borrowing and lifetimes](borrowing.md)
+
+[Proposals](../../proposals/en/index.md) · [Design decisions](../../decisions/en/index.md)

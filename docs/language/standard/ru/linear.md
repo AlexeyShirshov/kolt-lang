@@ -1,6 +1,6 @@
 # 3. Линейные типы и обязательства
 
-[Расширения языка Kolt](index.md) · [English](../en/linear.md) · Рабочий проект
+[Проект спецификации](index.md) · [English](../en/linear.md) · Рабочий проект
 
 ```ebnf
 obligatedClass = "obligated" classDeclaration
@@ -38,3 +38,5 @@ fun finish(success: Boolean) {
 Открытые вопросы включают способ объявления завершающих операций и владельца транзакции при сбое завершения. Этот пункт охватывает только обычные выходы.
 
 [1. Передача владения](ownership.md) · [2. Заимствования и время жизни](borrowing.md)
+
+[Предложения](../../proposals/ru/index.md) · [Решения](../../decisions/ru/index.md)

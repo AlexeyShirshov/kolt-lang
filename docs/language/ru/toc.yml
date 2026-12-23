@@ -1,8 +1,14 @@
 - name: "Расширения языка Kolt"
   href: index.md
+- name: "Предложения"
+  href: ../proposals/ru/index.md
+- name: "Решения"
+  href: ../decisions/ru/index.md
+- name: "Проект спецификации"
+  href: ../standard/ru/index.md
 - name: "1. Передача владения"
-  href: ownership.md
+  href: ../standard/ru/ownership.md
 - name: "2. Заимствования и время жизни"
-  href: borrowing.md
+  href: ../standard/ru/borrowing.md
 - name: "3. Линейные типы и обязательства"
-  href: linear.md
+  href: ../standard/ru/linear.md

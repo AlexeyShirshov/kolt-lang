@@ -21,7 +21,8 @@
           "ru/**/*.yml"
         ],
         "exclude": [
-          "project/internal/**"
+          "project/internal/**",
+          "language/README.md"
         ]
       }
     ],

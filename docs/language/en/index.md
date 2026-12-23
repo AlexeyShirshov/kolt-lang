@@ -1,17 +1,17 @@
 # Kolt language extensions
 
-[Русский](../ru/index.md) · Working draft
+[Русский](../ru/index.md)
 
-This specification covers only Kolt extensions for ownership and linear types. Unmarked constructs retain their Kotlin meaning. The draft describes proposed checks. Compiler support must be verified separately.
+This section covers ownership and linear types only. For the underlying syntax see the [Kotlin specification](https://kotlinlang.org/spec/).
 
-[1. Ownership transfer](ownership.md) — Who may use a value after a call?
+- [Proposals](../proposals/en/index.md) — problems, alternatives and open questions.
+- [Design decisions](../decisions/en/index.md) — the rationale for each design choice.
+- [Draft specification](../standard/en/index.md) — grammar, semantics and compile-time errors.
 
-[2. Borrowing and lifetimes](borrowing.md) — Which accesses may overlap?
+## Find a rule
 
-[3. Linear types and obligations](linear.md) — Which paths must discharge an obligation?
+- [1. Ownership transfer](../standard/en/ownership.md)
+- [2. Borrowing and lifetimes](../standard/en/borrowing.md)
+- [3. Linear types and obligations](../standard/en/linear.md)
 
-## Notation and scope
-
-Each grammar fragment extends the corresponding Kotlin position. Quoted words are literal tokens. `|` separates alternatives and `[ ]` marks an optional part. `type`, `expression` and `classDeclaration` refer to [Kotlin grammar](https://kotlinlang.org/spec/syntax-and-grammar.html). Examples illustrate the rules. Signatures without bodies denote assumed contracts.
-
-[Ownership course](../../guide/ownership/index.md)
+To propose a change, describe the affected clause, motivation, alternatives and positive and negative examples. Record the decision with its rationale, then update the affected clauses in both languages. Track compiler support separately.

@@ -1,6 +1,6 @@
 # 1. Ownership transfer
 
-[Kolt language extensions](index.md) · [Русский](../ru/ownership.md) · Working draft
+[Draft specification](index.md) · [Русский](../ru/ownership.md) · Working draft
 
 ```ebnf
 ownedType = "owned" type
@@ -28,3 +28,5 @@ b[0] = 9
 Appending `a[0]` is a compile-time error. Even when the same array comes back, only `b` owns it. A use requiring ownership is valid only if the value is available on every reachable incoming path. A conflicting live borrow also prevents transfer.
 
 [2. Borrowing and lifetimes](borrowing.md) · [3. Linear types and obligations](linear.md)
+
+[Proposals](../../proposals/en/index.md) · [Design decisions](../../decisions/en/index.md)
