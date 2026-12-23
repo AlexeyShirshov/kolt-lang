@@ -6,6 +6,10 @@ Kolt is an experimental, Kotlin-derived programming language for .NET. It aims t
 
 Our goal is performance comparable to Rust and C++, with evidence from equivalent workloads rather than promises. Avoiding unnecessary allocations comes first; deterministic resource management and a possible GC-free execution profile are separate design goals.
 
+## Language specification
+
+[Kolt language extensions](docs/language/index.md) · [Расширения языка Kolt](docs/language/ru/index.md) (working draft)
+
 ## Get started
 
 [Install Kolt and run your first program](docs/getting-started/01-installation.md).

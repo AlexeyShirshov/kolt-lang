@@ -32,13 +32,25 @@ All references into the arena must end before release. The arena itself does not
 
 In [lesson 4](04-borrowing.md) the owner reads the array after `Array.Sort` returns. To choose storage, first ask whether the method requires a CLR object. Then check whether Kolt retains lifetime control. Consider every use over the array's lifetime.
 
+Under the [draft rule in § 8.2](../../language/standard/interop.md), both local owners below omit `managed`.
+
+```kotlin
+val a: owned IntArray = intArrayOf(3, 1, 2)
+System.Array.Sort(lend mutable a)
+
+val b: owned IntArray = intArrayOf(3, 1, 2)
+System.MemoryExtensions.Sort<Int>(lend mutable b)
+```
+
+The first overload requires `int[]`, so the compiler infers `managed` for `a`. The second accepts `Span<int>`, so `b` may use native storage if no other use requires a CLR array. Both calls assume trusted temporary loans.
+
 | Experimental policy | Example | Who reclaims storage? |
 | --- | --- | --- |
 | Unmanaged | Sorting can use a `Span<int>` over a native buffer. | Kolt releases the buffer when ownership ends. |
 | Managed NoEscape | `Array.Sort` requires an `int[]`. Every call has a verified or explicitly trusted contract that prevents retention. | The experiment tests whether a modified GC can return storage to the allocator on a signal from Kolt. |
 | Managed Escape | An external method retains the `int[]` after an explicit `escape`. | The array starts on the ordinary managed heap. The GC tracks reachability, including through the retained reference. |
 
-If the same array later goes to `External.Save(escape(numbers))`, the sort itself still retains no reference. We choose Managed Escape for the array as a whole. This preserves its identity without copying between calls.
+If the same array later goes to `External.Save(escape numbers)`, the sort itself still retains no reference. We choose Managed Escape for the array as a whole. This preserves its identity without copying between calls.
 
 [Compare the Managed NoEscape and Managed Escape timelines](02-move-and-copy.md)
 

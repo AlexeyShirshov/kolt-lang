@@ -7,6 +7,8 @@
           "toc.yml",
           "getting-started/**/*.md",
           "getting-started/**/*.yml",
+          "language/**/*.md",
+          "language/**/*.yml",
           "guide/**/*.md",
           "guide/**/*.yml",
           "reference/**/*.md",
@@ -19,7 +21,8 @@
           "ru/**/*.yml"
         ],
         "exclude": [
-          "project/internal/**"
+          "project/internal/**",
+          "language/README.md"
         ]
       }
     ],

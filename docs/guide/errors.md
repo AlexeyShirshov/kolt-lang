@@ -25,7 +25,7 @@ fun transfer(from: Account, to: Account, amount: Decimal): Result<Unit, Transfer
     errdefer { tx.rollback() }
 
     try {
-        try tx.withdraw(from, amount)
+        tx.withdraw(from, amount)
     } catch (e: BusinessError) {
         return Err(TransferError.WithdrawFailed(e))
     }
@@ -36,7 +36,9 @@ fun transfer(from: Account, to: Account, amount: Decimal): Result<Unit, Transfer
 }
 ```
 
-The outer `try { … } catch` sets the handling scope. The inner `try` unwraps the withdrawal result. A plain call would simply produce a `Result` value. The `WithdrawFailed(e)` case preserves the original cause without requiring `mapError`.
+Here `tx.withdraw(from, amount)` is a standalone call in the protected body. An `Err` goes directly to `catch`, which preserves the original cause in `WithdrawFailed(e)`. Success continues after the block.
+
+To handle the result yourself, write `val result = tx.withdraw(from, amount)`. This stores either `Ok` or `Err` without entering `catch`. To extract a value and propagate errors, write `val amount = try getAmount()`.
 
 If the handler recovers, execution continues after the block. A function that handles all errors locally can return a plain value. CLR exceptions retain ordinary `try { … } catch` syntax with an exception type.
 
