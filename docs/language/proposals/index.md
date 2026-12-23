@@ -22,7 +22,7 @@ A checksum needs read access while an in-place sort needs exclusive access. A si
 
 ## P003. Linear types and obligations
 
-An owner can leave a transaction unfinished. Requiring every owned value to be consumed would impose the same protocol on ordinary buffers. Mark only types with a completion obligation.
+An owner can leave a transaction unfinished. Requiring every owned value to be consumed would impose the same protocol on ordinary buffers. Mark the class or interface that defines the protocol. Marking implementations individually would let a new implementation silently omit the obligation.
 
 **Open question** — How should a failed commit report who must complete the transaction?
 

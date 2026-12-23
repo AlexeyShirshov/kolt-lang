@@ -18,7 +18,7 @@ Separate shared reads from exclusive mutable access. Use `borrowed` for paramete
 
 ## D003. Linear types and obligations
 
-Use `obligated` on the class. `owned` identifies who is responsible. `obligated` specifies what must happen before responsibility can end. This distinction preserves the obligation across transfers.
+Declare `obligated` on a class or interface. Every implementation inherits the interface obligation, directly or transitively, without repeating the modifier. Neither an implementation nor a change of static type may weaken the contract. `owned` identifies who is responsible. `obligated` specifies what must happen before responsibility can end. This distinction preserves the obligation across transfers.
 
 [Proposals](../proposals/index.md) · [§ 3. Linear types and obligations](../standard/linear.md)
 
