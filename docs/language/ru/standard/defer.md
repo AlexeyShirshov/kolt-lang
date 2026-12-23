@@ -2,8 +2,10 @@
 
 [Проект спецификации](index.md) · [English](../../standard/defer.md) · Рабочий проект
 
-```ebnf
-cleanupStatement = ("defer" | "errdefer") block
+```antlr
+cleanupStatement
+    : ('defer' | 'errdefer') block
+    ;
 ```
 
 ## 4.1 Регистрация и выход

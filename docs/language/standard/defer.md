@@ -2,8 +2,10 @@
 
 [Draft specification](index.md) · [Русский](../ru/standard/defer.md) · Working draft
 
-```ebnf
-cleanupStatement = ("defer" | "errdefer") block
+```antlr
+cleanupStatement
+    : ('defer' | 'errdefer') block
+    ;
 ```
 
 ## 4.1 Registration and exit

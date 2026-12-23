@@ -2,11 +2,22 @@
 
 [Draft specification](index.md) · [Русский](../ru/standard/ownership.md) · Working draft
 
-```ebnf
-ownedType = "owned" type
-givenResult = "given" type
-transferArgument = "give" expression
-transferReturn = "give" expression
+```antlr
+ownedType
+    : 'owned' type
+    ;
+
+givenResult
+    : 'given' type
+    ;
+
+transferArgument
+    : 'give' expression
+    ;
+
+transferReturn
+    : 'give' expression
+    ;
 ```
 
 ## 1.1 Arguments and results

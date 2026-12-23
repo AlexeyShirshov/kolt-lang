@@ -2,10 +2,18 @@
 
 [Draft specification](index.md) · [Русский](../ru/standard/nullability.md) · Working draft
 
-```ebnf
-nullableOwner = "owned" nullableType
-nullableLoan = "borrowed" [ "mutable" ] nullableType
-nullableTransferResult = "given" nullableType
+```antlr
+nullableOwner
+    : 'owned' nullableType
+    ;
+
+nullableLoan
+    : 'borrowed' 'mutable'? nullableType
+    ;
+
+nullableTransferResult
+    : 'given' nullableType
+    ;
 ```
 
 ## 6.1 Presence and access

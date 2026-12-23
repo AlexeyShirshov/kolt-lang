@@ -2,8 +2,10 @@
 
 [Draft specification](index.md) · [Русский](../ru/standard/linear.md) · Working draft
 
-```ebnf
-obligatedClass = "obligated" classDeclaration
+```antlr
+obligatedClass
+    : 'obligated' classDeclaration
+    ;
 ```
 
 ## 3.1 Obligation per instance

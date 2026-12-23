@@ -2,8 +2,10 @@
 
 [Draft specification](index.md) · [Русский](../ru/standard/errors.md) · Working draft
 
-```ebnf
-propagationExpression = "try" expression
+```antlr
+propagationExpression
+    : 'try' expression
+    ;
 ```
 
 ## 5.1 Extraction

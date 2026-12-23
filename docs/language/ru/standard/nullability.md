@@ -2,10 +2,18 @@
 
 [Проект спецификации](index.md) · [English](../../standard/nullability.md) · Рабочий проект
 
-```ebnf
-nullableOwner = "owned" nullableType
-nullableLoan = "borrowed" [ "mutable" ] nullableType
-nullableTransferResult = "given" nullableType
+```antlr
+nullableOwner
+    : 'owned' nullableType
+    ;
+
+nullableLoan
+    : 'borrowed' 'mutable'? nullableType
+    ;
+
+nullableTransferResult
+    : 'given' nullableType
+    ;
 ```
 
 ## 6.1 Наличие значения и доступ

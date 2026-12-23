@@ -2,8 +2,10 @@
 
 [Проект спецификации](index.md) · [English](../../standard/linear.md) · Рабочий проект
 
-```ebnf
-obligatedClass = "obligated" classDeclaration
+```antlr
+obligatedClass
+    : 'obligated' classDeclaration
+    ;
 ```
 
 ## 3.1 Обязательство экземпляра

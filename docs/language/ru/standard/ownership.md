@@ -2,11 +2,22 @@
 
 [Проект спецификации](index.md) · [English](../../standard/ownership.md) · Рабочий проект
 
-```ebnf
-ownedType = "owned" type
-givenResult = "given" type
-transferArgument = "give" expression
-transferReturn = "give" expression
+```antlr
+ownedType
+    : 'owned' type
+    ;
+
+givenResult
+    : 'given' type
+    ;
+
+transferArgument
+    : 'give' expression
+    ;
+
+transferReturn
+    : 'give' expression
+    ;
 ```
 
 ## 1.1 Аргументы и результаты

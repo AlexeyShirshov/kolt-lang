@@ -2,10 +2,18 @@
 
 [Draft specification](index.md) · [Русский](../ru/standard/borrowing.md) · Working draft
 
-```ebnf
-borrowParameter = "borrowed" [ "mutable" ] type
-borrowResult = "lent" [ "mutable" ] type
-borrowExpression = "lend" [ "mutable" ] expression
+```antlr
+borrowParameter
+    : 'borrowed' 'mutable'? type
+    ;
+
+borrowResult
+    : 'lent' 'mutable'? type
+    ;
+
+borrowExpression
+    : 'lend' 'mutable'? expression
+    ;
 ```
 
 ## 2.1 Access to overlapping storage

@@ -2,10 +2,18 @@
 
 [Проект спецификации](index.md) · [English](../../standard/borrowing.md) · Рабочий проект
 
-```ebnf
-borrowParameter = "borrowed" [ "mutable" ] type
-borrowResult = "lent" [ "mutable" ] type
-borrowExpression = "lend" [ "mutable" ] expression
+```antlr
+borrowParameter
+    : 'borrowed' 'mutable'? type
+    ;
+
+borrowResult
+    : 'lent' 'mutable'? type
+    ;
+
+borrowExpression
+    : 'lend' 'mutable'? expression
+    ;
 ```
 
 ## 2.1 Доступ к пересекающимся областям

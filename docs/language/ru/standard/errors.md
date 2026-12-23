@@ -2,8 +2,10 @@
 
 [Проект спецификации](index.md) · [English](../../standard/errors.md) · Рабочий проект
 
-```ebnf
-propagationExpression = "try" expression
+```antlr
+propagationExpression
+    : 'try' expression
+    ;
 ```
 
 ## 5.1 Извлечение результата

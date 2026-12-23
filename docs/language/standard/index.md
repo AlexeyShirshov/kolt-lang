@@ -20,6 +20,8 @@ The draft covers Kolt extensions for ownership, linear obligations, cleanup, err
 
 ## Notation and scope
 
-Each grammar fragment extends the corresponding Kotlin position. Quoted words are literal tokens. `|` separates alternatives and `[ ]` marks an optional part. `type`, `block`, `nullableType`, `expression` and `classDeclaration` refer to [Kotlin grammar](https://kotlinlang.org/spec/syntax-and-grammar.html). Examples illustrate the rules. Signatures without bodies denote assumed contracts.
+The fragments use ANTLR 4 notation. A rule begins with its name and `:` and ends with `;`. Single quotes mark literal tokens. Parentheses group alternatives separated by `|`. A suffix `?` makes the preceding element optional, so `'mutable'?` permits zero or one occurrence of `mutable`.
+
+These fragments extend Kotlin at the indicated positions. They omit lexer modes and newline handling and cannot generate a standalone parser. `type`, `block`, `nullableType`, `expression` and `classDeclaration` refer to [Kotlin grammar](https://kotlinlang.org/spec/syntax-and-grammar.html). Examples illustrate the rules. Signatures without bodies denote assumed contracts.
 
 [Ownership course](../../guide/ownership/index.md)
