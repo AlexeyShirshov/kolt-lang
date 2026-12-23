@@ -30,7 +30,7 @@ Register `defer` for every covered exit and `errdefer` for error exits. Reverse 
 
 ## D005. Result and error propagation
 
-Use prefix `try` to extract success or propagate failure. A typed local handler can change the error type without requiring a separate mapping operator.
+Use prefix `try` to extract success or propagate failure. A typed local handler can change the error type without requiring a separate mapping operator. Use unary precedence so that `try read() + 1` extracts the result before addition. A following block selects the existing Kotlin block form.
 
 [Proposals P005](../proposals/index.md) · [§ 5. Result and error propagation](../standard/errors.md)
 
