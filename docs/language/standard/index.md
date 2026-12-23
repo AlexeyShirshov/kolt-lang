@@ -2,7 +2,7 @@
 
 [Kolt language extensions](../index.md) · [Русский](../ru/standard/index.md) · Working draft
 
-This specification covers only Kolt extensions for ownership and linear types. Unmarked constructs retain their Kotlin meaning. The draft describes proposed checks. Compiler support must be verified separately.
+The draft covers Kolt extensions for ownership, linear obligations, cleanup, error propagation, nullable ownership and suspension inference. The following rules describe the design. Verify compiler support separately.
 
 [1. Ownership transfer](ownership.md) — Who may use a value after a call?
 
@@ -10,8 +10,16 @@ This specification covers only Kolt extensions for ownership and linear types. U
 
 [3. Linear types and obligations](linear.md) — Which paths must discharge an obligation?
 
+[4. Deferred execution](defer.md) — When does rollback run?
+
+[5. Result and error propagation](errors.md) — Which errors may leave a function?
+
+[6. Nullable ownership](nullability.md) — When does an optional resource need closing?
+
+[7. Suspension inference](async.md) — Which calls propagate suspension?
+
 ## Notation and scope
 
-Each grammar fragment extends the corresponding Kotlin position. Quoted words are literal tokens. `|` separates alternatives and `[ ]` marks an optional part. `type`, `expression` and `classDeclaration` refer to [Kotlin grammar](https://kotlinlang.org/spec/syntax-and-grammar.html). Examples illustrate the rules. Signatures without bodies denote assumed contracts.
+Each grammar fragment extends the corresponding Kotlin position. Quoted words are literal tokens. `|` separates alternatives and `[ ]` marks an optional part. `type`, `block`, `nullableType`, `expression` and `classDeclaration` refer to [Kotlin grammar](https://kotlinlang.org/spec/syntax-and-grammar.html). Examples illustrate the rules. Signatures without bodies denote assumed contracts.
 
 [Ownership course](../../guide/ownership/index.md)

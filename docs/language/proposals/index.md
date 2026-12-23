@@ -27,3 +27,35 @@ An owner can leave a transaction unfinished. Requiring every owned value to be c
 **Open question** — How should a failed commit report who must complete the transaction?
 
 [Design decisions](../decisions/index.md) · [§ 3. Linear types and obligations](../standard/linear.md)
+
+## P004. Deferred execution
+
+Repeating cleanup before every return makes early exits easy to miss. Register cleanup immediately after acquisition.
+
+**Open question** — What happens if cleanup itself fails?
+
+[Design decisions D004](../decisions/index.md) · [§ 4. Deferred execution](../standard/defer.md)
+
+## P005. Result and error propagation
+
+Manual branching on every `Result` obscures the successful path. Prefix `try` keeps propagation visible while allowing a small handler to translate one error.
+
+**Open question** — How should overlapping error handlers be diagnosed?
+
+[Design decisions D005](../decisions/index.md) · [§ 5. Result and error propagation](../standard/errors.md)
+
+## P006. Nullable ownership
+
+Treating a moved value as absent would allow reads after transfer. Preserve two independent facts about presence and access.
+
+**Open question** — How should uncertain nullability from CLR metadata affect ownership diagnostics?
+
+[Design decisions D006](../decisions/index.md) · [§ 6. Nullable ownership](../standard/nullability.md)
+
+## P007. Suspension inference
+
+Requiring a modifier on every wrapper duplicates the effect of the underlying call. Infer it while preserving explicit interface contracts.
+
+**Open question** — Which lifetimes can safely span a thread change?
+
+[Design decisions D007](../decisions/index.md) · [§ 7. Suspension inference](../standard/async.md)

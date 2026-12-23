@@ -12,3 +12,11 @@
   href: standard/borrowing.md
 - name: "3. Линейные типы и обязательства"
   href: standard/linear.md
+- name: "4. Отложенное выполнение"
+  href: standard/defer.md
+- name: "5. Result и передача ошибок"
+  href: standard/errors.md
+- name: "6. Владение и nullable-типы"
+  href: standard/nullability.md
+- name: "7. Вывод эффекта suspend"
+  href: standard/async.md

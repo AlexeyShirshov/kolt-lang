@@ -8,7 +8,7 @@ Our goal is performance comparable to Rust and C++, with evidence from equivalen
 
 ## Language specification
 
-[Ownership and linear types](docs/language/index.md) · [Владение и линейные типы](docs/language/ru/index.md) (working draft)
+[Kolt language extensions](docs/language/index.md) · [Расширения языка Kolt](docs/language/ru/index.md) (working draft)
 
 ## Get started
 

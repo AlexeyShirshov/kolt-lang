@@ -21,3 +21,27 @@ Separate shared reads from exclusive mutable access. Use `borrowed` for paramete
 Use `obligated` on the class. `owned` identifies who is responsible. `obligated` specifies what must happen before responsibility can end. This distinction preserves the obligation across transfers.
 
 [Proposals](../proposals/index.md) · [§ 3. Linear types and obligations](../standard/linear.md)
+
+## D004. Deferred execution
+
+Register `defer` for every covered exit and `errdefer` for error exits. Reverse registration order lets rollback use a transaction before disposal. Registration alone does not discharge a linear obligation.
+
+[Proposals P004](../proposals/index.md) · [§ 4. Deferred execution](../standard/defer.md)
+
+## D005. Result and error propagation
+
+Use prefix `try` to extract success or propagate failure. A typed local handler can change the error type without requiring a separate mapping operator.
+
+[Proposals P005](../proposals/index.md) · [§ 5. Result and error propagation](../standard/errors.md)
+
+## D006. Nullable ownership
+
+Preserve ownership tracking through `T?`. Only a present resource carries its instance obligation. Testing for absence never transfers ownership.
+
+[Proposals P006](../proposals/index.md) · [§ 6. Nullable ownership](../standard/nullability.md)
+
+## D007. Suspension inference
+
+Propagate suspension through direct calls and module metadata. Starting a CLR task and waiting for its result are separate operations.
+
+[Proposals P007](../proposals/index.md) · [§ 7. Suspension inference](../standard/async.md)

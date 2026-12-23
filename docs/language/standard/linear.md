@@ -40,3 +40,5 @@ Open questions include how to declare terminal operations and who owns the trans
 [1. Ownership transfer](ownership.md) · [2. Borrowing and lifetimes](borrowing.md)
 
 [Proposals](../proposals/index.md) · [Design decisions](../decisions/index.md)
+
+For [deferred cleanup](defer.md), check the operations that actually run on each exit. An `errdefer` rollback alone leaves the obligation open on an early `Ok` path without commit or transfer.
