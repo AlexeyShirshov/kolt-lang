@@ -20,3 +20,5 @@
   href: standard/nullability.md
 - name: "7. Suspension inference"
   href: standard/async.md
+- name: "8. CLR interoperability"
+  href: standard/interop.md

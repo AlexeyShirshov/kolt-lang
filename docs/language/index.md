@@ -2,7 +2,7 @@
 
 [Русский](ru/index.md)
 
-The draft covers Kolt extensions for ownership, linear obligations, cleanup, error propagation, nullable ownership and suspension inference. For the underlying syntax see the [Kotlin specification](https://kotlinlang.org/spec/).
+The draft covers Kolt extensions for ownership, linear obligations, cleanup, error propagation, nullable ownership, suspension inference and CLR interoperability. For the underlying syntax see the [Kotlin specification](https://kotlinlang.org/spec/).
 
 - [Proposals](proposals/index.md) — problems, alternatives and open questions.
 - [Design decisions](decisions/index.md) — the rationale for each design choice.
@@ -17,5 +17,6 @@ The draft covers Kolt extensions for ownership, linear obligations, cleanup, err
 - [5. Result and error propagation](standard/errors.md)
 - [6. Nullable ownership](standard/nullability.md)
 - [7. Suspension inference](standard/async.md)
+- [8. CLR interoperability](standard/interop.md)
 
 To propose a change, describe the affected clause, motivation, alternatives and positive and negative examples. Record the decision with its rationale, then update the affected clauses in both languages. Track compiler support separately.

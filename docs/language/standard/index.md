@@ -2,7 +2,7 @@
 
 [Kolt language extensions](../index.md) · [Русский](../ru/standard/index.md) · Working draft
 
-The draft covers Kolt extensions for ownership, linear obligations, cleanup, error propagation, nullable ownership and suspension inference. The following rules describe the design. Verify compiler support separately.
+The draft covers Kolt extensions for ownership, linear obligations, cleanup, error propagation, nullable ownership, suspension inference and CLR interoperability. The following rules describe the design. Verify compiler support separately.
 
 [1. Ownership transfer](ownership.md) — Who may use a value after a call?
 
@@ -17,6 +17,8 @@ The draft covers Kolt extensions for ownership, linear obligations, cleanup, err
 [6. Nullable ownership](nullability.md) — When does an optional resource need closing?
 
 [7. Suspension inference](async.md) — Which calls propagate suspension?
+
+[8. CLR interoperability](interop.md) — When may a CLR method retain a reference?
 
 ## Notation and scope
 

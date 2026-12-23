@@ -61,3 +61,9 @@ Requiring a modifier on every wrapper duplicates the effect of the underlying ca
 **Open question** — Which lifetimes can safely span a thread change?
 
 [Design decisions D007](../decisions/index.md) · [§ 7. Suspension inference](../standard/async.md)
+
+## P008. CLR interoperability
+
+Two methods accepting the same array may sort it in place or store it indefinitely. Treating both as temporary loans permits unsafe reuse. Treating both as escapes prevents reuse after sorting. Express retention separately from representation.
+
+[Design decisions D008](../decisions/index.md) · [§ 8. CLR interoperability](../standard/interop.md)

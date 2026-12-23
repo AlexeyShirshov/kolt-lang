@@ -20,3 +20,5 @@
   href: standard/nullability.md
 - name: "7. Вывод эффекта suspend"
   href: standard/async.md
+- name: "8. Взаимодействие с CLR"
+  href: standard/interop.md

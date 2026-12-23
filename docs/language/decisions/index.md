@@ -47,3 +47,9 @@ Preserve ownership tracking through `T?`. Only a present resource carries its in
 Propagate suspension through direct calls and module metadata. Starting a CLR task and waiting for its result are separate operations.
 
 [Proposals P007](../proposals/index.md) · [§ 7. Suspension inference](../standard/async.md)
+
+## D008. CLR interoperability
+
+Separate the CLR representation requirement from access rights and retention. Bind contracts to overloads. A verified or trusted temporary loan preserves ownership. Explicit escape permits retention and ends local ownership. External resource obligations need a separate protocol.
+
+[Proposals P008](../proposals/index.md) · [§ 8. CLR interoperability](../standard/interop.md)
