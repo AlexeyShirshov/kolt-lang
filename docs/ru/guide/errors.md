@@ -25,7 +25,7 @@ fun transfer(from: Account, to: Account, amount: Decimal): Result<Unit, Transfer
     errdefer { tx.rollback() }
 
     try {
-        try tx.withdraw(from, amount)
+        tx.withdraw(from, amount)
     } catch (e: BusinessError) {
         return Err(TransferError.WithdrawFailed(e))
     }
@@ -36,7 +36,9 @@ fun transfer(from: Account, to: Account, amount: Decimal): Result<Unit, Transfer
 }
 ```
 
-Внешний `try { … } catch` задаёт область обработки. Внутренний `try` извлекает результат списания. Обычный вызов без префикса просто вернул бы значение `Result`. Вариант `WithdrawFailed(e)` сохраняет исходную причину. Преобразование выполняется без `mapError`.
+Здесь `tx.withdraw(from, amount)` — отдельная инструкция внутри `try`. При `Err` управление переходит в `catch`, где `WithdrawFailed(e)` сохраняет исходную причину. При успехе выполнение продолжается после блока.
+
+Для ручной обработки напишите `val result = tx.withdraw(from, amount)`. В переменной сохранится `Ok` или `Err` без перехода в `catch`. Чтобы получить само значение и передать ошибку обработчику, используйте `val amount = try getAmount()`.
 
 Если обработчик полностью устраняет ошибку, выполнение продолжается после блока. Функция, которая обрабатывает все ошибки локально, может вернуть обычное значение. Для исключений CLR сохраняется обычный `try { … } catch` с типом исключения.
 

@@ -32,6 +32,8 @@ Register `defer` for every covered exit and `errdefer` for error exits. Reverse 
 
 Use prefix `try` to extract success or propagate failure. A typed local handler can change the error type without requiring a separate mapping operator. Use unary precedence so that `try read() + 1` extracts the result before addition. A following block selects the existing Kotlin block form.
 
+In a protected `try` body, propagate errors implicitly only for standalone calls whose `Result` is discarded. Assignments preserve `Result`. Explicit `try` extracts the successful value. Moving a binding into the block therefore preserves its inferred type.
+
 [Proposals P005](../proposals/index.md) · [§ 5. Result and error propagation](../standard/errors.md)
 
 ## D006. Nullable ownership

@@ -40,6 +40,8 @@ Repeating cleanup before every return makes early exits easy to miss. Register c
 
 Manual branching on every `Result` obscures the successful path. Prefix `try` keeps propagation visible while allowing a small handler to translate one error.
 
+Requiring `try withdraw()` inside a protected block repeats `try`. Unwrapping every call would change the type of `val result = withdraw()`. Limit implicit propagation to standalone calls with discarded results.
+
 **Open question** — How should overlapping error handlers be diagnosed?
 
 [Design decisions D005](../decisions/index.md) · [§ 5. Result and error propagation](../standard/errors.md)
