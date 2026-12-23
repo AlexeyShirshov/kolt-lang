@@ -32,13 +32,25 @@ Two holders cannot both consume the same exclusive token. For a linear token, a 
 
 ### How do `obligated` and `owned` differ?
 
-`owned` identifies who owns a particular value. The `obligated` class modifier assigns an obligation to each instance. Type theory calls this requirement linearity.
+`owned` identifies who owns a particular value. The `obligated` modifier on a class or interface assigns an obligation to each instance. Type theory calls this requirement linearity.
 
 ```kotlin
 obligated class Transaction
 ```
 
 In this example the owner must commit, roll back, or transfer ownership together with that obligation. If a function only reads the state through a `borrowed Transaction` parameter, the owner still owes completion.
+
+### What if the protocol belongs to an interface?
+
+In an alternative design, put the obligation on the interface.
+
+```kotlin
+obligated interface Transaction
+interface DbTransaction : Transaction
+class SqlTransaction : DbTransaction
+```
+
+Every `SqlTransaction` inherits the obligation through `DbTransaction`. Repeating `obligated` is optional. An implementation cannot weaken the contract. Viewing the same instance as `Transaction` or casting it back cannot discharge or duplicate its obligation. See [§ 3.3](../../language/standard/linear.md).
 
 ### Why use `give tx`?
 

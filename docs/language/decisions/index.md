@@ -6,13 +6,13 @@ Working design. These records do not establish compiler support.
 
 ## D001. Ownership transfer
 
-Use `give` in argument position and `owned` on the receiving parameter. A `given` result transfers ownership back to the caller. Making the direction visible lets a reader identify the last use of the old owner.
+Use `give` in argument position and `owned` on the receiving parameter. A `given` result transfers ownership back to the caller. Making the direction visible lets a reader identify the last use of the old owner. In a local initializer or assignment, `give` changes owners without exiting the function.
 
 [Proposals](../proposals/index.md) · [§ 1. Ownership transfer](../standard/ownership.md)
 
 ## D002. Borrowing and lifetimes
 
-Separate shared reads from exclusive mutable access. Use `borrowed` for parameters and `lent` for results so that a returned loan remains tied to its source.
+Separate shared reads from exclusive mutable access. Use `borrowed` for parameters and `lent` for results so that a returned loan remains tied to its source. A `borrowed` local may hold either kind of loan until its last use.
 
 [Proposals](../proposals/index.md) · [§ 2. Borrowing and lifetimes](../standard/borrowing.md)
 
@@ -44,7 +44,7 @@ Preserve ownership tracking through `T?`. Only a present resource carries its in
 
 ## D007. Suspension inference
 
-Propagate suspension through direct calls and module metadata. Starting a CLR task and waiting for its result are separate operations.
+Propagate suspension through direct calls and module metadata. Starting a CLR task and waiting for its result are separate operations. Preserve explicit `suspend`, infer through recursive groups and use function types for indirect calls. Diagnose changes to a published effect. Awaiting preserves the distinction between failure and cancellation.
 
 [Proposals P007](../proposals/index.md) · [§ 7. Suspension inference](../standard/async.md)
 
