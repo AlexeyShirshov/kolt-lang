@@ -4,3 +4,5 @@
   href: getting-started/
 - name: "Руководство пользователя"
   href: guide/
+- name: "Спецификация языка"
+  href: ../language/ru/

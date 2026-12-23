@@ -1,0 +1,8 @@
+- name: "Kolt language extensions"
+  href: index.md
+- name: "1. Ownership transfer"
+  href: ownership.md
+- name: "2. Borrowing and lifetimes"
+  href: borrowing.md
+- name: "3. Linear types and obligations"
+  href: linear.md

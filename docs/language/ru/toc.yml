@@ -1,0 +1,8 @@
+- name: "Расширения языка Kolt"
+  href: index.md
+- name: "1. Передача владения"
+  href: ownership.md
+- name: "2. Заимствования и время жизни"
+  href: borrowing.md
+- name: "3. Линейные типы и обязательства"
+  href: linear.md

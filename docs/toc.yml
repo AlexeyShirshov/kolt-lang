@@ -4,6 +4,8 @@
   href: getting-started/
 - name: "Guide"
   href: guide/
+- name: "Language specification"
+  href: language/en/
 - name: "Reference"
   href: reference/
 - name: "Compiler engine"
