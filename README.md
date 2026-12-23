@@ -8,7 +8,7 @@ Our goal is performance comparable to Rust and C++, with evidence from equivalen
 
 ## Language specification
 
-[Ownership and linear types](docs/language/en/index.md) · [Владение и линейные типы](docs/language/ru/index.md) (working draft)
+[Ownership and linear types](docs/language/index.md) · [Владение и линейные типы](docs/ru/language/index.md) (working draft)
 
 ## Get started
 

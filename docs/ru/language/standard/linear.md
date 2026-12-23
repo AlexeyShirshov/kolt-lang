@@ -1,6 +1,6 @@
 # 3. Линейные типы и обязательства
 
-[Проект спецификации](index.md) · [English](../en/linear.md) · Рабочий проект
+[Проект спецификации](index.md) · [English](../../../language/standard/linear.md) · Рабочий проект
 
 ```ebnf
 obligatedClass = "obligated" classDeclaration
@@ -39,4 +39,4 @@ fun finish(success: Boolean) {
 
 [1. Передача владения](ownership.md) · [2. Заимствования и время жизни](borrowing.md)
 
-[Предложения](../../proposals/ru/index.md) · [Решения](../../decisions/ru/index.md)
+[Предложения](../proposals/index.md) · [Решения](../decisions/index.md)

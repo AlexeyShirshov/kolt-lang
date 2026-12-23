@@ -1,6 +1,6 @@
 # 1. Ownership transfer
 
-[Draft specification](index.md) · [Русский](../ru/ownership.md) · Working draft
+[Draft specification](index.md) · [Русский](../../ru/language/standard/ownership.md) · Working draft
 
 ```ebnf
 ownedType = "owned" type
@@ -29,4 +29,4 @@ Appending `a[0]` is a compile-time error. Even when the same array comes back, o
 
 [2. Borrowing and lifetimes](borrowing.md) · [3. Linear types and obligations](linear.md)
 
-[Proposals](../../proposals/en/index.md) · [Design decisions](../../decisions/en/index.md)
+[Proposals](../proposals/index.md) · [Design decisions](../decisions/index.md)

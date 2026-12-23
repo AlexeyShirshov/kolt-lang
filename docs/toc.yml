@@ -5,7 +5,7 @@
 - name: "Guide"
   href: guide/
 - name: "Language specification"
-  href: language/en/
+  href: language/
 - name: "Reference"
   href: reference/
 - name: "Compiler engine"

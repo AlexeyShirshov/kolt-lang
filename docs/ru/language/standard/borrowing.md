@@ -1,6 +1,6 @@
 # 2. Заимствования и время жизни
 
-[Проект спецификации](index.md) · [English](../en/borrowing.md) · Рабочий проект
+[Проект спецификации](index.md) · [English](../../../language/standard/borrowing.md) · Рабочий проект
 
 ```ebnf
 borrowParameter = "borrowed" [ "mutable" ] type
@@ -34,4 +34,4 @@ println(v[0])
 
 [1. Передача владения](ownership.md)
 
-[Предложения](../../proposals/ru/index.md) · [Решения](../../decisions/ru/index.md)
+[Предложения](../proposals/index.md) · [Решения](../decisions/index.md)

@@ -1,6 +1,6 @@
 # 3. Linear types and obligations
 
-[Draft specification](index.md) · [Русский](../ru/linear.md) · Working draft
+[Draft specification](index.md) · [Русский](../../ru/language/standard/linear.md) · Working draft
 
 ```ebnf
 obligatedClass = "obligated" classDeclaration
@@ -39,4 +39,4 @@ Open questions include how to declare terminal operations and who owns the trans
 
 [1. Ownership transfer](ownership.md) · [2. Borrowing and lifetimes](borrowing.md)
 
-[Proposals](../../proposals/en/index.md) · [Design decisions](../../decisions/en/index.md)
+[Proposals](../proposals/index.md) · [Design decisions](../decisions/index.md)

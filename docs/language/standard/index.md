@@ -1,6 +1,6 @@
 # Draft specification
 
-[Kolt language extensions](../../en/index.md) · [Русский](../ru/index.md) · Working draft
+[Kolt language extensions](../index.md) · [Русский](../../ru/language/standard/index.md) · Working draft
 
 This specification covers only Kolt extensions for ownership and linear types. Unmarked constructs retain their Kotlin meaning. The draft describes proposed checks. Compiler support must be verified separately.
 
@@ -14,4 +14,4 @@ This specification covers only Kolt extensions for ownership and linear types. U
 
 Each grammar fragment extends the corresponding Kotlin position. Quoted words are literal tokens. `|` separates alternatives and `[ ]` marks an optional part. `type`, `expression` and `classDeclaration` refer to [Kotlin grammar](https://kotlinlang.org/spec/syntax-and-grammar.html). Examples illustrate the rules. Signatures without bodies denote assumed contracts.
 
-[Ownership course](../../../guide/ownership/index.md)
+[Ownership course](../../guide/ownership/index.md)

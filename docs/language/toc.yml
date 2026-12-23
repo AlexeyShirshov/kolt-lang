@@ -1,14 +1,14 @@
 - name: "Kolt language extensions"
   href: index.md
 - name: "Proposals"
-  href: ../proposals/en/index.md
+  href: proposals/index.md
 - name: "Design decisions"
-  href: ../decisions/en/index.md
+  href: decisions/index.md
 - name: "Draft specification"
-  href: ../standard/en/index.md
+  href: standard/index.md
 - name: "1. Ownership transfer"
-  href: ../standard/en/ownership.md
+  href: standard/ownership.md
 - name: "2. Borrowing and lifetimes"
-  href: ../standard/en/borrowing.md
+  href: standard/borrowing.md
 - name: "3. Linear types and obligations"
-  href: ../standard/en/linear.md
+  href: standard/linear.md

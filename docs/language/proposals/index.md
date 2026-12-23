@@ -1,6 +1,6 @@
 # Proposals
 
-[Kolt language extensions](../../en/index.md) · [Русский](../ru/index.md)
+[Kolt language extensions](../index.md) · [Русский](../../ru/language/proposals/index.md)
 
 Working design. These records do not establish compiler support.
 
@@ -10,7 +10,7 @@ A call such as `process(a)` hides whether the caller may reuse `a`. Mark the tra
 
 **Open question** — How should overload resolution handle candidates with different ownership contracts?
 
-[Design decisions](../../decisions/en/index.md) · [§ 1. Ownership transfer](../../standard/en/ownership.md)
+[Design decisions](../decisions/index.md) · [§ 1. Ownership transfer](../standard/ownership.md)
 
 ## P002. Borrowing and lifetimes
 
@@ -18,7 +18,7 @@ A checksum needs read access while an in-place sort needs exclusive access. A si
 
 **Open question** — How should a returned loan identify its source when several parameters could supply it?
 
-[Design decisions](../../decisions/en/index.md) · [§ 2. Borrowing and lifetimes](../../standard/en/borrowing.md)
+[Design decisions](../decisions/index.md) · [§ 2. Borrowing and lifetimes](../standard/borrowing.md)
 
 ## P003. Linear types and obligations
 
@@ -26,4 +26,4 @@ An owner can leave a transaction unfinished. Requiring every owned value to be c
 
 **Open question** — How should a failed commit report who must complete the transaction?
 
-[Design decisions](../../decisions/en/index.md) · [§ 3. Linear types and obligations](../../standard/en/linear.md)
+[Design decisions](../decisions/index.md) · [§ 3. Linear types and obligations](../standard/linear.md)

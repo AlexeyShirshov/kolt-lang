@@ -1,6 +1,6 @@
 # 2. Borrowing and lifetimes
 
-[Draft specification](index.md) · [Русский](../ru/borrowing.md) · Working draft
+[Draft specification](index.md) · [Русский](../../ru/language/standard/borrowing.md) · Working draft
 
 ```ebnf
 borrowParameter = "borrowed" [ "mutable" ] type
@@ -34,4 +34,4 @@ A `lent T` result permits reading. `lent mutable T` requires exclusive access to
 
 [1. Ownership transfer](ownership.md)
 
-[Proposals](../../proposals/en/index.md) · [Design decisions](../../decisions/en/index.md)
+[Proposals](../proposals/index.md) · [Design decisions](../decisions/index.md)
