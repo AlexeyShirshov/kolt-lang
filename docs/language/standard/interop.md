@@ -26,15 +26,29 @@ managedOwner
     ;
 
 managedParameter
-    : 'managed' (borrowParameter | 'escape' type)
+    : 'managed' (borrowParameter | 'escaped' type)
     ;
 
 escapeArgument
-    : 'escape' '(' expression ')'
+    : 'escape' expression
     ;
 ```
 
 These fragments use [ownedType](ownership.md) and [borrowParameter](borrowing.md). For an array, `managed` requires a CLR array of the expected type. It grants no permission to retain a reference. A native buffer alone cannot satisfy a parameter requiring a CLR array.
+
+### Inferring managed for local arrays
+
+A local owner may omit `managed`. The compiler combines the representation requirements of all uses of the same array over its lifetime. If any selected overload requires a CLR array, the compiler infers `managed` for that array from creation. An explicit `managed` remains binding even when no use requires it.
+
+```kotlin
+val numbers: owned IntArray = intArrayOf(3, 1, 2)
+System.Array.Sort(lend mutable numbers)
+println(numbers[0])
+```
+
+With the trusted contract in § 8.3, the selected `Array.Sort<int>(int[])` requires `managed` and the owner reads 1 after the call. A `Span<int>` parameter alone imposes no such requirement (§ 8.5). Omitting the modifier does not guarantee native storage.
+
+Inference concerns representation only. It cannot turn a loan into an escape or establish `noescape` from the CLR type. Retention still requires explicit `escape` (§ 8.4).
 
 ## 8.3 Borrowing and noescape
 
@@ -54,14 +68,18 @@ The compiler establishes `noescape` for a call when verified or explicitly trust
 
 ## 8.4 Escaping references
 
+A `managed escaped T` parameter permits retention after the call. `escaped` means the value leaves Kolt’s lifetime control at transfer, even if the method does not retain the reference.
+
+In argument position, `escape` is a prefix keyword like `give` and `lend`. The parentheses in the example belong to the call to `External.Save`.
+
 ```kotlin
-external fun External.Save(data: managed escape IntArray): Unit
+external fun External.Save(data: managed escaped IntArray): Unit
 
 val numbers: managed owned IntArray = intArrayOf(3, 1, 2)
-External.Save(escape(numbers))
+External.Save(escape numbers)
 ```
 
-The method may keep the reference. At transfer the array must already be a regular managed object. No conflicting loan may be live. The local owner loses access, so appending `println(numbers[0])` is a compile-time error. Unlike `give`, `escape` establishes no new tracked owner. A borrow cannot authorize this operation.
+At transfer the array must already be a regular managed object. No conflicting loan may be live. The local owner loses access, so appending `println(numbers[0])` is a compile-time error. Unlike `give`, `escape` establishes no new tracked owner. A borrow cannot authorize this operation.
 
 ## 8.5 `Span<T>` and `ReadOnlySpan<T>`
 

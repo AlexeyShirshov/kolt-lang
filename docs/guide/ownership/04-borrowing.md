@@ -64,9 +64,9 @@ The array was mutable throughout. Access permissions changed. This model has no 
 | --- | --- |
 | `give` transfers ownership | Kolt tracks the new owner. |
 | A function returns `lent` or `lent mutable` | Kolt ties the result to its source and limits access accordingly. |
-| `escape(numbers)` hands the array to external code | Kolt loses control of the array’s lifetime. The GC tracks reachability. |
+| `escape numbers` hands the array to external code | Kolt loses control of the array’s lifetime. The GC tracks reachability. |
 
-This is why the borrowing table has no `escape borrowed` row. Borrowing preserves lifetime control. The .NET boundary uses the separate `managed escape IntArray` contract to relinquish that control. See the [External.Save example](#externalsave).
+This is why the borrowing table has no `escaped borrowed` row. Borrowing preserves lifetime control. The .NET boundary uses the separate `managed escaped IntArray` contract to relinquish that control. See the [External.Save example](#externalsave).
 
 **Why does the compiler use `noescape`?** This internal analysis result means no access to the argument survives through a particular call. It is omitted from signatures. A `lent` result can outlive the call while Kolt still tracks the borrow. External calls require verified or explicitly trusted retention information. The `int[]` type alone cannot supply it.
 
@@ -338,20 +338,20 @@ The IL path can construct the span directly. In the proposed native path, `proce
 Now an external method stores the array in a static field. This example marks the exit from deterministic ownership explicitly.
 
 ```kotlin
-external fun External.Save(data: managed escape IntArray): Unit
+external fun External.Save(data: managed escaped IntArray): Unit
 
 val numbers: managed owned IntArray = intArrayOf(3, 1, 2)
-External.Save(escape(numbers))
+External.Save(escape numbers)
 // release(give numbers)  Invalid. Lifetime control has been lost.
 ```
 
-`escape(numbers)` consumes the local ownership right. Unlike `give`, it leaves no new owner that the compiler can track. The array must already be in ordinary GC-managed storage at the handoff. The GC then tracks reachability. Retention alone does not establish a memory leak.
+`escape numbers` consumes the local ownership right. Unlike `give`, it leaves no new owner that the compiler can track. The array must already be in ordinary GC-managed storage at the handoff. The GC then tracks reachability. Retention alone does not establish a memory leak.
 
 Safe code cannot silently turn a borrow into an `escape`. A method with unknown retention behavior cannot receive a scoped borrow. A resource that requires explicit close also needs a contract naming who will close it. GC alone cannot provide that guarantee.
 
 ## Check your understanding
 
-How do `return numbers`, `give numbers` and `External.Save(escape(numbers))` differ?
+How do `return numbers`, `give numbers` and `External.Save(escape numbers)` differ?
 
 <details><summary>Answer</summary>
 

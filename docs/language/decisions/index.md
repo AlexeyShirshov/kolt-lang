@@ -52,4 +52,8 @@ Propagate suspension through direct calls and module metadata. Starting a CLR ta
 
 Separate the CLR representation requirement from access rights and retention. Bind contracts to overloads. A verified or trusted temporary loan preserves ownership. Explicit escape permits retention and ends local ownership. External resource obligations need a separate protocol.
 
+Infer `managed` for a local array from the requirements of all its uses, including selected CLR overloads. Honor an explicit `managed` even for span-only use. Keep `escape` explicit and establish `noescape` independently through analysis or a trusted contract.
+
+Use `managed escaped T` for the parameter and `escape x` at the call site. Kolt relinquishes lifetime control at transfer even if the method never retains the reference.
+
 [Proposals P008](../proposals/index.md) · [§ 8. CLR interoperability](../standard/interop.md)
