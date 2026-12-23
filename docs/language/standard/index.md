@@ -1,6 +1,6 @@
 # Draft specification
 
-[Kolt language extensions](../index.md) · [Русский](../../ru/language/standard/index.md) · Working draft
+[Kolt language extensions](../index.md) · [Русский](../ru/standard/index.md) · Working draft
 
 This specification covers only Kolt extensions for ownership and linear types. Unmarked constructs retain their Kotlin meaning. The draft describes proposed checks. Compiler support must be verified separately.
 

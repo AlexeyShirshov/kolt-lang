@@ -1,6 +1,6 @@
 # Решения
 
-[Расширения языка Kolt](../index.md) · [English](../../../language/decisions/index.md)
+[Расширения языка Kolt](../index.md) · [English](../../decisions/index.md)
 
 Рабочий проект. Эти записи не подтверждают поддержку в компиляторе.
 

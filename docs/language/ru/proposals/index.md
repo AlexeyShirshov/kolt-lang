@@ -1,6 +1,6 @@
 # Предложения
 
-[Расширения языка Kolt](../index.md) · [English](../../../language/proposals/index.md)
+[Расширения языка Kolt](../index.md) · [English](../../proposals/index.md)
 
 Рабочий проект. Эти записи не подтверждают поддержку в компиляторе.
 

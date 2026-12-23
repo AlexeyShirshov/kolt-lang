@@ -1,6 +1,6 @@
 # 1. Передача владения
 
-[Проект спецификации](index.md) · [English](../../../language/standard/ownership.md) · Рабочий проект
+[Проект спецификации](index.md) · [English](../../standard/ownership.md) · Рабочий проект
 
 ```ebnf
 ownedType = "owned" type

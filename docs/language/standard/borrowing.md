@@ -1,6 +1,6 @@
 # 2. Borrowing and lifetimes
 
-[Draft specification](index.md) · [Русский](../../ru/language/standard/borrowing.md) · Working draft
+[Draft specification](index.md) · [Русский](../ru/standard/borrowing.md) · Working draft
 
 ```ebnf
 borrowParameter = "borrowed" [ "mutable" ] type

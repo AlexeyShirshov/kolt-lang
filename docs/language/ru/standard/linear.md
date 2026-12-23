@@ -1,6 +1,6 @@
 # 3. Линейные типы и обязательства
 
-[Проект спецификации](index.md) · [English](../../../language/standard/linear.md) · Рабочий проект
+[Проект спецификации](index.md) · [English](../../standard/linear.md) · Рабочий проект
 
 ```ebnf
 obligatedClass = "obligated" classDeclaration

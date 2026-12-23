@@ -1,6 +1,6 @@
 # Расширения языка Kolt
 
-[English](../../language/index.md)
+[English](../index.md)
 
 Раздел описывает только владение и линейные типы. Базовый синтаксис определяет [спецификация Kotlin](https://kotlinlang.org/spec/).
 

@@ -1,6 +1,6 @@
 # 1. Ownership transfer
 
-[Draft specification](index.md) · [Русский](../../ru/language/standard/ownership.md) · Working draft
+[Draft specification](index.md) · [Русский](../ru/standard/ownership.md) · Working draft
 
 ```ebnf
 ownedType = "owned" type

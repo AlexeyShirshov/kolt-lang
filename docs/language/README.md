@@ -1,6 +1,6 @@
 # Kolt language extensions
 
-[English](index.md) · [Русский](../ru/language/index.md)
+[English](index.md) · [Русский](ru/index.md)
 
 - [Proposals](proposals/index.md) document problems and alternatives.
 - [Decisions](decisions/index.md) record design choices and rationale.

@@ -1,6 +1,6 @@
 # Design decisions
 
-[Kolt language extensions](../index.md) · [Русский](../../ru/language/decisions/index.md)
+[Kolt language extensions](../index.md) · [Русский](../ru/decisions/index.md)
 
 Working design. These records do not establish compiler support.
 

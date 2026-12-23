@@ -1,6 +1,6 @@
 # Proposals
 
-[Kolt language extensions](../index.md) · [Русский](../../ru/language/proposals/index.md)
+[Kolt language extensions](../index.md) · [Русский](../ru/proposals/index.md)
 
 Working design. These records do not establish compiler support.
 

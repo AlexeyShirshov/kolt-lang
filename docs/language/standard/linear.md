@@ -1,6 +1,6 @@
 # 3. Linear types and obligations
 
-[Draft specification](index.md) · [Русский](../../ru/language/standard/linear.md) · Working draft
+[Draft specification](index.md) · [Русский](../ru/standard/linear.md) · Working draft
 
 ```ebnf
 obligatedClass = "obligated" classDeclaration

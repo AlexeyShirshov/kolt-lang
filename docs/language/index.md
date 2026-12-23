@@ -1,6 +1,6 @@
 # Kolt language extensions
 
-[Русский](../ru/language/index.md)
+[Русский](ru/index.md)
 
 This section covers ownership and linear types only. For the underlying syntax see the [Kotlin specification](https://kotlinlang.org/spec/).
 
