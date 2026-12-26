@@ -1,0 +1,173 @@
+--- a/src/coreclr/gc/gc.cpp
++++ b/src/coreclr/gc/gc.cpp
+@@ -55,6 +55,54 @@
+ #include "gcimpl.h"
+ #include "gcpriv.h"
+
++#if defined(BUILD_AS_STANDALONE) && !defined(USE_REGIONS) && !defined(MULTIPLE_HEAPS) && defined(HOST_UNIX) && defined(TARGET_AMD64)
++#define KOLT_NOESCAPE_PROBE
++static thread_local bool noescape_probe_armed;
++static thread_local bool noescape_probe_active;
++static thread_local heap_segment* noescape_probe_region;
++static thread_local uintptr_t noescape_payload;
++static thread_local uintptr_t noescape_begin;
++static thread_local uintptr_t noescape_end;
++static thread_local int noescape_observed_phase;
++static thread_local bool noescape_collected;
++static constexpr size_t noescape_region_flag = 4096;
++// .NET 10.0.0 Linux x64 SZARRAY: method table pointer, length, padding.
++static constexpr size_t int_array_data_offset = 16;
++static constexpr size_t target_bytes = 16408;
++
++extern "C" __attribute__ ((visibility ("default")))
++int KoltNoEscapeArm ()
++{
++    if (noescape_probe_armed || noescape_payload)
++        return 0;
++    noescape_probe_armed = true;
++    return 1;
++}
++
++extern "C" __attribute__ ((visibility ("default")))
++int KoltNoEscapeObserve (const uint8_t* data, int phase)
++{
++    uintptr_t address = reinterpret_cast<uintptr_t> (data);
++    if (!noescape_payload || phase != noescape_observed_phase + 1 || phase > 4)
++        return -1;
++
++    if (phase <= 2)
++    {
++        if (address != noescape_payload || (phase == 2 && !noescape_collected))
++            return -1;
++        fprintf (stderr, "TARGET_MATCH id=1 phase=%d data=%p\n", phase, (const void*)data);
++    }
++    else
++    {
++        if (address >= noescape_begin && address < noescape_end)
++            return -1;
++        fprintf (stderr, "EXTERNAL_OUTSIDE phase=%d data=%p\n", phase, (const void*)data);
++    }
++    noescape_observed_phase = phase;
++    return phase <= 2 ? 1 : 0;
++}
++#endif
++
+ #ifdef TARGET_AMD64
+ #define USE_VXSORT
+ #else
+@@ -17846,7 +17894,13 @@
+ #endif //FEATURE_LOH_COMPACTION
+
+             // must fit exactly or leave formattable space
+-            if ((diff == 0) || (diff >= (ptrdiff_t)Align (min_obj_size, align_const)))
++#ifdef KOLT_NOESCAPE_PROBE
++            heap_segment* owner = (gen_number == poh_generation) ? find_segment (free_list, FALSE) : nullptr;
++            bool ordinary_region = !owner || !(owner->flags & noescape_region_flag);
++#else
++            bool ordinary_region = true;
++#endif
++            if (ordinary_region && ((diff == 0) || (diff >= (ptrdiff_t)Align (min_obj_size, align_const))))
+             {
+ #ifdef BACKGROUND_GC
+ #ifdef MULTIPLE_HEAPS
+@@ -18100,6 +18154,13 @@
+
+     while (seg)
+     {
++#ifdef KOLT_NOESCAPE_PROBE
++        if (seg->flags & noescape_region_flag)
++        {
++            seg = heap_segment_next_rw (seg);
++            continue;
++        }
++#endif
+ #ifdef BACKGROUND_GC
+         if (seg->flags & heap_segment_flags_uoh_delete)
+         {
+@@ -18896,6 +18957,34 @@
+                                           uint32_t flags,
+                                           int align_const)
+ {
++#ifdef KOLT_NOESCAPE_PROBE
++    if (noescape_probe_active && gen_number == poh_generation)
++    {
++        BOOL did_full_compact_gc, commit_failed;
++        enter_msl_status status = msl_entered;
++        heap_segment* region = get_uoh_segment (gen_number, get_uoh_seg_size (size),
++                                               &did_full_compact_gc, &status);
++        if (!region || status != msl_entered ||
++            heap_segment_allocated (region) != heap_segment_mem (region))
++            abort ();
++
++        // The one-shot route bypasses ordinary free lists and existing regions.
++        // Allocate at the start of this newly attached POH region using stock
++        // accounting, zeroing and synchronization; normal GC still traces it.
++        region->flags |= noescape_region_flag;
++#ifdef BACKGROUND_GC
++        bgc_record_uoh_allocation (gen_number, size);
++#endif
++        const size_t pad = Align (min_obj_size, align_const);
++        if (!a_fit_segment_end_p (gen_number, region, size - pad, acontext, flags,
++                                  align_const, &commit_failed))
++            abort ();
++        acontext->alloc_limit += pad;
++        generation_end_seg_allocated (generation_of (gen_number)) += size;
++        noescape_probe_region = region;
++        return a_state_can_allocate;
++    }
++#endif
+     enter_msl_status msl_status = msl_entered;
+
+     // No variable values should be "carried over" from one state to the other.
+@@ -50593,6 +50682,32 @@
+
+     assert(size < loh_size_threshold || (flags & GC_ALLOC_LARGE_OBJECT_HEAP));
+
++#ifdef KOLT_NOESCAPE_PROBE
++    if (noescape_probe_armed && size == target_bytes && flags == 0)
++    {
++        noescape_probe_armed = false;
++        noescape_probe_region = nullptr;
++        noescape_probe_active = true;
++        newAlloc = (Object*) hp->allocate_uoh_object (size, flags, poh_generation, acontext->alloc_bytes_uoh);
++        noescape_probe_active = false;
++        heap_segment* region = noescape_probe_region;
++        noescape_probe_region = nullptr;
++        uint8_t* object = (uint8_t*)newAlloc;
++        if (!region || !object || hp->find_segment (object, FALSE) != region ||
++            heap_segment_mem (region) != object ||
++            !(region->flags & noescape_region_flag) ||
++            object + size > heap_segment_allocated (region))
++            abort ();
++        noescape_payload = reinterpret_cast<uintptr_t> (object + int_array_data_offset);
++        noescape_begin = reinterpret_cast<uintptr_t> (heap_segment_mem (region));
++        noescape_end = reinterpret_cast<uintptr_t> (heap_segment_reserved (region));
++        fprintf (stderr,
++                 "PLACEMENT id=1 domain=NoEscape object=%p data=%p region=%p begin=%p allocated=%p reserved=%p live_bytes=%zu\n",
++                 (void*)object, (void*)noescape_payload, (void*)region, (void*)noescape_begin,
++                 (void*)heap_segment_allocated (region), (void*)noescape_end, size);
++    }
++    else
++#endif
+     if (flags & GC_ALLOC_USER_OLD_HEAP)
+     {
+         // The LOH always guarantees at least 8-byte alignment, regardless of platform. Moreover it doesn't
+@@ -50865,9 +50980,18 @@
+     if (CollectionCountAtEntry == CurrentCollectionCount)
+     {
+         goto retry;
+     }
+
++#ifdef KOLT_NOESCAPE_PROBE
++    if (noescape_observed_phase == 1 && !noescape_collected &&
++        (mode & collection_blocking) && generation == max_generation)
++    {
++        noescape_collected = true;
++        fprintf (stderr, "COLLECTOR_COMPLETE id=1 generation=%d count_before=%zu count_after=%zu\n",
++                 generation, CollectionCountAtEntry, CurrentCollectionCount);
++    }
++#endif
+     return S_OK;
+ }
+
+ size_t
