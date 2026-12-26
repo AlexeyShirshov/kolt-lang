@@ -291,7 +291,7 @@ jobs:
 
   # Keep the historical `verify` required-check name while exposing each shard's own failure.
   verify:
-    needs: [verify_core, verify_nunit, verify_corpus, frontend, packaged-sdk]
+    needs: [verify_core, verify_nunit, verify_corpus, frontend, frontend-sdk, packaged-sdk]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -302,18 +302,39 @@ jobs:
           NUNIT_RESULT: ${{ needs.verify_nunit.result }}
           CORPUS_RESULT: ${{ needs.verify_corpus.result }}
           FRONTEND_RESULT: ${{ needs.frontend.result }}
+          FRONTEND_SDK_RESULT: ${{ needs['frontend-sdk'].result }}
           PACKAGED_SDK_RESULT: ${{ needs['packaged-sdk'].result }}
         run: |
           echo "verify-core shards: $SHARD_RESULT"
           echo "NUnit shards: $NUNIT_RESULT"
           echo "test corpus: $CORPUS_RESULT"
           echo "frontend component: $FRONTEND_RESULT"
+          echo "packaged DotNet frontend: $FRONTEND_SDK_RESULT"
           echo "packaged-sdk: $PACKAGED_SDK_RESULT"
           test "$SHARD_RESULT" = success
           test "$NUNIT_RESULT" = success
           test "$CORPUS_RESULT" = success
           test "$FRONTEND_RESULT" = success
+          test "$FRONTEND_SDK_RESULT" = success
           test "$PACKAGED_SDK_RESULT" = success
+
+  frontend-sdk:
+    needs: prerequisites
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/dotnet/sdk:10.0
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ci-nuget-feed
+          path: build/nuget-feed
+      - shell: bash
+        run: |
+          test "$(cat build/nuget-feed/source-commit.txt)" = "$GITHUB_SHA"
+          version="$(dotnet msbuild packaging/Kolt.Toolchain/Kolt.Toolchain.pack.csproj -getProperty:KoltVersionCore)"
+          bash tests/frontend-parser/run.sh
+          bash tests/packaged-sdk/dotnet-frontend.sh build/nuget-feed "$version"
 
   # ---- the packaged-nupkg release gate (Linux), distinct + release-blocking (GitHub #160) ---------
   packaged-sdk:
