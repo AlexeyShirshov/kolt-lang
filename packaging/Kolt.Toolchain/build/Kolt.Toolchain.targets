@@ -4,6 +4,10 @@
      (eng/KotlinClr.targets) imports it explicitly. The packaged SDK companion under buildMultiTargeting handles
      cross-targeting outer builds. Tool paths come from Kolt.Toolchain.props ($(Kolt*)). -->
 <Project>
+  <UsingTask TaskName="Kolt.Build.CompileDotNetFrontend" AssemblyFile="$(KoltBuildTasks)" Runtime="NET"
+             Condition="'$(MSBuildRuntimeType)' == 'Core'" />
+  <UsingTask TaskName="Kolt.Build.CompileDotNetFrontend" AssemblyFile="$(KoltBuildTasks)" Runtime="NET"
+             TaskFactory="TaskHostFactory" Condition="'$(MSBuildRuntimeType)' == 'Full'" />
   <UsingTask TaskName="Kolt.Build.WriteCompilerPluginArguments" AssemblyFile="$(KoltBuildTasks)" Runtime="NET"
              Condition="'$(MSBuildRuntimeType)' == 'Core'" />
   <UsingTask TaskName="Kolt.Build.WriteCompilerPluginArguments" AssemblyFile="$(KoltBuildTasks)" Runtime="NET"
@@ -24,6 +28,10 @@
     <KoltDll2KlibJobs Condition="'$(KoltDll2KlibJobs)' == ''">$([System.Environment]::ProcessorCount)</KoltDll2KlibJobs>
     <KoltCirFormat Condition="'$(KoltCirFormat)' == ''">json</KoltCirFormat>
     <KoltBirFormat Condition="'$(KoltBirFormat)' == ''">json</KoltBirFormat>
+    <KoltFrontend Condition="'$(KoltFrontend)' == ''">Kotlin</KoltFrontend>
+    <KoltDotNetCompiler Condition="'$(KoltDotNetCompiler)' == ''">$(KoltToolchainDir)semantic/Kolt.Semantic.dll</KoltDotNetCompiler>
+    <_KoltFrontendCompileTarget Condition="'$(KoltFrontend)' == 'DotNet'">KoltCompileDotNetFrontend</_KoltFrontendCompileTarget>
+    <_KoltFrontendCompileTarget Condition="'$(KoltFrontend)' != 'DotNet'">KotlinCompile</_KoltFrontendCompileTarget>
     <!-- CLR targeting packs exceed the upstream CLI's 64-entry ZIP cache. Keep project builds bounded but avoid
          reopening the usual reference universe on every metadata query; zero disables caching. -->
     <KoltKlibZipFileAccessorCacheLimit Condition="'$(KoltKlibZipFileAccessorCacheLimit)' == ''">256</KoltKlibZipFileAccessorCacheLimit>
@@ -245,7 +253,45 @@
        @(_KoltRuntimeReference)), or the per-TFM source set / a non-file compile OPTION changes
        ($(KoltCompileOptionsManifest)). KoltResolveReferenceSets
        is a direct dependency so the @(_Kolt*Reference) items exist when these Inputs are evaluated. -->
-  <Target Name="KotlinCompile" BeforeTargets="CoreCompile"
+  <Target Name="KoltCompileFrontend" BeforeTargets="CoreCompile"
+          DependsOnTargets="KoltValidateFrontend;$(_KoltFrontendCompileTarget)" />
+
+  <Target Name="KoltValidateFrontend">
+    <Error Condition="'$(KoltFrontend)' != 'Kotlin' and '$(KoltFrontend)' != 'DotNet'"
+           Text="KoltFrontend must be Kotlin or DotNet." />
+    <Error Condition="'$(KoltFrontend)' == 'DotNet' and !Exists('$(KoltDotNetCompiler)')"
+           Text="The selected Kolt DotNet frontend is missing: $(KoltDotNetCompiler)." />
+    <Error Condition="'$(KoltFrontend)' == 'DotNet' and ('@(KoltCommon)' != '' or '@(KoltCompilerPlugin)' != '' or '@(KoltCompilerPluginOption)' != '' or '$(KoltKotcOptions)' != '' or '$(KoltBirFormat)' != 'json')"
+           Text="The Kolt DotNet frontend does not support Kotlin compiler options, compiler plugins, common sources or non-JSON BIR." />
+  </Target>
+
+  <Target Name="KoltComputeDotNetFrontendInputs"
+          DependsOnTargets="KoltResolveReferenceSets">
+    <PropertyGroup>
+      <!-- The DotNet frontend emits JSON BIR and does not run Kotlin's option target. -->
+      <_KoltBirFormat>json</_KoltBirFormat>
+    </PropertyGroup>
+    <ItemGroup>
+      <_KoltDotNetCompilerInput Include="$([System.IO.Path]::GetDirectoryName('$(KoltDotNetCompiler)'))/*" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(KoltCompileOptionsManifest)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="frontend=DotNet;compiler=$(KoltDotNetCompiler);@(KotlinCompile->'source=%(FullPath)');@(_KoltCompileReference->'compile-ref=%(FullPath)')" />
+  </Target>
+
+  <Target Name="KoltCompileDotNetFrontend"
+          DependsOnTargets="KoltComputeDotNetFrontendInputs"
+          Inputs="@(KotlinCompile);@(_KoltDotNetCompilerInput);$(KoltCompileOptionsManifest);@(_KoltCompileReference)"
+          Outputs="$(KoltIntermediateBirPath)/.stamp">
+    <RemoveDir Directories="$(KoltIntermediateBirPath)" />
+    <MakeDir Directories="$(KoltIntermediateBirPath)" />
+    <Message Importance="high" Text="Kolt: DotNet frontend compiling @(KotlinCompile->Count()) source file(s) -> BIR" />
+    <CompileDotNetFrontend Compiler="$(KoltDotNetCompiler)" BirDirectory="$(KoltIntermediateBirPath)"
+                           ProjectDirectory="$(MSBuildProjectDirectory)"
+                           Sources="@(KotlinCompile)" CompileReferences="@(_KoltCompileReference)" />
+    <Touch Files="$(KoltIntermediateBirPath)/.stamp" AlwaysCreate="true" />
+  </Target>
+
+  <Target Name="KotlinCompile"
           DependsOnTargets="KoltGenerateReferenceKlibs;KoltResolveReferenceSets;KoltComputeCompileOptions"
           Inputs="@(KotlinCompile);$(KoltCompiler);$(KoltCompilerFingerprint);@(_KoltStdlibInput);@(_KoltFrontendMetadataInput);$(KoltCompileOptionsManifest);@(_KoltCompileReference);@(_KoltRuntimeReference)"
           Outputs="$(KoltIntermediateBirPath)/.stamp">
@@ -327,7 +373,7 @@
        Reflection-restricted mode has a distinct output stamp so changing publish mode cannot suppress KOLTSTAR001
        through an ordinary-build cache hit. -->
   <Target Name="KoltBir2Cir" BeforeTargets="KoltIlEmit"
-          DependsOnTargets="KotlinCompile;KoltResolveReferenceSets;KoltComputeBir2CirModeStamp"
+          DependsOnTargets="KoltCompileFrontend;KoltResolveReferenceSets;KoltComputeBir2CirModeStamp"
           Inputs="$(KoltIntermediateBirPath)/.stamp;$(KoltBir2Cir)" Outputs="$(_KoltBir2CirModeStamp)">
     <ItemGroup>
       <_KoltBir Include="$(KoltIntermediateBirPath)/*.bir.$(_KoltBirFormat)" />
