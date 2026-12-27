@@ -1,0 +1,17 @@
+external checkpoint copy n=2 — evidence record (written separately; status NOT changed after this copy)
+
+source:      /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+destination: /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+mode: copy (not move)
+sha256 source:      f4d376f383c174d744e99560ccb7cb3e13b20666ebde0c5561f933143d5d1730
+sha256 destination: f4d376f383c174d744e99560ccb7cb3e13b20666ebde0c5561f933143d5d1730
+hashes equal at copy time: yes (cmp exit 0; sizes both 20917 bytes)
+(copy) command: cp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+copy exit: 0
+UTC timestamp (observed immediately after copy in same shell call): 2026-12-27T08:59:17Z
+authorization: driver dispatch (corrective DO n=2 freeze) — same primary-authorized destination, prior procedure; no other outside writes
+superseded attestation: prior PRIMARY ATTESTATION binds only to status sha256 a9e5d446e800fc1dde19f17624d4c6bf9467ccdc951e703f953b96e95280b9f6 (n=1 pair) and is NOT assumed applicable to this n=2 pair
+attestation: PENDING fresh primary verification of this pair before recheck relies on B4; do not assume old attestation covers sha256 f4d376f3…
+frozen candidate (original, unchanged): .pdca/issue-104-105/rv1/baseline-b1-b4.md sha256 c0e07f4b69033f7f0a9c28149f35e10228e7fb82293137939b28462ff3bc35f1
+corrected candidate (distinct file): .pdca/issue-104-105/rv1/baseline-b1-b4-corrected.md sha256 0e621cff38dd6917f84e4348032f0090ca71ce8b20f940dcc893cef7df10532d
+counters at freeze: N=1, r=1, n=2/3, rv1

@@ -1,0 +1,91 @@
+## toplevel
+$ git rev-parse --show-toplevel
+exit=0
+/home/alex/sources/kolt-lang-worktrees/issue-104-105
+
+## branch
+$ git branch --show-current
+exit=0
+experiment/104-105-native-async
+
+## HEAD
+$ git rev-parse HEAD
+exit=0
+a35bd10c25993937e578e981adc92c2c908fc7a4
+
+## HEAD-short-log
+$ git log --oneline -3
+exit=0
+a35bd10c2 Merge pull request #112 from AlexeyShirshov/issue/62-gc-artifacts
+00e636086 Publish reproducible CoreCLR GC experiment artifacts (#62)
+fee47e6fc Merge pull request #109 from AlexeyShirshov/experiment/34-noescape-gc
+
+## status-porcelain-b
+$ git status --porcelain=v1 -b
+exit=0
+## experiment/104-105-native-async...origin/release/0.2.0
+
+## upstream
+$ git rev-parse --abbrev-ref --symbolic-full-name @{upstream}
+exit=0
+origin/release/0.2.0
+
+## upstream-head
+$ git rev-parse @{upstream}
+exit=0
+a35bd10c25993937e578e981adc92c2c908fc7a4
+
+## delta-log fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4
+$ git log --oneline fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4
+exit=0
+a35bd10c2 Merge pull request #112 from AlexeyShirshov/issue/62-gc-artifacts
+00e636086 Publish reproducible CoreCLR GC experiment artifacts (#62)
+
+## delta-stat fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4
+$ git diff --stat fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4
+exit=0
+ .pdca/issue-62/rv1/gc/Probe.csproj            |   13 +
+ .pdca/issue-62/rv1/gc/Program.cs              |  122 ++
+ .pdca/issue-62/rv1/gc/README.md               |   34 +
+ .pdca/issue-62/rv1/gc/analyze.py              |  118 ++
+ .pdca/issue-62/rv1/gc/attempts/1/metrics.json | 2656 +++++++++++++++++++++++++
+ .pdca/issue-62/rv1/gc/global.json             |    1 +
+ .pdca/issue-62/rv1/gc/kernel.c                |   20 +
+ .pdca/issue-62/rv1/gc/report.md               |   43 +
+ .pdca/issue-62/rv1/gc/reproduction.sha256     |  434 ++++
+ .pdca/issue-62/rv1/gc/run.sh                  |   39 +
+ .pdca/issue-62/rv1/gc/traces.tar.xz           |  Bin 0 -> 56939448 bytes
+ 11 files changed, 3480 insertions(+)
+
+## delta-names
+issue 104: exit=0 number=104 state=OPEN body_chars=5515
+issue 105: exit=0 number=105 state=OPEN body_chars=6981
+b1 toplevel: exit=0
+b1 branch: exit=0
+b1 HEAD: exit=0
+b1 HEAD-short-log: exit=0
+b1 status-porcelain-b: exit=0
+b1 upstream: exit=0
+b1 upstream-head: exit=0
+b1 delta-log fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4: exit=0
+b1 delta-stat fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4: exit=0
+b1 delta-names fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4: exit=0
+b1 worktrees: exit=0
+b2 uname: exit=0
+b2 os-release-5: exit=0
+b2 g++ --version: exit=0
+b2 gcc --version: exit=0
+b2 cmake --version: exit=0
+b2 dotnet --info: exit=0
+b2 ls /usr/lib/llvm-14: exit=0
+b2 ls /usr/lib/llvm*: exit=0
+b2 test IRBuilder.h: exit=1
+b2 test libLLVM: exit=1
+b2 ls uv headers/lib: exit=0
+b2 uv version grep: exit=0
+b2 ls /usr/lib/jvm: exit=2
+b2 java -version: exit=-1
+b2 dpkg llvm/clang/libuv: exit=0
+adr-diff: exit=0
+issue 104: exit=0 number=104 state=OPEN body_chars=5515
+issue 105: exit=0 number=105 state=OPEN body_chars=6981
