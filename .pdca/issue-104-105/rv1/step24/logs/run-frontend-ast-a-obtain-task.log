@@ -1,0 +1,82 @@
+# run run-frontend-ast-a-obtain-task.log
+recorded_utc_start=2026-12-27T16:35:54Z
+recorded_utc_end=2026-12-27T16:35:54Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/bin/Release/net10.0/kolt-frontend.dll', 'parse', '--dump-ast', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/a-obtain-task.kolt']
+exit=0
+--- stdout ---
+{
+  "kind": "file",
+  "span": {
+    "start": 0,
+    "length": 89
+  },
+  "package": null,
+  "packageSpan": null,
+  "imports": [
+    {
+      "kind": "import",
+      "path": "InteropProbe.Reader.ReadAsync",
+      "span": {
+        "start": 0,
+        "length": 38
+      }
+    }
+  ],
+  "functions": [
+    {
+      "kind": "function",
+      "name": "getTask",
+      "nameSpan": {
+        "start": 42,
+        "length": 7
+      },
+      "parameters": [],
+      "returnType": {
+        "kind": "type",
+        "name": "Unit",
+        "span": {
+          "start": 53,
+          "length": 4
+        }
+      },
+      "body": [
+        {
+          "kind": "local",
+          "name": "task",
+          "nameSpan": {
+            "start": 68,
+            "length": 4
+          },
+          "declaredType": null,
+          "mutable": false,
+          "initializer": {
+            "kind": "call",
+            "callee": "ReadAsync",
+            "calleeSpan": {
+              "start": 75,
+              "length": 9
+            },
+            "arguments": [],
+            "span": {
+              "start": 75,
+              "length": 11
+            }
+          },
+          "ownership": "none",
+          "ownershipSpan": null,
+          "span": {
+            "start": 64,
+            "length": 22
+          }
+        }
+      ],
+      "expressionBody": null,
+      "span": {
+        "start": 38,
+        "length": 50
+      }
+    }
+  ]
+}
+--- stderr ---

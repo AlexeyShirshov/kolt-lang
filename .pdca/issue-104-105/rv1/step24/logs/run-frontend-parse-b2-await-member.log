@@ -1,0 +1,9 @@
+# run run-frontend-parse-b2-await-member.log
+recorded_utc_start=2026-12-27T16:35:54Z
+recorded_utc_end=2026-12-27T16:35:54Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/bin/Release/net10.0/kolt-frontend.dll', 'parse', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/b2-await-member.kolt']
+exit=0
+--- stdout ---
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/b2-await-member.kolt: parsed 1 function(s), 1 import(s)
+--- stderr ---
