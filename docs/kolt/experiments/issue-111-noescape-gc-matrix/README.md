@@ -143,3 +143,35 @@ Corrective round 1 built the fixed probe into
 matrix DLL under `artifacts-probe/` stays byte-identical to the frozen
 runs; focused reruns used that fix1 DLL (see `REPORT.md` correction
 note).
+
+## B11 phase-attribution probe (`PhaseProbe/`, `REPORT-B11.md`)
+
+`PhaseProbe` is the single B5 cell (`int[4096]`, one thread, 20 cycles,
+stock vs region-per-window, live Gen2 at cycle 10, POST every cycle). It
+emits `Kolt.Issue111.Phase` EventSource markers at phase boundaries, so
+collecting that provider together with `--profile gc-collect` puts probe
+markers and GC events on the one `rel_ms` timeline of a single trace; no
+Stopwatch-to-trace clock calibration is used for attribution. Reproduce
+from the worktree root (in the campaign, each line through the wrapper
+as shown in `REPORT-B11.md`):
+
+```
+dotnet build docs/kolt/experiments/issue-111-noescape-gc-matrix/PhaseProbe/PhaseProbe.csproj -c Release --artifacts-path .pdca/issues-110-111/rv3/b11/artifacts-probe --nologo
+dotnet-trace collect --profile gc-collect --providers Kolt.Issue111.Phase:0xffffffffffffffff:4 --format Chromium --show-child-io -o .pdca/issues-110-111/rv3/b11/trace/stock-t1 -- dotnet .pdca/issues-110-111/rv3/b11/artifacts-probe/bin/PhaseProbe/release/PhaseProbe.dll stock
+dotnet-trace collect --profile gc-collect --providers Kolt.Issue111.Phase:0xffffffffffffffff:4 --format Chromium --show-child-io -o .pdca/issues-110-111/rv3/b11/trace/region-t1 -- dotnet .pdca/issues-110-111/rv3/b11/artifacts-probe/bin/PhaseProbe/release/PhaseProbe.dll region
+dotnet .pdca/issues-110-111/rv3/b11/artifacts-gcparse/bin/GcParse/release/GcParse.dll .pdca/issues-110-111/rv3/b11/trace/stock-t1
+dotnet .pdca/issues-110-111/rv3/b11/artifacts-gcparse/bin/GcParse/release/GcParse.dll .pdca/issues-110-111/rv3/b11/trace/region-t1
+python3 docs/kolt/experiments/issue-111-noescape-gc-matrix/Analysis/analyze_b11.py
+```
+
+`MatrixProbe.csproj` excludes `PhaseProbe/**/*.cs` for the same reason
+as `GcParse/**` (SDK globbing). The analyzer shipped in this directory
+(`Analysis/analyze_b11.py`) locates the evidence `rv3` ledger by itself
+and writes `analysis-b11.json/.md` under it, so the commands above run
+it from the tracked location. Entry-inside events are temporal links
+only: an entry episode has no `GC/Start`, a Triggered→Start association
+is claimed only on a Count match (absent from these Triggered payloads,
+so no association is claimed), triggers are not counted as separate
+GCs, no guarded upper candidate is presented, and memory is not
+measured in B11. See `REPORT-B11.md` for the measured results and
+limits.

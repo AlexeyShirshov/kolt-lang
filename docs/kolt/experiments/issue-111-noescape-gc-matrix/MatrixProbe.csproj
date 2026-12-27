@@ -12,5 +12,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="GcParse/**/*.cs" />
+    <Compile Remove="PhaseProbe/**/*.cs" />
   </ItemGroup>
 </Project>
