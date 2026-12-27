@@ -1,0 +1,784 @@
+# Step 15 run 002: accepted object + successor adapter/host; hook outcome BEFORE and AFTER yield confirmation inside generated coroutine + same-binary real success, injected-reject, async-error and cancel controls
+run_id=step15-run-002
+started_utc=2026-12-27T13:14:43Z
+ended_utc=2026-12-27T13:14:44Z
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105 (git rev-parse --show-toplevel exit 0: /home/alex/sources/kolt-lang-worktrees/issue-104-105)
+head=508c91a52389efb1ba2b86767f08878df860b7b4 (exit 0) branch=experiment/104-105-native-async (exit 0)
+gpp_version='g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0' (exit 0)
+uname_m='x86_64' (exit 0)
+llvm_config_version='14.0.0' (exit 0) llvm_bin=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+input_sha256:
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o sha256=c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step9/src/gen.cpp sha256=8f0a96934b0c2b5696ad5205c7527e1026d47b50e9d1ace629dcb54cea95eca3
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step9/ir/post-lowering.ll sha256=7f7fbbc179b8e4b2ed1fcbfe2965893dc917f89f340c77a5aa1992d4853c50df
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step14/src/host.cpp sha256=93677b7f3633014040788e9df9e4dce3f09f3a6a80177b817440b63c6b918a6b
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/src/host.cpp sha256=d354f915a0082ad2bbdd7eca887f8db9e3adf6d9577f6acc6528433adcbb3169
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/src/host.cpp sha256=d5017dd8f4f1a5e402248206b3662495abe420b2f4cbb0673ae0b61d39dc35f4
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/plan-step15-boundary.md sha256=9052ef61b6462ad610b57fa264d72eb53dfa106e11ff22543c19a9bb86d543dc
+fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/input.txt len=20 sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01 hex=6c696275762d686f73742d73746570322d6f6b0a seed=67 expected_byte=108
+inputdir=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/inputdir is_directory=True eisdir_rc=-21 ecanceled_rc=-125
+hook_payload=b'hook-step15-ok\n' len=15 hex=686f6f6b2d7374657031352d6f6b0a hook_seed=63 hook_first_byte=104 (distinct from fixture first byte 108)
+BUILD argv=['g++', '-std=c++20', '-O2', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/src/host.cpp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/host', '-luv'] exit=0 timeout=False
+stdout:
+(empty)
+stderr:
+(empty)
+exe=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/host size=57240 sha256=5239905229f007e8a2be3b6506dff14ef8e2e6128e9ce030fcaff47607155342
+HOST_HOOK_BEFORE argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/host', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/input.txt', '63', '--hook-outcome-before-yield'] exit=0 timeout=False kind=hook-outcome-before-yield-confirmation-no-libuv-read
+stdout:
+HOST_START loop_owner_tid=3863723 libuv_version=1.43.0 seed=63 op_ptr=0x5e2fd1acef90 buffer_ptr=0x5e2fd1acf659 read_req_ptr=0x5e2fd1acf168 inject_submit_failure=0 async_read_error=0 cancel_accepted_read=0 hook_before_yield=1 hook_after_yield=0 threadpool_env=unset
+EVENT seq=1 name=open_submit_returned tid=3863723 rc=0 req_ptr=0x5e2fd1acefb0
+EVENT seq=2 name=before_uv_run tid=3863723
+EVENT seq=3 name=open_callback tid=3863723 result=9 req_ptr=0x5e2fd1acefb0
+EVENT seq=4 name=open_cleanup tid=3863723 count=1 req_ptr=0x5e2fd1acefb0
+EVENT seq=5 name=suspend_read_call_begin tid=3863723 seed=63 op_ptr=0x5e2fd1acef90 buf_ptr=0x5e2fd1acf659 file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3863723 buf_ptr=0x5e2fd1acf659 buffer_ptr=0x5e2fd1acf659 buf_is_buffer=1 op_ptr=0x5e2fd1acef90 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3863723 rc=0 source=HOOK libuv_called=0 req_ptr=0x5e2fd1acf168 op_ptr=0x5e2fd1acef90 file=9
+EVENT seq=8 name=suspend_read_returned tid=3863723 handle_ptr=0x5e2fd1ad0ee0 done=0 op_ptr=0x5e2fd1acef90
+EVENT seq=9 name=hook_outcome_published tid=3863723 phase=before_yield source=HOOK libuv_called=0 read_req_submitted=0 tag=1 count=15 first_byte=104 error_rc=0 resume_count_at_publish=0 yield_confirmed_at_publish=0 handle_ptr=0x5e2fd1ad0ee0 op_ptr=0x5e2fd1acef90 hook_payload_hex=686f6f6b2d7374657031352d6f6b0a
+EVENT seq=10 name=yield_confirmed tid=3863723 handle_ptr=0x5e2fd1ad0ee0 op_ptr=0x5e2fd1acef90 read_req_ptr=0x5e2fd1acf168
+EVENT seq=11 name=hook_yield_recheck tid=3863723 found=1 tag=1 hook_published=1 yield_confirmed=1 resume_count=0 handle_ptr=0x5e2fd1ad0ee0 op_ptr=0x5e2fd1acef90
+EVENT seq=12 name=resume_begin tid=3863723 handle_ptr=0x5e2fd1ad0ee0 op_ptr=0x5e2fd1acef90 source=HOOK
+EVENT seq=13 name=adapter_outcome_tag_call tid=3863723 value=1 call_count=1 op_ptr=0x5e2fd1acef90
+EVENT seq=14 name=adapter_outcome_count_call tid=3863723 value=15 call_count=1 op_ptr=0x5e2fd1acef90
+EVENT seq=15 name=adapter_copied_first_byte_call tid=3863723 value=104 call_count=1 op_ptr=0x5e2fd1acef90
+EVENT seq=16 name=adapter_store_result_valid tid=3863723 value=1 call_count=1 op_ptr=0x5e2fd1acef90
+EVENT seq=17 name=resume_end tid=3863723 handle_ptr=0x5e2fd1ad0ee0 done=1 op_ptr=0x5e2fd1acef90
+EVENT seq=18 name=buffer_reusable_after_completion tid=3863723 buffer_ptr=0x5e2fd1acf659 source=HOOK
+EVENT seq=19 name=destroy_begin tid=3863723 handle_ptr=0x5e2fd1ad0ee0 done=1
+EVENT seq=20 name=destroy_end tid=3863723 handle_ptr=0x5e2fd1ad0ee0
+EVENT seq=21 name=close_submit_returned tid=3863723 rc=0 file=9 req_ptr=0x5e2fd1acf320
+EVENT seq=22 name=close_callback tid=3863723 result=0 req_ptr=0x5e2fd1acf320
+EVENT seq=23 name=close_cleanup tid=3863723 count=1 req_ptr=0x5e2fd1acf320
+UV_RUN_RC=0
+MODE=native_hook_before_yield_generated_coroutine
+SEED=63
+HANDLE_PTR=0x5e2fd1ad0ee0
+FRAME_DONE_BEFORE_RESUME=0
+FRAME_DONE_AT_RAMP_RETURN=0
+FRAME_DONE_AFTER_RESUME=1
+YIELD_CONFIRMED=1
+TERMINAL_REJECT_DETECTED=0
+SUBMIT_SOURCE=HOOK
+SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=NOT_CALLED
+READ_CALLBACK_COUNT=0
+READ_CALLBACK_RESULT=0
+READ_N=-1
+READ_HEX=
+COPIED_COUNT=15
+OUTCOME_TAG=1
+OUTCOME_ERROR_RC=0
+READ_CALLBACK_ERROR=0
+ASYNC_ERROR_NAME=NONE
+ASYNC_READ_ERROR_MODE=0
+CANCEL_ACCEPTED_READ_MODE=0
+CANCEL_ATTEMPTED=0
+CANCEL_RC=NOT_ATTEMPTED
+CANCEL_ACCEPTED=0
+CANCEL_DETECTED=0
+CANCEL_ERROR_NAME=NONE
+HOOK_BEFORE_YIELD_MODE=1
+HOOK_AFTER_YIELD_MODE=0
+HOOK_OUTCOME_PUBLISHED=1
+HOOK_PHASE=before_yield
+HOOK_OUTCOME_SEQ=9
+HOOK_PUBLISH_YIELD_CONFIRMED=0
+HOOK_PUBLISH_RESUME_COUNT=0
+HOOK_RECHECK_FOUND=1
+HOOK_RECHECK_SEQ=11
+HOOK_TIMER_START_RC=NOT_USED
+HOOK_TIMER_CALLBACK_COUNT=0
+HOOK_TIMER_CLOSE_COUNT=0
+HOOK_PAYLOAD_HEX=686f6f6b2d7374657031352d6f6b0a
+OUTCOME_SOURCE=HOOK
+BLOCKER_SUBMIT_RC=NOT_USED
+BLOCKER_AFTER_COUNT=0
+BLOCKER_AFTER_STATUS=0
+THREADPOOL_ENV=unset
+OUTCOME_COUNT=15
+COPIED_FIRST_BYTE=104
+RESUME_COUNT=1
+DESTROY_COUNT=1
+GENERATED_CLEANUP_CALLS=0
+PUBLISH_REJECTED_CALLS=0
+PUBLISH_REJECTED_RC=0
+TAG_GETTER_CALLS=1
+COUNT_GETTER_CALLS=1
+FIRST_GETTER_CALLS=1
+STORE_VALID_COUNT=1
+RESULT_VALID_STORED=1
+OPEN_CLEANUP_COUNT=1
+READ_CLEANUP_COUNT=0
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=OK_HOOK_BEFORE_YIELD_FROM_GENERATED
+LOOP_CLOSE_RC=0
+
+stderr:
+(empty)
+HOST_HOOK_AFTER argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/host', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/input.txt', '63', '--hook-outcome-after-yield'] exit=0 timeout=False kind=hook-outcome-after-yield-confirmation-no-libuv-read
+stdout:
+HOST_START loop_owner_tid=3863728 libuv_version=1.43.0 seed=63 op_ptr=0x5593445c4f90 buffer_ptr=0x5593445c5659 read_req_ptr=0x5593445c5168 inject_submit_failure=0 async_read_error=0 cancel_accepted_read=0 hook_before_yield=0 hook_after_yield=1 threadpool_env=unset
+EVENT seq=1 name=open_submit_returned tid=3863728 rc=0 req_ptr=0x5593445c4fb0
+EVENT seq=2 name=before_uv_run tid=3863728
+EVENT seq=3 name=open_callback tid=3863728 result=9 req_ptr=0x5593445c4fb0
+EVENT seq=4 name=open_cleanup tid=3863728 count=1 req_ptr=0x5593445c4fb0
+EVENT seq=5 name=suspend_read_call_begin tid=3863728 seed=63 op_ptr=0x5593445c4f90 buf_ptr=0x5593445c5659 file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3863728 buf_ptr=0x5593445c5659 buffer_ptr=0x5593445c5659 buf_is_buffer=1 op_ptr=0x5593445c4f90 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3863728 rc=0 source=HOOK libuv_called=0 req_ptr=0x5593445c5168 op_ptr=0x5593445c4f90 file=9
+EVENT seq=8 name=suspend_read_returned tid=3863728 handle_ptr=0x5593445c6ee0 done=0 op_ptr=0x5593445c4f90
+EVENT seq=9 name=yield_confirmed tid=3863728 handle_ptr=0x5593445c6ee0 op_ptr=0x5593445c4f90 read_req_ptr=0x5593445c5168
+EVENT seq=10 name=hook_timer_started tid=3863728 rc=0 timeout_ms=0 repeat_ms=0 timer_ptr=0x5593445c5558 op_ptr=0x5593445c4f90 handle_ptr=0x5593445c6ee0 yield_confirmed=1 resume_count=0
+EVENT seq=11 name=hook_timer_callback tid=3863728 count=1 timer_ptr=0x5593445c5558 op_ptr=0x5593445c4f90 handle_ptr=0x5593445c6ee0 yield_confirmed=1 resume_count=0
+EVENT seq=12 name=hook_outcome_published tid=3863728 phase=after_yield source=HOOK libuv_called=0 read_req_submitted=0 tag=1 count=15 first_byte=104 error_rc=0 resume_count_at_publish=0 yield_confirmed_at_publish=1 handle_ptr=0x5593445c6ee0 op_ptr=0x5593445c4f90 hook_payload_hex=686f6f6b2d7374657031352d6f6b0a
+EVENT seq=13 name=resume_begin tid=3863728 handle_ptr=0x5593445c6ee0 op_ptr=0x5593445c4f90 source=HOOK
+EVENT seq=14 name=adapter_outcome_tag_call tid=3863728 value=1 call_count=1 op_ptr=0x5593445c4f90
+EVENT seq=15 name=adapter_outcome_count_call tid=3863728 value=15 call_count=1 op_ptr=0x5593445c4f90
+EVENT seq=16 name=adapter_copied_first_byte_call tid=3863728 value=104 call_count=1 op_ptr=0x5593445c4f90
+EVENT seq=17 name=adapter_store_result_valid tid=3863728 value=1 call_count=1 op_ptr=0x5593445c4f90
+EVENT seq=18 name=resume_end tid=3863728 handle_ptr=0x5593445c6ee0 done=1 op_ptr=0x5593445c4f90
+EVENT seq=19 name=buffer_reusable_after_completion tid=3863728 buffer_ptr=0x5593445c5659 source=HOOK
+EVENT seq=20 name=destroy_begin tid=3863728 handle_ptr=0x5593445c6ee0 done=1
+EVENT seq=21 name=destroy_end tid=3863728 handle_ptr=0x5593445c6ee0
+EVENT seq=22 name=hook_timer_close_requested tid=3863728 timer_ptr=0x5593445c5558 op_ptr=0x5593445c4f90
+EVENT seq=23 name=close_submit_returned tid=3863728 rc=0 file=9 req_ptr=0x5593445c5320
+EVENT seq=24 name=close_callback tid=3863728 result=0 req_ptr=0x5593445c5320
+EVENT seq=25 name=close_cleanup tid=3863728 count=1 req_ptr=0x5593445c5320
+EVENT seq=26 name=hook_timer_closed tid=3863728 count=1 timer_ptr=0x5593445c5558 op_ptr=0x5593445c4f90
+UV_RUN_RC=0
+MODE=native_hook_after_yield_generated_coroutine
+SEED=63
+HANDLE_PTR=0x5593445c6ee0
+FRAME_DONE_BEFORE_RESUME=0
+FRAME_DONE_AT_RAMP_RETURN=0
+FRAME_DONE_AFTER_RESUME=1
+YIELD_CONFIRMED=1
+TERMINAL_REJECT_DETECTED=0
+SUBMIT_SOURCE=HOOK
+SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=NOT_CALLED
+READ_CALLBACK_COUNT=0
+READ_CALLBACK_RESULT=0
+READ_N=-1
+READ_HEX=
+COPIED_COUNT=15
+OUTCOME_TAG=1
+OUTCOME_ERROR_RC=0
+READ_CALLBACK_ERROR=0
+ASYNC_ERROR_NAME=NONE
+ASYNC_READ_ERROR_MODE=0
+CANCEL_ACCEPTED_READ_MODE=0
+CANCEL_ATTEMPTED=0
+CANCEL_RC=NOT_ATTEMPTED
+CANCEL_ACCEPTED=0
+CANCEL_DETECTED=0
+CANCEL_ERROR_NAME=NONE
+HOOK_BEFORE_YIELD_MODE=0
+HOOK_AFTER_YIELD_MODE=1
+HOOK_OUTCOME_PUBLISHED=1
+HOOK_PHASE=after_yield
+HOOK_OUTCOME_SEQ=12
+HOOK_PUBLISH_YIELD_CONFIRMED=1
+HOOK_PUBLISH_RESUME_COUNT=0
+HOOK_RECHECK_FOUND=0
+HOOK_RECHECK_SEQ=-1
+HOOK_TIMER_START_RC=0
+HOOK_TIMER_CALLBACK_COUNT=1
+HOOK_TIMER_CLOSE_COUNT=1
+HOOK_PAYLOAD_HEX=686f6f6b2d7374657031352d6f6b0a
+OUTCOME_SOURCE=HOOK
+BLOCKER_SUBMIT_RC=NOT_USED
+BLOCKER_AFTER_COUNT=0
+BLOCKER_AFTER_STATUS=0
+THREADPOOL_ENV=unset
+OUTCOME_COUNT=15
+COPIED_FIRST_BYTE=104
+RESUME_COUNT=1
+DESTROY_COUNT=1
+GENERATED_CLEANUP_CALLS=0
+PUBLISH_REJECTED_CALLS=0
+PUBLISH_REJECTED_RC=0
+TAG_GETTER_CALLS=1
+COUNT_GETTER_CALLS=1
+FIRST_GETTER_CALLS=1
+STORE_VALID_COUNT=1
+RESULT_VALID_STORED=1
+OPEN_CLEANUP_COUNT=1
+READ_CLEANUP_COUNT=0
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=OK_HOOK_AFTER_YIELD_FROM_GENERATED
+LOOP_CLOSE_RC=0
+
+stderr:
+(empty)
+HOST_CANCEL argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/host', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/input.txt', '67', '--cancel-accepted-read'] env={'UV_THREADPOOL_SIZE': '1'} exit=1 timeout=False kind=expected-negative-real-cancel-after-yield
+stdout:
+HOST_START loop_owner_tid=3863721 libuv_version=1.43.0 seed=67 op_ptr=0x63ef5a000fd0 buffer_ptr=0x63ef5a001699 read_req_ptr=0x63ef5a0011a8 inject_submit_failure=0 async_read_error=0 cancel_accepted_read=1 hook_before_yield=0 hook_after_yield=0 threadpool_env=1
+EVENT seq=1 name=open_submit_returned tid=3863721 rc=0 req_ptr=0x63ef5a000ff0
+EVENT seq=2 name=before_uv_run tid=3863721
+EVENT seq=3 name=open_callback tid=3863721 result=9 req_ptr=0x63ef5a000ff0
+EVENT seq=4 name=open_cleanup tid=3863721 count=1 req_ptr=0x63ef5a000ff0
+EVENT seq=5 name=suspend_read_call_begin tid=3863721 seed=67 op_ptr=0x63ef5a000fd0 buf_ptr=0x63ef5a001699 file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3863721 buf_ptr=0x63ef5a001699 buffer_ptr=0x63ef5a001699 buf_is_buffer=1 op_ptr=0x63ef5a000fd0 file=9
+EVENT seq=7 name=blocker_submit_returned tid=3863721 rc=0 req_ptr=0x63ef5a001518 read_req_ptr=0x63ef5a0011a8 op_ptr=0x63ef5a000fd0
+EVENT seq=8 name=blocker_started_observed tid=3863721 req_ptr=0x63ef5a001518 read_req_ptr=0x63ef5a0011a8 op_ptr=0x63ef5a000fd0
+EVENT seq=9 name=adapter_submit_read_returned tid=3863721 rc=0 source=LIBUV libuv_called=1 req_ptr=0x63ef5a0011a8 op_ptr=0x63ef5a000fd0 file=9
+EVENT seq=10 name=suspend_read_returned tid=3863721 handle_ptr=0x63ef5a002b90 done=0 op_ptr=0x63ef5a000fd0
+EVENT seq=11 name=yield_confirmed tid=3863721 handle_ptr=0x63ef5a002b90 op_ptr=0x63ef5a000fd0 read_req_ptr=0x63ef5a0011a8
+EVENT seq=12 name=cancel_requested tid=3863721 op_ptr=0x63ef5a000fd0 req_ptr=0x63ef5a0011a8 handle_ptr=0x63ef5a002b90
+EVENT seq=13 name=cancel_returned tid=3863721 rc=0 op_ptr=0x63ef5a000fd0 req_ptr=0x63ef5a0011a8
+EVENT seq=14 name=blocker_released tid=3863721 req_ptr=0x63ef5a001518 op_ptr=0x63ef5a000fd0
+EVENT seq=15 name=read_callback tid=3863721 result=-125 req_ptr=0x63ef5a0011a8 op_ptr=0x63ef5a000fd0
+EVENT seq=16 name=read_cleanup tid=3863721 count=1 req_ptr=0x63ef5a0011a8
+EVENT seq=17 name=outcome_published tid=3863721 tag=2 count=0 first_byte=0 error_rc=-125 op_ptr=0x63ef5a000fd0
+EVENT seq=18 name=resume_begin tid=3863721 handle_ptr=0x63ef5a002b90 op_ptr=0x63ef5a000fd0
+EVENT seq=19 name=adapter_outcome_tag_call tid=3863721 value=2 call_count=1 op_ptr=0x63ef5a000fd0
+EVENT seq=20 name=adapter_store_result_valid tid=3863721 value=0 call_count=1 op_ptr=0x63ef5a000fd0
+EVENT seq=21 name=resume_end tid=3863721 handle_ptr=0x63ef5a002b90 done=1 op_ptr=0x63ef5a000fd0
+EVENT seq=22 name=buffer_reusable_after_completion tid=3863721 buffer_ptr=0x63ef5a001699 req_ptr=0x63ef5a0011a8
+EVENT seq=23 name=destroy_begin tid=3863721 handle_ptr=0x63ef5a002b90 done=1
+EVENT seq=24 name=destroy_end tid=3863721 handle_ptr=0x63ef5a002b90
+EVENT seq=25 name=close_submit_returned tid=3863721 rc=0 file=9 req_ptr=0x63ef5a001360
+EVENT seq=26 name=blocker_after tid=3863721 status=0 req_ptr=0x63ef5a001518 op_ptr=0x63ef5a000fd0
+EVENT seq=27 name=close_callback tid=3863721 result=0 req_ptr=0x63ef5a001360
+EVENT seq=28 name=close_cleanup tid=3863721 count=1 req_ptr=0x63ef5a001360
+UV_RUN_RC=0
+MODE=native_cancel_generated_coroutine
+SEED=67
+HANDLE_PTR=0x63ef5a002b90
+FRAME_DONE_BEFORE_RESUME=0
+FRAME_DONE_AT_RAMP_RETURN=0
+FRAME_DONE_AFTER_RESUME=1
+YIELD_CONFIRMED=1
+TERMINAL_REJECT_DETECTED=0
+SUBMIT_SOURCE=LIBUV
+SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=0
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=-125
+READ_N=-1
+READ_HEX=
+COPIED_COUNT=0
+OUTCOME_TAG=2
+OUTCOME_ERROR_RC=-125
+READ_CALLBACK_ERROR=1
+ASYNC_ERROR_NAME=ECANCELED
+ASYNC_READ_ERROR_MODE=0
+CANCEL_ACCEPTED_READ_MODE=1
+CANCEL_ATTEMPTED=1
+CANCEL_RC=0
+CANCEL_ACCEPTED=1
+CANCEL_DETECTED=1
+CANCEL_ERROR_NAME=ECANCELED
+HOOK_BEFORE_YIELD_MODE=0
+HOOK_AFTER_YIELD_MODE=0
+HOOK_OUTCOME_PUBLISHED=0
+HOOK_PHASE=none
+HOOK_OUTCOME_SEQ=-1
+HOOK_PUBLISH_YIELD_CONFIRMED=-1
+HOOK_PUBLISH_RESUME_COUNT=-1
+HOOK_RECHECK_FOUND=0
+HOOK_RECHECK_SEQ=-1
+HOOK_TIMER_START_RC=NOT_USED
+HOOK_TIMER_CALLBACK_COUNT=0
+HOOK_TIMER_CLOSE_COUNT=0
+HOOK_PAYLOAD_HEX=
+OUTCOME_SOURCE=LIBUV_CALLBACK
+BLOCKER_SUBMIT_RC=0
+BLOCKER_AFTER_COUNT=1
+BLOCKER_AFTER_STATUS=0
+THREADPOOL_ENV=1
+OUTCOME_COUNT=0
+COPIED_FIRST_BYTE=0
+RESUME_COUNT=1
+DESTROY_COUNT=1
+GENERATED_CLEANUP_CALLS=0
+PUBLISH_REJECTED_CALLS=0
+PUBLISH_REJECTED_RC=0
+TAG_GETTER_CALLS=1
+COUNT_GETTER_CALLS=0
+FIRST_GETTER_CALLS=0
+STORE_VALID_COUNT=1
+RESULT_VALID_STORED=0
+OPEN_CLEANUP_COUNT=1
+READ_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=FAIL_READ_CANCELLED_FROM_GENERATED failure=real libuv cancellation of accepted read; terminal UV_ECANCELED callback; generated continuation handles it after the single resume
+LOOP_CLOSE_RC=0
+
+stderr:
+(empty)
+HOST_SUCCESS argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/host', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/input.txt', '67'] exit=0 timeout=False kind=success-control-same-binary
+stdout:
+HOST_START loop_owner_tid=3863733 libuv_version=1.43.0 seed=67 op_ptr=0x60cd462faf90 buffer_ptr=0x60cd462fb659 read_req_ptr=0x60cd462fb168 inject_submit_failure=0 async_read_error=0 cancel_accepted_read=0 hook_before_yield=0 hook_after_yield=0 threadpool_env=unset
+EVENT seq=1 name=open_submit_returned tid=3863733 rc=0 req_ptr=0x60cd462fafb0
+EVENT seq=2 name=before_uv_run tid=3863733
+EVENT seq=3 name=open_callback tid=3863733 result=9 req_ptr=0x60cd462fafb0
+EVENT seq=4 name=open_cleanup tid=3863733 count=1 req_ptr=0x60cd462fafb0
+EVENT seq=5 name=suspend_read_call_begin tid=3863733 seed=67 op_ptr=0x60cd462faf90 buf_ptr=0x60cd462fb659 file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3863733 buf_ptr=0x60cd462fb659 buffer_ptr=0x60cd462fb659 buf_is_buffer=1 op_ptr=0x60cd462faf90 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3863733 rc=0 source=LIBUV libuv_called=1 req_ptr=0x60cd462fb168 op_ptr=0x60cd462faf90 file=9
+EVENT seq=8 name=suspend_read_returned tid=3863733 handle_ptr=0x60cd462fcee0 done=0 op_ptr=0x60cd462faf90
+EVENT seq=9 name=yield_confirmed tid=3863733 handle_ptr=0x60cd462fcee0 op_ptr=0x60cd462faf90 read_req_ptr=0x60cd462fb168
+EVENT seq=10 name=read_callback tid=3863733 result=20 req_ptr=0x60cd462fb168 op_ptr=0x60cd462faf90
+EVENT seq=11 name=read_bytes_copied tid=3863733 count=20 first_byte=108 buffer_ptr=0x60cd462fb659 req_ptr=0x60cd462fb168
+EVENT seq=12 name=read_cleanup tid=3863733 count=1 req_ptr=0x60cd462fb168
+EVENT seq=13 name=outcome_published tid=3863733 tag=1 count=20 first_byte=108 error_rc=0 op_ptr=0x60cd462faf90
+EVENT seq=14 name=resume_begin tid=3863733 handle_ptr=0x60cd462fcee0 op_ptr=0x60cd462faf90
+EVENT seq=15 name=adapter_outcome_tag_call tid=3863733 value=1 call_count=1 op_ptr=0x60cd462faf90
+EVENT seq=16 name=adapter_outcome_count_call tid=3863733 value=20 call_count=1 op_ptr=0x60cd462faf90
+EVENT seq=17 name=adapter_copied_first_byte_call tid=3863733 value=108 call_count=1 op_ptr=0x60cd462faf90
+EVENT seq=18 name=adapter_store_result_valid tid=3863733 value=1 call_count=1 op_ptr=0x60cd462faf90
+EVENT seq=19 name=resume_end tid=3863733 handle_ptr=0x60cd462fcee0 done=1 op_ptr=0x60cd462faf90
+EVENT seq=20 name=buffer_reusable_after_completion tid=3863733 buffer_ptr=0x60cd462fb659 req_ptr=0x60cd462fb168
+EVENT seq=21 name=destroy_begin tid=3863733 handle_ptr=0x60cd462fcee0 done=1
+EVENT seq=22 name=destroy_end tid=3863733 handle_ptr=0x60cd462fcee0
+EVENT seq=23 name=close_submit_returned tid=3863733 rc=0 file=9 req_ptr=0x60cd462fb320
+EVENT seq=24 name=close_callback tid=3863733 result=0 req_ptr=0x60cd462fb320
+EVENT seq=25 name=close_cleanup tid=3863733 count=1 req_ptr=0x60cd462fb320
+UV_RUN_RC=0
+MODE=native_run_generated_coroutine
+SEED=67
+HANDLE_PTR=0x60cd462fcee0
+FRAME_DONE_BEFORE_RESUME=0
+FRAME_DONE_AT_RAMP_RETURN=0
+FRAME_DONE_AFTER_RESUME=1
+YIELD_CONFIRMED=1
+TERMINAL_REJECT_DETECTED=0
+SUBMIT_SOURCE=LIBUV
+SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=0
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=20
+READ_N=20
+READ_HEX=6c696275762d686f73742d73746570322d6f6b0a
+COPIED_COUNT=20
+OUTCOME_TAG=1
+OUTCOME_ERROR_RC=0
+READ_CALLBACK_ERROR=0
+ASYNC_ERROR_NAME=NONE
+ASYNC_READ_ERROR_MODE=0
+CANCEL_ACCEPTED_READ_MODE=0
+CANCEL_ATTEMPTED=0
+CANCEL_RC=NOT_ATTEMPTED
+CANCEL_ACCEPTED=0
+CANCEL_DETECTED=0
+CANCEL_ERROR_NAME=NONE
+HOOK_BEFORE_YIELD_MODE=0
+HOOK_AFTER_YIELD_MODE=0
+HOOK_OUTCOME_PUBLISHED=0
+HOOK_PHASE=none
+HOOK_OUTCOME_SEQ=-1
+HOOK_PUBLISH_YIELD_CONFIRMED=-1
+HOOK_PUBLISH_RESUME_COUNT=-1
+HOOK_RECHECK_FOUND=0
+HOOK_RECHECK_SEQ=-1
+HOOK_TIMER_START_RC=NOT_USED
+HOOK_TIMER_CALLBACK_COUNT=0
+HOOK_TIMER_CLOSE_COUNT=0
+HOOK_PAYLOAD_HEX=
+OUTCOME_SOURCE=LIBUV_CALLBACK
+BLOCKER_SUBMIT_RC=NOT_USED
+BLOCKER_AFTER_COUNT=0
+BLOCKER_AFTER_STATUS=0
+THREADPOOL_ENV=unset
+OUTCOME_COUNT=20
+COPIED_FIRST_BYTE=108
+RESUME_COUNT=1
+DESTROY_COUNT=1
+GENERATED_CLEANUP_CALLS=0
+PUBLISH_REJECTED_CALLS=0
+PUBLISH_REJECTED_RC=0
+TAG_GETTER_CALLS=1
+COUNT_GETTER_CALLS=1
+FIRST_GETTER_CALLS=1
+STORE_VALID_COUNT=1
+RESULT_VALID_STORED=1
+OPEN_CLEANUP_COUNT=1
+READ_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=OK
+LOOP_CLOSE_RC=0
+
+stderr:
+(empty)
+HOST_REJECT argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/host', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/input.txt', '67', '--inject-read-submit-failure'] exit=1 timeout=False kind=expected-negative-injected-reject-control
+stdout:
+HOST_START loop_owner_tid=3863738 libuv_version=1.43.0 seed=67 op_ptr=0x5d0ce59d2f90 buffer_ptr=0x5d0ce59d3659 read_req_ptr=0x5d0ce59d3168 inject_submit_failure=1 async_read_error=0 cancel_accepted_read=0 hook_before_yield=0 hook_after_yield=0 threadpool_env=unset
+EVENT seq=1 name=open_submit_returned tid=3863738 rc=0 req_ptr=0x5d0ce59d2fb0
+EVENT seq=2 name=before_uv_run tid=3863738
+EVENT seq=3 name=open_callback tid=3863738 result=9 req_ptr=0x5d0ce59d2fb0
+EVENT seq=4 name=open_cleanup tid=3863738 count=1 req_ptr=0x5d0ce59d2fb0
+EVENT seq=5 name=suspend_read_call_begin tid=3863738 seed=67 op_ptr=0x5d0ce59d2f90 buf_ptr=0x5d0ce59d3659 file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3863738 buf_ptr=0x5d0ce59d3659 buffer_ptr=0x5d0ce59d3659 buf_is_buffer=1 op_ptr=0x5d0ce59d2f90 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3863738 rc=-22 source=INJECTED libuv_called=0 req_ptr=0x5d0ce59d3168 op_ptr=0x5d0ce59d2f90 file=9
+EVENT seq=8 name=adapter_cleanup_request_once_from_generated tid=3863738 call_count=1 op_ptr=0x5d0ce59d2f90
+EVENT seq=9 name=read_cleanup tid=3863738 count=1 req_ptr=0x5d0ce59d3168
+EVENT seq=10 name=adapter_publish_submit_rejected_from_generated tid=3863738 rc=-22 call_count=1 op_ptr=0x5d0ce59d2f90
+EVENT seq=11 name=adapter_store_result_valid tid=3863738 value=0 call_count=1 op_ptr=0x5d0ce59d2f90
+EVENT seq=12 name=suspend_read_returned tid=3863738 handle_ptr=0x5d0ce59d4ee0 done=1 op_ptr=0x5d0ce59d2f90
+EVENT seq=13 name=terminal_submit_rejected_detected tid=3863738 handle_ptr=0x5d0ce59d4ee0 done=1 yield_confirmed=0 resume_count=0 read_callback_count=0 submit_source=INJECTED injected_rc=-22 op_ptr=0x5d0ce59d2f90
+EVENT seq=14 name=destroy_begin tid=3863738 handle_ptr=0x5d0ce59d4ee0 done=1
+EVENT seq=15 name=destroy_end tid=3863738 handle_ptr=0x5d0ce59d4ee0
+EVENT seq=16 name=buffer_reusable_after_completion tid=3863738 buffer_ptr=0x5d0ce59d3659 req_ptr=0x5d0ce59d3168
+EVENT seq=17 name=close_submit_returned tid=3863738 rc=0 file=9 req_ptr=0x5d0ce59d3320
+EVENT seq=18 name=close_callback tid=3863738 result=0 req_ptr=0x5d0ce59d3320
+EVENT seq=19 name=close_cleanup tid=3863738 count=1 req_ptr=0x5d0ce59d3320
+UV_RUN_RC=0
+MODE=native_reject_generated_coroutine_injected_submit
+SEED=67
+HANDLE_PTR=0x5d0ce59d4ee0
+FRAME_DONE_BEFORE_RESUME=1
+FRAME_DONE_AT_RAMP_RETURN=1
+FRAME_DONE_AFTER_RESUME=0
+YIELD_CONFIRMED=0
+TERMINAL_REJECT_DETECTED=1
+SUBMIT_SOURCE=INJECTED
+SUBMIT_RC=-22
+INJECTED_RC=-22
+LIBUV_RC=NOT_CALLED
+READ_CALLBACK_COUNT=0
+READ_CALLBACK_RESULT=0
+READ_N=-1
+READ_HEX=
+COPIED_COUNT=0
+OUTCOME_TAG=0
+OUTCOME_ERROR_RC=0
+READ_CALLBACK_ERROR=0
+ASYNC_ERROR_NAME=NONE
+ASYNC_READ_ERROR_MODE=0
+CANCEL_ACCEPTED_READ_MODE=0
+CANCEL_ATTEMPTED=0
+CANCEL_RC=NOT_ATTEMPTED
+CANCEL_ACCEPTED=0
+CANCEL_DETECTED=0
+CANCEL_ERROR_NAME=NONE
+HOOK_BEFORE_YIELD_MODE=0
+HOOK_AFTER_YIELD_MODE=0
+HOOK_OUTCOME_PUBLISHED=0
+HOOK_PHASE=none
+HOOK_OUTCOME_SEQ=-1
+HOOK_PUBLISH_YIELD_CONFIRMED=-1
+HOOK_PUBLISH_RESUME_COUNT=-1
+HOOK_RECHECK_FOUND=0
+HOOK_RECHECK_SEQ=-1
+HOOK_TIMER_START_RC=NOT_USED
+HOOK_TIMER_CALLBACK_COUNT=0
+HOOK_TIMER_CLOSE_COUNT=0
+HOOK_PAYLOAD_HEX=
+OUTCOME_SOURCE=NONE
+BLOCKER_SUBMIT_RC=NOT_USED
+BLOCKER_AFTER_COUNT=0
+BLOCKER_AFTER_STATUS=0
+THREADPOOL_ENV=unset
+OUTCOME_COUNT=0
+COPIED_FIRST_BYTE=0
+RESUME_COUNT=0
+DESTROY_COUNT=1
+GENERATED_CLEANUP_CALLS=1
+PUBLISH_REJECTED_CALLS=1
+PUBLISH_REJECTED_RC=-22
+TAG_GETTER_CALLS=0
+COUNT_GETTER_CALLS=0
+FIRST_GETTER_CALLS=0
+STORE_VALID_COUNT=1
+RESULT_VALID_STORED=0
+OPEN_CLEANUP_COUNT=1
+READ_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=FAIL_SUBMIT_REJECTED_FROM_GENERATED failure=generated coroutine handled injected submit rejection; no read callback/resume expected
+LOOP_CLOSE_RC=0
+
+stderr:
+(empty)
+HOST_ASYNC argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/host', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/inputdir', '67', '--async-read-error'] exit=1 timeout=False kind=expected-negative-real-async-error-control
+stdout:
+HOST_START loop_owner_tid=3863743 libuv_version=1.43.0 seed=67 op_ptr=0x5f7fc4186f90 buffer_ptr=0x5f7fc4187659 read_req_ptr=0x5f7fc4187168 inject_submit_failure=0 async_read_error=1 cancel_accepted_read=0 hook_before_yield=0 hook_after_yield=0 threadpool_env=unset
+EVENT seq=1 name=open_submit_returned tid=3863743 rc=0 req_ptr=0x5f7fc4186fb0
+EVENT seq=2 name=before_uv_run tid=3863743
+EVENT seq=3 name=open_callback tid=3863743 result=9 req_ptr=0x5f7fc4186fb0
+EVENT seq=4 name=open_cleanup tid=3863743 count=1 req_ptr=0x5f7fc4186fb0
+EVENT seq=5 name=suspend_read_call_begin tid=3863743 seed=67 op_ptr=0x5f7fc4186f90 buf_ptr=0x5f7fc4187659 file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3863743 buf_ptr=0x5f7fc4187659 buffer_ptr=0x5f7fc4187659 buf_is_buffer=1 op_ptr=0x5f7fc4186f90 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3863743 rc=0 source=LIBUV libuv_called=1 req_ptr=0x5f7fc4187168 op_ptr=0x5f7fc4186f90 file=9
+EVENT seq=8 name=suspend_read_returned tid=3863743 handle_ptr=0x5f7fc4188ee0 done=0 op_ptr=0x5f7fc4186f90
+EVENT seq=9 name=yield_confirmed tid=3863743 handle_ptr=0x5f7fc4188ee0 op_ptr=0x5f7fc4186f90 read_req_ptr=0x5f7fc4187168
+EVENT seq=10 name=read_callback tid=3863743 result=-21 req_ptr=0x5f7fc4187168 op_ptr=0x5f7fc4186f90
+EVENT seq=11 name=read_cleanup tid=3863743 count=1 req_ptr=0x5f7fc4187168
+EVENT seq=12 name=outcome_published tid=3863743 tag=2 count=0 first_byte=0 error_rc=-21 op_ptr=0x5f7fc4186f90
+EVENT seq=13 name=resume_begin tid=3863743 handle_ptr=0x5f7fc4188ee0 op_ptr=0x5f7fc4186f90
+EVENT seq=14 name=adapter_outcome_tag_call tid=3863743 value=2 call_count=1 op_ptr=0x5f7fc4186f90
+EVENT seq=15 name=adapter_store_result_valid tid=3863743 value=0 call_count=1 op_ptr=0x5f7fc4186f90
+EVENT seq=16 name=resume_end tid=3863743 handle_ptr=0x5f7fc4188ee0 done=1 op_ptr=0x5f7fc4186f90
+EVENT seq=17 name=buffer_reusable_after_completion tid=3863743 buffer_ptr=0x5f7fc4187659 req_ptr=0x5f7fc4187168
+EVENT seq=18 name=destroy_begin tid=3863743 handle_ptr=0x5f7fc4188ee0 done=1
+EVENT seq=19 name=destroy_end tid=3863743 handle_ptr=0x5f7fc4188ee0
+EVENT seq=20 name=close_submit_returned tid=3863743 rc=0 file=9 req_ptr=0x5f7fc4187320
+EVENT seq=21 name=close_callback tid=3863743 result=0 req_ptr=0x5f7fc4187320
+EVENT seq=22 name=close_cleanup tid=3863743 count=1 req_ptr=0x5f7fc4187320
+UV_RUN_RC=0
+MODE=native_async_error_generated_coroutine
+SEED=67
+HANDLE_PTR=0x5f7fc4188ee0
+FRAME_DONE_BEFORE_RESUME=0
+FRAME_DONE_AT_RAMP_RETURN=0
+FRAME_DONE_AFTER_RESUME=1
+YIELD_CONFIRMED=1
+TERMINAL_REJECT_DETECTED=0
+SUBMIT_SOURCE=LIBUV
+SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=0
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=-21
+READ_N=-1
+READ_HEX=
+COPIED_COUNT=0
+OUTCOME_TAG=2
+OUTCOME_ERROR_RC=-21
+READ_CALLBACK_ERROR=1
+ASYNC_ERROR_NAME=EISDIR
+ASYNC_READ_ERROR_MODE=1
+CANCEL_ACCEPTED_READ_MODE=0
+CANCEL_ATTEMPTED=0
+CANCEL_RC=NOT_ATTEMPTED
+CANCEL_ACCEPTED=0
+CANCEL_DETECTED=0
+CANCEL_ERROR_NAME=NONE
+HOOK_BEFORE_YIELD_MODE=0
+HOOK_AFTER_YIELD_MODE=0
+HOOK_OUTCOME_PUBLISHED=0
+HOOK_PHASE=none
+HOOK_OUTCOME_SEQ=-1
+HOOK_PUBLISH_YIELD_CONFIRMED=-1
+HOOK_PUBLISH_RESUME_COUNT=-1
+HOOK_RECHECK_FOUND=0
+HOOK_RECHECK_SEQ=-1
+HOOK_TIMER_START_RC=NOT_USED
+HOOK_TIMER_CALLBACK_COUNT=0
+HOOK_TIMER_CLOSE_COUNT=0
+HOOK_PAYLOAD_HEX=
+OUTCOME_SOURCE=LIBUV_CALLBACK
+BLOCKER_SUBMIT_RC=NOT_USED
+BLOCKER_AFTER_COUNT=0
+BLOCKER_AFTER_STATUS=0
+THREADPOOL_ENV=unset
+OUTCOME_COUNT=0
+COPIED_FIRST_BYTE=0
+RESUME_COUNT=1
+DESTROY_COUNT=1
+GENERATED_CLEANUP_CALLS=0
+PUBLISH_REJECTED_CALLS=0
+PUBLISH_REJECTED_RC=0
+TAG_GETTER_CALLS=1
+COUNT_GETTER_CALLS=0
+FIRST_GETTER_CALLS=0
+STORE_VALID_COUNT=1
+RESULT_VALID_STORED=0
+OPEN_CLEANUP_COUNT=1
+READ_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=FAIL_ASYNC_READ_ERROR_FROM_GENERATED failure=real libuv async read error in callback; generated continuation handles it after the single resume
+LOOP_CLOSE_RC=0
+
+stderr:
+(empty)
+INSPECT llvm-nm -g --defined-only exit=0 timeout=False
+stdout:
+000000000000d010 V DW.ref.__gxx_personality_v0
+0000000000008000 R _IO_stdin_used
+0000000000007690 W _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv
+00000000000076c0 W _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm
+0000000000007490 W _ZNSt7__cxx119to_stringEi
+000000000000a120 u _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+000000000000d018 D __TMC_END__
+000000000000d018 B __bss_start
+000000000000d000 D __data_start
+000000000000d008 D __dso_handle
+000000000000d018 D _edata
+000000000000d050 B _end
+0000000000007c88 T _fini
+0000000000002000 T _init
+0000000000004b60 T _start
+0000000000005a90 T adapter_cleanup_request_once
+00000000000053a0 T adapter_copied_first_byte
+0000000000007940 T adapter_coro_done
+0000000000005320 T adapter_outcome_count
+00000000000052a0 T adapter_outcome_tag
+0000000000005220 T adapter_publish_submit_rejected
+0000000000007950 T adapter_resume_or_destroy
+0000000000005420 T adapter_store_result_valid
+0000000000004e10 T adapter_submit_read
+000000000000d000 W data_start
+0000000000002300 T main
+000000000000d040 B stderr@GLIBC_2.2.5
+000000000000d020 B stdout@GLIBC_2.2.5
+0000000000007870 T suspend_read
+
+stderr:
+(empty)
+INSPECT llvm-nm -u exit=0
+stdout:
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 U _Unwind_Resume@GCC_3.0
+                 U _ZNSt18condition_variable10notify_allEv@GLIBCXX_3.4.11
+                 U _ZNSt18condition_variable4waitERSt11unique_lockISt5mutexE@GLIBCXX_3.4.30
+                 U _ZNSt18condition_variableC1Ev@GLIBCXX_3.4.11
+                 U _ZNSt18condition_variableD1Ev@GLIBCXX_3.4.11
+                 U _ZSt17__throw_bad_allocv@GLIBCXX_3.4
+                 U _ZSt20__throw_length_errorPKc@GLIBCXX_3.4
+                 U _ZSt20__throw_system_errori@GLIBCXX_3.4.11
+                 U _ZdlPvm@CXXABI_1.3.9
+                 U _Znwm@GLIBCXX_3.4
+                 w __cxa_finalize@GLIBC_2.2.5
+                 U __fprintf_chk@GLIBC_2.3.4
+                 w __gmon_start__
+                 U __gxx_personality_v0@CXXABI_1.3
+                 U __libc_start_main@GLIBC_2.34
+                 U __printf_chk@GLIBC_2.3.4
+                 U __stack_chk_fail@GLIBC_2.4
+                 U free@GLIBC_2.2.5
+                 U getenv@GLIBC_2.2.5
+                 U malloc@GLIBC_2.2.5
+                 U memcpy@GLIBC_2.14
+                 U memmove@GLIBC_2.2.5
+                 U memset@GLIBC_2.2.5
+                 U pthread_mutex_lock@GLIBC_2.2.5
+                 U pthread_mutex_unlock@GLIBC_2.2.5
+                 U setenv@GLIBC_2.2.5
+                 U setvbuf@GLIBC_2.2.5
+                 U strcmp@GLIBC_2.2.5
+                 U strlen@GLIBC_2.2.5
+                 U strtol@GLIBC_2.2.5
+                 U syscall@GLIBC_2.2.5
+                 U uv_buf_init
+                 U uv_cancel
+                 U uv_close
+                 U uv_err_name
+                 U uv_fs_close
+                 U uv_fs_open
+                 U uv_fs_read
+                 U uv_fs_req_cleanup
+                 U uv_loop_alive
+                 U uv_loop_close
+                 U uv_loop_init
+                 U uv_queue_work
+                 U uv_run
+                 U uv_timer_init
+                 U uv_timer_start
+
+stderr:
+(empty)
+checks:
+  PASS accepted_object_sha256 c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9
+  PASS fixture_bytes len=20 first=108 seed=67
+  PASS seed_matches_generated_expected seed=67
+  PASS hook_seed_matches_payload_first_byte hook_seed=63
+  PASS hook_payload_distinct_from_fixture_bytes payload=b'hook-step15-ok\n' fixture_first=108
+  PASS inputdir_is_directory /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step15/build/run-002/inputdir
+  PASS eisdir_rc_is_minus_21 EISDIR=21 rc=-21
+  PASS ecanceled_rc_is_minus_125 ECANCELED=-125
+  PASS build_exit_0 exit=0 timeout=False
+  PASS exe_exists size=57240 sha256=5239905229f007e8a2be3b6506dff14ef8e2e6128e9ce030fcaff47607155342
+  PASS can_host_exit_1_expected_negative exit=1 timeout=False
+  PASS can_result_cancelled_from_generated FAIL_READ_CANCELLED_FROM_GENERATED failure=real libuv cancellation of accepted read; terminal UV_ECANCELED callback; generated continuation handles it after the single resume
+  PASS can_libuv_version_1_43_0 
+  PASS can_mode_flags_cancel_not_inject_not_async native_cancel_generated_coroutine
+  PASS can_submit_accepted_real_libuv_rc0 
+  PASS can_blocker_occupies_sole_pool_thread_before_submit 
+  PASS can_return_to_host_before_callback_pending_yield 
+  PASS can_cancel_accepted_after_yield_before_callback 
+  PASS can_acceptance_is_not_completion_cleanup_reuse_only_after_callback 
+  PASS can_real_callback_ecanceled_same_request 
+  PASS can_can_event_chain_once_strict {}
+  PASS can_cleanup_once_before_publish_binds_ecanceled_code 
+  PASS can_exactly_one_resume_same_frame_loop_thread 0x63ef5a002b90
+  PASS can_generated_validate_failure_observed_after_resume 
+  PASS can_no_success_bytes_exactly_one_terminal_failure 
+  PASS can_destroy_once_after_resume_and_buffer_reuse_point 
+  PASS can_cleanups_and_loop_clean_close_drains 
+  PASS can_all_key_events_on_loop_owner_tid owner=3863721
+  PASS can_submit_buf_is_host_buffer_and_req_identity {'buffer_ptr': '0x63ef5a001699', 'read_req_ptr': '0x63ef5a0011a8'}
+  PASS can_no_cancel_attempted_in_summary_distinction 
+  PASS hb_host_exit_0 exit=0 timeout=False
+  PASS hb_result_before_yield_from_generated OK_HOOK_BEFORE_YIELD_FROM_GENERATED
+  PASS hb_mode_and_flags native_hook_before_yield_generated_coroutine
+  PASS hb_submit_is_hook_no_libuv_read 
+  PASS hb_no_real_read_callback_or_cleanup 
+  PASS hb_hook_payload_not_fixture_bytes 686f6f6b2d7374657031352d6f6b0a
+  PASS hb_before_event_chain_once_strict_publish_before_confirm {}
+  PASS hb_publish_snapshot_before_yield_no_resume_attempt {'seq': '9', 'name': 'hook_outcome_published', 'tid': '3863723', 'phase': 'before_yield', 'source': 'HOOK', 'libuv_called': '0', 'read_req_submitted': '0', 'tag': '1', 'count': '15', 'first_byte': '104', 'error_rc': '0', 'resume_count_at_publish': '0', 'yield_confirmed_at_publish': '0', 'handle_ptr': '0x5e2fd1ad0ee0', 'op_ptr': '0x5e2fd1acef90', 'hook_payload_hex': '686f6f6b2d7374657031352d6f6b0a'}
+  PASS hb_recheck_finds_published_outcome_no_lost_wakeup 
+  PASS hb_exactly_one_resume_same_frame_generated_success 0x5e2fd1ad0ee0
+  PASS hb_destroy_once_after_resume_no_timer_no_cancel_clean_loop 
+  PASS hb_all_key_events_on_loop_owner_tid owner=3863723
+  PASS ha_host_exit_0 exit=0 timeout=False
+  PASS ha_result_after_yield_from_generated OK_HOOK_AFTER_YIELD_FROM_GENERATED
+  PASS ha_mode_and_flags native_hook_after_yield_generated_coroutine
+  PASS ha_submit_is_hook_no_libuv_read 
+  PASS ha_no_real_read_callback_or_cleanup 
+  PASS ha_hook_payload_not_fixture_bytes 686f6f6b2d7374657031352d6f6b0a
+  PASS ha_after_event_chain_once_strict_confirm_before_publish {}
+  PASS ha_publish_snapshot_after_yield_no_resume_at_publish {'seq': '12', 'name': 'hook_outcome_published', 'tid': '3863728', 'phase': 'after_yield', 'source': 'HOOK', 'libuv_called': '0', 'read_req_submitted': '0', 'tag': '1', 'count': '15', 'first_byte': '104', 'error_rc': '0', 'resume_count_at_publish': '0', 'yield_confirmed_at_publish': '1', 'handle_ptr': '0x5593445c6ee0', 'op_ptr': '0x5593445c4f90', 'hook_payload_hex': '686f6f6b2d7374657031352d6f6b0a'}
+  PASS ha_frame_held_suspended_until_timer_callback 
+  PASS ha_exactly_one_resume_same_frame_generated_success 0x5593445c6ee0
+  PASS ha_destroy_once_after_resume_no_cancel_clean_loop 
+  PASS ha_all_key_events_on_loop_owner_tid owner=3863728
+  PASS hook_orderings_distinguished_by_seq 
+  PASS suc_host_exit_0 exit=0 timeout=False
+  PASS suc_result_ok OK
+  PASS suc_submit_is_real_libuv_rc0 
+  PASS suc_yield_then_single_resume_same_frame 
+  PASS suc_no_cancel_in_success_mode 
+  PASS suc_order_and_loop_clean 
+  PASS rej_host_exit_1_expected_negative exit=1 timeout=False
+  PASS rej_result_rejected_from_generated FAIL_SUBMIT_REJECTED_FROM_GENERATED failure=generated coroutine handled injected submit rejection; no read callback/resume expected
+  PASS rej_injected_status_precise_not_libuv 
+  PASS rej_rej_events_present_once_strict {'open_submit_returned': 1, 'open_callback': 3, 'open_cleanup': 4, 'suspend_read_call_begin': 5, 'adapter_submit_read_begin': 6, 'adapter_submit_read_returned': 7, 'adapter_cleanup_request_once_from_generated': 8, 'read_cleanup': 9, 'adapter_publish_submit_rejected_from_generated': 10, 'adapter_store_result_valid': 11, 'suspend_read_returned': 12, 'terminal_submit_rejected_detected': 13, 'destroy_begin': 14, 'destroy_end': 15, 'buffer_reusable_after_completion': 16, 'close_submit_returned': 17, 'close_callback': 18, 'close_cleanup': 19}
+  PASS rej_generated_branch_inside_ramp_no_callback_no_resume 
+  PASS rej_no_cancel_in_reject_mode 
+  PASS asy_host_exit_1_expected_negative exit=1 timeout=False
+  PASS asy_result_async_from_generated FAIL_ASYNC_READ_ERROR_FROM_GENERATED failure=real libuv async read error in callback; generated continuation handles it after the single resume
+  PASS asy_submit_accepted_real_libuv_rc0_no_cancel 
+  PASS asy_yield_then_callback_eisdir_same_request_one_resume 
+  PASS exe_inspection_nm_exit_0 exit=0
+  PASS exe_defines_suspend_read 
+  PASS exe_defines_adapter_coro_done 
+  PASS exe_defines_adapter_resume_or_destroy 
+  PASS exe_defines_adapter_submit_read 
+  PASS exe_undefined_uv_fs_read_resolved_at_link exit=0
+  PASS exe_undefined_uv_cancel_and_queue_work 
+  PASS inputs_unchanged_after_run 
+  PASS environment_exits gpp=0 uname=0 head=0 branch=0 top=0 llvmconfig=0
+  PASS worktree_and_head_binding 
+checks_passed=81/81 checks_failed=0
+RESULT=PASS
