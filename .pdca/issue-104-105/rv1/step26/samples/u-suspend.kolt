@@ -1,0 +1,5 @@
+import InteropProbe.Reader
+
+suspend fun obtainTask(): OpaqueTask {
+    return 0
+}

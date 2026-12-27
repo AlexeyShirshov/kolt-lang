@@ -1,0 +1,20 @@
+# run nm-lib-sens-call.log
+recorded_utc_start=2026-12-27T17:41:17Z
+recorded_utc_end=2026-12-27T17:41:17Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-D', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/sensitivity/work/libtask.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 w __cxa_finalize@GLIBC_2.2.5
+                 w __gmon_start__
+                 U __printf_chk@GLIBC_2.3.4
+                 U fflush@GLIBC_2.2.5
+0000000000001220 T kolt_clr_bridge_calls
+0000000000001130 T kolt_clr_reader_read_async
+00000000000011e0 T kolt_clr_set_callback
+0000000000001230 T obtainTask
+                 U stdout@GLIBC_2.2.5
+--- stderr ---

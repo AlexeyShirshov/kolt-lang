@@ -1,0 +1,10 @@
+# run compile-sens-call.log
+recorded_utc_start=2026-12-27T17:40:35Z
+recorded_utc_end=2026-12-27T17:40:35Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/compiler/kolt_task_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/sensitivity/work/task.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/sensitivity/work/task.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/build/metadata-descriptor.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported: metadata descriptor mismatch for signatureBlobHex structure: found '000015123d0108'; expected GENERICINST CLASS TypeRef Task`1, 1 generic arg, I4 (in task.kolt)

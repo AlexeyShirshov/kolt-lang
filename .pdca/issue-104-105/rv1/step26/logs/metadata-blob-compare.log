@@ -1,0 +1,7 @@
+# metadata blob compare recorded_utc=2026-12-27T17:41:13Z
+pending_fixture_blob=000015123d0108 resolved=('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08')
+step24_fixture_blob=00001512390108 resolved=('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08')
+note: raw blobs differ only in the coded TypeDefOrRef index byte (assembly-local TypeRef row: step24 row 14 = 0x39, pending row 15 = 0x3d, because the pending fixture references additional types). Identity is the resolved TypeRef, compared below.
+resolved_identity_equal=True (kind/name/namespace/generic-arg; row differs 15 vs 14 as noted)
+pending_dll_sha256=ed322d6358a3b6c4113be4e5bf0cfa7f657c9a1baa34c69429271293a2e2c67d
+step24_dll_sha256=6dbcaf7a2b0357824750612957ec27c61b319bd36a9570e163cdeae485e5c7c4

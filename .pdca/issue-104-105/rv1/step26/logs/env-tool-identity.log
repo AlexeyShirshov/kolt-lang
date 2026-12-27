@@ -1,0 +1,34 @@
+# tool/source identity recorded_utc=2026-12-27T17:41:09Z
+LD_LIBRARY_PATH_for_llvm_tools=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+note: extracted LLVM tools run with the LD_LIBRARY_PATH above (rpath caveat from plan-step26-boundary.md); own binaries use the system toolchain.
+opt=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt
+opt_exists=True size=293568 sha256=2d30c96b490b9fa1f309c4b800c3f22ec88501a8b23e51132d30652963d85546
+llc=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc
+llc_exists=True size=110968 sha256=925d11efc76c76b921f4c1cb6abacb51d6535dc7536203b1a48360ae37db6150
+llvm-config=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config
+llvm-config_exists=True size=451176 sha256=545130e5c9ca0b24c23ad75f44d9ed547eba0bb8d44c90cc7fc60d47184bbf4c
+llvm-nm=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm
+llvm-nm_exists=True size=130816 sha256=7fa17b45f0ca7cf3599cc5fbb133a3ced8f41af0f67ace03664c4a65b8a445b3
+llvm-objdump=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump
+llvm-objdump_exists=True size=763392 sha256=6bc80ae7c0532e8c53320090e2ddb7422c9cffbaa73d2b022a026dc67939883b
+gcc=/usr/bin/gcc
+gcc_exists=True size=928584 sha256=8523dc4c746ae72c8c27e437c272fd7d7065cca9274a16d06d2d09895d5501dc
+dotnet=/home/alex/.dotnet/dotnet
+dotnet_exists=True size=34184 sha256=bb015c1dbaec79f69addde16893609baf880ccdc5931db354d40096769010e3e
+compiler=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/compiler/kolt_task_native.py
+compiler_exists=True size=24425 sha256=0ed87be4c6bfaa38f8ff86b200965422d1c2620bcd70016763f2232a5b164537
+bridge=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/bridge/bridge.c
+bridge_exists=True size=1285 sha256=eb2b76bc80043ea6751779410f294550a98285d9d265007cfe075011549bcce9
+plan_sha256=9a8c5eb17c04d44b385f30709684544b8c2386eeda1926f29cef87c2e28b08ee
+sample int-v1.kolt sha256=c1d563afb23305e40ef1b4f0c2c57f48676a2f00913da3461cfd8ef2ff223626 size=76
+sample int-v2.kolt sha256=5561b818ffb87ce740485d2361aed4a30c4d3ec23664279ffde0461a637d8a95 size=77
+sample obtain-task.kolt sha256=c959fda8ed3fac76e150c6f85544381a6fec06be2b8cdef2794fb9d782808b73 size=111
+sample u-await.kolt sha256=6badd1d9c8d20b1d8b8d0cd39d6d020c6203f3d73243bf3aec68ae277d78c27e size=140
+sample u-other-member.kolt sha256=0a2237857d0c267fa78e0549a1b4ed2805bda37d1fd4e740d835dd41770476b2 size=112
+sample u-suspend.kolt sha256=453ee82c4bfe349d98e45cb51da668063581ae02d8e9d77903281252eac13508 size=82
+sample u-task-as-int.kolt sha256=b82c7985c7881d963d2e3cdf55ec59fd390ae1bb688472592786b60ef698af37 size=115
+step25-pin compiler/kolt_native.py sha256=55ad73d427edc3184211add7496dc5012afb68e660cf7ca1a0c7f4bef74106da expected=55ad73d427edc3184211add7496dc5012afb68e660cf7ca1a0c7f4bef74106da match=True
+step25-pin observation-step25.md sha256=9b0a40c0586ed5d1f9cae090c7a41810b27c04f3c494b63591c75dc4a8ec0a26 expected=9b0a40c0586ed5d1f9cae090c7a41810b27c04f3c494b63591c75dc4a8ec0a26 match=True
+step25-pin samples/v1-compute.kolt sha256=c1d563afb23305e40ef1b4f0c2c57f48676a2f00913da3461cfd8ef2ff223626 expected=c1d563afb23305e40ef1b4f0c2c57f48676a2f00913da3461cfd8ef2ff223626 match=True
+step24-pin fixture/Reader.cs sha256=13e293375e6be2e067b5a7a9578ef8b330af5fc28031a7fbb826b301ab5e63a0 expected=13e293375e6be2e067b5a7a9578ef8b330af5fc28031a7fbb826b301ab5e63a0 match=True
+step24-pin fixture/out/InteropProbe.dll sha256=6dbcaf7a2b0357824750612957ec27c61b319bd36a9570e163cdeae485e5c7c4 expected=6dbcaf7a2b0357824750612957ec27c61b319bd36a9570e163cdeae485e5c7c4 match=True

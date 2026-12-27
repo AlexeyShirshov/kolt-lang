@@ -1,0 +1,42 @@
+# step26 round1 binding recorded_utc=2026-12-27T17:47:46Z
+action=step26-clr-root-lifecycle round=1 evidence-only (no builds/reruns/candidate mutation)
+check_report_step26-r1.md sha256=babd8bc61aa9414ca59c0b491a36a7b8422c15d1ee21fe9b2e3d14075b8b6af6
+scout_observation sha256=3dc809fbe0b49da0ac07c9d7596474b36e2eb146f9bd2f59894a182d4f6f4ad7
+host_dll build/host-out/TaskOnlyHost.dll sha256=16c5d854ba97a2df31b84e946eae5b545e902c855789f1a539834d374bf0665e size=14848
+host_apphost build/host-out/TaskOnlyHost sha256=158122537d1f17b8a8cbcef31399a753b792bffb83898fa2d1abdc8d64a61e54
+PASS status-pair 23760905cc031c62defc16df79f28af63f023c0b787cba61045f670e3d18b098
+PASS status-cmp
+PASS git-head
+PASS git-branch
+PASS git-toplevel
+PASS check-r1-pin-content
+PASS scout-pin-content
+PASS pin-host/Program.cs 9fc25b6946529fe4c14a8c0bfd9154d2590d79b46137ba90068f042e1ebc03c7
+PASS pin-host/TaskOnlyHost.csproj 26302f5d8077fc1f23abd783d2761d8e2673cb7d095e34858e48cbfcaa3cabfc
+PASS pin-fixture-pending/Reader.cs 2f96a5bb3995d7294fccde43bc0ea513b0bae1aee13a1d68474cc33d120635b5
+PASS pin-observation-step26.md 688520dcc326dd60542f78cbcef317417668edd344105863bcb4e2c01cdd2bf6
+PASS pin-do-report-step26.md ebe5c0c21bb7d8f41e2ef875f48b749ad041c776e8c3a43c5e2dd085d33a2da4
+PASS pin-check-packet-step26-pending-attestation.md 75596ae6afa6b39336d53a2431484963a44192e03b66f474442374133c3b0a73
+PASS pin-check-receipt-step26-ready.md 2012b75953db67281d9bd584084bd84d28f73e3049edc851ae844bbc9c5ffd6f
+PASS pin-logs/verify-step26.log 454b194da28c1c86dfde962d34ab15010959a42989e2650b64f05574f2fdc627
+PASS pin-build/metadata-descriptor.json e878a9fd13955500d7efa027a1a1d5e48d58d0018a3655bb7eeaf0f8bc87ec7b
+PASS pin-build/fixture-out/InteropProbe.dll ed322d6358a3b6c4113be4e5bf0cfa7f657c9a1baa34c69429271293a2e2c67d
+PASS host-dll-exists 16c5d854ba97a2df31b84e946eae5b545e902c855789f1a539834d374bf0665e
+PASS host-apphost-sibling
+PASS build-host-exit0
+PASS build-host-argv
+PASS descriptor-resolved
+PASS src-anchors-order read=63 alloc=66 store=67 remove=96 free=97
+PASS src-single-callsite
+PASS src-no-lock-observed recorded as limit: no synchronisation around Table observed in source
+PASS run-001-exit0
+PASS run-001-host-exe-argv
+PASS run-001-trace-events missing=[]
+PASS run-002-exit0
+PASS run-002-host-exe-argv
+PASS run-002-trace-events missing=[]
+PASS run-003-exit0
+PASS run-003-host-exe-argv
+PASS run-003-trace-events missing=[]
+binding PASS
+limits: no low-level CLR handle allocate/free trace exists in the preserved evidence; lifecycle binding rests on the pinned source (single task variable -> GCHandle.Normal -> Entry store; Remove before Free; missing id returns 0) plus the assembled adapter's recorded traces. No lock/synchronisation around Table is observed in source; concurrent Release behaviour is NOT established by this evidence and is not claimed. GC survival alone does not isolate the adapter root from fixture references (per CHECK r1); the binding is the source-level identity of the same task variable.

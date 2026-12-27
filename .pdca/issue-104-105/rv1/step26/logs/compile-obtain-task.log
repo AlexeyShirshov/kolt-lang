@@ -1,0 +1,9 @@
+# run compile-obtain-task.log
+recorded_utc_start=2026-12-27T17:41:16Z
+recorded_utc_end=2026-12-27T17:41:16Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/compiler/kolt_task_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/samples/obtain-task.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/build/obtain-task.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/build/metadata-descriptor.json']
+exit=0
+--- stdout ---
+
+--- stderr ---

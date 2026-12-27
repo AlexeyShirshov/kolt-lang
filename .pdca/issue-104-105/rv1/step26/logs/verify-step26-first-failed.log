@@ -1,0 +1,50 @@
+PASS plan-sha 
+PASS git-head 84ab475fca4be204e7c899d75e1e1676336166f1
+PASS step25-pin-compiler/kolt_native.py 
+PASS step25-pin-observation-step25.md 
+PASS step25-pin-samples/v1-compute.kolt 
+PASS step24-pin-fixture/Reader.cs 
+PASS step24-pin-fixture/out/InteropProbe.dll 
+PASS metadata-pending-resolved ('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-step24-resolved ('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-resolved-identity-equal 
+PASS descriptor-fields 
+PASS ir-call 
+PASS ir-no-suspension 
+PASS sens-ir-call-vs-nocall 
+PASS sens-kolt-body-only 
+PASS sens-compile-argv-identical 
+PASS nm-object 
+PASS nm-lib-exports 
+FAIL objdump-call 
+PASS run-001-exit0 
+PASS run-001-order indices=[220, 295, 422, 456, 492, 528, 611, 640, 845, 1090, 1223, 1266, 1523, 1692, 1863, 2026]
+PASS run-001-pending-same-task 
+PASS run-001-exactly-once-release 
+PASS run-001-no-check-fail 
+PASS run-002-exit0 
+PASS run-002-order indices=[220, 295, 422, 456, 492, 528, 611, 640, 845, 1090, 1223, 1266, 1523, 1692, 1863, 2026]
+PASS run-002-pending-same-task 
+PASS run-002-exactly-once-release 
+PASS run-002-no-check-fail 
+PASS run-003-exit0 
+PASS run-003-order indices=[220, 295, 422, 456, 492, 528, 611, 640, 845, 1090, 1223, 1266, 1523, 1692, 1863, 2026]
+PASS run-003-pending-same-task 
+PASS run-003-exactly-once-release 
+PASS run-003-no-check-fail 
+FAIL single-managed-call-site 
+PASS bridge-no-clr-call 
+PASS compiler-no-host-logic 
+PASS sens-call-run 
+PASS sens-nocall-run 
+PASS sens-summary-counts 
+PASS int-result='19' expect 
+PASS int-result='-7' expect 
+PASS int-result='51' expect 
+PASS int-result='11' expect 
+PASS unsupported-count rows=6
+PASS unsupported-all-rejected 
+PASS first-failed-preserved 
+PASS compat-compat-step26.log 
+PASS compat-task-start-compat-step26.log 
+verify 47/49 PASS

@@ -1,0 +1,10 @@
+# run env-dotnet-version.log
+recorded_utc_start=2026-12-27T17:41:09Z
+recorded_utc_end=2026-12-27T17:41:09Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.dotnet/dotnet', '--version']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+10.0.401
+--- stderr ---

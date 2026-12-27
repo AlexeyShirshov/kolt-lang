@@ -1,0 +1,7 @@
+# unsupported/binding rejection summary recorded_utc=2026-12-27T17:40:59Z
+sample=u-suspend exit=1 diagnostic_ok=True output_exists_after=False detail=error: unsupported construct: 'suspend' functions are outside the subset (in u-suspend.kolt)
+sample=u-await exit=1 diagnostic_ok=True output_exists_after=False detail=error: unsupported construct: member access after 'task' (e.g. await) is outside the subset: obtaining a Task must not await it (in u-await.kolt)
+sample=u-other-member exit=1 diagnostic_ok=True output_exists_after=False detail=error: unsupported member 'OtherAsync' of Reader: only the exact bound declaration Reader.ReadAsync() is supported (in u-other-member.kolt)
+sample=u-task-as-int exit=1 diagnostic_ok=True output_exists_after=False detail=error: unsupported signature: exactly the Int parameters of the slice are required (zero parameters given) (in u-task-as-int.kolt)
+sample=no-metadata exit=1 diagnostic_ok=True output_exists_after=False detail=error: unsupported: Reader.ReadAsync() call requires a verified CLR metadata descriptor (--metadata) for the exact declaration InteropProbe.Reader.ReadAsync(): Task<int> (in obtain-task.kolt)
+sample=tampered-metadata exit=1 diagnostic_ok=True output_exists_after=False detail=error: unsupported: metadata descriptor mismatch for returnGenericArgElementType: expected '08', found '09'; the call binds only to the exact verified declaration (in obtain-task.kolt)
