@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Build+run the isolated libuv Step 3 host in BOTH scenarios, separately logged.
+
+Scenarios (each with its own fresh build, run record and log file):
+  - success: host <fixture>                       (preserved Step 2 path)
+  - reject:  host <fixture> --inject-read-submit-failure
+             (immediate submission rejection; expected-negative host exit 1)
+
+Each log (logs/run-<run-id>-success.log / -reject.log) is source-bound:
+source sha256, argv, worktree, UTC windows, exits, versions, counts,
+full stdout/stderr, and a SOURCE-LINKED OBSERVATIONS section generated
+from the actual host.cpp lines (ownership sites, last buffer use,
+exactly-once cleanup sites, injection branch, input bounds) so the
+ownership/bounds evidence travels with the run receipt.
+
+Runner exits 0 only if every check in both scenarios passes and at
+least one check ran per scenario. Failed/timed-out runs are recorded
+in their separate log, never hidden or merged into the other scenario.
+"""
+import argparse
+import datetime
+import errno as errno_mod
+import hashlib
+import json
+import os
+import platform
+import re
+import subprocess
+import sys
+import types
+
+EXPECTED = b"libuv-host-step2-ok\n"  # same known fixture as accepted Step 2
+INJECT_FLAG = "--inject-read-submit-failure"
+SCENARIOS = ("success", "reject")
+
+
+def utc_now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def run_cmd(argv, cwd):
+    started = utc_now()
+    try:
+        proc = subprocess.run(argv, cwd=str(cwd), stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, timeout=60)
+        return proc.returncode, proc.stdout, started, utc_now(), False
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout.decode(errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+        return None, out, started, utc_now(), True
+
+
+def source_observations(src_path, src_sha256):
+    """Line-bound ownership/bounds anchors read from the actual source."""
+    lines = open(src_path).read().splitlines()
+
+    def last_with(sub):
+        hits = [i for i, ln in enumerate(lines, 1) if sub in ln]
+        return hits
+
+    def nth_with(sub, n):
+        hits = last_with(sub)
+        return hits[n - 1] if len(hits) >= n else -1
+
+    anchors = [
+        ("op_owns_request_storage", "uv_fs_t open_req{};", nth_with("uv_fs_t open_req{};", 1)),
+        ("buffer_storage_64_bytes", "static constexpr std::size_t kBufSize = 64;", nth_with("kBufSize = 64;", 1)),
+        ("buf_view_init_before_submit", "uv_buf_init(op->buffer", nth_with("uv_buf_init(op->buffer", 1)),
+        ("success_last_buffer_byte_read", "op->read_bytes.assign(op->buffer", nth_with("op->read_bytes.assign(op->buffer", 1)),
+        ("read_cleanup_call_success_path", "cleanup_read_req_once(op);", nth_with("cleanup_read_req_once(op);", 1)),
+        ("read_cleanup_call_reject_path", "cleanup_read_req_once(op);", nth_with("cleanup_read_req_once(op);", 2)),
+        ("injection_branch_no_libuv_call", "if (op->inject_read_submit_failure) {", nth_with("if (op->inject_read_submit_failure) {", 1)),
+        ("injected_immediate_return", "return op->injected_rc;", nth_with("return op->injected_rc;", 1)),
+        ("real_libuv_read_call", "uv_fs_read(op->loop", nth_with("uv_fs_read(op->loop", 1)),
+        ("close_submit_after_reject_cleanup", "submit_close(op);", nth_with("submit_close(op);", 2)),
+        ("argv_path_bound_le_4096", "std::strlen(argv[1]) > 4096", nth_with("std::strlen(argv[1]) > 4096", 1)),
+        ("open_readonly", "O_RDONLY", nth_with("uv_fs_open(&loop", 1)),
+        ("op_deleted_after_loop_close", "delete op;", nth_with("delete op;", 2)),
+    ]
+    out = []
+    out.append(f"# source={src_path} sha256={src_sha256}")
+    out.append("# ownership (reported behaviour on the tested scenarios, not a static proof):")
+    out.append("#   heap Op owns open/read/close uv_fs_t storage, the file handle and the")
+    out.append("#   64-byte buffer; Op::buf is a view into that buffer. Op is deleted by")
+    out.append("#   main only after uv_run drained and uv_loop_close ran (anchor below).")
+    out.append("# defensive bounds in this candidate: exactly one nonempty path arg")
+    out.append("#   (<=4096 chars, O_RDONLY) plus at most the exact injection flag; one")
+    out.append("#   64-byte buffer at offset 0; runner subprocess timeout 60s per command;")
+    out.append("#   host emits only fixed-format lines (read hex is at most the 64-byte")
+    out.append("#   buffer). The runner captures combined stdout/stderr without a byte")
+    out.append("#   cap; with this fixed-format host that capture stays small, and a")
+    out.append("#   timeout is recorded as a failed run, not hidden.")
+    all_found = True
+    for label, needle, lineno in anchors:
+        if lineno > 0:
+            text = lines[lineno - 1].strip()[:160]
+            out.append(f"SOURCE_OBS {label}={src_path}:{lineno} needle={needle!r} text={text!r}")
+        else:
+            all_found = False
+            out.append(f"SOURCE_OBS_MISSING {label} needle={needle!r}")
+    return out, all_found
+
+
+def parse_host(out):
+    kv, events = {}, {}
+    for line in out.splitlines():
+        m = re.match(r"^EVENT seq=(\d+) name=(\S+)", line)
+        if m:
+            events[m.group(2)] = int(m.group(1))
+        if "=" in line and not line.startswith("EVENT"):
+            k, _, v = line.partition("=")
+            kv.setdefault(k.strip(), v.strip())
+    return kv, events
+
+
+def scenario(name, run_id, ctx):
+    step3, worktree, src, binary, fixture = ctx["step3"], ctx["worktree"], ctx["src"], ctx["binary"], ctx["fixture"]
+    records, checks = [], []
+
+    def check(cname, ok, detail=""):
+        checks.append({"name": cname, "ok": bool(ok), "detail": detail})
+
+    if os.path.exists(binary):
+        os.remove(binary)
+    build_argv = ["g++", "-std=c++20", "-O2", "-Wall", "-Wextra", "-Werror",
+                  src, "-o", binary, "-luv"]
+    bexit, bout, bstart, bfinish, btimeout = run_cmd(build_argv, worktree)
+    records.append({"id": f"{run_id}-{name}-build", "argv": build_argv, "cwd": worktree,
+                    "started_utc": bstart, "finished_utc": bfinish, "exit": bexit,
+                    "timeout": btimeout, "stdout": bout})
+    check("build_exit_0", bexit == 0, f"exit={bexit} timeout={btimeout}")
+    check("binary_exists", os.path.isfile(binary) and os.access(binary, os.X_OK))
+
+    hexit, hout, rstart, rfinish, rtimeout = None, "", None, None, False
+    if bexit == 0:
+        run_argv = [binary, fixture] + ([INJECT_FLAG] if name == "reject" else [])
+        hexit, hout, rstart, rfinish, rtimeout = run_cmd(run_argv, worktree)
+        records.append({"id": f"{run_id}-{name}", "argv": run_argv, "cwd": worktree,
+                        "started_utc": rstart, "finished_utc": rfinish, "exit": hexit,
+                        "timeout": rtimeout, "stdout": hout})
+    check("host_no_timeout", not rtimeout, f"timeout={rtimeout}")
+
+    kv, events = parse_host(hout)
+    obs_lines, anchors_ok = source_observations(src, ctx["src_sha256"])
+    check("source_anchors_present", anchors_ok, "all ownership/bounds anchors found in source")
+
+    if name == "success":
+        check("host_exit_0", hexit == 0, f"exit={hexit}")
+        check("mode_success", kv.get("MODE") == "success", f"MODE={kv.get('MODE')}")
+        check("submit_source_libuv", kv.get("READ_SUBMIT_SOURCE") == "LIBUV" and
+              kv.get("LIBUV_RC") == "0" and kv.get("INJECTED_RC") == "NOT_INJECTED" and
+              kv.get("READ_SUBMIT_RC") == "0",
+              f"source={kv.get('READ_SUBMIT_SOURCE')} libuv_rc={kv.get('LIBUV_RC')} injected={kv.get('INJECTED_RC')}")
+        try:
+            read_bytes = bytes.fromhex(kv.get("READ_HEX", ""))
+        except ValueError:
+            read_bytes = b""
+        check("host1_read_len", kv.get("READ_LEN") == str(len(EXPECTED)),
+              f"READ_LEN={kv.get('READ_LEN')} expected={len(EXPECTED)}")
+        check("host1_bytes_equal_expected", read_bytes == EXPECTED,
+              f"read_sha256={hashlib.sha256(read_bytes).hexdigest()}")
+        check("host1_fixture_sha256_recorded",
+              ctx["expected_sha256"] == hashlib.sha256(open(fixture, "rb").read()).hexdigest(),
+              ctx["expected_sha256"])
+        check("host2_submit_before_callback",
+              events.get("read_submit_returned", -1) >= 0 and
+              events.get("read_callback", -1) > events.get("read_submit_returned", -1),
+              f"events={events}")
+        check("host2_before_uv_run_before_callback",
+              events.get("before_uv_run", 10**9) < events.get("read_callback", -1),
+              f"events={events}")
+        check("host2_thread_match", kv.get("THREAD_MATCH") == "1", f"THREAD_MATCH={kv.get('THREAD_MATCH')}")
+        check("host2_read_callback_once", kv.get("READ_CALLBACK_COUNT") == "1",
+              f"count={kv.get('READ_CALLBACK_COUNT')}")
+        for key in ("READ_CLEANUP_COUNT", "OPEN_CLEANUP_COUNT", "CLOSE_CLEANUP_COUNT"):
+            check(f"host3_{key.lower()}_eq_1", kv.get(key) == "1", f"{key}={kv.get(key)}")
+        check("host3_loop_alive_after_run_0", kv.get("LOOP_ALIVE_AFTER_RUN") == "0",
+              f"value={kv.get('LOOP_ALIVE_AFTER_RUN')}")
+        check("host3_loop_close_rc_0", kv.get("LOOP_CLOSE_RC") == "0", f"value={kv.get('LOOP_CLOSE_RC')}")
+        check("host3_order_cleanup_after_callback",
+              events.get("read_cleanup", -1) > events.get("read_callback", -1) and
+              events.get("close_callback", -1) > events.get("read_cleanup", -1),
+              f"events={events}")
+        check("result_ok", kv.get("RESULT") == "OK", f"RESULT={kv.get('RESULT')}")
+        check("order_ok_flag", kv.get("ORDER_OK") == "1", f"ORDER_OK={kv.get('ORDER_OK')}")
+    else:
+        expected_einval = -errno_mod.EINVAL  # UV_EINVAL on Linux (-errno)
+        check("host_exit_1_expected_negative", hexit == 1, f"exit={hexit} (expected-negative identity)")
+        check("mode_inject", kv.get("MODE") == "inject_read_submit_failure", f"MODE={kv.get('MODE')}")
+        check("reject1_submit_source_injected", kv.get("READ_SUBMIT_SOURCE") == "INJECTED",
+              f"source={kv.get('READ_SUBMIT_SOURCE')}")
+        check("reject1_injected_rc_is_uv_einvalid",
+              kv.get("INJECTED_RC") == str(expected_einval) and
+              kv.get("READ_SUBMIT_RC") == str(expected_einval),
+              f"INJECTED_RC={kv.get('INJECTED_RC')} expected={expected_einval} READ_SUBMIT_RC={kv.get('READ_SUBMIT_RC')}")
+        check("reject1_injected_distinguished_from_libuv",
+              kv.get("LIBUV_RC") == "NOT_CALLED" and
+              f"injected_rc={expected_einval}" in hout and
+              "FAULT_INJECTION" in hout and "action=read_submit_rejected_without_libuv_call" in hout,
+              f"LIBUV_RC={kv.get('LIBUV_RC')} fault_injection_line_present={'FAULT_INJECTION' in hout}")
+        check("reject1_no_success_result",
+              str(kv.get("RESULT", "")).startswith("FAIL_SUBMIT_REJECTED") and "RESULT=OK" not in hout and
+              kv.get("READ_LEN") == "-1" and kv.get("READ_HEX", "x") == "",
+              f"RESULT={kv.get('RESULT')} READ_LEN={kv.get('READ_LEN')} READ_HEX={kv.get('READ_HEX')!r}")
+        check("reject2_read_callback_count_0", kv.get("READ_CALLBACK_COUNT") == "0",
+              f"count={kv.get('READ_CALLBACK_COUNT')}")
+        check("reject2_no_read_callback_event",
+              "read_callback" not in events and "READ_CALLBACK_VALIDATED" not in hout,
+              f"events={events}")
+        check("reject2_cleanup_after_submit",
+              events.get("read_submit_returned", -1) >= 0 and
+              events.get("read_cleanup", -1) > events.get("read_submit_returned", -1),
+              f"events={events}")
+        check("reject2_close_callback_after_cleanup",
+              events.get("close_callback", -1) > events.get("read_cleanup", -1) and
+              events.get("close_callback", -1) > events.get("read_submit_returned", -1),
+              f"events={events}")
+        check("reject2_loop_alive_after_run_0", kv.get("LOOP_ALIVE_AFTER_RUN") == "0",
+              f"value={kv.get('LOOP_ALIVE_AFTER_RUN')}")
+        check("reject2_loop_close_rc_0", kv.get("LOOP_CLOSE_RC") == "0", f"value={kv.get('LOOP_CLOSE_RC')}")
+        check("reject2_thread_match", kv.get("THREAD_MATCH") == "1",
+              f"THREAD_MATCH={kv.get('THREAD_MATCH')} (close callback on loop-owner tid; read callback count 0)")
+        for key in ("READ_CLEANUP_COUNT", "OPEN_CLEANUP_COUNT", "CLOSE_CLEANUP_COUNT"):
+            check(f"reject3_{key.lower()}_eq_1", kv.get(key) == "1", f"{key}={kv.get(key)}")
+        check("reject3_close_callback_once", kv.get("CLOSE_CALLBACK_COUNT") == "1",
+              f"count={kv.get('CLOSE_CALLBACK_COUNT')}")
+        check("reject3_no_double_cleanup", "read_cleanup_double" not in hout and
+              hout.count("name=read_cleanup tid=") == 1,
+              f"read_cleanup_events={hout.count('name=read_cleanup tid=')}")
+        check("order_ok_flag", kv.get("ORDER_OK") == "1", f"ORDER_OK={kv.get('ORDER_OK')}")
+
+    passed = sum(1 for c in checks if c["ok"])
+    failed = len(checks) - passed
+    identity_ok = (hexit == 0) if name == "success" else (hexit == 1)
+    overall = 0 if (failed == 0 and passed > 0 and identity_ok and not rtimeout) else 1
+
+    log_path = os.path.join(step3, "logs", f"run-{run_id}-{name}.log")
+    with open(log_path, "w") as fh:
+        fh.write(f"# run record {run_id}-{name} (Step 3 scenario={name})\n")
+        fh.write(f"run_id={run_id}-{name}\nscenario={name}\n")
+        fh.write(f"worktree={worktree}\n")
+        fh.write(f"source={src} sha256={ctx['src_sha256']}\n")
+        fh.write(f"fixture={fixture} len={len(EXPECTED)} sha256={ctx['expected_sha256']}\n")
+        fh.write(f"gxx={ctx['gpp_version']}\nlibuv={ctx['libuv_version']}\ntarget={ctx['target']}\n")
+        fh.write("selection=1 binary run (expected), build=1\n")
+        fh.write(f"checks_passed={passed} checks_failed={failed} overall_exit={overall}\n")
+        fh.write(f"host_exit={hexit} host_timeout={rtimeout}\n")
+        if name == "reject":
+            fh.write("host_outcome_identity=expected-negative (FAIL_SUBMIT_REJECTED, host exit 1)\n")
+        else:
+            fh.write("host_outcome_identity=success (RESULT=OK, host exit 0)\n")
+        for c in checks:
+            fh.write(f"CHECK {'PASS' if c['ok'] else 'FAIL'} {c['name']} {c['detail']}\n")
+        fh.write("\n--- source-linked observations (travels with this receipt) ---\n")
+        fh.write("\n".join(obs_lines) + "\n")
+        for rec in records:
+            fh.write("\n--- record ---\n")
+            fh.write(json.dumps({k: v for k, v in rec.items() if k != "stdout"}, indent=2) + "\n")
+            fh.write("stdout+stderr:\n" + rec["stdout"] + "\n")
+    print(f"run_id={run_id}-{name} build_exit={bexit} host_exit={hexit} "
+          f"checks_passed={passed}/{len(checks)} overall_exit={overall} log={log_path}")
+    return overall, log_path
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run-id", required=True)
+    args = ap.parse_args()
+
+    step3 = os.path.dirname(os.path.abspath(__file__))
+    worktree = os.path.abspath(os.path.join(step3, "..", "..", "..", ".."))
+    src = os.path.join(step3, "src", "host.cpp")
+    build_dir = os.path.join(step3, "build")
+    os.makedirs(build_dir, exist_ok=True)
+    os.makedirs(os.path.join(step3, "logs"), exist_ok=True)
+    binary = os.path.join(build_dir, "host")
+    fixture = os.path.join(build_dir, "input.txt")
+    with open(fixture, "wb") as fh:
+        fh.write(EXPECTED)
+    ctx = {
+        "step3": step3, "worktree": worktree, "src": src, "binary": binary,
+        "fixture": fixture,
+        "expected_sha256": hashlib.sha256(EXPECTED).hexdigest(),
+        "src_sha256": hashlib.sha256(open(src, "rb").read()).hexdigest(),
+        "gpp_version": subprocess.run(["g++", "--version"], capture_output=True,
+                                      text=True).stdout.splitlines()[0],
+        "target": f"{platform.system()} {platform.machine()} ({platform.platform()})",
+    }
+    version_h = open("/usr/include/uv/version.h").read()
+
+    def macro(nm):
+        m = re.search(rf"#define {nm} (\d+)", version_h)
+        return int(m.group(1)) if m else -1
+
+    ctx["libuv_version"] = f"{macro('UV_VERSION_MAJOR')}.{macro('UV_VERSION_MINOR')}.{macro('UV_VERSION_PATCH')}"
+
+    overalls, log_paths = [], []
+    for name in SCENARIOS:
+        overall, log_path = scenario(name, args.run_id, ctx)
+        overalls.append(overall)
+        log_paths.append(log_path)
+
+    # Binary is reproducible runner output; logs above are the evidence.
+    if os.path.exists(binary):
+        os.remove(binary)
+    for log_path in log_paths:
+        with open(log_path, "a") as fh:
+            fh.write("\nbinary_removed_after_run=true (rebuilt fresh per scenario by this runner)\n")
+
+    print(f"run_id={args.run_id} scenarios={SCENARIOS} exits={overalls} "
+          f"overall_exit={0 if all(e == 0 for e in overalls) else 1}")
+    return 0 if all(e == 0 for e in overalls) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
