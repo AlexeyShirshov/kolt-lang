@@ -1,0 +1,10 @@
+# run regression-own-resume-seed7.log
+recorded_utc_start=2026-12-27T20:45:57Z
+recorded_utc_end=2026-12-27T20:45:57Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/own_predicate36.py', 'own-resume', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/logs/run-own-resume-seed7.log']
+race predicate mode=own-resume trace=run-own-resume-seed7.log expected_exit=0
+exit=1
+--- stdout ---
+FAIL mode=own-resume trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/logs/run-own-resume-seed7.log reasons=['ownership seq order violated acq/held/wait_enter/release/wait_returned=[1, 2, 3, 4, 3] (teardown must enter and wait while held, and return only after release)']
+--- stderr ---

@@ -1,0 +1,57 @@
+# Step36 evidence round1 binding (step36-ownership-record-lifetime)
+recorded_utc=2026-12-27T20:53:37Z
+mode=evidence-only; no builds/reruns/tests; candidate unchanged
+pin bridge/bridge.c sha256=b855b9cdf54491d6cdd57aad9a4373ede57f232c300fee7ef6437715158d7490 expected=b855b9cdf54491d6cdd57aad9a4373ede57f232c300fee7ef6437715158d7490 match=True
+pin host/Program.cs sha256=1a3722641b6abee57d82dbdf1191d6e1c7782435bf031d225fe68ca50c6a5ba7 expected=1a3722641b6abee57d82dbdf1191d6e1c7782435bf031d225fe68ca50c6a5ba7 match=True
+pin compiler/kolt_own_native.py sha256=7212801888aeded13c917347ef67ed6465800fbbde65ff7b78b9d039db626c1d expected=7212801888aeded13c917347ef67ed6465800fbbde65ff7b78b9d039db626c1d match=True
+pin observation-step36.md sha256=3057135b36ba94ba9de5bb2c25c4a12269780fe77008887f942e700c65c32b73 expected=3057135b36ba94ba9de5bb2c25c4a12269780fe77008887f942e700c65c32b73 match=True
+pin do-report-step36.md sha256=8b3aa7320b1f4119f94cd61efa083b82c5cfb6ba33f7ffa615090c65461d8952 expected=8b3aa7320b1f4119f94cd61efa083b82c5cfb6ba33f7ffa615090c65461d8952 match=True
+pin check-packet-step36-pending-attestation.md sha256=efa8971b3278f1c81bc2814425b82892928ecde758f5b0163d4d2a26eb8bb957 expected=efa8971b3278f1c81bc2814425b82892928ecde758f5b0163d4d2a26eb8bb957 match=True
+pin logs/verify-step36.log sha256=c652fea2ce0d2c623d8b526569ac7c59ff54e7162aee55e467cd0abb10a28733 expected=c652fea2ce0d2c623d8b526569ac7c59ff54e7162aee55e467cd0abb10a28733 match=True
+pin fixture-cancel/Reader.cs sha256=c8514fb588efe8801c4eaa3641896ae9793ace711a3b6fcc87eadfd48b19deb5 expected=c8514fb588efe8801c4eaa3641896ae9793ace711a3b6fcc87eadfd48b19deb5 match=True
+bridge struct lines 170-176:
+  struct KoltOwnershipRecord {
+      void *token;
+      int state;
+  };
+  static struct KoltOwnershipRecord g_ownership[KOLT_TOKEN_REGISTRY_MAX];
+  static int g_ownership_count = 0;
+  static long long g_ownership_seq = 0;
+struct fields pointer+int only: True
+g_ownership static array lines: [174]
+KOLT_TOKEN_REGISTRY_MAX define lines: [146]
+registry add_live ownership registration lines: [239]
+token calloc lines: [441]
+token free lines: [703]
+ownership try_resume def lines: [479]
+add_live region contains malloc/calloc: False
+host GCHandle.Alloc lines: [340]
+host Table store lines: [341]
+host Root.Free lines: [749]
+host Table.Remove lines: [748]
+trace run-own-resume-seed7.log sha256=229e0eeb2ad1c8e299d58c85f86984991b4badaf59318c2050da56606363e07e
+  TASK_RELEASE_CALLBACK lines=[95]
+  HOST_TOKEN_RELEASE lines=[139]
+  HOST_RELEASE_PROBE lines=[146]
+  RESULT= lines=[149]
+trace run-own-resume-seed0.log sha256=ac5f411b2a17bd2bf0aedd43a128c35362f3baf6164654fbb3d78144bad550a2
+  TASK_RELEASE_CALLBACK lines=[95]
+  HOST_TOKEN_RELEASE lines=[139]
+  HOST_RELEASE_PROBE lines=[146]
+  RESULT= lines=[149]
+trace run-own-teardown-seed7.log sha256=19f0acc6a8c65b01977046896e750376594554064491daf819896455aca396e1
+  HOST_OWN_TOKEN_RELEASE lines=[84]
+  HOST_OWN_HANDLE_RELEASE lines=[85]
+  HOST_OWN_TEARDOWN_COMPLETE lines=[87]
+  HOST_OWN_OBSERVED lines=[99]
+  RESULT= lines=[108]
+trace run-own-teardown-seed0.log sha256=305d2a98a09028c003dd6f3094e16654a798aef17a9178b783265f68df23859f
+  HOST_OWN_TOKEN_RELEASE lines=[84]
+  HOST_OWN_HANDLE_RELEASE lines=[85]
+  HOST_OWN_TEARDOWN_COMPLETE lines=[87]
+  HOST_OWN_OBSERVED lines=[99]
+  RESULT= lines=[108]
+packet pin present bridge/bridge.c: True
+packet pin present host/Program.cs: True
+packet pin present compiler/kolt_own_native.py: True
+RESULT=PASS (binding only; verdict belongs to recheck CHECK)
