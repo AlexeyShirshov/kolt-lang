@@ -1,0 +1,50 @@
+--- a/src/coreclr/gc/gc.cpp
++++ b/src/coreclr/gc/gc.cpp
+@@ -222,6 +222,7 @@
+     int64_t reuse_free_list_space_before;
+     int64_t reuse_free_list_space_after;
+     int64_t target_segment_index;
++    int64_t dirty_cards_after_clear;
+ };
+ static NoEscapeSnapshot noescape_snapshot;
+ static uint64_t noescape_snapshot_sequence;
+@@ -52106,6 +52107,7 @@
+                 snap->poh_count = (int64_t)dd_collection_count (pGenGCHeap->dynamic_data_of (poh_generation));
+                 snap->seg_found = seg ? 1 : 0;
+                 snap->bucket_target_offset = -1;
++                snap->dirty_cards_after_clear = -1;
+                 snap->alloc_ctx_first_ptr_offset = -1;
+                 snap->alloc_ctx_first_limit_offset = -1;
+                 if (seg)
+@@ -52221,7 +52223,22 @@
+                         dd_new_allocation (pGenGCHeap->dynamic_data_of (poh_generation)) >= 0)
+                     {
+                         NoEscapeMark ("before_make_unused");
+-                        pGenGCHeap->make_unused_array (mem, target_bytes, FALSE, TRUE);
++                        size_t start_card = gc_heap::card_of (align_on_card (mem));
++                        size_t end_card = gc_heap::card_of (align_lower_card (mem + target_bytes));
++                        uint32_t* word_first = &pGenGCHeap->card_table[card_word (start_card)];
++                        uint32_t* word_last = &pGenGCHeap->card_table[card_word (end_card)];
++                        uint8_t* page_first = align_lower_page ((uint8_t*)word_first);
++                        uint8_t* page_last = align_on_page ((uint8_t*)(word_last + 1));
++                        if (pGenGCHeap->virtual_commit (page_first, (size_t)(page_last - page_first), recorded_committed_bookkeeping_bucket))
++                        {
++                        pGenGCHeap->make_unused_array (mem, target_bytes, TRUE, TRUE);
++                        int64_t dirty = 0;
++                        for (uint32_t* wp = word_first; wp <= word_last; wp++)
++                        {
++                            if (*wp != 0)
++                                dirty++;
++                        }
++                        snap->dirty_cards_after_clear = dirty;
+                         pGenGCHeap->uoh_thread_gap_front (mem, target_bytes, poh_gen);
+                         NoEscapeMark ("after_thread_gap_front");
+                         pGenGCHeap->add_gen_free (poh_generation, target_bytes);
+@@ -52236,6 +52253,7 @@
+                         snap->generation_free_list_space += (int64_t)target_bytes;
+                         snap->transition_done = 1;
+                         snap->release_event_count = (int64_t)noescape_release_event_count;
++                        }
+                     }
+                 }
+                 NoEscapeMark ("epilogue_entry");
