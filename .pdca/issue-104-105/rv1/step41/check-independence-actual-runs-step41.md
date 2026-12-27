@@ -1,0 +1,8 @@
+PRIMARY ACTUAL-RUN INDEPENDENCE ATTESTATION — step 41 accepted on recheck (N=41/r=1/n=2/3, incl. corrective attempt and evidence rounds), live host DB re-read this session (`~/.local/share/opencode/opencode.db`, session_message type='assistant', read-only):
+
+- Executor ses_d465775e2ffeTGLOODuGL709ev ("Measure ordinary PInvoke baseline", dir /home/alex/sources/kolt-lang-worktrees/issue-104-105): 123 assistant records, ALL agent=pdca-executor providerID=opencode-go modelID=muse-ember-1.1 variant=max; 0 errors.
+- CHECK ses_d4652d135ffe7dQfk0611pVAvL ("Verify PInvoke timing baseline"): 18 assistant records (initial + corrective/evidence rechecks), ALL agent=pdca-check providerID=openai modelID=gpt-6.2-sol variant=high; 0 errors.
+- Scout ses_d4650f191ffesVc3DAwTGVrEpt ("Observe kernel equivalence allocations"): 14 assistant records, ALL agent=pdca-scout providerID=openai modelID=gpt-6-luna variant=default; 0 errors.
+- No alternate model/variant or failover records in any session.
+
+Conclusion: DO and CHECK producers for the accepted step-41 candidate (incl. corrective attempt) used different models on actual runs — independence satisfied on actuals. Scope preserved: accepted = ordinary P/Invoke vs native-only timing baseline with corrected attribution (IL/native kernel equivalence confirmed by the actual IlKernel body in the saved measured host.dll matching native IR; batch0 residual +5.943 ns/call as a path difference with no isolated CLR-transition price claimed; batches 16/256/4096 INCONCLUSIVE); forced-GC series, 105-S2 and #105 completion remain open (later steps).

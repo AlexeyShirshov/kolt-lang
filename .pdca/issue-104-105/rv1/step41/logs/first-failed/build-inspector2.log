@@ -1,0 +1,17 @@
+argv=['dotnet', 'build', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/inspector.csproj', '-c', 'Release', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/build/inspector-out']
+---
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/Program.cs(66,216): error CS0117: 'MethodAttributes' does not contain a definition for 'PInvokeImpl' [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/inspector.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/Program.cs(79,32): error CS1061: 'MetadataReader' does not contain a definition for 'ImplMaps' and no accessible extension method 'ImplMaps' accepting a first argument of type 'MetadataReader' could be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/inspector.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/Program.cs(81,25): error CS1061: 'MetadataReader' does not contain a definition for 'GetImplMap' and no accessible extension method 'GetImplMap' accepting a first argument of type 'MetadataReader' could be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/inspector.csproj]
+
+Build FAILED.
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/Program.cs(66,216): error CS0117: 'MethodAttributes' does not contain a definition for 'PInvokeImpl' [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/inspector.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/Program.cs(79,32): error CS1061: 'MetadataReader' does not contain a definition for 'ImplMaps' and no accessible extension method 'ImplMaps' accepting a first argument of type 'MetadataReader' could be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/inspector.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/Program.cs(81,25): error CS1061: 'MetadataReader' does not contain a definition for 'GetImplMap' and no accessible extension method 'GetImplMap' accepting a first argument of type 'MetadataReader' could be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/inspector/inspector.csproj]
+    0 Warning(s)
+    3 Error(s)
+
+Time Elapsed 00:00:02.61

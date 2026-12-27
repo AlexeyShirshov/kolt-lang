@@ -1,0 +1,22 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/build/inspector-out/inspector.dll', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/build/host-out/host.dll']
+---
+assembly=host.dll
+typerefs-containing-Suppress:
+suppress-typeref-count=0
+type=Program method=NativeBatch rva=0 attrs=[] implattrs=0x2091 pinvokeImplBit2000=True
+type=Program method=IlKernel rva=8272 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Fill rva=8332 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Fnv rva=8380 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Main rva=8440 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+reflection-type=Program
+refl method=NativeBatch attrs=0x2091 pinvokeImplBit2000=True customattrs=[System.Runtime.InteropServices.DllImportAttribute,System.Runtime.InteropServices.PreserveSigAttribute]
+refl method=IlKernel attrs=0x91 pinvokeImplBit2000=False customattrs=[]
+refl method=Fill attrs=0x91 pinvokeImplBit2000=False customattrs=[]
+refl method=Fnv attrs=0x91 pinvokeImplBit2000=False customattrs=[]
+refl method=Main attrs=0x91 pinvokeImplBit2000=False customattrs=[]
+refl method=GetType attrs=0x86 pinvokeImplBit2000=False customattrs=[System.Runtime.CompilerServices.NullableContextAttribute,System.Runtime.CompilerServices.IntrinsicAttribute]
+refl method=MemberwiseClone attrs=0x85 pinvokeImplBit2000=False customattrs=[System.Runtime.CompilerServices.NullableContextAttribute,System.Runtime.CompilerServices.IntrinsicAttribute]
+refl method=Finalize attrs=0x1C4 pinvokeImplBit2000=False customattrs=[System.Runtime.Versioning.NonVersionableAttribute]
+refl method=ToString attrs=0x1C6 pinvokeImplBit2000=False customattrs=[]
+refl method=Equals attrs=0x1C6 pinvokeImplBit2000=False customattrs=[]
+refl method=GetHashCode attrs=0x1C6 pinvokeImplBit2000=False customattrs=[]

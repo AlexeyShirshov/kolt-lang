@@ -1,0 +1,39 @@
+PASS n1 manifest sha | 795ee358…
+PASS n1 status snapshot = attested pair
+PASS all n1 snapshot files match manifest | []
+PASS CHECK r1 pinned sha
+PASS scout observation pinned sha
+PASS untouched src/kernel.ll
+PASS untouched src/control.c
+PASS untouched host/Program.cs
+PASS untouched build/kernel.o
+PASS untouched build/libsyncbase.so
+PASS untouched logs/analysis41.json
+PASS untouched logs/host-timing-1.log
+PASS untouched logs/control-timing-1.log
+PASS untouched logs/control-timing-2.log
+PASS untouched logs/verify-step41.log
+PASS PLAN sha unchanged
+PASS original verifier 46/46 preserved (TOTAL checks=46 fails=0)
+PASS attribution: not isolated CLR transition cost
+PASS attribution: plumbing+caller loops inseparable stated
+PASS attribution: batch0 = median difference stated with numbers
+PASS batches 16/256/4096 remain INCONCLUSIVE | 4
+PASS allocation boundary: no runtime native counter stated
+PASS allocation boundary: native interval = batch call loop only
+PASS allocation boundary: managed counter limitation stated
+PASS denominators clarified in observation
+PASS denominator labelling error acknowledged (not calculation)
+PASS corrected summary calls_per_repeat values
+PASS corrected summary repetition counts 31/31/62
+PASS corrected summary attribution note
+PASS inspection: kernel.o no undefined symbols
+PASS inspection: no call instructions in IR
+PASS inspection: batch exported in libsyncbase.so
+PASS inspection hash recomputed src/kernel.ll
+PASS inspection hash recomputed build/kernel.o
+PASS inspection hash recomputed logs/analysis41.json
+PASS do-report corrective section present
+PASS compat: committed diff vs a35bd10 confined to .pdca/ | []
+PASS working tree confined to .pdca/ | []
+TOTAL checks=38 fails=0

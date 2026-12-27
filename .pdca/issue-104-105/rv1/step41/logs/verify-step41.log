@@ -1,0 +1,48 @@
+PASS plan-step41 sha
+PASS step40 observation unchanged
+PASS step1 receipt exists
+PASS scout-issue-104.md exists
+PASS scout-issue-105.md exists
+PASS build-opt.log present
+PASS build-llc.log present
+PASS build-lib.log present
+PASS build-control.log present
+PASS build-host.log present
+PASS host-verify.log present
+PASS control-verify.log present
+PASS host-timing-1.log present
+PASS control-timing-1.log present
+PASS control-timing-2.log present
+PASS inspector-host.log present
+PASS host build succeeded
+PASS inspector build succeeded
+PASS checkpoints equal il/pinvoke/nativeonly x2 runs | []
+PASS verify results identical IL/PInvoke/native/python-model | {'x': 2732787679, 'a0': 3243855681, 'amid': 1429692586, 'alast': 2732787679, 'fnv': 6618627841944099107}
+PASS row counts 248/248 (31 reps x 4 batches x 2 paths; control 2 runs) | {'host': 248, 'control': 248}
+PASS measured intervals allocation-free (alloc delta 0 all rows) | 0
+PASS no gen0 collection inside measured intervals (no forced GC; ordinary GC not claimed absent globally) | 0
+PASS no Suppress* typeref in host.dll
+PASS NativeBatch PInvokeImpl bit set
+PASS reflection reconstructs DllImportAttribute on NativeBatch
+PASS IlKernel is managed (not P/Invoke)
+PASS first-failed opaque-ptr opt failure preserved
+PASS inspector v1 preserved
+PASS inspector v2 compile failure preserved
+PASS compat: committed diff vs a35bd10 confined to .pdca/ | []
+PASS compat diff nonempty (accepted steps 1-40) | 4950
+PASS working tree confined to .pdca/ | []
+PASS batch 0 estimate+conclusion | resolved
+PASS batch 16 estimate+conclusion | INCONCLUSIVE
+PASS batch 256 estimate+conclusion | INCONCLUSIVE
+PASS batch 4096 estimate+conclusion | INCONCLUSIVE
+PASS batch0 resolved (empty-call transition)
+PASS timer granularity 1 tick = 1ns (freq 1e9)
+PASS src/kernel.ll present | a63359b83bfa
+PASS src/control.c present | d67d2c6846bb
+PASS host/Program.cs present | 2fd46c13cc52
+PASS host/host.csproj present | 5b9cda797c55
+PASS inspector/Program.cs present | 7bd3a034d687
+PASS run_step41.py present | 4fe06610aaa5
+PASS analyze41.py present | 5e580438b214
+PASS verify_step41.py present | 1edfc0b00435
+TOTAL checks=46 fails=0

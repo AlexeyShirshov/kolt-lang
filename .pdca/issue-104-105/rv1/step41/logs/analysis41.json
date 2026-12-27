@@ -1,0 +1,318 @@
+{
+ "freq": 1000000000,
+ "ns_per_tick": 1.0,
+ "timer_granularity_ns": 1.0,
+ "rows": {
+  "host": 248,
+  "control": 248
+ },
+ "batches": {
+  "0": {
+   "ns_per_call": {
+    "il": {
+     "n": 31,
+     "min": 1.443825,
+     "q1": 1.452815,
+     "median": 1.45289,
+     "q3": 1.4616825,
+     "max": 1.55335,
+     "iqr": 0.008867500000000028,
+     "mean": 1.4627937096774193,
+     "stdev": 0.02374321200000125
+    },
+    "pinvoke": {
+     "n": 31,
+     "min": 7.269455,
+     "q1": 7.337955,
+     "median": 7.413035,
+     "q3": 7.52046,
+     "max": 8.082545,
+     "iqr": 0.18250499999999992,
+     "mean": 7.4441824193548385,
+     "stdev": 0.15789379752915875
+    },
+    "nativeonly": {
+     "n": 62,
+     "min": 1.44358,
+     "q1": 1.44363,
+     "median": 1.4702075,
+     "q3": 1.51604,
+     "max": 1.710565,
+     "iqr": 0.07241000000000009,
+     "mean": 1.4909669354838708,
+     "stdev": 0.06366233880197752
+    },
+    "nativeonly_run1": {
+     "n": 31,
+     "min": 1.44358,
+     "q1": 1.4441925,
+     "median": 1.471015,
+     "q3": 1.4845325,
+     "max": 1.710565,
+     "iqr": 0.04034000000000004,
+     "mean": 1.493556129032258,
+     "stdev": 0.06808273484080017
+    },
+    "nativeonly_run2": {
+     "n": 31,
+     "min": 1.44358,
+     "q1": 1.44363,
+     "median": 1.46965,
+     "q3": 1.523775,
+     "max": 1.69425,
+     "iqr": 0.08014500000000013,
+     "mean": 1.488377741935484,
+     "stdev": 0.058797279984798806
+    }
+   },
+   "transition_estimate_ns_per_call": 5.9428275,
+   "transition_interval_q1q3_ns_per_call": [
+    5.821915,
+    6.07683
+   ],
+   "resolvable": true,
+   "conclusion": "resolved",
+   "il_minus_nativeonly_median_ns_per_call_NOT_transition": -0.017317499999999875,
+   "ns_per_element_pinvoke_median": null,
+   "completed_verified_calls_per_rep": {
+    "il": 31,
+    "pinvoke": 31,
+    "nativeonly": 62
+   }
+  },
+  "16": {
+   "ns_per_call": {
+    "il": {
+     "n": 31,
+     "min": 19.2488,
+     "q1": 19.42205,
+     "median": 19.49668,
+     "q3": 19.73541,
+     "max": 24.65874,
+     "iqr": 0.31336000000000297,
+     "mean": 19.727040645161292,
+     "stdev": 0.9271106537915407
+    },
+    "pinvoke": {
+     "n": 31,
+     "min": 19.26498,
+     "q1": 19.39866,
+     "median": 19.47466,
+     "q3": 19.6939,
+     "max": 25.50994,
+     "iqr": 0.2952399999999997,
+     "mean": 19.951478064516127,
+     "stdev": 1.3640255375185268
+    },
+    "nativeonly": {
+     "n": 62,
+     "min": 19.24782,
+     "q1": 19.38609,
+     "median": 19.51842,
+     "q3": 19.871255,
+     "max": 23.55508,
+     "iqr": 0.48516500000000207,
+     "mean": 19.774064193548387,
+     "stdev": 0.7698041676412893
+    },
+    "nativeonly_run1": {
+     "n": 31,
+     "min": 19.34898,
+     "q1": 19.43199,
+     "median": 19.52164,
+     "q3": 19.80236,
+     "max": 20.246,
+     "iqr": 0.3703700000000012,
+     "mean": 19.61953548387097,
+     "stdev": 0.23935937902658347
+    },
+    "nativeonly_run2": {
+     "n": 31,
+     "min": 19.24782,
+     "q1": 19.307940000000002,
+     "median": 19.51462,
+     "q3": 20.03944,
+     "max": 23.55508,
+     "iqr": 0.7314999999999969,
+     "mean": 19.928592903225805,
+     "stdev": 1.0393006092938983
+    }
+   },
+   "transition_estimate_ns_per_call": -0.04375999999999891,
+   "transition_interval_q1q3_ns_per_call": [
+    -0.4725950000000019,
+    0.3078099999999999
+   ],
+   "resolvable": false,
+   "conclusion": "INCONCLUSIVE",
+   "il_minus_nativeonly_median_ns_per_call_NOT_transition": -0.02173999999999765,
+   "ns_per_element_pinvoke_median": 1.21716625,
+   "completed_verified_calls_per_rep": {
+    "il": 31,
+    "pinvoke": 31,
+    "nativeonly": 62
+   }
+  },
+  "256": {
+   "ns_per_call": {
+    "il": {
+     "n": 31,
+     "min": 308.9705,
+     "q1": 311.3414375,
+     "median": 312.831625,
+     "q3": 313.9534375,
+     "max": 318.014375,
+     "iqr": 2.612000000000023,
+     "mean": 312.7867540322581,
+     "stdev": 2.1375436822276423
+    },
+    "pinvoke": {
+     "n": 31,
+     "min": 309.2105,
+     "q1": 311.4084375,
+     "median": 312.676875,
+     "q3": 315.0935,
+     "max": 321.47325,
+     "iqr": 3.685062500000015,
+     "mean": 313.6737983870968,
+     "stdev": 3.145745262850666
+    },
+    "nativeonly": {
+     "n": 62,
+     "min": 308.70625,
+     "q1": 310.699875,
+     "median": 311.9996875,
+     "q3": 314.1266875,
+     "max": 336.984875,
+     "iqr": 3.4268124999999827,
+     "mean": 313.5591108870968,
+     "stdev": 5.431807511667075
+    },
+    "nativeonly_run1": {
+     "n": 31,
+     "min": 309.037625,
+     "q1": 310.71175,
+     "median": 312.5795,
+     "q3": 314.9150625,
+     "max": 335.019,
+     "iqr": 4.203312499999981,
+     "mean": 314.3172862903226,
+     "stdev": 5.86619745695845
+    },
+    "nativeonly_run2": {
+     "n": 31,
+     "min": 308.70625,
+     "q1": 310.61918749999995,
+     "median": 311.901125,
+     "q3": 313.316375,
+     "max": 336.984875,
+     "iqr": 2.697187500000041,
+     "mean": 312.80093548387094,
+     "stdev": 4.842223993111708
+    }
+   },
+   "transition_estimate_ns_per_call": 0.6771875000000023,
+   "transition_interval_q1q3_ns_per_call": [
+    -2.718250000000012,
+    4.393624999999986
+   ],
+   "resolvable": false,
+   "conclusion": "INCONCLUSIVE",
+   "il_minus_nativeonly_median_ns_per_call_NOT_transition": 0.8319374999999809,
+   "ns_per_element_pinvoke_median": 1.22139404296875,
+   "completed_verified_calls_per_rep": {
+    "il": 31,
+    "pinvoke": 31,
+    "nativeonly": 62
+   }
+  },
+  "4096": {
+   "ns_per_call": {
+    "il": {
+     "n": 31,
+     "min": 4946.763333333333,
+     "q1": 4992.366666666667,
+     "median": 5043.426666666666,
+     "q3": 5086.203333333333,
+     "max": 6035.176666666666,
+     "iqr": 93.83666666666613,
+     "mean": 5071.865376344086,
+     "stdev": 183.87083501064183
+    },
+    "pinvoke": {
+     "n": 31,
+     "min": 4956.8966666666665,
+     "q1": 5010.505,
+     "median": 5023.093333333333,
+     "q3": 5073.208333333333,
+     "max": 5229.503333333333,
+     "iqr": 62.70333333333292,
+     "mean": 5043.60752688172,
+     "stdev": 57.97211480186428
+    },
+    "nativeonly": {
+     "n": 62,
+     "min": 4927.206666666667,
+     "q1": 4956.736666666667,
+     "median": 4997.466666666667,
+     "q3": 5066.754166666667,
+     "max": 7562.49,
+     "iqr": 110.01749999999993,
+     "mean": 5092.912204301075,
+     "stdev": 362.3749723717319
+    },
+    "nativeonly_run1": {
+     "n": 31,
+     "min": 4929.193333333334,
+     "q1": 4964.855,
+     "median": 4998.83,
+     "q3": 5044.01,
+     "max": 5636.803333333333,
+     "iqr": 79.15500000000065,
+     "mean": 5034.832365591398,
+     "stdev": 126.94381809614406
+    },
+    "nativeonly_run2": {
+     "n": 31,
+     "min": 4927.206666666667,
+     "q1": 4948.985,
+     "median": 4995.483333333334,
+     "q3": 5081.54,
+     "max": 7562.49,
+     "iqr": 132.5550000000003,
+     "mean": 5150.992043010752,
+     "stdev": 489.6631218714717
+    }
+   },
+   "transition_estimate_ns_per_call": 25.626666666666097,
+   "transition_interval_q1q3_ns_per_call": [
+    -56.2491666666665,
+    116.47166666666635
+   ],
+   "resolvable": false,
+   "conclusion": "INCONCLUSIVE",
+   "il_minus_nativeonly_median_ns_per_call_NOT_transition": 45.95999999999913,
+   "ns_per_element_pinvoke_median": 1.2263411458333333,
+   "completed_verified_calls_per_rep": {
+    "il": 31,
+    "pinvoke": 31,
+    "nativeonly": 62
+   }
+  }
+ },
+ "checks": {
+  "checkpoint_mismatches": [],
+  "alloc_nonzero_rows": [],
+  "gc0_delta_rows": [],
+  "min_positive_host_interval_ticks": 288765,
+  "control_verify_matches_model": true,
+  "host_verify_matches_model": true
+ },
+ "python_model_verify": {
+  "x": 2732787679,
+  "a0": 3243855681,
+  "amid": 1429692586,
+  "alast": 2732787679,
+  "fnv": 6618627841944099107
+ }
+}
