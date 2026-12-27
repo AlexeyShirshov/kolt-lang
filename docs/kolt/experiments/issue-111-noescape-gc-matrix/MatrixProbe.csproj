@@ -13,5 +13,6 @@
   <ItemGroup>
     <Compile Remove="GcParse/**/*.cs" />
     <Compile Remove="PhaseProbe/**/*.cs" />
+    <Compile Remove="MemoryProbe/**/*.cs" />
   </ItemGroup>
 </Project>

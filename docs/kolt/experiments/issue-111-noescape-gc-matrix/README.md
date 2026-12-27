@@ -175,3 +175,51 @@ so no association is claimed), triggers are not counted as separate
 GCs, no guarded upper candidate is presented, and memory is not
 measured in B11. See `REPORT-B11.md` for the measured results and
 limits.
+
+## B12 memory probe (`MemoryProbe/`, `REPORT-B12.md`)
+
+`MemoryProbe` is the accepted B7 matrix workload/schedule copied
+unchanged (same 24 configurations, 6 warmup + 20 measured rounds,
+region budget and forced-GC schedule) with coordinator-only memory
+snapshots added at baseline and at start/before-entry/after-entry/
+after-window/after-exit/after-post of every round, plus a final
+snapshot: generation counts, `GC.GetTotalAllocatedBytes(false)`,
+`GC.GetTotalMemory(false)` and the actual net10.0.12
+`GC.GetGCMemoryInfo()` fields. `GCMemoryInfo` values are dated by the
+returned snapshot's `Index`, never by query tick; `Index` only
+identifies the returned snapshot, and no universal relationship
+between collection-count deltas and returned-index deltas is assumed.
+Refreshed `Process.PeakWorkingSet64`/`WorkingSet64` and
+`/proc/self/status` VmHWM/VmRSS are read at baseline, at each measured
+round end and at the final snapshot (in-probe, before join/print/
+termination); each matrix process also ran under `/usr/bin/time -v`,
+whose `ru_maxrss` is reported at child termination. These process
+readings are sampled at different timings and are never presented as
+equal or as an exact monotone lifetime maximum: successive refreshed
+readings decreased in some raw processes (seq618 counterexample in
+`REPORT-B12.md`, cause not asserted), and per-rep `PeakWS−VmHWM` and
+`PeakWS−ru_maxrss` ranges are in `REPORT-B12.md`/`analysis-b12.json`.
+Sampled managed maxima are approximate sampled maxima of estimates,
+not proven lower bounds and never exact peaks; the exact managed
+peak is not established by the checked interfaces (see the
+tried/docs-only source table and the proof limit in `REPORT-B12.md`).
+The probe also has an isolated `example` mode (outside the matrix,
+never pooled) distinguishing allocation/work changes from GC-bound
+snapshot refresh and demonstrating `PeakWorkingSet64` caching versus
+`Refresh()`. `MatrixProbe.csproj` excludes `MemoryProbe/**/*.cs` for
+the same SDK-glob reason as `PhaseProbe/**`. Reproduce from the
+worktree root (in the campaign, each line through the wrapper, as in
+`REPORT-B12.md`):
+
+```
+dotnet build docs/kolt/experiments/issue-111-noescape-gc-matrix/MemoryProbe/MemoryProbe.csproj -c Release --artifacts-path .pdca/issues-110-111/rv3/b12/artifacts-probe --nologo
+/usr/bin/time -v dotnet .pdca/issues-110-111/rv3/b12/artifacts-probe/bin/MemoryProbe/release/MemoryProbe.dll example
+/usr/bin/time -v dotnet .pdca/issues-110-111/rv3/b12/artifacts-probe/bin/MemoryProbe/release/MemoryProbe.dll <stock|perwindow|amortized> <4096|8192> <1|4> <forced|noforced> 20 6
+python3 docs/kolt/experiments/issue-111-noescape-gc-matrix/Analysis/analyze_b12.py
+```
+
+The shipped analyzer (`Analysis/analyze_b12.py`) locates the evidence
+`rv3` ledger by itself and writes `analysis-b12.json/.md` under
+`b12/`. B12 is a separate memory series: its timestamps are phase
+boundaries only, B7 times are neither repeated nor pooled with it,
+and no additional forced GC is introduced by the telemetry.
