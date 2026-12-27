@@ -1,0 +1,10 @@
+PASS git top-level
+PASS git branch
+PASS git HEAD step41-closed
+PASS plan42 sha256
+PASS step41 observation unchanged
+Traceback (most recent call last):
+  File "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/verify42.py", line 41, in <module>
+    chk((S42/"../"+f).exists(), f"immutable original present {f}")
+TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'
+exit=1

@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+import datetime, hashlib, os, subprocess
+WT="/home/alex/sources/kolt-lang-worktrees/issue-104-105"
+STATUS=WT+"/.pdca/status/issue-104-105.md"
+STEP=WT+"/.pdca/issue-104-105/rv1/step42"
+SES=os.environ.get("OPENCODE_SESSION_ID","")
+NOW=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+HEAD="8cc7b6dfe1a1123c13efe2c9a5d2a8970ca766fd"
+RETRO="39fd2472c6f85cfa8207d0335a3e31e12d749db3bc74720feac7953966ced8da"
+ACC="b7368880f9371c7d05214435b5398d947417719b94ab58dea7acb33502171eaf"
+def sha(p): return hashlib.sha256(open(p,"rb").read()).hexdigest()
+assert SES.startswith("ses_"), SES
+assert sha(STEP+"/retrospective-step42.md")==RETRO
+assert sha(STEP+"/check-report-step42-accepted.md")==ACC
+pre=sha(STATUS)
+assert pre=="95470bf6a6da53e75e44a1f7fa923dca20714f2411e4694d982435319e5dc4a5", pre
+head=subprocess.run(["git","rev-parse","HEAD"],cwd=WT,capture_output=True,text=True).stdout.strip()
+assert head==HEAD, head
+t=open(STATUS,encoding="utf-8").read()
+i=t.index("\n### Step 42\n"); j=t.index("\n#### Changed files", i); k=t.index("\n## Campaign outcome", i)
+seg=t[i:j]
+old_act="\n#### ACT record\n\nACT открыт принятым вердиктом этой записью, record остаётся OPEN до ретроспективы; коммит — только после retrospective closure, внешнего refresh в этом диспетче нет, шаг 43 не открыт.\n"
+assert seg.count(old_act)==1
+seg=seg.replace(old_act, "\n#### ACT record\n\n`record: completed` · outcome: `accepted`\n\nOutcome (шаг 42): ACCEPTED по независимому recheck CHECK (ses_d463e4ee1ffeebyftAf1It4Gxw при n=2/3 после corrective attempt по ключам step42-no-mark-classification + step42-report-numeric-consistency (confirmed при n=1) и step42-iteration-bound-endpoints (unverified при n=1, evidence round 1); все ключи закрыты для n=2). Принят только парный forced-GC срез 105-S2, не 105-S2 и не #105 целиком: 105-GC-PROGRESS-1 met (allocation-free IL/native kernels с одинаковой проверяемой нагрузкой над заранее выделенным unmanaged storage, сопоставимые in-kernel marks, ordinary P/Invoke без SuppressGCTransition, verify 9/9 и идентичные финалы во всех 20 прогонах), 105-GC-PROGRESS-2 met (forced blocking collections подтверждены трассами SuspendEEStop→RestartEEStart и Gen2-дельтами, не временем вызова GC; 51206 строго внутренних marks в 425/444 native-окон, 0 в 449 managed-окнах), 105-GC-PROGRESS-3 met (медиана inner длительностей 493454 нс, медиана строгих нижних границ 27392 итерации/паузу — не точное число; контроль без forced GC в сопоставимых интервалах 1458/1446 marks; естественных сборок в измеренных спанах не наблюдалось, без forced GC не выдаётся за отсутствие GC; stamp-влияние заявлено отдельно). Verifiers 113/113 (n=1) + 49/49 (n=2) PASS; compat vs a35bd10c… PASS. Предел доказательства — данный хост/runtime, batch 65536 и инструментированные ядра; точные числа итераций и работа в неопределённых участках у краёв пауз не установлены; отдельная transition overhead, callback/re-entry delay, batch crossover, lend/lend mutable, отказные пути, безопасность конкурентного teardown под GC и ABA не подтверждаются и не засчитываются; 105-S2 и #105 в целом остаются открыты. Ретроспектива припинована дословно (step42/retrospective-step42.md, sha256 "+RETRO+").\n",1)
+old_less="pending: retrospective not yet conducted"
+assert seg.count(old_less)==1
+seg=seg.replace(old_less, "Ретроспектива: step42/retrospective-step42.md (дословный оригинал ses_d463e4ee1ffeebyftAf1It4Gxw — сессия CHECK в retrospective mode; пакет: retrospective-step42-ready.md sha256 f3871a8b2eedc0259d1168e1f073f96eaae241a37a216ac1dbaab8146d485851). Что сработало: события runtime отделили managed-паузу от времени вызова GC.Collect, managed-контроль не дал меток внутри 449 окон; сохранённые трассы/калибровки/границы batch позволили пересчитать все 444 native-окна без повторного замера. Что не сработало: метка после итерации была принята за доказательство завершения этой итерации внутри окна, отсутствие меток — за доказательство отсутствия работы; в таблицу внутренних длительностей попали внешние квантили, максимум погрешности одной серии был указан как общий — потребовался корректирующий цикл при пригодных исходных трассах. Уроки: (1) методика — до первого freeze разобрать окна без меток/с одной меткой/с двумя метками одного счётчика и отдельно показывать факт исполнения, нижнюю границу итераций и доказанный ноль; (2) отчётность — квантили/максимумы/единицы брать из одной машинной сводки и явно помечать внутреннее/внешнее окно и одну серию/все прогоны; (3) воспроизводимость — хранить сырые трассы, калибровки и границы batch отдельно от расчётов. Категории: методика измерения, отчётность, воспроизводимость. Пределы: один хост/runtime, batch 65536, инструментированные ядра; 27392 — медиана нижних границ, не точное число; работа у краёв пауз не установлена; вывод не распространяется на весь 105-S2/#105. Сигнал: ретроспектива завершена.",1)
+t=t[:i]+seg+t[j:]
+i2=t.index("\n### Step 42\n"); k2=t.index("\n## Campaign outcome", i2)
+seg2=t[i2:k2]
+a=seg2.index("status path: .pdca/status/issue-104-105.md — modified this dispatch (Step 42 opening;")
+b=seg2.index("не выполнялись.", a)+len("не выполнялись.")
+new_git=(f"status path: .pdca/status/issue-104-105.md — modified this dispatch (Step 42 opening, corrective n=2, ACT accepted+closure; "
+         f"attested pairs bf1c63d5…/4da599ad…/affc3577…, cmp exit 0), tracked в HEAD {HEAD} как принятый шаг 41; ACT CLOSED accepted этой записью (completed+Lessons+closure одновременно); согласованный локальный автокоммит принятого шага 42 выполняется сразу после этой closure-записи узким манифестом (хеш — в отчёте исполнителя, послекоммитная правка этого файла не внесена); внешнего refresh в этом диспетче нет; коммита до независимого CHECK нет (политика: только принятый шаг), push/PR/merge/fetch/remote/tracking/GitHub-изменения запрещены и не выполнялись.")
+seg2=seg2[:a]+new_git+seg2[b:]
+anchor_cf="- .pdca/issue-104-105/rv1/step42/ (corrective n=2) →"
+assert seg2.count(anchor_cf)==1
+seg2=seg2.replace(anchor_cf, f"- .pdca/issue-104-105/rv1/step42/{{retrospective-step42.md, retrospective-step42-ready.md, check-report-step42-accepted.md, check-independence-actual-runs-step42.md, open_act_status42.py, close_act_status42.py, commit_local42.py}} → припиненные accepted вердикт + independence + ретроспектива шага 42, ACT-open/closure и локальный автокоммит (bookkeeping only)\n"+anchor_cf,1)
+t=t[:i2]+seg2+t[k2:]
+row=f"{NOW} | ACT | r1 | n=2 | retrospective pinned verbatim (ses_d463e4ee1ffeebyftAf1It4Gxw; сигнал: ретроспектива завершена); Step 42 ACT CLOSED accepted forced-GC progress scope only (105-GC-PROGRESS-1..3 met at n=2/3 on recheck after one corrective attempt for keys step42-no-mark-classification + step42-report-numeric-consistency (confirmed at n=1) and step42-iteration-bound-endpoints (unverified at n=1, evidence round 1), all closed for n=2 — 51206 strictly-internal marks in 425/444 windows, median strict lower bound corrected to 27392 iterations per pause (prior 27393 withdrawn), mark-less windows classified only within proven inner-window scope, numeric consistency restored, no re-measurement; exact iteration counts and work in undefined pause-edge regions remain not established; separate transition overhead, callback/re-entry delay, batch crossover, lend/lend mutable, failure paths, concurrent teardown safety under GC and ABA remain uncredited/open, 105-S2 whole and #105 remain open; frozen candidate unchanged); record completed with ACT record + Lessons learned + this closure event in one update; frozen candidate unchanged; outgoing counters N=42/r=1/n=2/3 kept, no next step opened/chosen in this dispatch; local autocommit of accepted Step 42 authorized and executed immediately after this write with narrow explicit manifest incl. status + plan/checkpoint refs + observation/do-report/sources/kernel+stamp/host/inspector/scripts/logs incl. n1 snapshots, endpoint proof + corrected summaries, packets/receipts of all rounds, CHECK r1+accepted reports, independence+retrospective verdict (temporary executables, shared libraries in build and snapshot copies, dotnet build caches/obj/bin/out trees, bulky binary points.bin/raw.nettrace trace payloads, __pycache__/core/secrets excluded, reproducible sources/scripts/text evidence persist; status in commit = this snapshot; earlier accepted artifacts hash-checked only, not re-added; no candidate edits, no post-commit edit, no external refresh this dispatch, no push/PR/fetch/provisioning/tests) | step42/retrospective-step42.md (sha256 {RETRO}); step42/check-report-step42-accepted.md (sha256 {ACC})\n"
+assert t.endswith("\n")
+t=t+row
+open(STATUS,"w",encoding="utf-8").write(t)
+print(f"ACT closed step42 ses={SES} utc={NOW} pre_sha={pre} post_sha={sha(STATUS)} size={os.path.getsize(STATUS)} retro={RETRO}")

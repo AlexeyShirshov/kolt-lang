@@ -1,0 +1,92 @@
+PASS git top-level
+PASS git branch
+PASS git HEAD step41-closed
+PASS plan42 sha256
+PASS step41 observation unchanged
+PASS immutable original present check-receipt-step1-ready.md
+PASS immutable original present scout-issue-104.md
+PASS immutable original present scout-issue-105.md
+PASS status Step42 open record
+PASS compat vs a35bd10 confined to .pdca/ (5069 paths)
+PASS working tree confined to .pdca/ (1 lines)
+FAIL all driver/run logs exit=0 (checked 68 files; nonconforming: ['logs/first-failed-verify42-v1.log'])
+PASS 20 traced run dirs (20)
+PASS points.bin size r1-65536-control-managed
+PASS raw.nettrace nonempty r1-65536-control-managed
+PASS trace providers argv r1-65536-control-managed
+PASS points.bin size r1-65536-control-native
+PASS raw.nettrace nonempty r1-65536-control-native
+PASS trace providers argv r1-65536-control-native
+PASS points.bin size r1-65536-forced-managed
+PASS raw.nettrace nonempty r1-65536-forced-managed
+PASS trace providers argv r1-65536-forced-managed
+PASS points.bin size r1-65536-forced-native
+PASS raw.nettrace nonempty r1-65536-forced-native
+PASS trace providers argv r1-65536-forced-native
+PASS points.bin size r2-65536-control-managed
+PASS raw.nettrace nonempty r2-65536-control-managed
+PASS trace providers argv r2-65536-control-managed
+PASS points.bin size r2-65536-control-native
+PASS raw.nettrace nonempty r2-65536-control-native
+PASS trace providers argv r2-65536-control-native
+PASS points.bin size r2-65536-forced-managed
+PASS raw.nettrace nonempty r2-65536-forced-managed
+PASS trace providers argv r2-65536-forced-managed
+PASS points.bin size r2-65536-forced-native
+PASS raw.nettrace nonempty r2-65536-forced-native
+PASS trace providers argv r2-65536-forced-native
+PASS points.bin size r3-65536-control-managed
+PASS raw.nettrace nonempty r3-65536-control-managed
+PASS trace providers argv r3-65536-control-managed
+PASS points.bin size r3-65536-control-native
+PASS raw.nettrace nonempty r3-65536-control-native
+PASS trace providers argv r3-65536-control-native
+PASS points.bin size r3-65536-forced-managed
+PASS raw.nettrace nonempty r3-65536-forced-managed
+PASS trace providers argv r3-65536-forced-managed
+PASS points.bin size r3-65536-forced-native
+PASS raw.nettrace nonempty r3-65536-forced-native
+PASS trace providers argv r3-65536-forced-native
+PASS points.bin size r4-65536-control-managed
+PASS raw.nettrace nonempty r4-65536-control-managed
+PASS trace providers argv r4-65536-control-managed
+PASS points.bin size r4-65536-control-native
+PASS raw.nettrace nonempty r4-65536-control-native
+PASS trace providers argv r4-65536-control-native
+PASS points.bin size r4-65536-forced-managed
+PASS raw.nettrace nonempty r4-65536-forced-managed
+PASS trace providers argv r4-65536-forced-managed
+PASS points.bin size r4-65536-forced-native
+PASS raw.nettrace nonempty r4-65536-forced-native
+PASS trace providers argv r4-65536-forced-native
+PASS points.bin size r5-65536-control-managed
+PASS raw.nettrace nonempty r5-65536-control-managed
+PASS trace providers argv r5-65536-control-managed
+PASS points.bin size r5-65536-control-native
+PASS raw.nettrace nonempty r5-65536-control-native
+PASS trace providers argv r5-65536-control-native
+PASS points.bin size r5-65536-forced-managed
+PASS raw.nettrace nonempty r5-65536-forced-managed
+PASS trace providers argv r5-65536-forced-managed
+PASS points.bin size r5-65536-forced-native
+PASS raw.nettrace nonempty r5-65536-forced-native
+PASS trace providers argv r5-65536-forced-native
+PASS inspector NativeBatch PInvokeImpl bit
+PASS inspector suppress typeref count 0
+PASS inspector ManagedKernel is managed (rva!=0)
+PASS IL body ManagedKernel: recurrence constants + GetTimestamp marks
+PASS libgcprog.so built artifact present
+PASS pinned LLVM opt 14 recorded
+PASS dotnet SDK 10.0.401 recorded
+PASS verify equivalence vs Python model (9 rows, seen=9)
+Traceback (most recent call last):
+  File "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/verify42.py", line 147, in <module>
+    recs = [recompute(d) for d in rundirs]
+  File "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/verify42.py", line 147, in <listcomp>
+    recs = [recompute(d) for d in rundirs]
+  File "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/verify42.py", line 108, in recompute
+    markers = {int(t): round(float(t)*1e6) for nm, t, tId in [(e[0], e[1], e[2]) for e in events] if nm == "Anchor"}
+  File "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/verify42.py", line 108, in <dictcomp>
+    markers = {int(t): round(float(t)*1e6) for nm, t, tId in [(e[0], e[1], e[2]) for e in events] if nm == "Anchor"}
+ValueError: invalid literal for int() with base 10: '79.929427'
+exit=1

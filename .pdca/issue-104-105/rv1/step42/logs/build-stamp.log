@@ -1,0 +1,7 @@
+argv=['gcc', '-O2', '-fPIC', '-c', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/src/stamp.c', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/build/stamp.o']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-27T23:02:05Z
+env_overrides={}
+---
+
+exit=0

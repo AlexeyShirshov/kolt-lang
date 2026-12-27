@@ -1,0 +1,8 @@
+argv=['/home/alex/.dotnet/tools/dotnet-trace', 'collect', '--show-child-io', '--rundown', 'false', '--providers', 'Microsoft-Windows-DotNETRuntime:0x1:4,GC-Probe-Clock:0x0:4', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/runs/r4-65536-forced-native/raw.nettrace', '--', 'dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/build/host-out/host.dll', 'run', 'native', 'forced', '65536', '2048', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/runs/r4-65536-forced-native']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-27T23:02:23Z
+env_overrides={'DOTNET_TieredCompilation': '0', 'LD_LIBRARY_PATH': '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/build'}
+---
+.NET 10.0.12; Ubuntu 22.04.5 LTS; server=False; latency=Batch; frequency=1000000000; x=109658809; buffer=1070394062359582676; allocated=0; gen0=0->91; gen1=0->91; gen2=0->91; forcedCalls=92
+
+exit=0

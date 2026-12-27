@@ -1,0 +1,9 @@
+Pre-driver smoke (scratch /tmp/opencode/host42-out, not candidate evidence runs):
+- Attempt 1: dotnet host.dll verify -> EntryPointNotFoundException 'NativeBatch'
+  in shared library 'gcprog' (LLVM exports @batch), exit 134.
+  Fix: DllImport EntryPoint="batch" added (ordinary Cdecl P/Invoke unchanged otherwise).
+- Attempt 2: verify exit 0 (managed=native=native-unstamped for n=256/4096/65536).
+- Attempt 3: run native forced without dotnet-trace -> Exception 'clock provider not enabled',
+  exit 134 (expected: run mode requires the GC-Probe-Clock EventPipe provider).
+- Attempt 4: same run under dotnet-trace exit 0, 6 suspend/restart pairs decoded.
+Candidate driver run_step42.py was started only after these fixes; all driver logs exit 0.

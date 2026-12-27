@@ -1,0 +1,51 @@
+PASS git top-level
+PASS git HEAD unchanged (no kernel/timing commit)
+PASS kernel.ll unchanged from n=1
+PASS stamp.c unchanged from n=1
+PASS host Program.cs unchanged from n=1
+PASS original analysis42.json preserved unchanged
+PASS n=1 observation snapshot preserved
+PASS n=1 snapshot manifest pin
+PASS status records key step42-no-mark-classification
+PASS status records key step42-iteration-bound-endpoints
+PASS status records key step42-report-numeric-consistency
+PASS status attempt advanced to 2/3
+PASS compat vs a35bd10 confined to .pdca/ (5069 paths)
+PASS 20 saved traced runs present
+PASS clock maxima managed-control event=1455 clock=40 recomputed
+PASS clock maxima managed-forced event=1440 clock=40 recomputed
+PASS clock maxima native-control event=1440 clock=40 recomputed
+PASS clock maxima native-forced event=1449 clock=40 recomputed
+PASS native-forced windows recomputed 444 (got 444)
+PASS rigorous LB median all windows 27392 (got 27392)
+PASS rigorous LB median with-marks 30208 over 425 (got 30208/425)
+PASS single one-mark window rigorous LB 0 (got [('r2-65536-forced-native', 0)])
+PASS managed-forced inner quantiles recomputed min=347032 p50=472158 p99=2799119 max=37668839
+PASS endpoint CSV rows 444 (got 444)
+PASS endpoint CSV sha pin
+PASS CSV: 19 no-mark windows all rigorous upper bound 0
+PASS CSV: all 19 no-mark prev marks are final k256
+PASS CSV: all 19 no-mark next batch starts >= R
+PASS CSV: one-mark window rigorous LB 0
+PASS CSV rigorous LBs match independent recomputation (all 444)
+PASS observation contains corrected 347032
+PASS observation contains corrected 472158
+PASS observation contains corrected 2799119
+PASS observation contains corrected 1455
+PASS observation contains corrected 27392
+PASS observation contains corrected 30208
+PASS observation contains corrected +17.054
+PASS observation contains corrected +15.585
+PASS do-report contains corrected 27392
+PASS do-report contains corrected 30208
+PASS do-report contains corrected 1455
+PASS do-report contains corrected +17.054
+PASS do-report contains corrected +15.585
+PASS do-report contains corrected endpoint-proof-step42.csv
+PASS observation managed table no longer lists outer p50 as inner
+PASS stampcost per-mark delta native recomputed 17.054 ns vs 17.054
+PASS stampcost per-mark delta managed recomputed 15.585 ns vs 15.585
+PASS corrected summary sha pin
+PASS endpoint summary sha pin
+SUMMARY pass=49 fail=0
+exit=0
