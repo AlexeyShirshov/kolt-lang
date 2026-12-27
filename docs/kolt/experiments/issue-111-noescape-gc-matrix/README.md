@@ -223,3 +223,19 @@ The shipped analyzer (`Analysis/analyze_b12.py`) locates the evidence
 `b12/`. B12 is a separate memory series: its timestamps are phase
 boundaries only, B7 times are neither repeated nor pooled with it,
 and no additional forced GC is introduced by the telemetry.
+
+## B13 residual summary (`REPORT-B13.md`)
+
+`REPORT-B13.md` is a report-only synthesis over the accepted B5–B12
+data: per-cell availability of every variant, the eight stock-cell
+comparisons with actual numbers and per-process throughput ranges,
+the exact B11 GC boundary for its one cell, and the B12 memory
+boundary with an explicit addendum that supersedes two B7 memory
+wordings (sampled maxima of `GetTotalMemory(false)` estimates and
+sparse `WorkingSet64` snapshots are not proven numerical lower
+bounds of an exact peak; the original `REPORT.md` snapshot is not
+rewritten). No measurement code changes and no new runs: validated
+scratch parity remains not established in every cell, reuse stays
+`n/a`, and the exact managed peak remains unestablished by the
+checked interfaces. See `REPORT-B13.md` for the numbers, the
+per-cell controls/history limits, and the residual dispositions.
