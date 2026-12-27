@@ -1,0 +1,51 @@
+# run objdump-sens-call.log
+recorded_utc_start=2026-12-27T18:04:24Z
+recorded_utc_end=2026-12-27T18:04:24Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/sensitivity/work/fast.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/sensitivity/work/fast.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <readValue>:
+       0: 48 83 ec 18                  	subq	$24, %rsp
+       4: 89 7c 24 0c                  	movl	%edi, 12(%rsp)
+       8: e8 00 00 00 00               	callq	0xd <readValue+0xd>
+       d: 48 89 c7                     	movq	%rax, %rdi
+      10: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+      15: e8 00 00 00 00               	callq	0x1a <readValue+0x1a>
+      1a: 83 f8 00                     	cmpl	$0, %eax
+      1d: 74 1a                        	je	0x39 <readValue+0x39>
+      1f: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+      24: e8 00 00 00 00               	callq	0x29 <readValue+0x29>
+      29: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+      2e: 89 44 24 08                  	movl	%eax, 8(%rsp)
+      32: e8 00 00 00 00               	callq	0x37 <readValue+0x37>
+      37: eb 0a                        	jmp	0x43 <readValue+0x43>
+      39: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+      3e: e8 00 00 00 00               	callq	0x43 <readValue+0x43>
+      43: 8b 4c 24 08                  	movl	8(%rsp), %ecx
+      47: 8b 44 24 0c                  	movl	12(%rsp), %eax
+      4b: 01 c8                        	addl	%ecx, %eax
+      4d: 48 83 c4 18                  	addq	$24, %rsp
+      51: c3                           	retq
+      52: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+      5c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000000060 <caller>:
+      60: 50                           	pushq	%rax
+      61: e8 00 00 00 00               	callq	0x66 <caller+0x6>
+      66: 59                           	popq	%rcx
+      67: c3                           	retq
+      68: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+0000000000000070 <obtainTask>:
+      70: 50                           	pushq	%rax
+      71: e8 00 00 00 00               	callq	0x76 <obtainTask+0x6>
+      76: 59                           	popq	%rcx
+      77: c3                           	retq
+--- stderr ---

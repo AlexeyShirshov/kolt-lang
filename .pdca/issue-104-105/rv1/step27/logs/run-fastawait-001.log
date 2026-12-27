@@ -1,0 +1,51 @@
+# run run-fastawait-001.log
+recorded_utc_start=2026-12-27T18:04:23Z
+recorded_utc_end=2026-12-27T18:04:23Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/host-completed-out/FastAwaitCompletedHost', 'fastawait', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/libfastawait.so', '7']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+canonical fastawait run 1 of 3 seed=7 expected_result=42
+exit=0
+--- stdout ---
+HOST_START mode=fastawait lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/libfastawait.so seed=7 thread=1
+HOST_LIB_LOADED caller_resolved=True obtainTask_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0 thread=1
+BRIDGE_CALLBACKS_REGISTERED
+HOST_CALLBACKS_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+HOST_CALLING_GENERATED caller seed=7 thread=1
+BRIDGE_ENTER op=read_async calls=1 read_set=1
+CALLBACK_ENTER invocations_before=0 thread=1
+CALLBACK_AFTER_READER invocations=1 handle=1 taskId=1 completed=True status=RanToCompletion sameAsLast=True liveRoots=1 thread=1
+BRIDGE_EXIT op=read_async handle=1 calls=1
+BRIDGE_ENTER op=is_completed handle=1 calls=1
+TASK_QUERY_COMPLETED handle=1 taskId=1 completed=True status=RanToCompletion queries=1 thread=1
+BRIDGE_EXIT op=is_completed handle=1 completed=1 calls=1
+BRIDGE_ENTER op=result_i32 handle=1 calls=1
+TASK_RESULT_ENTER handle=1 taskId=1 completed_before_extract=True status=RanToCompletion thread=1
+TASK_RESULT_EXTRACT handle=1 taskId=1 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=1
+BRIDGE_EXIT op=result_i32 handle=1 value=35 calls=1
+BRIDGE_ENTER op=release handle=1 calls=1
+TASK_RELEASE_CALLBACK handle=1 ret=1 bridge_release_callbacks=1 liveRoots=0 releaseCount=1
+BRIDGE_EXIT op=release handle=1 ret=1 calls=1
+HOST_AFTER_GENERATED_RETURN result=42 thread=1
+HOST_AFTER_RETURN invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgePending=0
+HOST_COUNTS liveRoots=0 allocRoots=1 releaseCount=1 bridgeReleaseCallbacks=1 queries=1 lastQueryCompleted=True extracts=1 lastExtracted=35 extractCompletedBefore=True
+CHECK_PASS fastawait invocations=1 expected=1
+CHECK_PASS fastawait bridgeRead=1 expected=1
+CHECK_PASS fastawait bridgeIsCompleted=1 expected=1 (single completed query, no polling)
+CHECK_PASS fastawait bridgeResult=1 expected=1
+CHECK_PASS fastawait bridgeRelease=1 expected=1 (generated code released after extraction)
+CHECK_PASS fastawait bridgePending=0 expected=0
+CHECK_PASS fastawait completed_query_count=1 lastCompleted=True expected=1/True
+CHECK_PASS fastawait extracts=1 completedBefore=True extracted=35 expected=1/True/35
+CHECK_PASS fastawait result=42 expected=seed+35=42
+CHECK_PASS fastawait after_generated liveRoots=0 allocRoots=1 releaseCount=1 expected=0/1/1
+CHECK_PASS fastawait thread callbackThread=1 callingThread=1 afterThread=1 expected_equal (no forced switch)
+HOST_RELEASE_PROBE handle=1 second_ret=0 liveRoots=0 releaseCount=1 state_after_release=Missing
+CHECK_PASS fastawait second_release ret=0 releaseCount=1 expected=0/1 (exactly-once)
+CHECK_PASS fastawait state_after_release=Missing expected=Missing
+CHECK_PASS fastawait release_zero ret=0 releaseCount=1 expected=0/1
+RESULT=OK mode=fastawait result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 allocRoots=1 releaseCount=1 queries=1 extracts=1
+--- stderr ---

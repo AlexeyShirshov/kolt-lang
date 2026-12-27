@@ -1,0 +1,39 @@
+# run run-obtain-001.log
+recorded_utc_start=2026-12-27T18:04:24Z
+recorded_utc_end=2026-12-27T18:04:24Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/host-completed-out/FastAwaitCompletedHost', 'obtain', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/libfastawait.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+Task-only obtain control in same module (completed fixture)
+exit=0
+--- stdout ---
+HOST_START mode=obtain lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/libfastawait.so seed=7 thread=1
+HOST_LIB_LOADED caller_resolved=True obtainTask_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0 thread=1
+BRIDGE_CALLBACKS_REGISTERED
+HOST_CALLBACKS_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+HOST_CALLING_GENERATED obtainTask thread=1
+BRIDGE_ENTER op=read_async calls=1 read_set=1
+CALLBACK_ENTER invocations_before=0 thread=1
+CALLBACK_AFTER_READER invocations=1 handle=1 taskId=1 completed=True status=RanToCompletion sameAsLast=True liveRoots=1 thread=1
+BRIDGE_EXIT op=read_async handle=1 calls=1
+HOST_AFTER_GENERATED_RETURN handle=1 thread=1
+HOST_AFTER_RETURN invocations=1 bridgeRead=1 bridgeIsCompleted=0 bridgeResult=0 bridgeRelease=0 bridgePending=0
+CHECK_PASS obtain handle=1 lastIssued=1
+CHECK_PASS obtain invocations=1 expected=1
+CHECK_PASS obtain bridges read/isCompleted/result/release/pending=1/0/0/0/0 expected=1/0/0/0/0 (Task-only: no query, no extraction, no generated release)
+HOST_STATE_AFTER_RETURN state=Completed taskId=1 lastTaskId=1 lastTaskCompleted=True lastTaskStatus=RanToCompletion
+CHECK_PASS obtain handle_taskId=1 equals_last_invocation=1
+HOST_AFTER_GC state=Completed liveRoots=1 allocRoots=1
+CHECK_PASS obtain after_gc liveRoots=1 expected=1 (handle still rooted)
+HOST_RELEASE_FIRST ret=1 liveRoots=0 releaseCount=1
+CHECK_PASS obtain release_first ret=1 liveRoots=0 releaseCount=1 expected=1/0/1
+HOST_RELEASE_SECOND ret=0 liveRoots=0 releaseCount=1
+CHECK_PASS obtain release_second ret=0 releaseCount=1 expected=0/1 (exactly-once)
+HOST_STATE_AFTER_RELEASE state=Missing
+CHECK_PASS obtain state_after_release=Missing expected=Missing
+CHECK_PASS obtain release_zero ret=0 releaseCount=1 expected=0/1
+RESULT=OK mode=obtain handle=1 invocations=1 bridgeRead=1 allocRoots=1 releaseCount=1
+--- stderr ---

@@ -1,0 +1,26 @@
+# run run-pending-control.log
+recorded_utc_start=2026-12-27T18:04:24Z
+recorded_utc_end=2026-12-27T18:04:24Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/host-pending-out/FastAwaitPendingHost', 'pending', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/libfastawait.so', '7']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+pending control: generated await on a still-pending task must trap exit 87, no result extraction, no HOST_AFTER_GENERATED_RETURN
+exit=87
+--- stdout ---
+HOST_START mode=pending lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/libfastawait.so seed=7 thread=1
+HOST_LIB_LOADED caller_resolved=True obtainTask_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0 thread=1
+BRIDGE_CALLBACKS_REGISTERED
+HOST_CALLBACKS_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+HOST_CALLING_GENERATED caller seed=7 thread=1
+BRIDGE_ENTER op=read_async calls=1 read_set=1
+CALLBACK_ENTER invocations_before=0 thread=1
+CALLBACK_AFTER_READER invocations=1 handle=1 taskId=1 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=1
+BRIDGE_EXIT op=read_async handle=1 calls=1
+BRIDGE_ENTER op=is_completed handle=1 calls=1
+TASK_QUERY_COMPLETED handle=1 taskId=1 completed=False status=WaitingForActivation queries=1 thread=1
+BRIDGE_EXIT op=is_completed handle=1 completed=0 calls=1
+PENDING_UNSUPPORTED_BRIDGE handle=1 pending_calls=1 exit_code=87 note=pending_await_lowering_unsupported_no_wait
+--- stderr ---

@@ -1,0 +1,31 @@
+# run nm-lib-sens-call.log
+recorded_utc_start=2026-12-27T18:04:24Z
+recorded_utc_end=2026-12-27T18:04:24Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-D', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/sensitivity/work/libfastawait.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+                 U _Exit@GLIBC_2.2.5
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 w __cxa_finalize@GLIBC_2.2.5
+                 w __gmon_start__
+                 U __printf_chk@GLIBC_2.3.4
+00000000000015d0 T caller
+                 U fflush@GLIBC_2.2.5
+0000000000001530 T kolt_clr_bridge_is_completed_calls
+0000000000001560 T kolt_clr_bridge_pending_calls
+0000000000001520 T kolt_clr_bridge_read_calls
+0000000000001550 T kolt_clr_bridge_release_calls
+0000000000001540 T kolt_clr_bridge_result_calls
+0000000000001480 T kolt_clr_pending_unsupported
+0000000000001190 T kolt_clr_reader_read_async
+00000000000014d0 T kolt_clr_set_callbacks
+0000000000001240 T kolt_clr_task_is_completed
+00000000000013c0 T kolt_clr_task_release
+0000000000001300 T kolt_clr_task_result_i32
+00000000000015e0 T obtainTask
+0000000000001570 T readValue
+                 U stdout@GLIBC_2.2.5
+--- stderr ---
