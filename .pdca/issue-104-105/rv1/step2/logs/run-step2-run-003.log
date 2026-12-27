@@ -1,0 +1,91 @@
+# run record step2-run-003
+run_id=step2-run-003
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp sha256=7dfd5f29e3d05969305494de0452846ad125a93f60e5d5b24ed30203e64785db
+fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/build/input.txt len=20 sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01
+gxx=g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+libuv=1.43.0
+target=Linux x86_64 (Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35)
+selection=1 binary run (expected), build=1
+checks_passed=18 checks_failed=0 overall_exit=0
+CHECK PASS build_exit_0 exit=0
+CHECK PASS binary_exists 
+CHECK PASS host_exit_0 exit=0
+CHECK PASS host1_read_len READ_LEN=20 expected=20
+CHECK PASS host1_bytes_equal_expected read_sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01
+CHECK PASS host1_fixture_sha256_recorded 97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01
+CHECK PASS host2_submit_before_callback events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'read_callback': 5, 'read_cleanup': 6, 'close_callback': 7}
+CHECK PASS host2_before_uv_run_before_callback events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'read_callback': 5, 'read_cleanup': 6, 'close_callback': 7}
+CHECK PASS host2_thread_match THREAD_MATCH=1
+CHECK PASS host2_read_callback_once count=1
+CHECK PASS host3_read_cleanup_count_eq_1 READ_CLEANUP_COUNT=1
+CHECK PASS host3_open_cleanup_count_eq_1 OPEN_CLEANUP_COUNT=1
+CHECK PASS host3_close_cleanup_count_eq_1 CLOSE_CLEANUP_COUNT=1
+CHECK PASS host3_loop_alive_after_run_0 value=0
+CHECK PASS host3_loop_close_rc_0 value=0
+CHECK PASS host3_order_cleanup_after_callback events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'read_callback': 5, 'read_cleanup': 6, 'close_callback': 7}
+CHECK PASS result_ok RESULT=OK
+CHECK PASS order_ok_flag ORDER_OK=1
+
+--- record ---
+{
+  "id": "step2-run-003-build",
+  "argv": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp",
+    "-o",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/build/host",
+    "-luv"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "started_utc": "2026-12-27T09:15:15Z",
+  "finished_utc": "2026-12-27T09:15:16Z",
+  "exit": 0
+}
+stdout+stderr:
+
+
+--- record ---
+{
+  "id": "step2-run-003",
+  "argv": [
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/build/host",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/build/input.txt"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "started_utc": "2026-12-27T09:15:16Z",
+  "finished_utc": "2026-12-27T09:15:16Z",
+  "exit": 0
+}
+stdout+stderr:
+HOST_START loop_owner_tid=3265146 libuv_version=1.43.0
+EVENT seq=1 name=open_submit_returned tid=3265146 rc=0 req_ptr=0x64404fd15fa8
+EVENT seq=2 name=before_uv_run tid=3265146
+EVENT seq=3 name=open_callback tid=3265146 status=0 result=9
+CLEANUP which=open count=1 req_ptr=0x64404fd15fa8
+EVENT seq=4 name=read_submit_returned tid=3265146 rc=0 op_id=1 req_ptr=0x64404fd16160 file=9
+EVENT seq=5 name=read_callback tid=3265146 status=0 result=20 req_ptr=0x64404fd16160
+READ_CALLBACK_VALIDATED nread=20
+EVENT seq=6 name=read_cleanup tid=3265146 count=1 req_ptr=0x64404fd16160
+CLOSE_SUBMIT rc=0 file=9 req_ptr=0x64404fd16318
+EVENT seq=7 name=close_callback tid=3265146 status=0 result=0
+CLEANUP which=close count=1 req_ptr=0x64404fd16318
+UV_RUN_RC=0
+READ_LEN=20
+READ_HEX=6c696275762d686f73742d73746570322d6f6b0a
+READ_CALLBACK_COUNT=1
+READ_CLEANUP_COUNT=1
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+THREAD_MATCH=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=OK
+LOOP_CLOSE_RC=0
+
