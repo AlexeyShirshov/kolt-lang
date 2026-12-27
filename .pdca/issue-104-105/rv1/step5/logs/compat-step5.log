@@ -1,0 +1,18 @@
+# Step 5 existing-test compatibility comparison (backward-compatible)
+recorded_utc=2026-12-27T10:11:35Z
+mode=backward-compatible
+head=97d8bbfc6600cf5a7680fa0e2b5dfe0d4125f73f (exit 0)
+baseline=tree at HEAD 97d8bbfc6600cf5a7680fa0e2b5dfe0d4125f73f (accepted Step 4); no existing test edited/deleted/skipped/weakened; accepted Step 2, Step 3 and Step 4 artifacts unaltered
+git_status_exit=0
+git_diff_name_only_exit=0
+git_diff_step2_exit=0 git_diff_step2_names=''
+git_diff_step3_exit=0 git_diff_step3_names=''
+git_diff_step4_exit=0 git_diff_step4_names=''
+touched_paths=[
+  ".pdca/status/issue-104-105.md"
+]
+diff_name_only_HEAD='.pdca/status/issue-104-105.md\n'
+allowed_surface_violations=[]
+existing_test_or_src_touches=[]
+existing_tests_run=not applicable: no existing test file changed; isolated successor host exercised by step5 runner only (no JDK/full gate claimed)
+COMPAT_RESULT=PASS
