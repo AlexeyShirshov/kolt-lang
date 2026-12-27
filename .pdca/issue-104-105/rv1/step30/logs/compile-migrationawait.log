@@ -1,0 +1,9 @@
+# run compile-migrationawait.log
+recorded_utc_start=2026-12-27T19:12:24Z
+recorded_utc_end=2026-12-27T19:12:24Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/compiler/kolt_handoff_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/samples/migrationawait.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/build/migrationawait.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/build/metadata-descriptor.json', '--capability-report', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/build/handoffawait-capability.json']
+exit=0
+--- stdout ---
+
+--- stderr ---

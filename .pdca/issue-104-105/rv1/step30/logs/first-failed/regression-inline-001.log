@@ -1,0 +1,10 @@
+# run regression-inline-001.log
+recorded_utc_start=2026-12-27T19:11:27Z
+recorded_utc_end=2026-12-27T19:11:27Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/handoff_predicate30.py', 'inline', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/logs/run-inline-001.log']
+predicate mode=inline trace=run-inline-001.log expected_exit=0
+exit=1
+--- stdout ---
+FAIL mode=inline trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/logs/run-inline-001.log reasons=['inline continuation osTid differs from registration thread osTid']
+--- stderr ---

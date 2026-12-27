@@ -1,0 +1,10 @@
+# run regression-obtain-001.log
+recorded_utc_start=2026-12-27T19:12:26Z
+recorded_utc_end=2026-12-27T19:12:26Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/handoff_predicate30.py', 'after', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/logs/run-obtain-001.log']
+predicate mode=after trace=run-obtain-001.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=after trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/logs/run-obtain-001.log reasons=['probes before/after=0/0 expected=1/1', 'probe token mismatch', 'probe childframe mismatch', 'probe seqs not 1/1', 'A not alive at probe_after', 'A not alive at continuation enter', 'RESULT probe seqs not 1/1', 'claimed stage6 count=0 expected=1', 'refused stage9 count=0 expected=1 (live reprobe)', 'retired stage10 count=0 expected=2 (resume+ack entries)', 'RESULT origin=None expected=1 for mode=after', 'RESULT claim/resume_count not 1/1', 'RESULT retired fields inconsistent', 'bridge counts not 1/1/1/1/1', 'RESULT seed missing/unparseable', 'result extraction not exactly once with 35', 'is_completed query count != 1', 'claim/probe_after not strictly after HOST_YIELD_ACK', 'after mode deferred traces: expected exactly one stage=5 (ack deferred) and no stage=4', "after order violated indices=[-1, -1, -1, -1, -1, -1, -1] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'HOST_COMPLETING_GATE ', 'HOST_GATE_COMPLETED ', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ']", 'after ack_result is not the DEFERRED sentinel']
+--- stderr ---
