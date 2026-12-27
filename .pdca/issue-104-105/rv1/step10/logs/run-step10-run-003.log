@@ -1,0 +1,847 @@
+# step10 native object emission run step10-run-003
+run_id=step10-run-003
+started_utc=2026-12-27T11:56:52Z
+ended_utc=2026-12-27T11:56:53Z
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+platform_machine=x86_64 uname_m='x86_64'
+input_ir=.pdca/issue-104-105/rv1/step9/ir/post-lowering.ll sha256=7f7fbbc179b8e4b2ed1fcbfe2965893dc917f89f340c77a5aa1992d4853c50df size=17868 expected_sha256=7f7fbbc179b8e4b2ed1fcbfe2965893dc917f89f340c77a5aa1992d4853c50df match=True
+input_target_triple_line=['target triple = "x86_64-pc-linux-gnu"']
+emit_mtriple=x86_64-pc-linux-gnu
+output_object=.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o sha256=c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9 size=3624 elf_magic=True
+llvm_config=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config version='14.0.0' (exit 0)
+llc=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc version_first_line='Ubuntu LLVM version 14.0.0' (exit 0)
+LD_LIBRARY_PATH_for_extracted_tools=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+note: no linking performed; no execution of the emitted object; tools are absolute pinned-kit paths (no PATH llvm-config/llc)
+llc_exit=0
+inspection_exits={'llvm-nm -g --defined-only': 0, 'llvm-nm -u (undefined only)': 0, 'llvm-nm -S (all symbols with sizes)': 0, 'llvm-readobj --file-headers': 0, 'llvm-readobj --sections': 0, 'llvm-readobj --symbols': 0, 'llvm-readobj --relocations': 0, 'llvm-objdump -d (disassembly)': 0, 'llvm-size': 0}
+RESULT=PASS
+--- command records ---
+
+[llvm-config --version] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--version'] -> exit 0
+stdout:
+14.0.0
+
+[llc --version] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc', '--version'] -> exit 0
+stdout:
+Ubuntu LLVM version 14.0.0
+  
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver3
+
+  Registered Targets:
+    aarch64    - AArch64 (little endian)
+    aarch64_32 - AArch64 (little endian ILP32)
+    aarch64_be - AArch64 (big endian)
+    amdgcn     - AMD GCN GPUs
+    arm        - ARM
+    arm64      - ARM64 (little endian)
+    arm64_32   - ARM64 (little endian ILP32)
+    armeb      - ARM (big endian)
+    avr        - Atmel AVR Microcontroller
+    bpf        - BPF (host endian)
+    bpfeb      - BPF (big endian)
+    bpfel      - BPF (little endian)
+    hexagon    - Hexagon
+    lanai      - Lanai
+    m68k       - Motorola 68000 family
+    mips       - MIPS (32-bit big endian)
+    mips64     - MIPS (64-bit big endian)
+    mips64el   - MIPS (64-bit little endian)
+    mipsel     - MIPS (32-bit little endian)
+    msp430     - MSP430 [experimental]
+    nvptx      - NVIDIA PTX 32-bit
+    nvptx64    - NVIDIA PTX 64-bit
+    ppc32      - PowerPC 32
+    ppc32le    - PowerPC 32 LE
+    ppc64      - PowerPC 64
+    ppc64le    - PowerPC 64 LE
+    r600       - AMD GPUs HD2XXX-HD6XXX
+    riscv32    - 32-bit RISC-V
+    riscv64    - 64-bit RISC-V
+    sparc      - Sparc
+    sparcel    - Sparc LE
+    sparcv9    - Sparc V9
+    systemz    - SystemZ
+    thumb      - Thumb
+    thumbeb    - Thumb (big endian)
+    ve         - VE
+    wasm32     - WebAssembly 32-bit
+    wasm64     - WebAssembly 64-bit
+    x86        - 32-bit X86: Pentium-Pro and above
+    x86-64     - 64-bit X86: EM64T and AMD64
+    xcore      - XCore
+
+[uname -m] argv=['/bin/uname', '-m'] -> exit 0
+stdout:
+x86_64
+
+[llc emit step10-run-003] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', '-relocation-model=pic', '-O0', '.pdca/issue-104-105/rv1/step9/ir/post-lowering.ll', '-o', '.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o'] -> exit 0
+stdout:
+(empty)
+
+[llvm-nm -g --defined-only] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-g', '--defined-only', '.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o'] -> exit 0
+stdout:
+00000000000000d0 T adapter_coro_done
+00000000000000e0 T adapter_resume_or_destroy
+0000000000000000 T suspend_read
+
+[llvm-nm -u (undefined only)] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-u', '.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o'] -> exit 0
+stdout:
+                 U adapter_cleanup_request_once
+                 U adapter_copied_first_byte
+                 U adapter_outcome_count
+                 U adapter_outcome_tag
+                 U adapter_publish_submit_rejected
+                 U adapter_store_result_valid
+                 U adapter_submit_read
+                 U free
+                 U malloc
+
+[llvm-nm -S (all symbols with sizes)] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-S', '.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o'] -> exit 0
+stdout:
+                                  U adapter_cleanup_request_once
+                                  U adapter_copied_first_byte
+00000000000000d0 000000000000000a T adapter_coro_done
+                                  U adapter_outcome_count
+                                  U adapter_outcome_tag
+                                  U adapter_publish_submit_rejected
+00000000000000e0 0000000000000027 T adapter_resume_or_destroy
+                                  U adapter_store_result_valid
+                                  U adapter_submit_read
+                                  U free
+                                  U malloc
+0000000000000000 00000000000000c7 T suspend_read
+0000000000000320 00000000000000f7 t suspend_read.cleanup
+0000000000000210 0000000000000106 t suspend_read.destroy
+0000000000000120 00000000000000e3 t suspend_read.resume
+
+[llvm-readobj --file-headers] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-readobj', '--file-headers', '.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o'] -> exit 0
+stdout:
+
+File: .pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o
+Format: elf64-x86-64
+Arch: x86_64
+AddressSize: 64bit
+LoadName: <Not found>
+ElfHeader {
+  Ident {
+    Magic: (7F 45 4C 46)
+    Class: 64-bit (0x2)
+    DataEncoding: LittleEndian (0x1)
+    FileVersion: 1
+    OS/ABI: SystemV (0x0)
+    ABIVersion: 0
+    Unused: (00 00 00 00 00 00 00)
+  }
+  Type: Relocatable (0x1)
+  Machine: EM_X86_64 (0x3E)
+  Version: 1
+  Entry: 0x0
+  ProgramHeaderOffset: 0x0
+  SectionHeaderOffset: 0xBA8
+  Flags [ (0x0)
+  ]
+  HeaderSize: 64
+  ProgramHeaderEntrySize: 0
+  ProgramHeaderCount: 0
+  SectionHeaderEntrySize: 64
+  SectionHeaderCount: 10
+  StringTableSectionIndex: 1
+}
+
+[llvm-readobj --sections] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-readobj', '--sections', '.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o'] -> exit 0
+stdout:
+
+File: .pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o
+Format: elf64-x86-64
+Arch: x86_64
+AddressSize: 64bit
+LoadName: <Not found>
+Sections [
+  Section {
+    Index: 0
+    Name:  (0)
+    Type: SHT_NULL (0x0)
+    Flags [ (0x0)
+    ]
+    Address: 0x0
+    Offset: 0x0
+    Size: 0
+    Link: 0
+    Info: 0
+    AddressAlignment: 0
+    EntrySize: 0
+  }
+  Section {
+    Index: 1
+    Name: .strtab (368)
+    Type: SHT_STRTAB (0x3)
+    Flags [ (0x0)
+    ]
+    Address: 0x0
+    Offset: 0xA10
+    Size: 401
+    Link: 0
+    Info: 0
+    AddressAlignment: 1
+    EntrySize: 0
+  }
+  Section {
+    Index: 2
+    Name: .text (53)
+    Type: SHT_PROGBITS (0x1)
+    Flags [ (0x6)
+      SHF_ALLOC (0x2)
+      SHF_EXECINSTR (0x4)
+    ]
+    Address: 0x0
+    Offset: 0x40
+    Size: 1047
+    Link: 0
+    Info: 0
+    AddressAlignment: 16
+    EntrySize: 0
+  }
+  Section {
+    Index: 3
+    Name: .rela.text (48)
+    Type: SHT_RELA (0x4)
+    Flags [ (0x40)
+      SHF_INFO_LINK (0x40)
+    ]
+    Address: 0x0
+    Offset: 0x6F8
+    Size: 552
+    Link: 9
+    Info: 2
+    AddressAlignment: 8
+    EntrySize: 24
+  }
+  Section {
+    Index: 4
+    Name: .data.rel.ro (107)
+    Type: SHT_PROGBITS (0x1)
+    Flags [ (0x3)
+      SHF_ALLOC (0x2)
+      SHF_WRITE (0x1)
+    ]
+    Address: 0x0
+    Offset: 0x460
+    Size: 24
+    Link: 0
+    Info: 0
+    AddressAlignment: 16
+    EntrySize: 0
+  }
+  Section {
+    Index: 5
+    Name: .rela.data.rel.ro (102)
+    Type: SHT_RELA (0x4)
+    Flags [ (0x40)
+      SHF_INFO_LINK (0x40)
+    ]
+    Address: 0x0
+    Offset: 0x920
+    Size: 72
+    Link: 9
+    Info: 4
+    AddressAlignment: 8
+    EntrySize: 24
+  }
+  Section {
+    Index: 6
+    Name: .note.GNU-stack (120)
+    Type: SHT_PROGBITS (0x1)
+    Flags [ (0x0)
+    ]
+    Address: 0x0
+    Offset: 0x478
+    Size: 0
+    Link: 0
+    Info: 0
+    AddressAlignment: 1
+    EntrySize: 0
+  }
+  Section {
+    Index: 7
+    Name: .eh_frame (225)
+    Type: SHT_X86_64_UNWIND (0x70000001)
+    Flags [ (0x2)
+      SHF_ALLOC (0x2)
+    ]
+    Address: 0x0
+    Offset: 0x478
+    Size: 208
+    Link: 0
+    Info: 0
+    AddressAlignment: 8
+    EntrySize: 0
+  }
+  Section {
+    Index: 8
+    Name: .rela.eh_frame (220)
+    Type: SHT_RELA (0x4)
+    Flags [ (0x40)
+      SHF_INFO_LINK (0x40)
+    ]
+    Address: 0x0
+    Offset: 0x968
+    Size: 168
+    Link: 9
+    Info: 7
+    AddressAlignment: 8
+    EntrySize: 24
+  }
+  Section {
+    Index: 9
+    Name: .symtab (376)
+    Type: SHT_SYMTAB (0x2)
+    Flags [ (0x0)
+    ]
+    Address: 0x0
+    Offset: 0x548
+    Size: 432
+    Link: 1
+    Info: 6
+    AddressAlignment: 8
+    EntrySize: 24
+  }
+]
+
+[llvm-readobj --symbols] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-readobj', '--symbols', '.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o'] -> exit 0
+stdout:
+
+File: .pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o
+Format: elf64-x86-64
+Arch: x86_64
+AddressSize: 64bit
+LoadName: <Not found>
+Symbols [
+  Symbol {
+    Name:  (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: suspend_read_104 (384)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: File (0x4)
+    Other: 0
+    Section: Absolute (0xFFF1)
+  }
+  Symbol {
+    Name: .text (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: suspend_read.resume (200)
+    Value: 0x120
+    Size: 227
+    Binding: Local (0x0)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: suspend_read.cleanup (81)
+    Value: 0x320
+    Size: 247
+    Binding: Local (0x0)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: suspend_read.destroy (27)
+    Value: 0x210
+    Size: 262
+    Binding: Local (0x0)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: suspend_read (348)
+    Value: 0x0
+    Size: 199
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: malloc (361)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: adapter_submit_read (328)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: adapter_cleanup_request_once (240)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: adapter_publish_submit_rejected (296)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: adapter_store_result_valid (269)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: adapter_coro_done (182)
+    Value: 0xD0
+    Size: 10
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: adapter_resume_or_destroy (1)
+    Value: 0xE0
+    Size: 39
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: adapter_outcome_tag (136)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: adapter_outcome_count (59)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: adapter_copied_first_byte (156)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: free (235)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+]
+
+[llvm-readobj --relocations] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-readobj', '--relocations', '.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o'] -> exit 0
+stdout:
+
+File: .pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o
+Format: elf64-x86-64
+Arch: x86_64
+AddressSize: 64bit
+LoadName: <Not found>
+Relocations [
+  Section (3) .rela.text {
+    0x1C R_X86_64_PLT32 malloc 0xFFFFFFFFFFFFFFFC
+    0x7A R_X86_64_PLT32 adapter_submit_read 0xFFFFFFFFFFFFFFFC
+    0x95 R_X86_64_PLT32 adapter_cleanup_request_once 0xFFFFFFFFFFFFFFFC
+    0xA2 R_X86_64_PLT32 adapter_publish_submit_rejected 0xFFFFFFFFFFFFFFFC
+    0xAD R_X86_64_PLT32 adapter_store_result_valid 0xFFFFFFFFFFFFFFFC
+    0x158 R_X86_64_PLT32 adapter_outcome_tag 0xFFFFFFFFFFFFFFFC
+    0x16D R_X86_64_PLT32 adapter_store_result_valid 0xFFFFFFFFFFFFFFFC
+    0x18C R_X86_64_PLT32 adapter_outcome_count 0xFFFFFFFFFFFFFFFC
+    0x19A R_X86_64_PLT32 adapter_copied_first_byte 0xFFFFFFFFFFFFFFFC
+    0x1BC R_X86_64_PLT32 adapter_store_result_valid 0xFFFFFFFFFFFFFFFC
+    0x1F3 R_X86_64_PLT32 free 0xFFFFFFFFFFFFFFFC
+    0x248 R_X86_64_PLT32 adapter_outcome_tag 0xFFFFFFFFFFFFFFFC
+    0x25D R_X86_64_PLT32 adapter_store_result_valid 0xFFFFFFFFFFFFFFFC
+    0x27C R_X86_64_PLT32 adapter_outcome_count 0xFFFFFFFFFFFFFFFC
+    0x28A R_X86_64_PLT32 adapter_copied_first_byte 0xFFFFFFFFFFFFFFFC
+    0x2AC R_X86_64_PLT32 adapter_store_result_valid 0xFFFFFFFFFFFFFFFC
+    0x2FB R_X86_64_PLT32 free 0xFFFFFFFFFFFFFFFC
+    0x353 R_X86_64_PLT32 adapter_outcome_tag 0xFFFFFFFFFFFFFFFC
+    0x368 R_X86_64_PLT32 adapter_store_result_valid 0xFFFFFFFFFFFFFFFC
+    0x387 R_X86_64_PLT32 adapter_outcome_count 0xFFFFFFFFFFFFFFFC
+    0x395 R_X86_64_PLT32 adapter_copied_first_byte 0xFFFFFFFFFFFFFFFC
+    0x3B7 R_X86_64_PLT32 adapter_store_result_valid 0xFFFFFFFFFFFFFFFC
+    0x3FC R_X86_64_PLT32 free 0xFFFFFFFFFFFFFFFC
+  }
+  Section (5) .rela.data.rel.ro {
+    0x0 R_X86_64_64 .text 0x120
+    0x8 R_X86_64_64 .text 0x210
+    0x10 R_X86_64_64 .text 0x320
+  }
+  Section (8) .rela.eh_frame {
+    0x20 R_X86_64_PC32 .text 0x0
+    0x38 R_X86_64_PC32 .text 0xD0
+    0x4C R_X86_64_PC32 .text 0xE0
+    0x68 R_X86_64_PC32 .text 0x110
+    0x7C R_X86_64_PC32 .text 0x120
+    0x98 R_X86_64_PC32 .text 0x210
+    0xB4 R_X86_64_PC32 .text 0x320
+  }
+]
+
+[llvm-objdump -d (disassembly)] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o'] -> exit 0
+stdout:
+
+.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <suspend_read>:
+       0: 48 83 ec 38                  	subq	$56, %rsp
+       4: 89 7c 24 1c                  	movl	%edi, 28(%rsp)
+       8: 48 89 74 24 10               	movq	%rsi, 16(%rsp)
+       d: 48 89 54 24 08               	movq	%rdx, 8(%rsp)
+      12: b8 28 00 00 00               	movl	$40, %eax
+      17: 89 c0                        	movl	%eax, %eax
+      19: 89 c7                        	movl	%eax, %edi
+      1b: e8 00 00 00 00               	callq	0x20 <suspend_read+0x20>
+      20: 48 8b 54 24 08               	movq	8(%rsp), %rdx
+      25: 48 8b 74 24 10               	movq	16(%rsp), %rsi
+      2a: 8b 7c 24 1c                  	movl	28(%rsp), %edi
+      2e: 48 89 44 24 20               	movq	%rax, 32(%rsp)
+      33: 48 89 c1                     	movq	%rax, %rcx
+      36: 48 89 4c 24 28               	movq	%rcx, 40(%rsp)
+      3b: 48 8d 0d de 00 00 00         	leaq	222(%rip), %rcx         # 0x120 <suspend_read.resume>
+      42: 48 89 08                     	movq	%rcx, (%rax)
+      45: 41 b1 01                     	movb	$1, %r9b
+      48: 48 8d 0d d1 02 00 00         	leaq	721(%rip), %rcx         # 0x320 <suspend_read.cleanup>
+      4f: 4c 8d 05 ba 01 00 00         	leaq	442(%rip), %r8          # 0x210 <suspend_read.destroy>
+      56: 41 f6 c1 01                  	testb	$1, %r9b
+      5a: 49 0f 45 c8                  	cmovneq	%r8, %rcx
+      5e: 48 89 48 08                  	movq	%rcx, 8(%rax)
+      62: 48 89 50 18                  	movq	%rdx, 24(%rax)
+      66: 48 89 70 10                  	movq	%rsi, 16(%rax)
+      6a: 89 78 20                     	movl	%edi, 32(%rax)
+      6d: c6 40 24 00                  	movb	$0, 36(%rax)
+      71: 48 8b 70 18                  	movq	24(%rax), %rsi
+      75: 48 8b 78 10                  	movq	16(%rax), %rdi
+      79: e8 00 00 00 00               	callq	0x7e <suspend_read+0x7e>
+      7e: 89 44 24 34                  	movl	%eax, 52(%rsp)
+      82: 83 f8 00                     	cmpl	$0, %eax
+      85: 7d 36                        	jge	0xbd <suspend_read+0xbd>
+      87: 48 8b 44 24 28               	movq	40(%rsp), %rax
+      8c: 48 8b 78 10                  	movq	16(%rax), %rdi
+      90: 48 89 3c 24                  	movq	%rdi, (%rsp)
+      94: e8 00 00 00 00               	callq	0x99 <suspend_read+0x99>
+      99: 8b 74 24 34                  	movl	52(%rsp), %esi
+      9d: 48 8b 3c 24                  	movq	(%rsp), %rdi
+      a1: e8 00 00 00 00               	callq	0xa6 <suspend_read+0xa6>
+      a6: 48 8b 3c 24                  	movq	(%rsp), %rdi
+      aa: 31 f6                        	xorl	%esi, %esi
+      ac: e8 00 00 00 00               	callq	0xb1 <suspend_read+0xb1>
+      b1: 48 8b 44 24 28               	movq	40(%rsp), %rax
+      b6: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+      bd: 48 8b 44 24 20               	movq	32(%rsp), %rax
+      c2: 48 83 c4 38                  	addq	$56, %rsp
+      c6: c3                           	retq
+      c7: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+
+00000000000000d0 <adapter_coro_done>:
+      d0: 48 8b 07                     	movq	(%rdi), %rax
+      d3: 48 85 c0                     	testq	%rax, %rax
+      d6: 0f 94 c0                     	sete	%al
+      d9: c3                           	retq
+      da: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+
+00000000000000e0 <adapter_resume_or_destroy>:
+      e0: 50                           	pushq	%rax
+      e1: 48 89 3c 24                  	movq	%rdi, (%rsp)
+      e5: 40 88 f0                     	movb	%sil, %al
+      e8: a8 01                        	testb	$1, %al
+      ea: 75 0f                        	jne	0xfb <adapter_resume_or_destroy+0x1b>
+      ec: eb 02                        	jmp	0xf0 <adapter_resume_or_destroy+0x10>
+      ee: 58                           	popq	%rax
+      ef: c3                           	retq
+      f0: 48 8b 04 24                  	movq	(%rsp), %rax
+      f4: 48 89 c7                     	movq	%rax, %rdi
+      f7: ff 10                        	callq	*(%rax)
+      f9: eb f3                        	jmp	0xee <adapter_resume_or_destroy+0xe>
+      fb: 48 8b 04 24                  	movq	(%rsp), %rax
+      ff: 48 89 c7                     	movq	%rax, %rdi
+     102: ff 50 08                     	callq	*8(%rax)
+     105: eb e7                        	jmp	0xee <adapter_resume_or_destroy+0xe>
+     107: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+     110: c3                           	retq
+     111: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+     11b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+0000000000000120 <suspend_read.resume>:
+     120: 48 83 ec 28                  	subq	$40, %rsp
+     124: 48 89 7c 24 18               	movq	%rdi, 24(%rsp)
+     129: 48 89 7c 24 20               	movq	%rdi, 32(%rsp)
+     12e: e9 cb 00 00 00               	jmp	0x1fe <suspend_read.resume+0xde>
+     133: eb 00                        	jmp	0x135 <suspend_read.resume+0x15>
+     135: eb 00                        	jmp	0x137 <suspend_read.resume+0x17>
+     137: b0 01                        	movb	$1, %al
+     139: 84 c0                        	testb	%al, %al
+     13b: 75 11                        	jne	0x14e <suspend_read.resume+0x2e>
+     13d: eb 00                        	jmp	0x13f <suspend_read.resume+0x1f>
+     13f: 31 c0                        	xorl	%eax, %eax
+     141: 84 c0                        	testb	%al, %al
+     143: 0f 85 99 00 00 00            	jne	0x1e2 <suspend_read.resume+0xc2>
+     149: e9 a9 00 00 00               	jmp	0x1f7 <suspend_read.resume+0xd7>
+     14e: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     153: 48 8b 78 10                  	movq	16(%rax), %rdi
+     157: e8 00 00 00 00               	callq	0x15c <suspend_read.resume+0x3c>
+     15c: 83 f8 01                     	cmpl	$1, %eax
+     15f: 74 12                        	je	0x173 <suspend_read.resume+0x53>
+     161: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     166: 48 8b 78 10                  	movq	16(%rax), %rdi
+     16a: 31 f6                        	xorl	%esi, %esi
+     16c: e8 00 00 00 00               	callq	0x171 <suspend_read.resume+0x51>
+     171: eb 4d                        	jmp	0x1c0 <suspend_read.resume+0xa0>
+     173: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     178: 48 8b 78 10                  	movq	16(%rax), %rdi
+     17c: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+     181: 8b 40 20                     	movl	32(%rax), %eax
+     184: 83 c0 29                     	addl	$41, %eax
+     187: 89 44 24 08                  	movl	%eax, 8(%rsp)
+     18b: e8 00 00 00 00               	callq	0x190 <suspend_read.resume+0x70>
+     190: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+     195: 89 44 24 0c                  	movl	%eax, 12(%rsp)
+     199: e8 00 00 00 00               	callq	0x19e <suspend_read.resume+0x7e>
+     19e: 8b 54 24 08                  	movl	8(%rsp), %edx
+     1a2: 8b 4c 24 0c                  	movl	12(%rsp), %ecx
+     1a6: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+     1ab: 38 d0                        	cmpb	%dl, %al
+     1ad: 0f 94 c0                     	sete	%al
+     1b0: 83 f9 00                     	cmpl	$0, %ecx
+     1b3: 0f 95 c1                     	setne	%cl
+     1b6: 20 c8                        	andb	%cl, %al
+     1b8: 0f b6 f0                     	movzbl	%al, %esi
+     1bb: e8 00 00 00 00               	callq	0x1c0 <suspend_read.resume+0xa0>
+     1c0: eb 00                        	jmp	0x1c2 <suspend_read.resume+0xa2>
+     1c2: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     1c7: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     1ce: eb 00                        	jmp	0x1d0 <suspend_read.resume+0xb0>
+     1d0: eb 00                        	jmp	0x1d2 <suspend_read.resume+0xb2>
+     1d2: 31 c0                        	xorl	%eax, %eax
+     1d4: 84 c0                        	testb	%al, %al
+     1d6: 75 0a                        	jne	0x1e2 <suspend_read.resume+0xc2>
+     1d8: eb 00                        	jmp	0x1da <suspend_read.resume+0xba>
+     1da: 31 c0                        	xorl	%eax, %eax
+     1dc: 84 c0                        	testb	%al, %al
+     1de: 75 02                        	jne	0x1e2 <suspend_read.resume+0xc2>
+     1e0: eb 15                        	jmp	0x1f7 <suspend_read.resume+0xd7>
+     1e2: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     1e7: 48 83 f8 00                  	cmpq	$0, %rax
+     1eb: 74 0a                        	je	0x1f7 <suspend_read.resume+0xd7>
+     1ed: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     1f2: e8 00 00 00 00               	callq	0x1f7 <suspend_read.resume+0xd7>
+     1f7: eb 00                        	jmp	0x1f9 <suspend_read.resume+0xd9>
+     1f9: 48 83 c4 28                  	addq	$40, %rsp
+     1fd: c3                           	retq
+     1fe: e9 30 ff ff ff               	jmp	0x133 <suspend_read.resume+0x13>
+     203: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+     20d: 0f 1f 00                     	nopl	(%rax)
+
+0000000000000210 <suspend_read.destroy>:
+     210: 48 83 ec 28                  	subq	$40, %rsp
+     214: 48 89 7c 24 18               	movq	%rdi, 24(%rsp)
+     219: 48 89 7c 24 20               	movq	%rdi, 32(%rsp)
+     21e: e9 e3 00 00 00               	jmp	0x306 <suspend_read.destroy+0xf6>
+     223: eb 00                        	jmp	0x225 <suspend_read.destroy+0x15>
+     225: eb 00                        	jmp	0x227 <suspend_read.destroy+0x17>
+     227: 31 c0                        	xorl	%eax, %eax
+     229: 84 c0                        	testb	%al, %al
+     22b: 75 11                        	jne	0x23e <suspend_read.destroy+0x2e>
+     22d: eb 00                        	jmp	0x22f <suspend_read.destroy+0x1f>
+     22f: b0 01                        	movb	$1, %al
+     231: 84 c0                        	testb	%al, %al
+     233: 0f 85 b1 00 00 00            	jne	0x2ea <suspend_read.destroy+0xda>
+     239: e9 c1 00 00 00               	jmp	0x2ff <suspend_read.destroy+0xef>
+     23e: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     243: 48 8b 78 10                  	movq	16(%rax), %rdi
+     247: e8 00 00 00 00               	callq	0x24c <suspend_read.destroy+0x3c>
+     24c: 83 f8 01                     	cmpl	$1, %eax
+     24f: 74 12                        	je	0x263 <suspend_read.destroy+0x53>
+     251: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     256: 48 8b 78 10                  	movq	16(%rax), %rdi
+     25a: 31 f6                        	xorl	%esi, %esi
+     25c: e8 00 00 00 00               	callq	0x261 <suspend_read.destroy+0x51>
+     261: eb 4d                        	jmp	0x2b0 <suspend_read.destroy+0xa0>
+     263: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     268: 48 8b 78 10                  	movq	16(%rax), %rdi
+     26c: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+     271: 8b 40 20                     	movl	32(%rax), %eax
+     274: 83 c0 29                     	addl	$41, %eax
+     277: 89 44 24 08                  	movl	%eax, 8(%rsp)
+     27b: e8 00 00 00 00               	callq	0x280 <suspend_read.destroy+0x70>
+     280: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+     285: 89 44 24 0c                  	movl	%eax, 12(%rsp)
+     289: e8 00 00 00 00               	callq	0x28e <suspend_read.destroy+0x7e>
+     28e: 8b 54 24 08                  	movl	8(%rsp), %edx
+     292: 8b 4c 24 0c                  	movl	12(%rsp), %ecx
+     296: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+     29b: 38 d0                        	cmpb	%dl, %al
+     29d: 0f 94 c0                     	sete	%al
+     2a0: 83 f9 00                     	cmpl	$0, %ecx
+     2a3: 0f 95 c1                     	setne	%cl
+     2a6: 20 c8                        	andb	%cl, %al
+     2a8: 0f b6 f0                     	movzbl	%al, %esi
+     2ab: e8 00 00 00 00               	callq	0x2b0 <suspend_read.destroy+0xa0>
+     2b0: eb 00                        	jmp	0x2b2 <suspend_read.destroy+0xa2>
+     2b2: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     2b7: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     2be: b0 ff                        	movb	$-1, %al
+     2c0: 88 44 24 07                  	movb	%al, 7(%rsp)
+     2c4: eb 08                        	jmp	0x2ce <suspend_read.destroy+0xbe>
+     2c6: b0 01                        	movb	$1, %al
+     2c8: 88 44 24 07                  	movb	%al, 7(%rsp)
+     2cc: eb 00                        	jmp	0x2ce <suspend_read.destroy+0xbe>
+     2ce: 8a 44 24 07                  	movb	7(%rsp), %al
+     2d2: 88 44 24 06                  	movb	%al, 6(%rsp)
+     2d6: 8a 44 24 06                  	movb	6(%rsp), %al
+     2da: 84 c0                        	testb	%al, %al
+     2dc: 74 0c                        	je	0x2ea <suspend_read.destroy+0xda>
+     2de: eb 00                        	jmp	0x2e0 <suspend_read.destroy+0xd0>
+     2e0: 8a 44 24 06                  	movb	6(%rsp), %al
+     2e4: 2c 01                        	subb	$1, %al
+     2e6: 74 02                        	je	0x2ea <suspend_read.destroy+0xda>
+     2e8: eb 15                        	jmp	0x2ff <suspend_read.destroy+0xef>
+     2ea: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     2ef: 48 83 f8 00                  	cmpq	$0, %rax
+     2f3: 74 0a                        	je	0x2ff <suspend_read.destroy+0xef>
+     2f5: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     2fa: e8 00 00 00 00               	callq	0x2ff <suspend_read.destroy+0xef>
+     2ff: eb 00                        	jmp	0x301 <suspend_read.destroy+0xf1>
+     301: 48 83 c4 28                  	addq	$40, %rsp
+     305: c3                           	retq
+     306: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     30b: 48 83 38 00                  	cmpq	$0, (%rax)
+     30f: 74 b5                        	je	0x2c6 <suspend_read.destroy+0xb6>
+     311: e9 0d ff ff ff               	jmp	0x223 <suspend_read.destroy+0x13>
+     316: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+
+0000000000000320 <suspend_read.cleanup>:
+     320: 48 83 ec 28                  	subq	$40, %rsp
+     324: 48 89 7c 24 20               	movq	%rdi, 32(%rsp)
+     329: e9 d9 00 00 00               	jmp	0x407 <suspend_read.cleanup+0xe7>
+     32e: eb 00                        	jmp	0x330 <suspend_read.cleanup+0x10>
+     330: eb 00                        	jmp	0x332 <suspend_read.cleanup+0x12>
+     332: 31 c0                        	xorl	%eax, %eax
+     334: 84 c0                        	testb	%al, %al
+     336: 75 11                        	jne	0x349 <suspend_read.cleanup+0x29>
+     338: eb 00                        	jmp	0x33a <suspend_read.cleanup+0x1a>
+     33a: b0 01                        	movb	$1, %al
+     33c: 84 c0                        	testb	%al, %al
+     33e: 0f 85 b1 00 00 00            	jne	0x3f5 <suspend_read.cleanup+0xd5>
+     344: e9 b7 00 00 00               	jmp	0x400 <suspend_read.cleanup+0xe0>
+     349: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     34e: 48 8b 78 10                  	movq	16(%rax), %rdi
+     352: e8 00 00 00 00               	callq	0x357 <suspend_read.cleanup+0x37>
+     357: 83 f8 01                     	cmpl	$1, %eax
+     35a: 74 12                        	je	0x36e <suspend_read.cleanup+0x4e>
+     35c: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     361: 48 8b 78 10                  	movq	16(%rax), %rdi
+     365: 31 f6                        	xorl	%esi, %esi
+     367: e8 00 00 00 00               	callq	0x36c <suspend_read.cleanup+0x4c>
+     36c: eb 4d                        	jmp	0x3bb <suspend_read.cleanup+0x9b>
+     36e: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     373: 48 8b 78 10                  	movq	16(%rax), %rdi
+     377: 48 89 7c 24 18               	movq	%rdi, 24(%rsp)
+     37c: 8b 40 20                     	movl	32(%rax), %eax
+     37f: 83 c0 29                     	addl	$41, %eax
+     382: 89 44 24 10                  	movl	%eax, 16(%rsp)
+     386: e8 00 00 00 00               	callq	0x38b <suspend_read.cleanup+0x6b>
+     38b: 48 8b 7c 24 18               	movq	24(%rsp), %rdi
+     390: 89 44 24 14                  	movl	%eax, 20(%rsp)
+     394: e8 00 00 00 00               	callq	0x399 <suspend_read.cleanup+0x79>
+     399: 8b 54 24 10                  	movl	16(%rsp), %edx
+     39d: 8b 4c 24 14                  	movl	20(%rsp), %ecx
+     3a1: 48 8b 7c 24 18               	movq	24(%rsp), %rdi
+     3a6: 38 d0                        	cmpb	%dl, %al
+     3a8: 0f 94 c0                     	sete	%al
+     3ab: 83 f9 00                     	cmpl	$0, %ecx
+     3ae: 0f 95 c1                     	setne	%cl
+     3b1: 20 c8                        	andb	%cl, %al
+     3b3: 0f b6 f0                     	movzbl	%al, %esi
+     3b6: e8 00 00 00 00               	callq	0x3bb <suspend_read.cleanup+0x9b>
+     3bb: eb 00                        	jmp	0x3bd <suspend_read.cleanup+0x9d>
+     3bd: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     3c2: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     3c9: b0 ff                        	movb	$-1, %al
+     3cb: 88 44 24 0f                  	movb	%al, 15(%rsp)
+     3cf: eb 08                        	jmp	0x3d9 <suspend_read.cleanup+0xb9>
+     3d1: b0 01                        	movb	$1, %al
+     3d3: 88 44 24 0f                  	movb	%al, 15(%rsp)
+     3d7: eb 00                        	jmp	0x3d9 <suspend_read.cleanup+0xb9>
+     3d9: 8a 44 24 0f                  	movb	15(%rsp), %al
+     3dd: 88 44 24 0e                  	movb	%al, 14(%rsp)
+     3e1: 8a 44 24 0e                  	movb	14(%rsp), %al
+     3e5: 84 c0                        	testb	%al, %al
+     3e7: 74 0c                        	je	0x3f5 <suspend_read.cleanup+0xd5>
+     3e9: eb 00                        	jmp	0x3eb <suspend_read.cleanup+0xcb>
+     3eb: 8a 44 24 0e                  	movb	14(%rsp), %al
+     3ef: 2c 01                        	subb	$1, %al
+     3f1: 74 02                        	je	0x3f5 <suspend_read.cleanup+0xd5>
+     3f3: eb 0b                        	jmp	0x400 <suspend_read.cleanup+0xe0>
+     3f5: eb 09                        	jmp	0x400 <suspend_read.cleanup+0xe0>
+     3f7: 31 c0                        	xorl	%eax, %eax
+     3f9: 89 c7                        	movl	%eax, %edi
+     3fb: e8 00 00 00 00               	callq	0x400 <suspend_read.cleanup+0xe0>
+     400: eb 00                        	jmp	0x402 <suspend_read.cleanup+0xe2>
+     402: 48 83 c4 28                  	addq	$40, %rsp
+     406: c3                           	retq
+     407: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     40c: 48 83 38 00                  	cmpq	$0, (%rax)
+     410: 74 bf                        	je	0x3d1 <suspend_read.cleanup+0xb1>
+     412: e9 17 ff ff ff               	jmp	0x32e <suspend_read.cleanup+0xe>
+
+[llvm-size] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-size', '.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o'] -> exit 0
+stdout:
+   text	   data	    bss	    dec	    hex	filename
+   1255	     24	      0	   1279	    4ff	.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o
