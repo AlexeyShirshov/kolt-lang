@@ -1,0 +1,17 @@
+# Step 17 boundary external checkpoint copy (outgoing Step 16 writer)
+started_utc=2026-12-27T13:53:17Z
+ended_utc=2026-12-27T13:53:17Z
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+size=626656
+sha256=2e7e37b4b956fff7b96401cd0cbfd2739568f4acbeb417553c9ee301811cea26
+destination=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+size=626656
+sha256=2e7e37b4b956fff7b96401cd0cbfd2739568f4acbeb417553c9ee301811cea26
+cp_argv=['cp', '--', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] cp_exit=0
+cmp_argv=['cmp', '--', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] cmp_exit=0
+hashes_identical=True
+sizes_identical=True
+head=708961da585d796a4e87c955e0f006bb785ff450
+branch=experiment/104-105-native-async
+note: status unchanged after this copy pending fresh primary attestation; Step 17 authorized NOT opened by outgoing writer.
+COPY_RESULT=PASS

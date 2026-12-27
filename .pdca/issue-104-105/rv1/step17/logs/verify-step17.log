@@ -1,0 +1,41 @@
+# Step 17 independent verifier (recomputed from artifacts, no reruns)
+recorded_utc=2026-12-27T13:58:35Z
+  PASS pin_gen17.cpp 8bed5904340b
+  PASS pin_host.cpp bdc19f540a9a
+  PASS pin_pre-lowering.ll a4e9a3356f67
+  PASS pin_post-lowering.ll 8603e0bdc0a5
+  PASS pin_plan-step17-boundary.md e481311dfa72
+  PASS pin_host.cpp f545ec6473bb
+  PASS pin_gen.cpp 8f0a96934b0c
+  PASS pin_suspend_read_104.o c1f72e3d0c01
+  PASS runs_identical_o0_ll ['7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88']
+  PASS runs_identical_o0_o ['f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0']
+  PASS runs_identical_host_o0 
+  PASS runs_identical_o2_ll ['6a9f22d5bf7aaebba456e279ec154029124105936c8f05331404897a44d7494b']
+  PASS runs_identical_o2_o ['63145f9361d6d7e90052e724b8ce8d878ffb824fde2c33943249c063a877c925']
+  PASS runs_identical_host_o2 
+  PASS log001_pass321 
+  PASS log001_8cells 8
+  PASS log001_cellbytes8 8
+  PASS log002_pass321 
+  PASS log002_8cells 8
+  PASS log002_cellbytes8 8
+  PASS log003_pass321 
+  PASS log003_8cells 8
+  PASS log003_cellbytes8 8
+  PASS cell_numbers_zero_variance_across_runs {('o0', 'direct', 'small'): [('100', '4000', '100', '40')], ('o0', 'direct', 'large'): [('100', '7200', '100', '72')], ('o0', 'indirect', 'small'): [('100', '4000', '100', '40')], ('o0', 'indirect', 'large'): [('100', '7200', '100', '72')], ('o2', 'direct', 'small'): [('100', '4000', '100', '40')], ('o2', 'direct', 'large'): [('100', '7200', '100', '72')], ('o2', 'indirect', 'small'): [('100', '4000', '100', '40')], ('o2', 'indirect', 'large'): [('100', '7200', '100', '72')]}
+  PASS o0_objdump_exit0 
+  PASS o0_indirect_callq_star 0000000000000280 <call_entry_indirect>: |      280: 48 83 ec 18                  	subq	$24, %rsp |      284: 48 89 0c 24                  	movq	%rcx, (%rsp) |  
+  PASS o0_direct_small_callq_plt 
+  PASS o0_direct_large_callq_plt 
+  PASS o2_objdump_exit0 
+  PASS o2_indirect_callq_star 00000000000001b0 <call_entry_indirect>: |      1b0: 50                           	pushq	%rax |      1b1: 48 89 f8                     	movq	%rdi, %rax |      1b
+  PASS o2_direct_small_callq_plt 
+  PASS o2_direct_large_callq_plt 
+  PASS o0_malloc40_72 
+  PASS o0_dereferenceable_40_72 ['40', '72']
+  PASS o2_malloc40_72 
+  PASS o2_dereferenceable_40_72 ['40', '72']
+  PASS wrongseed_probe_pass 
+checks_passed=37/37
+RESULT=PASS
