@@ -1,0 +1,55 @@
+# run metadata-inspector-race.log
+recorded_utc_start=2026-12-27T20:16:07Z
+recorded_utc_end=2026-12-27T20:16:07Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/build/inspector-out/Step34Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/build/fixture-race-out/InteropProbe.dll']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+IsAssembly=True
+AssemblyName=InteropProbe
+AssemblyVersion=1.0.0.0
+Type=InteropProbe.Reader
+TypeAttributes=Public, Abstract, Sealed, BeforeFieldInit
+Method=ReadAsync
+MethodAttributes=Public, Static, HideBySig
+MethodIsStatic=True
+MethodGenericParameterCount=0
+SignatureBlobHex=00001512410108
+TypeRefRow=1 Name=CompilationRelaxationsAttribute Namespace=System.Runtime.CompilerServices
+TypeRefRow=2 Name=RuntimeCompatibilityAttribute Namespace=System.Runtime.CompilerServices
+TypeRefRow=3 Name=DebuggableAttribute Namespace=System.Diagnostics
+TypeRefRow=4 Name=DebuggingModes Namespace=
+TypeRefRow=5 Name=TargetFrameworkAttribute Namespace=System.Runtime.Versioning
+TypeRefRow=6 Name=AssemblyCompanyAttribute Namespace=System.Reflection
+TypeRefRow=7 Name=AssemblyConfigurationAttribute Namespace=System.Reflection
+TypeRefRow=8 Name=AssemblyFileVersionAttribute Namespace=System.Reflection
+TypeRefRow=9 Name=AssemblyInformationalVersionAttribute Namespace=System.Reflection
+TypeRefRow=10 Name=AssemblyProductAttribute Namespace=System.Reflection
+TypeRefRow=11 Name=AssemblyTitleAttribute Namespace=System.Reflection
+TypeRefRow=12 Name=RefSafetyRulesAttribute Namespace=System.Runtime.CompilerServices
+TypeRefRow=13 Name=Object Namespace=System
+TypeRefRow=14 Name=TaskCompletionSource`1 Namespace=System.Threading.Tasks
+TypeRefRow=15 Name=CancellationTokenSource Namespace=System.Threading
+TypeRefRow=16 Name=Task`1 Namespace=System.Threading.Tasks
+TypeRefRow=17 Name=ManualResetEventSlim Namespace=System.Threading
+TypeRefRow=18 Name=DefaultInterpolatedStringHandler Namespace=System.Runtime.CompilerServices
+TypeRefRow=19 Name=CancellationToken Namespace=System.Threading
+TypeRefRow=20 Name=CompilerGeneratedAttribute Namespace=System.Runtime.CompilerServices
+TypeRefRow=21 Name=Interlocked Namespace=System.Threading
+TypeRefRow=22 Name=Thread Namespace=System.Threading
+TypeRefRow=23 Name=String Namespace=System
+TypeRefRow=24 Name=Console Namespace=System
+TypeRefRow=25 Name=TextWriter Namespace=System.IO
+TypeRefRow=26 Name=Volatile Namespace=System.Threading
+TypeRefRow=27 Name=Task Namespace=System.Threading.Tasks
+TypeRefRow=28 Name=TaskCreationOptions Namespace=System.Threading.Tasks
+TypeRefRow=29 Name=Action Namespace=System
+TypeRefRow=30 Name=CancellationTokenRegistration Namespace=System.Threading
+TypeRefRow=31 Name=InvalidOperationException Namespace=System
+TypeRefRow=32 Name=Exception Namespace=System
+TypeRefRow=33 Name=TaskStatus Namespace=System.Threading.Tasks
+TypeRefRow=34 Name=TimeSpan Namespace=System
+FoundType=True
+FoundMethod=True
+--- stderr ---

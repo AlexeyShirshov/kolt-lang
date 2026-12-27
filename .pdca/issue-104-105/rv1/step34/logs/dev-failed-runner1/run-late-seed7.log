@@ -1,0 +1,12 @@
+# run run-late-seed7.log
+recorded_utc_start=2026-12-27T20:14:25Z
+recorded_utc_end=2026-12-27T20:14:25Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/build/host-cancel-out/CancelHost', 'late', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/build/liblateawait.so', '7']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+late-callback run seed7 seed=7 mode=late expected result=none_retired trampolineResult=-2147483648 claim=0 destroys=2 (teardown destroys/releases while the same Task is still pending, only then the same Task completes and actually invokes the earlier continuation; stage10 refusal bound by late_predicate34.py receipts)
+exit=127
+--- stdout ---
+
+--- stderr ---
+FileNotFoundError: [Errno 2] No such file or directory: '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/build/host-cancel-out/CancelHost'

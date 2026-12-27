@@ -1,0 +1,10 @@
+# run compile-u-two-awaits.log
+recorded_utc_start=2026-12-27T20:16:23Z
+recorded_utc_end=2026-12-27T20:16:23Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/compiler/kolt_late_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/samples/u-two-awaits.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/build/u-two-awaits.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/build/metadata-descriptor.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported: more than one await in 'readValue' is outside the Step 32 subset (single pending await only) (in u-two-awaits.kolt)
