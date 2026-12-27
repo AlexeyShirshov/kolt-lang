@@ -1,0 +1,16 @@
+# run metadata-inspector-fixture.log
+recorded_utc_start=2026-12-27T22:30:42Z
+recorded_utc_end=2026-12-27T22:30:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/inspector-out/Step40Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/fixture-out/InteropProbe.dll', 'metadata']
+exit=0
+--- stdout ---
+IsAssembly=True
+AssemblyName=InteropProbe
+AssemblyVersion=1.0.0.0
+TypeDef row=1 Type=.<Module> Attributes=NotPublic
+TypeDef row=2 Type=InteropProbe.SyncProbe Attributes=Public, Abstract, Sealed, BeforeFieldInit
+MethodDef row=1 Type=InteropProbe.SyncProbe Method=gettid Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=2 Type=InteropProbe.SyncProbe Method=get_InvocationCount Attributes=Public, Static, HideBySig, SpecialName ImplAttributes=IL RVA=8272 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=3 Type=InteropProbe.SyncProbe Method=Adjust Attributes=Public, Static, HideBySig ImplAttributes=IL RVA=8284 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010808
+--- stderr ---

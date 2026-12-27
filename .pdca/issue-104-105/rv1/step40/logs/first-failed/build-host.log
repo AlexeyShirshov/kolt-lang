@@ -1,0 +1,25 @@
+# run build-host.log
+recorded_utc_start=2026-12-27T22:23:44Z
+recorded_utc_end=2026-12-27T22:23:46Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.dotnet/dotnet', 'build', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/MixedHost.csproj', '-c', 'Release', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/host-out', '--nologo', '-v', 'q']
+exit=1
+--- stdout ---
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/Program.cs(35,9): error CS0246: The type or namespace name 'SuppressGCTransition' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/MixedHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/Program.cs(40,9): error CS0246: The type or namespace name 'SuppressGCTransition' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/MixedHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/Program.cs(45,9): error CS0246: The type or namespace name 'SuppressGCTransition' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/MixedHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/Program.cs(50,9): error CS0246: The type or namespace name 'SuppressGCTransition' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/MixedHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/Program.cs(55,9): error CS0246: The type or namespace name 'SuppressGCTransition' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/MixedHost.csproj]
+
+Build FAILED.
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/Program.cs(35,9): error CS0246: The type or namespace name 'SuppressGCTransition' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/MixedHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/Program.cs(40,9): error CS0246: The type or namespace name 'SuppressGCTransition' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/MixedHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/Program.cs(45,9): error CS0246: The type or namespace name 'SuppressGCTransition' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/MixedHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/Program.cs(50,9): error CS0246: The type or namespace name 'SuppressGCTransition' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/MixedHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/Program.cs(55,9): error CS0246: The type or namespace name 'SuppressGCTransition' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/host/MixedHost.csproj]
+    0 Warning(s)
+    5 Error(s)
+
+Time Elapsed 00:00:01.61
+--- stderr ---

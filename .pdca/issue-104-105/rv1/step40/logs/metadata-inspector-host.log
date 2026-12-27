@@ -1,0 +1,28 @@
+# run metadata-inspector-host.log
+recorded_utc_start=2026-12-27T22:30:47Z
+recorded_utc_end=2026-12-27T22:30:47Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/inspector-out/Step40Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/host-out/MixedHost.dll', 'metadata']
+exit=0
+--- stdout ---
+IsAssembly=True
+AssemblyName=MixedHost
+AssemblyVersion=1.0.0.0
+TypeDef row=1 Type=.<Module> Attributes=NotPublic
+TypeDef row=2 Type=.Program Attributes=Abstract, Sealed, BeforeFieldInit
+MethodDef row=1 Type=.Program Method=SetAdjustCallback Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010118
+MethodDef row=2 Type=.Program Method=BeginCall Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010108
+MethodDef row=3 Type=.Program Method=EndCall Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010108
+MethodDef row=4 Type=.Program Method=TraceCalls Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=00000A
+MethodDef row=5 Type=.Program Method=gettid Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=6 Type=.Program Method=OsTid Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8272 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=7 Type=.Program Method=Expect Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8316 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=000201020E
+MethodDef row=8 Type=.Program Method=OnAdjustCallback Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8372 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010808
+MethodDef row=9 Type=.Program Method=Main Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8752 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=0001081D0E
+MethodDef row=10 Type=.Program Method=.cctor Attributes=Private, Static, HideBySig, SpecialName, RTSpecialName ImplAttributes=IL RVA=10116 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000001
+TypeDef row=3 Type=.AdjustCallback Attributes=NestedPrivate, Sealed
+MethodDef row=11 Type=.AdjustCallback Method=.ctor Attributes=Public, HideBySig, SpecialName, RTSpecialName ImplAttributes=CodeTypeMask RVA=0 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=2002011C18
+MethodDef row=12 Type=.AdjustCallback Method=Invoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=20010808
+MethodDef row=13 Type=.AdjustCallback Method=BeginInvoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=3 GenericParameterCount=0 SignatureBlobHex=2003124D0812511C
+MethodDef row=14 Type=.AdjustCallback Method=EndInvoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=200108124D
+--- stderr ---

@@ -1,0 +1,13 @@
+# step40 mixed-chain summary recorded_utc=2026-12-27T22:24:40Z
+mixed-seed7 exit=0 ok=True result_line=RESULT=OK mode=mixedsync callId=1 seed=7 result=49 expected=49 expectedMid=22 callbackInvocations=1 fixtureInvocations=1 traceCalls=7 failures=0 pid=848178 osTid=848178
+mixed-seed1000 exit=0 ok=True result_line=RESULT=OK mode=mixedsync callId=1 seed=1000 result=6007 expected=6007 expectedMid=3001 callbackInvocations=1 fixtureInvocations=1 traceCalls=7 failures=0 pid=848186 osTid=848186
+usage-no-args exit=2 ok=True result_line=exit=2 expected=2
+usage-bad-seed exit=2 ok=True result_line=exit=2 expected=2
+libmixedsync_sha256=ab9b351373d2d2f001cb6d857fe329c9691cabf1ada509e55137c1f3acbd10ee
+bridge_sha256=4580f1c26a462129db84bca7dbcbde01972d5492313e51616465a5ff37fdbcea
+compiler_sha256=82f54207abb5e00f09806e9088c2eff1ddb13e709c72b613842a3f8c1aaa6868
+sample_sha256=2928a6c093a2c87a084d3fdfb816d169cdfedb5987326184bc267b1f195a6374
+host_sha256=81d9571312cc01411d24a883324f29f58b960a072b94bd38e70ea794c1ab5996
+host_dll_sha256=18dc86e26bfb3df994f2088f104d836ca0b6d2021a7e88c1cbab0072a033d081
+fixture_sha256=8ab9ff16b2a6b3e49680bcc5e1d3be9cd1568743c8248e3c9da846eb720a76d5
+mixedsync_ll_sha256=5001f963304feafd3181c5d035ed7d744b2e84c577f8876a58988d3499ff3950
