@@ -1,0 +1,23 @@
+# Step 19 existing-test compatibility vs HEAD (backward-compatible)
+recorded_utc=2026-12-27T15:03:51Z
+mode=backward-compatible
+head=0cac535ee3db86f8ab8969e720f68cd8e31b8f04 expected=0cac535ee3db86f8ab8969e720f68cd8e31b8f04 match=True
+baseline=tree at HEAD 0cac535ee3db86f8ab8969e720f68cd8e31b8f04 (accepted Step 18); no existing test edited/deleted/skipped/weakened; accepted Steps 17/18 artifacts unaltered (hash-checked step17 gen/IR/host, step18 host+observation, step15 host, step9 gen, step10 object)
+git_status_exit=0 git_diff_exit=0
+touched_paths=[
+  ".pdca/status/issue-104-105.md"
+]
+diff_name_only_HEAD='.pdca/status/issue-104-105.md\n'
+allowed_surface_violations=[]
+existing_test_or_src_touches=[]
+accepted_products_hash_ok=False
+  .pdca/issue-104-105/rv1/step17/src/gen17.cpp sha256=8bed5904340bef484de97b1c2f73983e4f3ffb65c4980459519d8ed620528638 expected=8bed5904340bef484de97b1c2f73983e4f3ffb65c4980459519d8ed620528638
+  .pdca/issue-104-105/rv1/step17/ir/post-lowering.ll sha256=8603e0bdc0a576c1168200c962bb143ed88bbb540f448e230bea9b59a2093551 expected=8603e0bdc0a576c1168200c962bb143ed88bbb540f448e230bea9b59a2093551
+  .pdca/issue-104-105/rv1/step17/src/host.cpp sha256=bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf0917234752d0a5a321c1d6029d expected=bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf0917234752d0a5a321c1d6029d
+  .pdca/issue-104-105/rv1/step18/src/host.cpp sha256=8f073ba8d2a9c8ece0835e5fea8df834dfa4116b7fbd12fce92e9c7f5c7d9eb9 expected=8f073ba8d2a9c8ece0835e5fea8df834dfa4116b7fbd12fce92e9c7f5c7d9eb9
+  .pdca/issue-104-105/rv1/step18/observation-step18.md sha256=6ac9cfa4c8b7c5783757790bf10b433d231c971697b799e4b71c11d0c2e4af7a expected=6ac9cfa4c8b7c5783757790bf10b433d231c971697b799e4b71c11d0c2e4af7a
+  .pdca/issue-104-105/rv1/step15/src/host.cpp sha256=d5017dd8f4f1a5e402248206b3662495abe420b2f4cbb0673ae0b61d39dc35f4 expected=d5017dd8f4f1a5e402248206b3662495abe420b2f4cbb0673ae0b61d39dc35f4
+  .pdca/issue-104-105/rv1/step9/src/gen.cpp sha256=8f0a96934b0c2b5696ad5205c7527e1026d47b50e9d1ace629dcb54cea95eca3 expected=8f0a96934b0c2b5696ad5205c7527e1026d47b50e9d1ace629dcb34cea95eca3
+  .pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o sha256=c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9 expected=c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9
+existing_tests_run=not applicable: no existing test file changed; isolated stack experiment exercised by step19 runner/probe only (no JDK/full gate claimed; task-start make verify-frontend baseline exit 0 32/32 preserved from Step 1)
+COMPAT_RESULT=FAIL
