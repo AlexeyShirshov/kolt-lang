@@ -1,0 +1,15 @@
+# step9 opt-v2-plainnames
+recorded_utc=2026-12-27T11:41:37Z
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-coro-early', '-coro-split', '-coro-elide', '-coro-cleanup', '-S', '.pdca/issue-104-105/rv1/step9/probes/run-v2/plainnames.ll', '-o', '.pdca/issue-104-105/rv1/step9/probes/run-v2/plainnames-opt.ll']
+LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+src=.pdca/issue-104-105/rv1/step9/probes/run-v2/plainnames.ll sha256=0d8500af6148584e91cf1c8345c450e548bd7b3b119bcb6610c5f3ab21a94bf0
+out=.pdca/issue-104-105/rv1/step9/probes/run-v2/plainnames-opt.ll sha256=7fcffd70be160ca246ac4c2922aca034d91ffb41b5c7f65b90be1270667192f4 size=15456
+contains_coro_suspend=1
+contains_resume_fn=True
+contains_destroy_fn=True
+presplit_present=False
+stdout:
+(empty)
+stderr:
+(empty)

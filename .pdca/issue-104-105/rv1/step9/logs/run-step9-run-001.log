@@ -1,0 +1,128 @@
+# step9 generator run step9-run-001
+run_id=step9-run-001
+started_utc=2026-12-27T11:39:32Z
+ended_utc=2026-12-27T11:39:35Z
+src=.pdca/issue-104-105/rv1/step9/src/gen.cpp sha256=603dcba252e2868e31f542d65218fbc58db40e97999f63ea422dae3c7c7ef473
+binary=.pdca/issue-104-105/rv1/step9/probes/run-001/gen sha256=MISSING size=-1
+pre_ir=.pdca/issue-104-105/rv1/step9/probes/run-001/pre-lowering.ll sha256=MISSING size=-1
+post_ir=.pdca/issue-104-105/rv1/step9/probes/run-001/post-lowering.ll sha256=MISSING size=-1
+llvm_config=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config version=14.0.0 includedir=/home/alex/.local/llvm-14/usr/lib/llvm-14/include libdir=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib
+LD_LIBRARY_PATH_for_extracted_tools=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+generator_binary_rpath_baked=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu (run with LD_LIBRARY_PATH unset)
+gxx=/usr/bin/g++ version_line='g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0'
+build_exit=1
+generator_exit=not-run
+VERIFY_PRE_OK_present=False
+VERIFY_POST_OK_present=False
+RESULT=FAIL
+--- command records ---
+
+[llvm-config --version] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--version'] -> exit 0
+stdout:
+14.0.0
+
+[llvm-config --includedir] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--includedir'] -> exit 0
+stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/include
+
+[llvm-config --libdir] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--libdir'] -> exit 0
+stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/lib
+
+[llvm-config --bindir] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--bindir'] -> exit 0
+stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/bin
+
+[llvm-config --cxxflags] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--cxxflags'] -> exit 0
+stdout:
+-I/home/alex/.local/llvm-14/usr/lib/llvm-14/include -std=c++14   -fno-exceptions -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS
+
+[llvm-config --ldflags] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--ldflags'] -> exit 0
+stdout:
+-L/home/alex/.local/llvm-14/usr/lib/llvm-14/lib 
+
+[llvm-config --libs core coroutines support] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--libs', 'core', 'coroutines', 'support'] -> exit 0
+stdout:
+-lLLVM-14
+
+[llvm-config --system-libs] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--system-libs'] -> exit 0
+stdout:
+
+
+[g++ --version] argv=['/usr/bin/g++', '--version'] -> exit 0
+stdout:
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+[build step9-run-001] argv=['/usr/bin/g++', '-std=c++20', '-O0', '-g0', '-I/home/alex/.local/llvm-14/usr/lib/llvm-14/include', '-std=c++14', '-fno-exceptions', '-D_GNU_SOURCE', '-D__STDC_CONSTANT_MACROS', '-D__STDC_FORMAT_MACROS', '-D__STDC_LIMIT_MACROS', '-I', '/home/alex/.local/llvm-14/usr/lib/llvm-14/include', '.pdca/issue-104-105/rv1/step9/src/gen.cpp', '-o', '.pdca/issue-104-105/rv1/step9/probes/run-001/gen', '-L/home/alex/.local/llvm-14/usr/lib/llvm-14/lib', '-lLLVM-14', '-Wl,-rpath,/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu'] -> exit 1
+stdout:
+(empty)
+stderr:
+.pdca/issue-104-105/rv1/step9/src/gen.cpp: In function ‘int main(int, char**)’:
+.pdca/issue-104-105/rv1/step9/src/gen.cpp:102:27: error: ‘PresplitCoroutine’ is not a member of ‘llvm::Attribute’
+  102 |   F->addFnAttr(Attribute::PresplitCoroutine);
+      |                           ^~~~~~~~~~~~~~~~~
+.pdca/issue-104-105/rv1/step9/src/gen.cpp:118:77: error: invalid conversion from ‘llvm::Type*’ to ‘llvm::PointerType*’ [-fpermissive]
+  118 |   Value *id = B.CreateCall(coroId, {B.getInt32(0), ConstantPointerNull::get(PtrTy),
+      |                                                                             ^~~~~
+      |                                                                             |
+      |                                                                             llvm::Type*
+In file included from /home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/ConstantFolder.h:21,
+                 from /home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/IRBuilder.h:25,
+                 from .pdca/issue-104-105/rv1/step9/src/gen.cpp:26:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/Constants.h:546:48: note:   initializing argument 1 of ‘static llvm::ConstantPointerNull* llvm::ConstantPointerNull::get(llvm::PointerType*)’
+  546 |   static ConstantPointerNull *get(PointerType *T);
+      |                                   ~~~~~~~~~~~~~^
+.pdca/issue-104-105/rv1/step9/src/gen.cpp:119:62: error: invalid conversion from ‘llvm::Type*’ to ‘llvm::PointerType*’ [-fpermissive]
+  119 |                                     ConstantPointerNull::get(PtrTy),
+      |                                                              ^~~~~
+      |                                                              |
+      |                                                              llvm::Type*
+In file included from /home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/ConstantFolder.h:21,
+                 from /home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/IRBuilder.h:25,
+                 from .pdca/issue-104-105/rv1/step9/src/gen.cpp:26:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/Constants.h:546:48: note:   initializing argument 1 of ‘static llvm::ConstantPointerNull* llvm::ConstantPointerNull::get(llvm::PointerType*)’
+  546 |   static ConstantPointerNull *get(PointerType *T);
+      |                                   ~~~~~~~~~~~~~^
+.pdca/issue-104-105/rv1/step9/src/gen.cpp:120:62: error: invalid conversion from ‘llvm::Type*’ to ‘llvm::PointerType*’ [-fpermissive]
+  120 |                                     ConstantPointerNull::get(PtrTy)}, "id");
+      |                                                              ^~~~~
+      |                                                              |
+      |                                                              llvm::Type*
+In file included from /home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/ConstantFolder.h:21,
+                 from /home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/IRBuilder.h:25,
+                 from .pdca/issue-104-105/rv1/step9/src/gen.cpp:26:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/Constants.h:546:48: note:   initializing argument 1 of ‘static llvm::ConstantPointerNull* llvm::ConstantPointerNull::get(llvm::PointerType*)’
+  546 |   static ConstantPointerNull *get(PointerType *T);
+      |                                   ~~~~~~~~~~~~~^
+.pdca/issue-104-105/rv1/step9/src/gen.cpp:132:48: error: invalid conversion from ‘llvm::Type*’ to ‘llvm::PointerType*’ [-fpermissive]
+  132 |   memPhi->addIncoming(ConstantPointerNull::get(PtrTy), entry);
+      |                                                ^~~~~
+      |                                                |
+      |                                                llvm::Type*
+In file included from /home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/ConstantFolder.h:21,
+                 from /home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/IRBuilder.h:25,
+                 from .pdca/issue-104-105/rv1/step9/src/gen.cpp:26:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/Constants.h:546:48: note:   initializing argument 1 of ‘static llvm::ConstantPointerNull* llvm::ConstantPointerNull::get(llvm::PointerType*)’
+  546 |   static ConstantPointerNull *get(PointerType *T);
+      |                                   ~~~~~~~~~~~~~^
+.pdca/issue-104-105/rv1/step9/src/gen.cpp:155:8: error: request for member ‘addCase’ in ‘B.llvm::IRBuilder<>::<anonymous>.llvm::IRBuilderBase::CreateSwitch(s, exitBB, 2, 0, 0)’, which is of pointer type ‘llvm::SwitchInst*’ (maybe you meant to use ‘->’ ?)
+  155 |       .addCase(B.getInt8(0), resumeBB)
+      |        ^~~~~~~
+.pdca/issue-104-105/rv1/step9/src/gen.cpp:181:8: error: request for member ‘addCase’ in ‘B.llvm::IRBuilder<>::<anonymous>.llvm::IRBuilderBase::CreateSwitch(sf, exitBB, 2, 0, 0)’, which is of pointer type ‘llvm::SwitchInst*’ (maybe you meant to use ‘->’ ?)
+  181 |       .addCase(B.getInt8(0), finalTrapBB)
+      |        ^~~~~~~
+.pdca/issue-104-105/rv1/step9/src/gen.cpp:189:70: error: invalid conversion from ‘llvm::Type*’ to ‘llvm::PointerType*’ [-fpermissive]
+  189 |   Value *needFree = B.CreateICmpNE(memFree, ConstantPointerNull::get(PtrTy), "need.free");
+      |                                                                      ^~~~~
+      |                                                                      |
+      |                                                                      llvm::Type*
+In file included from /home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/ConstantFolder.h:21,
+                 from /home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/IRBuilder.h:25,
+                 from .pdca/issue-104-105/rv1/step9/src/gen.cpp:26:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/Constants.h:546:48: note:   initializing argument 1 of ‘static llvm::ConstantPointerNull* llvm::ConstantPointerNull::get(llvm::PointerType*)’
+  546 |   static ConstantPointerNull *get(PointerType *T);
+      |                                   ~~~~~~~~~~~~~^

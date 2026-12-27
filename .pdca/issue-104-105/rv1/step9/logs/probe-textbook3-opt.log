@@ -1,0 +1,15 @@
+# step9 opt-textbook3-validate-branch
+recorded_utc=2026-12-27T11:41:27Z
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-coro-early', '-coro-split', '-coro-elide', '-coro-cleanup', '-S', '.pdca/issue-104-105/rv1/step9/probes/textbook3.ll', '-o', '.pdca/issue-104-105/rv1/step9/probes/textbook3-opt.ll']
+LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+src=.pdca/issue-104-105/rv1/step9/probes/textbook3.ll sha256=3b71e7dabd73ad7b8ecb12e70183c09dfd07535021b6b6a5da6fd941bf34d151
+out=.pdca/issue-104-105/rv1/step9/probes/textbook3-opt.ll sha256=8c7df5becf36f8353cb95503947f011e5f0aeac81e0c57677a57846d53931b95 size=14047
+contains_coro_suspend=1
+contains_resume_fn=False
+contains_destroy_fn=False
+presplit_present=False
+stdout:
+(empty)
+stderr:
+(empty)

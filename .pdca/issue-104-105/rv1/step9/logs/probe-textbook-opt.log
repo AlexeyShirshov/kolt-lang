@@ -1,0 +1,15 @@
+# step9 opt-textbook
+recorded_utc=2026-12-27T11:41:04Z
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-coro-early', '-coro-split', '-coro-elide', '-coro-cleanup', '-S', '.pdca/issue-104-105/rv1/step9/probes/textbook.ll', '-o', '.pdca/issue-104-105/rv1/step9/probes/textbook-opt.ll']
+LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+src=.pdca/issue-104-105/rv1/step9/probes/textbook.ll sha256=c17c9b93032280deff4d94de351ea96c2a2166035c0b66171a48b60b78db5088
+out=.pdca/issue-104-105/rv1/step9/probes/textbook-opt.ll sha256=66892140fee8cfffe1ad3619060a58554a7804ec879492c2d0f3f579d76f78fd size=6697
+contains_coro_suspend=1
+contains_resume_fn=False
+contains_destroy_fn=False
+presplit_present=False
+stdout:
+(empty)
+stderr:
+(empty)

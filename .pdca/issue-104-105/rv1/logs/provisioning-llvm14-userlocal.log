@@ -1,0 +1,20 @@
+LLVM provisioning (user-authorized, user-local, no sudo) — 2026-12-27, primary session
+Source: Ubuntu 22.04.5 LTS (jammy) repos via apt-get download (archive.ubuntu.com jammy-updates / security pocket, signature-checked by apt indices)
+Pinned version: 1:14.0.0-1ubuntu1.1 (all four packages)
+Method: apt-get download llvm-14-dev libllvm14 llvm-14 llvm-14-tools (Fetched 74.9 MB) -> dpkg-deb -x each into ~/.local/llvm-14 (no sudo, no system modification)
+Install root: /home/alex/.local/llvm-14 (423M on disk), tree: usr/lib/llvm-14/{bin,include,lib,cmake,share} + usr/lib/x86_64-linux-gnu/libLLVM-14.so.1 (libllvm14 deb)
+Paths:
+  llvm-config: /home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config -> reports relocated dirs (14.0.0; includedir/libdir/bindir under ~/.local/llvm-14/usr/lib/llvm-14)
+  opt:         /home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt
+  headers:     /home/alex/.local/llvm-14/usr/lib/llvm-14/include/llvm/IR/IRBuilder.h (present, 103612 bytes)
+  library:     libLLVM-14.so.1 (symlinked from lib/ to ../../x86_64-linux-gnu/libLLVM-14.so.1)
+Runtime caveat: extracted opt/llvm-config link libLLVM-14.so.1 without usable RUNPATH; invoke them with LD_LIBRARY_PATH=$L/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu (L=$HOME/.local/llvm-14/usr/lib/llvm-14), or bake -Wl,-rpath into built binaries. ldd libLLVM-14.so.1: all dependencies resolved by system (no "not found").
+Verification:
+  opt --version: "Ubuntu LLVM version 14.0.0 / Optimized build / Default target: x86_64-pc-linux-gnu / Host CPU: znver3"
+  llvm-config --components includes: coroutines
+  opt --help-hidden includes: --coro-split, --coro-elide (legacy PM pass names in LLVM 14)
+  Smoke build: g++ -std=c++17 -I$L/include smoke.cpp -L$L/lib -Wl,-rpath,$L/lib -Wl,-rpath,$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu -lLLVM-14
+    smoke.cpp: LLVMContext+Module+IRBuilder, f(x)=x+40+2 via CreateAdd, verifyModule -> "LLVM14_SMOKE_OK ret42", exit 0, run with env -u LD_LIBRARY_PATH (rpath standalone)
+  Flags from extracted llvm-config: --cxxflags="-I.../include -std=c++14 -fno-exceptions -D_GNU_SOURCE ...", --ldflags="-L.../lib", --libs core="-lLLVM-14", --system-libs="(empty)"
+Disk: before provisioning 6.6G free of 147G (96% used); after extraction ~6.1G free. Downloaded .deb files removed from /tmp/opencode/llvm-dl after verification (reinstall: same apt-get download + dpkg-deb -x commands).
+Scope note: this unblocks only the LLVM-dependent remainder of #104 (step 9+: IRBuilder generator, verifier, coro lowering via opt, native handoff). JDK absence (Gradle/full gate) unchanged and separate. #105 still gated on accepted #104.

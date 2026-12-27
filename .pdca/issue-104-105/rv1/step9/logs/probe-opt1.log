@@ -1,0 +1,15 @@
+# step9 opt-coropasses-on-pre
+recorded_utc=2026-12-27T11:40:35Z
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-coro-early', '-coro-split', '-coro-elide', '-coro-cleanup', '-S', '.pdca/issue-104-105/rv1/step9/probes/run-004/pre-lowering.ll', '-o', '.pdca/issue-104-105/rv1/step9/probes/opt1.ll']
+LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+src=.pdca/issue-104-105/rv1/step9/probes/run-004/pre-lowering.ll sha256=9e9a7407a708f05f37af41481b017391d3d7d0ff71ef3bfc370a01bf2367e64d
+out=.pdca/issue-104-105/rv1/step9/probes/opt1.ll sha256=06d09c2fe1451cbd9463a81b03d8d532a55929b75670eee2ce38a80d730166b2 size=5278
+contains_coro_suspend=3
+contains_resume_fn=False
+contains_destroy_fn=False
+presplit_present=True
+stdout:
+(empty)
+stderr:
+(empty)
