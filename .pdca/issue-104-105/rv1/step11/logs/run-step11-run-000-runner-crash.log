@@ -1,0 +1,10 @@
+# Step 11 run-000: FAILED runner attempt (preserved; not formal evidence)
+run_id=step11-run-000
+started_utc=2026-12-27T12:14:00Z approx (first invocation of run_host.py)
+command=python3 .pdca/issue-104-105/rv1/step11/run_host.py
+exit=1
+error=FileNotFoundError at log write: step11/logs/ directory did not exist yet (runner created build/run-001/ and executed build+host for run-001 in memory, then crashed opening logs/run-step11-run-001.log)
+consequence=host stdout of that in-memory execution was NOT persisted; no checks were recorded from it; this attempt is not used as evidence for any criterion
+candidate_after_crash: src/host.cpp sha256 fcd6a591d59e9c5b2b4fe91e29cd3a2ef648c0796c98212226f7452a3d711d59 (unchanged); accepted step10/obj/suspend_read_104.o sha256 c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9 (unchanged)
+fix=runner now creates step11/logs/ before writing (one-line makedirs); formal runs 001-003 re-executed from scratch after the fix
+RESULT=FAIL_RUNNER_CRASH
