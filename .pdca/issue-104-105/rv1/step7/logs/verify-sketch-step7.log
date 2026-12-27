@@ -1,0 +1,25 @@
+# Step 7 sketch verification (DO evidence only; verdict belongs to CHECK)
+recorded_utc=2026-12-27T10:45:59Z
+root=/home/alex/sources/kolt-lang-worktrees/issue-104-105 (exit 0) expected=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+head=69e34047f8ea742ac5f383f864d3717742fce75a (exit 0) expected=69e34047f8ea742ac5f383f864d3717742fce75a
+branch=experiment/104-105-native-async (exit 0)
+sketch=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step7/ir-text-sketch-104.md sha256=62f3a71cf3ddc21f932263673ddf536786c9e7cff059918f5a2c8815b35a7cd3 bytes=56739
+required_strings=71 missing=[]
+forbidden_affirmative_claims_found=[]
+cited_sources:
+  .pdca/issue-104-105/rv1/plan-step7-boundary.md cited=aaaf9a1ed28c313c91ebb1cd9adac48b1d581e8752c457858b4842922ffb4352 actual=aaaf9a1ed28c313c91ebb1cd9adac48b1d581e8752c457858b4842922ffb4352 hash_ok=True cited_in_sketch=True
+  .pdca/issue-104-105/rv1/check-receipt-step1-ready.md cited=e2c97bee054cfe6967b29c55756d6c8589cb9fb60f4fb6648a026bca0464c198 actual=e2c97bee054cfe6967b29c55756d6c8589cb9fb60f4fb6648a026bca0464c198 hash_ok=True cited_in_sketch=True
+  .pdca/issue-104-105/rv1/scout-issue-104.md cited=182ede9ee9432b2bf9b7290b53b9975aa242489b67532122ae71cb2f142c7487 actual=182ede9ee9432b2bf9b7290b53b9975aa242489b67532122ae71cb2f142c7487 hash_ok=True cited_in_sketch=True
+  .pdca/issue-104-105/rv1/scout-issue-105.md cited=9890006409fe5cf68b1be33c904597a004beec4c97fff3da2dc5bf57246c9c54 actual=9890006409fe5cf68b1be33c904597a004beec4c97fff3da2dc5bf57246c9c54 hash_ok=True cited_in_sketch=True
+  .pdca/issue-104-105/rv1/step6/ownership-model-104.md cited=404a55ca9b52658b470975cad643b963ddcd6a0a40e3ce2dc83b2172f32a2499 actual=404a55ca9b52658b470975cad643b963ddcd6a0a40e3ce2dc83b2172f32a2499 hash_ok=True cited_in_sketch=True
+  .pdca/issue-104-105/rv1/logs/external-checkpoint-copy-boundary-step7.log cited=3d1413864c3062e24d9a876fcde7fa0a8ebcb49f969dc0edc2437ef03f27b972 actual=3d1413864c3062e24d9a876fcde7fa0a8ebcb49f969dc0edc2437ef03f27b972 hash_ok=True cited_in_sketch=True
+own_refs_in_sketch=['OWN-I10', 'OWN-I4', 'OWN-I7', 'OWN-I9', 'OWN-R1', 'OWN-U2', 'OWN-U4'] missing_in_model=[]
+pdca_refs_checked=7 missing_refs=[]
+substantive_sketch_checks:
+  order_expected<save<submit<suspend<resume_label<validate<final<cleanup<end: True (pos 375,532,585,1400,1588,2046,2454,2685,2957)
+  seed_uses_in_body=2 (expected 2: argument + %expected operand; no seed use after suspend check)
+  validate_success_reads_copied_byte_and_not_buf: True
+  switch_arms_present: True
+  fence_markers=4 balanced=True
+VERIFY_RESULT=PASS
+note: source-bound text checks only; no verifier, lowering, compilation or execution claim

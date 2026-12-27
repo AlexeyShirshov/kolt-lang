@@ -1,0 +1,17 @@
+# Step 7 existing-test compatibility comparison (backward-compatible)
+recorded_utc=2026-12-27T10:45:50Z
+mode=backward-compatible
+head=69e34047f8ea742ac5f383f864d3717742fce75a (exit 0) expected=69e34047f8ea742ac5f383f864d3717742fce75a
+baseline=tree at HEAD 69e34047f8ea742ac5f383f864d3717742fce75a (accepted Step 6); no existing test/product/build file changed; accepted Step 2-6 artifacts unaltered
+git_status_exit=0
+git_diff_step2_exit=0 names=''
+git_diff_step3_exit=0 names=''
+git_diff_step4_exit=0 names=''
+git_diff_step5_exit=0 names=''
+git_diff_step6_exit=0 names=''
+touched_paths=[
+  ".pdca/status/issue-104-105.md"
+]
+allowed_surface_violations=[]
+existing_tests_run=not applicable: no existing test/product/build file changed; documentary sketch only, no build/test run claimed (JDK/full gate not claimed)
+COMPAT_RESULT=PASS

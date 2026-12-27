@@ -1,0 +1,25 @@
+step7 evidence-round2 checkpoint copy — evidence record
+source:      /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+destination: /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+mode: copy (overwrite; designated external path only)
+HEAD (verified pre-copy): 69e34047f8ea742ac5f383f864d3717742fce75a (git exit 0)
+branch: experiment/104-105-native-async (git exit 0)
+pre-copy UTC: 2026-12-27T10:55:52Z
+pre-copy source sha256:      fef58c5a72d80f1e33acc6263b227dbc80eb91014bb19e8448e258d4b96b1b6f
+pre-copy destination sha256: 354c3ba7713e020b3c2ffd47e8f65c8edda15a3a567ba244f27def676204b960
+copy command: cp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+copy exit: 0
+copy stdout: '' stderr: ''
+post-copy UTC: 2026-12-27T10:55:52Z
+cmp command: cmp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+cmp exit: 0
+cmp stdout: '' stderr: ''
+post-copy sha256 source:      fef58c5a72d80f1e33acc6263b227dbc80eb91014bb19e8448e258d4b96b1b6f
+post-copy sha256 destination: fef58c5a72d80f1e33acc6263b227dbc80eb91014bb19e8448e258d4b96b1b6f
+sizes: source=221501 destination=221501
+mtimes UTC: source=2026-12-27T10:55:49Z destination=2026-12-27T10:55:52Z
+hashes equal post-copy: yes
+cmp exit 0 and hashes equal: yes
+authorization: standing primary designation for this exact external path (boundary attestation); each refresh needs fresh primary pair verification + attestation before reliance
+attestation: PENDING fresh primary independent comparison of this evidence-round2 pair; status kept byte-identical pending attestation (no status modification after copy)
+scope: evidence-round2 copy only — no other external writes, no commit/push/PR/publication
