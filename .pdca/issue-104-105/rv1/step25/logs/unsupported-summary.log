@@ -1,0 +1,6 @@
+# unsupported rejection summary recorded_utc=2026-12-27T17:18:56Z
+sample=u-suspend exit=1 diagnostic_unsupported=True output_exists_after=False detail=error: unsupported construct: 'suspend' functions are outside the synchronous subset (in u-suspend.kolt)
+sample=u-task-return exit=1 diagnostic_unsupported=True output_exists_after=False detail=error: unsupported return type 'Task': only 'Int' result is supported (in u-task-return.kolt)
+sample=u-await-member exit=1 diagnostic_unsupported=True output_exists_after=False detail=error: unsupported construct: member access after 'a' (e.g. await/Task) is outside the subset (in u-await-member.kolt)
+sample=u-string exit=1 diagnostic_unsupported=True output_exists_after=False detail=error: unsupported character '"' at offset 39 in u-string.kolt (in u-string.kolt)
+sample=u-unknown-name exit=1 diagnostic_unsupported=True output_exists_after=False detail=error: unsupported name 'missing': not a parameter or an earlier local (in u-unknown-name.kolt)

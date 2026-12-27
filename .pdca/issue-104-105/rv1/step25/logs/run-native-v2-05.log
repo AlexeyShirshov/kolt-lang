@@ -1,0 +1,10 @@
+# run run-native-v2-05.log
+recorded_utc_start=2026-12-27T17:18:56Z
+recorded_utc_end=2026-12-27T17:18:56Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/build/native-v2', '123', '456']
+variant=v2 args=[123, 456]
+exit=0
+--- stdout ---
+1082
+--- stderr ---
