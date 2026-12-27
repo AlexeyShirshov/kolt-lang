@@ -1,0 +1,3 @@
+# verify step38 recorded_utc=log timestamps in individual logs
+RESULT=PASS 83/83
+note: per-check PASS/FAIL lines are in the verifier stdout captured by the driver log; this file carries the summary (see also runner logs)

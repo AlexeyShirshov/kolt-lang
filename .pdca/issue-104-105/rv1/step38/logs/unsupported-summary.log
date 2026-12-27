@@ -1,0 +1,3 @@
+# step38 binding probes recorded_utc=2026-12-27T21:23:12Z
+tampered-descriptor exit=1 diag=True output_exists_after=False
+no-descriptor exit=1 diag=True output_exists_after=False
