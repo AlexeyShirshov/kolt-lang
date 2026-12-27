@@ -1,0 +1,24 @@
+# run run-sens-nocall.log
+recorded_utc_start=2026-12-27T21:07:12Z
+recorded_utc_end=2026-12-27T21:07:12Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step37/build/host-cancel-out/CancelHost', 'nocall', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step37/sensitivity/work/libmultiawait.so', '7']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+sensitivity variant=nocall same_paths_as_other_variant=True
+exit=0
+--- stdout ---
+HOST_START mode=nocall lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step37/sensitivity/work/libmultiawait.so seed=7 thread=1 osTid=672324
+HOST_LIB_LOADED exports_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0 thread=1 osTid=672324
+BRIDGE_CALLBACKS_REGISTERED
+HOST_CALLBACKS_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+HOST_CALLING_GENERATED caller seed=7 thread=1 osTid=672324
+HOST_AFTER_GENERATED_RETURN result=42 thread=1 osTid=672324
+CHECK_PASS nocall result=42 expected=seed+35=42 (generated const body)
+CHECK_PASS nocall invocations=0 expected=0
+CHECK_PASS nocall bridges read/is/result/release/register=0/0/0/0/0 expected=0/0/0/0/0
+CHECK_PASS nocall roots liveRoots=0 allocRoots=0 expected=0/0
+RESULT=OK_NO_CALL mode=nocall result=42 seed=7 invocations=0 bridgeRead=0
+--- stderr ---
