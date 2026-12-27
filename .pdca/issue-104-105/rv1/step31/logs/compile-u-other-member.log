@@ -1,0 +1,10 @@
+# run compile-u-other-member.log
+recorded_utc_start=2026-12-27T19:26:10Z
+recorded_utc_end=2026-12-27T19:26:10Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step31/compiler/kolt_fault_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step31/samples/u-other-member.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step31/build/u-other-member.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step31/build/metadata-descriptor.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported member 'OtherAsync' of Reader: only the exact bound declaration Reader.ReadAsync() is supported (in u-other-member.kolt)
