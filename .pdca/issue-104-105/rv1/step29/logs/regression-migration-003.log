@@ -1,0 +1,13 @@
+# same-executable migration predicate case=migration-003
+recorded_utc_start=2026-12-27T18:56:19Z
+recorded_utc_end=2026-12-27T18:56:19Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/usr/bin/python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/migration_predicate29.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/logs/run-migration-003.log']
+predicate_sha256=d850d31b43c026e0f686254b99c5e30827102ee3307075f6ed16e3a229742ed6
+trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/logs/run-migration-003.log
+trace_sha256=821b62c13cdf9691d454e7a3edb1246ae0aa790f25f5dfcdcddcbe55f5fda5a1
+expected_exit=0
+exit=0
+--- stdout ---
+PASS beforeTid=384071 afterTid=384072 frame=0x5c0bc5baf540 token=0x7aef64001420 trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/logs/run-migration-003.log
+--- stderr ---

@@ -1,0 +1,75 @@
+# artifact manifest recorded_utc=2026-12-27T18:55:40Z
+fixture_completed_dll sha256=ebc04da4402fb570790f57fd7b6995c16aae75606dd6b8ae61e6e6d4ff063475 size=4608
+fixture_pending_dll sha256=3ef534ecdb4610a1902fb9084cd88cab2045cb21edd21850a331355d499015d4 size=5120
+descriptor sha256=222b103a3fb15f3520b59f7fc212b66411e8710aeb2da17fa851272f29c51308 size=361
+{
+  "assemblyName": "InteropProbe",
+  "genericParameterCount": 0,
+  "isStatic": true,
+  "method": "ReadAsync",
+  "returnCodedKind": 1,
+  "returnGenericArgElementType": "08",
+  "returnTypeRefName": "Task`1",
+  "returnTypeRefNamespace": "System.Threading.Tasks",
+  "returnTypeRefRow": 14,
+  "signatureBlobHex": "00001512390108",
+  "type": "InteropProbe.Reader"
+}
+--- capability report (canonical) ---
+{
+  "functions": {
+    "caller": {
+      "callees": [
+        "readValue"
+      ],
+      "canSuspend": true,
+      "directAwait": false,
+      "reason": "propagated: calls suspension-capable 'readValue'",
+      "returnType": "Int"
+    },
+    "obtainTask": {
+      "callees": [],
+      "canSuspend": false,
+      "directAwait": false,
+      "reason": "none: no await and no suspension-capable callee",
+      "returnType": "OpaqueTask"
+    },
+    "readValue": {
+      "callees": [],
+      "canSuspend": true,
+      "directAwait": true,
+      "reason": "direct: contains 'val v = t.await()' on a Reader.ReadAsync() task local",
+      "returnType": "Int"
+    }
+  },
+  "source": "migrationawait.kolt"
+}
+build/host-int-v1.c sha256=f16dc93870a67df5d7c1b0f704b594217d1458464a8d3b58c49eeafb6f250cce size=743
+build/host-int-v2.c sha256=f16dc93870a67df5d7c1b0f704b594217d1458464a8d3b58c49eeafb6f250cce size=743
+build/int-v1-lowered.ll sha256=3132a62457875fc8ee2726c9a51bbc564327050783261f1a0a997e9309fed296 size=409
+build/int-v1.ll sha256=c25ace054fff798f70738a0a24b8b7418f56e6079304c92d1e07353b02d7841f size=538
+build/int-v1.o sha256=fa2e868fcce61b941cde39864d7a4607fddc586500d6b5709d9699e6e484453d size=776
+build/int-v2-lowered.ll sha256=31839efc4a371521ecd42ac9525f165f6fa9661008ae30f4626a2cee83ccba86 size=410
+build/int-v2.ll sha256=0267920b0b6a4b822bda9236c01a3c4e81ca369af07ff6bb25030bee2bcc4ab1 size=539
+build/int-v2.o sha256=1358c36bf47f412fd38adac630741c9ed579f1b1ac5a7cf6aea93020944c2beb size=776
+build/libmigrationawait.so sha256=6593949f2df11e55b447c1b1658ecc922ddd6017b91e7018a15b36c295e4fa99 size=27008
+build/metadata-descriptor-TAMPERED.json sha256=5f45df06af8c72029eb0c27ba21cb0680365ba9d931ebc92130906e2b80d467d size=361
+build/metadata-descriptor.json sha256=222b103a3fb15f3520b59f7fc212b66411e8710aeb2da17fa851272f29c51308 size=361
+build/migrationawait-capability.json sha256=e5a30c9a503dbc57710727e0db690ed2ceabe5616e2c78f94645faf294e1e28b size=698
+build/migrationawait-lowered.ll sha256=5f3fefb2374a2d8be1fcfa9a05fad6f4e10238bbac185c5f94fd462198d2e958 size=32347
+build/migrationawait.ll sha256=f536acce3b1f0561f1250e09108765f6c750c9060a764cac31c23d707db6b5f6 size=8695
+build/migrationawait.o sha256=c25617377306d289d88d94302c0bf1fa1ca26965ea16da2879c7856ca2c618f6 size=5760
+build/native-int-v1 sha256=83e828f3d33cb71d105fcf5b41b955727f2fbb3931b0dde326b3896043522631 size=16208
+build/native-int-v2 sha256=a7442432bb12b65fcd8c4e954fb0b23ec0370f9a7f7e1ba19bc4ff324b05d7b3 size=16208
+sensitivity/preserved/call/fast-capability.json sha256=f29ef651aa66711f98eac969c795a736316e3742b3b1ba01d928761dbb2d61c4 size=688
+sensitivity/preserved/call/fast-lowered.ll sha256=642b94a9f1a023fcfeb2b011a666e312d8c0484bf3e6b2b0d5b622a1b2d24f86 size=32338
+sensitivity/preserved/call/fast.kolt sha256=40a925bad38644880a4e74613944fce133b6bfce0e7847baab9b48d351b110e4 size=292
+sensitivity/preserved/call/fast.ll sha256=3cb21479153cfe4f35916c7988e27533c71d3153dded1af1cf37c8e3d26ffb1c size=8675
+sensitivity/preserved/call/fast.o sha256=d4ce08f6034d49aff2a8f9f6891f09b77495724ddb8a4574bd5b5e41dfe8cbd9 size=5752
+sensitivity/preserved/call/libmigrationawait.so sha256=09d4eac484cd5e18cec3b0cab8b2d6ca4c1d6bf7b8088dd7fc5dac4986bf1ca4 size=27000
+sensitivity/preserved/nocall/fast-capability.json sha256=05a8ba557176978c94f5d4681e97805953ee37bfeb803b010c4b7947a5b46f2c size=666
+sensitivity/preserved/nocall/fast-lowered.ll sha256=4b3a1eca923d70be1333f0290e91d63f084a1d300f933490848eae5fe7887ec0 size=514
+sensitivity/preserved/nocall/fast.kolt sha256=7e726be4f728df094e6ccb3ca80acb71b84e3ca0ec0cc692c947c4883253281a size=161
+sensitivity/preserved/nocall/fast.ll sha256=7edcfa296bfd525012d7859c37fd1b2bc009be60387a93b19c57f991bf2e6ae4 size=916
+sensitivity/preserved/nocall/fast.o sha256=27ddea46c569e31755365d1c37c60d88383eb7d1c660418239a5935fa451dec8 size=1048
+sensitivity/preserved/nocall/libmigrationawait.so sha256=bb84b392e53ac01ca35aa05d1294ed1437af24e27652e04bae335dbc4610b117 size=18192

@@ -1,0 +1,14 @@
+# task-start compat step29 recorded_utc=2026-12-27T18:55:43Z
+git diff --name-only a35bd10c25993937e578e981adc92c2c908fc7a4 HEAD exit=0
+commits_since_task_start=28
+tracked_delta_count=1714
+non_.pdca_paths=[]
+RESULT=PASS (cumulative tracked delta confined to .pdca/; no existing test/production change since task-start)
+first_paths:
+.pdca/issue-104-105/rv1/b3-current-paths-observation.md
+.pdca/issue-104-105/rv1/baseline-b1-b4-corrected-n3.md
+.pdca/issue-104-105/rv1/baseline-b1-b4-corrected.md
+last_paths:
+.pdca/issue-104-105/rv1/step9/src/gen.cpp
+.pdca/issue-104-105/rv1/step9/verify_step9.py
+.pdca/status/issue-104-105.md

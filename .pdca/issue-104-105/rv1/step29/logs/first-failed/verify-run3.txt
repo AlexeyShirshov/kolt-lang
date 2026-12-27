@@ -1,0 +1,149 @@
+PASS plan-sha
+PASS git-head 59a5adef58e6a7efcd758b50e7c4bd2e05c5dd04
+PASS step26-pin-compiler/kolt_task_native.py
+PASS step26-pin-observation-step26.md
+PASS step26-pin-fixture-pending/Reader.cs
+PASS step26-pin-host/Program.cs
+PASS step26-pin-bridge/bridge.c
+PASS step25-pin-compiler/kolt_native.py
+PASS step25-pin-observation-step25.md
+PASS step25-pin-samples/v1-compute.kolt
+PASS step27-pin-compiler/kolt_fastawait_native.py
+PASS step27-pin-observation-step27.md
+PASS step27-pin-fixture-completed/Reader.cs
+PASS step27-pin-fixture-pending/Reader.cs
+PASS step27-pin-host/Program.cs
+PASS step27-pin-bridge/bridge.c
+PASS step24-pin-fixture/Reader.cs
+PASS step24-pin-fixture/out/InteropProbe.dll
+PASS step28-pin-compiler/kolt_pending_native.py
+PASS step28-pin-observation-step28.md
+PASS step28-pin-fixture-completed/Reader.cs
+PASS step28-pin-fixture-pending/Reader.cs
+PASS step28-pin-host/Program.cs
+PASS step28-pin-bridge/bridge.c
+PASS step28-pin-build/libpendingawait.so
+PASS metadata-completed-resolved ('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-pending-resolved ('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-step24-resolved ('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-resolved-identity-equal
+PASS descriptor-fields
+PASS kolt-readvalue-await
+PASS kolt-caller-direct-unmarked
+PASS capability-readvalue-direct
+PASS capability-caller-propagated
+PASS capability-obtain-none
+PASS ir-capability-comments
+PASS ir-has-coro-intrinsics
+PASS ir-no-pending-trap
+PASS ir-readvalue-register-suspend-order indices=[506, 670, 717, 1170, 1364] resume_result_after_suspend_idx=1666
+PASS ir-readvalue-two-segments
+PASS ir-step29-probes-inside-coroutine
+PASS ir-caller-ramp
+PASS ir-caller-wrapper-token
+PASS ir-trampoline
+PASS lowered-probes-survive
+PASS lowered-frames
+PASS ir-obtain-task-only
+PASS ir-obtain-no-probes
+PASS nocall-capability-all-false caller propagates from readValue in both variants; only readValue await differs
+PASS nm-object
+PASS nm-lib-exports
+PASS objdump-calls
+PASS chain-compile-migrationawait.log-exit0
+PASS chain-opt-verify-migrationawait-pre.log-exit0
+PASS chain-opt-lower-migrationawait.log-exit0
+PASS chain-opt-verify-migrationawait-lowered.log-exit0
+PASS chain-llc-migrationawait.log-exit0
+PASS chain-link-migrationawait.log-exit0
+PASS run-migration-001-exit0
+FAIL run-migration-001-order indices=[0, 200, 326, 587, 685, 863, 1042, 1189, 1247, 1484, 1669, 1747, 1934, 2039, 2107, 2923, 2236, 3385, 3472, 3597, 3885, 4000, 4288, 4415, 4797, 4870, 4946, 5063, 5166, 5301, 5605, 6009, 6145, 6281, 6630, 6681, 7155, 8234, 8506, 9116, 9273, 9755, 9929, 10241, 10601]
+PASS run-migration-001-no-fail
+PASS run-migration-001-counts
+PASS run-migration-001-loop-progress-while-pending
+FAIL run-migration-001-loop-dispatch-executed disp=['LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=27008 checksum=1196926 handle=1 taskState=Pending thread=4 osTid=384023', 'LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=26935 lines=57 handle=1 taskState=Pending thread=4 osTid=384023', 'LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34632 handle=1 taskState=Pending thread=4 osTid=384023']
+PASS run-migration-001-single-query-no-poll
+PASS run-migration-001-loop-thread-preserved
+PASS run-migration-001-continuation-thread-consistent continuationThread=5
+PASS run-migration-001-mandatory-migration CORO_PROBE_BEFORE/AFTER same token+childframe, distinct OS TIDs, A alive at probe_after, afterTid==continuation osTid
+PASS run-migration-001-exactly-once
+PASS run-migration-002-exit0
+FAIL run-migration-002-order indices=[0, 200, 326, 587, 685, 863, 1042, 1189, 1247, 1484, 1669, 1747, 1934, 2039, 2107, 2923, 2236, 3385, 3472, 3597, 3885, 4000, 4288, 4415, 4797, 4870, 4946, 5063, 5166, 5301, 5605, 6009, 6145, 6281, 6630, 6681, 7155, 8234, 8506, 9116, 9273, 9755, 9929, 10241, 10601]
+PASS run-migration-002-no-fail
+PASS run-migration-002-counts
+PASS run-migration-002-loop-progress-while-pending
+FAIL run-migration-002-loop-dispatch-executed disp=['LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=27008 checksum=1196926 handle=1 taskState=Pending thread=4 osTid=384047', 'LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=26935 lines=57 handle=1 taskState=Pending thread=4 osTid=384047', 'LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34632 handle=1 taskState=Pending thread=4 osTid=384047']
+PASS run-migration-002-single-query-no-poll
+PASS run-migration-002-loop-thread-preserved
+PASS run-migration-002-continuation-thread-consistent continuationThread=5
+PASS run-migration-002-mandatory-migration CORO_PROBE_BEFORE/AFTER same token+childframe, distinct OS TIDs, A alive at probe_after, afterTid==continuation osTid
+PASS run-migration-002-exactly-once
+PASS run-migration-003-exit0
+FAIL run-migration-003-order indices=[0, 200, 326, 587, 685, 863, 1042, 1189, 1247, 1484, 1669, 1747, 1934, 2039, 2107, 2923, 2236, 3385, 3472, 3597, 3885, 4000, 4288, 4415, 4797, 4870, 4946, 5063, 5166, 5301, 5605, 6009, 6145, 6281, 6630, 6681, 7155, 8234, 8506, 9116, 9273, 9755, 9929, 10241, 10601]
+PASS run-migration-003-no-fail
+PASS run-migration-003-counts
+PASS run-migration-003-loop-progress-while-pending
+FAIL run-migration-003-loop-dispatch-executed disp=['LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=27008 checksum=1196926 handle=1 taskState=Pending thread=4 osTid=384071', 'LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=26935 lines=57 handle=1 taskState=Pending thread=4 osTid=384071', 'LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34632 handle=1 taskState=Pending thread=4 osTid=384071']
+PASS run-migration-003-single-query-no-poll
+PASS run-migration-003-loop-thread-preserved
+PASS run-migration-003-continuation-thread-consistent continuationThread=5
+PASS run-migration-003-mandatory-migration CORO_PROBE_BEFORE/AFTER same token+childframe, distinct OS TIDs, A alive at probe_after, afterTid==continuation osTid
+PASS run-migration-003-exactly-once
+PASS run-migration-seed0-exit0
+FAIL run-migration-seed0-order indices=[0, 200, 326, 587, 685, 863, 1042, 1189, 1247, 1484, 1669, 1747, 1934, 2039, 2107, 2923, 2236, 3385, 3472, 3597, 3885, 4000, 4288, 4415, 4797, 4870, 4946, 5063, 5166, 5301, 5605, 6009, 6145, 6281, 6630, 6681, 7155, 8234, 8506, 9116, 9273, 9755, 9929, 10241, 10601]
+PASS run-migration-seed0-no-fail
+PASS run-migration-seed0-counts
+PASS run-migration-seed0-loop-progress-while-pending
+FAIL run-migration-seed0-loop-dispatch-executed disp=['LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=27008 checksum=1196926 handle=1 taskState=Pending thread=4 osTid=384083', 'LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=26935 lines=57 handle=1 taskState=Pending thread=4 osTid=384083', 'LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34632 handle=1 taskState=Pending thread=4 osTid=384083']
+PASS run-migration-seed0-single-query-no-poll
+PASS run-migration-seed0-loop-thread-preserved
+PASS run-migration-seed0-continuation-thread-consistent continuationThread=5
+PASS run-migration-seed0-mandatory-migration CORO_PROBE_BEFORE/AFTER same token+childframe, distinct OS TIDs, A alive at probe_after, afterTid==continuation osTid
+PASS run-migration-seed0-exactly-once
+PASS run-migration-seed10-exit0
+FAIL run-migration-seed10-order indices=[0, 201, 327, 589, 687, 865, 1044, 1192, 1250, 1487, 1672, 1750, 1937, 2042, 2110, 2926, 2239, 3388, 3475, 3600, 3888, 4003, 4291, 4418, 4800, 4873, 4949, 5066, 5169, 5304, 5608, 6012, 6148, 6284, 6633, 6684, 7158, 8237, 8509, 9119, 9276, 9758, 9932, 10244, 10605]
+PASS run-migration-seed10-no-fail
+PASS run-migration-seed10-counts
+PASS run-migration-seed10-loop-progress-while-pending
+FAIL run-migration-seed10-loop-dispatch-executed disp=['LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=27008 checksum=1196926 handle=1 taskState=Pending thread=4 osTid=384095', 'LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=26935 lines=57 handle=1 taskState=Pending thread=4 osTid=384095', 'LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34632 handle=1 taskState=Pending thread=4 osTid=384095']
+PASS run-migration-seed10-single-query-no-poll
+PASS run-migration-seed10-loop-thread-preserved
+PASS run-migration-seed10-continuation-thread-consistent continuationThread=5
+PASS run-migration-seed10-mandatory-migration CORO_PROBE_BEFORE/AFTER same token+childframe, distinct OS TIDs, A alive at probe_after, afterTid==continuation osTid
+PASS run-migration-seed10-exactly-once
+PASS same-predicate-accepts-migration-trace
+PASS same-predicate-rejects-fastcompleted-trace completed fast path yields 42 with no in-coroutine probes: predicate fails on missing migration, not on result
+PASS same-predicate-rejects-obtain-trace Task-only control: no probes, no migration credit
+PASS run-obtain-exit0
+PASS run-obtain-order indices=[484, 644, 835, 926, 1263, 1442, 1567, 1699, 1834, 2001]
+PASS run-obtain-no-await-ops
+PASS fastcompleted-exit0
+PASS fastcompleted-order indices=[696, 927, 1248, 1652, 1724, 1825, 2235, 2463, 2690]
+PASS fastcompleted-no-registration-no-trampoline
+PASS single-managed-call-site
+PASS bridge-no-clr-call
+PASS loop-dispatch-queue-pump-in-host-source
+PASS one-continuewith-registration
+PASS direct-trampoline-call
+PASS no-wait-poll-tokens []
+PASS result-read-once-after-completed-check
+PASS root-is-strong-gchandle-normal
+PASS bridge-token-and-trace-ops
+PASS no-libuv-or-scheduler-in-step29-glue
+PASS sens-compile-argv-identical
+PASS sens-call-run
+PASS sens-nocall-run
+PASS sens-summary-counts
+PASS sens-ir
+PASS int-result='19' expect
+PASS int-result='-7' expect
+PASS int-result='51' expect
+PASS int-result='11' expect
+PASS unsupported-count rows=10
+PASS unsupported-all-rejected
+PASS preserved-failure-migration-summary-firstpass.log
+PASS preserved-failure-run-migration-001.log
+PASS preserved-failure-verify-firstpass.txt
+PASS compat-compat-step29.log
+PASS compat-task-start-compat-step29.log
+verify 138/148 PASS
