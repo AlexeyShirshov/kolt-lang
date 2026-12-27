@@ -1,0 +1,26 @@
+# Step 12 existing-test compatibility comparison (backward-compatible)
+recorded_utc=2026-12-27T12:28:21Z
+mode=backward-compatible
+head=f6abf62f592da1db4dcd8d1cca9b652aaf845290 (exit 0) expected_head=f6abf62f592da1db4dcd8d1cca9b652aaf845290 match=True
+baseline=tree at HEAD f6abf62f592da1db4dcd8d1cca9b652aaf845290 (accepted Step 11); no existing test edited/deleted/skipped/weakened; accepted Steps 1-11 artifacts unaltered; accepted Step 11 host, Step 10 object and Step 9 generator/post-lowering IR byte-unchanged
+git_status_exit=0
+git_diff_name_only_exit=0
+git_diff_step2_exit=0 git_diff_step2_names=''
+git_diff_step3_exit=0 git_diff_step3_names=''
+git_diff_step4_exit=0 git_diff_step4_names=''
+git_diff_step5_exit=0 git_diff_step5_names=''
+git_diff_step6_exit=0 git_diff_step6_names=''
+git_diff_step7_exit=0 git_diff_step7_names=''
+git_diff_step8_exit=0 git_diff_step8_names=''
+git_diff_step9_exit=0 git_diff_step9_names=''
+git_diff_step10_exit=0 git_diff_step10_names=''
+git_diff_step11_exit=0 git_diff_step11_names=''
+git_diff_accepted_products_exit=0 git_diff_accepted_products_names=''
+touched_paths=[
+  ".pdca/status/issue-104-105.md"
+]
+diff_name_only_HEAD='.pdca/status/issue-104-105.md\n'
+allowed_surface_violations=[]
+existing_test_or_src_touches=[]
+existing_tests_run=not applicable: no existing test file changed; isolated native-reject + success control exercised by step12 runner only (no JDK/full gate claimed)
+COMPAT_RESULT=PASS
