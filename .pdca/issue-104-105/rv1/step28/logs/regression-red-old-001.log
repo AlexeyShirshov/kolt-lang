@@ -1,0 +1,17 @@
+# regression predicate case red-old-001 kind=red
+recorded_utc_start=2026-12-27T18:42:15Z
+recorded_utc_end=2026-12-27T18:42:15Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/regression_loop_dispatch28.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/logs/run-red-old-001.log']
+exit=1
+trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/logs/run-red-old-001.log sha256=de58ee04109f886872895cecdaf1385f49867701006d6cfe1fbfa95327fba29e
+predicate=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/regression_loop_dispatch28.py sha256=b17132e973858472feb7c8830fba401b9fa1063ce21f0fe7598f4d5049c85ec9
+frozen_library=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/libpendingawait.so sha256=067dc548bc1fccda7804700a0cc9f79618ba013761a3e681ef68550a4e5dae8e
+--- stdout ---
+PASS trace-exit-0 exit=0
+PASS trace-result-ok
+PASS yield-ack-present
+PASS gate-after-ack-same-token ack_token=0x5d1a0661b400 gate_token=0x5d1a0661b400
+FAIL owner-loop-dispatch-present missing required owner-loop dispatch: count=0 expected=3 (LOOP_DISPATCH_EXECUTED absent/insufficient between yield ACK and gate)
+REGRESSION_PREDICATE=FAIL trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/logs/run-red-old-001.log sha256=de58ee04109f886872895cecdaf1385f49867701006d6cfe1fbfa95327fba29e failures=['owner-loop-dispatch-present']
+--- stderr ---

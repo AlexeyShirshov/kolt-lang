@@ -1,0 +1,43 @@
+# probe opt coroutine lowering on step9 pre-lowering
+src=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll sha256=9981efbd43798b5a5d0e2ff35f37c20dde65b3de3b289cc117e6356c803ea18e
+opt=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt
+LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+opt --version exit=0
+Ubuntu LLVM version 14.0.0
+  
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver3
+
+
+[verify-only] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-passes=verify', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll', '-S', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/probe-verify-only.ll'] exit=0 out_exists=True has_resume_or_destroy=True has_coro_suspend=True
+stdout:
+
+stderr:
+
+
+[coro-names1] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-passes=coro-early,coro-split,coro-elide,coro-cleanup', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll', '-S', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/probe-coro-names1.ll'] exit=1 out_exists=False has_resume_or_destroy=False has_coro_suspend=False
+stdout:
+
+stderr:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt: unknown function pass 'coro-split'
+
+
+[coro-names2] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-passes=coroutines,verify', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll', '-S', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/probe-coro-names2.ll'] exit=1 out_exists=False has_resume_or_destroy=False has_coro_suspend=False
+stdout:
+
+stderr:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt: unknown pass name 'coroutines'
+
+
+[legacy-coro] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '--enable-new-pm=0', '-coro-early', '-coro-split', '-coro-elide', '-coro-cleanup', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll', '-S', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/probe-legacy-coro.ll'] exit=0 out_exists=True has_resume_or_destroy=True has_coro_suspend=True
+stdout:
+
+stderr:
+
+
+[legacy-simplify] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '--enable-new-pm=0', '-simplifycfg', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll', '-S', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/probe-legacy-simplify.ll'] exit=0 out_exists=True has_resume_or_destroy=True has_coro_suspend=True
+stdout:
+
+stderr:
+

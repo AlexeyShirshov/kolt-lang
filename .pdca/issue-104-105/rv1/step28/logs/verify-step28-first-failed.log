@@ -1,0 +1,125 @@
+PASS plan-sha 
+PASS git-head 69ac3dd47789e5d2e92dfcd783ee03547cb8465c
+PASS step26-pin-compiler/kolt_task_native.py 
+PASS step26-pin-observation-step26.md 
+PASS step26-pin-fixture-pending/Reader.cs 
+PASS step26-pin-host/Program.cs 
+PASS step26-pin-bridge/bridge.c 
+PASS step25-pin-compiler/kolt_native.py 
+PASS step25-pin-observation-step25.md 
+PASS step25-pin-samples/v1-compute.kolt 
+PASS step27-pin-compiler/kolt_fastawait_native.py 
+PASS step27-pin-observation-step27.md 
+PASS step27-pin-fixture-completed/Reader.cs 
+PASS step27-pin-fixture-pending/Reader.cs 
+PASS step27-pin-host/Program.cs 
+PASS step27-pin-bridge/bridge.c 
+PASS step24-pin-fixture/Reader.cs 
+PASS step24-pin-fixture/out/InteropProbe.dll 
+PASS metadata-completed-resolved ('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-pending-resolved ('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-step24-resolved ('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-resolved-identity-equal 
+PASS descriptor-fields 
+PASS kolt-readvalue-await 
+PASS kolt-caller-direct-unmarked 
+PASS capability-readvalue-direct 
+PASS capability-caller-propagated 
+PASS capability-obtain-none 
+PASS ir-capability-comments 
+PASS ir-has-coro-intrinsics 
+PASS ir-no-pending-trap 
+FAIL ir-readvalue-register-suspend-order indices=[506, 670, 717, 1170, 1242, 877]
+PASS ir-readvalue-two-segments 
+PASS ir-caller-ramp 
+PASS ir-caller-wrapper-token 
+FAIL ir-trampoline 
+PASS lowered-frames 
+PASS ir-obtain-task-only 
+PASS nocall-capability-all-false caller propagates from readValue in both variants; only readValue await differs
+PASS nm-object 
+PASS nm-lib-exports 
+PASS objdump-calls 
+PASS chain-compile-pendingawait.log-exit0 
+PASS chain-opt-verify-pendingawait-pre.log-exit0 
+PASS chain-opt-lower-pendingawait.log-exit0 
+PASS chain-opt-verify-pendingawait-lowered.log-exit0 
+PASS chain-llc-pendingawait.log-exit0 
+PASS chain-link-pendingawait.log-exit0 
+PASS run-pending-001-exit0 
+PASS run-pending-001-order indices=[257, 355, 483, 630, 688, 925, 1110, 1188, 1375, 1443, 1572, 2259, 2346, 2592, 2838, 3084, 3157, 3233, 3350, 3627, 4031, 4154, 4277, 4626, 4677, 5274, 5520, 6130, 6287, 6769, 6943, 7255]
+PASS run-pending-001-no-fail 
+PASS run-pending-001-counts 
+PASS run-pending-001-loop-progress-while-pending 
+PASS run-pending-001-single-query-no-poll 
+PASS run-pending-001-loop-thread-preserved 
+PASS run-pending-001-continuation-thread-consistent continuationThread=4 (recorded only; mandatory A->B migration NOT credited)
+PASS run-pending-001-exactly-once 
+PASS run-pending-002-exit0 
+PASS run-pending-002-order indices=[257, 355, 483, 630, 688, 925, 1110, 1188, 1375, 1443, 1572, 2259, 2346, 2592, 2838, 3084, 3157, 3233, 3350, 3627, 4031, 4154, 4277, 4626, 4677, 5274, 5520, 6130, 6287, 6769, 6943, 7255]
+PASS run-pending-002-no-fail 
+PASS run-pending-002-counts 
+PASS run-pending-002-loop-progress-while-pending 
+PASS run-pending-002-single-query-no-poll 
+PASS run-pending-002-loop-thread-preserved 
+PASS run-pending-002-continuation-thread-consistent continuationThread=4 (recorded only; mandatory A->B migration NOT credited)
+PASS run-pending-002-exactly-once 
+PASS run-pending-003-exit0 
+PASS run-pending-003-order indices=[257, 355, 483, 630, 688, 925, 1110, 1188, 1375, 1443, 1572, 2259, 2346, 2592, 2838, 3084, 3157, 3233, 3350, 3627, 4031, 4154, 4277, 4626, 4677, 5274, 5520, 6130, 6287, 6769, 6943, 7255]
+PASS run-pending-003-no-fail 
+PASS run-pending-003-counts 
+PASS run-pending-003-loop-progress-while-pending 
+PASS run-pending-003-single-query-no-poll 
+PASS run-pending-003-loop-thread-preserved 
+PASS run-pending-003-continuation-thread-consistent continuationThread=4 (recorded only; mandatory A->B migration NOT credited)
+PASS run-pending-003-exactly-once 
+PASS run-pending-seed0-exit0 
+PASS run-pending-seed0-order indices=[257, 355, 483, 630, 688, 925, 1110, 1188, 1375, 1443, 1572, 2259, 2346, 2592, 2838, 3084, 3157, 3233, 3350, 3627, 4031, 4154, 4277, 4626, 4677, 5274, 5520, 6130, 6287, 6769, 6943, 7255]
+PASS run-pending-seed0-no-fail 
+PASS run-pending-seed0-counts 
+PASS run-pending-seed0-loop-progress-while-pending 
+PASS run-pending-seed0-single-query-no-poll 
+PASS run-pending-seed0-loop-thread-preserved 
+PASS run-pending-seed0-continuation-thread-consistent continuationThread=4 (recorded only; mandatory A->B migration NOT credited)
+PASS run-pending-seed0-exactly-once 
+PASS run-pending-seed10-exit0 
+PASS run-pending-seed10-order indices=[258, 356, 484, 632, 690, 927, 1112, 1190, 1377, 1445, 1574, 2261, 2348, 2594, 2840, 3086, 3159, 3235, 3352, 3629, 4033, 4156, 4279, 4628, 4679, 5276, 5522, 6132, 6289, 6771, 6945, 7257]
+PASS run-pending-seed10-no-fail 
+PASS run-pending-seed10-counts 
+PASS run-pending-seed10-loop-progress-while-pending 
+PASS run-pending-seed10-single-query-no-poll 
+PASS run-pending-seed10-loop-thread-preserved 
+PASS run-pending-seed10-continuation-thread-consistent continuationThread=4 (recorded only; mandatory A->B migration NOT credited)
+PASS run-pending-seed10-exactly-once 
+PASS run-obtain-exit0 
+PASS run-obtain-order indices=[482, 642, 833, 924, 1261, 1440, 1565, 1697, 1832, 1999]
+PASS run-obtain-no-await-ops 
+PASS fastcompleted-exit0 
+PASS fastcompleted-order indices=[694, 925, 1246, 1650, 1722, 1823, 2233, 2461, 2688]
+PASS fastcompleted-no-registration-no-trampoline 
+PASS single-managed-call-site 
+PASS bridge-no-clr-call 
+PASS one-continuewith-registration 
+PASS direct-trampoline-call 
+PASS no-wait-poll-tokens []
+PASS result-read-once-after-completed-check 
+PASS root-is-strong-gchandle-normal 
+PASS bridge-token-and-trace-ops 
+PASS no-libuv-or-scheduler-in-step28-glue 
+PASS sens-compile-argv-identical 
+PASS sens-call-run 
+PASS sens-nocall-run 
+PASS sens-summary-counts 
+PASS sens-ir 
+PASS int-result='19' expect 
+PASS int-result='-7' expect 
+PASS int-result='51' expect 
+PASS int-result='11' expect 
+PASS unsupported-count rows=10
+PASS unsupported-all-rejected 
+PASS first-smoke-failure-preserved 
+PASS first-runner-failure-preserved 
+PASS first-opt-probe-preserved 
+PASS compat-compat-step28.log 
+PASS compat-task-start-compat-step28.log 
+verify 122/124 PASS

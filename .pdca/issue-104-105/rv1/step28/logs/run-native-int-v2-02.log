@@ -1,0 +1,10 @@
+# run run-native-int-v2-02.log
+recorded_utc_start=2026-12-27T18:37:56Z
+recorded_utc_end=2026-12-27T18:37:56Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/native-int-v2', '7', '5']
+variant=int-v2 args=[7, 5]
+exit=0
+--- stdout ---
+51
+--- stderr ---

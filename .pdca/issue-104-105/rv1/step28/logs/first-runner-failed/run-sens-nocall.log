@@ -1,0 +1,12 @@
+# run run-sens-nocall.log
+recorded_utc_start=2026-12-27T18:24:39Z
+recorded_utc_end=2026-12-27T18:24:39Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/host-pending-out/PendingPendingHost', 'fastawait-nocall', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/sensitivity/work/libpendingawait.so', '7']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+sensitivity variant=nocall same_paths_as_other_variant=True
+exit=2
+--- stdout ---
+
+--- stderr ---
+usage: PendingHost <pending|fastcompleted|obtain|nocall> <absolute-path-to-libpendingawait.so> [seed]

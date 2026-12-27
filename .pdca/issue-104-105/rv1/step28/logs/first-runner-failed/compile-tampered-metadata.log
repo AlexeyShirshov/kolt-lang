@@ -1,0 +1,10 @@
+# run compile-tampered-metadata.log
+recorded_utc_start=2026-12-27T18:24:40Z
+recorded_utc_end=2026-12-27T18:24:40Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/compiler/kolt_pending_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/samples/fastawait.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/pendingawait-tampered.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/metadata-descriptor-TAMPERED.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: cannot read source: [Errno 2] No such file or directory: '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/samples/fastawait.kolt'

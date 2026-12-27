@@ -1,0 +1,28 @@
+{
+  "functions": {
+    "caller": {
+      "callees": [
+        "readValue"
+      ],
+      "canSuspend": true,
+      "directAwait": false,
+      "reason": "propagated: calls suspension-capable 'readValue'",
+      "returnType": "Int"
+    },
+    "obtainTask": {
+      "callees": [],
+      "canSuspend": false,
+      "directAwait": false,
+      "reason": "none: no await and no suspension-capable callee",
+      "returnType": "OpaqueTask"
+    },
+    "readValue": {
+      "callees": [],
+      "canSuspend": true,
+      "directAwait": true,
+      "reason": "direct: contains 'val v = t.await()' on a Reader.ReadAsync() task local",
+      "returnType": "Int"
+    }
+  },
+  "source": "pendingawait.kolt"
+}

@@ -1,0 +1,7 @@
+PRIMARY ACTUAL-RUN INDEPENDENCE ATTESTATION — step 28 accepted on recheck (N=28/r=1/n=2/3, incl. corrective attempt, evidence and regression rounds), live host DB re-read this session (`~/.local/share/opencode/opencode.db`, session_message type='assistant', read-only):
+
+- Executor ses_d4745dc82ffepUc9HpVyMiTQq8 ("Execute real pending Kolt await", dir /home/alex/sources/kolt-lang-worktrees/issue-104-105): 203 assistant records, ALL agent=pdca-executor providerID=opencode-go modelID=muse-ember-1.1 variant=max; 0 errors.
+- CHECK ses_d473c3ed5ffed37RVyXbXnDzwj ("Verify direct pending coroutine resume"): 22 assistant records (initial + evidence round + corrective rechecks incl. regression proof), ALL agent=pdca-check providerID=openai modelID=gpt-6.2-sol variant=high; 0 errors.
+- No alternate model/variant or failover records in either session.
+
+Conclusion: DO and CHECK producers for the accepted step-28 candidate (incl. corrective attempt) used different models on actual runs — independence satisfied on actuals. Scope preserved: accepted = first real pending await from Kolt with loop dispatch (suspension on incomplete CLR Task; corrected host processes independent events on the loop-owner thread after yield confirmation while Task remains Pending — one regression check red on the original trace for missing dispatch, green on all five corrected traces; direct resume of the same frame via native trampoline from the CLR continuation, result 42; repeated resume rejected); mandatory A→B thread migration explicitly NOT credited by this step (separate step).
