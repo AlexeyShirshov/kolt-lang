@@ -1,0 +1,51 @@
+# Step 21 semantic verification
+toplevel=/home/alex/sources/kolt-lang-worktrees/issue-104-105 head=7980b0696388473d53adccffede357255027e049
+PASS root_head
+PASS pin step17/src/gen17.cpp sha256=8bed5904340bef484de97b1c2f73983e4f3ffb65c4980459519d8ed620528638
+PASS pin step17/src/host.cpp sha256=bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf0917234752d0a5a321c1d6029d
+PASS pin step17/observation-step17.md sha256=9ea76ae29f5afafb6cca2fa09650c1da356fa958a738cdef40814332f641632b
+PASS pin step17/check-report-step17-accepted.md sha256=621d5368516eaf97324e63087ac5d5809ebe65a844581e9ee0b7d5d9c5d7794d
+PASS pin step18/src/host.cpp sha256=8f073ba8d2a9c8ece0835e5fea8df834dfa4116b7fbd12fce92e9c7f5c7d9eb9
+PASS pin step18/observation-step18.md sha256=6ac9cfa4c8b7c5783757790bf10b433d231c971697b799e4b71c11d0c2e4af7a
+PASS pin step18/check-report-step18-accepted.md sha256=4afd2295a23833279b7fcee70bcf4ec2f10bdad341053175efb7082dcaf1fe94
+PASS pin step19/src/host.cpp sha256=42baf0e9111a139104765d1704e33ae53f7aa54e547070e1e63d0c4fccef2721
+PASS pin step19/observation-step19.md sha256=798aad53b123e9a688ab4667a88348230056aecbba23a34cd48c0e60c51d3109
+PASS pin step19/check-report-step19-accepted.md sha256=526314e704cfdfba5cc40ff5208f968d2ddfeae5524b14f30bc0a759c8de006b
+PASS pin step20/src/host20.cpp sha256=3512ecf517f620ad58182fc5e4588993863bd67a019dab4153fc199471f86ea7
+PASS pin step20/observation-step20.md sha256=0c9dd81b9e77f74fcec2174d4d6cfc59e9b1ec3a71dbd0bec7da11b55132444f
+PASS pin step20/check-report-step20-accepted.md sha256=cc3df2db9c59f5b9b53a6c400bf6373ad40c0e7181162bce8ab38b3b093bad5d
+PASS pin step15/src/host.cpp sha256=d5017dd8f4f1a5e402248206b3662495abe420b2f4cbb0673ae0b61d39dc35f4
+PASS pin step15/check-report-step15-accepted.md sha256=4b5fb3064185b6461f88300b2c6342ab35357dc64e01a9c5523e759c2ad45328
+PASS recount_gen_second_method
+PASS recount_host_second_method
+PASS manifest_partitions_sum
+PASS manifest_dedup_single_copies
+PASS observation_contains **267**
+PASS observation_contains **858**
+PASS observation_contains 8bed5904340bef484de97b1c2f73983e4f3ffb65
+PASS observation_contains bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf09
+PASS observation_contains O0 / direct / small
+PASS observation_contains UV_THREADPOOL_SIZE
+PASS observation_contains uv_fs_read
+PASS observation_contains adapter_submit_read
+PASS observation_contains 15, 18 hook
+PASS observation_contains 17, 20 реальное чтение
+PASS step17_o0_direct_small_cell cell variant=o0 mode=direct target=small exit=0 timeout=False argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step17/build/r
+PASS step17_token cell_o0_direct_small_submit_real_libuv
+PASS step17_token cell_o0_direct_small_pending_yield_mode_tokens
+PASS step17_token cell_o0_direct_small_read_callback_result20_all
+PASS step17_token cell_o0_direct_small_store_true_all
+PASS step20_analysis_run001 frame={'alloc': 100, 'bytes': 4000, 'free': 100}
+PASS step20_analysis_run002 frame={'alloc': 100, 'bytes': 4000, 'free': 100}
+PASS step20_analysis_run003 frame={'alloc': 100, 'bytes': 4000, 'free': 100}
+PASS step18_host_no_uv_fs_read_code_lines found=0
+PASS step18_hook_run001 timing=20000 libuv_called_total0_lines=8
+PASS step18_hook_run002 timing=20000 libuv_called_total0_lines=8
+PASS step18_hook_run003 timing=20000 libuv_called_total0_lines=8
+PASS step15_hooks_run001
+PASS step15_hooks_run002
+PASS step15_hooks_run003
+
+checks 45/45
+RESULT=PASS
+note: accepted logs/analysis parsed in place; no product build/test rerun.
