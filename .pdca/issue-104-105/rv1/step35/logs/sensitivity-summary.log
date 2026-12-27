@@ -1,0 +1,16 @@
+# same-path sensitivity summary recorded_utc=2026-12-27T20:29:26Z
+same argv paths for both variants: compiler <work>/fast.kolt <work>/fast.ll --metadata <descriptor> --capability-report <work>/fast-capability.json; opt verify + legacy coro lowering <work>/fast.ll -> <work>/fast-lowered.ll; llc -> <work>/fast.o; gcc bridge.c <work>/fast.o -> <work>/libgcawait.so; host <mode> <work>/libgcawait.so 7 (same cancel-fixture host binary both variants). Only the function bodies of work/fast.kolt differ (Reader call + await vs const 35 / return 0); signatures, paths, bridge and host binary identical.
+call_variant invocations=1 bridgeRead=1 result=-987654322 outcomeKind=3 outcomeCode=32031 cancelFlag=1
+nocall_variant invocations=0 bridgeRead=0 result=42
+preserved/call/fast.kolt sha256=40a925bad38644880a4e74613944fce133b6bfce0e7847baab9b48d351b110e4 size=292
+preserved/call/fast.ll sha256=87e1e94b6bef37c392663d9f9b49d06bf6d8b510b11f4ed1ac2447d594c37c00 size=14335
+preserved/call/fast-lowered.ll sha256=c3f68f0fe96c35c813334ca7aa73ee9e2c82c357b661f13776cf30638f1a9313 size=46632
+preserved/call/fast.o sha256=253b86b9358988cbf4f1f150fbe1bd0cdbd42096d426aeaba1ea0b40aae89a82 size=7856
+preserved/call/libgcawait.so sha256=d4606764ce6bf9f07fd6975bbfc414d18d5776365c6cfb8173d844d9be726054 size=32848
+preserved/call/fast-capability.json sha256=f29ef651aa66711f98eac969c795a736316e3742b3b1ba01d928761dbb2d61c4 size=688
+preserved/nocall/fast.kolt sha256=7e726be4f728df094e6ccb3ca80acb71b84e3ca0ec0cc692c947c4883253281a size=161
+preserved/nocall/fast.ll sha256=82b6081df3d3fe5cad4bb7e94fa95585cd29cb1d84fd032c550920b507f76a52 size=913
+preserved/nocall/fast-lowered.ll sha256=0321f8e26ee39a8fbc3287c20a810509fdf27c61e4ac61e5d21aefe0cbdb9f8a size=514
+preserved/nocall/fast.o sha256=27ddea46c569e31755365d1c37c60d88383eb7d1c660418239a5935fa451dec8 size=1048
+preserved/nocall/libgcawait.so sha256=d42dff4ea69c00c3cd8bc41c9214f44542384a071c2e9c873306d8e94964457c size=32080
+preserved/nocall/fast-capability.json sha256=05a8ba557176978c94f5d4681e97805953ee37bfeb803b010c4b7947a5b46f2c size=666

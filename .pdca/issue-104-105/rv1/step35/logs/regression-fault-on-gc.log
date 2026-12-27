@@ -1,0 +1,10 @@
+# run regression-fault-on-gc.log
+recorded_utc_start=2026-12-27T20:29:25Z
+recorded_utc_end=2026-12-27T20:29:25Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step35/gc_predicate35.py', 'fault', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step35/logs/run-gc-seed7.log']
+race predicate mode=fault trace=run-gc-seed7.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=fault trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step35/logs/run-gc-seed7.log reasons=['RESULT mode=gc expected=fault', 'TASK_FAULT_EXTRACT count=0 expected=1', 'TASK_FAULT_EXTRACT does not bind Faulted status to the controlled fixture exception/code', 'result extraction occurred on the fault path (Task.Result must not be accessed)', 'RESULT result=42 expected=-987654321', 'RESULT faultKind/faultCode not 2/31031', 'RESULT faultExtracts/resultExtracts not 1/0', 'RESULT bridgeResult/bridgeFaultCode not 0/1', 'fault trace shows cancel outcome leakage (bridgeCancelCode/cancelExtracts/cancelFlag/outcomeKind)', 'RESULT faultType/faultMessage do not bind the fixture exception', 'HOST_FAULT_GATE_DONE does not prove same-task Faulted after ack', "fault order violated indices=[3427, 3989, 4280, -1, 9449, 9861, 10108, 10355, -1] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'LOOP_DISPATCH_EXECUTED item=1', 'HOST_FAULTING_GATE ', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ', 'CORO_PROBE_AFTER token=', 'TASK_FAULT_EXTRACT ']", 'fault extraction not after CORO_PROBE_AFTER in the resumed segment']
+--- stderr ---
