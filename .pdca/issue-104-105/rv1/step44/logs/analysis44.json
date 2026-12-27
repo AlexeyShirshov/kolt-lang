@@ -1,0 +1,411 @@
+{
+ "allocation": {
+  "alloc_nonzero_rows": 0,
+  "gc_delta_nonzero_rows_by_gen": {
+   "0": 0,
+   "1": 0,
+   "2": 0
+  },
+  "managed_interval_rows": 1098,
+  "note": "current-thread counters only; native allocations are seen by IR/object inspection, not by this counter"
+ },
+ "batches": [
+  0,
+  16,
+  256
+ ],
+ "calibration": {
+  "managed_pair_median_ns": 20.0,
+  "managed_pair_n": 200000,
+  "native_clock_pair_median_ns": 29.0,
+  "native_pair_n": 200000,
+  "stopwatch_frequency": 1000000000
+ },
+ "cells": {
+  "0": {
+   "gc_component_interval_ns": [
+    3.3469075000000004,
+    8.30108125
+   ],
+   "gc_transition_component_diagnostic_ns": 5.644835,
+   "glue_bound_ns_per_call": {
+    "managed_pair_over_iters": 0.0001,
+    "native_pair_over_iters": 0.000145
+   },
+   "headline_interval_ns": [
+    6.250430000000001,
+    10.937685
+   ],
+   "headline_resolved": true,
+   "headline_transition_ns_per_call": 8.181069999999998,
+   "kernel_interval_ns": [
+    -0.4223874999999999,
+    0.29347875000000023
+   ],
+   "kernel_term_ns": -0.004882499999999901,
+   "paths": {
+    "mempty": {
+     "iters_values": [
+      200000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 0.4842662499999999,
+      "max": 3.03999,
+      "min": 1.252415,
+      "n": 122,
+      "p50": 1.53326,
+      "q1": 1.34630125,
+      "q3": 1.8305675
+     }
+    },
+    "nativebatch": {
+     "iters_values": [
+      200000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 0.29342500000000005,
+      "max": 22.32215,
+      "min": 1.49319,
+      "n": 122,
+      "p50": 1.5463675000000001,
+      "q1": 1.502515,
+      "q3": 1.79594
+     }
+    },
+    "nativeempty": {
+     "iters_values": [
+      200000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 0.4224412500000001,
+      "max": 22.55972,
+      "min": 1.49314,
+      "n": 122,
+      "p50": 1.55125,
+      "q1": 1.5024612499999999,
+      "q3": 1.9249025
+     }
+    },
+    "pinvoke": {
+     "iters_values": [
+      200000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 3.4871225,
+      "max": 15.103245,
+      "min": 7.797625,
+      "n": 122,
+      "p50": 9.7094475,
+      "q1": 8.37447625,
+      "q3": 11.86159875
+     }
+    },
+    "pinvsupp": {
+     "iters_values": [
+      200000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 1.46705125,
+      "max": 6.982435,
+      "min": 3.2557,
+      "n": 122,
+      "p50": 4.0646125,
+      "q1": 3.5605175000000004,
+      "q3": 5.02756875
+     }
+    }
+   },
+   "per_run_headline_ns": [
+    7.066925000000001,
+    8.72978
+   ],
+   "pinvoke_boundary_crossings_total": 24400000,
+   "resolvability_limit_ns": 2.3436274999999998,
+   "stub_interval_ns": [
+    1.4364712500000003,
+    4.103655000000001
+   ],
+   "stub_pinning_component_ns": 2.5362349999999996
+  },
+  "16": {
+   "gc_component_interval_ns": [
+    -0.39246999999999943,
+    1.2543650000000035
+   ],
+   "gc_transition_component_diagnostic_ns": 0.22428999999999633,
+   "glue_bound_ns_per_call": {
+    "managed_pair_over_iters": 0.0004,
+    "native_pair_over_iters": 0.00058
+   },
+   "headline_interval_ns": [
+    0.06723999999999819,
+    1.8242900000000013
+   ],
+   "headline_resolved": true,
+   "headline_transition_ns_per_call": 0.7330499999999986,
+   "kernel_interval_ns": [
+    18.63712,
+    19.193080000000002
+   ],
+   "kernel_term_ns": 18.875629999999997,
+   "paths": {
+    "mempty": {
+     "iters_values": [
+      50000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 0.05029000000000017,
+      "max": 2.4203,
+      "min": 1.25316,
+      "n": 122,
+      "p50": 1.27766,
+      "q1": 1.27674,
+      "q3": 1.3270300000000002
+     }
+    },
+    "nativebatch": {
+     "iters_values": [
+      50000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 0.5087700000000019,
+      "max": 54.976,
+      "min": 19.9094,
+      "n": 122,
+      "p50": 20.38845,
+      "q1": 20.18723,
+      "q3": 20.696
+     }
+    },
+    "nativeempty": {
+     "iters_values": [
+      50000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 0.04718999999999984,
+      "max": 2.378,
+      "min": 1.49324,
+      "n": 122,
+      "p50": 1.51282,
+      "q1": 1.50292,
+      "q3": 1.5501099999999999
+     }
+    },
+    "pinvoke": {
+     "iters_values": [
+      50000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 1.1508000000000003,
+      "max": 29.27174,
+      "min": 19.99528,
+      "n": 122,
+      "p50": 20.886339999999997,
+      "q1": 20.58735,
+      "q3": 21.73815
+     }
+    },
+    "pinvsupp": {
+     "iters_values": [
+      50000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 0.49603500000000267,
+      "max": 23.54088,
+      "min": 20.0481,
+      "n": 122,
+      "p50": 20.66205,
+      "q1": 20.483784999999997,
+      "q3": 20.97982
+     }
+    }
+   },
+   "per_run_headline_ns": [
+    1.1349800000000023,
+    0.33130000000000237
+   ],
+   "pinvoke_boundary_crossings_total": 6100000,
+   "resolvability_limit_ns": 0.8785250000000016,
+   "stub_interval_ns": [
+    -0.03632500000000505,
+    1.0659600000000005
+   ],
+   "stub_pinning_component_ns": 0.5087600000000023
+  },
+  "256": {
+   "gc_component_interval_ns": [
+    -9.596468750000042,
+    5.461031249999962
+   ],
+   "gc_transition_component_diagnostic_ns": -1.9041874999999777,
+   "glue_bound_ns_per_call": {
+    "managed_pair_over_iters": 0.0025,
+    "native_pair_over_iters": 0.003625
+   },
+   "headline_interval_ns": [
+    -6.525937499999998,
+    9.093624999999918
+   ],
+   "headline_resolved": false,
+   "headline_transition_ns_per_call": 1.6636875000000373,
+   "kernel_interval_ns": [
+    320.81912500000004,
+    328.52124999999995
+   ],
+   "kernel_term_ns": 323.15925,
+   "paths": {
+    "mempty": {
+     "iters_values": [
+      8000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 0.024749999999999828,
+      "max": 2.20275,
+      "min": 1.24975,
+      "n": 122,
+      "p50": 1.268625,
+      "q1": 1.259875,
+      "q3": 1.284625
+     }
+    },
+    "nativebatch": {
+     "iters_values": [
+      8000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 7.665499999999952,
+      "max": 393.537,
+      "min": 319.411,
+      "n": 122,
+      "p50": 324.6635,
+      "q1": 322.35275,
+      "q3": 330.01824999999997
+     }
+    },
+    "nativeempty": {
+     "iters_values": [
+      8000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 0.03662499999999991,
+      "max": 2.74725,
+      "min": 1.493375,
+      "n": 122,
+      "p50": 1.50425,
+      "q1": 1.497,
+      "q3": 1.533625
+     }
+    },
+    "pinvoke": {
+     "iters_values": [
+      8000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 7.892687500000022,
+      "max": 389.784375,
+      "min": 319.956875,
+      "n": 122,
+      "p50": 326.0915625,
+      "q1": 323.27993749999996,
+      "q3": 331.172625
+     }
+    },
+    "pinvsupp": {
+     "iters_values": [
+      8000
+     ],
+     "rows": 122,
+     "stats": {
+      "iqr": 7.164812499999982,
+      "max": 409.020625,
+      "min": 320.86025,
+      "n": 122,
+      "p50": 327.99575,
+      "q1": 325.71159375,
+      "q3": 332.87640625
+     }
+    }
+   },
+   "per_run_headline_ns": [
+    5.185125000000085,
+    0.9066250000000196
+   ],
+   "pinvoke_boundary_crossings_total": 976000,
+   "resolvability_limit_ns": 7.809781249999958,
+   "stub_interval_ns": [
+    -4.094281249999938,
+    10.797406249999938
+   ],
+   "stub_pinning_component_ns": 3.567875000000015
+  }
+ },
+ "checkpoint_mismatches": {
+  "pinv_vs_nativebatch_run0": 0,
+  "pinv_vs_nativebatch_run1": 0,
+  "pinv_vs_supp": 0
+ },
+ "control_verify": {
+  "nativebatch": {
+   "a0": 3543515429,
+   "alast": 3920390585,
+   "amid": 3291641864,
+   "fnv": 534348486588360227,
+   "x": 4177429935
+  },
+  "nativeempty_x": 305419896
+ },
+ "empty_x_nonseed_rows": 0,
+ "host_verify": {
+  "managedempty_x": 305419896,
+  "pinvoke": {
+   "a0": 3543515429,
+   "alast": 3920390585,
+   "amid": 3291641864,
+   "fnv": 534348486588360227,
+   "x": 4177429935
+  },
+  "pinvokeys": {
+   "a0": 3543515429,
+   "alast": 3920390585,
+   "amid": 3291641864,
+   "fnv": 534348486588360227,
+   "x": 4177429935
+  }
+ },
+ "iters_per_rep": {
+  "0": 200000,
+  "16": 50000,
+  "256": 8000
+ },
+ "problems": [],
+ "python_model": {
+  "a0": 3543515429,
+  "alast": 3920390585,
+  "amid": 3291641864,
+  "fnv": 534348486588360227,
+  "x": 4177429935
+ },
+ "reps_per_run": 61,
+ "runs_managed": [
+  "host-timing-1.log",
+  "host-timing-2.log"
+ ],
+ "runs_native": [
+  "control-timing-1.log",
+  "control-timing-2.log"
+ ]
+}

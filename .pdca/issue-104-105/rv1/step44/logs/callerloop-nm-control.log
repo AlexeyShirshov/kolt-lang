@@ -1,0 +1,54 @@
+argv=['nm', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step44/build/control']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-27T23:50:21Z
+env_overrides={}
+---
+0000000000003d98 d _DYNAMIC
+0000000000003f88 d _GLOBAL_OFFSET_TABLE_
+0000000000002000 R _IO_stdin_used
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+00000000000022e4 r __FRAME_END__
+000000000000217c r __GNU_EH_FRAME_HDR
+0000000000004010 D __TMC_END__
+000000000000037c r __abi_tag
+0000000000004010 B __bss_start
+                 w __cxa_finalize@GLIBC_2.2.5
+0000000000004000 D __data_start
+0000000000001710 t __do_global_dtors_aux
+0000000000003d90 d __do_global_dtors_aux_fini_array_entry
+0000000000004008 D __dso_handle
+0000000000003d88 d __frame_dummy_init_array_entry
+                 w __gmon_start__
+                 U __libc_start_main@GLIBC_2.34
+                 U __printf_chk@GLIBC_2.3.4
+                 U __stack_chk_fail@GLIBC_2.4
+0000000000004010 D _edata
+0000000000010060 B _end
+0000000000001798 T _fini
+0000000000001000 T _init
+0000000000001670 T _start
+0000000000001760 T batch
+0000000000002150 r batches.0
+0000000000002150 r batches.4
+0000000000004060 b buf.1
+000000000000c060 b bufB.6
+0000000000008060 b bufE.5
+                 U clock_gettime@GLIBC_2.17
+0000000000004048 b completed.0
+0000000000004000 W data_start
+00000000000016a0 t deregister_tm_clones
+0000000000001790 T empty_batch
+                 U fflush@GLIBC_2.2.5
+0000000000001750 t frame_dummy
+                 U fwrite@GLIBC_2.2.5
+0000000000002160 r iters.2
+00000000000010b0 T main
+                 U puts@GLIBC_2.2.5
+00000000000016d0 t register_tm_clones
+0000000000004040 B stderr@GLIBC_2.2.5
+0000000000004020 B stdout@GLIBC_2.2.5
+                 U strcmp@GLIBC_2.2.5
+0000000000002170 r warm.3
+---
+exit=0 utc_end=2026-12-27T23:50:21Z

@@ -1,0 +1,10 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step44/build/host-out/host.dll', 'verify']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-27T23:43:48Z
+env_overrides={'DOTNET_TieredCompilation': '0', 'LD_LIBRARY_PATH': '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step44/build'}
+---
+verify-pinvoke,x=4177429935,a0=3543515429,amid=3291641864,alast=3920390585,fnv=534348486588360227
+verify-pinvokeys,x=4177429935,a0=3543515429,amid=3291641864,alast=3920390585,fnv=534348486588360227
+verify-managedempty,x=305419896
+---
+exit=0 utc_end=2026-12-27T23:43:48Z

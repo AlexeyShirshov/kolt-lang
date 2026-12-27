@@ -1,0 +1,31 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step44/build/inspector-out/inspector.dll', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step44/build/host-out/host.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-27T23:44:48Z
+---
+assembly=host.dll
+typerefs-containing-Suppress:
+  System.Runtime.InteropServices.SuppressGCTransitionAttribute
+suppress-typeref-count=1
+type=Program method=NativeBatch rva=0 attrs=[] implattrs=0x2091 pinvokeImplBit2000=True
+type=Program method=NativeBatchSuppress rva=0 attrs=[System.Runtime.InteropServices.SuppressGCTransitionAttribute] implattrs=0x2091 pinvokeImplBit2000=True
+type=Program method=ManagedEmpty rva=8272 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Fill rva=8276 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Fnv rva=8324 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Calibration rva=8384 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Main rva=8576 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+reflection-type=Program
+refl method=NativeBatch attrs=0x2091 pinvokeImplBit2000=True implflags=0x80 customattrs=[System.Runtime.InteropServices.DllImportAttribute,System.Runtime.InteropServices.PreserveSigAttribute]
+refl method=NativeBatchSuppress attrs=0x2091 pinvokeImplBit2000=True implflags=0x80 customattrs=[System.Runtime.InteropServices.DllImportAttribute,System.Runtime.InteropServices.PreserveSigAttribute,System.Runtime.InteropServices.SuppressGCTransitionAttribute]
+refl method=ManagedEmpty attrs=0x91 pinvokeImplBit2000=False implflags=0x8 customattrs=[]
+refl method=Fill attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=Fnv attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=Calibration attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=Main attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=GetType attrs=0x86 pinvokeImplBit2000=False implflags=0x0 customattrs=[System.Runtime.CompilerServices.NullableContextAttribute,System.Runtime.CompilerServices.IntrinsicAttribute]
+refl method=MemberwiseClone attrs=0x85 pinvokeImplBit2000=False implflags=0x0 customattrs=[System.Runtime.CompilerServices.NullableContextAttribute,System.Runtime.CompilerServices.IntrinsicAttribute]
+refl method=Finalize attrs=0x1C4 pinvokeImplBit2000=False implflags=0x0 customattrs=[System.Runtime.Versioning.NonVersionableAttribute]
+refl method=ToString attrs=0x1C6 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=Equals attrs=0x1C6 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=GetHashCode attrs=0x1C6 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+---
+exit=0 utc_end=2026-12-27T23:44:48Z

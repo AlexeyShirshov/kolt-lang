@@ -1,0 +1,15 @@
+utc=2026-12-27T23:41:12Z
+argv_cp=cp -v /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+src=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+dst=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+cp_exit=0
+cp_stdout='/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md' -> '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'
+cmp_exit=0
+sha_src=d0a79c604048eaf90b7ca502313ccc121d9b56b0ac7fe2abeac51d69bc35619e
+sha_dst=d0a79c604048eaf90b7ca502313ccc121d9b56b0ac7fe2abeac51d69bc35619e
+sha_src_pre_copy=d0a79c604048eaf90b7ca502313ccc121d9b56b0ac7fe2abeac51d69bc35619e
+size_src=2086812
+size_dst=2086812
+head=2977177ad358008b5e2314969513d8b53ce834cb
+branch=experiment/104-105-native-async
+status_unchanged_after_copy=true
