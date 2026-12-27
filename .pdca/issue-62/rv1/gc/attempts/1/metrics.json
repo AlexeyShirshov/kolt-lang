@@ -1,0 +1,2656 @@
+[
+  {
+    "run": "r1-0-control-managed",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232003734013773,
+    "last_ns": 232003756157786,
+    "event_offset_ns": [
+      232003596172745,
+      232003596175099
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      85,
+      97,
+      64361
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 0,
+    "mode": "control"
+  },
+  {
+    "run": "r1-0-control-native",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232004421504079,
+    "last_ns": 232004440440721,
+    "event_offset_ns": [
+      232004303523565,
+      232004303525535
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      75,
+      75,
+      70633
+    ],
+    "reentry_ns_p50_p99_max": [
+      32,
+      43,
+      40012
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 0,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": -10
+  },
+  {
+    "run": "r1-0-forced-managed",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 9,
+    "first_ns": 232005025422813,
+    "last_ns": 232005054018538,
+    "event_offset_ns": [
+      232004919809522,
+      232004919811320
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 8,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      64,
+      107,
+      2830918
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 0,
+    "mode": "forced"
+  },
+  {
+    "run": "r1-0-forced-native",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 11,
+    "first_ns": 232005658452159,
+    "last_ns": 232005693883190,
+    "event_offset_ns": [
+      232005544882240,
+      232005544884221
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 10,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      75,
+      97,
+      3678637
+    ],
+    "reentry_ns_p50_p99_max": [
+      42,
+      54,
+      3678605
+    ],
+    "reentry_straddles_suspend": 10,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": [
+      835912,
+      3678605,
+      3678605
+    ],
+    "rep": 1,
+    "n": 0,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": 11
+  },
+  {
+    "run": "r1-256-control-managed",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232006379340485,
+    "last_ns": 232006471992364,
+    "event_offset_ns": [
+      232006249269094,
+      232006249270903
+    ],
+    "native_offset_ns": [
+      -32,
+      21
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      577,
+      801,
+      146201
+    ],
+    "iterations_per_s": 414454627.5202902,
+    "batch_ns_p50_p99_max": [
+      545,
+      674,
+      146169
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 256,
+    "mode": "control"
+  },
+  {
+    "run": "r1-256-control-native",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232007134241211,
+    "last_ns": 232007248778378,
+    "event_offset_ns": [
+      232007004392231,
+      232007004394393
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      716,
+      1047,
+      59211
+    ],
+    "iterations_per_s": 335262352.001425,
+    "batch_ns_p50_p99_max": [
+      673,
+      855,
+      59297
+    ],
+    "reentry_ns_p50_p99_max": [
+      43,
+      54,
+      37095
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 256,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": 128
+  },
+  {
+    "run": "r1-256-forced-managed",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 61,
+    "first_ns": 232007957812835,
+    "last_ns": 232008149574934,
+    "event_offset_ns": [
+      232007814181566,
+      232007814183835
+    ],
+    "native_offset_ns": [
+      -42,
+      32
+    ],
+    "confirmed_windows": 59,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      759,
+      1742,
+      4652042
+    ],
+    "iterations_per_s": 200248120.9803612,
+    "batch_ns_p50_p99_max": [
+      716,
+      1005,
+      4650963
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 256,
+    "mode": "forced"
+  },
+  {
+    "run": "r1-256-forced-native",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 48,
+    "first_ns": 232008809179908,
+    "last_ns": 232008958876421,
+    "event_offset_ns": [
+      232008691432823,
+      232008691434804
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 47,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      620,
+      1047,
+      3816103
+    ],
+    "iterations_per_s": 256519001.2141432,
+    "batch_ns_p50_p99_max": [
+      587,
+      854,
+      3814394
+    ],
+    "reentry_ns_p50_p99_max": [
+      42,
+      54,
+      3813859
+    ],
+    "reentry_straddles_suspend": 46,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": [
+      845535,
+      3813859,
+      3813859
+    ],
+    "rep": 1,
+    "n": 256,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": -129
+  },
+  {
+    "run": "r1-4096-control-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 0,
+    "first_ns": 232009624913127,
+    "last_ns": 232009917897634,
+    "event_offset_ns": [
+      232009479929224,
+      232009479931472
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      534,
+      673,
+      87354
+    ],
+    "iterations_per_s": 458105206.2251196,
+    "batch_ns_p50_p99_max": [
+      8687,
+      17459,
+      115285
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 4096,
+    "mode": "control"
+  },
+  {
+    "run": "r1-4096-control-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 0,
+    "first_ns": 232010661367379,
+    "last_ns": 232010949373235,
+    "event_offset_ns": [
+      232010530089898,
+      232010530091889
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      523,
+      673,
+      216699
+    ],
+    "iterations_per_s": 466024301.9503048,
+    "batch_ns_p50_p99_max": [
+      8388,
+      16294,
+      224509
+    ],
+    "reentry_ns_p50_p99_max": [
+      32,
+      97,
+      34371
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 4096,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": -299
+  },
+  {
+    "run": "r1-4096-forced-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 134,
+    "first_ns": 232011598595893,
+    "last_ns": 232012004742047,
+    "event_offset_ns": [
+      232011482961854,
+      232011482964176
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 133,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      512,
+      759,
+      3982949
+    ],
+    "iterations_per_s": 330466573.86296463,
+    "batch_ns_p50_p99_max": [
+      8195,
+      27448,
+      3991293
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 4096,
+    "mode": "forced"
+  },
+  {
+    "run": "r1-4096-forced-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 132,
+    "first_ns": 232012698962853,
+    "last_ns": 232013094887644,
+    "event_offset_ns": [
+      232012581834613,
+      232012581836712
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 131,
+    "windows_with_progress": 36,
+    "progress_points_in_windows": 148,
+    "probe_gaps_ns_p50_p99_max": [
+      513,
+      748,
+      3738672
+    ],
+    "iterations_per_s": 338998039.6554658,
+    "batch_ns_p50_p99_max": [
+      8206,
+      24809,
+      3743896
+    ],
+    "reentry_ns_p50_p99_max": [
+      32,
+      128,
+      3735274
+    ],
+    "reentry_straddles_suspend": 89,
+    "completes_inside_resumes_after": 38,
+    "inside_reentry_ns_p50_p99_max": [
+      757185,
+      938980,
+      938980
+    ],
+    "straddling_reentry_ns_p50_p99_max": [
+      762784,
+      3735274,
+      3735274
+    ],
+    "rep": 1,
+    "n": 4096,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": 11
+  },
+  {
+    "run": "r1-65536-control-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 0,
+    "first_ns": 232013895395956,
+    "last_ns": 232014260685720,
+    "event_offset_ns": [
+      232013744773872,
+      232013744776300
+    ],
+    "native_offset_ns": [
+      -42,
+      42
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      631,
+      877,
+      746911
+    ],
+    "iterations_per_s": 367428111.1255009,
+    "batch_ns_p50_p99_max": [
+      171985,
+      267898,
+      979647
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 65536,
+    "mode": "control"
+  },
+  {
+    "run": "r1-65536-control-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 0,
+    "first_ns": 232015047036081,
+    "last_ns": 232015372413301,
+    "event_offset_ns": [
+      232014913122464,
+      232014913124388
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      588,
+      748,
+      162059
+    ],
+    "iterations_per_s": 412498846.7231971,
+    "batch_ns_p50_p99_max": [
+      156013,
+      228270,
+      400320
+    ],
+    "reentry_ns_p50_p99_max": [
+      53,
+      673,
+      8547
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 65536,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": -15972
+  },
+  {
+    "run": "r1-65536-forced-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 137,
+    "first_ns": 232015986436769,
+    "last_ns": 232016408012427,
+    "event_offset_ns": [
+      232015877550555,
+      232015877552393
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 136,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      523,
+      747,
+      4054876
+    ],
+    "iterations_per_s": 318371626.6654086,
+    "batch_ns_p50_p99_max": [
+      140498,
+      1185453,
+      4219425
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 65536,
+    "mode": "forced"
+  },
+  {
+    "run": "r1-65536-forced-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 131,
+    "first_ns": 232017090531210,
+    "last_ns": 232017481756759,
+    "event_offset_ns": [
+      232016968450754,
+      232016968452753
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 129,
+    "windows_with_progress": 123,
+    "progress_points_in_windows": 15718,
+    "probe_gaps_ns_p50_p99_max": [
+      523,
+      694,
+      3181821
+    ],
+    "iterations_per_s": 343069946.07859826,
+    "batch_ns_p50_p99_max": [
+      138599,
+      980979,
+      3314691
+    ],
+    "reentry_ns_p50_p99_max": [
+      43,
+      822952,
+      3180317
+    ],
+    "reentry_straddles_suspend": 6,
+    "completes_inside_resumes_after": 123,
+    "inside_reentry_ns_p50_p99_max": [
+      708113,
+      1096052,
+      3180317
+    ],
+    "straddling_reentry_ns_p50_p99_max": [
+      772121,
+      1054184,
+      1054184
+    ],
+    "rep": 1,
+    "n": 65536,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": -1899
+  },
+  {
+    "run": "r1-1048576-control-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 0,
+    "first_ns": 232018130535221,
+    "last_ns": 232018405727689,
+    "event_offset_ns": [
+      232018019083520,
+      232018019085423
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      512,
+      630,
+      108521
+    ],
+    "iterations_per_s": 487723116.02656215,
+    "batch_ns_p50_p99_max": [
+      2147408,
+      2450066,
+      2478157
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 1048576,
+    "mode": "control"
+  },
+  {
+    "run": "r1-1048576-control-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 0,
+    "first_ns": 232019022758292,
+    "last_ns": 232019288663151,
+    "event_offset_ns": [
+      232018910162301,
+      232018910164183
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      491,
+      544,
+      87587
+    ],
+    "iterations_per_s": 504758463.2517001,
+    "batch_ns_p50_p99_max": [
+      2063438,
+      2281976,
+      2309096
+    ],
+    "reentry_ns_p50_p99_max": [
+      139,
+      1718,
+      1900
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 1048576,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": -83970
+  },
+  {
+    "run": "r1-1048576-forced-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 135,
+    "first_ns": 232019921492120,
+    "last_ns": 232020326717653,
+    "event_offset_ns": [
+      232019811753113,
+      232019811755081
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 134,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      512,
+      736,
+      3653378
+    ],
+    "iterations_per_s": 331217351.9924767,
+    "batch_ns_p50_p99_max": [
+      3071421,
+      4278854,
+      9314402
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 1,
+    "n": 1048576,
+    "mode": "forced"
+  },
+  {
+    "run": "r1-1048576-forced-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 118,
+    "first_ns": 232020974512585,
+    "last_ns": 232021356551086,
+    "event_offset_ns": [
+      232020860980014,
+      232020860981906
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 117,
+    "windows_with_progress": 114,
+    "progress_points_in_windows": 103478,
+    "probe_gaps_ns_p50_p99_max": [
+      598,
+      843,
+      3198818
+    ],
+    "iterations_per_s": 351319900.08514875,
+    "batch_ns_p50_p99_max": [
+      3055823,
+      4555423,
+      5349426
+    ],
+    "reentry_ns_p50_p99_max": [
+      366237,
+      1929993,
+      3196802
+    ],
+    "reentry_straddles_suspend": 2,
+    "completes_inside_resumes_after": 87,
+    "inside_reentry_ns_p50_p99_max": [
+      506288,
+      3196802,
+      3196802
+    ],
+    "straddling_reentry_ns_p50_p99_max": [
+      884750,
+      1087516,
+      1087516
+    ],
+    "rep": 1,
+    "n": 1048576,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": -15598
+  },
+  {
+    "run": "r2-0-control-managed",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232022081251462,
+    "last_ns": 232022103260393,
+    "event_offset_ns": [
+      232021943507453,
+      232021943509760
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      85,
+      96,
+      80716
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 0,
+    "mode": "control"
+  },
+  {
+    "run": "r2-0-control-native",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232022852901478,
+    "last_ns": 232022873194909,
+    "event_offset_ns": [
+      232022725079360,
+      232022725081508
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      75,
+      86,
+      116651
+    ],
+    "reentry_ns_p50_p99_max": [
+      42,
+      43,
+      22044
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 0,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": -10
+  },
+  {
+    "run": "r2-0-forced-managed",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 11,
+    "first_ns": 232023486241162,
+    "last_ns": 232023520643766,
+    "event_offset_ns": [
+      232023358729283,
+      232023358731346
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 10,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      75,
+      107,
+      1109986
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 0,
+    "mode": "forced"
+  },
+  {
+    "run": "r2-0-forced-native",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 11,
+    "first_ns": 232024124100580,
+    "last_ns": 232024161672997,
+    "event_offset_ns": [
+      232024004170301,
+      232024004172449
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 10,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      85,
+      107,
+      4040690
+    ],
+    "reentry_ns_p50_p99_max": [
+      43,
+      54,
+      3945026
+    ],
+    "reentry_straddles_suspend": 10,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": [
+      1064786,
+      3945026,
+      3945026
+    ],
+    "rep": 2,
+    "n": 0,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": 10
+  },
+  {
+    "run": "r2-256-control-managed",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232024794337787,
+    "last_ns": 232024894262302,
+    "event_offset_ns": [
+      232024657729511,
+      232024657731819
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      619,
+      800,
+      61824
+    ],
+    "iterations_per_s": 384290081.3679206,
+    "batch_ns_p50_p99_max": [
+      587,
+      725,
+      61824
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 256,
+    "mode": "control"
+  },
+  {
+    "run": "r2-256-control-native",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232025536690783,
+    "last_ns": 232025631982246,
+    "event_offset_ns": [
+      232025413525238,
+      232025413527247
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      608,
+      758,
+      90074
+    ],
+    "iterations_per_s": 402974188.7791144,
+    "batch_ns_p50_p99_max": [
+      566,
+      715,
+      90490
+    ],
+    "reentry_ns_p50_p99_max": [
+      32,
+      43,
+      14103
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 256,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": -21
+  },
+  {
+    "run": "r2-256-forced-managed",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 54,
+    "first_ns": 232026377430451,
+    "last_ns": 232026550843496,
+    "event_offset_ns": [
+      232026219800702,
+      232026219802967
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 53,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      714,
+      2934,
+      3909744
+    ],
+    "iterations_per_s": 221436628.36899036,
+    "batch_ns_p50_p99_max": [
+      672,
+      1078,
+      3908933
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 256,
+    "mode": "forced"
+  },
+  {
+    "run": "r2-256-forced-native",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 50,
+    "first_ns": 232027250134144,
+    "last_ns": 232027399198051,
+    "event_offset_ns": [
+      232027120238017,
+      232027120240037
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 48,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      650,
+      993,
+      3190704
+    ],
+    "iterations_per_s": 257607631.33626977,
+    "batch_ns_p50_p99_max": [
+      608,
+      789,
+      3189808
+    ],
+    "reentry_ns_p50_p99_max": [
+      42,
+      54,
+      3189232
+    ],
+    "reentry_straddles_suspend": 48,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": [
+      800730,
+      3189232,
+      3189232
+    ],
+    "rep": 2,
+    "n": 256,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": -64
+  },
+  {
+    "run": "r2-4096-control-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 0,
+    "first_ns": 232028139341477,
+    "last_ns": 232028417682976,
+    "event_offset_ns": [
+      232028015923080,
+      232028015925622
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      512,
+      651,
+      92559
+    ],
+    "iterations_per_s": 482205235.23155993,
+    "batch_ns_p50_p99_max": [
+      8193,
+      15075,
+      100475
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 4096,
+    "mode": "control"
+  },
+  {
+    "run": "r2-4096-control-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 0,
+    "first_ns": 232029109169544,
+    "last_ns": 232029413585116,
+    "event_offset_ns": [
+      232028981291541,
+      232028981293561
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      523,
+      768,
+      163569
+    ],
+    "iterations_per_s": 440902964.05730516,
+    "batch_ns_p50_p99_max": [
+      8502,
+      18968,
+      190154
+    ],
+    "reentry_ns_p50_p99_max": [
+      42,
+      107,
+      49085
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 4096,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": 309
+  },
+  {
+    "run": "r2-4096-forced-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 139,
+    "first_ns": 232030169699271,
+    "last_ns": 232030586157996,
+    "event_offset_ns": [
+      232030020655954,
+      232030020658240
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 137,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      533,
+      789,
+      3577070
+    ],
+    "iterations_per_s": 322283385.94659054,
+    "batch_ns_p50_p99_max": [
+      8642,
+      29733,
+      3587184
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 4096,
+    "mode": "forced"
+  },
+  {
+    "run": "r2-4096-forced-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 164,
+    "first_ns": 232031202608848,
+    "last_ns": 232031731466709,
+    "event_offset_ns": [
+      232031079901001,
+      232031079903245
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 163,
+    "windows_with_progress": 52,
+    "progress_points_in_windows": 223,
+    "probe_gaps_ns_p50_p99_max": [
+      629,
+      938,
+      3715983
+    ],
+    "iterations_per_s": 253787903.89200625,
+    "batch_ns_p50_p99_max": [
+      10167,
+      41001,
+      3723184
+    ],
+    "reentry_ns_p50_p99_max": [
+      43,
+      320,
+      3714180
+    ],
+    "reentry_straddles_suspend": 109,
+    "completes_inside_resumes_after": 53,
+    "inside_reentry_ns_p50_p99_max": [
+      950715,
+      3539732,
+      3539732
+    ],
+    "straddling_reentry_ns_p50_p99_max": [
+      989879,
+      1670061,
+      3714180
+    ],
+    "rep": 2,
+    "n": 4096,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": 1525
+  },
+  {
+    "run": "r2-65536-control-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 0,
+    "first_ns": 232032532171810,
+    "last_ns": 232032786397654,
+    "event_offset_ns": [
+      232032392055744,
+      232032392057742
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      469,
+      523,
+      67742
+    ],
+    "iterations_per_s": 527946828.254015,
+    "batch_ns_p50_p99_max": [
+      122322,
+      161989,
+      184677
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 65536,
+    "mode": "control"
+  },
+  {
+    "run": "r2-65536-control-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 0,
+    "first_ns": 232033408999469,
+    "last_ns": 232033655265609,
+    "event_offset_ns": [
+      232033304508736,
+      232033304510585
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      448,
+      544,
+      65502
+    ],
+    "iterations_per_s": 545010889.4385562,
+    "batch_ns_p50_p99_max": [
+      118205,
+      154683,
+      191983
+    ],
+    "reentry_ns_p50_p99_max": [
+      32,
+      267,
+      7520
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 65536,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": -4117
+  },
+  {
+    "run": "r2-65536-forced-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 131,
+    "first_ns": 232034250775217,
+    "last_ns": 232034636261333,
+    "event_offset_ns": [
+      232034134627836,
+      232034134629813
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 130,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      491,
+      683,
+      3789891
+    ],
+    "iterations_per_s": 348177852.4028606,
+    "batch_ns_p50_p99_max": [
+      133660,
+      985079,
+      3926176
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 65536,
+    "mode": "forced"
+  },
+  {
+    "run": "r2-65536-forced-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 117,
+    "first_ns": 232035294140376,
+    "last_ns": 232035632070398,
+    "event_offset_ns": [
+      232035186655750,
+      232035186657396
+    ],
+    "native_offset_ns": [
+      -21,
+      21
+    ],
+    "confirmed_windows": 116,
+    "windows_with_progress": 108,
+    "progress_points_in_windows": 13143,
+    "probe_gaps_ns_p50_p99_max": [
+      480,
+      725,
+      3637639
+    ],
+    "iterations_per_s": 397176099.37598264,
+    "batch_ns_p50_p99_max": [
+      125500,
+      819132,
+      3768248
+    ],
+    "reentry_ns_p50_p99_max": [
+      42,
+      686645,
+      3636284
+    ],
+    "reentry_straddles_suspend": 7,
+    "completes_inside_resumes_after": 108,
+    "inside_reentry_ns_p50_p99_max": [
+      604378,
+      2880488,
+      3636284
+    ],
+    "straddling_reentry_ns_p50_p99_max": [
+      665313,
+      729162,
+      729162
+    ],
+    "rep": 2,
+    "n": 65536,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": -8160
+  },
+  {
+    "run": "r2-1048576-control-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 0,
+    "first_ns": 232036224468848,
+    "last_ns": 232036535410228,
+    "event_offset_ns": [
+      232036103183488,
+      232036103185657
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      586,
+      704,
+      666369
+    ],
+    "iterations_per_s": 431649618.3299888,
+    "batch_ns_p50_p99_max": [
+      2469322,
+      3364633,
+      3371972
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 1048576,
+    "mode": "control"
+  },
+  {
+    "run": "r2-1048576-control-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 0,
+    "first_ns": 232037248065424,
+    "last_ns": 232037557471589,
+    "event_offset_ns": [
+      232037108600568,
+      232037108602855
+    ],
+    "native_offset_ns": [
+      -32,
+      31
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      576,
+      640,
+      74483
+    ],
+    "iterations_per_s": 433791382.2757862,
+    "batch_ns_p50_p99_max": [
+      2412086,
+      2736652,
+      2740825
+    ],
+    "reentry_ns_p50_p99_max": [
+      171,
+      2155,
+      2817
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 1048576,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": -57236
+  },
+  {
+    "run": "r2-1048576-forced-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 130,
+    "first_ns": 232038162118561,
+    "last_ns": 232038547498248,
+    "event_offset_ns": [
+      232038052511419,
+      232038052513353
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 129,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      491,
+      746,
+      3629672
+    ],
+    "iterations_per_s": 348274007.4984803,
+    "batch_ns_p50_p99_max": [
+      2954319,
+      5397244,
+      5758450
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 1048576,
+    "mode": "forced"
+  },
+  {
+    "run": "r2-1048576-forced-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 120,
+    "first_ns": 232039327426786,
+    "last_ns": 232039720146014,
+    "event_offset_ns": [
+      232039157882418,
+      232039157884470
+    ],
+    "native_offset_ns": [
+      -31,
+      31
+    ],
+    "confirmed_windows": 120,
+    "windows_with_progress": 120,
+    "progress_points_in_windows": 100879,
+    "probe_gaps_ns_p50_p99_max": [
+      587,
+      864,
+      5141560
+    ],
+    "iterations_per_s": 341765104.50871027,
+    "batch_ns_p50_p99_max": [
+      3060515,
+      5911218,
+      7892038
+    ],
+    "reentry_ns_p50_p99_max": [
+      381578,
+      3072599,
+      5138531
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 92,
+    "inside_reentry_ns_p50_p99_max": [
+      491464,
+      5138531,
+      5138531
+    ],
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 2,
+    "n": 1048576,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": 106196
+  },
+  {
+    "run": "r3-0-control-managed",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232040344981863,
+    "last_ns": 232040362800904,
+    "event_offset_ns": [
+      232040231848147,
+      232040231850050
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      64,
+      75,
+      59465
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 0,
+    "mode": "control"
+  },
+  {
+    "run": "r3-0-control-native",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232040949433009,
+    "last_ns": 232040966534002,
+    "event_offset_ns": [
+      232040842567883,
+      232040842569647
+    ],
+    "native_offset_ns": [
+      -21,
+      22
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      64,
+      75,
+      29258
+    ],
+    "reentry_ns_p50_p99_max": [
+      32,
+      43,
+      7562
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 0,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": 0
+  },
+  {
+    "run": "r3-0-forced-managed",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 9,
+    "first_ns": 232041530000068,
+    "last_ns": 232041558096318,
+    "event_offset_ns": [
+      232041427510569,
+      232041427512314
+    ],
+    "native_offset_ns": [
+      -22,
+      21
+    ],
+    "confirmed_windows": 8,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      64,
+      96,
+      3230629
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 0,
+    "mode": "forced"
+  },
+  {
+    "run": "r3-0-forced-native",
+    "checksum": [
+      "1",
+      "3397208491572660224"
+    ],
+    "batches": 150000,
+    "gen2": 13,
+    "first_ns": 232042222648984,
+    "last_ns": 232042259786799,
+    "event_offset_ns": [
+      232042090452934,
+      232042090455162
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 11,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": null,
+    "iterations_per_s": 0.0,
+    "batch_ns_p50_p99_max": [
+      86,
+      118,
+      3444454
+    ],
+    "reentry_ns_p50_p99_max": [
+      43,
+      54,
+      3444401
+    ],
+    "reentry_straddles_suspend": 11,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": [
+      832928,
+      3444401,
+      3444401
+    ],
+    "rep": 3,
+    "n": 0,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": 22
+  },
+  {
+    "run": "r3-256-control-managed",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232042835707234,
+    "last_ns": 232042924757897,
+    "event_offset_ns": [
+      232042734454506,
+      232042734456391
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      566,
+      652,
+      68614
+    ],
+    "iterations_per_s": 431215206.1125025,
+    "batch_ns_p50_p99_max": [
+      524,
+      588,
+      68582
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 256,
+    "mode": "control"
+  },
+  {
+    "run": "r3-256-control-native",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 0,
+    "first_ns": 232043555908452,
+    "last_ns": 232043644487246,
+    "event_offset_ns": [
+      232043451124431,
+      232043451126240
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      556,
+      631,
+      71350
+    ],
+    "iterations_per_s": 433512337.0498813,
+    "batch_ns_p50_p99_max": [
+      524,
+      567,
+      71372
+    ],
+    "reentry_ns_p50_p99_max": [
+      32,
+      43,
+      38059
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 256,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": 0
+  },
+  {
+    "run": "r3-256-forced-managed",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 58,
+    "first_ns": 232044471838284,
+    "last_ns": 232044656913350,
+    "event_offset_ns": [
+      232044310606491,
+      232044310608974
+    ],
+    "native_offset_ns": [
+      -42,
+      42
+    ],
+    "confirmed_windows": 56,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      769,
+      1314,
+      4210446
+    ],
+    "iterations_per_s": 207483378.66322845,
+    "batch_ns_p50_p99_max": [
+      726,
+      994,
+      4209259
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 256,
+    "mode": "forced"
+  },
+  {
+    "run": "r3-256-forced-native",
+    "checksum": [
+      "444739935",
+      "5625379209137017552"
+    ],
+    "batches": 150000,
+    "gen2": 43,
+    "first_ns": 232045471470921,
+    "last_ns": 232045599161480,
+    "event_offset_ns": [
+      232045366435410,
+      232045366437262
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 42,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      556,
+      909,
+      3447684
+    ],
+    "iterations_per_s": 300727009.895853,
+    "batch_ns_p50_p99_max": [
+      524,
+      855,
+      3446860
+    ],
+    "reentry_ns_p50_p99_max": [
+      32,
+      43,
+      3446219
+    ],
+    "reentry_straddles_suspend": 40,
+    "completes_inside_resumes_after": 1,
+    "inside_reentry_ns_p50_p99_max": [
+      596069,
+      596069,
+      596069
+    ],
+    "straddling_reentry_ns_p50_p99_max": [
+      696609,
+      3446219,
+      3446219
+    ],
+    "rep": 3,
+    "n": 256,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": -202
+  },
+  {
+    "run": "r3-4096-control-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 0,
+    "first_ns": 232046229907445,
+    "last_ns": 232046486008371,
+    "event_offset_ns": [
+      232046115261539,
+      232046115263499
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      470,
+      588,
+      65536
+    ],
+    "iterations_per_s": 524081385.00834626,
+    "batch_ns_p50_p99_max": [
+      7535,
+      14311,
+      72515
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 4096,
+    "mode": "control"
+  },
+  {
+    "run": "r3-4096-control-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 0,
+    "first_ns": 232047091244555,
+    "last_ns": 232047378152171,
+    "event_offset_ns": [
+      232046982756291,
+      232046982758176
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      523,
+      684,
+      87265
+    ],
+    "iterations_per_s": 467808174.18245184,
+    "batch_ns_p50_p99_max": [
+      8358,
+      16267,
+      96049
+    ],
+    "reentry_ns_p50_p99_max": [
+      32,
+      86,
+      28877
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 4096,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": 823
+  },
+  {
+    "run": "r3-4096-forced-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 150,
+    "first_ns": 232047959432848,
+    "last_ns": 232048452483979,
+    "event_offset_ns": [
+      232047857306502,
+      232047857308493
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 149,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      598,
+      866,
+      5276513
+    ],
+    "iterations_per_s": 272218679.8918427,
+    "batch_ns_p50_p99_max": [
+      9651,
+      36680,
+      5287169
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 4096,
+    "mode": "forced"
+  },
+  {
+    "run": "r3-4096-forced-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 32768,
+    "gen2": 130,
+    "first_ns": 232049097844202,
+    "last_ns": 232049480684377,
+    "event_offset_ns": [
+      232048960063887,
+      232048960065657
+    ],
+    "native_offset_ns": [
+      -21,
+      21
+    ],
+    "confirmed_windows": 128,
+    "windows_with_progress": 41,
+    "progress_points_in_windows": 157,
+    "probe_gaps_ns_p50_p99_max": [
+      502,
+      748,
+      3430177
+    ],
+    "iterations_per_s": 350584230.090272,
+    "batch_ns_p50_p99_max": [
+      8058,
+      25031,
+      3441581
+    ],
+    "reentry_ns_p50_p99_max": [
+      32,
+      118,
+      3428767
+    ],
+    "reentry_straddles_suspend": 87,
+    "completes_inside_resumes_after": 41,
+    "inside_reentry_ns_p50_p99_max": [
+      752567,
+      3428767,
+      3428767
+    ],
+    "straddling_reentry_ns_p50_p99_max": [
+      741793,
+      1084964,
+      1084964
+    ],
+    "rep": 3,
+    "n": 4096,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": -1593
+  },
+  {
+    "run": "r3-65536-control-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 0,
+    "first_ns": 232050095958159,
+    "last_ns": 232050353699468,
+    "event_offset_ns": [
+      232049993711887,
+      232049993713666
+    ],
+    "native_offset_ns": [
+      -32,
+      21
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      471,
+      567,
+      591394
+    ],
+    "iterations_per_s": 520745892.5414242,
+    "batch_ns_p50_p99_max": [
+      123591,
+      160859,
+      717403
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 65536,
+    "mode": "control"
+  },
+  {
+    "run": "r3-65536-control-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 0,
+    "first_ns": 232050944918626,
+    "last_ns": 232051187386027,
+    "event_offset_ns": [
+      232050842246731,
+      232050842248617
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      449,
+      492,
+      51323
+    ],
+    "iterations_per_s": 553549580.0526191,
+    "batch_ns_p50_p99_max": [
+      116894,
+      145326,
+      167223
+    ],
+    "reentry_ns_p50_p99_max": [
+      32,
+      150,
+      3080
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 65536,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": -6697
+  },
+  {
+    "run": "r3-65536-forced-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 156,
+    "first_ns": 232051791720137,
+    "last_ns": 232052292036042,
+    "event_offset_ns": [
+      232051679272941,
+      232051679275030
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 155,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      631,
+      835,
+      3630304
+    ],
+    "iterations_per_s": 268265962.88199154,
+    "batch_ns_p50_p99_max": [
+      166282,
+      1339861,
+      3779674
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 65536,
+    "mode": "forced"
+  },
+  {
+    "run": "r3-65536-forced-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 2048,
+    "gen2": 120,
+    "first_ns": 232052944174666,
+    "last_ns": 232053295672701,
+    "event_offset_ns": [
+      232052842480531,
+      232052842482363
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 119,
+    "windows_with_progress": 117,
+    "progress_points_in_windows": 13557,
+    "probe_gaps_ns_p50_p99_max": [
+      471,
+      631,
+      3184921
+    ],
+    "iterations_per_s": 381844888.54966146,
+    "batch_ns_p50_p99_max": [
+      126308,
+      844417,
+      3309946
+    ],
+    "reentry_ns_p50_p99_max": [
+      43,
+      711691,
+      3183499
+    ],
+    "reentry_straddles_suspend": 2,
+    "completes_inside_resumes_after": 117,
+    "inside_reentry_ns_p50_p99_max": [
+      641851,
+      3146722,
+      3183499
+    ],
+    "straddling_reentry_ns_p50_p99_max": [
+      737747,
+      739428,
+      739428
+    ],
+    "rep": 3,
+    "n": 65536,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": -39974
+  },
+  {
+    "run": "r3-1048576-control-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 0,
+    "first_ns": 232053908980213,
+    "last_ns": 232054152419783,
+    "event_offset_ns": [
+      232053807710648,
+      232053807712384
+    ],
+    "native_offset_ns": [
+      -21,
+      21
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      450,
+      482,
+      98573
+    ],
+    "iterations_per_s": 551338995.5462048,
+    "batch_ns_p50_p99_max": [
+      1896105,
+      2069920,
+      2188471
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 1048576,
+    "mode": "control"
+  },
+  {
+    "run": "r3-1048576-control-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 0,
+    "first_ns": 232054744640783,
+    "last_ns": 232054991952631,
+    "event_offset_ns": [
+      232054637506403,
+      232054637508214
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 0,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      460,
+      503,
+      73348
+    ],
+    "iterations_per_s": 542706421.4084883,
+    "batch_ns_p50_p99_max": [
+      1926699,
+      2160414,
+      2200291
+    ],
+    "reentry_ns_p50_p99_max": [
+      139,
+      1048,
+      1541
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 1048576,
+    "mode": "control",
+    "batch_median_delta_native_minus_managed_ns": 30594
+  },
+  {
+    "run": "r3-1048576-forced-managed",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 129,
+    "first_ns": 232055628542370,
+    "last_ns": 232056007835597,
+    "event_offset_ns": [
+      232055487093598,
+      232055487095912
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 127,
+    "windows_with_progress": 0,
+    "progress_points_in_windows": 0,
+    "probe_gaps_ns_p50_p99_max": [
+      492,
+      770,
+      3955018
+    ],
+    "iterations_per_s": 353862706.86030465,
+    "batch_ns_p50_p99_max": [
+      2832312,
+      6389878,
+      6718005
+    ],
+    "reentry_ns_p50_p99_max": null,
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 0,
+    "inside_reentry_ns_p50_p99_max": null,
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 1048576,
+    "mode": "forced"
+  },
+  {
+    "run": "r3-1048576-forced-native",
+    "checksum": [
+      "109658809",
+      "1070394062359582676"
+    ],
+    "batches": 128,
+    "gen2": 99,
+    "first_ns": 232056675585348,
+    "last_ns": 232056964791238,
+    "event_offset_ns": [
+      232056564613177,
+      232056564614967
+    ],
+    "native_offset_ns": [
+      -32,
+      32
+    ],
+    "confirmed_windows": 98,
+    "windows_with_progress": 98,
+    "progress_points_in_windows": 99041,
+    "probe_gaps_ns_p50_p99_max": [
+      481,
+      621,
+      2657612
+    ],
+    "iterations_per_s": 464090575.7486474,
+    "batch_ns_p50_p99_max": [
+      2089248,
+      3368276,
+      4741992
+    ],
+    "reentry_ns_p50_p99_max": [
+      150,
+      1351809,
+      2656125
+    ],
+    "reentry_straddles_suspend": 0,
+    "completes_inside_resumes_after": 37,
+    "inside_reentry_ns_p50_p99_max": [
+      585118,
+      2656125,
+      2656125
+    ],
+    "straddling_reentry_ns_p50_p99_max": null,
+    "rep": 3,
+    "n": 1048576,
+    "mode": "forced",
+    "batch_median_delta_native_minus_managed_ns": -743064
+  }
+]
