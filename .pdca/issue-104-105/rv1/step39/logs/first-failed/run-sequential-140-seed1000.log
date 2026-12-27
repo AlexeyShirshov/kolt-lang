@@ -1,0 +1,12 @@
+# run run-sequential-140-seed1000.log
+recorded_utc_start=2026-12-27T21:48:02Z
+recorded_utc_end=2026-12-27T21:48:02Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step39/build/host-sequential-out/SequentialHost', 'sequential', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step39/build/librepeat.so', '1000', '140']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step39 sequential series: one process, one bridge load, 140 completed pending await cycles from actual .kolt source (seedBase=1000, expected seed+35 per cycle), predecessor probe during each next live cycle, cleanup verified per cycle
+exit=127
+--- stdout ---
+
+--- stderr ---
+FileNotFoundError: [Errno 2] No such file or directory: '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step39/build/host-sequential-out/SequentialHost'

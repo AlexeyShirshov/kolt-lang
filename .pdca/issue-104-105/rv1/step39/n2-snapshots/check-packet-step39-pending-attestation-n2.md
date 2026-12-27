@@ -1,0 +1,704 @@
+# CHECK packet — Step 39 CORRECTIVE n=2 PENDING primary attestation (NOT a ready receipt)
+PENDING: freeze status write and external checkpoint copy happen after this packet in the same DO dispatch; the attested pair is returned to the driver and NO ready receipt is issued before primary attestation. Candidate/check content below is frozen as pinned by sha256.
+
+## Contract: pdca/references/check.md (complete, verbatim)
+
+# CHECK: evidence, criteria and verdict
+
+Reference for the CHECK phase: the procedure delivered to `pdca-check`. The base contract
+(`../SKILL.md`) owns the state machine, the phase exits and the host and permission boundaries; this
+file holds what CHECK receives, how it verifies, and what its verdict carries.
+
+## How this reference reaches you
+
+The executor packages this file's **complete contents inline** in every
+`pdca-check` dispatch file for a candidate — first CHECK, recheck, step, item or integration.
+Read the `.pdca/**` handoff named by the driver through its end marker (continue partial reads).
+CHECK has no permission to read the installed reference. If the complete text is absent,
+truncated or visibly incomplete, CHECK returns an explicit blocker and no verdict; it does not judge
+from the agent prompt alone.
+
+## What CHECK receives
+
+The original task, the acceptance criteria by exact reference to their source (the original task for
+user-supplied criteria; the saved plan for PLAN-derived criteria), the frozen candidate's identity,
+and the available evidence and observations. Later handoffs use exact references and stable
+criterion IDs, not a second paraphrased criteria set. It also receives counters `N`, `r`, `n/3` from
+the status, never restated from a brief or earlier turn; the **defect history** (stable defect keys,
+observed revisions/attempts, applied fix count, last outcome); and, on a loop-back, the previous CHECK
+report and the finding it routed. CHECK takes none of these as established: it assesses the task and
+criteria itself, verifies the result against them, and treats the author's restatement as no evidence.
+
+The driver verifies model independence. Judge the candidate and return your verdict
+without requesting or waiting for confirmation of your own model or effort.
+
+CHECK is read-only and judges; it runs no proving action and delegates nothing. Its file reads
+are limited to `.pdca/**` for task records and evidence.
+An observation or run its chosen method needs is requested through the driver, which has
+`pdca-executor` produce it or `pdca-scout` observe it.
+
+CHECK is acceptance against the recorded criteria, not a general code review. For a formal
+criterion, judge the evidence that demonstrates it (for example, the build exit status or a
+validator's coverage and findings). Verify software behavior with tests or direct execution of the
+program or API through `pdca-executor`; source text and a successful build alone do not prove
+behavior. Accept equivalent solutions on equally strong evidence. Reject a method only for a
+demonstrated failure or a binding constraint; cite its source. If the requested result itself
+is not behavior (for example, documentation),
+`pdca-scout` can make a targeted observation in place and report the criterion-specific finding.
+
+## Evidence packaging
+
+CHECK confirms the frozen candidate identity and criterion IDs, then chooses a verification method
+for each criterion before judging evidence completeness. Completeness is the evidence those actual
+criteria need under the chosen methods, bound to the candidate — not a pre-method audit of every
+manifest link or referenced artifact. Keep the candidate in its checkout. Do not copy or stage
+changed product files or diffs under `.pdca/`, or send them inline. CHECK neither requests changed
+files nor treats their absence as missing evidence. Persist run logs, measurements, and targeted
+observations bound to the candidate instead.
+
+Do not inline a file inventory into the CHECK brief. For large outputs, select a criterion-specific
+machine check that runs against the candidate in place.
+Have DO return concise, candidate-bound results: the method, coverage (files expected and examined),
+exit status, failure counts, a bounded set of actionable examples, and a pointer to the full report.
+Read specific report sections only where needed to judge the criterion. Sampling is not proof of
+full coverage when the criterion requires it; use a full machine check or mark it unverified.
+
+Missing optional evidence unused by the chosen methods is diagnostic only. For a real gap,
+consolidate requests by round: name the criteria, missing observations and proving actions,
+including relevant variants. A case inventory is not evidence of behavior. Reuse applicable
+logs and results; request only missing or invalidated cases where separable. DO may write and
+run a temporary verification probe on the frozen candidate. Preserve its evidence. If a required
+behavior or a test required as part of the deliverable is missing, route corrective DO.
+
+## Candidate identity
+
+DO identifies the frozen result and binds each evidence item to the inputs and conditions it actually
+covers: relevant product/source, tests, build settings and outputs, runtime configuration, and
+meaningful environment. Here, current evidence means applicable to the current result, not necessarily
+newly executed. A commit or `HEAD` is a useful locator, not an all-purpose identity test.
+Status, logs, manifests, evidence packaging and commit-only changes are bookkeeping unless they change
+one of those inputs, are themselves part of the requested result/criterion, or the task explicitly
+requires an exact revision. A `HEAD` mismatch alone neither invalidates the result nor requires retest
+or STOP; establish relevant-input equivalence from available evidence, and use the existing bounded
+evidence-gather path for a targeted clarification when it is unclear. No universal hash, manifest or
+audit gate is required.
+
+Reuse each run or artifact whose relevant inputs and conditions remain equivalent; a changed input
+invalidates only the evidence that depends on it, not the whole pack. Do not repeat unrelated checks.
+An explicit exact-revision requirement remains binding: evidence must cover that revision. A changed
+product result still needs CHECK; a report-only change is not a product change unless the report itself
+is the requested result/criterion. Keep the result identity and the evidence it supplies distinct, with
+durable pointers for any evidence CHECK needs. Correcting only evidence or packaging keeps the product
+result identity and does not consume an attempt.
+
+For file-backed observations use **relevant hashes** when available: link each finding to its
+criterion, source locations, input paths and digests, including dependencies and conditions
+that could change the finding. Compare those inputs with the new freeze. For a local wording
+change, request fresh quotes and observations only for changed files and dependent claims
+(including cross-file agreement). Reuse the rest by original reference with the equivalence
+basis. A new manifest digest alone invalidates no observation. Never relabel stale quotes:
+unknown dependencies or an unproven match leave the affected claim `unverified`.
+
+## Assess the criteria
+
+Before judging the result, assess the criteria against the original task: do they cover its
+mandatory requirements and the explicit cycle scope, do they contradict each other or the task, is
+each one judgeable? Every criterion in the recorded PLAN is binding, whether supplied by the user
+or added by PLAN. Acceptance requires `met` for each criterion. Missing coverage, contradiction or
+an unjudgeable criterion is a criteria defect for PLAN, not a reason to judge the result against a
+weaker reading. One failed candidate is not proof that a criterion is unachievable.
+
+Compare the handoff with the exact sources by stable ID. If only transport distorted an
+intact original, request correction through the driver before judging. This changes no
+revision or counter. Only explicit user input changes supplied criteria.
+
+A pre-existing observation outside the explicit cycle scope is diagnostic; it does not expand a scoped
+criterion. An original-task/global mandatory criterion still binds every cycle and is not waived by a
+narrow local scope.
+
+A campaign step follows the agreed credit rule. A forecast or work quota substituted for
+the threshold is a criteria defect for PLAN, not a failure of the candidate.
+
+**Verify all mandatory requirements in scope.** A checkable requirement referenced directly in PLAN
+is part of acceptance without a separate criterion. Route a genuine coverage defect to PLAN, which
+may add a derived criterion under `plan.md` §Criteria. CHECK never defines criteria itself.
+
+A proven contradiction or unresolved ambiguity in the supplied input follows PLAN's clarification
+and terminal rules. Carry the exact supplied criterion and the concrete defect to PLAN; do not
+weaken the criterion or turn it into an implementation retry.
+
+A measurable goal whose value no available method computes is the same class of defect and resolves as
+`goal cannot be measured under the available means`, carrying the missing metric, instrument or
+comparable basis — never a proxy invented at CHECK time.
+
+## Verify the result
+
+CHECK verifies that assumptions are justified and conclusions are supported by the evidence, and that
+the parts of a composite result are consistent with each other. Findings for one candidate must not
+be generalized to the whole goal without additional evidence.
+
+CHECK chooses the verification method and the evidence sufficient for each criterion. Where the
+original task prescribes a method, source or tool, that constraint is respected; otherwise the choice
+is its own and never inherited as binding from PLAN. A successful check establishes only what its
+method examined, so a criterion is judged on that, not on the report about it.
+
+**Equivalent proof.** If the target architecture hides the direct signal, assess an exact
+indirect proof before requesting another run. In the criterion row record the deviation:
+direct signal, demonstrated limitation, alternative evidence refs, inference, scope and limits.
+Check that no failing case fits the observations. Respect any required method or artifact;
+a proxy or ambiguous match stays `unverified`. This is a method choice, not an exception or
+a weaker criterion. If the standard needs PLAN clarification, send those facts through the
+driver and independently assess the recorded answer in this cycle. Only a real contract
+change warrants a revision. A preferred artifact format alone never justifies STOP.
+
+If the evidence leaves a substantive dispute or DO and CHECK cannot resolve a failure, ask
+the driver for expert diagnosis, new facts or concrete instructions under the base contract's
+§Escalation — expert review (`pdca-escalate`). Evaluate that input independently. You retain
+the verdict. Missing evidence alone follows the gathering rules.
+
+## Recorded exceptions
+
+An exception may be accepted only from the fixed catalog — **environment/infrastructure**,
+**tooling incompatibility**, **scope/resource policy**, **historical provenance** — each with its
+evidence and the substitute that covers the requirement. The same class in three or more units of
+one campaign is a **systemic defect**, not a fourth exception. A PASS introduces no new exception
+class.
+
+## Matrix and findings
+
+One row per criterion: a stable criterion ID, its status `met | unmet | unverified`, a specific basis
+or reason, and the evidence pointer where one applies. Numbers appear where the criterion is
+quantitative, a command and exit status where a run decided it. A row distinguishes what was
+observed, what rests on an assumption and what remains unknown; evidence that resolves nothing
+leaves the status `unverified`, and a missing check is not a pass. Matching result identities do not
+establish content correctness.
+
+A finding names the criterion or original requirement it concerns (by ID where one exists), its
+severity, the reason and the concrete evidence, and carries its own status — `confirmed`, `refuted`,
+`unverified` — separately from the criterion status. For a confirmed product defect give its
+stable failure key, the checked `N/r/n` and any previous applied fix it refutes. Reuse the key
+across revisions. Distinguish a new failure under the same criterion from a recurrence.
+
+## Verdict and routing
+
+The verdict is `accepted` or `not accepted`, with the criteria matrix, the findings, the criteria
+assessment (coverage, contradiction, judgeability), the verification limits — what was established
+and what remains unknown — the next authorized transition and its reason, and the confidence and
+gaps: what is verified and what remains an assumption.
+
+**A campaign step is never refused for being small.** Accept supported progress in the agreed
+direction meeting the applicable floor after uncertainty and adverse effects, or new
+decision-relevant knowledge, when every other step requirement is met. A forecast is never a
+threshold. This verdict covers only the checked scope.
+
+Judge any required Git outcome on evidence. Neither a DO handoff nor your verdict sets
+commit or push policy. If a governing constraint conflicts with a required action, use
+**CHECK → PLAN** with the clause and affected requirement. Do not attach a new `record-only`
+condition to acceptance. A restriction on push alone does not block a local commit.
+
+- **→ DO** — separate corrective work for a confirmed implementation defect from a re-gather to obtain
+  required evidence. Name the exact missing evidence and the proving action; the driver routes
+  the request to the executor. Label observation regeneration, receipt repair and rebinding on
+  unchanged product inputs as evidence-only, even on the last attempt.
+  Route newly identified proving work even if another action for the same criterion has
+  exhausted its allowance.
+- **→ PLAN** — a real criteria defect: criteria wrong or incomplete against the original
+  requirements, contradictory, unjudgeable, or actually unachievable. A failed implementation or a
+  failed verification method is not such a defect. Refer a disputed proof standard for clarification
+  under §Verify the result without presuming a revision. For a mandatory gap after a spent allowance,
+  apply §Feasibility review even if no criteria defect has yet been established.
+- **→ ACT** — the result is accepted; or the terminal case of the base contract's §CHECK and
+  §Escalation — expert review (`pdca-escalate`): substantive product failures exhausted the revision and
+  the mandatory expert review found no criteria defect, so ACT finalizes `incomplete`/`STOP` with no
+  false PASS.
+
+Counter effects and their recording stay in the base contract's §State machine and counters.
+Re-gathering evidence changes neither revision nor attempt counters. **Apply the two-round allowance
+to each proving action, not to a criterion as a whole.** Give each action a stable ID based on
+the case and the work required. For example, live ordering on PostgreSQL and on SQLite are
+different actions, even under the same criterion. Record the action ID, criteria, round, and outcome
+in status. Keep the same ID for the same work across requests; changes to wording, criterion IDs,
+or grouping do not renew the allowance. Continuing an interrupted assignment uses the same round.
+
+### Feasibility review
+
+When an action exhausts its allowance and a mandatory criterion remains `unverified`, return
+`not accepted` and route by the evidence:
+
+1. If another available proving action can close the gap, route it to DO.
+2. If an external failure prevents obtaining the evidence, apply §Recoverable CHECK blocker after
+   a spent allowance below.
+3. Otherwise **CHECK → PLAN is mandatory** before any STOP or campaign boundary decision. Report
+   the criterion ID and source, the attempted actions and rounds, their diagnostics, and which
+   outcomes the evidence cannot distinguish. Explain why no available action closes the gap.
+   Request a review of judgeability and achievability, not a choice of verification tool.
+
+### Recoverable CHECK blocker after a spent allowance
+
+If the preserved diagnostic establishes a resource, capability or transport failure that prevents
+producing or accessing required evidence within CHECK's existing permissions — without establishing a
+failed product result or a criteria defect — report the precise resource blocker. The driver routes
+recording of it to `pdca-executor`, the sole status writer, and keeps this same CHECK active under base
+§Recovery with `N`, `r`, `n/3` and defect history unchanged. This is not a fourth exit or a
+`CHECK → PLAN`/`DO`/`ACT` transition; no containing-form boundary is inferred as a fallback. Return
+control under existing blocker handling: do not repeat the exhausted action, poll, wait indefinitely,
+or change counters.
+
+Resume this pending CHECK only after a host notification or an authorized `pdca-executor`/`pdca-scout`
+report, through existing input channels, establishes changed availability. The driver gains no read or
+poll rights and does not probe for the change. CHECK may then inspect existing evidence within its
+current permissions; this is not a re-gather and changes no counters. If availability has not changed,
+do not redispatch CHECK. If the diagnostic or evidence shows a completed proving run that failed, judge
+that result normally, never as a resource blocker. A criteria defect still follows CHECK → PLAN, and a
+third failed substantive CHECK still requires the base's mandatory expert review before a fourth
+attempt. Missing or unverified evidence alone is neither a substantive failure nor an ESCALATE ground.
+Only a distinct, sufficiently informed low-confidence feasibility judgment that meets existing
+escalation grounds may be referred through the driver; the expert's advice returns to CHECK and does
+not select a transition.
+
+## Honest limits
+
+If a completed result cannot be verified, mark the affected criterion `unverified`. An unverified
+mandatory criterion blocks acceptance.
+
+A mandatory requirement that is `unmet` or `unverified` prevents acceptance, and the goal is not
+weakened to obtain a PASS. A refuted finding stands on independently checked evidence, not on the
+author's claim. A genuine user-requested scope change remains possible; it is the user's, and neither
+CHECK nor approval of the agent's plan may substitute or narrow a user-supplied requirement or
+criterion.
+
+## Retrospective mode (ACT)
+
+An ACT retrospective produces no verdict. Its full contract is the inline retrospective
+section of `act.md`, not this candidate procedure.
+
+## Overlay contract: pdca-coder selected sections (verbatim, exact headings)
+
+## Existing-test compatibility
+
+**Default and baseline.** Compatibility mode is independent of normal/autonomous control mode. Unless
+the user explicitly selects `non-backward-compatible`, use `backward-compatible`; an absent or unclear
+choice, autonomy, and general plan approval do not authorize changes to existing tests. The baseline
+is the unit and integration tests present when the user task starts. Preserve that same baseline
+through retries, replans and step cycles of the same task.
+
+**Authorization.** In `backward-compatible` mode, preserve every baseline test and its checks: do not
+change, delete, skip, disable or weaken them, directly or indirectly through fixtures, shared helpers,
+snapshots or configuration when that changes an existing test. Adding tests is allowed, including in
+an existing file, while leaving its baseline tests unchanged. Explicit user consent authorizes only
+the named tests and agreed change scope; it does not switch modes or permit further changes. Only the
+user's explicit `non-backward-compatible` choice selects that mode. The choice authorizes changes to
+the existing public contract and baseline tests within the task scope without separate confirmation;
+it does not relax acceptance or quality criteria or override an explicit preservation requirement.
+
+**Public contract.** In `backward-compatible` mode, a required change to an existing public
+signature, format or guaranteed observable behavior needs explicit user authorization. A clear
+instruction in the task itself can authorize that change; autonomy and general plan approval
+cannot. In this mode, permission to change the public contract does not cover existing-test edits,
+and test authorization does not cover public-contract changes. Additive work that preserves
+existing guarantees does not need this extra decision.
+
+**Handoffs and CHECK.** PLAN records the mode, a reference to the task-start baseline, and the source
+and exact scope of any explicit permission, then passes them unchanged to DO. DO preserves them and
+passes them with the candidate identity and evidence to CHECK. CHECK evaluates a baseline comparison
+produced in place by DO or observed by `pdca-scout`, not the test files or a copied diff. The comparison
+must cover each existing-test change against the selected mode and explicit permission; a missing
+baseline or authorization is not proof of permission or a pass. CHECK also verifies any change to
+an existing public contract against the recorded mode and any applicable scoped permission.
+
+**STOP.** If the requested result cannot be achieved in `backward-compatible` mode without an
+existing-test change outside explicit consent, stop DO before making that change. Return `cannot
+finish` through the base DO→ACT route with the cause, evidence, affected tests and exact user decision
+needed; ACT records STOP under its contract. No autonomous workaround or escalation can waive this
+boundary.
+
+Use the same stop as soon as a required, unauthorized public-contract change is established, before
+changing the contract. State the current and proposed behavior or signature, the affected callers
+and tests where known, and which authorization is still needed. For either stop, ACT follows
+[`act.md` §User decision on compatibility](../pdca/references/act.md#user-decision-on-compatibility).
+
+**Status.** In the existing base status record, reference the baseline and record the mode and its
+authorization basis; in `backward-compatible` mode also record any explicit user consent and its
+scope. In `non-backward-compatible` mode, name each changed existing test, the nature of its change
+and the reason. Preserve these records across retries, replans and step cycles of the same task. Use
+the base status shape: no new schema, section or status file.
+
+### Code evidence requirements
+
+- Record each started run separately, including failed, interrupted and over-budget runs. Keep a
+  unique run ID, phase, exact argv, worktree/unit/attempt, completion state, actual exit status and
+  applicable counts (passed, failed, skipped, warnings, coverage), and a pointer to the full log.
+  Preserve completed evidence; retries add records. Never invent an exit code or count.
+- Bind artifacts, observations and findings to the actual candidate inputs, including relevant
+  uncommitted changes, and cite locations where applicable. A stale build, absent result, or zero or
+  wrong selection is not a pass. Record expected selection and cases actually selected; distinguish
+  failed or canceled execution from verified product failure.
+- For a bug fix, show that the executable regression test fails **for the defect** without the fix
+  and passes with it. Preserve both receipts and exit codes under comparable conditions. This is
+  a comparison; it imposes no TDD ordering.
+- Report applicable quantitative results against a comparable baseline and any required threshold;
+  a number cannot replace a mandatory criterion. Build, lint, mutation, coverage and performance
+  evidence are required where the task or governing policy requires them.
+
+### Semantic probes
+
+When uncertainty affects acceptance, obtain an observation that distinguishes required behavior from
+a plausible failure. DO chooses the probe and shows that the observation did not invalidate the
+behavior measured. Preserve baseline tests and keep exploratory code outside the deliverable unless
+approved. Evidence-only CHECK requests keep the candidate frozen; a missing required deliverable
+test needs corrective DO.
+
+### Coverage evidence lifecycle
+
+Measure the complete required scope when coverage is applicable. A targeted instrumented probe may
+answer a local question but cannot replace a required complete gate. Preserve raw artifacts and
+reuse adequate evidence while relevant source, tests, build, tool, scope, provider and runtime
+conditions remain equivalent. Invalidate affected evidence only; retain a partition only when its
+input independence is established. A role, session, revision or attempt change alone is not grounds
+to rerun. Failed, incomplete or wrong-selection evidence is never a reusable success. Keep the
+prescribed scope and method for campaigns, global metrics and paired measurements.
+
+### Build and test command forms
+
+Choose commands that preserve arguments, exercise the claimed scope and use matching artifacts.
+Classify runs by what executed. Respect project gates and authorized boundaries for expensive or
+external runs. Confirm scope before consuming shared resources; obtain authorization before
+expanding it. Record deviations and retain live handles to avoid duplicate execution.
+
+### Test run safety (every phase — DO and CHECK)
+
+Bound test-host memory, duration and shared-resource use under applicable host and project policy.
+Keep logs available during execution and preserve them on failure. Coordinate competing workloads
+and protect measurement validity without serializing independent work. Do not kill unrelated or
+unknown processes. A resource exit or timeout is a symptom, not a diagnosis. Retry infrastructure
+failures only if evidence is still needed and the relevant cause is supported and shown corrected
+or recovered; retain the original failed run.
+
+### Security boundaries
+
+Require security evidence when the actual change touches authentication, authorization, credentials,
+external input, cryptography or another trust boundary. Treat external input as untrusted; preserve
+execution, path and resource boundaries. Before dispatch, sanitize excerpts and diffs (including
+deletions and context). Keep raw credentials and
+secret-bearing scanner output out of model inputs, transcripts and evidence. Use permitted local
+checks or safe existing reports; reduce findings to type and location and presence checks to
+`set/not set`. If no safe way to establish a required property exists, mark it `unverified` and
+continue the remaining review. CHECK decides; review cannot waive permission or safety.
+
+
+## Overlay contract: pdca-dotnet selected sections (verbatim, exact headings)
+
+## .NET toolchain and commands
+
+Follow project, host and user requirements. Bind build and test evidence to the compiled product
+and test inputs, dependencies and effective settings of the actual candidate, including uncommitted
+changes. A commit ID alone is insufficient. Reuse matching outputs; concurrent builds need isolated
+outputs and adequate capacity. Build the original candidate in its checkout and persist evidence,
+not a project copy. A docs-only change needs no build unless required.
+
+Report the configured runner, selectors, actual selected cases and exit status as interpreted by that
+runner; zero or wrong selection is not a pass. Report actual analyzer IDs where relevant and use
+results only for analyzers that ran under the effective project policy. Attribute probes to their
+actual inputs, provider, configuration and candidate.
+
+### Semantic tooling for C# symbols
+
+When exact symbol identity, reference completeness or rename impact matters, use a permitted semantic
+method that can establish the fact. Roslyn is one possible method, not an overlay dependency or
+the sole resolver allowed by this skill. Higher-priority host/project requirements and permissions
+govern. A permission denial is a policy constraint: do not bypass it or treat it as an automatic
+install request. Text matches alone do not establish resolved bindings or complete references;
+label them as candidates and state uncertainty. Bind tool evidence to its actual snapshot. If no
+permitted method establishes a required symbol fact, report that criterion as unverified under the
+base contract; this does not block unrelated criteria or all .NET work.
+
+### Semantic tooling for C# symbols
+
+When exact symbol identity, reference completeness or rename impact matters, use a permitted semantic
+method that can establish the fact. Roslyn is one possible method, not an overlay dependency or
+the sole resolver allowed by this skill. Higher-priority host/project requirements and permissions
+govern. A permission denial is a policy constraint: do not bypass it or treat it as an automatic
+install request. Text matches alone do not establish resolved bindings or complete references;
+label them as candidates and state uncertainty. Bind tool evidence to its actual snapshot. If no
+permitted method establishes a required symbol fact, report that criterion as unverified under the
+base contract; this does not block unrelated criteria or all .NET work.
+
+### Tests are judged on the applicable complete scope
+
+Prove the required scope with actual selected and executed cases. Report skips and missing provider
+prerequisites explicitly; compare any skip budget against the applicable complete scope, not a filtered
+subset. Keep separately required coverage and integration gates distinct. Report only applicable
+metrics and configured thresholds. A broken mutation harness yields no score; a controlled mutant
+can demonstrate a specific assertion but cannot stand in for a required full score. Justify surviving
+mutants against the criterion where mutation is required.
+
+If discovery and results use different identifiers, retain the mapping for the actual build,
+runner, target and selection. An exact transitive join (discovery ID → unique display name →
+TRX result ID) can establish case identity. Show both links and full one-to-one coverage,
+including parameterized cases. Counts alone, collisions or missing links leave those cases
+unverified. A join cannot replace a specifically required native-ID receipt.
+
+### Coverage comparison and report reuse
+
+Bind baseline and candidate to their respective inputs; source equality is not comparability. Compare
+the same measurement basis: metric, scope, exclusions, instrumentation, provider and relevant
+environment. Report the denominators, including new branches in the candidate; attribute branch
+deltas only with a defensible mapping. A filtered diagnostic report cannot satisfy a complete gate.
+Combine reports only with comparable configurations and preserved branch data.
+
+Retain raw reports immutably. Reuse valid baseline, raw and summary evidence while their relevant
+inputs remain equivalent. A summary failure does not invalidate valid raw coverage; use it to
+recover the still-needed report. Neither a new attempt nor a CHECK continuation invalidates evidence.
+
+### Freeze order and line endings
+
+Follow project normalization policy. Record candidate identity in place. Evidence must match the
+final normalized inputs it measures. If relevant inputs drift, recover affected evidence under the
+base identity rule; a stale measurement is not an implementation defect by itself.
+
+### Integration lane
+
+Honor the project's authorized integration scope, boundary, provider configuration and shared-resource
+policy. Record any deviation where the run occurred. Unavailable prerequisites or provider skips
+cannot prove behavior that requires a real provider.
+
+### Test host safety (DO and CHECK)
+
+Apply `pdca-coder` §Test run safety (every phase — DO and CHECK) in full. Choose resource limits under
+the owning policy and preserve partial or failed evidence. Treat OOM and timeout as symptoms;
+establish the cause before classifying failure or authorizing a retry.
+
+
+## PLAN Step 39 boundary (complete, verbatim)
+
+# PLAN — открыть шаг 39: повторные циклы pending `await` в одном процессе
+
+**Форма:** `pdca / incremental`, по `plan-r1`. **Overlay:** `pdca-dotnet`. Запрос «pdca 104 105 автономно автокомит от релизной ветки 2» и исходные критерии #105 не меняются.
+
+**Принятая опора.** Шаг 38 закрыт (`N=38/r=1/n=3/3`), чистый HEAD `d6c0b47909e047f61903e8e554a44ae569c56eae`. Приняты замеры затрат с одной операцией на свежий процесс. Попытка выполнить серию внутри процесса выявила ограничение жизненного цикла экспериментального bridge, включая исчерпание реестра из 128 записей на pending-пути. Это не результат о скорости или безопасности повторного использования token. Шаг 38 не переоткрывать.
+
+## Результат и приёмка шага 39
+
+**Одна воспроизводимая серия последовательных pending `await` из фактического Kolt-исходника в одном процессе, без перезапуска bridge между операциями.** Каждый цикл завершается и освобождает свои ресурсы; закрытая операция не может стать действительной за счёт появления следующей.
+
+| ID и источник | Критерий шага | Наблюдаемость |
+|---|---|---|
+| `105-REPEAT-1` — из `105-P1..2`, `105-E2`, `105-D1` | Серия проходит прежнюю границу в **128 завершённых операций** в одном процессе. В каждом цикле реальный pending Task вызывает suspension; после подтверждённого yield его CLR continuation через native C ABI trampoline возобновляет ту же сгенерированную frame ровно один раз. Вызывающий получает один проверенный результат на операцию. | Записанные при запуске идентичность процесса и bridge, порядок циклов и связь `Task → token → frame → результат` отличают рабочую серию от запуска свежего процесса на каждый await или от подсчёта попыток вместо завершённых операций. |
+| `105-REPEAT-2` — из `105-P3..4`, `105-E2` | Каждый цикл освобождает принадлежащие ему frame, rooted handle и ресурсы операции после последнего использования. Рабочие записи завершённых операций не накапливаются как активные. Сохраняемые служебные данные и границы их хранения указаны отдельно; одно увеличение лимита не считается исправлением жизненного цикла. | События выдачи и освобождения и число живых ресурсов на границах циклов показывают cleanup **до выхода процесса**. Отчёт отличает удерживаемое служебное состояние от утечки frame или handle. |
+| `105-REPEAT-3` — из `105-P4`, `105-D2` | Идентичность завершённой операции не даёт доступа к состоянию следующей живой операции и не позволяет её возобновить или завершить. Проверяется защитное поведение поддерживаемой границы opaque token, без принудительного совпадения адресов или обращения к освобождённой памяти. | Наблюдения смены циклов и проверки допустимости token связывают отказ с прежней логической операцией, а нормальный claim — с новой. Вывод ограничен проверенной последовательностью и не выдаётся за доказательство безопасности конкурентного ABA. |
+
+DO выбирает протокол идентичности и способ выполнить серию; CHECK — доказательство. Граница в 128 операций взята из наблюдавшегося ограничения, а не из цели по производительности. Сохранить фактические команды, версии, target, exit codes и число завершённых циклов.
+
+Сохраняются Task-only, completed fast path и принятый прямой resume без ожидания, polling, libuv wakeup или Kolt scheduler. Этот шаг не засчитывает конкурентное переиспользование token, forced GC при перекрытии callback с release/destroy или повторные циклы completed fast path. Также остаются исходные требования к смешанному синхронному прототипу и его временным измерениям. **#105 не завершён.**
+
+## Ограничения и передача
+
+- **Область:** до записи подтвердить `git rev-parse --show-toplevel` = `/home/alex/sources/kolt-lang-worktrees/issue-104-105`. `backward-compatible`: только изолированный эксперимент и свидетельства; без изменений артефактов #104, production-кода, штатной сборки или существующих тестовых контрактов. Стартовый baseline на `a35bd10c25993937e578e981adc92c2c908fc7a4`: `make verify-frontend`, exit 0, 32 passed; не full gate.
+- **Среда:** существующий .NET и закреплённый user-local LLVM 14, без provisioning или `sudo`. Для извлечённых `opt`/`llvm-config` сохраняется `LD_LIBRARY_PATH=$L/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`, где `L=$HOME/.local/llvm-14/usr/lib/llvm-14`; для собственных бинарников допустим встроенный rpath.
+- **Git и граница:** локальный автокоммит только после независимого CHECK и применимых focused checks, на `experiment/104-105-native-async`. Без удалённых операций, запросов и публикации. Outgoing ACT фиксирует **`N=38 → N=39` до открытия шага новым единственным executor**. Обновить `.pdca/status/issue-104-105.md` и назначенный внешний checkpoint; опираться на внешнюю копию только после независимой аттестации primary.
+
+**Передать executor шаг 39 с `pdca-dotnet`.**
+
+## Cycle brief
+
+mode: candidate
+
+- Packet kind: Step 39 CORRECTIVE candidate freeze (attempt n=2), PENDING primary attestation of the freeze checkpoint pair (do not dispatch CHECK from this packet alone; ready receipt follows attestation).
+- Task (original, verbatim): «pdca 104 105 автономно автокомит от релизной ветки 2» — exact source in top-level status record.
+- Governing refs: TASK/RULES/REPORT BACK `.pdca/issue-104-105/rv1/check-receipt-step1-ready.md`; scout bodies `.pdca/issue-104-105/rv1/scout-issue-104.md`; `.pdca/issue-104-105/rv1/scout-issue-105.md` (exact refs; not retyped). Governing clause verbatim in PLAN/observation: “Do not introduce a second production ownership implementation in FIR or require arbitrary Kotlin compatibility for newly specified Kolt semantics.”
+- Worktree: /home/alex/sources/kolt-lang-worktrees/issue-104-105; branch experiment/104-105-native-async; HEAD d6c0b47909e047f61903e8e554a44ae569c56eae.
+- Status path: .pdca/status/issue-104-105.md; Evidence root (Step 39): .pdca/issue-104-105/rv1/step39/.
+- Counters (from status): N=39, r=1, n=2/3 (current corrective attempt; n=1/3 preserved in n1-snapshots/ and historical packets/receipts); contract rv1. Prior CHECK history: r1 (check-report-step39-r1.md, ses_d4681baf1ffeGIixtb8FD6g7nT) not accepted with 105-REPEAT-3 unverified; evidence round 1 (repeat-stale-token-natural-reuse-round1.md + scout-step39-repeat-stale-token.md, attempt not spent) on the unchanged n=1 library; recheck r2 (check-report-step39-r2.md, same CHECK session) confirmed defect 105-repeat3-stale-token-alias-on-natural-reuse unmet at n=1 (first occurrence, no prior fix). Corrective DO at n=2 (this packet) implements fix 1 for that key only: generation-aware supported opaque-token boundary. Step 39 opened by fresh sole writer ses_d468acdbdffeJOTrvQ3m9pcJ2C against boundary pair sha256 2ef6c531…; freeze pair af3fb6a3… attested before round 1. Campaign history preserved (accepted Steps 1-38 artifacts unchanged, hash-checked; production code/tests/build unchanged).
+- Form/scope: pdca-incremental campaign, Step 39 only, overlay pdca-dotnet inheriting pdca-coder (selected sections above). Corrective scope: a completed operation's saved identity must not access or mutate a new operation after natural pool-slot reuse through any supported state-changing/access boundary (resume/ack/release/close and equivalent host-presented entries), rejected on generation mismatch before state access/mutation, while the current operation's identity continues to work. Preserved: direct CLR→native resume, one-process >128 pending cycles, per-cycle cleanup, Task-only/completed controls, no waiting/polling/libuv/Kolt scheduler; no concurrent-ABA, GC-overlap, repeated completed-path-cycle, speed or mixed-prototype claim. Full original #105 remains open.
+- Criteria sources: boundary PLAN inline above (105-REPEAT-1 from 105-P1..2/105-E2/105-D1; 105-REPEAT-2 from 105-P3..4/105-E2; 105-REPEAT-3 from 105-P4/105-D2). Full original #105 text preserved via scout refs.
+- DO claims to judge: (1) Same Kolt source `samples/migrationawait.kolt` sha256 40a925bad38644880a4e74613944fce133b6bfce0e7847baab9b48d351b110e4 and canonical host `host/Program.cs` byte-identical to accepted Step 38; CORRECTIVE compiler `compiler/kolt_repeat_native.py` sha256 a1477e108e33c9d0de6dd80aa26a8ccb8efc2de8bff705c1e77225d78c5ae504 (patch_compiler39_n2.py from n1 compiler 72128018…: generated resume/ack entries take the host handle and resolve it first, stage-13 refusal on mismatch/null before ownership/frame access, all other generated code unchanged); CORRECTIVE bridge `bridge/bridge.c` sha256 f5a600811a0bb4bd960fcfe52781ae97880fe2eb57dc4894b5929fec65ace510 (patch_bridge39_n2.py + fix_bridge_n2_include39.py from n1 bridge 12ddfa9a…); library `build/librepeat.so` sha256 7c117c0663f675d7eedd4192d8cf3d1cc052500d46be255e14ba459cd35f7666; pre-IR differs from Step 38 only in the two entry prologues + declarations (verifier confinement diff checks). (2) Generation-aware protocol: host-presented identity is handle (generation<<3|slot); token_create still returns the raw pool struct for the generated internal protocol; last_token/register forwarding present the encoded handle; kolt_clr_token_resolve_handle yields the struct only on exact live generation match; every host-presented bridge entry (getters, release, retired queries, ownership close/wait/state, generation) validates presented generation against the slot record before dereference/state change; generated-internal pointer-form calls after a successful resolve keep prior behavior. Pool/ring/ownership bounds unchanged (8 slots, retired ring 8, ownership <=8). (3) Regression comparability: preserved n=1 traces in logs/round1/ (library e6e04e0b…) show interference on natural reuse cycle1->cycle9 (resume mutated outcome then premature resume result INT_MIN+seed; ack mutated acked; release/close terminated cycle 9); post-fix targeted probes in logs/round1-n2/ (separate probe harness round1-probehost/Program.cs sha256 f1374a60…, six isolated processes) show the saved cycle-1 handle (0x8 gen1 slot0) refused at live cycle 9 (0x48 gen9 slot0) with no state change — resume/ack INT_MIN stage=13 (outcome/acked/claim stay 0), release 0 (liveTokens stays 1), close -1 (ownership stays OPEN) — and normal cycle-9 completion in every process (result 50 seed7 / 1043 seed1000-query, origin=1). (4) Preserved paths on the corrected candidate: canonical fastcompleted (result 42 claim=0), after (result 42 claim=1 one direct resume), obtain Task-only, sequential 200 cycles seed7 + 140 seed1000 in one process each (one bridge load, >128, verified seed+35 per cycle, per-cycle cleanup to live/active/rooted 0; predecessor and cleanup retired refusals now stage=13 INT_MIN with unchanged outcomes). (5) Preserved dev failures labelled: n=1 first runner failures (logs/first-failed/), first sequential expectation failure (logs/first-failed-seq/), round-1 first stale-resume pass (logs/first-failed-round1/), n=2 first targeted runner expectation pass (logs/first-failed-round1-n2/: handles must differ post-fix), verifier n=2 confinement first/second passes (logs/first-failed/verify-step39-n2-*.log, verifier-only). Final runner exit 0 failures=[], final verify 157/157 PASS (logs/verify-step39.log), compat + task-start-compat PASS backward-compatible confined to .pdca/. (6) Pinned LLVM 14.0.0 user-local absolute tools with recorded LD_LIBRARY_PATH, dotnet 10.0.401, gcc 11.4.0, target x86_64-pc-linux-gnu; DT_TEXTREL non-blocking as in accepted steps; no new .NET API beyond accepted host usage (no separate Context7 required); codegraph consulted first for C# (probe symbol RunSequential not in index — .pdca prototype outside the production index; production untouched, facts by reading/compiler/traces). Steps 24-38 artifacts hash-checked unchanged; n=1 candidate snapshots preserved in n1-snapshots/ (manifest pins).
+- Git policy: no commit before independent CHECK acceptance; no push/PR/fetch/tracking/GitHub-status/publication in this dispatch.
+- Executor exposed binding (self-report): opencode-go muse-ember-1.1 session ses_d468acdbdffeJOTrvQ3m9pcJ2C. Independence is driver to verify.
+- Frozen candidate pins (sha256):
+  - observation-step39.md sha256=04f10dff75a3ed839bbd71de8c5a168bcda15fc32f93a17079a1808a7816522e
+  - do-report-step39.md sha256=e4f5554d724591268b873a9c45af89fb6b92deb3f7ec35e86910d9b6b17ede16
+  - check-report-step39-r1.md sha256=bd4b1eae34f8f5fd08ff4b58b4468acded8877c2258b34a4c4ffa1db5a1e516b
+  - check-report-step39-r2.md sha256=c1761eff7c4b0fe2811fd1cb5b8ef1b0b30087db467bae14252ffeaca605cc02
+  - scout-step39-repeat-stale-token.md sha256=802f291f43e738d858e7e7c4c7cc1763585411adbed69b480c12ed5f8146ca5d
+  - repeat-stale-token-natural-reuse-round1.md sha256=7dccab7417aa3e7c27b85182516811749944156f52d7ea1b39385afdaa339437
+  - open_status39.py sha256=5b4cfe592888b47a5a187d09f03bc4fd455efa79c51f5d0633c7c2079c4951bd
+  - scaffold39.py sha256=1432c6da3c2069be0c0585e170add4ac5df04e58055919968fcfb401d47b2c2d
+  - patch_bridge39.py sha256=ba2781ff5f7cdce5db9cbd0573fe4d4206baed2c4663bb6f2078054ea1b31fe1
+  - patch_host39.py sha256=ed9d5e51fabd2e66df326d4e7d297a448192b44ce01eb0cf3319e4ceaeddffcc
+  - fix_first_attempt39.py sha256=d9c4f68447adc95a1811e9f7707f05e91c6a68e6df131e2c7f20884556b1f745
+  - fix_bridge_delta39.py sha256=e2bff254c74f62457812558ce39ada70dec45d26786956beef209b0e36141e5a
+  - run_step39.py sha256=0de13bb76a2bb3d0bb3cc8e66f00de08bf6b1468dad130a8e668370f1c482813
+  - verify_step39.py sha256=e09674b92c38e29bc078f9ca2898fa8059b1e5ffac8c3202b0a5a05920a614a2
+  - collect_compat39.py sha256=69ff0834fa86e96d3f6f7345d224439a070e031653c5b4911b37183c8ce885e9
+  - preserve_n1_39.py sha256=44c5754a8886f646237079e4bb4c22432501f9e979d566716968a76d6b2b4c54
+  - corrective_open39.py sha256=854a7809771238fb997af3ddc656398f471c9a58fbb03032f2f99acd75b75b8c
+  - patch_bridge39_n2.py sha256=bd358dd75e32f0e2826761ce89490a66448ca9f1481f8ece6ed99563bfe599f0
+  - fix_bridge_n2_include39.py sha256=a0940c85df1a148e12793bb3039b340512405ca5371be398b666a798ef27ee32
+  - patch_compiler39_n2.py sha256=4947f9e7501805f3c94ae1330feca3810d1d109fff8f6bc76b44bb942293ae56
+  - patch_runner39_n2.py sha256=1d33d8f8754aac4a319c72fe6878eb6174b97cd1269f90aaa5466610fd906416
+  - fix_probe_postfix39.py sha256=a77d7b9ffbb0858060b781f3ef8191b9d8ef1d352f903088d8b1f22e760cdbe6
+  - run_round1_probe39.py sha256=4fe26882e176e6e587bd8553e10c386f9f839bb704ce592230ef0b200249b8c7
+  - run_round1_probe39_n2.py sha256=2f0f3068c42e9639a800da5f73dd2320f92a9959de669f3fe39b2a177d5805de
+  - fix_round1n2_runner39.py sha256=f015351223b839747b3ee87e508d6b2b7e7e44574c65caac229572705396a4bd
+  - patch_verify39_n2.py sha256=eac482330d7f4377b2383d07f35e2f2fef3b2eeb0da0df0e1fcd6ede44c5a688
+  - fix_verify39_n2_confined.py sha256=7cb58ab92e589b047eb5a96353c8286d9fb28584b1535811986dc41aade91734
+  - fix_verify39_n2_confined2.py sha256=eb9c07cca86939545221953f3b4e70dd8f37afb0327bebc8cacee2be08f93ac3
+  - debug_diff39.py sha256=4c4cfe93b6bad83ef1207116c0635ebc809db888189a0260ab376d2eddef7d71
+  - freeze_round1_39.py sha256=0baf8ebf209afbe0de0f1c4745b0f143fd631e4fb62083e7c56352be94e44ce2
+  - copy_checkpoint_round1_39.py sha256=a22d4631d6b54570ff0caf408ab7eee7c6a1418ab250d756af44c558cfd26ef0
+  - make_ready39.py sha256=c8bd42554005beae596e8a1bb932cdb26864af5f5690e0e56409b5561e3a4e1c
+  - make_ready_recheck39.py sha256=be65e049456415ebeef36277f5dbbf853d709ed9dea76f4231ae9cae93d84e85
+  - build_packet39.py sha256=3024cef9c4478a29a37b1d7d45b9fcb1f1804659eeb2c9c0a9bec6db4c062eef
+  - build_packet39_n2.py sha256=f7aca4855c595f403201161c34659be03e799078d71ec3b009a99ebd11e7e3f0
+  - compiler/kolt_repeat_native.py sha256=a1477e108e33c9d0de6dd80aa26a8ccb8efc2de8bff705c1e77225d78c5ae504
+  - bridge/bridge.c sha256=f5a600811a0bb4bd960fcfe52781ae97880fe2eb57dc4894b5929fec65ace510
+  - host/Program.cs sha256=00eb8e60710873ebbd747bd0939c90445b962b02e89c4bd7d6f4ae8f40072ea0
+  - host-completed/MigrationCompletedHost.csproj sha256=c667efea670abb7630473b1168306a83687c924a8973bfd69f89c825d0e6bc94
+  - host-cancel/CancelHost.csproj sha256=37962d2aa021d3be0980cfa60add851d82b9283a1c3977ad0c992131db4de009
+  - host-sequential/Program.cs sha256=2fcd6e2bfaefa0e4560d71f761f96107a9789bf5b81e1229c3ce574e18618e23
+  - host-sequential/SequentialHost.csproj sha256=430823a4e7b5e85c93f9f35dc3da49346fc9ccaa273df7ff2a58629448575a1c
+  - round1-probehost/Program.cs sha256=f1374a60eeaaaad92bfa7fd5571974ac429549b57fd4255143569eb3e8e83eea
+  - round1-probehost/ProbeHost.csproj sha256=229b3efd66d4b9b93ab2e3ea90a27effdf3619379777eac3b1d8429fe6a9db58
+  - fixture-completed/Reader.cs sha256=7220b2e27c4fb1db1f57acc421c296483bf0e1085f6f70473b834939709e90c3
+  - fixture-completed/InteropProbe.csproj sha256=652f986a8d2bc70d925fd6b11ba86c43dddc889849cdfcd7f301edcf67b4d8a1
+  - fixture-pending/Reader.cs sha256=534d95e8d75fb8803d78e16d62e77a9b771bec3118149d8b09d3ae2eb27feb91
+  - fixture-pending/InteropProbe.csproj sha256=652f986a8d2bc70d925fd6b11ba86c43dddc889849cdfcd7f301edcf67b4d8a1
+  - fixture-cancel/Reader.cs sha256=c8514fb588efe8801c4eaa3641896ae9793ace711a3b6fcc87eadfd48b19deb5
+  - fixture-cancel/InteropProbe.csproj sha256=652f986a8d2bc70d925fd6b11ba86c43dddc889849cdfcd7f301edcf67b4d8a1
+  - inspector/Program.cs sha256=8016d9ffa69fb0a54edf223ea277ef0cfa7c17206e7e6decaff746f2ad3a54eb
+  - inspector/Step39Inspector.csproj sha256=96e1f7e25e89d89aa6d671c49658eb6b8f6dc6558758637d0f94525f536c465c
+  - samples/int-v1.kolt sha256=c1d563afb23305e40ef1b4f0c2c57f48676a2f00913da3461cfd8ef2ff223626
+  - samples/int-v2.kolt sha256=5561b818ffb87ce740485d2361aed4a30c4d3ec23664279ffde0461a637d8a95
+  - samples/migrationawait.kolt sha256=40a925bad38644880a4e74613944fce133b6bfce0e7847baab9b48d351b110e4
+  - samples/u-await-in-return.kolt sha256=80f9b410f1c4aec15a70e071ee98b52247448eefda038c5da0b6e18309aa7944
+  - samples/u-await-non-task.kolt sha256=2c2646b36caab9879b719957557bccaf23470a5f19bf783e52bc366b00424141
+  - samples/u-other-member.kolt sha256=0a2237857d0c267fa78e0549a1b4ed2805bda37d1fd4e740d835dd41770476b2
+  - samples/u-suspend.kolt sha256=ce2c8aa6a559d854d679c2356f15a059d392501bd18b186c9b3bc26854e1956e
+  - samples/u-suspending-call.kolt sha256=8c920e85af22e298764a2a0933b21bee91d4a066b4537ad0271850c3b35e5ab0
+  - samples/u-task-as-int.kolt sha256=b82c7985c7881d963d2e3cdf55ec59fd390ae1bb688472592786b60ef698af37
+  - samples/u-two-awaits.kolt sha256=386b46f5ad8c6d10285ab8911518891709cea5869cfb1a51cec49cc2b43e2fc0
+  - samples/u-unknown-call.kolt sha256=d069f67b79e70331d05a535f132436519095ca142d5787a836a7f4ef5cc3330a
+  - build/librepeat.so sha256=7c117c0663f675d7eedd4192d8cf3d1cc052500d46be255e14ba459cd35f7666
+  - build/metadata-descriptor-TAMPERED.json sha256=5f45df06af8c72029eb0c27ba21cb0680365ba9d931ebc92130906e2b80d467d
+  - build/metadata-descriptor.json sha256=222b103a3fb15f3520b59f7fc212b66411e8710aeb2da17fa851272f29c51308
+  - build/migrationawait-lowered.ll sha256=8288f97fc690681ac428b370d2edba57cf81b5b035a8ba06773035f3f8a6fbf5
+  - build/migrationawait.ll sha256=09c0e30a3bcab18914e0a069bf9e45b3272f8589698b878d43b9eac44b2284fd
+  - build/migrationawait.o sha256=cf0c5b912cb1b397675f5a9ab7958eb107c7b60a364a8ef916aef2f8a6f7af0c
+  - build/repeat-capability.json sha256=e5a30c9a503dbc57710727e0db690ed2ceabe5616e2c78f94645faf294e1e28b
+  - logs/artifact-manifest.log sha256=d36a8afffd5c9cd81218d48edab2d1c125966fa9f70e87eaaaef0d339b8f1f74
+  - logs/build-fixture-cancel.log sha256=e6053903dc8d6edc6f03d8d2b58827fbfa30c6c34f76d51875aa2d0f8756b46c
+  - logs/build-fixture-completed.log sha256=4c090d1ff9626a3d88affa52983f02e138dce6dbdcea7fc44e6fa35abd2881f7
+  - logs/build-fixture-pending.log sha256=7508d2b2f15f25ab592a5c97c37aca97c984646fd8df844bcc578cfe9d0f436a
+  - logs/build-host-cancel.log sha256=fdfb8fced2a7a43c91e7b84c1f5df48a8550c928d9ec533dfc56fd52be22b976
+  - logs/build-host-completed.log sha256=716ce09b1be8e3342a46d00ea5d0b7f8e611fc129f06422e026396ef886065e2
+  - logs/build-host-sequential.log sha256=f628dd74e22f5d7dcadfcafa1db85fe4d91946d5d2fbe125ba8ca0e20c3c5a5b
+  - logs/build-inspector.log sha256=3d06f23ad87d0300ee00616324d9b4cf95321324241e2353ba12cb4fe3fca25d
+  - logs/compat-step39.log sha256=75bac821768bd21d55abfce58dae8d3b30f5f751f3bbb32d574da7c982814850
+  - logs/compile-migrationawait.log sha256=055f99d9a549c237d766c5a1e6d8a1a78d10ff60289208fa8f6cfb5b2ba48e5b
+  - logs/compile-no-metadata.log sha256=273e4c0d9846e13173dffdee9ae92903e25a324ca3b6b0071ec95b2563fcfcd4
+  - logs/compile-tampered-metadata.log sha256=9a020af1650c4250ed9d39225b9244af2a79270d67ed1717caef1ff458794826
+  - logs/env-dotnet-version.log sha256=dad482c47a56c63691cd658d9ec0e6ce07a7e768ff6f49425ad78b5cfb252cef
+  - logs/env-gcc-version.log sha256=86c57ff89ceceb51e863743e4291b13a8c3c376c92cae6871c9744e973b5f749
+  - logs/env-git-branch.log sha256=1b780334670f6c802836a4ad12896d285d2d03f39ee1d66b93bce6bfc3d8f2d6
+  - logs/env-git-head.log sha256=7a76a1871c82146311e4721c2ce4a3487d3c6ccff61c126e7dc94396597917aa
+  - logs/env-git-status.log sha256=7ac5e1f0c67a070b745c027d10a6b57c9ec95d908e171327c21e65dd94166abd
+  - logs/env-git-toplevel.log sha256=91bd1ed90fde4c0807f7253deed444f668a8f816e240d45a7d5e51ad34bf49e0
+  - logs/env-llc-version.log sha256=7022e6e5b13f1550f9eed3f397ce0ad7375bc78e5f72938bbe5b743f6816e18b
+  - logs/env-llvm-config-version.log sha256=e02af058af4b61f4acfa98a7d8e6b1f20730347f24a3ad40890cbf831cd7065c
+  - logs/env-opt-version.log sha256=251718ec3945246d65890135be4143e71b6eeb17d7dae8ecac6acec536933b30
+  - logs/env-python-version.log sha256=4569eb2b714e3c5430c860d2a735bb2baef7a4550d0f98bee41f33b41f16ef9d
+  - logs/env-tool-identity.log sha256=7940f223f0d321fb0ad5535513b3e97ebe42de874c78bdbb1e7bddbbfb8309ea
+  - logs/external-checkpoint-copy-freeze-step39.log sha256=725d3043021ad63cf60319b1580897781ce0ddc672d76c6e1ac9c60b15eacc34
+  - logs/external-checkpoint-copy-round1-step39.log sha256=800a1eb827a7f9221dd2f1d3566387fa75bdf0610bd1243b283e7c1a40ffe0b9
+  - logs/link-migrationawait.log sha256=7cedd6d71821e3cfa6c6d6ba5245cdd5961beba21e12cdb7061644e9afcda24e
+  - logs/llc-migrationawait.log sha256=df5ee60fb24b01a7cf963dd371475e2534955798a73cf0f6a9cd440bd6ef849c
+  - logs/metadata-blob-compare.log sha256=5d94474e749568a893ce18b11e0a29f772ff5d6d71dacb325cce73188d7c1943
+  - logs/metadata-inspector-cancel.log sha256=82573f4df194cd1fc997fd87ff1d54701dd33c5a7fb082070214e6f7fca414f4
+  - logs/metadata-inspector-completed.log sha256=1984c570606eb42ee9b16c0b97fbcc08bf93468855236382bf4d7524778aa343
+  - logs/metadata-inspector-pending.log sha256=927edcb3b2e0fdf0ae97bb0e7b28c90941893baf15d3e0b445c0bbfa55621e17
+  - logs/metadata-inspector-step24.log sha256=8d9ef460e9c41b5f3c5c375e5cf2ebb17a7bba10673cea9326cce478a60197d8
+  - logs/nm-lib-migrationawait.log sha256=6e81588d0f54e1eb945639d0c6b21ede6650374f801eaebdfc0109bbfb36b76a
+  - logs/nm-migrationawait.log sha256=567bea21f1192fdc5fa36e855ad0a23cc88a9355c623240321de888e0a7705ad
+  - logs/objdump-lib-migrationawait.log sha256=b0bac680ecf1861a3b4e7df99211d28338149b06ec7120c731ffd4fcbeaf3d93
+  - logs/objdump-migrationawait.log sha256=3446b3b501bf4e7d02639a2be3fd115eaca288bd26be06953e1181f61a7945ce
+  - logs/opt-lower-migrationawait.log sha256=1d1623637df528e27cf4a7c94f90f3ec40be1fd73dc868a0754a72cf39adec25
+  - logs/opt-verify-migrationawait-lowered.log sha256=b666fbd857057f94e4e153c0e83052d0861d904b86e47be2af1de5a43d4606ab
+  - logs/opt-verify-migrationawait-pre.log sha256=c316f997833c9f1e2deaec7508d2730b2619e067630d079b1e6c78cf801b3a36
+  - logs/run-after-seed7.log sha256=7343d7950aaeb10071c04286aed532b69305f876d038046602b97d8d6618339e
+  - logs/run-fastcompleted-001.log sha256=b8a2c26cf232b875193a6ae084ca9faf38fc75bdcc5b028138878af342cdfe03
+  - logs/run-nocall-001.log sha256=f110ba13a7cc367ecc9620fe9b695325b4ba6e67fc3fb93a09a4c2db746faa8d
+  - logs/run-obtain-001.log sha256=f7538001928e1b10a76ee82f16908a97098f91a944e790702e1950f507e75dea
+  - logs/run-sequential-140-seed1000.log sha256=71931640cd22cb03e5aadcbc653934dff0704e85dace4786eee70c2889347809
+  - logs/run-sequential-200-seed7.log sha256=5479854cb2ed89090a7fa1a4321086674bf90d556526832579ffc63ed726d8b2
+  - logs/seq-summary.log sha256=efa745a84758be6e7b8164d7d3828c6201d51788a5d3781a586d6d25d70d9722
+  - logs/step38-pins.log sha256=65d32149c31098a6eb7cdb4442422b7bff1da3c39ea7dd34054b44ad1c2434a8
+  - logs/task-start-compat-step39.log sha256=f3e0c104822fbe760aec9eee428d498a105debebb01fc041615a692b2dd77190
+  - logs/unsupported-summary.log sha256=58b384ee758f2f84686447fca287ce391c906f2c939d92679a433ffa0bd2df0e
+  - logs/verify-step39-stdout.log sha256=26f0c4ca843296b57ffe52c866f3915ca672547544f129eb2ab4d1539e34754d
+  - logs/verify-step39.log sha256=06995b0741c276645ea6e5a81fb7381e4f3d99c94fd4e3f9a1ffc0a5d6de3ee4
+  - logs/first-failed-round1-n2/round1-n2-summary.log sha256=b8385fdfb53ab2714375b74def7364581db7c8bd4979722059b5342d07c871ee
+  - logs/first-failed-round1-n2/run-stale-query-seed7.log sha256=60cc48106adda3a764eb93e195c2440f40347ad1e13b1f0fa110545d932099f9
+  - logs/first-failed-round1/round1-summary.log sha256=eae9d099e8220043137c80a76f859af45710b6163a3a1f4bf11571cbf5e76f90
+  - logs/first-failed-round1/run-stale-resume-seed7.log sha256=92945825866cfb8a3748dfb264f36f75ec36f713b0156c47ac4016bd840e0656
+  - logs/first-failed-seq/run-sequential-140-seed1000.log sha256=1dc28a2c2af040442b95a27213c04bff27d97c2f01d85933de176ba883206062
+  - logs/first-failed-seq/run-sequential-200-seed7.log sha256=6615fe47da119a1a97044bde8d92d576bbb578d96b9cd6b128cc1e2d26ac2f62
+  - logs/first-failed-seq/seq-summary.log sha256=1de262d32602967f569242ee1c431fa2cee8f17e86665cc0016e8f1728abbd63
+  - logs/first-failed/build-host-sequential.log sha256=1023c9779b52691e01af84cf62b732e2a48776762167f5322711006c1e44361f
+  - logs/first-failed/run-nocall-001.log sha256=f110ba13a7cc367ecc9620fe9b695325b4ba6e67fc3fb93a09a4c2db746faa8d
+  - logs/first-failed/run-sequential-140-seed1000.log sha256=26b762c038fea66b9fc994402089319dd5453268aa4fffdcfd8fe2f7aaf23d63
+  - logs/first-failed/run-sequential-200-seed7.log sha256=fdb65dcd72e88bf63194a3f251a6dba416a199c13967d8892e77b62f791a9d04
+  - logs/first-failed/seq-summary.log sha256=47f9d623599617be4f960a595039fb3d8ecd33b7d3cdfd1b478d7ebc1e3a82ab
+  - logs/first-failed/verify-step39-firstpass.log sha256=ae9c0dd85a5e5ede631d49a59e8bd932ee332f02c6cd678ea68531aa0e42428d
+  - logs/first-failed/verify-step39-n2-firstpass.log sha256=1421801e91f109908f78d1662a1aeb83381297d61e6ca6e072a877ab8e62e8d7
+  - logs/first-failed/verify-step39-n2-secondpass.log sha256=1421801e91f109908f78d1662a1aeb83381297d61e6ca6e072a877ab8e62e8d7
+  - logs/round1-n2/build-probehost.log sha256=1628c68e60ca5f54a8889fef71d2e24ec8f6c700841f536cf75ea90cca324acc
+  - logs/round1-n2/identity.log sha256=d1d2ba905d1af1f4fff2061bc34727465d71d6ed5964609c6bd55494e37b825e
+  - logs/round1-n2/round1-n2-summary.log sha256=894e12c0b699cb9f105b96244196641ca26b9be39c629dddd4256c50106106b3
+  - logs/round1-n2/run-stale-ack-seed7.log sha256=0c5740a26c15db0aeac9ca5397decbff2c9c0f8c72a081eea10de6e67d0c87b7
+  - logs/round1-n2/run-stale-close-seed7.log sha256=7e37d035bea8c1c67894d1cc8f809ae76babaf592215dcad53386496043a8499
+  - logs/round1-n2/run-stale-query-seed1000.log sha256=1de2c5804a2dc622d53232befca8b194e0e3d83d5d29a29dd1370cd82ec84e33
+  - logs/round1-n2/run-stale-query-seed7.log sha256=2e9ca0ea545b63255bb210f194a8b0b67a6cf3ea09c48e1a085a72c9e1d4aa18
+  - logs/round1-n2/run-stale-release-seed7.log sha256=f4878471a4de5b8b8ae9d7762250b38c630eac3ed6cb4b88f30280e91ee4c966
+  - logs/round1-n2/run-stale-resume-seed7.log sha256=2797a7f00a7f8d152e3efc0beb8e1692edfed7c61649ac379b67c3e07f3594ad
+  - logs/round1/build-probehost.log sha256=9791bc5afc11050ced7026ada20e2cc8675f69ba957444dc209c75b616cd7f21
+  - logs/round1/identity.log sha256=01abad78ee8932af902cd68c765e7caf99de9723baf997658f2b14c97e72b925
+  - logs/round1/round1-summary.log sha256=f48efebd87337c2152fee6aade854376a9eb3adec5768809e221a48d6e801dac
+  - logs/round1/run-stale-ack-seed7.log sha256=1caf87002a0834b72e4125ecb179cb58c027a6cd3dd61eb5bebb9b06b14791f5
+  - logs/round1/run-stale-close-seed7.log sha256=7587ff597a3b8c788f098103026be3b26b6437ad1827cebb7f7d7f0605208a1f
+  - logs/round1/run-stale-query-seed1000.log sha256=92eb16eaa9d98b3f29e0632bf59469562dc8d7663894048efdb40bac1ec767c8
+  - logs/round1/run-stale-query-seed7.log sha256=63bd5e75969295941c3f2587ae83bb3a1241a7de7bbadeea0f9b920820a94999
+  - logs/round1/run-stale-release-seed7.log sha256=c9c4e6ca58fc337412ef9dd6e4896dfe68da19e7cd05993d79420e0a636b42b5
+  - logs/round1/run-stale-resume-seed7.log sha256=629de84baeec453a0d2a9b8691ed7d646127209033ef64d656ea1b2795319051
+  - n1-snapshots/bridge__bridge.c sha256=12ddfa9a4eaf5d3ba577aa967007d4a39f44518757be8c3b62b5f0d33db6950a
+  - n1-snapshots/build__librepeat.so sha256=e6e04e0b76bbfd8834c4e5b5fc0a594fdfee0c381b763d080cc56110a21e5cd3
+  - n1-snapshots/build__migrationawait-lowered.ll sha256=0ae05f3c3f57c6ccc46fe15b9b7fb181002bfdbbf592de61d687b54968af8733
+  - n1-snapshots/build__migrationawait.ll sha256=541373ca68081fa77e2a4985bbb9e5cba7c49c675a1b7f68357c6311e5f5e31b
+  - n1-snapshots/check-packet-step39-pending-attestation.md sha256=f3c537e092dee98062f10b65d6ff0b064e1f8c29d9206957c0703018be2c522d
+  - n1-snapshots/check-receipt-step39-ready.md sha256=35bed14fa9962b91323ffe8e2ced3db7c8356aea1af322119ab9bbdf7cecc176
+  - n1-snapshots/check-receipt-step39-recheck-ready.md sha256=1d578e8657b641006ef7e22af265e7b730e043a982554195fd0b46dcc972683a
+  - n1-snapshots/check-report-step39-r1.md sha256=bd4b1eae34f8f5fd08ff4b58b4468acded8877c2258b34a4c4ffa1db5a1e516b
+  - n1-snapshots/check-report-step39-r2.md sha256=c1761eff7c4b0fe2811fd1cb5b8ef1b0b30087db467bae14252ffeaca605cc02
+  - n1-snapshots/compiler__kolt_repeat_native.py sha256=7212801888aeded13c917347ef67ed6465800fbbde65ff7b78b9d039db626c1d
+  - n1-snapshots/do-report-step39.md sha256=f5d3dbe3ff0c6325465d5ec706bbf4a2f00617bdfd535fca46e8b4cefff78b3c
+  - n1-snapshots/host-sequential__Program.cs sha256=2fcd6e2bfaefa0e4560d71f761f96107a9789bf5b81e1229c3ce574e18618e23
+  - n1-snapshots/host__Program.cs sha256=00eb8e60710873ebbd747bd0939c90445b962b02e89c4bd7d6f4ae8f40072ea0
+  - n1-snapshots/manifest.log sha256=c51a5644f5a6842682315bc469532efd00bb9cd0d70f1d29b15e3cf11d7a710f
+  - n1-snapshots/observation-step39.md sha256=0a2ce4643a002dd4af5b815e3e432331cf5f8d16a18b696cde7c810c8d212d37
+  - n1-snapshots/repeat-stale-token-natural-reuse-round1.md sha256=7dccab7417aa3e7c27b85182516811749944156f52d7ea1b39385afdaa339437
+  - n1-snapshots/scout-step39-repeat-stale-token.md sha256=802f291f43e738d858e7e7c4c7cc1763585411adbed69b480c12ed5f8146ca5d
+  - n1-snapshots/status-n1-frozen.md sha256=af3fb6a3c3cd8c3101fa02075bd681de8b777403dc56e443829fc7c658ffce78
+- Evidence pointers (full logs under evidence root):
+  - observation-step39.md (§9 corrective n=2) — generation-aware protocol, IR confinement, post-fix probe outcomes, preserved-path reruns and limits.
+  - logs/run-sequential-200-seed7.log, logs/run-sequential-140-seed1000.log — corrected-candidate series (>128 cycles/process, per-cycle cleanup, stage-13 predecessor/cleanup refusals with unchanged INT_MIN outcomes).
+  - logs/run-fastcompleted-001.log, logs/run-after-seed7.log, logs/run-obtain-001.log — canonical controls on the corrected library.
+  - logs/round1-n2/run-stale-{query-seed7,query-seed1000,resume-seed7,ack-seed7,release-seed7,close-seed7}.log + logs/round1-n2/round1-n2-summary.log — post-fix targeted natural-reuse probes (refusal, no mutation, normal cycle-9 completion) vs preserved n=1 interference traces in logs/round1/.
+  - logs/round1/round1-summary.log + run-stale-*.log — n=1 regression baseline (interference) on library e6e04e0b… (snapshots in n1-snapshots/).
+  - logs/seq-summary.log — corrected canonical/sequential rows + candidate hashes.
+  - logs/metadata-inspector-*.log, logs/metadata-blob-compare.log, build/metadata-descriptor.json, build/repeat-capability.json — exact resolved CLR declaration + capability.
+  - logs/compile-*.log, opt-verify-*-pre.log, opt-lower-*.log, opt-verify-*-lowered.log, llc-*.log, nm-*.log, objdump-*.log, objdump-lib-*.log, link-*.log — argv/exit per stage; logs/unsupported-summary.log — 2 binding probes exit 1 no output.
+  - logs/first-failed/, logs/first-failed-seq/, logs/first-failed-round1/, logs/first-failed-round1-n2/ — preserved dev failures (labelled by attempt).
+  - logs/verify-step39.log + logs/verify-step39-stdout.log — 157/157 PASS (corrective n=2; historical n=1: 133/133 preserved in n1-snapshots/logs); logs/compat-step39.log, logs/task-start-compat-step39.log — backward-compatible PASS; logs/step38-pins.log — accepted Step 38 artifacts hash-checked; logs/round1-n2/identity.log — corrected candidate pins.
+  - do-report-step39.md (Corrective n=2 section) — DO summary of the fix, regression evidence and non-claims.
+- CHECK independence/evidence note: candidate frozen; any CHECK-directed observation must be recorded as a new run/evidence under this evidence root, candidate unchanged unless CHECK routes a defect to DO.
+
+<!-- end CHECK handoff -->

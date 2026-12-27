@@ -1,0 +1,39 @@
+PASS pin step38 compiler/kolt_cost_native.py
+PASS pin step38 observation-step38.md
+PASS pin step38 bridge/bridge.c
+PASS pin step38 host/Program.cs
+PASS pin step38 fixture-completed/Reader.cs
+PASS pin step38 fixture-pending/Reader.cs
+PASS pin step38 fixture-cancel/Reader.cs
+PASS pin step38 samples/migrationawait.kolt
+PASS pin step38 build/migrationawait.ll
+PASS compiler byte-identical to step38 compiler
+PASS canonical host byte-identical to step38 host
+PASS sample byte-identical
+PASS pre-IR byte-identical to step38 pre-IR
+PASS fixture-completed reader byte-identical to step38
+PASS fixture-pending reader byte-identical to step38
+PASS fixture-cancel reader byte-identical to step38
+PASS lowered IR identical to step38 except ModuleID path line
+PASS bridge sha pinned
+PASS bridge: no 128 registry max
+PASS bridge: no singleton released-token guard
+PASS bridge: no per-operation calloc token
+PASS bridge: pool/ring bounds 8
+PASS bridge: token layout 88 asserted
+PASS bridge: generation field at +84
+PASS bridge: non-live release no-deref note
+PASS bridge: round-robin pool hand-out
+PASS bridge: retired FIFO eviction
+PASS bridge: pool exhaustion explicit
+PASS bridge export kolt_clr_bridge_live_token_count
+PASS bridge export kolt_clr_bridge_retired_token_count
+PASS bridge export kolt_clr_bridge_ownership_active_count
+PASS bridge export kolt_clr_bridge_ownership_retained_count
+PASS bridge export kolt_clr_bridge_token_pool_slots
+PASS bridge export kolt_clr_bridge_token_generation_seq
+PASS bridge export kolt_clr_token_generation
+Traceback (most recent call last):
+  File "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step39/verify_step39.py", line 74, in <module>
+    check(seg.index("kolt_token_retired_index(token) >= 0") < seg.index("KOLT_OWNERSHIP_OPEN) {"), "bridge: ownership retired check precedes OPEN acquire (step36 order)")
+ValueError: substring not found

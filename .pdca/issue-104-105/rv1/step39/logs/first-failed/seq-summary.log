@@ -1,0 +1,14 @@
+# step39 canonical + sequential summary recorded_utc=2026-12-27T21:48:02Z
+pre-ir-sha256=541373ca68081fa77e2a4985bbb9e5cba7c49c675a1b7f68357c6311e5f5e31b exit=0 ok=True result_line=compiler byte-identical to step38; expected identical to accepted step38 pre-IR
+lowered-ir-sha256=0ae05f3c3f57c6ccc46fe15b9b7fb181002bfdbbf592de61d687b54968af8733 exit=0 ok=True result_line=recorded
+fastcompleted-seed7 exit=0 ok=True result_line=RESULT=OK mode=fastcompleted result=42 seed=7 invocations=1 bridgeRead=1 bridgeRegister=0 claim=0 destroys=2 tokenRelease=1/0 retiredResume=-2147483648 retiredAck=-2147483648 retiredClaim=0
+after-seed7 exit=0 ok=True result_line=RESULT=OK mode=after result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=0 continuationEnter=1 claim=1 origin=1 resume_count=1 ack_result=-2147483647 destroys=2 tokenRelease=1/0 retiredResume=-2147483648 retiredAck=-2147483648 retiredClaim=1 loopDispatched=3 allocRoots=1 releaseCount=1 aTid=769256 beforeTid=769256 afterTid=769257 probeBeforeSeq=1 probeAfterSeq=1 aAliveAtAfter=1 aAliveAtContinuationEnter=1 faultKind=0 faultCode=0 faultExtracts=0 resultExtracts=1 faultType= faultMessage= bridgeIsCanceled=1 bridgeCancelCode=0 outcomeKind=0 outcomeCode=0 cancelFlag=0 cancelCode=0 cancelExtracts=0 raceSuccessRet=-1 raceCancelRet=-1 raceSuccessOsTid=-1 raceCancelOsTid=-1 gcCompleted=0 gcGen0Delta=0 gcGen1Delta=0 gcGen2Delta=0 gcGen2BeforeCollect=-1 gcGen2AfterCollect=-1 ownTeardownRet=-999 ownTeardownOsTid=-1 ownTeardownJoined=False ownershipStateAfterResume=3
+obtain exit=0 ok=True result_line=RESULT=OK mode=obtain handle=1 invocations=1 bridgeRead=1 allocRoots=1 releaseCount=1
+nocall-seed7 exit=11 ok=False result_line=RESULT=FAIL mode=nocall result=1122359040 seed=7 invocations=1 bridgeRead=1
+sequential-200-seed7 exit=127 ok=False result_line= problems=['cycle_ok_count=0 expected=200', 'prev_probe_count=0 expected=199', 'pid mismatch BEGIN/SUMMARY']
+sequential-140-seed1000 exit=127 ok=False result_line= problems=['cycle_ok_count=0 expected=140', 'prev_probe_count=0 expected=139', 'pid mismatch BEGIN/SUMMARY']
+librepeat_sha256=e6e04e0b76bbfd8834c4e5b5fc0a594fdfee0c381b763d080cc56110a21e5cd3
+bridge_sha256=12ddfa9a4eaf5d3ba577aa967007d4a39f44518757be8c3b62b5f0d33db6950a
+compiler_sha256=7212801888aeded13c917347ef67ed6465800fbbde65ff7b78b9d039db626c1d
+sequential_host_sha256=1cebc971dfb4bd7d6134805c0e3752c68a9f1b3cb6500131c7018c57c6447864
+canonical_host_sha256=00eb8e60710873ebbd747bd0939c90445b962b02e89c4bd7d6f4ae8f40072ea0
