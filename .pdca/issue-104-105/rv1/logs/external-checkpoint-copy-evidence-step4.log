@@ -1,0 +1,25 @@
+step4 evidence-round checkpoint copy — evidence record (action step4-task-start-compat round 1)
+source:      /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+destination: /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+mode: copy (overwrite; designated external path only)
+HEAD (verified pre-copy): 83dc1f64040ede00752b1e07b152854bc115a68f (git exit 0)
+branch: experiment/104-105-native-async (git exit 0)
+pre-copy UTC: 2026-12-27T09:56:53Z
+pre-copy source sha256:      7a0996614ac58780f7063e1d082c21928b865c2f9f7715ceeb9fb8c1b0208e7c
+pre-copy destination sha256: 3ad43c163e9ffa0116ccc96c5ee68ba03528c092b521255a49b24301660fc4f1
+copy command: cp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+copy exit: 0
+copy stdout: '' stderr: ''
+post-copy UTC: 2026-12-27T09:56:53Z
+cmp command: cmp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+cmp exit: 0
+cmp stdout: '' stderr: ''
+post-copy sha256 source:      7a0996614ac58780f7063e1d082c21928b865c2f9f7715ceeb9fb8c1b0208e7c
+post-copy sha256 destination: 7a0996614ac58780f7063e1d082c21928b865c2f9f7715ceeb9fb8c1b0208e7c
+sizes: source=100763 destination=100763
+mtimes UTC: source=2026-12-27T09:56:51Z destination=2026-12-27T09:56:53Z
+hashes equal post-copy: yes
+cmp exit 0 and hashes equal: yes
+authorization: standing primary designation for this exact external path (boundary attestation); each refresh needs fresh primary pair verification + attestation before reliance
+attestation: PENDING fresh primary independent comparison of this evidence pair; status kept byte-identical pending attestation (no status modification after copy); no final ready receipt in this dispatch
+scope: evidence-round copy only — no other external writes, no product change, no commit/push/PR/publication

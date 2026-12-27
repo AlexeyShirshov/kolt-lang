@@ -1,0 +1,19 @@
+# external checkpoint copy — Step 4 boundary (refresh of standing designated path)
+executor=outgoing Step 3 writer (idle after this boundary write)
+recorded_utc=2026-12-27T09:46:44Z
+command=cp .pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+cp_exit=0
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+external=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+sha256_source=0ddc923e51e446875711d9d0bd29b2f927effd7998590da0aca6228bbc6225ab
+sha256_external=0ddc923e51e446875711d9d0bd29b2f927effd7998590da0aca6228bbc6225ab
+cmp_exit=0
+sizes_bytes=80550/80550
+mtimes=2026-12-27 14:46:41.981727521 +0500 / 2026-12-27 14:46:44.223859222 +0500
+head=83dc1f64040ede00752b1e07b152854bc115a68f
+branch=experiment/104-105-native-async
+status_changed_after_copy=false (standing rule: no status write after this copy pending fresh primary attestation)
+attestation=PENDING primary; no reliance on this pair until attested
+plan=.pdca/issue-104-105/rv1/plan-step4-boundary.md sha256=5ff3ddad84cc27b18abaa2dea8edfa3b056966c3ae22116dda7511173b823bf9
+counters=outgoing N=3/r=1/n=1/3 closed; ACT advance N=3->N=4 recorded before fresh-executor opening; Step 4 authorized NOT opened
+prior_attested_pair=0555186ff5313382c588003c55f31663f18dd79c7aac73caef1673f34baefff7 (step-3 freeze; superseded by this boundary pair once attested)
