@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+import datetime, hashlib, os
+WT="/home/alex/sources/kolt-lang-worktrees/issue-104-105"
+STATUS=WT+"/.pdca/status/issue-104-105.md"
+STEP=WT+"/.pdca/issue-104-105/rv1/step18"
+SES=os.environ.get("OPENCODE_SESSION_ID","ses_d481fa8eeffecjHp6uiqWj3o46")
+NOW=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def sha(p): return hashlib.sha256(open(p,"rb").read()).hexdigest()
+obs=sha(STEP+"/observation-step18.md"); dorep=sha(STEP+"/do-report-step18.md"); pkt=sha(STEP+"/check-packet-step18-pending-attestation.md")
+host=sha(STEP+"/src/host.cpp")
+t=open(STATUS).read()
+def rep(old,new):
+    global t
+    assert old in t, old[:140]
+    t=t.replace(old,new,1)
+i=t.index("18 → basis:")
+j=t.index("→ verdict:",i)
+seg=t[i:j]
+assert "candidate FROZEN" not in seg
+seg=seg.replace("overlay pdca-coder) ", f"overlay pdca-coder; candidate FROZEN pending primary attestation (host sha256 {host}; observation sha256 {obs}) ",1)
+t=t[:i]+seg+t[j:]
+rep(f"Step 18 opened at n=1 by fresh sole writer {SES} under N=18/r=1/n=1/3, manual",
+    f"Step 18 opened at n=1 by fresh sole writer {SES} under N=18/r=1/n=1/3, manual; Step 18 candidate FROZEN pending attestation")
+rep(f"Step 18 opened at n=1 by fresh sole writer {SES} под N=18/r=1/n=1/3 против этой пары.",
+    f"Step 18 opened at n=1 by fresh sole writer {SES} под N=18/r=1/n=1/3 против этой пары. Step 18 candidate FROZEN pending attestation (host sha256 {host}; observation sha256 {obs}; do-report sha256 {dorep}); freeze-копия этого status в designated external path выполняется после этой финальной записи; доказательство — logs/external-checkpoint-copy-freeze-step18.log; аттестация пары PENDING primary, до неё reliance нет и ready receipt не выпускается; status после копии не изменяется до свежей аттестации.")
+rep("pending (DO started at n=1; candidate in progress under .pdca/issue-104-105/rv1/step18/).",
+    f"Кандидат заморожен pending primary attestation + CHECK: .pdca/issue-104-105/rv1/step18/do-report-step18.md (sha256 {dorep}); наблюдение step18/observation-step18.md (sha256 {obs}). Продукт: step18/src/host.cpp (sha256 {host}; синхронный тайминг-хост без файла и без libuv: hook-submit после ack, молчаливые адаптеры, интервалы entry t0->t1 и resume t2->t3 вокруг сгенерированных вызовов, gap/destroy вне пары) на принятых сгенерированных вариантах шага 17 (общий post-lowering sha256 8603e0bd…551; build/run-001 o0.ll 7bb0bb54…f88 / o2.ll 6a9f22d5…b4d / o0.o f47d59bb…2e0 / o2.o 63145f93…925 байт-идентичны шагу 17; host-o0 sha256 f654e9da…db72d23f, host-o2 sha256 f36ebd96…ab1e9380). Лечение O0/O2 = opt default + llc на принятом post-lowering; хост g++ -O2 идентичен в обеих ветвях (фон), без -luv/--wrap. Результаты всех 8 ячеек ×3 прогонов: seed=63, warmup=500, measured=2000 подтверждённых пар в каждой ячейке (pending yield -> ack -> hook publish -> ровно один resume той же frame result_valid=true -> отдельный destroy), LIBUV_CALLED_TOTAL=0; indirect ENTRY callq *%reg при O0 и O2 в измеряемом коде, selected_fn_ptr равен ramp в каждой строке; медианы pair_ns small 54–65 / large 75–97 нс (один процесс-шум run-003 O0/direct/large 152 нс сохранён); предел различимости ~1 квант (≈11 нс) при калибровке now() 22–32 нс — direct/indirect и O0/O2 не различимы и так отмечено, порога нет. Evidence: run_timing ×3 190/190 PASS; verify 278/278 PASS (first-failed 277/278 верификатора сохранён); probe-wrongseed 15/15 expected-negative; compat + task-start-compat PASS (17 коммитов, 709 tracked только под .pdca/, ignored step18 — 30). CHECK-пакет: check-packet-step18-pending-attestation.md (sha256 {pkt}; PENDING attestation, не ready receipt). Вердикт принадлежит CHECK.")
+rep("- .pdca/status/issue-104-105.md → открытие шага 18 (память/координаты/Checkpoint/Step 18 record/Progress log); история шагов 1–17, исторический STOP и retrospective-campaign.md сохранены без изменений",
+    f"""- .pdca/status/issue-104-105.md → открытие+freeze шага 18 (память/координаты/Checkpoint/Step 18 record/Progress log); история шагов 1–17, исторический STOP и retrospective-campaign.md сохранены без изменений
+- .pdca/issue-104-105/rv1/step18/src/host.cpp → тайминг-хост шага 18 (hook без libuv/файла, интервалы entry/resume, молчаливые адаптеры)
+- .pdca/issue-104-105/rv1/step18/build/run-001|002|003/{{o0,o2}}.{{ll,o}},host-o0,host-o2 → per-run IR/объекты/executable из принятого post-lowering шага 17 (байт-идентичны каноническим шага 17 и по прогонам)
+- .pdca/issue-104-105/rv1/step18/{{observation-step18.md, do-report-step18.md, check-packet-step18-pending-attestation.md}} → наблюдение, DO-отчёт, CHECK-пакет pending attestation
+- .pdca/issue-104-105/rv1/step18/{{run_timing.py, verify_step18.py, probe_wrongseed.py, collect_compat18.py, aggregate_table.py, open_status18.py, freeze_status18.py, copy_checkpoint_freeze18.py, build_packet18.py}} → раннер/верификатор/проба/compat/агрегат и bookkeeping-скрипты
+- .pdca/issue-104-105/rv1/step18/logs/* → свидетельства (runs 001–003 PASS 190/190, verify 278/278 + first-failed 277/278, probe 15/15, compat/task-start PASS, aggregate)""")
+rep("коммита до независимого CHECK нет (политика: только принятый шаг), push/PR/merge/fetch/remote/tracking-изменения запрещены и не выполнялись.\n\n#### Progress log\n\nСм. общий `## Progress log` ниже (шаг 18, cycle 18, r1, attempt 1).",
+    "коммита до независимого CHECK нет (политика: только принятый шаг), push/PR/merge/fetch/remote/tracking-изменения запрещены и не выполнялись. Freeze-копия этого status в designated external path выполняется после этой финальной freeze-записи (лог: logs/external-checkpoint-copy-freeze-step18.log); аттестация пары PENDING primary, status после копии не изменяется до свежей аттестации, ready receipt до неё не выпускается.\n\n#### Progress log\n\nСм. общий `## Progress log` ниже (шаг 18, cycle 18, r1, attempt 1).")
+row1=f"{NOW} | DO | r1 | n=1 | runs recorded (recording-time row; per-run UTC inside logs): run_timing runs 001–003 from accepted Step 17 post-lowering sha256 8603e0bd…551: O0 opt default<O0>+llc -O0 and O2 opt default<O2>+llc -O2 objects/IR byte-identical to Step 17 canonical run-001 (o0 f47d59bb…, o2 63145f93…) with identical step18 hosts (g++ -O2, no -luv/no --wrap) and 8 executions per run (direct/indirect x small/large, seed=63 warmup=500 measured=2000): every iteration pending yield (done_before=0), acknowledgement then single hook publish (tag=1 count=15 first=104, source=HOOK libuv_called=0), exactly one resume of the same frame result_valid=true, separate destroy; NO file/libuv in measured path (exe/object undefined uv_* absent); indirect entry machine code callq *%reg at O0+O2 with selected_fn_ptr=ramp ptr every TIMING line; intervals entry t0->t1 resume t2->t3 pair=entry+resume ns on 2000 confirmed pairs/cell, gap (ack/publish) and destroy excluded and reported separately; calibration now() n=10000/process median 22 or 32 ns, observed quantum ~11 ns — pair medians small 54–65 ns, large 75–97 ns (one whole-process noisy cell run-003 O0/direct/large median 152 ns preserved), direct-vs-indirect and O0-vs-O2 within ~1–2 quanta NOT distinguishable, no threshold; 190/190 PASS each run exit 0; wrong-seed probe 15/15 expected-negative (result_valid=false exit 1); verify 278/278 PASS (first pass 277/278 verifier-logic bug preserved first-failed, candidate unchanged); compat + task-start-compat PASS (17 commits, 709 tracked .pdca-only, ignored step18 30); accepted Step 9/10/15/17 artifacts hash-unchanged; no production/normal-build changes | step18/logs/run-step18-run-*.log; verify-step18.log; probe-wrongseed-step18.log; compat-step18.log; task-start-compat-step18.log\n"
+row2=f"{NOW} | DO | r1 | n=1 | Step 18 candidate FROZEN pending attestation (host sha256 {host}; observation sha256 {obs}; do-report sha256 {dorep}; check-packet sha256 {pkt} — PENDING, not a ready receipt; runs 001–003 PASS 190/190, verify 278/278, wrong-seed 15/15, compat PASS); final status written BEFORE external checkpoint copy this dispatch; status unchanged after copy until fresh primary attestation; no ready receipt before attestation; CHECK not run; no commit/push/PR/fetch/provisioning | step18/do-report-step18.md; step18/check-packet-step18-pending-attestation.md; logs/external-checkpoint-copy-freeze-step18.log (written at copy)\n"
+assert t.endswith("\n")
+t=t+row1+row2
+open(STATUS,"w").write(t)
+print(f"frozen step18 utc={NOW} obs={obs} dorep={dorep} pkt={pkt} post_sha={sha(STATUS)} size={os.path.getsize(STATUS)}")

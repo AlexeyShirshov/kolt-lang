@@ -1,0 +1,72 @@
+# Step 18 corrective recomputation from saved TIMING lines (no new runs)
+recorded_utc=2026-12-27T14:29:25Z
+quantile=linear interpolation at q*(n-1); intervals below are p10-p90 of pair_ns
+run-001 o0 direct small entry_med=32.0 entry_p10=21.0 entry_p90=33.0 resume_med=32.0 resume_p10=21.0 resume_p90=33.0 pair_med=64.0 pair_p10=53.0 pair_p90=65.0 pair_mean=60.8 pair_min=53 pair_max=204
+run-001 o0 direct large entry_med=43.0 entry_p10=32.0 entry_p90=43.0 resume_med=43.0 resume_p10=32.0 resume_p90=43.0 pair_med=76.0 pair_p10=75.0 pair_p90=86.0 pair_mean=95.1 pair_min=64 pair_max=31300
+run-001 o0 indirect small entry_med=32.0 entry_p10=21.0 entry_p90=33.0 resume_med=32.0 resume_p10=21.0 resume_p90=33.0 pair_med=64.0 pair_p10=53.0 pair_p90=65.0 pair_mean=70.5 pair_min=42 pair_max=11480
+run-001 o0 indirect large entry_med=43.0 entry_p10=32.0 entry_p90=43.0 resume_med=43.0 resume_p10=32.0 resume_p90=43.0 pair_med=76.0 pair_p10=75.0 pair_p90=86.0 pair_mean=85.3 pair_min=64 pair_max=8405
+run-001 o2 direct small entry_med=32.0 entry_p10=21.0 entry_p90=33.0 resume_med=32.0 resume_p10=21.0 resume_p90=33.0 pair_med=54.0 pair_p10=53.0 pair_p90=65.0 pair_mean=60.0 pair_min=42 pair_max=183
+run-001 o2 direct large entry_med=43.0 entry_p10=32.0 entry_p90=43.0 resume_med=32.0 resume_p10=32.0 resume_p90=43.0 pair_med=75.0 pair_p10=64.0 pair_p90=86.0 pair_mean=83.0 pair_min=64 pair_max=11855
+run-001 o2 indirect small entry_med=32.0 entry_p10=21.0 entry_p90=33.0 resume_med=32.0 resume_p10=21.0 resume_p90=33.0 pair_med=54.0 pair_p10=53.0 pair_p90=65.0 pair_mean=57.8 pair_min=43 pair_max=118
+run-001 o2 indirect large entry_med=43.0 entry_p10=32.0 entry_p90=43.0 resume_med=33.0 resume_p10=32.0 resume_p90=43.0 pair_med=75.0 pair_p10=64.0 pair_p90=86.0 pair_mean=75.7 pair_min=64 pair_max=150
+run-002 o0 direct small entry_med=32.0 entry_p10=22.0 entry_p90=54.0 resume_med=32.0 resume_p10=22.0 resume_p90=54.0 pair_med=64.0 pair_p10=54.0 pair_p90=108.0 pair_mean=72.7 pair_min=53 pair_max=764
+run-002 o0 direct large entry_med=43.0 entry_p10=32.0 entry_p90=43.0 resume_med=43.0 resume_p10=32.0 resume_p90=43.0 pair_med=86.0 pair_p10=75.0 pair_p90=86.0 pair_mean=82.6 pair_min=74 pair_max=161
+run-002 o0 indirect small entry_med=32.0 entry_p10=22.0 entry_p90=33.0 resume_med=32.0 resume_p10=22.0 resume_p90=33.0 pair_med=64.0 pair_p10=54.0 pair_p90=65.0 pair_mean=62.9 pair_min=53 pair_max=237
+run-002 o0 indirect large entry_med=43.0 entry_p10=43.0 entry_p90=43.0 resume_med=64.0 resume_p10=53.0 resume_p90=65.0 pair_med=97.0 pair_p10=96.0 pair_p90=108.0 pair_mean=104.2 pair_min=85 pair_max=946
+run-002 o2 direct small entry_med=32.0 entry_p10=22.0 entry_p90=33.0 resume_med=32.0 resume_p10=21.0 resume_p90=33.0 pair_med=64.0 pair_p10=53.0 pair_p90=65.0 pair_mean=60.2 pair_min=53 pair_max=172
+run-002 o2 direct large entry_med=43.0 entry_p10=33.0 entry_p90=43.0 resume_med=33.0 resume_p10=32.0 resume_p90=43.0 pair_med=76.0 pair_p10=75.0 pair_p90=86.0 pair_mean=79.4 pair_min=64 pair_max=699
+run-002 o2 indirect small entry_med=32.0 entry_p10=32.0 entry_p90=33.0 resume_med=32.0 resume_p10=21.0 resume_p90=33.0 pair_med=64.0 pair_p10=54.0 pair_p90=65.0 pair_mean=61.5 pair_min=53 pair_max=183
+run-002 o2 indirect large entry_med=43.0 entry_p10=32.0 entry_p90=43.0 resume_med=33.0 resume_p10=32.0 resume_p90=43.0 pair_med=75.5 pair_p10=75.0 pair_p90=86.0 pair_mean=79.4 pair_min=64 pair_max=183
+run-003 o0 direct small entry_med=32.0 entry_p10=22.0 entry_p90=33.0 resume_med=32.0 resume_p10=22.0 resume_p90=33.0 pair_med=64.0 pair_p10=53.0 pair_p90=66.0 pair_mean=68.5 pair_min=42 pair_max=2307
+run-003 o0 direct large entry_med=76.0 entry_p10=65.0 entry_p90=119.0 resume_med=76.0 resume_p10=65.0 resume_p90=87.0 pair_med=152.0 pair_p10=130.0 pair_p90=195.1 pair_mean=161.2 pair_min=108 pair_max=791
+run-003 o0 indirect small entry_med=32.0 entry_p10=22.0 entry_p90=33.0 resume_med=32.0 resume_p10=22.0 resume_p90=33.0 pair_med=64.0 pair_p10=53.0 pair_p90=66.0 pair_mean=61.8 pair_min=53 pair_max=540
+run-003 o0 indirect large entry_med=43.0 entry_p10=33.0 entry_p90=44.0 resume_med=43.0 resume_p10=32.0 resume_p90=44.0 pair_med=86.0 pair_p10=75.0 pair_p90=88.0 pair_mean=83.5 pair_min=64 pair_max=487
+run-003 o2 direct small entry_med=32.0 entry_p10=22.0 entry_p90=33.0 resume_med=32.0 resume_p10=22.0 resume_p90=33.0 pair_med=64.0 pair_p10=53.0 pair_p90=66.0 pair_mean=65.3 pair_min=53 pair_max=10178
+run-003 o2 direct large entry_med=54.0 entry_p10=43.0 entry_p90=65.0 resume_med=43.0 resume_p10=32.0 resume_p90=44.0 pair_med=97.0 pair_p10=86.0 pair_p90=109.0 pair_mean=95.9 pair_min=75 pair_max=216
+run-003 o2 indirect small entry_med=32.0 entry_p10=22.0 entry_p90=33.0 resume_med=32.0 resume_p10=21.0 resume_p90=33.0 pair_med=55.0 pair_p10=53.0 pair_p90=66.0 pair_mean=60.2 pair_min=42 pair_max=259
+run-003 o2 indirect large entry_med=43.0 entry_p10=32.0 entry_p90=44.0 resume_med=33.0 resume_p10=32.0 resume_p90=44.0 pair_med=76.0 pair_p10=66.0 pair_p90=87.1 pair_mean=85.5 pair_min=64 pair_max=14910
+
+## direct vs indirect (pair_ns median difference = |direct-indirect|, rounded texts use exact medians)
+run-001 o0 small direct_med=64.0[53.0,65.0] indirect_med=64.0[53.0,65.0] absdiff=0.0 overlap_width=12.0
+run-001 o0 large direct_med=76.0[75.0,86.0] indirect_med=76.0[75.0,86.0] absdiff=0.0 overlap_width=11.0
+run-001 o2 small direct_med=54.0[53.0,65.0] indirect_med=54.0[53.0,65.0] absdiff=0.0 overlap_width=12.0
+run-001 o2 large direct_med=75.0[64.0,86.0] indirect_med=75.0[64.0,86.0] absdiff=0.0 overlap_width=22.0
+run-002 o0 small direct_med=64.0[54.0,108.0] indirect_med=64.0[54.0,65.0] absdiff=0.0 overlap_width=11.0
+run-002 o0 large direct_med=86.0[75.0,86.0] indirect_med=97.0[96.0,108.0] absdiff=11.0 DISJOINT
+run-002 o2 small direct_med=64.0[53.0,65.0] indirect_med=64.0[54.0,65.0] absdiff=0.0 overlap_width=11.0
+run-002 o2 large direct_med=76.0[75.0,86.0] indirect_med=75.5[75.0,86.0] absdiff=0.5 overlap_width=11.0
+run-003 o0 small direct_med=64.0[53.0,66.0] indirect_med=64.0[53.0,66.0] absdiff=0.0 overlap_width=13.0
+run-003 o0 large direct_med=152.0[130.0,195.1] indirect_med=86.0[75.0,88.0] absdiff=66.0 DISJOINT
+run-003 o2 small direct_med=64.0[53.0,66.0] indirect_med=55.0[53.0,66.0] absdiff=9.0 overlap_width=13.0
+run-003 o2 large direct_med=97.0[86.0,109.0] indirect_med=76.0[66.0,87.1] absdiff=21.0 overlap_width=1.1
+
+## O0 vs O2 (pair_ns)
+run-001 direct small o0_med=64.0[53.0,65.0] o2_med=54.0[53.0,65.0] absdiff=10.0 signed_o0_minus_o2=10.0 overlap_width=12.0
+run-001 direct large o0_med=76.0[75.0,86.0] o2_med=75.0[64.0,86.0] absdiff=1.0 signed_o0_minus_o2=1.0 overlap_width=11.0
+run-001 indirect small o0_med=64.0[53.0,65.0] o2_med=54.0[53.0,65.0] absdiff=10.0 signed_o0_minus_o2=10.0 overlap_width=12.0
+run-001 indirect large o0_med=76.0[75.0,86.0] o2_med=75.0[64.0,86.0] absdiff=1.0 signed_o0_minus_o2=1.0 overlap_width=11.0
+run-002 direct small o0_med=64.0[54.0,108.0] o2_med=64.0[53.0,65.0] absdiff=0.0 signed_o0_minus_o2=0.0 overlap_width=11.0
+run-002 direct large o0_med=86.0[75.0,86.0] o2_med=76.0[75.0,86.0] absdiff=10.0 signed_o0_minus_o2=10.0 overlap_width=11.0
+run-002 indirect small o0_med=64.0[54.0,65.0] o2_med=64.0[54.0,65.0] absdiff=0.0 signed_o0_minus_o2=0.0 overlap_width=11.0
+run-002 indirect large o0_med=97.0[96.0,108.0] o2_med=75.5[75.0,86.0] absdiff=21.5 signed_o0_minus_o2=21.5 DISJOINT
+run-003 direct small o0_med=64.0[53.0,66.0] o2_med=64.0[53.0,66.0] absdiff=0.0 signed_o0_minus_o2=0.0 overlap_width=13.0
+run-003 direct large o0_med=152.0[130.0,195.1] o2_med=97.0[86.0,109.0] absdiff=55.0 signed_o0_minus_o2=55.0 DISJOINT
+run-003 indirect small o0_med=64.0[53.0,66.0] o2_med=55.0[53.0,66.0] absdiff=9.0 signed_o0_minus_o2=9.0 overlap_width=13.0
+run-003 indirect large o0_med=86.0[75.0,88.0] o2_med=76.0[66.0,87.1] absdiff=10.0 signed_o0_minus_o2=10.0 overlap_width=12.1
+
+## small vs large entry_ns medians (per variant/mode/run)
+run-001 o0 direct small=32.0 large=43.0 diff_large_minus_small=11.0
+run-001 o0 indirect small=32.0 large=43.0 diff_large_minus_small=11.0
+run-001 o2 direct small=32.0 large=43.0 diff_large_minus_small=11.0
+run-001 o2 indirect small=32.0 large=43.0 diff_large_minus_small=11.0
+run-002 o0 direct small=32.0 large=43.0 diff_large_minus_small=11.0
+run-002 o0 indirect small=32.0 large=43.0 diff_large_minus_small=11.0
+run-002 o2 direct small=32.0 large=43.0 diff_large_minus_small=11.0
+run-002 o2 indirect small=32.0 large=43.0 diff_large_minus_small=11.0
+run-003 o0 direct small=32.0 large=76.0 diff_large_minus_small=44.0
+run-003 o0 indirect small=32.0 large=43.0 diff_large_minus_small=11.0
+run-003 o2 direct small=32.0 large=54.0 diff_large_minus_small=22.0
+run-003 o2 indirect small=32.0 large=43.0 diff_large_minus_small=11.0
+
+## summary ranges
+pair_median_min=54.0 pair_median_max=152.0 cells=24

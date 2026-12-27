@@ -1,0 +1,29 @@
+run-001 cells=8 hdr_metric_rows=24
+  o0 direct   small entry_med=32.0 resume_med=32.0 pair_med=64.0 pair_p10=53.0 pair_p90=65.0 pair_mean=60.8 entry_mean=30.2 resume_mean=30.6
+  o0 direct   large entry_med=43.0 resume_med=43.0 pair_med=76.0 pair_p10=75.0 pair_p90=86.0 pair_mean=95.1 entry_mean=40.4 resume_mean=54.7
+  o0 indirect small entry_med=32.0 resume_med=32.0 pair_med=64.0 pair_p10=53.0 pair_p90=65.0 pair_mean=70.5 entry_mean=39.9 resume_mean=30.7
+  o0 indirect large entry_med=43.0 resume_med=43.0 pair_med=76.0 pair_p10=75.0 pair_p90=86.0 pair_mean=85.3 entry_mean=41.5 resume_mean=43.8
+  o2 direct   small entry_med=32.0 resume_med=32.0 pair_med=54.0 pair_p10=53.0 pair_p90=65.0 pair_mean=60.0 entry_mean=31.0 resume_mean=29.0
+  o2 direct   large entry_med=43.0 resume_med=32.0 pair_med=75.0 pair_p10=64.0 pair_p90=86.0 pair_mean=83.0 entry_mean=40.7 resume_mean=42.3
+  o2 indirect small entry_med=32.0 resume_med=32.0 pair_med=54.0 pair_p10=53.0 pair_p90=65.0 pair_mean=57.8 entry_mean=29.6 resume_mean=28.1
+  o2 indirect large entry_med=43.0 resume_med=33.0 pair_med=75.0 pair_p10=64.0 pair_p90=86.0 pair_mean=75.7 entry_mean=39.3 resume_mean=36.4
+run-002 cells=8 hdr_metric_rows=24
+  o0 direct   small entry_med=32.0 resume_med=32.0 pair_med=64.0 pair_p10=54.0 pair_p90=108.0 pair_mean=72.7 entry_mean=36.7 resume_mean=36.0
+  o0 direct   large entry_med=43.0 resume_med=43.0 pair_med=86.0 pair_p10=75.0 pair_p90=86.0 pair_mean=82.6 entry_mean=41.6 resume_mean=41.0
+  o0 indirect small entry_med=32.0 resume_med=32.0 pair_med=64.0 pair_p10=54.0 pair_p90=65.0 pair_mean=62.9 entry_mean=31.6 resume_mean=31.3
+  o0 indirect large entry_med=43.0 resume_med=64.0 pair_med=97.0 pair_p10=96.0 pair_p90=108.0 pair_mean=104.2 entry_mean=44.3 resume_mean=59.8
+  o2 direct   small entry_med=32.0 resume_med=32.0 pair_med=64.0 pair_p10=53.0 pair_p90=65.0 pair_mean=60.2 entry_mean=30.7 resume_mean=29.5
+  o2 direct   large entry_med=43.0 resume_med=33.0 pair_med=76.0 pair_p10=75.0 pair_p90=86.0 pair_mean=79.4 entry_mean=42.0 resume_mean=37.5
+  o2 indirect small entry_med=32.0 resume_med=32.0 pair_med=64.0 pair_p10=54.0 pair_p90=65.0 pair_mean=61.5 entry_mean=31.6 resume_mean=29.9
+  o2 indirect large entry_med=43.0 resume_med=33.0 pair_med=75.5 pair_p10=75.0 pair_p90=86.0 pair_mean=79.4 entry_mean=41.8 resume_mean=37.6
+run-003 cells=8 hdr_metric_rows=24
+  o0 direct   small entry_med=32.0 resume_med=32.0 pair_med=64.0 pair_p10=53.0 pair_p90=66.0 pair_mean=68.5 entry_mean=32.2 resume_mean=36.3
+  o0 direct   large entry_med=76.0 resume_med=76.0 pair_med=152.0 pair_p10=130.0 pair_p90=195.1 pair_mean=161.2 entry_mean=86.4 resume_mean=74.8
+  o0 indirect small entry_med=32.0 resume_med=32.0 pair_med=64.0 pair_p10=53.0 pair_p90=66.0 pair_mean=61.8 entry_mean=30.8 resume_mean=30.9
+  o0 indirect large entry_med=43.0 resume_med=43.0 pair_med=86.0 pair_p10=75.0 pair_p90=88.0 pair_mean=83.5 entry_mean=42.6 resume_mean=40.8
+  o2 direct   small entry_med=32.0 resume_med=32.0 pair_med=64.0 pair_p10=53.0 pair_p90=66.0 pair_mean=65.3 entry_mean=30.8 resume_mean=34.5
+  o2 direct   large entry_med=54.0 resume_med=43.0 pair_med=97.0 pair_p10=86.0 pair_p90=109.0 pair_mean=95.9 entry_mean=56.7 resume_mean=39.1
+  o2 indirect small entry_med=32.0 resume_med=32.0 pair_med=55.0 pair_p10=53.0 pair_p90=66.0 pair_mean=60.2 entry_mean=31.2 resume_mean=29.0
+  o2 indirect large entry_med=43.0 resume_med=33.0 pair_med=76.0 pair_p10=66.0 pair_p90=87.1 pair_mean=85.5 entry_mean=48.7 resume_mean=36.9
+calib medians: ['22', '32'] count 24
+distinct entry_ns run001 (incl warmup): [21, 22, 32, 33, 42, 43, 53, 54, 64, 65, 75, 76, 85, 86, 96, 97, 107, 108, 118, 119, 129, 139, 140, 150, 151, 162, 172, 182, 376, 408, 419, 430, 441, 473, 666, 688, 882, 2053, 4912, 11447] ... total 40

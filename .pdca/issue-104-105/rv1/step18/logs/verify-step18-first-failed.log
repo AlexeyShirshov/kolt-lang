@@ -1,0 +1,284 @@
+# Step 18 independent verifier (recomputed from artifacts/raw TIMING lines, no timing reruns)
+recorded_utc=2026-12-27T14:24:13Z
+calib_medians_sorted_unique=[22, 32] count=24
+quantile_definition=linear interpolation on sorted samples at position q*(n-1); header medians compared with tolerance 0.11 ns for float formatting only
+  PASS pin_host.cpp_src 8f073ba8d2a9
+  PASS pin_plan-step18-boundary.md_rv1 a5618298c22c
+  PASS pin_post-lowering.ll_ir 8603e0bdc0a5
+  PASS pin_pre-lowering.ll_ir a4e9a3356f67
+  PASS pin_gen17.cpp_src 8bed5904340b
+  PASS pin_host.cpp_src bdc19f540a9a
+  PASS pin_host.cpp_src d5017dd8f4f1
+  PASS runs_identical_o0_ll_canonical_step17 ['7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88']
+  PASS runs_identical_o0_o_canonical_step17 ['f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0']
+  PASS runs_identical_host_o0 ['f654e9da2007e0fc8e9de0bfbdef1b8cdccff043dfe0fb94ab5833ebdb72d23f']
+  PASS runs_identical_o2_ll_canonical_step17 ['6a9f22d5bf7aaebba456e279ec154029124105936c8f05331404897a44d7494b']
+  PASS runs_identical_o2_o_canonical_step17 ['63145f9361d6d7e90052e724b8ce8d878ffb824fde2c33943249c063a877c925']
+  PASS runs_identical_host_o2 ['f36ebd965a6e83378fc5cc1bd0cb9f2346a795901c5610922ea1c34eab1e9380']
+  PASS log001_pass190 
+  PASS log001_header_stats_40 40
+  PASS log001_o0_direct_small_timing_counts 2500/500/2000
+  PASS log001_o0_direct_small_all_ok_pairs 
+  PASS log001_o0_direct_small_pair_arithmetic 
+  PASS log001_o0_direct_small_live_calls 
+  PASS log001_o0_direct_small_sum_entry_ns kv=60451 recomputed=60451
+  PASS log001_o0_direct_small_sum_resume_ns kv=61204 recomputed=61204
+  PASS log001_o0_direct_small_sum_pair_ns kv=121655 recomputed=121655
+  PASS log001_o0_direct_small_sum_gap_ns kv=59071 recomputed=59071
+  PASS log001_o0_direct_small_sum_destroy_ns kv=63354 recomputed=63354
+  PASS log001_o0_direct_small_summary_denominator 
+  PASS log001_o0_direct_large_timing_counts 2500/500/2000
+  PASS log001_o0_direct_large_all_ok_pairs 
+  PASS log001_o0_direct_large_pair_arithmetic 
+  PASS log001_o0_direct_large_live_calls 
+  PASS log001_o0_direct_large_sum_entry_ns kv=80819 recomputed=80819
+  PASS log001_o0_direct_large_sum_resume_ns kv=109383 recomputed=109383
+  PASS log001_o0_direct_large_sum_pair_ns kv=190202 recomputed=190202
+  PASS log001_o0_direct_large_sum_gap_ns kv=57498 recomputed=57498
+  PASS log001_o0_direct_large_sum_destroy_ns kv=61490 recomputed=61490
+  PASS log001_o0_direct_large_summary_denominator 
+  PASS log001_o0_indirect_small_timing_counts 2500/500/2000
+  PASS log001_o0_indirect_small_all_ok_pairs 
+  PASS log001_o0_indirect_small_pair_arithmetic 
+  PASS log001_o0_indirect_small_live_calls 
+  PASS log001_o0_indirect_small_sum_entry_ns kv=79765 recomputed=79765
+  PASS log001_o0_indirect_small_sum_resume_ns kv=61307 recomputed=61307
+  PASS log001_o0_indirect_small_sum_pair_ns kv=141072 recomputed=141072
+  PASS log001_o0_indirect_small_sum_gap_ns kv=61583 recomputed=61583
+  PASS log001_o0_indirect_small_sum_destroy_ns kv=67485 recomputed=67485
+  PASS log001_o0_indirect_small_summary_denominator 
+  PASS log001_o0_indirect_large_timing_counts 2500/500/2000
+  PASS log001_o0_indirect_large_all_ok_pairs 
+  PASS log001_o0_indirect_large_pair_arithmetic 
+  PASS log001_o0_indirect_large_live_calls 
+  PASS log001_o0_indirect_large_sum_entry_ns kv=83001 recomputed=83001
+  PASS log001_o0_indirect_large_sum_resume_ns kv=87657 recomputed=87657
+  PASS log001_o0_indirect_large_sum_pair_ns kv=170658 recomputed=170658
+  PASS log001_o0_indirect_large_sum_gap_ns kv=58569 recomputed=58569
+  PASS log001_o0_indirect_large_sum_destroy_ns kv=62476 recomputed=62476
+  PASS log001_o0_indirect_large_summary_denominator 
+  PASS log001_o2_direct_small_timing_counts 2500/500/2000
+  PASS log001_o2_direct_small_all_ok_pairs 
+  PASS log001_o2_direct_small_pair_arithmetic 
+  PASS log001_o2_direct_small_live_calls 
+  PASS log001_o2_direct_small_sum_entry_ns kv=62041 recomputed=62041
+  PASS log001_o2_direct_small_sum_resume_ns kv=58039 recomputed=58039
+  PASS log001_o2_direct_small_sum_pair_ns kv=120080 recomputed=120080
+  PASS log001_o2_direct_small_sum_gap_ns kv=59373 recomputed=59373
+  PASS log001_o2_direct_small_sum_destroy_ns kv=59588 recomputed=59588
+  PASS log001_o2_direct_small_summary_denominator 
+  PASS log001_o2_direct_large_timing_counts 2500/500/2000
+  PASS log001_o2_direct_large_all_ok_pairs 
+  PASS log001_o2_direct_large_pair_arithmetic 
+  PASS log001_o2_direct_large_live_calls 
+  PASS log001_o2_direct_large_sum_entry_ns kv=81394 recomputed=81394
+  PASS log001_o2_direct_large_sum_resume_ns kv=84584 recomputed=84584
+  PASS log001_o2_direct_large_sum_pair_ns kv=165978 recomputed=165978
+  PASS log001_o2_direct_large_sum_gap_ns kv=58138 recomputed=58138
+  PASS log001_o2_direct_large_sum_destroy_ns kv=57931 recomputed=57931
+  PASS log001_o2_direct_large_summary_denominator 
+  PASS log001_o2_indirect_small_timing_counts 2500/500/2000
+  PASS log001_o2_indirect_small_all_ok_pairs 
+  PASS log001_o2_indirect_small_pair_arithmetic 
+  PASS log001_o2_indirect_small_live_calls 
+  PASS log001_o2_indirect_small_sum_entry_ns kv=59278 recomputed=59278
+  PASS log001_o2_indirect_small_sum_resume_ns kv=56224 recomputed=56224
+  PASS log001_o2_indirect_small_sum_pair_ns kv=115502 recomputed=115502
+  PASS log001_o2_indirect_small_sum_gap_ns kv=58466 recomputed=58466
+  PASS log001_o2_indirect_small_sum_destroy_ns kv=57572 recomputed=57572
+  PASS log001_o2_indirect_small_summary_denominator 
+  PASS log001_o2_indirect_large_timing_counts 2500/500/2000
+  PASS log001_o2_indirect_large_all_ok_pairs 
+  PASS log001_o2_indirect_large_pair_arithmetic 
+  PASS log001_o2_indirect_large_live_calls 
+  PASS log001_o2_indirect_large_sum_entry_ns kv=78684 recomputed=78684
+  PASS log001_o2_indirect_large_sum_resume_ns kv=72705 recomputed=72705
+  PASS log001_o2_indirect_large_sum_pair_ns kv=151389 recomputed=151389
+  PASS log001_o2_indirect_large_sum_gap_ns kv=57499 recomputed=57499
+  PASS log001_o2_indirect_large_sum_destroy_ns kv=56598 recomputed=56598
+  PASS log001_o2_indirect_large_summary_denominator 
+  PASS log001_header_stats_recomputed 
+  PASS log002_pass190 
+  PASS log002_header_stats_40 40
+  PASS log002_o0_direct_small_timing_counts 2500/500/2000
+  PASS log002_o0_direct_small_all_ok_pairs 
+  PASS log002_o0_direct_small_pair_arithmetic 
+  PASS log002_o0_direct_small_live_calls 
+  PASS log002_o0_direct_small_sum_entry_ns kv=73359 recomputed=73359
+  PASS log002_o0_direct_small_sum_resume_ns kv=72033 recomputed=72033
+  PASS log002_o0_direct_small_sum_pair_ns kv=145392 recomputed=145392
+  PASS log002_o0_direct_small_sum_gap_ns kv=63875 recomputed=63875
+  PASS log002_o0_direct_small_sum_destroy_ns kv=74546 recomputed=74546
+  PASS log002_o0_direct_small_summary_denominator 
+  PASS log002_o0_direct_large_timing_counts 2500/500/2000
+  PASS log002_o0_direct_large_all_ok_pairs 
+  PASS log002_o0_direct_large_pair_arithmetic 
+  PASS log002_o0_direct_large_live_calls 
+  PASS log002_o0_direct_large_sum_entry_ns kv=83186 recomputed=83186
+  PASS log002_o0_direct_large_sum_resume_ns kv=81998 recomputed=81998
+  PASS log002_o0_direct_large_sum_pair_ns kv=165184 recomputed=165184
+  PASS log002_o0_direct_large_sum_gap_ns kv=60927 recomputed=60927
+  PASS log002_o0_direct_large_sum_destroy_ns kv=64572 recomputed=64572
+  PASS log002_o0_direct_large_summary_denominator 
+  PASS log002_o0_indirect_small_timing_counts 2500/500/2000
+  PASS log002_o0_indirect_small_all_ok_pairs 
+  PASS log002_o0_indirect_small_pair_arithmetic 
+  PASS log002_o0_indirect_small_live_calls 
+  PASS log002_o0_indirect_small_sum_entry_ns kv=63185 recomputed=63185
+  PASS log002_o0_indirect_small_sum_resume_ns kv=62675 recomputed=62675
+  PASS log002_o0_indirect_small_sum_pair_ns kv=125860 recomputed=125860
+  PASS log002_o0_indirect_small_sum_gap_ns kv=61068 recomputed=61068
+  PASS log002_o0_indirect_small_sum_destroy_ns kv=65479 recomputed=65479
+  PASS log002_o0_indirect_small_summary_denominator 
+  PASS log002_o0_indirect_large_timing_counts 2500/500/2000
+  PASS log002_o0_indirect_large_all_ok_pairs 
+  PASS log002_o0_indirect_large_pair_arithmetic 
+  PASS log002_o0_indirect_large_live_calls 
+  PASS log002_o0_indirect_large_sum_entry_ns kv=88674 recomputed=88674
+  PASS log002_o0_indirect_large_sum_resume_ns kv=119679 recomputed=119679
+  PASS log002_o0_indirect_large_sum_pair_ns kv=208353 recomputed=208353
+  PASS log002_o0_indirect_large_sum_gap_ns kv=61581 recomputed=61581
+  PASS log002_o0_indirect_large_sum_destroy_ns kv=67033 recomputed=67033
+  PASS log002_o0_indirect_large_summary_denominator 
+  PASS log002_o2_direct_small_timing_counts 2500/500/2000
+  PASS log002_o2_direct_small_all_ok_pairs 
+  PASS log002_o2_direct_small_pair_arithmetic 
+  PASS log002_o2_direct_small_live_calls 
+  PASS log002_o2_direct_small_sum_entry_ns kv=61404 recomputed=61404
+  PASS log002_o2_direct_small_sum_resume_ns kv=58921 recomputed=58921
+  PASS log002_o2_direct_small_sum_pair_ns kv=120325 recomputed=120325
+  PASS log002_o2_direct_small_sum_gap_ns kv=60699 recomputed=60699
+  PASS log002_o2_direct_small_sum_destroy_ns kv=60602 recomputed=60602
+  PASS log002_o2_direct_small_summary_denominator 
+  PASS log002_o2_direct_large_timing_counts 2500/500/2000
+  PASS log002_o2_direct_large_all_ok_pairs 
+  PASS log002_o2_direct_large_pair_arithmetic 
+  PASS log002_o2_direct_large_live_calls 
+  PASS log002_o2_direct_large_sum_entry_ns kv=83902 recomputed=83902
+  PASS log002_o2_direct_large_sum_resume_ns kv=74984 recomputed=74984
+  PASS log002_o2_direct_large_sum_pair_ns kv=158886 recomputed=158886
+  PASS log002_o2_direct_large_sum_gap_ns kv=60414 recomputed=60414
+  PASS log002_o2_direct_large_sum_destroy_ns kv=59086 recomputed=59086
+  PASS log002_o2_direct_large_summary_denominator 
+  PASS log002_o2_indirect_small_timing_counts 2500/500/2000
+  PASS log002_o2_indirect_small_all_ok_pairs 
+  PASS log002_o2_indirect_small_pair_arithmetic 
+  PASS log002_o2_indirect_small_live_calls 
+  PASS log002_o2_indirect_small_sum_entry_ns kv=63152 recomputed=63152
+  PASS log002_o2_indirect_small_sum_resume_ns kv=59804 recomputed=59804
+  PASS log002_o2_indirect_small_sum_pair_ns kv=122956 recomputed=122956
+  PASS log002_o2_indirect_small_sum_gap_ns kv=60940 recomputed=60940
+  PASS log002_o2_indirect_small_sum_destroy_ns kv=60976 recomputed=60976
+  PASS log002_o2_indirect_small_summary_denominator 
+  PASS log002_o2_indirect_large_timing_counts 2500/500/2000
+  PASS log002_o2_indirect_large_all_ok_pairs 
+  PASS log002_o2_indirect_large_pair_arithmetic 
+  PASS log002_o2_indirect_large_live_calls 
+  PASS log002_o2_indirect_large_sum_entry_ns kv=83666 recomputed=83666
+  PASS log002_o2_indirect_large_sum_resume_ns kv=75231 recomputed=75231
+  PASS log002_o2_indirect_large_sum_pair_ns kv=158897 recomputed=158897
+  PASS log002_o2_indirect_large_sum_gap_ns kv=60760 recomputed=60760
+  PASS log002_o2_indirect_large_sum_destroy_ns kv=59873 recomputed=59873
+  PASS log002_o2_indirect_large_summary_denominator 
+  PASS log002_header_stats_recomputed 
+  PASS log003_pass190 
+  PASS log003_header_stats_40 40
+  PASS log003_o0_direct_small_timing_counts 2500/500/2000
+  PASS log003_o0_direct_small_all_ok_pairs 
+  PASS log003_o0_direct_small_pair_arithmetic 
+  PASS log003_o0_direct_small_live_calls 
+  PASS log003_o0_direct_small_sum_entry_ns kv=64472 recomputed=64472
+  PASS log003_o0_direct_small_sum_resume_ns kv=72529 recomputed=72529
+  PASS log003_o0_direct_small_sum_pair_ns kv=137001 recomputed=137001
+  PASS log003_o0_direct_small_sum_gap_ns kv=83821 recomputed=83821
+  PASS log003_o0_direct_small_sum_destroy_ns kv=85047 recomputed=85047
+  PASS log003_o0_direct_small_summary_denominator 
+  PASS log003_o0_direct_large_timing_counts 2500/500/2000
+  PASS log003_o0_direct_large_all_ok_pairs 
+  PASS log003_o0_direct_large_pair_arithmetic 
+  PASS log003_o0_direct_large_live_calls 
+  PASS log003_o0_direct_large_sum_entry_ns kv=172776 recomputed=172776
+  PASS log003_o0_direct_large_sum_resume_ns kv=149612 recomputed=149612
+  PASS log003_o0_direct_large_sum_pair_ns kv=322388 recomputed=322388
+  PASS log003_o0_direct_large_sum_gap_ns kv=101128 recomputed=101128
+  PASS log003_o0_direct_large_sum_destroy_ns kv=119029 recomputed=119029
+  PASS log003_o0_direct_large_summary_denominator 
+  PASS log003_o0_indirect_small_timing_counts 2500/500/2000
+  PASS log003_o0_indirect_small_all_ok_pairs 
+  PASS log003_o0_indirect_small_pair_arithmetic 
+  PASS log003_o0_indirect_small_live_calls 
+  PASS log003_o0_indirect_small_sum_entry_ns kv=61672 recomputed=61672
+  PASS log003_o0_indirect_small_sum_resume_ns kv=61887 recomputed=61887
+  PASS log003_o0_indirect_small_sum_pair_ns kv=123559 recomputed=123559
+  PASS log003_o0_indirect_small_sum_gap_ns kv=59614 recomputed=59614
+  PASS log003_o0_indirect_small_sum_destroy_ns kv=64116 recomputed=64116
+  PASS log003_o0_indirect_small_summary_denominator 
+  PASS log003_o0_indirect_large_timing_counts 2500/500/2000
+  PASS log003_o0_indirect_large_all_ok_pairs 
+  PASS log003_o0_indirect_large_pair_arithmetic 
+  PASS log003_o0_indirect_large_live_calls 
+  PASS log003_o0_indirect_large_sum_entry_ns kv=85277 recomputed=85277
+  PASS log003_o0_indirect_large_sum_resume_ns kv=81675 recomputed=81675
+  PASS log003_o0_indirect_large_sum_pair_ns kv=166952 recomputed=166952
+  PASS log003_o0_indirect_large_sum_gap_ns kv=59175 recomputed=59175
+  PASS log003_o0_indirect_large_sum_destroy_ns kv=63951 recomputed=63951
+  PASS log003_o0_indirect_large_summary_denominator 
+  PASS log003_o2_direct_small_timing_counts 2500/500/2000
+  PASS log003_o2_direct_small_all_ok_pairs 
+  PASS log003_o2_direct_small_pair_arithmetic 
+  PASS log003_o2_direct_small_live_calls 
+  PASS log003_o2_direct_small_sum_entry_ns kv=61697 recomputed=61697
+  PASS log003_o2_direct_small_sum_resume_ns kv=68977 recomputed=68977
+  PASS log003_o2_direct_small_sum_pair_ns kv=130674 recomputed=130674
+  PASS log003_o2_direct_small_sum_gap_ns kv=61109 recomputed=61109
+  PASS log003_o2_direct_small_sum_destroy_ns kv=60508 recomputed=60508
+  PASS log003_o2_direct_small_summary_denominator 
+  PASS log003_o2_direct_large_timing_counts 2500/500/2000
+  PASS log003_o2_direct_large_all_ok_pairs 
+  PASS log003_o2_direct_large_pair_arithmetic 
+  PASS log003_o2_direct_large_live_calls 
+  PASS log003_o2_direct_large_sum_entry_ns kv=113471 recomputed=113471
+  PASS log003_o2_direct_large_sum_resume_ns kv=78231 recomputed=78231
+  PASS log003_o2_direct_large_sum_pair_ns kv=191702 recomputed=191702
+  PASS log003_o2_direct_large_sum_gap_ns kv=62474 recomputed=62474
+  PASS log003_o2_direct_large_sum_destroy_ns kv=61823 recomputed=61823
+  PASS log003_o2_direct_large_summary_denominator 
+  PASS log003_o2_indirect_small_timing_counts 2500/500/2000
+  PASS log003_o2_indirect_small_all_ok_pairs 
+  PASS log003_o2_indirect_small_pair_arithmetic 
+  PASS log003_o2_indirect_small_live_calls 
+  PASS log003_o2_indirect_small_sum_entry_ns kv=62396 recomputed=62396
+  PASS log003_o2_indirect_small_sum_resume_ns kv=57905 recomputed=57905
+  PASS log003_o2_indirect_small_sum_pair_ns kv=120301 recomputed=120301
+  PASS log003_o2_indirect_small_sum_gap_ns kv=58542 recomputed=58542
+  PASS log003_o2_indirect_small_sum_destroy_ns kv=58530 recomputed=58530
+  PASS log003_o2_indirect_small_summary_denominator 
+  PASS log003_o2_indirect_large_timing_counts 2500/500/2000
+  PASS log003_o2_indirect_large_all_ok_pairs 
+  PASS log003_o2_indirect_large_pair_arithmetic 
+  PASS log003_o2_indirect_large_live_calls 
+  PASS log003_o2_indirect_large_sum_entry_ns kv=97306 recomputed=97306
+  PASS log003_o2_indirect_large_sum_resume_ns kv=73745 recomputed=73745
+  PASS log003_o2_indirect_large_sum_pair_ns kv=171051 recomputed=171051
+  PASS log003_o2_indirect_large_sum_gap_ns kv=59229 recomputed=59229
+  PASS log003_o2_indirect_large_sum_destroy_ns kv=72954 recomputed=72954
+  PASS log003_o2_indirect_large_summary_denominator 
+  PASS log003_header_stats_recomputed 
+  PASS calib_medians_all_cells [22, 32]
+  PASS o0_objdump_exit0 
+  PASS o0_indirect_callq_star 0000000000000280 <call_entry_indirect>: |      280: 48 83 ec 18                  	subq	$24, %rsp |      284: 48 89 0c 24                  	movq	%rcx, (%rsp) |  
+  PASS o0_direct_small_callq_plt 
+  PASS o0_direct_large_callq_plt 
+  PASS o0_exe_nm_u_exit0_no_uv []
+  PASS o0_exe_steady_clock_undef 
+  PASS o2_objdump_exit0 
+  PASS o2_indirect_callq_star 00000000000001b0 <call_entry_indirect>: |      1b0: 50                           	pushq	%rax |      1b1: 48 89 f8                     	movq	%rdi, %rax |      1b
+  PASS o2_direct_small_callq_plt 
+  PASS o2_direct_large_callq_plt 
+  PASS o2_exe_nm_u_exit0_no_uv []
+  PASS o2_exe_steady_clock_undef 
+  FAIL probe-wrongseed-step18.log_pass _between_t1_t2_separate_destroy_after_t3_printf_between_iterations |  | RESULT=PASS | 
+  PASS compat-step18.log_pass verify-frontend baseline exit 0 32/32 preserved from Step 1) | COMPAT_RESULT=PASS | 
+  PASS task-start-compat-step18.log_pass =PASS | note: existing tests not rerun (none changed; JDK/full gate not claimed). | 
+checks_passed=277/278
+RESULT=FAIL
