@@ -1,0 +1,55 @@
+PASS IR declares/calls bridge stamp
+PASS IR stamp precedes reverse callback call
+PASS IR only stamp+store between stamp and call
+PASS IR per-slot attempt storage + getter
+PASS IR generated stub+setter present
+PASS sample has single Adjust adapter call
+PASS sample byte-identical to accepted Step 40 sample
+PASS generated IL EntryPoint=kernel
+PASS generated IL CallConvCdecl
+PASS generated IL no SuppressGCTransition callconv
+PASS generated IL calls Native_kernel
+PASS generated metadata PinvokeImpl managedCaller
+PASS host IL invokes generated caller
+PASS host IL callback calls SyncProbe.Adjust
+PASS host has no kernel P/Invoke, registers callback via generated setter
+PASS fixture Adjust signature blob 00010808
+PASS host verify seeds
+PASS host verify stage order 1,10,11,2,3 x2
+PASS 8 binding probes refused ok=True
+PASS unsupported summary sanity
+PASS r1-control clock/event brackets consistent widths event=1478 clock=38
+PASS r1-control independent counts conf=0 edge=0 match analysis
+PASS r1-forced clock/event brackets consistent widths event=1465 clock=38
+PASS r1-forced independent counts conf=32 edge=2 match analysis
+PASS r2-control clock/event brackets consistent widths event=1505 clock=38
+PASS r2-control independent counts conf=0 edge=0 match analysis
+PASS r2-forced clock/event brackets consistent widths event=1480 clock=38
+PASS r2-forced independent counts conf=54 edge=5 match analysis
+PASS r3-control clock/event brackets consistent widths event=1527 clock=38
+PASS r3-control independent counts conf=0 edge=0 match analysis
+PASS r3-forced clock/event brackets consistent widths event=1539 clock=38
+PASS r3-forced independent counts conf=27 edge=3 match analysis
+PASS r4-control clock/event brackets consistent widths event=1526 clock=40
+PASS r4-control independent counts conf=0 edge=0 match analysis
+PASS r4-forced clock/event brackets consistent widths event=1566 clock=40
+PASS r4-forced independent counts conf=76 edge=3 match analysis
+PASS r5-control clock/event brackets consistent widths event=1514 clock=40
+PASS r5-control independent counts conf=0 edge=0 match analysis
+PASS r5-forced clock/event brackets consistent widths event=1577 clock=40
+PASS r5-forced independent counts conf=40 edge=3 match analysis
+PASS forced confirmed total 229 == 229
+PASS forced edge total 16 == 16
+PASS control zero confirmed/edge
+PASS forced confirmed median 16847124 matches analysis p50
+PASS control baseline sample median 128 matches analysis
+PASS forced baseline sample median 120 matches analysis
+PASS forced gen deltas equal forcedCalls per run (blocking confirmed)
+PASS control gen deltas observed zero in spans
+PASS all 10 run.log exit=0 with summary line
+PASS step40 observation unchanged
+PASS frozen PLAN hash
+PASS scout-issue-104.md unchanged
+PASS scout-issue-105.md unchanged
+SUMMARY forced_confirmed=229 forced_edge=16 control_confirmed=0
+RESULT=PASS checks=54 fails=0

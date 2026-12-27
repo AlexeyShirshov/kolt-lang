@@ -1,0 +1,10 @@
+# run env-dotnet-version.log
+recorded_utc_start=2026-12-27T23:29:38Z
+recorded_utc_end=2026-12-27T23:29:38Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.dotnet/dotnet', '--version']
+exit=0
+--- stdout ---
+10.0.401
+--- stderr ---
+exit=0

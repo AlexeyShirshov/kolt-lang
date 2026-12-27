@@ -1,0 +1,345 @@
+# run objdump-lib-mixedsync.log
+recorded_utc_start=2026-12-27T23:29:42Z
+recorded_utc_end=2026-12-27T23:29:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/libcallbacksync.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/libcallbacksync.so:	file format elf64-x86-64
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000: f3 0f 1e fa                  	endbr64
+    1004: 48 83 ec 08                  	subq	$8, %rsp
+    1008: 48 8b 05 d1 2f 00 00         	movq	12241(%rip), %rax       # 0x3fe0 <mixedsync.kolt+0x3fe0>
+    100f: 48 85 c0                     	testq	%rax, %rax
+    1012: 74 02                        	je	0x1016 <_init+0x16>
+    1014: ff d0                        	callq	*%rax
+    1016: 48 83 c4 08                  	addq	$8, %rsp
+    101a: c3                           	retq
+
+Disassembly of section .plt:
+
+0000000000001020 <.plt>:
+    1020: ff 35 e2 2f 00 00            	pushq	12258(%rip)             # 0x4008 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1026: ff 25 e4 2f 00 00            	jmpq	*12260(%rip)            # 0x4010 <_GLOBAL_OFFSET_TABLE_+0x10>
+    102c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000001030 <clock_gettime@plt>:
+    1030: ff 25 e2 2f 00 00            	jmpq	*12258(%rip)            # 0x4018 <_GLOBAL_OFFSET_TABLE_+0x18>
+    1036: 68 00 00 00 00               	pushq	$0
+    103b: e9 e0 ff ff ff               	jmp	0x1020 <.plt>
+
+0000000000001040 <__stack_chk_fail@plt>:
+    1040: ff 25 da 2f 00 00            	jmpq	*12250(%rip)            # 0x4020 <_GLOBAL_OFFSET_TABLE_+0x20>
+    1046: 68 01 00 00 00               	pushq	$1
+    104b: e9 d0 ff ff ff               	jmp	0x1020 <.plt>
+
+0000000000001050 <kolt_mixed_adjust_transition@plt>:
+    1050: ff 25 d2 2f 00 00            	jmpq	*12242(%rip)            # 0x4028 <_GLOBAL_OFFSET_TABLE_+0x28>
+    1056: 68 02 00 00 00               	pushq	$2
+    105b: e9 c0 ff ff ff               	jmp	0x1020 <.plt>
+
+0000000000001060 <kolt_mixed_trace@plt>:
+    1060: ff 25 ca 2f 00 00            	jmpq	*12234(%rip)            # 0x4030 <_GLOBAL_OFFSET_TABLE_+0x30>
+    1066: 68 03 00 00 00               	pushq	$3
+    106b: e9 b0 ff ff ff               	jmp	0x1020 <.plt>
+
+0000000000001070 <__tls_get_addr@plt>:
+    1070: ff 25 c2 2f 00 00            	jmpq	*12226(%rip)            # 0x4038 <_GLOBAL_OFFSET_TABLE_+0x38>
+    1076: 68 04 00 00 00               	pushq	$4
+    107b: e9 a0 ff ff ff               	jmp	0x1020 <.plt>
+
+0000000000001080 <stamp@plt>:
+    1080: ff 25 ba 2f 00 00            	jmpq	*12218(%rip)            # 0x4040 <_GLOBAL_OFFSET_TABLE_+0x40>
+    1086: 68 05 00 00 00               	pushq	$5
+    108b: e9 90 ff ff ff               	jmp	0x1020 <.plt>
+
+0000000000001090 <kolt_cb_slot@plt>:
+    1090: ff 25 b2 2f 00 00            	jmpq	*12210(%rip)            # 0x4048 <_GLOBAL_OFFSET_TABLE_+0x48>
+    1096: 68 06 00 00 00               	pushq	$6
+    109b: e9 80 ff ff ff               	jmp	0x1020 <.plt>
+
+Disassembly of section .plt.got:
+
+00000000000010a0 <.plt.got>:
+    10a0: ff 25 52 2f 00 00            	jmpq	*12114(%rip)            # 0x3ff8 <mixedsync.kolt+0x3ff8>
+    10a6: 66 90                        	nop
+
+Disassembly of section .text:
+
+00000000000010b0 <deregister_tm_clones>:
+    10b0: 48 8d 3d a1 2f 00 00         	leaq	12193(%rip), %rdi       # 0x4058 <__TMC_END__>
+    10b7: 48 8d 05 9a 2f 00 00         	leaq	12186(%rip), %rax       # 0x4058 <__TMC_END__>
+    10be: 48 39 f8                     	cmpq	%rdi, %rax
+    10c1: 74 15                        	je	0x10d8 <deregister_tm_clones+0x28>
+    10c3: 48 8b 05 fe 2e 00 00         	movq	12030(%rip), %rax       # 0x3fc8 <mixedsync.kolt+0x3fc8>
+    10ca: 48 85 c0                     	testq	%rax, %rax
+    10cd: 74 09                        	je	0x10d8 <deregister_tm_clones+0x28>
+    10cf: ff e0                        	jmpq	*%rax
+    10d1: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    10d8: c3                           	retq
+    10d9: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+00000000000010e0 <register_tm_clones>:
+    10e0: 48 8d 3d 71 2f 00 00         	leaq	12145(%rip), %rdi       # 0x4058 <__TMC_END__>
+    10e7: 48 8d 35 6a 2f 00 00         	leaq	12138(%rip), %rsi       # 0x4058 <__TMC_END__>
+    10ee: 48 29 fe                     	subq	%rdi, %rsi
+    10f1: 48 89 f0                     	movq	%rsi, %rax
+    10f4: 48 c1 ee 3f                  	shrq	$63, %rsi
+    10f8: 48 c1 f8 03                  	sarq	$3, %rax
+    10fc: 48 01 c6                     	addq	%rax, %rsi
+    10ff: 48 d1 fe                     	sarq	%rsi
+    1102: 74 14                        	je	0x1118 <register_tm_clones+0x38>
+    1104: 48 8b 05 e5 2e 00 00         	movq	12005(%rip), %rax       # 0x3ff0 <mixedsync.kolt+0x3ff0>
+    110b: 48 85 c0                     	testq	%rax, %rax
+    110e: 74 08                        	je	0x1118 <register_tm_clones+0x38>
+    1110: ff e0                        	jmpq	*%rax
+    1112: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+    1118: c3                           	retq
+    1119: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+0000000000001120 <__do_global_dtors_aux>:
+    1120: f3 0f 1e fa                  	endbr64
+    1124: 80 3d 35 2f 00 00 00         	cmpb	$0, 12085(%rip)         # 0x4060 <completed.0>
+    112b: 75 2b                        	jne	0x1158 <__do_global_dtors_aux+0x38>
+    112d: 55                           	pushq	%rbp
+    112e: 48 83 3d c2 2e 00 00 00      	cmpq	$0, 11970(%rip)         # 0x3ff8 <mixedsync.kolt+0x3ff8>
+    1136: 48 89 e5                     	movq	%rsp, %rbp
+    1139: 74 0c                        	je	0x1147 <__do_global_dtors_aux+0x27>
+    113b: 48 8b 3d 0e 2f 00 00         	movq	12046(%rip), %rdi       # 0x4050 <__dso_handle>
+    1142: e8 59 ff ff ff               	callq	0x10a0 <.plt.got>
+    1147: e8 64 ff ff ff               	callq	0x10b0 <deregister_tm_clones>
+    114c: c6 05 0d 2f 00 00 01         	movb	$1, 12045(%rip)         # 0x4060 <completed.0>
+    1153: 5d                           	popq	%rbp
+    1154: c3                           	retq
+    1155: 0f 1f 00                     	nopl	(%rax)
+    1158: c3                           	retq
+    1159: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+0000000000001160 <frame_dummy>:
+    1160: f3 0f 1e fa                  	endbr64
+    1164: e9 77 ff ff ff               	jmp	0x10e0 <register_tm_clones>
+    1169: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+0000000000001170 <stamp>:
+    1170: f3 0f 1e fa                  	endbr64
+    1174: 48 83 ec 28                  	subq	$40, %rsp
+    1178: bf 01 00 00 00               	movl	$1, %edi
+    117d: 64 48 8b 04 25 28 00 00 00   	movq	%fs:40, %rax
+    1186: 48 89 44 24 18               	movq	%rax, 24(%rsp)
+    118b: 31 c0                        	xorl	%eax, %eax
+    118d: 48 89 e6                     	movq	%rsp, %rsi
+    1190: e8 9b fe ff ff               	callq	0x1030 <clock_gettime@plt>
+    1195: 48 69 04 24 00 ca 9a 3b      	imulq	$1000000000, (%rsp), %rax # imm = 0x3B9ACA00
+    119d: 48 03 44 24 08               	addq	8(%rsp), %rax
+    11a2: 48 8b 54 24 18               	movq	24(%rsp), %rdx
+    11a7: 64 48 2b 14 25 28 00 00 00   	subq	%fs:40, %rdx
+    11b0: 75 05                        	jne	0x11b7 <stamp+0x47>
+    11b2: 48 83 c4 28                  	addq	$40, %rsp
+    11b6: c3                           	retq
+    11b7: e8 84 fe ff ff               	callq	0x1040 <__stack_chk_fail@plt>
+    11bc: 0f 1f 40 00                  	nopl	(%rax)
+
+00000000000011c0 <kolt_mixed_begin_call>:
+    11c0: f3 0f 1e fa                  	endbr64
+    11c4: 48 83 05 dc 2e 80 00 01      	addq	$1, 8400604(%rip)       # 0x8040a8 <g_begin_calls>
+    11cc: 89 3d e6 2e 80 00            	movl	%edi, 8400614(%rip)     # 0x8040b8 <g_call_id>
+    11d2: c3                           	retq
+    11d3: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    11de: 66 90                        	nop
+
+00000000000011e0 <kolt_mixed_end_call>:
+    11e0: f3 0f 1e fa                  	endbr64
+    11e4: 48 83 05 b4 2e 80 00 01      	addq	$1, 8400564(%rip)       # 0x8040a0 <g_end_calls>
+    11ec: c3                           	retq
+    11ed: 0f 1f 00                     	nopl	(%rax)
+
+00000000000011f0 <kolt_mixed_trace>:
+    11f0: f3 0f 1e fa                  	endbr64
+    11f4: 48 8b 05 b5 2e 80 00         	movq	8400565(%rip), %rax     # 0x8040b0 <g_trace_calls>
+    11fb: 48 3d ff ff 0f 00            	cmpq	$1048575, %rax          # imm = 0xFFFFF
+    1201: 7f 14                        	jg	0x1217 <kolt_mixed_trace+0x27>
+    1203: 48 8d 15 96 2e 40 00         	leaq	4206230(%rip), %rdx     # 0x4040a0 <g_trace_stage>
+    120a: 89 3c 82                     	movl	%edi, (%rdx,%rax,4)
+    120d: 48 8d 15 8c 2e 00 00         	leaq	11916(%rip), %rdx       # 0x40a0 <g_trace_value>
+    1214: 89 34 82                     	movl	%esi, (%rdx,%rax,4)
+    1217: 48 83 c0 01                  	addq	$1, %rax
+    121b: 48 89 05 8e 2e 80 00         	movq	%rax, 8400526(%rip)     # 0x8040b0 <g_trace_calls>
+    1222: c3                           	retq
+    1223: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    122e: 66 90                        	nop
+
+0000000000001230 <kolt_mixed_bridge_trace_calls>:
+    1230: f3 0f 1e fa                  	endbr64
+    1234: 48 8b 05 75 2e 80 00         	movq	8400501(%rip), %rax     # 0x8040b0 <g_trace_calls>
+    123b: c3                           	retq
+    123c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000001240 <kolt_mixed_bridge_begin_calls>:
+    1240: f3 0f 1e fa                  	endbr64
+    1244: 48 8b 05 5d 2e 80 00         	movq	8400477(%rip), %rax     # 0x8040a8 <g_begin_calls>
+    124b: c3                           	retq
+    124c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000001250 <kolt_mixed_bridge_end_calls>:
+    1250: f3 0f 1e fa                  	endbr64
+    1254: 48 8b 05 45 2e 80 00         	movq	8400453(%rip), %rax     # 0x8040a0 <g_end_calls>
+    125b: c3                           	retq
+    125c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000001260 <kolt_mixed_bridge_call_id>:
+    1260: f3 0f 1e fa                  	endbr64
+    1264: 8b 05 4e 2e 80 00            	movl	8400462(%rip), %eax     # 0x8040b8 <g_call_id>
+    126a: c3                           	retq
+    126b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+0000000000001270 <kolt_cb_slot>:
+    1270: f3 0f 1e fa                  	endbr64
+    1274: 48 83 ec 08                  	subq	$8, %rsp
+    1278: 48 8d 3d 39 2d 00 00         	leaq	11577(%rip), %rdi       # 0x3fb8 <mixedsync.kolt+0x3fb8>
+    127f: e8 ec fd ff ff               	callq	0x1070 <__tls_get_addr@plt>
+    1284: 48 89 c1                     	movq	%rax, %rcx
+    1287: 8b 80 00 00 00 00            	movl	(%rax), %eax
+    128d: 85 c0                        	testl	%eax, %eax
+    128f: 78 0f                        	js	0x12a0 <kolt_cb_slot+0x30>
+    1291: 48 83 c4 08                  	addq	$8, %rsp
+    1295: c3                           	retq
+    1296: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+    12a0: ba 01 00 00 00               	movl	$1, %edx
+    12a5: f0                           	lock
+    12a6: 0f c1 15 d3 2d 00 00         	xaddl	%edx, 11731(%rip)       # 0x4080 <g_slot_next>
+    12ad: b8 3f 00 00 00               	movl	$63, %eax
+    12b2: 39 c2                        	cmpl	%eax, %edx
+    12b4: 0f 4e c2                     	cmovlel	%edx, %eax
+    12b7: 89 81 00 00 00 00            	movl	%eax, (%rcx)
+    12bd: 48 83 c4 08                  	addq	$8, %rsp
+    12c1: c3                           	retq
+    12c2: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    12cd: 0f 1f 00                     	nopl	(%rax)
+
+00000000000012d0 <kolt_cb_trace_count>:
+    12d0: f3 0f 1e fa                  	endbr64
+    12d4: 48 8b 05 d5 2d 80 00         	movq	8400341(%rip), %rax     # 0x8040b0 <g_trace_calls>
+    12db: c3                           	retq
+    12dc: 0f 1f 40 00                  	nopl	(%rax)
+
+00000000000012e0 <kolt_cb_trace_stage>:
+    12e0: f3 0f 1e fa                  	endbr64
+    12e4: 48 81 ff ff ff 0f 00         	cmpq	$1048575, %rdi          # imm = 0xFFFFF
+    12eb: 77 13                        	ja	0x1300 <kolt_cb_trace_stage+0x20>
+    12ed: 48 8d 05 ac 2d 40 00         	leaq	4205996(%rip), %rax     # 0x4040a0 <g_trace_stage>
+    12f4: 8b 04 b8                     	movl	(%rax,%rdi,4), %eax
+    12f7: c3                           	retq
+    12f8: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+    1300: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    1305: c3                           	retq
+    1306: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+
+0000000000001310 <kolt_cb_trace_value>:
+    1310: f3 0f 1e fa                  	endbr64
+    1314: 48 81 ff ff ff 0f 00         	cmpq	$1048575, %rdi          # imm = 0xFFFFF
+    131b: 77 13                        	ja	0x1330 <kolt_cb_trace_value+0x20>
+    131d: 48 8d 05 7c 2d 00 00         	leaq	11644(%rip), %rax       # 0x40a0 <g_trace_value>
+    1324: 8b 04 b8                     	movl	(%rax,%rdi,4), %eax
+    1327: c3                           	retq
+    1328: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+    1330: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    1335: c3                           	retq
+    1336: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+
+0000000000001340 <kolt_mixed_set_adjust_callback>:
+    1340: 48 8b 05 a1 2c 00 00         	movq	11425(%rip), %rax       # 0x3fe8 <mixedsync.kolt+0x3fe8>
+    1347: 48 89 38                     	movq	%rdi, (%rax)
+    134a: c3                           	retq
+    134b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+0000000000001350 <kolt_cb_get_attempt>:
+    1350: 89 f8                        	movl	%edi, %eax
+    1352: 89 c1                        	movl	%eax, %ecx
+    1354: 48 8b 05 75 2c 00 00         	movq	11381(%rip), %rax       # 0x3fd0 <mixedsync.kolt+0x3fd0>
+    135b: 48 8b 04 c8                  	movq	(%rax,%rcx,8), %rax
+    135f: c3                           	retq
+
+0000000000001360 <kolt_cb_get_seq>:
+    1360: 89 f8                        	movl	%edi, %eax
+    1362: 89 c1                        	movl	%eax, %ecx
+    1364: 48 8b 05 6d 2c 00 00         	movq	11373(%rip), %rax       # 0x3fd8 <mixedsync.kolt+0x3fd8>
+    136b: 48 8b 04 c8                  	movq	(%rax,%rcx,8), %rax
+    136f: c3                           	retq
+
+0000000000001370 <kolt_mixed_adjust_transition>:
+    1370: 48 83 ec 18                  	subq	$24, %rsp
+    1374: 89 fe                        	movl	%edi, %esi
+    1376: 89 74 24 0c                  	movl	%esi, 12(%rsp)
+    137a: bf 0a 00 00 00               	movl	$10, %edi
+    137f: e8 dc fc ff ff               	callq	0x1060 <kolt_mixed_trace@plt>
+    1384: 48 8b 05 5d 2c 00 00         	movq	11357(%rip), %rax       # 0x3fe8 <mixedsync.kolt+0x3fe8>
+    138b: 48 8b 00                     	movq	(%rax), %rax
+    138e: 48 89 44 24 10               	movq	%rax, 16(%rsp)
+    1393: 48 83 f8 00                  	cmpq	$0, %rax
+    1397: 75 0a                        	jne	0x13a3 <kolt_mixed_adjust_transition+0x33>
+    1399: b8 00 00 00 80               	movl	$2147483648, %eax       # imm = 0x80000000
+    139e: 48 83 c4 18                  	addq	$24, %rsp
+    13a2: c3                           	retq
+    13a3: e8 e8 fc ff ff               	callq	0x1090 <kolt_cb_slot@plt>
+    13a8: 89 44 24 04                  	movl	%eax, 4(%rsp)
+    13ac: e8 cf fc ff ff               	callq	0x1080 <stamp@plt>
+    13b1: 8b 4c 24 04                  	movl	4(%rsp), %ecx
+    13b5: 8b 7c 24 0c                  	movl	12(%rsp), %edi
+    13b9: 48 89 c6                     	movq	%rax, %rsi
+    13bc: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    13c1: 89 c9                        	movl	%ecx, %ecx
+    13c3: 89 ca                        	movl	%ecx, %edx
+    13c5: 48 8b 0d 04 2c 00 00         	movq	11268(%rip), %rcx       # 0x3fd0 <mixedsync.kolt+0x3fd0>
+    13cc: 48 89 34 d1                  	movq	%rsi, (%rcx,%rdx,8)
+    13d0: 48 8b 0d 01 2c 00 00         	movq	11265(%rip), %rcx       # 0x3fd8 <mixedsync.kolt+0x3fd8>
+    13d7: 48 8b 34 d1                  	movq	(%rcx,%rdx,8), %rsi
+    13db: 48 83 c6 01                  	addq	$1, %rsi
+    13df: 48 8b 0d f2 2b 00 00         	movq	11250(%rip), %rcx       # 0x3fd8 <mixedsync.kolt+0x3fd8>
+    13e6: 48 89 34 d1                  	movq	%rsi, (%rcx,%rdx,8)
+    13ea: ff d0                        	callq	*%rax
+    13ec: 89 c6                        	movl	%eax, %esi
+    13ee: 89 74 24 08                  	movl	%esi, 8(%rsp)
+    13f2: bf 0b 00 00 00               	movl	$11, %edi
+    13f7: e8 64 fc ff ff               	callq	0x1060 <kolt_mixed_trace@plt>
+    13fc: 8b 44 24 08                  	movl	8(%rsp), %eax
+    1400: 48 83 c4 18                  	addq	$24, %rsp
+    1404: c3                           	retq
+    1405: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+    140f: 90                           	nop
+
+0000000000001410 <kernel>:
+    1410: 48 83 ec 18                  	subq	$24, %rsp
+    1414: 89 fe                        	movl	%edi, %esi
+    1416: 89 74 24 0c                  	movl	%esi, 12(%rsp)
+    141a: bf 01 00 00 00               	movl	$1, %edi
+    141f: e8 3c fc ff ff               	callq	0x1060 <kolt_mixed_trace@plt>
+    1424: 8b 7c 24 0c                  	movl	12(%rsp), %edi
+    1428: e8 23 fc ff ff               	callq	0x1050 <kolt_mixed_adjust_transition@plt>
+    142d: 89 c6                        	movl	%eax, %esi
+    142f: 89 74 24 10                  	movl	%esi, 16(%rsp)
+    1433: bf 02 00 00 00               	movl	$2, %edi
+    1438: e8 23 fc ff ff               	callq	0x1060 <kolt_mixed_trace@plt>
+    143d: 8b 74 24 10                  	movl	16(%rsp), %esi
+    1441: c1 e6 01                     	shll	$1, %esi
+    1444: 83 c6 05                     	addl	$5, %esi
+    1447: 89 74 24 14                  	movl	%esi, 20(%rsp)
+    144b: bf 03 00 00 00               	movl	$3, %edi
+    1450: e8 0b fc ff ff               	callq	0x1060 <kolt_mixed_trace@plt>
+    1455: 8b 44 24 14                  	movl	20(%rsp), %eax
+    1459: 48 83 c4 18                  	addq	$24, %rsp
+    145d: c3                           	retq
+
+Disassembly of section .fini:
+
+0000000000001460 <_fini>:
+    1460: f3 0f 1e fa                  	endbr64
+    1464: 48 83 ec 08                  	subq	$8, %rsp
+    1468: 48 83 c4 08                  	addq	$8, %rsp
+    146c: c3                           	retq
+--- stderr ---
+exit=0

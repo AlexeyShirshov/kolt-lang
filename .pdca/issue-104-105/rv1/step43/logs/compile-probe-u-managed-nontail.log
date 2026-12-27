@@ -1,0 +1,11 @@
+# run compile-probe-u-managed-nontail.log
+recorded_utc_start=2026-12-27T23:29:42Z
+recorded_utc_end=2026-12-27T23:29:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/compiler/kolt_callback_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/samples/u-managed-nontail.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/probe-u-managed-nontail.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/metadata-descriptor.json', '--managed-out', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/probe-managed-u-managed-nontail']
+exit=1
+--- stdout ---
+
+--- stderr ---
+unsupported: unsupported body: @managed function 'managedCaller' must be a single whole-return call to a @native function with no locals in this subset
+exit=1
