@@ -1,0 +1,201 @@
+# run record run-003-late (Step 8 scenario=late)
+run_id=run-003-late
+scenario=late
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp sha256=1e134196f877d4f2d2d5a35d4920c0e03ce1ddbec38c5bbf014abcc8e74c6b24
+fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/build/input.txt len=20 sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01
+late_trigger=managed_100ms_delay_inside_open_callback_then_uv_cancel_same_request_refused_ebusy_before_callback
+gxx=g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+libuv=1.43.0
+target=Linux x86_64 (Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35)
+selection=1 binary run (expected, this scenario), build=1 fresh
+checks_passed=24 checks_failed=0 overall_exit=0
+host_exit=0 host_timeout=False
+host_outcome_identity=success (RESULT=OK original read after UV_EBUSY refusal, host exit 0; refusal is not a terminal outcome)
+CHECK PASS build_exit_0 exit=0 timeout=False
+CHECK PASS binary_exists 
+CHECK PASS host_no_timeout timeout=False
+CHECK PASS source_anchors_present all ownership/bounds anchors found in source
+CHECK PASS host_exit_0_read_outcome exit=0 (original read's own success outcome)
+CHECK PASS mode_late MODE=late_cancel_read
+CHECK PASS late1_submit_accepted_by_real_libuv source=LIBUV libuv_rc=0 injected=NOT_INJECTED submit_rc=0
+CHECK PASS late1_real_call_no_fault_injection late_submit_marker=True fault_injection_present=False
+CHECK PASS late1_delay_separates_submit_and_cancel delay_us=100000 events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'late_cancel_delay_begin': 5, 'late_cancel_delay_end': 6, 'cancel_requested': 7, 'cancel_returned': 8, 'read_callback': 9, 'read_cleanup': 10, 'buffer_reusable_after_completion': 11, 'close_callback': 12}
+CHECK PASS late1_uv_cancel_refused_ebusy_before_callback CANCEL_RC=-16 expected=-16 CANCEL_ACCEPTED=0 events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'late_cancel_delay_begin': 5, 'late_cancel_delay_end': 6, 'cancel_requested': 7, 'cancel_returned': 8, 'read_callback': 9, 'read_cleanup': 10, 'buffer_reusable_after_completion': 11, 'close_callback': 12}
+CHECK PASS late1_thread_match THREAD_MATCH=1
+CHECK PASS late1_read_callback_once count=1
+CHECK PASS late1_same_request_submit_cancel_callback_cleanup submit_ptr=0x5ba89b1dd160 cancel_ptr=0x5ba89b1dd160 cancel_returned_ptr=0x5ba89b1dd160 callback_ptr=0x5ba89b1dd160 cleanup_ptr=0x5ba89b1dd160
+CHECK PASS late2_callback_is_original_read_success READ_CALLBACK_RESULT=20 READ_LEN=20 read_sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01
+CHECK PASS late2_refusal_not_second_outcome RESULT=OK result_lines=['RESULT=OK']
+CHECK PASS late3_buffer_reusable_only_after_completion_and_cleanup BUFFER_REUSABLE=1 events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'late_cancel_delay_begin': 5, 'late_cancel_delay_end': 6, 'cancel_requested': 7, 'cancel_returned': 8, 'read_callback': 9, 'read_cleanup': 10, 'buffer_reusable_after_completion': 11, 'close_callback': 12}
+CHECK PASS late3_read_cleanup_count_eq_1 READ_CLEANUP_COUNT=1
+CHECK PASS late3_open_cleanup_count_eq_1 OPEN_CLEANUP_COUNT=1
+CHECK PASS late3_close_cleanup_count_eq_1 CLOSE_CLEANUP_COUNT=1
+CHECK PASS late3_close_callback_once count=1
+CHECK PASS late3_loop_alive_after_run_0 value=0
+CHECK PASS late3_loop_close_rc_0 value=0
+CHECK PASS late3_no_double_cleanup read_cleanup_events=1 read_callback_events=1
+CHECK PASS order_ok_flag ORDER_OK=1
+
+--- source-linked observations (travels with this receipt) ---
+# source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp sha256=1e134196f877d4f2d2d5a35d4920c0e03ce1ddbec38c5bbf014abcc8e74c6b24
+# ownership (reported behaviour on the tested scenarios, not a static proof):
+#   heap Op owns open/read/close uv_fs_t storage, the file handle and the
+#   64-byte buffer; Op::buf is a view into that buffer. Op is deleted by
+#   main only after uv_run drained and uv_loop_close ran (anchor below).
+# defensive bounds in this candidate: exactly one nonempty path arg
+#   (<=4096 chars, O_RDONLY) plus at most one exact mode flag
+#   (--inject-read-submit-failure XOR --async-read-error XOR
+#   --cancel-accepted-read XOR --late-cancel-read); one
+#   64-byte buffer at offset 0; runner subprocess timeout 60s per command;
+#   async trigger bound: the path argument names a runner-created
+#   directory in async mode (open succeeds; pread fails EISDIR in
+#   libuv's worker and is delivered via the read callback).
+#   cancel trigger bound: UV_THREADPOOL_SIZE=1 (runner env and
+#   host setenv before first pool use); host submits a blocking
+#   uv_queue_work blocker, observes it started, then submits the
+#   read (queued-not-started) and uv_cancel()s that same request;
+#   buffer reuse (memset) only after the terminal callback and
+#   exactly-once cleanup (buffer_reusable_after_completion).
+#   late-cancel trigger bound: host submits the real read (rc=0),
+#   waits a managed 100 ms delay still inside the open callback
+#   on the loop-owner thread (before any read callback can be
+#   delivered), then uv_cancel()s that same request and libuv
+#   refuses it (UV_EBUSY, recorded real rc); exactly one real
+#   callback then delivers the original read's success; buffer
+#   reuse (memset) only after that callback and exactly-once
+#   cleanup. The delay asserts no worker completion instant.
+#   host emits only fixed-format lines (read hex is at most the 64-byte
+#   buffer). The runner captures combined stdout/stderr without a byte
+#   cap; with this fixed-format host that capture stays small, and a
+#   timeout is recorded as a failed run, not hidden.
+SOURCE_OBS op_owns_request_storage=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:138 needle='uv_fs_t open_req{};' text='uv_fs_t open_req{};'
+SOURCE_OBS buffer_storage_64_bytes=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:146 needle='static constexpr std::size_t kBufSize = 64;' text='static constexpr std::size_t kBufSize = 64;'
+SOURCE_OBS buf_view_init_before_submit=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:359 needle='uv_buf_init(op->buffer' text='op->buf = uv_buf_init(op->buffer, static_cast<unsigned int>(sizeof(op->buffer)));'
+SOURCE_OBS success_last_buffer_byte_read=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:329 needle='op->read_bytes.assign(op->buffer' text='op->read_bytes.assign(op->buffer, static_cast<std::size_t>(req->result));'
+SOURCE_OBS read_cleanup_call_success_path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:335 needle='cleanup_read_req_once(op);' text='cleanup_read_req_once(op);'
+SOURCE_OBS read_cleanup_call_reject_path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:449 needle='cleanup_read_req_once(op);' text='cleanup_read_req_once(op);'
+SOURCE_OBS injection_branch_no_libuv_call=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:361 needle='if (op->inject_read_submit_failure) {' text='if (op->inject_read_submit_failure) {'
+SOURCE_OBS injected_immediate_return=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:367 needle='return op->injected_rc;' text='return op->injected_rc;'
+SOURCE_OBS real_libuv_read_call=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:403 needle='uv_fs_read(op->loop' text='const int rc = uv_fs_read(op->loop, &op->read_req, op->file, &op->buf, 1, 0, on_read);'
+SOURCE_OBS close_submit_after_reject_cleanup=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:450 needle='submit_close(op);' text='submit_close(op);'
+SOURCE_OBS argv_path_bound_le_4096=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:523 needle='std::strlen(argv[1]) > 4096' text='std::strlen(argv[1]) > 4096) {'
+SOURCE_OBS open_readonly=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:566 needle='O_RDONLY' text='const int rc = uv_fs_open(&loop, &op->open_req, path, O_RDONLY, 0, on_open);'
+SOURCE_OBS op_deleted_after_loop_close=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:777 needle='delete op;' text='delete op;'
+SOURCE_OBS async_mode_field=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:151 needle='bool async_read_error = false;' text='bool async_read_error = false;'
+SOURCE_OBS async_real_libuv_call_marker=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:370 needle='ASYNC_READ_SUBMIT op_id=1 real_libuv_call=1' text='std::printf("ASYNC_READ_SUBMIT op_id=1 real_libuv_call=1 req_ptr=%p file=%d\\n",'
+SOURCE_OBS callback_error_from_req_result=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:314 needle='op->callback_error = req->result < 0;' text='op->callback_error = req->result < 0;'
+SOURCE_OBS callback_error_result_print=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:323 needle='READ_CALLBACK_ERROR_RESULT=%lld' text='std::printf("READ_CALLBACK_ERROR_RESULT=%lld\\n",'
+SOURCE_OBS async_terminal_result=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:686 needle='RESULT=FAIL_ASYNC_READ_ERROR' text='std::printf("RESULT=FAIL_ASYNC_READ_ERROR failure=%s\\n", op->failure.c_str());'
+SOURCE_OBS async_expected_negative_branch=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:754 needle='} else if (op->async_read_error) {' text='} else if (op->async_read_error) {'
+SOURCE_OBS cancel_mode_field=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:152 needle='bool cancel_accepted_read = false;' text='bool cancel_accepted_read = false;'
+SOURCE_OBS blocker_work_wait=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:215 needle='blocker_cv.wait(lock' text='op->blocker_cv.wait(lock, [&op] { return op->blocker_release; });'
+SOURCE_OBS blocker_queue_work_call=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:383 needle='uv_queue_work(op->loop, &op->blocker_req' text='const int brc = uv_queue_work(op->loop, &op->blocker_req, blocker_work, blocker_after);'
+SOURCE_OBS blocker_started_observed_wait=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:394 needle='return op->blocker_started;' text='op->blocker_cv.wait(lock, [&op] { return op->blocker_started; });'
+SOURCE_OBS real_uv_cancel_call=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:494 needle='uv_cancel(reinterpret_cast<uv_req_t*>' text='const int crc = uv_cancel(reinterpret_cast<uv_req_t*>(&op->read_req));'
+SOURCE_OBS cancel_rc_recorded=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:495 needle='op->cancel_rc = crc;' text='op->cancel_rc = crc;'
+SOURCE_OBS cancelled_callback_result_check=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:320 needle='req->result == UV_ECANCELED' text='op->failure = (op->cancel_accepted_read && req->result == UV_ECANCELED)'
+SOURCE_OBS buffer_reuse_memset_after_cleanup=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:344 needle='std::memset(op->buffer' text='std::memset(op->buffer, 0, sizeof(op->buffer));'
+SOURCE_OBS buffer_reusable_event=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:347 needle='buffer_reusable_after_completion' text='std::printf("EVENT seq=%ld name=buffer_reusable_after_completion tid=%ld req_ptr=%p buffer_ptr=%p\\n",'
+SOURCE_OBS threadpool_env_forced_1=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:535 needle='setenv("UV_THREADPOOL_SIZE", "1", 1)' text='::setenv("UV_THREADPOOL_SIZE", "1", 1);'
+SOURCE_OBS cancel_terminal_result=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:683 needle='RESULT=FAIL_READ_CANCELLED' text='std::printf("RESULT=FAIL_READ_CANCELLED failure=%s\\n", op->failure.c_str());'
+SOURCE_OBS cancel_expected_negative_branch=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:710 needle='} else if (op->cancel_accepted_read) {' text='} else if (op->cancel_accepted_read) {'
+SOURCE_OBS late_mode_field=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:153 needle='bool late_cancel_read = false;' text='bool late_cancel_read = false;'
+SOURCE_OBS late_delay_const_100ms=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:156 needle='kLateCancelDelayUs = 100000' text='static constexpr unsigned int kLateCancelDelayUs = 100000;  // 100 ms'
+SOURCE_OBS late_delay_begin_event=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:463 needle='name=late_cancel_delay_begin' text='std::printf("EVENT seq=%ld name=late_cancel_delay_begin tid=%ld delay_us=%u op_id=1 req_ptr=%p\\n",'
+SOURCE_OBS late_delay_usleep_call=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:466 needle='::usleep(Op::kLateCancelDelayUs)' text='::usleep(Op::kLateCancelDelayUs);'
+SOURCE_OBS late_real_libuv_call_marker=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:374 needle='LATE_CANCEL_READ_SUBMIT op_id=1 real_libuv_call=1' text='std::printf("LATE_CANCEL_READ_SUBMIT op_id=1 real_libuv_call=1 req_ptr=%p file=%d\\n",'
+SOURCE_OBS late_uv_cancel_call=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:475 needle='uv_cancel(reinterpret_cast<uv_req_t*>' text='const int crc = uv_cancel(reinterpret_cast<uv_req_t*>(&op->read_req));'
+SOURCE_OBS late_cancel_rc_recorded=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:476 needle='op->cancel_rc = crc;' text='op->cancel_rc = crc;'
+SOURCE_OBS late_expected_refusal_check=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:742 needle='op->cancel_rc == UV_EBUSY' text='op->cancel_rc == UV_EBUSY && op->read_callback_count == 1 &&'
+SOURCE_OBS late_delay_summary_print=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp:649 needle='LATE_CANCEL_DELAY_US=%u' text='std::printf("LATE_CANCEL_DELAY_US=%u\\n",'
+
+--- record ---
+{
+  "id": "run-003-late-build",
+  "argv": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/src/host.cpp",
+    "-o",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/build/host",
+    "-luv"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "started_utc": "2026-12-27T11:09:54Z",
+  "finished_utc": "2026-12-27T11:09:55Z",
+  "exit": 0,
+  "timeout": false
+}
+stdout+stderr:
+
+
+--- record ---
+{
+  "id": "run-003-late",
+  "argv": [
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/build/host",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/build/input.txt",
+    "--late-cancel-read"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "env": null,
+  "started_utc": "2026-12-27T11:09:55Z",
+  "finished_utc": "2026-12-27T11:09:55Z",
+  "exit": 0,
+  "timeout": false
+}
+stdout+stderr:
+HOST_START loop_owner_tid=3583588 libuv_version=1.43.0 mode=late_cancel_read threadpool_env=unset
+EVENT seq=1 name=open_submit_returned tid=3583588 rc=0 req_ptr=0x5ba89b1dcfa8
+EVENT seq=2 name=before_uv_run tid=3583588
+EVENT seq=3 name=open_callback tid=3583588 status=0 result=9
+CLEANUP which=open count=1 req_ptr=0x5ba89b1dcfa8
+LATE_CANCEL_READ_SUBMIT op_id=1 real_libuv_call=1 req_ptr=0x5ba89b1dd160 file=9
+EVENT seq=4 name=read_submit_returned tid=3583588 rc=0 source=LIBUV op_id=1 req_ptr=0x5ba89b1dd160 file=9
+EVENT seq=5 name=late_cancel_delay_begin tid=3583588 delay_us=100000 op_id=1 req_ptr=0x5ba89b1dd160
+EVENT seq=6 name=late_cancel_delay_end tid=3583588 op_id=1 req_ptr=0x5ba89b1dd160
+EVENT seq=7 name=cancel_requested tid=3583588 op_id=1 req_ptr=0x5ba89b1dd160
+EVENT seq=8 name=cancel_returned tid=3583588 rc=-16 op_id=1 req_ptr=0x5ba89b1dd160
+EVENT seq=9 name=read_callback tid=3583588 status=0 result=20 req_ptr=0x5ba89b1dd160
+READ_CALLBACK_VALIDATED nread=20
+EVENT seq=10 name=read_cleanup tid=3583588 count=1 req_ptr=0x5ba89b1dd160
+EVENT seq=11 name=buffer_reusable_after_completion tid=3583588 req_ptr=0x5ba89b1dd160 buffer_ptr=0x5ba89b1dd555
+CLOSE_SUBMIT rc=0 file=9 req_ptr=0x5ba89b1dd318
+EVENT seq=12 name=close_callback tid=3583588 status=0 result=0
+CLEANUP which=close count=1 req_ptr=0x5ba89b1dd318
+UV_RUN_RC=0
+MODE=late_cancel_read
+CANCEL_ATTEMPTED=1
+CANCEL_RC=-16
+CANCEL_ACCEPTED=0
+BLOCKER_SUBMIT_RC=NOT_USED
+BLOCKER_AFTER_COUNT=0
+BLOCKER_AFTER_STATUS=0
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+LATE_CANCEL_DELAY_US=100000
+READ_SUBMIT_SOURCE=LIBUV
+READ_SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=0
+READ_LEN=20
+READ_HEX=6c696275762d686f73742d73746570322d6f6b0a
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=20
+READ_CALLBACK_ERROR=0
+READ_CLEANUP_COUNT=1
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+THREAD_MATCH=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=OK
+LOOP_CLOSE_RC=0
+
+
+binary_removed_after_run=true (rebuilt fresh per scenario by this runner)

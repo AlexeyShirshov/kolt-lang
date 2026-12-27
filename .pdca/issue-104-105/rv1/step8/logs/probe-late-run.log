@@ -1,0 +1,46 @@
+HOST_START loop_owner_tid=3579903 libuv_version=1.43.0 mode=late_cancel_read threadpool_env=unset
+EVENT seq=1 name=open_submit_returned tid=3579903 rc=0 req_ptr=0x6479ffa8afa8
+EVENT seq=2 name=before_uv_run tid=3579903
+EVENT seq=3 name=open_callback tid=3579903 status=0 result=9
+CLEANUP which=open count=1 req_ptr=0x6479ffa8afa8
+LATE_CANCEL_READ_SUBMIT op_id=1 real_libuv_call=1 req_ptr=0x6479ffa8b160 file=9
+EVENT seq=4 name=read_submit_returned tid=3579903 rc=0 source=LIBUV op_id=1 req_ptr=0x6479ffa8b160 file=9
+EVENT seq=5 name=late_cancel_delay_begin tid=3579903 delay_us=100000 op_id=1 req_ptr=0x6479ffa8b160
+EVENT seq=6 name=late_cancel_delay_end tid=3579903 op_id=1 req_ptr=0x6479ffa8b160
+EVENT seq=7 name=cancel_requested tid=3579903 op_id=1 req_ptr=0x6479ffa8b160
+EVENT seq=8 name=cancel_returned tid=3579903 rc=-16 op_id=1 req_ptr=0x6479ffa8b160
+EVENT seq=9 name=read_callback tid=3579903 status=0 result=20 req_ptr=0x6479ffa8b160
+READ_CALLBACK_VALIDATED nread=20
+EVENT seq=10 name=read_cleanup tid=3579903 count=1 req_ptr=0x6479ffa8b160
+EVENT seq=11 name=buffer_reusable_after_completion tid=3579903 req_ptr=0x6479ffa8b160 buffer_ptr=0x6479ffa8b555
+CLOSE_SUBMIT rc=0 file=9 req_ptr=0x6479ffa8b318
+EVENT seq=12 name=close_callback tid=3579903 status=0 result=0
+CLEANUP which=close count=1 req_ptr=0x6479ffa8b318
+UV_RUN_RC=0
+MODE=late_cancel_read
+CANCEL_ATTEMPTED=1
+CANCEL_RC=-16
+CANCEL_ACCEPTED=0
+BLOCKER_SUBMIT_RC=NOT_USED
+BLOCKER_AFTER_COUNT=0
+BLOCKER_AFTER_STATUS=0
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+LATE_CANCEL_DELAY_US=100000
+READ_SUBMIT_SOURCE=LIBUV
+READ_SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=0
+READ_LEN=20
+READ_HEX=6c696275762d686f73742d73746570322d6f6b0a
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=20
+READ_CALLBACK_ERROR=0
+READ_CLEANUP_COUNT=1
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+THREAD_MATCH=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=OK
+LOOP_CLOSE_RC=0
