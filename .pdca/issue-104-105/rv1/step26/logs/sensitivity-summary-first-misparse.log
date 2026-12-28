@@ -1,0 +1,12 @@
+# same-path sensitivity summary recorded_utc=2026-12-27T17:40:59Z
+same argv paths for both variants: compiler <work>/task.kolt <work>/task.ll --metadata <descriptor>; opt/llc <work>/task.ll -> <work>/task.o; gcc bridge.c <work>/task.o -> <work>/libtask.so; host <mode> <work>/libtask.so. Only the body lines of work/task.kolt differ (val+return task vs return 0); signature line, import, paths, bridge and host binary are identical.
+call_variant invocations=0 bridgeCalls=1 handle=1
+nocall_variant invocations=0 bridgeCalls=0 handle=0
+preserved/call/task.kolt sha256=c959fda8ed3fac76e150c6f85544381a6fec06be2b8cdef2794fb9d782808b73 size=111
+preserved/call/task.ll sha256=0e3dca63c873cf3221f6160329a48471d71940fa82cacda29cad1150a8b38661 size=399
+preserved/call/task.o sha256=4135941946ef254f5ec2af032e8f4530bfd583fceef45479868469fa729ac459 size=912
+preserved/call/libtask.so sha256=1cfc9e4e341e705f4400d64f994b33b588c131da7bbb4e6faedae98759efa188 size=15768
+preserved/nocall/task.kolt sha256=81d5f6a51a76d3024a80b9cc9caea20dd91d6f050b2a73a75ebc780f074210d6 size=74
+preserved/nocall/task.ll sha256=3ebfabe909f33b4216041852f807fece45d5de99431cac38d0135aa5b5ceb328 size=307
+preserved/nocall/task.o sha256=4ed19876ab01f099180f6687648521fa979d769a017447b416797e628795cbc5 size=768
+preserved/nocall/libtask.so sha256=5f2716039b6592bfa3640eb9355d3c0bb1e8a0f232b9020db9c41a27d82b6a04 size=15760

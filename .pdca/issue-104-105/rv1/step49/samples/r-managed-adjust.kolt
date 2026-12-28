@@ -1,0 +1,12 @@
+import InteropProbe.SyncProbe
+
+@native
+fun kernel(seed: Int): Int {
+    return seed * 2 + 5
+}
+
+@managed
+fun managedCaller(seed: Int): Int {
+    val mid = SyncProbe.Adjust(seed)
+    return kernel(mid)
+}

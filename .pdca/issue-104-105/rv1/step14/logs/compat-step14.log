@@ -1,0 +1,28 @@
+# Step 14 existing-test compatibility comparison (backward-compatible)
+recorded_utc=2026-12-27T12:59:17Z
+mode=backward-compatible
+head=7c7e49ae8640cb577481efbc0d816bb303047769 (exit 0) expected_head=7c7e49ae8640cb577481efbc0d816bb303047769 match=True
+baseline=tree at HEAD 7c7e49ae8640cb577481efbc0d816bb303047769 (accepted Step 13); no existing test edited/deleted/skipped/weakened; accepted Steps 1-13 artifacts unaltered; accepted Step 13 host, Step 12 host, Step 11 host, Step 10 object, Step 9 generator/post-lowering IR and Step 5 standalone host byte-unchanged
+git_status_exit=0
+git_diff_name_only_exit=0
+git_diff_step2_exit=0 git_diff_step2_names=''
+git_diff_step3_exit=0 git_diff_step3_names=''
+git_diff_step4_exit=0 git_diff_step4_names=''
+git_diff_step5_exit=0 git_diff_step5_names=''
+git_diff_step6_exit=0 git_diff_step6_names=''
+git_diff_step7_exit=0 git_diff_step7_names=''
+git_diff_step8_exit=0 git_diff_step8_names=''
+git_diff_step9_exit=0 git_diff_step9_names=''
+git_diff_step10_exit=0 git_diff_step10_names=''
+git_diff_step11_exit=0 git_diff_step11_names=''
+git_diff_step12_exit=0 git_diff_step12_names=''
+git_diff_step13_exit=0 git_diff_step13_names=''
+git_diff_accepted_products_exit=0 git_diff_accepted_products_names=''
+touched_paths=[
+  ".pdca/status/issue-104-105.md"
+]
+diff_name_only_HEAD='.pdca/status/issue-104-105.md\n'
+allowed_surface_violations=[]
+existing_test_or_src_touches=[]
+existing_tests_run=not applicable: no existing test file changed; isolated cancel + success/reject/async controls exercised by step14 runner only (no JDK/full gate claimed)
+COMPAT_RESULT=PASS

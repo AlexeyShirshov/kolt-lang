@@ -1,0 +1,120 @@
+# run run-faultbefore-seed0.log
+recorded_utc_start=2026-12-28T04:53:56Z
+recorded_utc_end=2026-12-28T04:53:56Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/build/host-fault-out/FaultHost', 'faultbefore', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/build/libfaultawait.so', '0']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+canonical faultbefore run seed0 seed=0 expected_result=-987654321 faultKind=2 faultCode=31061 origin=2 deferredBeforeAck=1 (FAULT published after ramp return before yield ack via stage4 deferred; ack claim then resumes same frame; Message getter throws after ack and is caught protected)
+exit=0
+--- stdout ---
+SUPERVISOR_START mode=faultbefore seed=0 mainThread=1 mainManagedId=1 mainOsTid=1580498 lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/build/libfaultawait.so
+THREAD_A_ENTER name=loop-owner-A thread=4 osTid=1580506 managedId=4
+CHECK_PASS threadA name=loop-owner-A expected=loop-owner-A
+HOST_START mode=faultbefore lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/build/libfaultawait.so seed=0 thread=4 osTid=1580506
+HOST_LIB_LOADED exports_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0 thread=4 osTid=1580506
+BRIDGE_CALLBACKS_REGISTERED
+HOST_CALLBACKS_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+BRIDGE_SET_A_TID a_tid=1580506 caller_osTid=1580506
+HOST_A_TID_REGISTERED a_tid=1580506 thread=4 osTid=1580506
+CHECK_PASS threadA identity callingOsTid=1580506 aOsTid=1580506 expected equal (generated call runs on loop-owner thread A)
+HOST_CALLING_GENERATED caller seed=0 thread=4 osTid=1580506
+TOKEN_CREATE token=0x7924b40059a0 calls=1
+BRIDGE_ENTER op=read_async calls=1 read_set=1
+CALLBACK_ENTER invocations_before=0 thread=4 osTid=1580506
+CALLBACK_AFTER_READER invocations=1 handle=1 taskId=1 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=1580506
+BRIDGE_EXIT op=read_async handle=1 calls=1
+BRIDGE_ENTER op=is_completed handle=1 calls=1
+TASK_QUERY_COMPLETED handle=1 taskId=1 completed=False status=WaitingForActivation queries=1 thread=4 osTid=1580506
+BRIDGE_EXIT op=is_completed handle=1 completed=0 calls=1
+BRIDGE_ENTER op=register_continuation handle=1 token=0x7924b40059a0 calls=1 register_set=1
+CONTINUATION_REGISTERED handle=1 taskId=1 token=0x7924b40059a0 registrations=1 antecedentCompleted=False continuationEnterSoFar=0 thread=4 osTid=1580506
+BRIDGE_EXIT op=register_continuation handle=1 ret=1 calls=1
+CORO_PROBE_BEFORE token=0x7924b40059a0 childframe=0x7924b4001050 tid=1580506 seq=1 a_tid=1580506 match_a=1
+HOST_AFTER_YIELD_RETURN parent=0x7924b4005840 thread=4 osTid=1580506
+HOST_YIELD_OBSERVED handle=1 taskId=1 parent=0x7924b4005840 token=0x7924b40059a0 child=0x7924b4001050 tokenParent=0x7924b4005840 parentDone=0 taskState=Pending outcome=0 acked=0 tokenResult=0 tokenDone=0 claim=0 registrations=1 invocations=1 thread=4 osTid=1580506
+CHECK_PASS pending yield handles parent/token/child=0x7924b4005840/0x7924b40059a0/0x7924b4001050 expected all nonzero
+CHECK_PASS pending yield parentDone=0 childDone=0 expected=0/0 (genuinely suspended)
+CHECK_PASS pending tokenParent=0x7924b4005840 equals parent=0x7924b4005840
+CHECK_PASS pending taskState/outcome/acked_at_yield=Pending/0/0 expected=Pending/0/0 (outcome held until gate)
+CHECK_PASS pending before completion tokenDone=0 claim=0 result=0 expected=0/0/0 (no resume yet)
+CHECK_PASS pending registrations=1 bridgeRegister=1 expected=1/1
+CHECK_PASS after continuationEnter_before_completion=0 expected=0
+CORO_PROBE_BEFORE_OBSERVED handle=1 token=0x7924b40059a0 child=0x7924b4001050 beforeTid=1580506 beforeSeq=1 aTidField=1580506 expectedA=1580506 thread=4 osTid=1580506
+CHECK_PASS probe_before seq=1 tid=1580506 aTidField=1580506 expected=1/1580506/1580506 (TID recorded inside the generated coroutine on thread A immediately before suspension, same token/child frame)
+CHECK_PASS probe_before frame tokenChild=0x7924b4001050 equals child=0x7924b4001050
+HOST_FAULTING_GATE_BEFORE_ACK handle=1 token=0x7924b40059a0 taskStatusBefore=WaitingForActivation acked=0 outcome=0 claim=0 thread=4 osTid=1580506
+CHECK_PASS faultbefore pre-gate acked/outcome/claim=0/0/0 expected=0/0/0 (ramp returned, yield NOT yet acknowledged)
+CLR_CONTINUATION_ENTER handle=1 taskId=1 token=0x7924b40059a0 antecedentStatus=Faulted thread=5 osTid=1580507
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=1580506 continuationOsTid=1580507 thread=5
+RESUME_TRACE stage=1 token=0x7924b40059a0 child=0x7924b4001050 parent=0x7924b4005840 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 osTid=1580507
+RESUME_TRACE stage=4 token=0x7924b40059a0 child=0x7924b4001050 parent=0x7924b4005840 result=0 done=0 claim=0 child_done=0 outcome=1 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 osTid=1580507
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=1 taskId=1 token=0x7924b40059a0 trampoline_result=-2147483647 thread=5 osTid=1580507
+CLR_CONTINUATION_DEFERRED handle=1 taskId=1 token=0x7924b40059a0 trampoline_result=-2147483647 thread=5 osTid=1580507
+HOST_FAULT_GATE_DONE_BEFORE_ACK handle=1 faultRet=1 taskStatus=Faulted taskState=Completed acked=0 outcome=1 claim=0 resume_count=0 continuationEnter=1 continuationAfter=1 continuationResult=-2147483647 faultExtracts=0 bridgeFaultCode=0 bridgeIsFaulted=0 thread=4 osTid=1580506
+CHECK_PASS faultbefore gate ret/status/acked=1/Faulted/0 expected=1/Faulted/0 (the SAME task faulted after ramp return but BEFORE yield acknowledgement)
+HOST_DEFERRED_OBSERVED_BEFORE_ACK handle=1 token=0x7924b40059a0 deferredSignaled=True outcome=1 acked=0 claim=0 resume_count=0 continuationEnter=1 continuationAfter=1 continuationResult=-2147483647 faultExtracts=0 resultExtracts=0 bridgeFaultCode=0 bridgeIsFaulted=0 antecedentStatus=Faulted thread=4 osTid=1580506
+CHECK_PASS faultbefore deferred outcome/acked/claim/resume/contEnter/contAfter/contResult/faultExtracts/resultExtracts/bridgeFaultCode/bridgeIsFaulted=1/0/0/0/1/1/-2147483647/0/0/0/0 expected=1/0/0/0/1/1/-2147483647/0/0/0/0 (outcome published and deferred by the continuation trampoline before ack; no premature resume, no frame re-entry, no diagnostic extraction yet)
+HOST_YIELD_ACK handle=1 token=0x7924b40059a0 thread=4 osTid=1580506
+RESUME_TRACE stage=11 token=0x7924b40059a0 child=0x7924b4001050 parent=0x7924b4005840 result=0 done=0 claim=0 child_done=0 outcome=1 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 osTid=1580506
+RESUME_TRACE stage=6 token=0x7924b40059a0 child=0x7924b4001050 parent=0x7924b4005840 result=0 done=0 claim=1 child_done=0 outcome=1 acked=1 origin=2 resume_count=1 fault_kind=0 fault_code=0 osTid=1580506
+CORO_PROBE_AFTER token=0x7924b40059a0 childframe=0x7924b4001050 tid=1580506 seq=1 a_tid=1580506 a_alive=1 distinct=0 procPath=/proc/1580498/task/1580506
+BRIDGE_ENTER op=is_faulted handle=1 calls=1
+TASK_FAULT_QUERY handle=1 taskId=1 status=Faulted isFaulted=1 thread=4 osTid=1580506
+BRIDGE_EXIT op=is_faulted handle=1 faulted=1 calls=1
+BRIDGE_ENTER op=fault_code handle=1 calls=1
+DIAG_MESSAGE_GETTER_ATTEMPT secondThrowType=System.InvalidOperationException secondThrowMessage=second-exception-from-Message-getter-step61-diag thread=4
+TASK_FAULT_EXTRACT handle=1 taskId=1 status=Faulted storedType=System.AggregateException innerType=InteropProbe.BadMessageException innerMessage=<message-getter-threw> messageDiag=caught-threw secondType=System.InvalidOperationException secondMessage=second-exception-from-Message-getter-step61-diag faultCode=31061 fault_extracts=1 thread=4 osTid=1580506
+BRIDGE_EXIT op=fault_code handle=1 code=31061 calls=1
+BRIDGE_ENTER op=release handle=1 calls=1
+TASK_RELEASE_CALLBACK handle=1 ret=1 bridge_release_callbacks=1 liveRoots=0 releaseCount=1 thread=4 osTid=1580506
+BRIDGE_EXIT op=release handle=1 ret=1 calls=1
+RESUME_TRACE stage=2 token=0x7924b40059a0 child=0x7924b4001050 parent=0x7924b4005840 result=-987654321 done=0 claim=1 child_done=1 outcome=1 acked=1 origin=2 resume_count=1 fault_kind=2 fault_code=31061 osTid=1580506
+RESUME_TRACE stage=3 token=0x7924b40059a0 child=0x7924b4001050 parent=0x7924b4005840 result=-987654321 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=2 resume_count=1 fault_kind=2 fault_code=31061 osTid=1580506
+HOST_ACK_RETURN handle=1 token=0x7924b40059a0 ack_result=-987654321 outcome=1 acked=1 claim=1 thread=4 osTid=1580506
+CHECK_PASS faultbefore ack_return ackResult=-987654321 acked=1 outcome=1 claim=1 expected=-987654321/1/1/1 (single ack claim resumed the same frame and delivered the deferred fault)
+CHECK_PASS pending gate ret=1 expected=1
+CHECK_PASS faultbefore deferred publication observed before ack (bench synchronisation on the deferred trampoline return only; delivery is the ack claim, not a wait on the awaited Task)
+HOST_RESUME_OBSERVED handle=1 token=0x7924b40059a0 tokenResult=-987654321 tokenDone=1 claim=1 origin=2 resume_count=1 ack_result=-987654321 outcome=1 acked=1 childDoneField=1 parentDone=1 childDone=1 continuationResult=-2147483647 continuationThread=5 continuationOsTid=1580507 loopThread=4 loopOsTid=1580506
+CHECK_PASS faultbefore tokenResult=-987654321 expected=-987654321 (terminal native fault outcome, not seed+35=35)
+CHECK_PASS faultbefore kind/code=2/31061 expected=2/31061 (status Faulted of the SAME task; diagnostic failure did not substitute the outcome)
+CHECK_PASS faultbefore extract count/type/message/diag/second/code=1/InteropProbe.BadMessageException/<message-getter-threw>/caught-threw/System.InvalidOperationException/second-exception-from-Message-getter-step61-diag/31061 expected=1/InteropProbe.BadMessageException/<message-getter-threw>/caught-threw/System.InvalidOperationException/second-exception-from-Message-getter-step61-diag/31061
+CHECK_PASS faultbefore result extracts managed/bridge=0/0 expected=0/0 (Task.Result never accessed on the faulted task)
+CHECK_PASS pending done flags tokenDone=1 parentDone=1 childDone=1 childDoneField=1 expected=1/1/1/1
+CHECK_PASS pending trampoline claim=1 resume_count=1 expected=1/1 (exactly one resume)
+CHECK_PASS pending claim origin=2 expected=2 outcome=1 acked=1 expected=1/1 (single synchronized claim point arbitrated both flags)
+CHECK_PASS faultbefore continuation enter/after/deferredResult/ackResult=1/1/-2147483647/-987654321 expected=1/1/-2147483647/-987654321 (continuation trampoline deferred before ack; ack claim delivered the fault; no managed exception crossed the C ABI)
+CORO_PROBE_AFTER_OBSERVED handle=1 token=0x7924b40059a0 child=0x7924b4001050 beforeTid=1580506 afterTid=1580506 aTid=1580506 beforeSeq=1 afterSeq=1 aAliveAtAfter=1 aAliveAtContinuationEnter=1 continuationOsTid=1580507 tokenChildNow=0x7924b4001050 thread=4 osTid=1580506
+CHECK_PASS probe_after seq=1 beforeSeq=1 expected=1/1 (resume segment entered exactly once)
+CHECK_PASS faultbefore probe_after tid=1580506 beforeTid=1580506 callingOsTid=1580506 continuationOsTid=1580507 expected ack thread A (ack-path claim resumed the same frame after deferred publication)
+CHECK_PASS probe A alive aAliveAtAfter=1 aAliveAtContinuationEnter=1 expected=1/1
+CHECK_PASS same-frame tokenChild=0x7924b4001050 equals pre-suspension child=0x7924b4001050 and probe aTid=1580506 equals A=1580506
+RESUME_TRACE stage=1 token=0x7924b40059a0 child=0x7924b4001050 parent=0x7924b4005840 result=-987654321 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=2 resume_count=1 fault_kind=2 fault_code=31061 osTid=1580506
+RESUME_TRACE stage=9 token=0x7924b40059a0 child=0x7924b4001050 parent=0x7924b4005840 result=-987654321 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=2 resume_count=1 fault_kind=2 fault_code=31061 osTid=1580506
+HOST_TRAMPOLINE_REPROBE token=0x7924b40059a0 second_result=-987654321 claim_after=1 resume_count_after=1 parentDone=1 childDone=1 thread=4 osTid=1580506
+CHECK_PASS pending trampoline reprobe result=-987654321 claim=1 resume_count=1 expected=-987654321/1/1 (claim guard refuses second resume, no re-entry)
+HOST_AFTER_RESUME_COUNTS bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 queries=1 extracts=0 faultExtracts=1 liveRoots=0 thread=4 osTid=1580506
+CHECK_PASS fault bridges read/isCompleted/result/release/register/isFaulted/faultCode=1/1/0/1/1/1/1 expected=1/1/0/1/1/1/1 (single query, fault mapped instead of result extraction)
+CHECK_PASS fault extracts result/fault=0/1 expected=0/1
+HOST_DESTROY_CHILD child=0x7924b4001050 destroy_count=1 thread=4 osTid=1580506
+HOST_DESTROY_CHILD_REFUSED child=0x7924b4001050 second=guarded destroy_count=1
+HOST_DESTROY_PARENT parent=0x7924b4005840 destroy_count=2 thread=4 osTid=1580506
+HOST_DESTROY_PARENT_REFUSED parent=0x7924b4005840 second=guarded destroy_count=2
+CHECK_PASS pending destroy count=2 expected=2 (child+parent, each once, repeats refused)
+CHECK_PASS pending loop thread preserved thread=4/4 osTid=1580506/1580506 (loop-affine cleanup on owner)
+TOKEN_RELEASE token=0x7924b40059a0 ret=1 calls=1
+TOKEN_RELEASE token=0x7924b40059a0 ret=0 calls=1 note=no_op_or_already_released
+HOST_TOKEN_RELEASE token=0x7924b40059a0 first=1 second=0 bridgeTokenRelease=1 thread=4 osTid=1580506
+CHECK_PASS pending token release first/second/bridge=1/0/1 expected=1/0/1
+RESUME_TRACE stage=10 token=0x7924b40059a0 retired=1 entry=resume_token osTid=1580506
+RESUME_TRACE stage=10 token=0x7924b40059a0 retired=1 entry=ack_yield osTid=1580506
+HOST_RETIRED_PROBE token=0x7924b40059a0 resume_result=-2147483648 ack_result=-2147483648 retired_claim_before=1 retired_claim_after=1 bridgeTokenRelease=1 thread=4 osTid=1580506
+CHECK_PASS retired probe resume/ack/claimBefore/claimAfter=-2147483648/-2147483648/1/1 expected=-2147483648/-2147483648/1/1 (retired token refused without dereference, claim state unchanged)
+HOST_RELEASE_PROBE handle=1 second_ret=0 liveRoots=0 releaseCount=1 state_after_release=Missing bridgeTokenCreate=1
+CHECK_PASS pending handle second_release ret=0 releaseCount=1 state=Missing expected=0/1/Missing (generated release was the one release)
+CHECK_PASS pending invocations=1 bridgeRead=1 expected=1/1
+RESULT=OK mode=faultbefore result=-987654321 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=2 resume_count=1 ack_result=-987654321 destroys=2 tokenRelease=1/0 retiredResume=-2147483648 retiredAck=-2147483648 retiredClaim=1 loopDispatched=0 allocRoots=1 releaseCount=1 aTid=1580506 beforeTid=1580506 afterTid=1580506 probeBeforeSeq=1 probeAfterSeq=1 aAliveAtAfter=1 aAliveAtContinuationEnter=1 faultKind=2 faultCode=31061 faultExtracts=1 resultExtracts=0 faultType=InteropProbe.BadMessageException faultMessage=<message-getter-threw> faultMessageDiag=caught-threw faultSecondType=System.InvalidOperationException faultSecondMessage=second-exception-from-Message-getter-step61-diag earlyFault=1 deferredBeforeAck=1 inlineFault=0 inlineAlready=0 inlineGateRet=-1 faultMig=0 faultExtractOsTid=1580506 continuationResult=-2147483647
+SUPERVISOR_JOINED joined=True aThreadAliveAfterJoin=False aOsTid=1580506 innerExit=0
+--- stderr ---

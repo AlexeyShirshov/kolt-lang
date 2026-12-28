@@ -1,0 +1,5 @@
+# integer slice (new compiler) recorded_utc=2026-12-27T19:26:10Z
+variant=int-v1 args=(0, 0) exit=0 result='-7' expected='-7' match=True
+variant=int-v1 args=(7, 5) exit=0 result='19' expected='19' match=True
+variant=int-v2 args=(0, 0) exit=0 result='11' expected='11' match=True
+variant=int-v2 args=(7, 5) exit=0 result='51' expected='51' match=True

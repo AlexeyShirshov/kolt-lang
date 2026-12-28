@@ -1,0 +1,118 @@
+PASS frozen PLAN step53 hash
+PASS check-receipt-step1-ready.md unchanged (immutable original)
+PASS scout-issue-104.md unchanged (immutable original)
+PASS scout-issue-105.md unchanged (immutable original)
+PASS step46 observation unchanged
+PASS step49 observation unchanged
+PASS step50 observation unchanged
+PASS step51 observation unchanged (predecessor)
+PASS step52 observation unchanged (accepted basis)
+PASS step46 sample pin
+PASS step53 sample pin (successor: mutableAdd returns element 0 after update)
+PASS step53 guard lendguard.c byte-identical to accepted step46 guard
+PASS step46 compiler pin unchanged
+PASS step51 compiler pin unchanged (predecessor)
+PASS IR target x86_64-pc-linux-gnu
+PASS no -21 payload sentinel literal anywhere in generated IR
+PASS sharedRead IR emits KERNEL_ENTER trace at entry
+PASS shared kernel trace precedes guard read-check in sharedRead
+PASS mutableAdd IR emits KERNEL_ENTER trace at entry
+PASS exactly one kernel-trace call site per kernel (IR+capability)
+PASS guard call sites IR={'lend_acquire_shared': 1, 'lend_acquire_mutable': 1, 'lend_release': 1, 'lend_check_read': 3, 'lend_check_write': 1} capability={'lend_acquire_shared': 1, 'lend_acquire_mutable': 1, 'lend_release': 1, 'lend_check_read': 3, 'lend_check_write': 1} (read=3: sharedRead loop + mutable loop + mutable return element0)
+PASS capability kernel deny codes read=-11 write=-12 only (no managed payload sentinel)
+PASS capability lend outcome codes success=0 acquire-denied=1 on separate channel
+PASS capability sharedCaller @lend(shared)->sharedRead
+PASS capability mutableCaller @lend(mutable)->mutableAdd
+PASS generated: 5 ordinary DllImport/Cdecl externs
+PASS no SuppressGCTransition in generated/host
+PASS no -21 payload sentinel literal anywhere in generated C#
+PASS no payload comparison in generated callers (decision never depends on numeric Int)
+PASS ordinary callers carry separate out outcome channel (0 success / 1 acquire-denied)
+FAIL sharedCaller source order ENTER<acquire<REFUSAL<outcome1<dummy-return<KERNEL_ENTER<kernel<outcome0<return-result<release (idx=[115, 197, 444, 389, 579, 787, 903, 1111, 1140, 1234])
+PASS sharedCaller releases only in finally (refusal returns before try)
+PASS no kernel-enter before refusal return in sharedCaller
+PASS sharedCaller assigns outcome exactly once per path (1 denied / 0 success)
+FAIL mutableCaller source order ENTER<acquire<REFUSAL<outcome1<dummy-return<KERNEL_ENTER<kernel<outcome0<return-result<release (idx=[127, 224, 473, 418, 609, 817, 948, 1164, 1193, 1287])
+PASS mutableCaller releases only in finally (refusal returns before try)
+PASS no kernel-enter before refusal return in mutableCaller
+PASS mutableCaller assigns outcome exactly once per path (1 denied / 0 success)
+PASS host calls ordinary sharedCaller exactly 3x (denied + ordinary 360 + success -21)
+PASS host calls ordinary mutableCaller exactly 3x (denied + success -21 + ordinary 15)
+PASS host holds each conflicting borrow via probe exactly once and releases each exactly once (conflict itself is inside ordinary callers)
+PASS inspector generated: 5 Native_* PInvokeImpl rva=0 (['acquireMutable', 'acquireShared', 'mutableAdd', 'releaseLend', 'sharedRead'])
+PASS inspector generated: suppress=0, UnmanagedCallConv+DllImport metadata present
+PASS inspector host: suppress=0, host has Main and no Native_* P/Invoke of its own
+PASS IL generated mentions acquireShared/sharedRead/release + refusal/kernel traces
+PASS IL generated release present in both lend callers
+PASS IL sharedCaller segment has no -21 sentinel load
+PASS IL sharedCaller: refusal trace precedes kernel-enter trace and out outcome parameter present (idx=[4104, 5389])
+PASS IL mutableCaller: refusal trace precedes kernel-enter trace and out outcome parameter present (idx=[4488, 5774])
+PASS kernel.o undefined = 5 guard + 2 traces (['lend_acquire_mutable', 'lend_acquire_shared', 'lend_check_read', 'lend_check_write', 'lend_release', 'lend_trace_kernel_mutable', 'lend_trace_kernel_shared'])
+PASS liblendbuf exports sharedRead/mutableAdd/guard/traces
+PASS probe u-await exit1 unsupported no outputs
+PASS probe u-unannotated exit1 unsupported no outputs
+PASS probe u-managed-local exit1 unsupported no outputs
+PASS probe u-arg-mismatch exit1 unsupported no outputs
+PASS usage negative exit 2
+PASS env-opt-version.log exit0 contains '14.0.0'
+PASS env-llc-version.log exit0 contains '14.0.0'
+PASS env-dotnet-version.log exit0 contains '10.'
+PASS env-gcc-version.log exit0 contains '11.4.0'
+PASS compat per-step + task-start RESULT=PASS
+PASS compiler/opt-verify/llc exit 0
+PASS run1: exit0 RUN_OK no FAIL
+PASS run1: host CHECK 27/27 PASS (27)
+PASS run1: single buffer address across host+guard events (['5C6DCF087210'])
+PASS run1: init+held snapshots == A
+PASS run1: buffer unchanged through shared denial, liveness write0 and shared 360 read (shared never writes)
+PASS run1: shared -21 pattern intact before/after successful shared read
+PASS run1: buffer unchanged through mutable denial and shared liveness read
+PASS run1: mutable -21 success updated original buffer in place (A-31 at same address)
+PASS run1: ordinary mutable success updated buffer in place (A+5)
+PASS run1: core order held<deny<refusal-outcome1<alive<close<360<-21success<held2<deny2<refusal2<alive2<close2<-21mut<15<free (idx=[5, 10, 11, 13, 14, 19, 24, 35, 49, 54, 59, 60, 62, 63, 68, 73, 86, 100, 106, 107])
+PASS run1: shared refusal event carries outcome=1 dummy payload, kernelLaunched=false (LINK_REFUSAL caller=sharedCaller buf=0x5C6DCF087210 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false)
+PASS run1: mutable refusal event carries outcome=1 dummy payload, kernelLaunched=false (LINK_REFUSAL caller=mutableCaller buf=0x5C6DCF087210 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false)
+PASS run1: no KERNEL_ENTER sharedRead while mutable held (denied before kernel entry)
+PASS run1: no LINK_KERNEL_ENTER sharedCaller while mutable held
+PASS run1: no shared token issued while mutable held (refusal issues no new borrow)
+PASS run1: no KERNEL_ENTER mutableAdd while shared held (denied before kernel entry)
+PASS run1: no LINK_KERNEL_ENTER mutableCaller while shared held
+PASS run1: no mutable token issued while shared held
+PASS run1: sharedRead entered 3x total (360 + -21 successes + liveness probeRead); ordinary sharedCaller kernel entered exactly for the two successes
+PASS run1: mutableAdd entered 3x total (liveness write0 + -21 + ordinary 15); ordinary mutableCaller kernel entered exactly for the two successes
+PASS run1: opens mutable1/shared2/shared3/shared4/mutable5/mutable6 ([('mutable', '1'), ('shared', '2'), ('shared', '3'), ('shared', '4'), ('mutable', '5'), ('mutable', '6')])
+PASS run1: closes exactly once each in same order ([('mutable', '1'), ('shared', '2'), ('shared', '3'), ('shared', '4'), ('mutable', '5'), ('mutable', '6')])
+PASS run1: no close before lawful releases (refusals release no other party's borrow)
+PASS run1: no release of unissued token0; each successful ordinary caller releases its acquired token exactly once
+PASS run1: exactly two guard denies (the two acquires) and no read/write/release denies
+PASS run1: each ordinary caller entered 3x, refusal branch executed once each
+PASS run2: exit0 RUN_OK no FAIL
+PASS run2: host CHECK 27/27 PASS (27)
+PASS run2: single buffer address across host+guard events (['5F2B73415210'])
+PASS run2: init+held snapshots == A
+PASS run2: buffer unchanged through shared denial, liveness write0 and shared 360 read (shared never writes)
+PASS run2: shared -21 pattern intact before/after successful shared read
+PASS run2: buffer unchanged through mutable denial and shared liveness read
+PASS run2: mutable -21 success updated original buffer in place (A-31 at same address)
+PASS run2: ordinary mutable success updated buffer in place (A+5)
+PASS run2: core order held<deny<refusal-outcome1<alive<close<360<-21success<held2<deny2<refusal2<alive2<close2<-21mut<15<free (idx=[5, 10, 11, 13, 14, 19, 24, 35, 49, 54, 59, 60, 62, 63, 68, 73, 86, 100, 106, 107])
+PASS run2: shared refusal event carries outcome=1 dummy payload, kernelLaunched=false (LINK_REFUSAL caller=sharedCaller buf=0x5F2B73415210 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false)
+PASS run2: mutable refusal event carries outcome=1 dummy payload, kernelLaunched=false (LINK_REFUSAL caller=mutableCaller buf=0x5F2B73415210 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false)
+PASS run2: no KERNEL_ENTER sharedRead while mutable held (denied before kernel entry)
+PASS run2: no LINK_KERNEL_ENTER sharedCaller while mutable held
+PASS run2: no shared token issued while mutable held (refusal issues no new borrow)
+PASS run2: no KERNEL_ENTER mutableAdd while shared held (denied before kernel entry)
+PASS run2: no LINK_KERNEL_ENTER mutableCaller while shared held
+PASS run2: no mutable token issued while shared held
+PASS run2: sharedRead entered 3x total (360 + -21 successes + liveness probeRead); ordinary sharedCaller kernel entered exactly for the two successes
+PASS run2: mutableAdd entered 3x total (liveness write0 + -21 + ordinary 15); ordinary mutableCaller kernel entered exactly for the two successes
+PASS run2: opens mutable1/shared2/shared3/shared4/mutable5/mutable6 ([('mutable', '1'), ('shared', '2'), ('shared', '3'), ('shared', '4'), ('mutable', '5'), ('mutable', '6')])
+PASS run2: closes exactly once each in same order ([('mutable', '1'), ('shared', '2'), ('shared', '3'), ('shared', '4'), ('mutable', '5'), ('mutable', '6')])
+PASS run2: no close before lawful releases (refusals release no other party's borrow)
+PASS run2: no release of unissued token0; each successful ordinary caller releases its acquired token exactly once
+PASS run2: exactly two guard denies (the two acquires) and no read/write/release denies
+PASS run2: each ordinary caller entered 3x, refusal branch executed once each
+FAIL run1/run2 normalized trajectories identical
+PASS compat vs HEAD: tracked=1 all .pdca/, untracked_outside=[]
+PASS compat cumulative vs task-start a35bd10c: delta confined to .pdca/
+RESULT=FAIL checks=116 fails=3

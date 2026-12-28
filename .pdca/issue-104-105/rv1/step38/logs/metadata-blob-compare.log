@@ -1,0 +1,15 @@
+# metadata blob compare recorded_utc=2026-12-27T21:22:30Z
+completed_fixture_blob=('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08')
+pending_fixture_blob=('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08')
+cancel_fixture_blob=('00001512410108', 1, 16, 'Task`1', 'System.Threading.Tasks', '08')
+step24_fixture_blob=('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08')
+note: identity is the RESOLVED TypeRef (kind/name/namespace/generic-arg); the raw coded index byte is assembly-local.
+resolved_completed=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_pending=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_cancel=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_step24=(1, 'Task`1', 'System.Threading.Tasks', '08')
+all_resolved_equal=True
+completed_dll_sha256=d5339842f19a92bda35f49c476d46029c2b1f458a7b7bedd738a5c020c4bd846
+pending_dll_sha256=5f183cefc872b507065ccfb244f710c6b2bea513661bee96bd931a3f0850c305
+cancel_dll_sha256=e54bb08c851cd53ad70d1b2ba3c32544b3a6fa308d26c0d1904d8a372b5664c8
+step24_dll_sha256=6dbcaf7a2b0357824750612957ec27c61b319bd36a9570e163cdeae485e5c7c4

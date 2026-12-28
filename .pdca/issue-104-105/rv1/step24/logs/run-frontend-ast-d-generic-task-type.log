@@ -1,0 +1,74 @@
+# run run-frontend-ast-d-generic-task-type.log
+recorded_utc_start=2026-12-27T16:35:57Z
+recorded_utc_end=2026-12-27T16:35:57Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/bin/Release/net10.0/kolt-frontend.dll', 'parse', '--dump-ast', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/d-generic-task-type.kolt']
+exit=1
+--- stdout ---
+{
+  "kind": "file",
+  "span": {
+    "start": 0,
+    "length": 90
+  },
+  "package": null,
+  "packageSpan": null,
+  "imports": [
+    {
+      "kind": "import",
+      "path": "InteropProbe.Reader.ReadAsync",
+      "span": {
+        "start": 0,
+        "length": 38
+      }
+    }
+  ],
+  "functions": [
+    {
+      "kind": "function",
+      "name": "getTask",
+      "nameSpan": {
+        "start": 42,
+        "length": 7
+      },
+      "parameters": [],
+      "returnType": {
+        "kind": "type",
+        "name": "Task",
+        "span": {
+          "start": 53,
+          "length": 9
+        }
+      },
+      "body": [
+        {
+          "kind": "return",
+          "value": {
+            "kind": "call",
+            "callee": "ReadAsync",
+            "calleeSpan": {
+              "start": 76,
+              "length": 9
+            },
+            "arguments": [],
+            "span": {
+              "start": 76,
+              "length": 11
+            }
+          },
+          "span": {
+            "start": 69,
+            "length": 18
+          }
+        }
+      ],
+      "expressionBody": null,
+      "span": {
+        "start": 38,
+        "length": 51
+      }
+    }
+  ]
+}
+--- stderr ---
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/d-generic-task-type.kolt(3,20): error KFE0002: generic type arguments is not supported by the .NET frontend syntax subset

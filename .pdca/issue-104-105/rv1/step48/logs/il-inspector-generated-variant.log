@@ -1,0 +1,118 @@
+# run il-inspector-generated-variant.log
+recorded_utc_start=2026-12-28T00:55:07Z
+recorded_utc_end=2026-12-28T00:55:07Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/inspector-out/Step48Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/generated-out/EligibilityGenerated.dll', 'il']
+exit=0
+--- stdout ---
+IlAssembly=EligibilityGenerated Location=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/generated-out/EligibilityGenerated.dll
+IlType=EligibilityGenerated.AdjustCallback
+IlMethod=EligibilityGenerated.AdjustCallback.Invoke IL=null
+IlMethod=EligibilityGenerated.AdjustCallback.BeginInvoke IL=null
+IlMethod=EligibilityGenerated.AdjustCallback.EndInvoke IL=null
+IlType=EligibilityGenerated.CallbackAdapter
+IlMethodAttr=EligibilityGenerated.CallbackAdapter.gettid Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libc"] NamedArgs=[EntryPoint=gettid;CharSet=1;ExactSpelling=False;SetLastError=True;PreserveSig=True;CallingConvention=1;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethod=EligibilityGenerated.CallbackAdapter.gettid IL=null
+IlMethod=EligibilityGenerated.CallbackAdapter.get_InvocationCount ILLen=11 ILHex=7F02000004280E00000A2A
+IlCall from=EligibilityGenerated.CallbackAdapter.get_InvocationCount at IL_0005 op=call token=0x0a00000e target=System.Threading.Volatile.Read
+IlMethod=EligibilityGenerated.CallbackAdapter.AdjustRoute ILLen=353 ILHex=7F02000004280F00000A0A12021F3B1B281000000A12027201000070281100000A120206280100002B12027247000070281100000A120202280100002B12027253000070281100000A1202281300000A6F1400000A280100002B1202725F000070281100000A1202281500000A6F1600000A280100002B12027271000070281100000A12022805000006280100002B1202281700000A281800000A281900000A6F1A00000A7E01000004026F1B00000A0B12031F441C281000000A12037281000070281100000A120306280100002B12037247000070281100000A120302280100002B120372C9000070281100000A120307280100002B12037253000070281100000A1203281300000A6F1400000A280100002B1203725F000070281100000A1203281500000A6F1600000A280100002B12037271000070281100000A12032805000006280100002B1203281700000A281800000A281900000A6F1A00000A072A
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0005 op=call token=0x0a00000f target=System.Threading.Interlocked.Increment
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0010 op=call token=0x0a000010 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_001c op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0024 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0030 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0038 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0044 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_004b op=call token=0x0a000013 target=System.Diagnostics.Process.GetCurrentProcess
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0050 op=callvirt token=0x0a000014 target=System.Diagnostics.Process.get_Id
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0055 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0061 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0068 op=call token=0x0a000015 target=System.Threading.Thread.get_CurrentThread
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_006d op=callvirt token=0x0a000016 target=System.Threading.Thread.get_ManagedThreadId
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0072 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_007e op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0085 op=call token=0x06000005 target=EligibilityGenerated.CallbackAdapter.gettid
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_008a op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0091 op=call token=0x0a000017 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0096 op=call token=0x0a000018 target=System.Console.WriteLine
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_009b op=call token=0x0a000019 target=System.Console.get_Out
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_00a0 op=callvirt token=0x0a00001a target=System.IO.TextWriter.Flush
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_00ab op=callvirt token=0x0a00001b target=System.Func`2[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]].Invoke
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_00b6 op=call token=0x0a000010 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_00c2 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_00ca op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_00d6 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_00de op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_00ea op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_00f2 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_00fe op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0105 op=call token=0x0a000013 target=System.Diagnostics.Process.GetCurrentProcess
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_010a op=callvirt token=0x0a000014 target=System.Diagnostics.Process.get_Id
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_010f op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_011b op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0122 op=call token=0x0a000015 target=System.Threading.Thread.get_CurrentThread
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0127 op=callvirt token=0x0a000016 target=System.Threading.Thread.get_ManagedThreadId
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_012c op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0138 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_013f op=call token=0x06000005 target=EligibilityGenerated.CallbackAdapter.gettid
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0144 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_014b op=call token=0x0a000017 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0150 op=call token=0x0a000018 target=System.Console.WriteLine
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_0155 op=call token=0x0a000019 target=System.Console.get_Out
+IlCall from=EligibilityGenerated.CallbackAdapter.AdjustRoute at IL_015a op=callvirt token=0x0a00001a target=System.IO.TextWriter.Flush
+IlType=EligibilityGenerated.ManagedCaller
+IlMethodAttr=EligibilityGenerated.ManagedCaller.Native_variantKernel Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libeligibility.so"] NamedArgs=[EntryPoint=variantKernel;CharSet=1;ExactSpelling=False;SetLastError=False;PreserveSig=True;CallingConvention=2;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethodAttr=EligibilityGenerated.ManagedCaller.Native_variantKernel Attr=System.Runtime.InteropServices.UnmanagedCallConvAttribute CtorArgs=[] NamedArgs=[CallConvs=[System.Runtime.CompilerServices.CallConvCdecl]]
+IlMethod=EligibilityGenerated.ManagedCaller.Native_variantKernel IL=null
+IlMethodAttr=EligibilityGenerated.ManagedCaller.BridgeCallId Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libeligibility.so"] NamedArgs=[EntryPoint=kolt_mixed_bridge_call_id;CharSet=1;ExactSpelling=False;SetLastError=False;PreserveSig=True;CallingConvention=2;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethodAttr=EligibilityGenerated.ManagedCaller.BridgeCallId Attr=System.Runtime.InteropServices.UnmanagedCallConvAttribute CtorArgs=[] NamedArgs=[CallConvs=[System.Runtime.CompilerServices.CallConvCdecl]]
+IlMethod=EligibilityGenerated.ManagedCaller.BridgeCallId IL=null
+IlMethodAttr=EligibilityGenerated.ManagedCaller.gettid Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libc"] NamedArgs=[EntryPoint=gettid;CharSet=1;ExactSpelling=False;SetLastError=True;PreserveSig=True;CallingConvention=1;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethod=EligibilityGenerated.ManagedCaller.gettid IL=null
+IlMethod=EligibilityGenerated.ManagedCaller.managedCaller ILLen=355 ILHex=28090000060A12021F6D1B281000000A120272DB000070281100000A120206280100002B12027221010070281100000A120202280100002B12027253000070281100000A1202281300000A6F1400000A280100002B1202725F000070281100000A1202281500000A6F1600000A280100002B12027271000070281100000A1202280A000006280100002B1202722F010070281100000A1202281700000A281800000A281900000A6F1A00000A0228080000060B12031F451C281000000A12037293010070281100000A120306280100002B12037221010070281100000A120302280100002B120372C9000070281100000A120307280100002B12037253000070281100000A1203281300000A6F1400000A280100002B1203725F000070281100000A1203281500000A6F1600000A280100002B12037271000070281100000A1203280A000006280100002B1203281700000A281800000A281900000A6F1A00000A072A
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0000 op=call token=0x06000009 target=EligibilityGenerated.ManagedCaller.BridgeCallId
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_000b op=call token=0x0a000010 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0017 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_001f op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_002b op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0033 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_003f op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0046 op=call token=0x0a000013 target=System.Diagnostics.Process.GetCurrentProcess
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_004b op=callvirt token=0x0a000014 target=System.Diagnostics.Process.get_Id
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0050 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_005c op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0063 op=call token=0x0a000015 target=System.Threading.Thread.get_CurrentThread
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0068 op=callvirt token=0x0a000016 target=System.Threading.Thread.get_ManagedThreadId
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_006d op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0079 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0080 op=call token=0x0600000a target=EligibilityGenerated.ManagedCaller.gettid
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0085 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0091 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0098 op=call token=0x0a000017 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_009d op=call token=0x0a000018 target=System.Console.WriteLine
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_00a2 op=call token=0x0a000019 target=System.Console.get_Out
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_00a7 op=callvirt token=0x0a00001a target=System.IO.TextWriter.Flush
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_00ad op=call token=0x06000008 target=EligibilityGenerated.ManagedCaller.Native_variantKernel
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_00b8 op=call token=0x0a000010 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_00c4 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_00cc op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_00d8 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_00e0 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_00ec op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_00f4 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0100 op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0107 op=call token=0x0a000013 target=System.Diagnostics.Process.GetCurrentProcess
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_010c op=callvirt token=0x0a000014 target=System.Diagnostics.Process.get_Id
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0111 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_011d op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0124 op=call token=0x0a000015 target=System.Threading.Thread.get_CurrentThread
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0129 op=callvirt token=0x0a000016 target=System.Threading.Thread.get_ManagedThreadId
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_012e op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_013a op=call token=0x0a000011 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0141 op=call token=0x0600000a target=EligibilityGenerated.ManagedCaller.gettid
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0146 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_014d op=call token=0x0a000017 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0152 op=call token=0x0a000018 target=System.Console.WriteLine
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_0157 op=call token=0x0a000019 target=System.Console.get_Out
+IlCall from=EligibilityGenerated.ManagedCaller.managedCaller at IL_015c op=callvirt token=0x0a00001a target=System.IO.TextWriter.Flush
+--- stderr ---

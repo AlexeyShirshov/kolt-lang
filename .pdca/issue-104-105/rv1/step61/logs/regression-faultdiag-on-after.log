@@ -1,0 +1,10 @@
+# run regression-faultdiag-on-after.log
+recorded_utc_start=2026-12-28T04:11:33Z
+recorded_utc_end=2026-12-28T04:11:33Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step61/diag_predicate61.py', 'faultdiag', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step61/logs/run-after-seed7.log']
+predicate mode=faultdiag trace=run-after-seed7.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=faultdiag trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step61/logs/run-after-seed7.log reasons=['RESULT mode=after expected=faultdiag', 'DIAG_MESSAGE_GETTER_ATTEMPT count=0 expected=1 (getter actually read on the async path, not presumed)', 'DIAG_MESSAGE_GETTER_ATTEMPT does not identify the second exception', 'TASK_FAULT_EXTRACT count=0 expected=1', 'TASK_FAULT_EXTRACT does not bind Faulted+BAD_TYPE to a caught Message-getter failure and code 31061', 'result extraction occurred on the faultdiag path (Task.Result must not be accessed)', 'RESULT result=42 expected=-987654321', 'RESULT faultKind/faultCode not 2/31061', 'RESULT faultExtracts/resultExtracts not 1/0', 'RESULT bridgeResult/bridgeFaultCode not 0/1', 'RESULT fault diag fields do not bind the caught getter failure to the original exception', 'HOST_FAULT_GATE_DONE does not prove same-task Faulted after ack', "faultdiag order violated indices=[3466, 3943, 4235, -1, -1, 5916, 6139, 6343, 6547, -1, -1] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'LOOP_DISPATCH_EXECUTED item=1', 'HOST_FAULTING_GATE ', 'HOST_FAULT_GATE_DONE', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ', 'CORO_PROBE_AFTER token=', 'DIAG_MESSAGE_GETTER_ATTEMPT ', 'TASK_FAULT_EXTRACT ']", 'getter attempt/extraction not inside the resumed segment after CORO_PROBE_AFTER']
+--- stderr ---

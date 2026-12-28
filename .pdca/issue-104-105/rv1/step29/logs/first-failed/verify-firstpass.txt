@@ -1,0 +1,44 @@
+PASS plan-sha
+PASS git-head 59a5adef58e6a7efcd758b50e7c4bd2e05c5dd04
+PASS step26-pin-compiler/kolt_task_native.py
+PASS step26-pin-observation-step26.md
+PASS step26-pin-fixture-pending/Reader.cs
+PASS step26-pin-host/Program.cs
+PASS step26-pin-bridge/bridge.c
+PASS step25-pin-compiler/kolt_native.py
+PASS step25-pin-observation-step25.md
+PASS step25-pin-samples/v1-compute.kolt
+PASS step27-pin-compiler/kolt_fastawait_native.py
+PASS step27-pin-observation-step27.md
+PASS step27-pin-fixture-completed/Reader.cs
+PASS step27-pin-fixture-pending/Reader.cs
+PASS step27-pin-host/Program.cs
+PASS step27-pin-bridge/bridge.c
+PASS step24-pin-fixture/Reader.cs
+PASS step24-pin-fixture/out/InteropProbe.dll
+PASS step28-pin-compiler/kolt_pending_native.py
+PASS step28-pin-observation-step28.md
+PASS step28-pin-fixture-completed/Reader.cs
+PASS step28-pin-fixture-pending/Reader.cs
+PASS step28-pin-host/Program.cs
+PASS step28-pin-bridge/bridge.c
+PASS step28-pin-build/libpendingawait.so
+PASS metadata-completed-resolved ('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-pending-resolved ('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-step24-resolved ('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-resolved-identity-equal
+PASS descriptor-fields
+PASS kolt-readvalue-await
+PASS kolt-caller-direct-unmarked
+PASS capability-readvalue-direct
+PASS capability-caller-propagated
+PASS capability-obtain-none
+PASS ir-capability-comments
+PASS ir-has-coro-intrinsics
+PASS ir-no-pending-trap
+PASS ir-readvalue-register-suspend-order indices=[506, 670, 717, 1170, 1364] resume_result_after_suspend_idx=1666
+PASS ir-readvalue-two-segments
+Traceback (most recent call last):
+  File "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/verify_step29.py", line 220, in <module>
+    and "kolt_clr_coro_probe" not in obtain_sec
+NameError: name 'obtain_sec' is not defined

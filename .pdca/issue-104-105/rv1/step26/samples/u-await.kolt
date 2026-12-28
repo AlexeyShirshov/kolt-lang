@@ -1,0 +1,7 @@
+import InteropProbe.Reader
+
+fun obtainTask(): OpaqueTask {
+    val task = Reader.ReadAsync()
+    val value = task.await()
+    return task
+}

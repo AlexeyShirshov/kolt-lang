@@ -1,0 +1,12 @@
+# run run-obtain-001.log
+recorded_utc_start=2026-12-27T18:03:52Z
+recorded_utc_end=2026-12-27T18:03:52Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/host-completed-out/FastAwaitCompletedHost', 'obtain', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/libfastawait.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+Task-only obtain control in same module (completed fixture)
+exit=2
+--- stdout ---
+
+--- stderr ---
+usage: FastAwaitHost <fastawait|fastawait-nocall|obtain|pending> <absolute-path-to-libfastawait.so> [seed]

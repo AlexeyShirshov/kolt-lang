@@ -1,0 +1,208 @@
+# verify step56 recorded checks=206
+PASS pin-step39-compiler sha256=a1477e108e33c9d0… expected=a1477e108e33c9d0…
+PASS pin-step39-bridge sha256=b3cd3118effbd703… expected=b3cd3118effbd703…
+PASS pin-step39-observation sha256=e6356ebc40ab2c14… expected=e6356ebc40ab2c14…
+PASS pin-step55-compiler sha256=4ba95a387d036d56… expected=4ba95a387d036d56…
+PASS pin-step55-bridge sha256=b3cd3118effbd703… expected=b3cd3118effbd703…
+PASS pin-step55-observation sha256=5a40eea03cbc9b39… expected=5a40eea03cbc9b39…
+PASS pin-step55-sample sha256=40a925bad3864488… expected=40a925bad3864488…
+PASS pin-step55-fixture-pending sha256=534d95e8d75fb880… expected=534d95e8d75fb880…
+PASS pin-step55-fixture-completed sha256=7220b2e27c4fb1db… expected=7220b2e27c4fb1db…
+PASS pin-step55-fixture-inline sha256=f1e54802585a1379… expected=f1e54802585a1379…
+PASS pin-step55-inspector sha256=8016d9ffa69fb0a5… expected=8016d9ffa69fb0a5…
+PASS pin-step55-round1-hosthandoff sha256=bd6249c48fc800cf… expected=bd6249c48fc800cf…
+PASS pin-step55-lib sha256=c424b4a9cd1a99d3… expected=c424b4a9cd1a99d3…
+PASS pin-step56-compiler sha256=4ba95a387d036d56… expected=4ba95a387d036d56…
+PASS pin-step56-bridge sha256=b3cd3118effbd703… expected=b3cd3118effbd703…
+PASS pin-step56-sample sha256=40a925bad3864488… expected=40a925bad3864488…
+PASS pin-step56-fixture-pending sha256=534d95e8d75fb880… expected=534d95e8d75fb880…
+PASS pin-step56-fixture-inline sha256=f1e54802585a1379… expected=f1e54802585a1379…
+PASS pin-step56-fixture-completed sha256=7220b2e27c4fb1db… expected=7220b2e27c4fb1db…
+PASS pin-step56-inspector sha256=8016d9ffa69fb0a5… expected=8016d9ffa69fb0a5…
+PASS pin-step56-hosthandoff sha256=5678eac4d7c86c11… expected=5678eac4d7c86c11…
+PASS pin-step56-transform sha256=12b6d7149bbb9555… expected=12b6d7149bbb9555…
+PASS pin-step56-fixrunner sha256=804b8000a80a348d… expected=804b8000a80a348d…
+PASS pin-step56-runner sha256=c42b4e82119e0c1c… expected=c42b4e82119e0c1c…
+PASS pin-step56-compat sha256=0318cd369f8937b1… expected=0318cd369f8937b1…
+PASS pin-step56-pre-ir sha256=eb81dae35c034d53… expected=eb81dae35c034d53…
+PASS pin-step56-lowered-ir sha256=9ed54f43fd4dddde… expected=9ed54f43fd4dddde…
+PASS pin-step56-obj sha256=cd3e50d0e65895a4… expected=cd3e50d0e65895a4…
+PASS pin-step56-lib sha256=c424b4a9cd1a99d3… expected=c424b4a9cd1a99d3…
+PASS step56-lib-identical-step55
+PASS step56-preir-identical-step55
+PASS lowered-differs-only-moduleid
+PASS compiler-no-deferred-sentinel-return
+PASS compiler-no-retired-sentinel-return
+PASS compiler-resume-sig
+PASS compiler-ack-sig
+PASS compiler-entry-init-outcome2-x2
+PASS host-delegate-out
+PASS host-outcome-consts
+PASS host-classify-by-outcome
+PASS host-no-sentinel-names
+PASS host-gate-field
+PASS host-gate-cli-parse
+PASS host-gate-calls-x3 3
+PASS host-no-fixed-gate35-call
+PASS host-pending-seed-plus-gate
+PASS host-inline-thread-expect
+PASS host-before-thread-expect
+PASS host-result-gatevalue
+PASS build/migrationawait.ll-@kolt_token_try_claim_resume-present
+PASS build/migrationawait.ll-@kolt_token_try_claim_resume-no-sentinel-literals
+PASS build/migrationawait.ll-@kolt_resume_token-present
+PASS build/migrationawait.ll-@kolt_resume_token-no-sentinel-literals
+PASS build/migrationawait.ll-@kolt_token_ack_yield-present
+PASS build/migrationawait.ll-@kolt_token_ack_yield-no-sentinel-literals
+PASS build/migrationawait.ll-resume-entry-init
+PASS build/migrationawait.ll-ack-entry-init
+PASS build/migrationawait.ll-resume-resolves-first
+PASS build/migrationawait.ll-ack-resolves-first
+PASS build/migrationawait-lowered.ll-@kolt_token_try_claim_resume-present
+PASS build/migrationawait-lowered.ll-@kolt_token_try_claim_resume-no-sentinel-literals
+PASS build/migrationawait-lowered.ll-@kolt_resume_token-present
+PASS build/migrationawait-lowered.ll-@kolt_resume_token-no-sentinel-literals
+PASS build/migrationawait-lowered.ll-@kolt_token_ack_yield-present
+PASS build/migrationawait-lowered.ll-@kolt_token_ack_yield-no-sentinel-literals
+PASS build/migrationawait-lowered.ll-resume-entry-init
+PASS build/migrationawait-lowered.ll-ack-entry-init
+PASS build/migrationawait-lowered.ll-resume-resolves-first
+PASS build/migrationawait-lowered.ll-ack-resolves-first
+PASS nm-kolt_resume_token
+PASS nm-kolt_token_ack_yield
+PASS nm-caller
+PASS metadata-all-resolved-equal
+PASS probe-tampered-exit1
+PASS probe-nodescriptor-exit1
+PASS compat-compat-step56.log
+PASS compat-task-start-compat-step56.log
+PASS summary-lib-ids
+PASS before_minus2147483647-result-ok
+PASS before_minus2147483647-payload-as-data -2147483647
+PASS before_minus2147483647-ack-success-payload
+PASS before_minus2147483647-cont-deferred-dummy
+PASS before_minus2147483647-claim-resume-once-origin2
+PASS before_minus2147483647-destroys-release-once
+PASS before_minus2147483647-retired-outcome2-dummy
+PASS before_minus2147483647-bridges-once-register1
+PASS before_minus2147483647-extract-equals-gate -7
+PASS before_minus2147483647-extract-once
+PASS before_minus2147483647-stage4-deferred-no-resume
+PASS before_minus2147483647-no-stage5
+PASS before_minus2147483647-stage6-claim
+PASS before_minus2147483647-stage2-result-boundary
+PASS before_minus2147483647-claim-order-stage6-extract-stage2
+PASS before_minus2147483647-stage13-retired-x2 2
+PASS before_minus2147483647-retired-counters-unchanged
+PASS before_minus2147483647-pending-branch-not-fastpath False
+PASS before_minus2147483647-identity-yield-cont
+PASS before_minus2147483647-identity-yield-ack
+PASS before_minus2147483647-same-frame-probe-once
+PASS before_minus2147483647-no-check-fail
+PASS before_minus2147483647-host-expect-before-thread
+PASS before_minus2147483647-before-yield-pending-unacked
+PASS before_minus2147483647-before-gate-before-ack
+PASS before_minus2147483647-before-continuation-pool-thread
+PASS before_minus2147483647-before-deferred-observed
+PASS before_minus2147483647-before-ordering [3346, 4655, 4802, 5371, 5863, 6605, 6911]
+PASS before_minus2147483648-result-ok
+PASS before_minus2147483648-payload-as-data -2147483648
+PASS before_minus2147483648-ack-success-payload
+PASS before_minus2147483648-cont-deferred-dummy
+PASS before_minus2147483648-claim-resume-once-origin2
+PASS before_minus2147483648-destroys-release-once
+PASS before_minus2147483648-retired-outcome2-dummy
+PASS before_minus2147483648-bridges-once-register1
+PASS before_minus2147483648-extract-equals-gate 0
+PASS before_minus2147483648-extract-once
+PASS before_minus2147483648-stage4-deferred-no-resume
+PASS before_minus2147483648-no-stage5
+PASS before_minus2147483648-stage6-claim
+PASS before_minus2147483648-stage2-result-boundary
+PASS before_minus2147483648-claim-order-stage6-extract-stage2
+PASS before_minus2147483648-stage13-retired-x2 2
+PASS before_minus2147483648-retired-counters-unchanged
+PASS before_minus2147483648-pending-branch-not-fastpath False
+PASS before_minus2147483648-identity-yield-cont
+PASS before_minus2147483648-identity-yield-ack
+PASS before_minus2147483648-same-frame-probe-once
+PASS before_minus2147483648-no-check-fail
+PASS before_minus2147483648-host-expect-before-thread
+PASS before_minus2147483648-before-yield-pending-unacked
+PASS before_minus2147483648-before-gate-before-ack
+PASS before_minus2147483648-before-continuation-pool-thread
+PASS before_minus2147483648-before-deferred-observed
+PASS before_minus2147483648-before-ordering [3342, 4650, 4796, 5365, 5857, 6599, 6905]
+PASS inline_minus2147483647-result-ok
+PASS inline_minus2147483647-payload-as-data -2147483647
+PASS inline_minus2147483647-ack-success-payload
+PASS inline_minus2147483647-cont-deferred-dummy
+PASS inline_minus2147483647-claim-resume-once-origin2
+PASS inline_minus2147483647-destroys-release-once
+PASS inline_minus2147483647-retired-outcome2-dummy
+PASS inline_minus2147483647-bridges-once-register1
+PASS inline_minus2147483647-extract-equals-gate -7
+PASS inline_minus2147483647-extract-once
+PASS inline_minus2147483647-stage4-deferred-no-resume
+PASS inline_minus2147483647-no-stage5
+PASS inline_minus2147483647-stage6-claim
+PASS inline_minus2147483647-stage2-result-boundary
+PASS inline_minus2147483647-claim-order-stage6-extract-stage2
+PASS inline_minus2147483647-stage13-retired-x2 2
+PASS inline_minus2147483647-retired-counters-unchanged
+PASS inline_minus2147483647-pending-branch-not-fastpath False
+PASS inline_minus2147483647-identity-yield-cont
+PASS inline_minus2147483647-identity-yield-ack
+PASS inline_minus2147483647-same-frame-probe-once
+PASS inline_minus2147483647-no-check-fail
+PASS inline_minus2147483647-host-expect-inline-thread
+PASS inline_minus2147483647-inline-gate-inside-registration
+PASS inline_minus2147483647-inline-same-thread-A
+PASS inline_minus2147483647-inline-cont-before-registered-mark
+FAIL inline_minus2147483647-inline-ordering [2740, 3025, 3275, 3844, 843, 4713, 5994, 6754]
+PASS inline_minus2147483647-inline-yield-after-publication
+PASS inline_minus2147483647-inline-deferred-already
+PASS inline_minus2147483648-result-ok
+PASS inline_minus2147483648-payload-as-data -2147483648
+PASS inline_minus2147483648-ack-success-payload
+PASS inline_minus2147483648-cont-deferred-dummy
+PASS inline_minus2147483648-claim-resume-once-origin2
+PASS inline_minus2147483648-destroys-release-once
+PASS inline_minus2147483648-retired-outcome2-dummy
+PASS inline_minus2147483648-bridges-once-register1
+PASS inline_minus2147483648-extract-equals-gate 0
+PASS inline_minus2147483648-extract-once
+PASS inline_minus2147483648-stage4-deferred-no-resume
+PASS inline_minus2147483648-no-stage5
+PASS inline_minus2147483648-stage6-claim
+PASS inline_minus2147483648-stage2-result-boundary
+PASS inline_minus2147483648-claim-order-stage6-extract-stage2
+PASS inline_minus2147483648-stage13-retired-x2 2
+PASS inline_minus2147483648-retired-counters-unchanged
+PASS inline_minus2147483648-pending-branch-not-fastpath False
+PASS inline_minus2147483648-identity-yield-cont
+PASS inline_minus2147483648-identity-yield-ack
+PASS inline_minus2147483648-same-frame-probe-once
+PASS inline_minus2147483648-no-check-fail
+PASS inline_minus2147483648-host-expect-inline-thread
+PASS inline_minus2147483648-inline-gate-inside-registration
+PASS inline_minus2147483648-inline-same-thread-A
+PASS inline_minus2147483648-inline-cont-before-registered-mark
+FAIL inline_minus2147483648-inline-ordering [2736, 3021, 3269, 3838, 841, 4707, 5988, 6748]
+PASS inline_minus2147483648-inline-yield-after-publication
+PASS inline_minus2147483648-inline-deferred-already
+PASS after-control-ok
+PASS after-control-ack-deferred
+PASS after-control-stage5-extract35
+PASS fastcontrol-ok
+PASS fastcontrol-no-register-claim0
+PASS fastcontrol-retired-outcome2
+PASS obtaincontrol-ok
+PASS firstfailed-run-before-minus2147483647.log
+PASS firstfailed-run-before-minus2147483648.log
+PASS firstfailed-run-inline-minus2147483647.log
+PASS firstfailed-run-inline-minus2147483648.log
+PASS firstfailed-summary.log
+PASS firstfailed-host-already-delivered
+PASS firstfailed-summary-okfalse
+RESULT FAIL 204/206

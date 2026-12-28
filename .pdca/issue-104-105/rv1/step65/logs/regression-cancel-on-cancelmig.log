@@ -1,0 +1,10 @@
+# run regression-cancel-on-cancelmig.log
+recorded_utc_start=2026-12-28T05:07:42Z
+recorded_utc_end=2026-12-28T05:07:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step65/cancelmig_predicate65.py', 'cancel', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step65/logs/run-cancelmig-001.log']
+predicate mode=cancel trace=run-cancelmig-001.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=cancel trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step65/logs/run-cancelmig-001.log reasons=['RESULT mode=cancelmig expected=cancel']
+--- stderr ---

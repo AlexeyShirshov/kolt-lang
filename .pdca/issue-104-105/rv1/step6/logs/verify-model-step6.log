@@ -1,0 +1,22 @@
+# Step 6 model verification (DO evidence only; verdict belongs to CHECK)
+recorded_utc=2026-12-27T10:26:25Z
+root=/home/alex/sources/kolt-lang-worktrees/issue-104-105 (exit 0) expected=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+head=b856e31105eb7d0534d9c5784fbd6e87968d1a75 (exit 0) expected=b856e31105eb7d0534d9c5784fbd6e87968d1a75
+branch=experiment/104-105-native-async (exit 0)
+model=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step6/ownership-model-104.md sha256=404a55ca9b52658b470975cad643b963ddcd6a0a40e3ce2dc83b2172f32a2499 bytes=37214
+required_strings=40 missing=[]
+cited_sources:
+  .pdca/issue-104-105/rv1/plan-step6-boundary.md cited=389c4350562d406f1dd8f4a006559b5853ecac13c6cb5eff816de7f6e7df928a actual=389c4350562d406f1dd8f4a006559b5853ecac13c6cb5eff816de7f6e7df928a hash_ok=True cited_in_model=True
+  .pdca/issue-104-105/rv1/check-receipt-step1-ready.md cited=e2c97bee054cfe6967b29c55756d6c8589cb9fb60f4fb6648a026bca0464c198 actual=e2c97bee054cfe6967b29c55756d6c8589cb9fb60f4fb6648a026bca0464c198 hash_ok=True cited_in_model=True
+  .pdca/issue-104-105/rv1/scout-issue-104.md cited=182ede9ee9432b2bf9b7290b53b9975aa242489b67532122ae71cb2f142c7487 actual=182ede9ee9432b2bf9b7290b53b9975aa242489b67532122ae71cb2f142c7487 hash_ok=True cited_in_model=True
+  .pdca/issue-104-105/rv1/scout-issue-105.md cited=9890006409fe5cf68b1be33c904597a004beec4c97fff3da2dc5bf57246c9c54 actual=9890006409fe5cf68b1be33c904597a004beec4c97fff3da2dc5bf57246c9c54 hash_ok=True cited_in_model=True
+  .pdca/issue-104-105/rv1/step2/src/host.cpp cited=7dfd5f29e3d05969305494de0452846ad125a93f60e5d5b24ed30203e64785db actual=7dfd5f29e3d05969305494de0452846ad125a93f60e5d5b24ed30203e64785db hash_ok=True cited_in_model=True
+  .pdca/issue-104-105/rv1/step2/check-report-step2-accepted.md cited=a74971db6708d213d35b4f9fc59f72aa2bee61753d7d0600ee74fe05d37e6f9b actual=a74971db6708d213d35b4f9fc59f72aa2bee61753d7d0600ee74fe05d37e6f9b hash_ok=True cited_in_model=True
+  .pdca/issue-104-105/rv1/step3/src/host.cpp cited=dbb8b3d97c3f0a32d3e8ac0413585440005e9e81fdfe842b59b3f4819e73baac actual=dbb8b3d97c3f0a32d3e8ac0413585440005e9e81fdfe842b59b3f4819e73baac hash_ok=True cited_in_model=True
+  .pdca/issue-104-105/rv1/step3/check-report-step3-accepted.md cited=34076502f236739ad9ff688d2181d4596392f3b57be4c4e76cc49d71bc7567dd actual=34076502f236739ad9ff688d2181d4596392f3b57be4c4e76cc49d71bc7567dd hash_ok=True cited_in_model=True
+  .pdca/issue-104-105/rv1/step4/src/host.cpp cited=3ee8f820ee303e6bac01426a66cc769b6ec3338b83fcb82ce6c86fe31a6a75d8 actual=3ee8f820ee303e6bac01426a66cc769b6ec3338b83fcb82ce6c86fe31a6a75d8 hash_ok=True cited_in_model=True
+  .pdca/issue-104-105/rv1/step4/check-report-step4-accepted.md cited=bc7c0931cf15a465eda69b70f073cb8397e4b992b8b2f426848e0a6e28452b27 actual=bc7c0931cf15a465eda69b70f073cb8397e4b992b8b2f426848e0a6e28452b27 hash_ok=True cited_in_model=True
+  .pdca/issue-104-105/rv1/step5/src/host.cpp cited=d354f915a0082ad2bbdd7eca887f8db9e3adf6d9577f6acc6528433adcbb3169 actual=d354f915a0082ad2bbdd7eca887f8db9e3adf6d9577f6acc6528433adcbb3169 hash_ok=True cited_in_model=True
+  .pdca/issue-104-105/rv1/step5/check-report-step5-accepted.md cited=a27393a975bdfd926349fb8524466b550fc87ea60b5aa17be9151c3981d155ce actual=a27393a975bdfd926349fb8524466b550fc87ea60b5aa17be9151c3981d155ce hash_ok=True cited_in_model=True
+VERIFY_RESULT=PASS
+note: structural/citation check only; no execution, lowering, race or checker claim

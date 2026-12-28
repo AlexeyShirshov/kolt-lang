@@ -1,0 +1,101 @@
+# verify step61 recorded checks=99 passed=99 failed=0
+PASS plan-sha
+PASS git-head 0581d61c0bc48ada74bfc9733b536a8ae54c5013
+PASS git-branch experiment/104-105-native-async
+PASS step31-pin-compiler/kolt_fault_native.py
+PASS step31-pin-observation-step31.md
+PASS step31-pin-bridge/bridge.c
+PASS step31-pin-host/Program.cs
+PASS step31-pin-fixture-fault/Reader.cs
+PASS step30-pin-compiler/kolt_handoff_native.py
+PASS step30-pin-observation-step30.md
+PASS step30-pin-bridge/bridge.c
+PASS step30-pin-host/Program.cs
+PASS step30-pin-fixture-completed/Reader.cs
+PASS step30-pin-fixture-pending/Reader.cs
+PASS step30-pin-fixture-inline/Reader.cs
+PASS step29-pin-compiler/kolt_migration_native.py
+PASS step29-pin-observation-step29.md
+PASS step28-pin-compiler/kolt_pending_native.py
+PASS step28-pin-observation-step28.md
+PASS step27-pin-compiler/kolt_fastawait_native.py
+PASS step27-pin-observation-step27.md
+PASS step26-pin-compiler/kolt_task_native.py
+PASS step26-pin-observation-step26.md
+PASS step25-pin-compiler/kolt_native.py
+PASS step25-pin-observation-step25.md
+PASS step24-pin-fixture/Reader.cs
+PASS step24-pin-fixture/out/InteropProbe.dll
+PASS env-identity-no-pin-mismatch
+PASS env-identity-plan-sha
+PASS metadata-completed-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-pending-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-faultdiag-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-step24-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS kolt-source-sha
+PASS fixture-faultpending
+PASS fixture-badmessage-getter
+PASS fixture-faultpendingbadmessage
+PASS fixture-readasync-decl
+PASS host-fault-sentinel
+PASS host-result-guard-before-result
+PASS host-faultcode-never-result
+PASS host-faultcode-protected-message
+PASS host-faultdiag-mode-and-gate
+PASS host-no-inline-before-modes
+PASS capability-direct-await
+PASS ir-declares-fault-ops
+PASS ir-single-cmpxchg count=1
+PASS ir-success-branch-extracts
+PASS ir-fault-branch-no-result
+PASS ir-fault-outcome-stores
+PASS ir-fault-branch-before-final
+PASS ir-resume-queries-faulted-first
+PASS lowered-single-cmpxchg count=1
+PASS lowered-fault-ops-and-sentinel
+PASS run-faultdiag-001.log-exit0 exit=0
+PASS run-faultdiag-001.log-stderr-empty
+PASS run-faultdiag-001.log-no-crash-text
+PASS run-faultdiag-001.log-faultdiag-result RESULT=OK mode=faultdiag result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=1 re
+PASS run-faultdiag-001.log-faultdiag-extract-binding
+PASS run-faultdiag-001.log-getter-actually-threw-on-async-path
+PASS run-faultdiag-001.log-ack-before-fault-same-task
+PASS run-faultdiag-001.log-order indices=[3474, 3951, 4243, 5766, 5884, 6142, 6561, 6765, 7144, 7298, 7909, 8706, 11240, 11457, 12856, 13031, 13200, 13881, 14686]
+PASS run-faultdiag-001.log-single-claim-resume
+PASS run-faultdiag-002.log-exit0 exit=0
+PASS run-faultdiag-002.log-stderr-empty
+PASS run-faultdiag-002.log-no-crash-text
+PASS run-faultdiag-002.log-faultdiag-result RESULT=OK mode=faultdiag result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=1 re
+PASS run-faultdiag-002.log-faultdiag-extract-binding
+PASS run-faultdiag-002.log-getter-actually-threw-on-async-path
+PASS run-faultdiag-002.log-ack-before-fault-same-task
+PASS run-faultdiag-002.log-order indices=[3474, 3951, 4243, 5766, 5884, 6142, 6561, 6765, 7144, 7298, 7909, 8706, 11240, 11457, 12856, 13031, 13200, 13881, 14686]
+PASS run-faultdiag-002.log-single-claim-resume
+PASS run-faultdiag-seed0.log-exit0 exit=0
+PASS run-faultdiag-seed0.log-stderr-empty
+PASS run-faultdiag-seed0.log-no-crash-text
+PASS run-faultdiag-seed0.log-faultdiag-result RESULT=OK mode=faultdiag result=-987654321 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=1 re
+PASS run-faultdiag-seed0.log-faultdiag-extract-binding
+PASS run-faultdiag-seed0.log-getter-actually-threw-on-async-path
+PASS run-faultdiag-seed0.log-ack-before-fault-same-task
+PASS run-faultdiag-seed0.log-order indices=[3474, 3951, 4243, 5766, 5884, 6142, 6561, 6765, 7144, 7298, 7909, 8706, 11240, 11457, 12856, 13031, 13200, 13881, 14686]
+PASS run-faultdiag-seed0.log-single-claim-resume
+PASS run-faultreg-seed7.log-faultreg-result RESULT=OK mode=fault result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 cla
+PASS run-faultreg-seed7.log-order indices=[3466, 3943, 4235, 5758, 5876, 6134, 6553, 6757, 7136, 7660, 8457, 10694, 10911, 12310, 12485, 12654, 13335, 14049]
+PASS run-faultreg-seed0.log-faultreg-result RESULT=OK mode=fault result=-987654321 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 cla
+PASS run-faultreg-seed0.log-order indices=[3466, 3943, 4235, 5758, 5876, 6134, 6553, 6757, 7136, 7660, 8457, 10694, 10911, 12310, 12485, 12654, 13335, 14049]
+PASS run-after-seed7.log-after-regression RESULT=OK mode=after result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=0 continuationEnter=1 claim=1 ori
+PASS run-after-seed0.log-after-regression RESULT=OK mode=after result=35 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=0 continuationEnter=1 claim=1 ori
+PASS fastcompleted-control
+PASS obtain-control
+PASS fault-summary-runs
+PASS predicate-receipts
+PASS sensitivity-call-fault
+PASS int-slice
+PASS unsupported-probes
+PASS compat-compat-step61.log
+PASS compat-task-start-compat-step61.log
+PASS compat-vs-head-only-pdca paths=['.pdca/status/issue-104-105.md']
+PASS artifact-manifest
+PASS first-verifier-pass-preserved first runner pass exit 0 failures=[]; first verifier pass preserved (sole failure: this preservation check before its snapshot existed)
+RESULT=PASS 99/99

@@ -1,0 +1,115 @@
+# step40 verify (independent re-parse, no re-execution)
+PASS pin step39/observation-step39.md
+PASS pin step39/compiler/kolt_repeat_native.py
+FAIL pin step39/bridge/bridge.c
+PASS pin step39/host/Program.cs
+PASS pin step39/build/librepeat.so
+PASS pin step39/samples/migrationawait.kolt
+PASS pin step38/observation-step38.md
+PASS pin plan-step40-boundary.md
+PASS pin check-receipt-step1-ready.md
+PASS pin scout-issue-104.md
+PASS pin scout-issue-105.md
+PASS exit env-opt-version.log == 0 (got 0)
+PASS exit env-llc-version.log == 0 (got 0)
+PASS exit env-dotnet-version.log == 0 (got 0)
+PASS exit env-gcc-version.log == 0 (got 0)
+PASS exit build-fixture.log == 0 (got 0)
+PASS exit build-inspector.log == 0 (got 0)
+PASS exit build-host.log == 0 (got 0)
+PASS exit compile-mixedsync.log == 0 (got 0)
+PASS exit opt-verify-mixedsync.log == 0 (got 0)
+PASS exit llc-mixedsync.log == 0 (got 0)
+PASS exit gcc-link-mixedsync.log == 0 (got 0)
+PASS exit run-mixed-seed7.log == 0 (got 0)
+PASS exit run-mixed-seed1000.log == 0 (got 0)
+PASS exit run-usage-noargs.log == 2 (got 2)
+PASS exit run-usage-badseed.log == 2 (got 2)
+PASS pinned LLVM 14 opt version present
+PASS pinned opt absolute path
+PASS descriptor blob 00010808
+PASS descriptor paramCount 1
+PASS descriptor identity
+PASS capability kernel adapterCalls=1
+PASS capability caller->kernel
+PASS IR target triple
+PASS IR defines kernel
+PASS IR defines caller
+PASS IR defines generated transition stub
+PASS IR defines generated stub setter
+PASS IR callback global
+PASS kernel calls transition stub
+PASS IR order: transition return -> continuation trace -> mul -> add
+PASS stub calls registered callback pointer
+PASS IR has no coroutine intrinsics
+PASS kernel uses transition result before mul
+PASS kernel returns computed result
+PASS IL has DllImportAttribute
+PASS IL P/Invoke EntryPoint=caller
+PASS IL P/Invoke setter entry
+PASS IL UnmanagedCallConv is CallConvCdecl (ordinary, no suppress)
+PASS IL has no CallConvSuppressGCTransition
+PASS Main IL calls P/Invoke NativeCaller
+PASS callback IL calls SyncProbe.Adjust
+PASS Main IL registers callback via GetFunctionPointerForDelegate
+PASS host source never applies suppress callconv
+PASS host P/Invoke Cdecl
+PASS host entry DllImport caller
+PASS host metadata NativeCaller is PinvokeImpl
+PASS fixture metadata Adjust blob
+PASS fixture computes adapter result only
+PASS fixture does not compute kernel final
+FAIL bridge has no kernel arithmetic or stub implementation
+PASS host callback delegates (see IL Adjust call)
+PASS lib exports T caller
+PASS lib exports T kernel
+PASS lib exports T kolt_mixed_adjust_transition
+PASS lib exports T kolt_mixed_set_adjust_callback
+PASS run-mixed-seed7.log five-link order, one event each
+PASS run-mixed-seed7.log callback arg=seed
+PASS run-mixed-seed7.log callback result=mid
+PASS run-mixed-seed7.log native continuation value=mid
+PASS run-mixed-seed7.log kernel result=final
+PASS run-mixed-seed7.log managed caller observes final
+PASS run-mixed-seed7.log single pid/osTid
+PASS run-mixed-seed7.log no CHECK_FAIL
+PASS run-mixed-seed7.log RESULT line
+PASS run-mixed-seed1000.log five-link order, one event each
+PASS run-mixed-seed1000.log callback arg=seed
+PASS run-mixed-seed1000.log callback result=mid
+PASS run-mixed-seed1000.log native continuation value=mid
+PASS run-mixed-seed1000.log kernel result=final
+PASS run-mixed-seed1000.log managed caller observes final
+PASS run-mixed-seed1000.log single pid/osTid
+PASS run-mixed-seed1000.log no CHECK_FAIL
+PASS run-mixed-seed1000.log RESULT line
+PASS probe u-await refused, no output
+PASS probe u-unknown-managed refused, no output
+PASS probe u-no-import refused, no output
+PASS probe tampered-descriptor refused, no output
+PASS probe no-descriptor refused, no output
+PASS preserved first-failed/build-host.log
+PASS preserved first-failed/build-inspector.log
+PASS preserved first-failed2/compile-mixedsync.log
+PASS preserved first-failed2/il-inspector-host.log
+PASS boundary doc contains: only through an explicit adapter
+FAIL boundary doc contains: does not describe, and does not prove, a general
+PASS boundary doc contains: mid * 2 + 5
+PASS boundary doc contains: SuppressGCTransition=false
+PASS boundary doc contains: reverse P/Invoke
+PASS boundary doc contains: SyncProbe.Adjust(expr)
+PASS boundary non-claim mentions: lend
+PASS boundary non-claim mentions: forced blocking GC
+PASS boundary non-claim mentions: eligibility
+PASS boundary non-claim mentions: ABA
+PASS summary libmixedsync_sha256 matches file
+PASS summary bridge_sha256 matches file
+PASS summary compiler_sha256 matches file
+PASS summary sample_sha256 matches file
+PASS summary host_sha256 matches file
+PASS summary host_dll_sha256 matches file
+PASS summary fixture_sha256 matches file
+PASS summary mixedsync_ll_sha256 matches file
+PASS tracked diff vs HEAD confined to .pdca/
+PASS task-start compat log present (collected separately)
+RESULT FAIL 110/113

@@ -1,0 +1,12 @@
+argv=['gcc', '--version']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:24:32Z
+env_overrides={'LD_LIBRARY_PATH': '/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu'}
+---
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+---
+exit=0 utc_end=2026-12-28T00:24:32Z

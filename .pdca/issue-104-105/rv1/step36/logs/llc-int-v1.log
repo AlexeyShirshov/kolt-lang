@@ -1,0 +1,10 @@
+# run llc-int-v1.log
+recorded_utc_start=2026-12-27T20:47:18Z
+recorded_utc_end=2026-12-27T20:47:18Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', '-O0', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/build/int-v1-lowered.ll', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/build/int-v1.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+--- stderr ---

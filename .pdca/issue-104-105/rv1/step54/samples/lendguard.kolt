@@ -1,0 +1,105 @@
+@native
+fun acquireShared(buf: Ptr, len: Int): Int {
+    return LendGuard.acquireShared(buf, len)
+}
+
+@native
+fun acquireMutable(buf: Ptr, len: Int): Int {
+    return LendGuard.acquireMutable(buf, len)
+}
+
+@native
+fun releaseLend(token: Int): Int {
+    return LendGuard.release(token)
+}
+
+@native
+fun sharedRead(buf: Ptr, len: Int, token: Int): Int {
+    var sum = 0
+    var i = 0
+    while (i < len) {
+        sum += readU32(buf, i, token)
+        i += 1
+    }
+    return sum
+}
+
+@native
+fun mutableAdd(buf: Ptr, len: Int, token: Int, delta: Int): Int {
+    var i = 0
+    while (i < len) {
+        writeU32(buf, i, token, readU32(buf, i, token) + delta)
+        i += 1
+    }
+    return readU32(buf, 0, token)
+}
+
+@native
+fun sharedWriteAttempt(buf: Ptr, len: Int, token: Int, delta: Int): Int {
+    var i = 0
+    while (i < len) {
+        writeU32(buf, i, token, readU32(buf, i, token) + delta)
+        i += 1
+    }
+    return i
+}
+
+@native
+fun readWrongBuf(buf: Ptr, otherBuf: Ptr, len: Int, token: Int): Int {
+    var sum = 0
+    var i = 0
+    while (i < len) {
+        sum += readU32(otherBuf, i, token)
+        i += 1
+    }
+    return sum
+}
+
+@lend(shared)
+@managed
+fun writeGuardCaller(buf: Ptr, len: Int, delta: Int): Int {
+    return sharedWriteAttempt(buf, len, delta)
+}
+
+@lend(shared)
+@managed
+fun readGuardCaller(buf: Ptr, otherBuf: Ptr, len: Int): Int {
+    return readWrongBuf(buf, otherBuf, len)
+}
+
+@lend(shared)
+@managed
+fun sharedCaller(buf: Ptr, len: Int): Int {
+    return sharedRead(buf, len)
+}
+
+@lend(mutable)
+@managed
+fun mutableCaller(buf: Ptr, len: Int, delta: Int): Int {
+    return mutableAdd(buf, len, delta)
+}
+
+@managed
+fun probeRead(buf: Ptr, len: Int, token: Int): Int {
+    return sharedRead(buf, len, token)
+}
+
+@managed
+fun probeWrite(buf: Ptr, len: Int, token: Int, delta: Int): Int {
+    return mutableAdd(buf, len, token, delta)
+}
+
+@managed
+fun probeAcquireShared(buf: Ptr, len: Int): Int {
+    return acquireShared(buf, len)
+}
+
+@managed
+fun probeAcquireMutable(buf: Ptr, len: Int): Int {
+    return acquireMutable(buf, len)
+}
+
+@managed
+fun probeRelease(token: Int): Int {
+    return releaseLend(token)
+}

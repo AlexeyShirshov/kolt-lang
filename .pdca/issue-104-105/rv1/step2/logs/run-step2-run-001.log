@@ -1,0 +1,77 @@
+# run record step2-run-001
+run_id=step2-run-001
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp sha256=5b22aecfc1677713136b24b33c346974851f84cea324a6dec4d385902b115fc3
+fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/build/input.txt len=20 sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01
+gxx=g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+libuv=1.43.0
+target=Linux x86_64 (Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35)
+selection=1 binary run (expected), build=1
+checks_passed=1 checks_failed=16 overall_exit=1
+CHECK FAIL build_exit_0 exit=1
+CHECK FAIL binary_exists 
+CHECK FAIL host1_read_len READ_LEN=None expected=20
+CHECK FAIL host1_bytes_equal_expected read_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+CHECK PASS host1_fixture_sha256_recorded 97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01
+CHECK FAIL host2_submit_before_callback events={}
+CHECK FAIL host2_before_uv_run_before_callback events={}
+CHECK FAIL host2_thread_match THREAD_MATCH=None
+CHECK FAIL host2_read_callback_once count=None
+CHECK FAIL host3_read_cleanup_count_eq_1 READ_CLEANUP_COUNT=None
+CHECK FAIL host3_open_cleanup_count_eq_1 OPEN_CLEANUP_COUNT=None
+CHECK FAIL host3_close_cleanup_count_eq_1 CLOSE_CLEANUP_COUNT=None
+CHECK FAIL host3_loop_alive_after_run_0 value=None
+CHECK FAIL host3_loop_close_rc_0 value=None
+CHECK FAIL host3_order_cleanup_after_callback events={}
+CHECK FAIL result_ok RESULT=None
+CHECK FAIL order_ok_flag ORDER_OK=None
+
+--- record ---
+{
+  "id": "step2-run-001-build",
+  "argv": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp",
+    "-o",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/build/host",
+    "-luv"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "started_utc": "2026-12-27T09:15:01Z",
+  "finished_utc": "2026-12-27T09:15:02Z",
+  "exit": 1
+}
+stdout+stderr:
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp: In function ‘void {anonymous}::on_close(uv_fs_t*)’:
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp:81:39: error: ‘uv_fs_t’ {aka ‘struct uv_fs_s’} has no member named ‘status’; did you mean ‘statbuf’?
+   81 |               op->seq, os_tid(), req->status, static_cast<long long>(req->result));
+      |                                       ^~~~~~
+      |                                       statbuf
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp:88:12: error: ‘uv_fs_t’ {aka ‘struct uv_fs_s’} has no member named ‘status’; did you mean ‘statbuf’?
+   88 |   if (req->status < 0) {
+      |            ^~~~~~
+      |            statbuf
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp: In function ‘void {anonymous}::on_read(uv_fs_t*)’:
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp:116:31: error: ‘uv_fs_t’ {aka ‘struct uv_fs_s’} has no member named ‘status’; did you mean ‘statbuf’?
+  116 |       op->seq, os_tid(), req->status, static_cast<long long>(req->result),
+      |                               ^~~~~~
+      |                               statbuf
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp:118:12: error: ‘uv_fs_t’ {aka ‘struct uv_fs_s’} has no member named ‘status’; did you mean ‘statbuf’?
+  118 |   if (req->status < 0) {
+      |            ^~~~~~
+      |            statbuf
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp: In function ‘void {anonymous}::on_open(uv_fs_t*)’:
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp:143:39: error: ‘uv_fs_t’ {aka ‘struct uv_fs_s’} has no member named ‘status’; did you mean ‘statbuf’?
+  143 |               op->seq, os_tid(), req->status, static_cast<long long>(req->result));
+      |                                       ^~~~~~
+      |                                       statbuf
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step2/src/host.cpp:148:12: error: ‘uv_fs_t’ {aka ‘struct uv_fs_s’} has no member named ‘status’; did you mean ‘statbuf’?
+  148 |   if (req->status < 0) {
+      |            ^~~~~~
+      |            statbuf
+

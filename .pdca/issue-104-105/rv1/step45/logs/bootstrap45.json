@@ -1,0 +1,186 @@
+{
+ "cells": {
+  "control-batch0": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": 6.1903055,
+   "paired_median_boot95": [
+    6.161111,
+    6.216660999999999
+   ],
+   "pooled_delta_median": 6.196740999999999,
+   "pooled_median_diff_boot95": [
+    6.1567085,
+    6.226385000000001
+   ]
+  },
+  "control-batch16": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": 0.1469119999999986,
+   "paired_median_boot95": [
+    0.10648399999999825,
+    0.17547200000000096
+   ],
+   "pooled_delta_median": 0.16336599999999635,
+   "pooled_median_diff_boot95": [
+    0.10297599999999818,
+    0.2593379999999996
+   ]
+  },
+  "control-batch16384": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": -9.336999999999534,
+   "paired_median_boot95": [
+    -23.674000000000888,
+    24.488999999999578
+   ],
+   "pooled_delta_median": 29.45100000000093,
+   "pooled_median_diff_boot95": [
+    -104.42499999999927,
+    213.00299999999697
+   ]
+  },
+  "control-batch256": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": 1.5747374999999977,
+   "paired_median_boot95": [
+    1.3499249999999847,
+    1.9325000000000045
+   ],
+   "pooled_delta_median": 1.1682874999999626,
+   "pooled_median_diff_boot95": [
+    -2.4106125000000134,
+    5.731112499999995
+   ]
+  },
+  "control-batch4096": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": 3.7320000000004256,
+   "paired_median_boot95": [
+    -5.322000000000116,
+    10.814000000000306
+   ],
+   "pooled_delta_median": 6.962249999999585,
+   "pooled_median_diff_boot95": [
+    -44.470000000000255,
+    72.54325000000063
+   ]
+  },
+  "control-batch65536": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": 23.719999999993888,
+   "paired_median_boot95": [
+    -41.14400000000023,
+    128.32799999999406
+   ],
+   "pooled_delta_median": 128.5439999999944,
+   "pooled_median_diff_boot95": [
+    -63.13199999999779,
+    233.96399999999267
+   ]
+  },
+  "forced-batch0": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": 8.0361985,
+   "paired_median_boot95": [
+    7.93477,
+    8.111168
+   ],
+   "pooled_delta_median": 8.010418,
+   "pooled_median_diff_boot95": [
+    7.9339155,
+    8.105556
+   ]
+  },
+  "forced-batch16": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": -0.43174199999999807,
+   "paired_median_boot95": [
+    -1.0130400000000002,
+    0.053585999999999245
+   ],
+   "pooled_delta_median": -0.3429959999999994,
+   "pooled_median_diff_boot95": [
+    -0.7049640000000004,
+    0.09646199999999894
+   ]
+  },
+  "forced-batch16384": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": -665.7849999999999,
+   "paired_median_boot95": [
+    -788.6880000000019,
+    -472.7980000000007
+   ],
+   "pooled_delta_median": -513.257999999998,
+   "pooled_median_diff_boot95": [
+    -831.1719999999987,
+    -169.36999999999898
+   ]
+  },
+  "forced-batch256": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": -1.3747874999999965,
+   "paired_median_boot95": [
+    -6.526324999999986,
+    4.135175000000004
+   ],
+   "pooled_delta_median": 0.7566874999999982,
+   "pooled_median_diff_boot95": [
+    -3.2015250000000606,
+    5.274000000000001
+   ]
+  },
+  "forced-batch4096": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": -120.4697500000002,
+   "paired_median_boot95": [
+    -196.66650000000027,
+    -31.512499999999818
+   ],
+   "pooled_delta_median": -132.70699999999943,
+   "pooled_median_diff_boot95": [
+    -205.69574999999986,
+    -45.7519999999995
+   ]
+  },
+  "forced-batch65536": {
+   "n_il": 122,
+   "n_paired": 122,
+   "n_pinv": 122,
+   "paired_delta_median": -5494.131999999998,
+   "paired_median_boot95": [
+    -6195.263999999996,
+    -4855.899999999994
+   ],
+   "pooled_delta_median": -4680.12000000001,
+   "pooled_median_diff_boot95": [
+    -6240.188000000009,
+    -3521.12000000001
+   ]
+  }
+ },
+ "resamples": 20000,
+ "seed": 20261228
+}

@@ -1,0 +1,153 @@
+# run record step4-run-001-async (Step 4 scenario=async)
+run_id=step4-run-001-async
+scenario=async
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp sha256=3ee8f820ee303e6bac01426a66cc769b6ec3338b83fcb82ce6c86fe31a6a75d8
+fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/build/input.txt len=20 sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01
+async_fixture_dir=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/build/inputdir is_dir=True trigger=directory_read_pread_eisdir_via_libuv_callback
+gxx=g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+libuv=1.43.0
+target=Linux x86_64 (Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35)
+selection=1 binary run (expected, this scenario), build=1 fresh
+checks_passed=25 checks_failed=1 overall_exit=1
+host_exit=1 host_timeout=False
+host_outcome_identity=expected-negative (FAIL_ASYNC_READ_ERROR via callback, host exit 1)
+CHECK PASS build_exit_0 exit=0 timeout=False
+CHECK PASS binary_exists 
+CHECK PASS host_no_timeout timeout=False
+CHECK PASS source_anchors_present all ownership/bounds anchors found in source
+CHECK PASS host_exit_1_expected_negative exit=1 (expected-negative identity)
+CHECK PASS mode_async MODE=async_read_error
+CHECK PASS async_input_is_directory async_fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/build/inputdir is_dir=True
+CHECK PASS async1_submit_accepted_by_real_libuv source=LIBUV libuv_rc=0 injected=NOT_INJECTED submit_rc=0
+CHECK PASS async1_real_call_no_fault_injection async_submit_marker=True fault_injection_present=False
+CHECK PASS async1_submit_before_callback events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'read_callback': 5, 'read_cleanup': 6, 'close_callback': 7}
+CHECK PASS async1_before_uv_run_before_callback events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'read_callback': 5, 'read_cleanup': 6, 'close_callback': 7}
+CHECK PASS async1_open_submit_and_callback_before_uv_run_return events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'read_callback': 5, 'read_cleanup': 6, 'close_callback': 7}
+CHECK PASS async1_thread_match THREAD_MATCH=1
+CHECK PASS async1_read_callback_once count=1
+CHECK FAIL async1_same_request_submit_callback_cleanup submit_ptr= callback_ptr= cleanup_ptr=
+CHECK PASS async1_callback_result_is_uv_eisdir READ_CALLBACK_RESULT=-21 expected=-21 ERROR=1
+CHECK PASS async2_single_error_result_no_false_success RESULT=FAIL_ASYNC_READ_ERROR failure=uv_fs_read failed READ_LEN=-1 READ_HEX=''
+CHECK PASS async3_read_cleanup_count_eq_1 READ_CLEANUP_COUNT=1
+CHECK PASS async3_open_cleanup_count_eq_1 OPEN_CLEANUP_COUNT=1
+CHECK PASS async3_close_cleanup_count_eq_1 CLOSE_CLEANUP_COUNT=1
+CHECK PASS async3_close_callback_once count=1
+CHECK PASS async3_loop_alive_after_run_0 value=0
+CHECK PASS async3_loop_close_rc_0 value=0
+CHECK PASS async3_order_cleanup_after_callback events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'read_callback': 5, 'read_cleanup': 6, 'close_callback': 7}
+CHECK PASS async3_no_double_cleanup read_cleanup_events=1
+CHECK PASS order_ok_flag ORDER_OK=1
+
+--- source-linked observations (travels with this receipt) ---
+# source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp sha256=3ee8f820ee303e6bac01426a66cc769b6ec3338b83fcb82ce6c86fe31a6a75d8
+# ownership (reported behaviour on the tested scenarios, not a static proof):
+#   heap Op owns open/read/close uv_fs_t storage, the file handle and the
+#   64-byte buffer; Op::buf is a view into that buffer. Op is deleted by
+#   main only after uv_run drained and uv_loop_close ran (anchor below).
+# defensive bounds in this candidate: exactly one nonempty path arg
+#   (<=4096 chars, O_RDONLY) plus at most one exact mode flag
+#   (--inject-read-submit-failure XOR --async-read-error); one
+#   64-byte buffer at offset 0; runner subprocess timeout 60s per command;
+#   async trigger bound: the path argument names a runner-created
+#   directory in async mode (open succeeds; pread fails EISDIR in
+#   libuv's worker and is delivered via the read callback).
+#   host emits only fixed-format lines (read hex is at most the 64-byte
+#   buffer). The runner captures combined stdout/stderr without a byte
+#   cap; with this fixed-format host that capture stays small, and a
+#   timeout is recorded as a failed run, not hidden.
+SOURCE_OBS op_owns_request_storage=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:80 needle='uv_fs_t open_req{};' text='uv_fs_t open_req{};'
+SOURCE_OBS buffer_storage_64_bytes=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:87 needle='static constexpr std::size_t kBufSize = 64;' text='static constexpr std::size_t kBufSize = 64;'
+SOURCE_OBS buf_view_init_before_submit=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:239 needle='uv_buf_init(op->buffer' text='op->buf = uv_buf_init(op->buffer, static_cast<unsigned int>(sizeof(op->buffer)));'
+SOURCE_OBS success_last_buffer_byte_read=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:224 needle='op->read_bytes.assign(op->buffer' text='op->read_bytes.assign(op->buffer, static_cast<std::size_t>(req->result));'
+SOURCE_OBS read_cleanup_call_success_path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:230 needle='cleanup_read_req_once(op);' text='cleanup_read_req_once(op);'
+SOURCE_OBS read_cleanup_call_reject_path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:299 needle='cleanup_read_req_once(op);' text='cleanup_read_req_once(op);'
+SOURCE_OBS injection_branch_no_libuv_call=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:241 needle='if (op->inject_read_submit_failure) {' text='if (op->inject_read_submit_failure) {'
+SOURCE_OBS injected_immediate_return=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:247 needle='return op->injected_rc;' text='return op->injected_rc;'
+SOURCE_OBS real_libuv_read_call=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:253 needle='uv_fs_read(op->loop' text='const int rc = uv_fs_read(op->loop, &op->read_req, op->file, &op->buf, 1, 0, on_read);'
+SOURCE_OBS close_submit_after_reject_cleanup=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:300 needle='submit_close(op);' text='submit_close(op);'
+SOURCE_OBS argv_path_bound_le_4096=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:312 needle='std::strlen(argv[1]) > 4096' text='std::strlen(argv[1]) > 4096) {'
+SOURCE_OBS open_readonly=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:340 needle='O_RDONLY' text='const int rc = uv_fs_open(&loop, &op->open_req, path, O_RDONLY, 0, on_open);'
+SOURCE_OBS op_deleted_after_loop_close=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:462 needle='delete op;' text='delete op;'
+SOURCE_OBS async_mode_field=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:92 needle='bool async_read_error = false;' text='bool async_read_error = false;'
+SOURCE_OBS async_real_libuv_call_marker=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:250 needle='ASYNC_READ_SUBMIT op_id=1 real_libuv_call=1' text='std::printf("ASYNC_READ_SUBMIT op_id=1 real_libuv_call=1 req_ptr=%p file=%d\\n",'
+SOURCE_OBS callback_error_from_req_result=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:212 needle='op->callback_error = req->result < 0;' text='op->callback_error = req->result < 0;'
+SOURCE_OBS callback_error_result_print=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:218 needle='READ_CALLBACK_ERROR_RESULT=%lld' text='std::printf("READ_CALLBACK_ERROR_RESULT=%lld\\n",'
+SOURCE_OBS async_terminal_result=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:415 needle='RESULT=FAIL_ASYNC_READ_ERROR' text='std::printf("RESULT=FAIL_ASYNC_READ_ERROR failure=%s\\n", op->failure.c_str());'
+SOURCE_OBS async_expected_negative_branch=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp:439 needle='} else if (op->async_read_error) {' text='} else if (op->async_read_error) {'
+
+--- record ---
+{
+  "id": "step4-run-001-async-build",
+  "argv": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/src/host.cpp",
+    "-o",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/build/host",
+    "-luv"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "started_utc": "2026-12-27T09:50:16Z",
+  "finished_utc": "2026-12-27T09:50:17Z",
+  "exit": 0,
+  "timeout": false
+}
+stdout+stderr:
+
+
+--- record ---
+{
+  "id": "step4-run-001-async",
+  "argv": [
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/build/host",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step4/build/inputdir",
+    "--async-read-error"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "started_utc": "2026-12-27T09:50:17Z",
+  "finished_utc": "2026-12-27T09:50:17Z",
+  "exit": 1,
+  "timeout": false
+}
+stdout+stderr:
+HOST_START loop_owner_tid=3343376 libuv_version=1.43.0 mode=async_read_error
+EVENT seq=1 name=open_submit_returned tid=3343376 rc=0 req_ptr=0x5e33957e0fa8
+EVENT seq=2 name=before_uv_run tid=3343376
+EVENT seq=3 name=open_callback tid=3343376 status=0 result=9
+CLEANUP which=open count=1 req_ptr=0x5e33957e0fa8
+ASYNC_READ_SUBMIT op_id=1 real_libuv_call=1 req_ptr=0x5e33957e1160 file=9
+EVENT seq=4 name=read_submit_returned tid=3343376 rc=0 source=LIBUV op_id=1 req_ptr=0x5e33957e1160 file=9
+EVENT seq=5 name=read_callback tid=3343376 status=-21 result=-21 req_ptr=0x5e33957e1160
+READ_CALLBACK_ERROR_RESULT=-21
+EVENT seq=6 name=read_cleanup tid=3343376 count=1 req_ptr=0x5e33957e1160
+CLOSE_SUBMIT rc=0 file=9 req_ptr=0x5e33957e1318
+EVENT seq=7 name=close_callback tid=3343376 status=0 result=0
+CLEANUP which=close count=1 req_ptr=0x5e33957e1318
+UV_RUN_RC=0
+MODE=async_read_error
+READ_SUBMIT_SOURCE=LIBUV
+READ_SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=0
+READ_LEN=-1
+READ_HEX=
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=-21
+READ_CALLBACK_ERROR=1
+READ_CLEANUP_COUNT=1
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+THREAD_MATCH=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=FAIL_ASYNC_READ_ERROR failure=uv_fs_read failed
+LOOP_CLOSE_RC=0
+
+
+binary_removed_after_run=true (rebuilt fresh per scenario by this runner)

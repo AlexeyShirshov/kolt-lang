@@ -1,0 +1,9 @@
+# run env-git-head.log
+recorded_utc_start=2026-12-28T04:11:19Z
+recorded_utc_end=2026-12-28T04:11:19Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['git', 'rev-parse', 'HEAD']
+exit=0
+--- stdout ---
+0581d61c0bc48ada74bfc9733b536a8ae54c5013
+--- stderr ---

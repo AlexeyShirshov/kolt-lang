@@ -1,0 +1,7 @@
+# compat-step23 (vs HEAD)
+utc=2026-12-27T16:09:58Z HEAD=fa6f3bc5081a648d5a9d67354935e2670a499ba0 exit=0
+git diff --name-only HEAD exit=0 paths=['.pdca/status/issue-104-105.md']
+git status --short:
+ M .pdca/status/issue-104-105.md
+
+RESULT=PASS

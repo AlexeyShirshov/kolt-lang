@@ -1,0 +1,6833 @@
+{
+ "cells": {
+  "0-control-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 2000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 648313,
+     "min": 40,
+     "n": 2000000,
+     "p50": 51.0,
+     "q1": 50.0,
+     "q3": 51.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     1,
+     3397208491572660224
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1427,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 2,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "0-control-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 2000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 301650,
+     "min": 40,
+     "n": 2000000,
+     "p50": 51.0,
+     "q1": 50.0,
+     "q3": 51.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     1,
+     3397208491572660224
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1458,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 2,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "0-forced-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 2999917,
+    "overlap": 83,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 112930,
+     "min": 40,
+     "n": 2999917,
+     "p50": 51.0,
+     "q1": 50.0,
+     "q3": 51.0
+    },
+    "overlap": {
+     "iqr": 105006.0,
+     "max": 2393086,
+     "min": 401832,
+     "n": 83,
+     "p50": 549560.0,
+     "q1": 497000.5,
+     "q3": 602006.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     1,
+     3397208491572660224
+    ]
+   ],
+   "confirmed_windows_in_measured": 124,
+   "event_offset_width_ns_max": 1458,
+   "forced_calls_per_run": [
+    41,
+    42,
+    44
+   ],
+   "gen_deltas_per_run": [
+    [
+     40,
+     40,
+     40
+    ],
+    [
+     41,
+     41,
+     41
+    ],
+    [
+     43,
+     43,
+     43
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 3,
+   "suspend_pairs_total": 130,
+   "window_inner_dur_ns": {
+    "iqr": 93766.75,
+    "max": 2327673,
+    "min": 365907,
+    "n": 124,
+    "p50": 506927.0,
+    "q1": 458593.25,
+    "q3": 552360.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "0-forced-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 2999871,
+    "overlap": 129,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 704845,
+     "min": 40,
+     "n": 2999871,
+     "p50": 51.0,
+     "q1": 50.0,
+     "q3": 51.0
+    },
+    "overlap": {
+     "iqr": 99906.0,
+     "max": 33447271,
+     "min": 399898,
+     "n": 129,
+     "p50": 555955.0,
+     "q1": 510664.0,
+     "q3": 610570.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     1,
+     3397208491572660224
+    ]
+   ],
+   "confirmed_windows_in_measured": 129,
+   "event_offset_width_ns_max": 1428,
+   "forced_calls_per_run": [
+    42,
+    48,
+    43
+   ],
+   "gen_deltas_per_run": [
+    [
+     41,
+     41,
+     41
+    ],
+    [
+     47,
+     47,
+     47
+    ],
+    [
+     41,
+     41,
+     41
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 3,
+   "suspend_pairs_total": 136,
+   "window_inner_dur_ns": {
+    "iqr": 86727.0,
+    "max": 33384657,
+    "min": 362604,
+    "n": 129,
+    "p50": 503257.0,
+    "q1": 461616.0,
+    "q3": 548343.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "16-control-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 2000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 2003460,
+     "min": 50,
+     "n": 2000000,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 61.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     2748056043,
+     11990632648383198328
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1468,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 2,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "16-control-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 2000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 1066514,
+     "min": 50,
+     "n": 2000000,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 61.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     2748056043,
+     11990632648383198328
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1408,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 2,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "16-forced-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 2999893,
+    "overlap": 107,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 257566,
+     "min": 50,
+     "n": 2999893,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 61.0
+    },
+    "overlap": {
+     "iqr": 92178.0,
+     "max": 2330774,
+     "min": 410714,
+     "n": 107,
+     "p50": 541012.0,
+     "q1": 502691.0,
+     "q3": 594869.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     2748056043,
+     11990632648383198328
+    ]
+   ],
+   "confirmed_windows_in_measured": 150,
+   "event_offset_width_ns_max": 1416,
+   "forced_calls_per_run": [
+    49,
+    52,
+    52
+   ],
+   "gen_deltas_per_run": [
+    [
+     48,
+     48,
+     48
+    ],
+    [
+     51,
+     51,
+     51
+    ],
+    [
+     51,
+     51,
+     51
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 3,
+   "suspend_pairs_total": 156,
+   "window_inner_dur_ns": {
+    "iqr": 70707.75,
+    "max": 2195360,
+    "min": 373556,
+    "n": 150,
+    "p50": 488250.0,
+    "q1": 452309.75,
+    "q3": 523017.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "16-forced-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 2999846,
+    "overlap": 154,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10.0,
+     "max": 263757,
+     "min": 50,
+     "n": 2999846,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 71.0
+    },
+    "overlap": {
+     "iqr": 113713.25,
+     "max": 12748580,
+     "min": 412951,
+     "n": 154,
+     "p50": 545538.0,
+     "q1": 503837.25,
+     "q3": 617550.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     2748056043,
+     11990632648383198328
+    ]
+   ],
+   "confirmed_windows_in_measured": 154,
+   "event_offset_width_ns_max": 1455,
+   "forced_calls_per_run": [
+    50,
+    59,
+    48
+   ],
+   "gen_deltas_per_run": [
+    [
+     49,
+     49,
+     49
+    ],
+    [
+     58,
+     58,
+     58
+    ],
+    [
+     47,
+     47,
+     47
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 3,
+   "suspend_pairs_total": 160,
+   "window_inner_dur_ns": {
+    "iqr": 111097.75,
+    "max": 12688106,
+    "min": 375379,
+    "n": 154,
+    "p50": 501484.5,
+    "q1": 459633.5,
+    "q3": 570731.25
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "16384-control-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 30000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 223.0,
+     "max": 667537,
+     "min": 21560,
+     "n": 30000,
+     "p50": 21587.0,
+     "q1": 21577.0,
+     "q3": 21800.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     2340289672,
+     10407323354329713946
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1457,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "16384-control-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 30000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 260.0,
+     "max": 94273,
+     "min": 21509,
+     "n": 30000,
+     "p50": 21668.0,
+     "q1": 21540.0,
+     "q3": 21800.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     2340289672,
+     10407323354329713946
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1417,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "16384-forced-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 44505,
+    "overlap": 495,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 539.0,
+     "max": 134798,
+     "min": 21554,
+     "n": 44505,
+     "p50": 21799.0,
+     "q1": 21595.0,
+     "q3": 22134.0
+    },
+    "overlap": {
+     "iqr": 100743.5,
+     "max": 3015156,
+     "min": 426941,
+     "n": 495,
+     "p50": 556459.0,
+     "q1": 512585.0,
+     "q3": 613328.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     2340289672,
+     10407323354329713946
+    ]
+   ],
+   "confirmed_windows_in_measured": 495,
+   "event_offset_width_ns_max": 1438,
+   "forced_calls_per_run": [
+    166,
+    166,
+    166
+   ],
+   "gen_deltas_per_run": [
+    [
+     165,
+     165,
+     165
+    ],
+    [
+     165,
+     165,
+     165
+    ],
+    [
+     165,
+     165,
+     165
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 3,
+   "suspend_pairs_total": 498,
+   "window_inner_dur_ns": {
+    "iqr": 93319.5,
+    "max": 2921075,
+    "min": 369411,
+    "n": 495,
+    "p50": 490390.0,
+    "q1": 448425.5,
+    "q3": 541745.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "16384-forced-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 44510,
+    "overlap": 490,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 496.75,
+     "max": 104756,
+     "min": 21472,
+     "n": 44510,
+     "p50": 21723.0,
+     "q1": 21581.0,
+     "q3": 22077.75
+    },
+    "overlap": {
+     "iqr": 79432.25,
+     "max": 3454531,
+     "min": 401790,
+     "n": 490,
+     "p50": 537702.0,
+     "q1": 502579.75,
+     "q3": 582012.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 400,
+   "checksum_x_buffer": [
+    [
+     2340289672,
+     10407323354329713946
+    ]
+   ],
+   "confirmed_windows_in_measured": 490,
+   "event_offset_width_ns_max": 1437,
+   "forced_calls_per_run": [
+    165,
+    163,
+    165
+   ],
+   "gen_deltas_per_run": [
+    [
+     164,
+     164,
+     164
+    ],
+    [
+     162,
+     162,
+     162
+    ],
+    [
+     164,
+     164,
+     164
+    ]
+   ],
+   "native_clock_width_ns_max": 41,
+   "probes_in_inner_windows": 11346,
+   "runs": 3,
+   "suspend_pairs_total": 493,
+   "window_inner_dur_ns": {
+    "iqr": 75936.0,
+    "max": 3393386,
+    "min": 360985,
+    "n": 490,
+    "p50": 483688.0,
+    "q1": 449674.5,
+    "q3": 525610.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 400
+  },
+  "256-control-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 1000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 112.0,
+     "max": 1303517,
+     "min": 376,
+     "n": 1000000,
+     "p50": 396.0,
+     "q1": 386.0,
+     "q3": 498.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     3453141119,
+     14701813068718370856
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1438,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 2,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "256-control-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 1000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 305571,
+     "min": 376,
+     "n": 1000000,
+     "p50": 386.0,
+     "q1": 386.0,
+     "q3": 387.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     3453141119,
+     14701813068718370856
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1417,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 2,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "256-forced-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 1499691,
+    "overlap": 309,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10.0,
+     "max": 322402,
+     "min": 375,
+     "n": 1499691,
+     "p50": 386.0,
+     "q1": 386.0,
+     "q3": 396.0
+    },
+    "overlap": {
+     "iqr": 95718.0,
+     "max": 2153085,
+     "min": 405771,
+     "n": 309,
+     "p50": 537647.0,
+     "q1": 492020.0,
+     "q3": 587738.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     3453141119,
+     14701813068718370856
+    ]
+   ],
+   "confirmed_windows_in_measured": 337,
+   "event_offset_width_ns_max": 1447,
+   "forced_calls_per_run": [
+    109,
+    108,
+    123
+   ],
+   "gen_deltas_per_run": [
+    [
+     108,
+     108,
+     108
+    ],
+    [
+     107,
+     107,
+     107
+    ],
+    [
+     122,
+     122,
+     122
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 3,
+   "suspend_pairs_total": 343,
+   "window_inner_dur_ns": {
+    "iqr": 93086.0,
+    "max": 2090188,
+    "min": 369358,
+    "n": 337,
+    "p50": 490462.0,
+    "q1": 447291.0,
+    "q3": 540377.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "256-forced-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 1499678,
+    "overlap": 322,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10.0,
+     "max": 258430,
+     "min": 375,
+     "n": 1499678,
+     "p50": 386.0,
+     "q1": 386.0,
+     "q3": 396.0
+    },
+    "overlap": {
+     "iqr": 90652.75,
+     "max": 9077149,
+     "min": 398138,
+     "n": 322,
+     "p50": 518891.0,
+     "q1": 480447.75,
+     "q3": 571100.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 1,
+   "checksum_x_buffer": [
+    [
+     3453141119,
+     14701813068718370856
+    ]
+   ],
+   "confirmed_windows_in_measured": 322,
+   "event_offset_width_ns_max": 1427,
+   "forced_calls_per_run": [
+    107,
+    109,
+    109
+   ],
+   "gen_deltas_per_run": [
+    [
+     106,
+     106,
+     106
+    ],
+    [
+     108,
+     108,
+     108
+    ],
+    [
+     108,
+     108,
+     108
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 2,
+   "runs": 3,
+   "suspend_pairs_total": 328,
+   "window_inner_dur_ns": {
+    "iqr": 87717.75,
+    "max": 9021547,
+    "min": 358514,
+    "n": 322,
+    "p50": 474230.5,
+    "q1": 435627.75,
+    "q3": 523345.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 1
+  },
+  "4096-control-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 120000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 100.0,
+     "max": 107181,
+     "min": 5418,
+     "n": 120000,
+     "p50": 5499.0,
+     "q1": 5440.0,
+     "q3": 5540.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     2340289672,
+     10407323354329713946
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1427,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "4096-control-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 120000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 41.0,
+     "max": 70565,
+     "min": 5407,
+     "n": 120000,
+     "p50": 5430.0,
+     "q1": 5419.0,
+     "q3": 5460.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     2340289672,
+     10407323354329713946
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1407,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "4096-forced-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 179489,
+    "overlap": 511,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 127.0,
+     "max": 762834,
+     "min": 5414,
+     "n": 179489,
+     "p50": 5533.0,
+     "q1": 5466.0,
+     "q3": 5593.0
+    },
+    "overlap": {
+     "iqr": 90206.5,
+     "max": 36516229,
+     "min": 403567,
+     "n": 511,
+     "p50": 537569.0,
+     "q1": 496277.0,
+     "q3": 586483.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     2340289672,
+     10407323354329713946
+    ]
+   ],
+   "confirmed_windows_in_measured": 518,
+   "event_offset_width_ns_max": 1468,
+   "forced_calls_per_run": [
+    175,
+    172,
+    174
+   ],
+   "gen_deltas_per_run": [
+    [
+     174,
+     174,
+     174
+    ],
+    [
+     171,
+     171,
+     171
+    ],
+    [
+     173,
+     173,
+     173
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 3,
+   "suspend_pairs_total": 521,
+   "window_inner_dur_ns": {
+    "iqr": 83528.75,
+    "max": 36425658,
+    "min": 361929,
+    "n": 518,
+    "p50": 487042.5,
+    "q1": 444762.5,
+    "q3": 528291.25
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "4096-forced-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 179491,
+    "overlap": 509,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 146.0,
+     "max": 255204,
+     "min": 5405,
+     "n": 179491,
+     "p50": 5517.0,
+     "q1": 5446.0,
+     "q3": 5592.0
+    },
+    "overlap": {
+     "iqr": 96690.0,
+     "max": 3123691,
+     "min": 405756,
+     "n": 509,
+     "p50": 545958.0,
+     "q1": 502058.0,
+     "q3": 598748.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 161,
+   "checksum_x_buffer": [
+    [
+     2340289672,
+     10407323354329713946
+    ]
+   ],
+   "confirmed_windows_in_measured": 509,
+   "event_offset_width_ns_max": 1428,
+   "forced_calls_per_run": [
+    177,
+    165,
+    170
+   ],
+   "gen_deltas_per_run": [
+    [
+     176,
+     176,
+     176
+    ],
+    [
+     164,
+     164,
+     164
+    ],
+    [
+     169,
+     169,
+     169
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 708,
+   "runs": 3,
+   "suspend_pairs_total": 512,
+   "window_inner_dur_ns": {
+    "iqr": 93917.0,
+    "max": 3065755,
+    "min": 369250,
+    "n": 509,
+    "p50": 498890.0,
+    "q1": 454834.0,
+    "q3": 548751.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 161
+  },
+  "65536-control-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 8000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 341.0,
+     "max": 146325,
+     "min": 86140,
+     "n": 8000,
+     "p50": 86190.0,
+     "q1": 86174.0,
+     "q3": 86515.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     1027417070,
+     436670175305032521
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1407,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "65536-control-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 8000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1085.0,
+     "max": 824998,
+     "min": 85970,
+     "n": 8000,
+     "p50": 86519.0,
+     "q1": 86000.0,
+     "q3": 87085.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     1027417070,
+     436670175305032521
+    ]
+   ],
+   "confirmed_windows_in_measured": 0,
+   "event_offset_width_ns_max": 1438,
+   "forced_calls_per_run": [
+    0,
+    0
+   ],
+   "gen_deltas_per_run": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 2,
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "65536-forced-managed": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 11480,
+    "overlap": 520,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 8198.5,
+     "max": 235315,
+     "min": 86150,
+     "n": 11480,
+     "p50": 87016.5,
+     "q1": 86191.0,
+     "q3": 94389.5
+    },
+    "overlap": {
+     "iqr": 85666.25,
+     "max": 4808698,
+     "min": 480070,
+     "n": 520,
+     "p50": 598923.5,
+     "q1": 561281.0,
+     "q3": 646947.25
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "checksum_x_buffer": [
+    [
+     1027417070,
+     436670175305032521
+    ]
+   ],
+   "confirmed_windows_in_measured": 520,
+   "event_offset_width_ns_max": 1752,
+   "forced_calls_per_run": [
+    177,
+    179,
+    168
+   ],
+   "gen_deltas_per_run": [
+    [
+     176,
+     176,
+     176
+    ],
+    [
+     178,
+     178,
+     178
+    ],
+    [
+     166,
+     166,
+     166
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 0,
+   "runs": 3,
+   "suspend_pairs_total": 524,
+   "window_inner_dur_ns": {
+    "iqr": 80172.25,
+    "max": 4614211,
+    "min": 356255,
+    "n": 520,
+    "p50": 464391.5,
+    "q1": 422601.25,
+    "q3": 502773.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0
+  },
+  "65536-forced-native": {
+   "allocated_main_thread_per_run": [
+    0,
+    0,
+    0
+   ],
+   "batch_classes_pooled": {
+    "no_overlap": 11489,
+    "overlap": 511,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 7782.0,
+     "max": 225496,
+     "min": 85961,
+     "n": 11489,
+     "p50": 86537.0,
+     "q1": 86003.0,
+     "q3": 93785.0
+    },
+    "overlap": {
+     "iqr": 96166.0,
+     "max": 3079600,
+     "min": 414737,
+     "n": 511,
+     "p50": 560375.0,
+     "q1": 515650.5,
+     "q3": 611816.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 486,
+   "checksum_x_buffer": [
+    [
+     1027417070,
+     436670175305032521
+    ]
+   ],
+   "confirmed_windows_in_measured": 512,
+   "event_offset_width_ns_max": 1428,
+   "forced_calls_per_run": [
+    172,
+    172,
+    171
+   ],
+   "gen_deltas_per_run": [
+    [
+     171,
+     171,
+     171
+    ],
+    [
+     171,
+     171,
+     171
+    ],
+    [
+     170,
+     170,
+     170
+    ]
+   ],
+   "native_clock_width_ns_max": 40,
+   "probes_in_inner_windows": 60783,
+   "runs": 3,
+   "suspend_pairs_total": 515,
+   "window_inner_dur_ns": {
+    "iqr": 83977.75,
+    "max": 2598243,
+    "min": 354200,
+    "n": 512,
+    "p50": 468346.5,
+    "q1": 431063.75,
+    "q3": 515041.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 486
+  }
+ },
+ "class_deltas_descriptive": {
+  "0-control-no_overlap": {
+   "delta_interval_quartile_ns": [
+    -1.0,
+    1.0
+   ],
+   "delta_ns_per_batch_descriptive": 0.0,
+   "n_managed_batches": 2000000,
+   "n_native_batches": 2000000,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "0-control-overlap": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "0-control-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "0-forced-no_overlap": {
+   "delta_interval_quartile_ns": [
+    -1.0,
+    1.0
+   ],
+   "delta_ns_per_batch_descriptive": 0.0,
+   "n_managed_batches": 2999917,
+   "n_native_batches": 2999871,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "0-forced-overlap": {
+   "delta_interval_quartile_ns": [
+    -91342.5,
+    113569.5
+   ],
+   "delta_ns_per_batch_descriptive": 6395.0,
+   "n_managed_batches": 83,
+   "n_native_batches": 129,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "0-forced-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "16-control-no_overlap": {
+   "delta_interval_quartile_ns": [
+    0.0,
+    0.0
+   ],
+   "delta_ns_per_batch_descriptive": 0.0,
+   "n_managed_batches": 2000000,
+   "n_native_batches": 2000000,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "16-control-overlap": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "16-control-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "16-forced-no_overlap": {
+   "delta_interval_quartile_ns": [
+    0.0,
+    10.0
+   ],
+   "delta_ns_per_batch_descriptive": 0.0,
+   "n_managed_batches": 2999893,
+   "n_native_batches": 2999846,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "16-forced-overlap": {
+   "delta_interval_quartile_ns": [
+    -91031.75,
+    114859.5
+   ],
+   "delta_ns_per_batch_descriptive": 4526.0,
+   "n_managed_batches": 107,
+   "n_native_batches": 154,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "16-forced-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "16384-control-no_overlap": {
+   "delta_interval_quartile_ns": [
+    -260.0,
+    223.0
+   ],
+   "delta_ns_per_batch_descriptive": 81.0,
+   "n_managed_batches": 30000,
+   "n_native_batches": 30000,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "16384-control-overlap": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "16384-control-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "16384-forced-no_overlap": {
+   "delta_interval_quartile_ns": [
+    -553.0,
+    482.75
+   ],
+   "delta_ns_per_batch_descriptive": -76.0,
+   "n_managed_batches": 44505,
+   "n_native_batches": 44510,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "16384-forced-overlap": {
+   "delta_interval_quartile_ns": [
+    -110748.75,
+    69427.0
+   ],
+   "delta_ns_per_batch_descriptive": -18757.0,
+   "n_managed_batches": 495,
+   "n_native_batches": 490,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "16384-forced-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "256-control-no_overlap": {
+   "delta_interval_quartile_ns": [
+    -112.0,
+    1.0
+   ],
+   "delta_ns_per_batch_descriptive": -10.0,
+   "n_managed_batches": 1000000,
+   "n_native_batches": 1000000,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "256-control-overlap": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "256-control-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "256-forced-no_overlap": {
+   "delta_interval_quartile_ns": [
+    -10.0,
+    10.0
+   ],
+   "delta_ns_per_batch_descriptive": 0.0,
+   "n_managed_batches": 1499691,
+   "n_native_batches": 1499678,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "256-forced-overlap": {
+   "delta_interval_quartile_ns": [
+    -107290.25,
+    79080.5
+   ],
+   "delta_ns_per_batch_descriptive": -18756.0,
+   "n_managed_batches": 309,
+   "n_native_batches": 322,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "256-forced-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "4096-control-no_overlap": {
+   "delta_interval_quartile_ns": [
+    -121.0,
+    20.0
+   ],
+   "delta_ns_per_batch_descriptive": -69.0,
+   "n_managed_batches": 120000,
+   "n_native_batches": 120000,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "4096-control-overlap": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "4096-control-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "4096-forced-no_overlap": {
+   "delta_interval_quartile_ns": [
+    -147.0,
+    126.0
+   ],
+   "delta_ns_per_batch_descriptive": -16.0,
+   "n_managed_batches": 179489,
+   "n_native_batches": 179491,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "4096-forced-overlap": {
+   "delta_interval_quartile_ns": [
+    -84425.5,
+    102471.0
+   ],
+   "delta_ns_per_batch_descriptive": 8389.0,
+   "n_managed_batches": 511,
+   "n_native_batches": 509,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "4096-forced-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "65536-control-no_overlap": {
+   "delta_interval_quartile_ns": [
+    -515.0,
+    911.0
+   ],
+   "delta_ns_per_batch_descriptive": 329.0,
+   "n_managed_batches": 8000,
+   "n_native_batches": 8000,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "65536-control-overlap": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "65536-control-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  },
+  "65536-forced-no_overlap": {
+   "delta_interval_quartile_ns": [
+    -8386.5,
+    7594.0
+   ],
+   "delta_ns_per_batch_descriptive": -479.5,
+   "n_managed_batches": 11480,
+   "n_native_batches": 11489,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "65536-forced-overlap": {
+   "delta_interval_quartile_ns": [
+    -131296.75,
+    50535.5
+   ],
+   "delta_ns_per_batch_descriptive": -38548.5,
+   "n_managed_batches": 520,
+   "n_native_batches": 511,
+   "note": "stamped per-batch subseries B descriptive delta; not the headline timing delta",
+   "sign": 0
+  },
+  "65536-forced-uncertain": {
+   "delta_ns_per_batch_descriptive": null,
+   "n_managed_batches": 0,
+   "n_native_batches": 0,
+   "sign": null
+  }
+ },
+ "counts_per_run": {
+  "0": 1000000,
+  "16": 1000000,
+  "16384": 15000,
+  "256": 500000,
+  "4096": 60000,
+  "65536": 4000
+ },
+ "determinism_same_x_buffer_per_n": true,
+ "problems": [],
+ "python_model_classify": {
+  "0": {
+   "buffer": 3397208491572660224,
+   "x": 1
+  },
+  "16": {
+   "buffer": 12989700748578802064,
+   "x": 1917428785
+  },
+  "16384": {
+   "buffer": 18296435443617132032,
+   "x": 2844189697
+  },
+  "256": {
+   "buffer": 4053630497120078592,
+   "x": 19662337
+  },
+  "4096": {
+   "buffer": 17732010252585306112,
+   "x": 2132803585
+  },
+  "65536": {
+   "buffer": 13951355559673446912,
+   "x": 1087795713
+  }
+ },
+ "runs": [
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 1000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 648313,
+     "min": 40,
+     "n": 1000000,
+     "p50": 51.0,
+     "q1": 50.0,
+     "q3": 51.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 3397208491572660224,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390898910039810,
+    390898910041237
+   ],
+   "event_offset_width_ns": 1427,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 139582182,
+   "median_batch_ns_overall": 51.0,
+   "mode": "control",
+   "n": 0,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-0-control-managed",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 1000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 301650,
+     "min": 40,
+     "n": 1000000,
+     "p50": 51.0,
+     "q1": 50.0,
+     "q3": 51.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 3397208491572660224,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390899896277203,
+    390899896278600
+   ],
+   "event_offset_width_ns": 1397,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 81433506,
+   "median_batch_ns_overall": 51.0,
+   "mode": "control",
+   "n": 0,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-0-control-native",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999974,
+    "overlap": 26,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 78428,
+     "min": 40,
+     "n": 999974,
+     "p50": 51.0,
+     "q1": 50.0,
+     "q3": 51.0
+    },
+    "overlap": {
+     "iqr": 86657.5,
+     "max": 2333304,
+     "min": 401832,
+     "n": 26,
+     "p50": 557607.0,
+     "q1": 505770.5,
+     "q3": 592428.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 3397208491572660224,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 40,
+   "event_offset_ns": [
+    390855508764362,
+    390855508765818
+   ],
+   "event_offset_width_ns": 1456,
+   "forced_calls": 41,
+   "gen_deltas": [
+    40,
+    40,
+    40
+   ],
+   "impl": "managed",
+   "measured_span_ns": 110266890,
+   "median_batch_ns_overall": 51.0,
+   "mode": "forced",
+   "n": 0,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-0-forced-managed",
+   "suspend_pairs_total": 42,
+   "window_inner_dur_ns": {
+    "iqr": 82545.0,
+    "max": 2267081,
+    "min": 365907,
+    "n": 40,
+    "p50": 507792.5,
+    "q1": 464242.75,
+    "q3": 546787.75
+   },
+   "window_outer_dur_ns": {
+    "iqr": 82545.0,
+    "max": 2269993,
+    "min": 368819,
+    "n": 40,
+    "p50": 510704.5,
+    "q1": 467154.75,
+    "q3": 549699.75
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999959,
+    "overlap": 41,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 67054,
+     "min": 40,
+     "n": 999959,
+     "p50": 51.0,
+     "q1": 50.0,
+     "q3": 51.0
+    },
+    "overlap": {
+     "iqr": 94495.0,
+     "max": 2228523,
+     "min": 399898,
+     "n": 41,
+     "p50": 526300.0,
+     "q1": 481783.0,
+     "q3": 576278.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 3397208491572660224,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 41,
+   "event_offset_ns": [
+    390856306558747,
+    390856306560163
+   ],
+   "event_offset_width_ns": 1416,
+   "forced_calls": 42,
+   "gen_deltas": [
+    41,
+    41,
+    41
+   ],
+   "impl": "native",
+   "measured_span_ns": 110520665,
+   "median_batch_ns_overall": 51.0,
+   "mode": "forced",
+   "n": 0,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-0-forced-native",
+   "suspend_pairs_total": 43,
+   "window_inner_dur_ns": {
+    "iqr": 83124.0,
+    "max": 2182776,
+    "min": 362604,
+    "n": 41,
+    "p50": 481546.0,
+    "q1": 443983.0,
+    "q3": 527107.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 83124.0,
+    "max": 2185608,
+    "min": 365436,
+    "n": 41,
+    "p50": 484378.0,
+    "q1": 446815.0,
+    "q3": 529939.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 1000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 2003460,
+     "min": 50,
+     "n": 1000000,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 61.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 11990632648383198328,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390900793716722,
+    390900793718129
+   ],
+   "event_offset_width_ns": 1407,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 97998703,
+   "median_batch_ns_overall": 61.0,
+   "mode": "control",
+   "n": 16,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-16-control-managed",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2748056043
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 1000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 1066514,
+     "min": 50,
+     "n": 1000000,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 61.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 11990632648383198328,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390901713151153,
+    390901713152550
+   ],
+   "event_offset_width_ns": 1397,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 97606993,
+   "median_batch_ns_overall": 61.0,
+   "mode": "control",
+   "n": 16,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-16-control-native",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2748056043
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999966,
+    "overlap": 34,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 72529,
+     "min": 50,
+     "n": 999966,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 61.0
+    },
+    "overlap": {
+     "iqr": 96642.25,
+     "max": 2074255,
+     "min": 410714,
+     "n": 34,
+     "p50": 517833.0,
+     "q1": 454541.25,
+     "q3": 551183.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 11990632648383198328,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 48,
+   "event_offset_ns": [
+    390857219315911,
+    390857219317327
+   ],
+   "event_offset_width_ns": 1416,
+   "forced_calls": 49,
+   "gen_deltas": [
+    48,
+    48,
+    48
+   ],
+   "impl": "managed",
+   "measured_span_ns": 127478787,
+   "median_batch_ns_overall": 61.0,
+   "mode": "forced",
+   "n": 16,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-16-forced-managed",
+   "suspend_pairs_total": 50,
+   "window_inner_dur_ns": {
+    "iqr": 87707.5,
+    "max": 2108168,
+    "min": 373556,
+    "n": 48,
+    "p50": 473675.0,
+    "q1": 417967.25,
+    "q3": 505674.75
+   },
+   "window_outer_dur_ns": {
+    "iqr": 87707.5,
+    "max": 2111000,
+    "min": 376388,
+    "n": 48,
+    "p50": 476507.0,
+    "q1": 420799.25,
+    "q3": 508506.75
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2748056043
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999951,
+    "overlap": 49,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10.0,
+     "max": 67321,
+     "min": 50,
+     "n": 999951,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 71.0
+    },
+    "overlap": {
+     "iqr": 78357.0,
+     "max": 2194295,
+     "min": 422818,
+     "n": 49,
+     "p50": 550475.0,
+     "q1": 508913.0,
+     "q3": 587270.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 11990632648383198328,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 49,
+   "event_offset_ns": [
+    390858113638274,
+    390858113639729
+   ],
+   "event_offset_width_ns": 1455,
+   "forced_calls": 50,
+   "gen_deltas": [
+    49,
+    49,
+    49
+   ],
+   "impl": "native",
+   "measured_span_ns": 133142227,
+   "median_batch_ns_overall": 61.0,
+   "mode": "forced",
+   "n": 16,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-16-forced-native",
+   "suspend_pairs_total": 51,
+   "window_inner_dur_ns": {
+    "iqr": 71126.0,
+    "max": 2152764,
+    "min": 381834,
+    "n": 49,
+    "p50": 508126.0,
+    "q1": 466418.0,
+    "q3": 537544.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 71126.0,
+    "max": 2155674,
+    "min": 384744,
+    "n": 49,
+    "p50": 511036.0,
+    "q1": 469328.0,
+    "q3": 540454.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2748056043
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 15000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 91.0,
+     "max": 73719,
+     "min": 21560,
+     "n": 15000,
+     "p50": 21581.0,
+     "q1": 21571.0,
+     "q3": 21662.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390906531283612,
+    390906531285069
+   ],
+   "event_offset_width_ns": 1457,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 330471388,
+   "median_batch_ns_overall": 21581.0,
+   "mode": "control",
+   "n": 16384,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 1.0,
+    "max": 32295,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 336.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-16384-control-managed",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 15000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 142.0,
+     "max": 94273,
+     "min": 21509,
+     "n": 15000,
+     "p50": 21540.0,
+     "q1": 21530.0,
+     "q3": 21672.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390907624489845,
+    390907624491262
+   ],
+   "event_offset_width_ns": 1417,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 331523437,
+   "median_batch_ns_overall": 21540.0,
+   "mode": "control",
+   "n": 16384,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 1.0,
+    "max": 56824,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 336.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-16384-control-native",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 14835,
+    "overlap": 165,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 538.0,
+     "max": 87558,
+     "min": 21554,
+     "n": 14835,
+     "p50": 21727.0,
+     "q1": 21585.0,
+     "q3": 22123.0
+    },
+    "overlap": {
+     "iqr": 82099.0,
+     "max": 2613810,
+     "min": 433683,
+     "n": 165,
+     "p50": 563048.0,
+     "q1": 535505.0,
+     "q3": 617604.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 165,
+   "event_offset_ns": [
+    390863504989876,
+    390863504991314
+   ],
+   "event_offset_width_ns": 1438,
+   "forced_calls": 166,
+   "gen_deltas": [
+    165,
+    165,
+    165
+   ],
+   "impl": "managed",
+   "measured_span_ns": 445633952,
+   "median_batch_ns_overall": 21727.0,
+   "mode": "forced",
+   "n": 16384,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 11.0,
+    "max": 2591808,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-16384-forced-managed",
+   "suspend_pairs_total": 166,
+   "window_inner_dur_ns": {
+    "iqr": 84150.0,
+    "max": 2522464,
+    "min": 377140,
+    "n": 165,
+    "p50": 496887.0,
+    "q1": 463053.0,
+    "q3": 547203.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 84150.0,
+    "max": 2525340,
+    "min": 380016,
+    "n": 165,
+    "p50": 499763.0,
+    "q1": 465929.0,
+    "q3": 550079.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 14836,
+    "overlap": 164,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 305.0,
+     "max": 76467,
+     "min": 21472,
+     "n": 14836,
+     "p50": 21696.0,
+     "q1": 21656.0,
+     "q3": 21961.0
+    },
+    "overlap": {
+     "iqr": 66837.75,
+     "max": 2486999,
+     "min": 409262,
+     "n": 164,
+     "p50": 525689.5,
+     "q1": 496598.0,
+     "q3": 563435.75
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 134,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 164,
+   "event_offset_ns": [
+    390864618787375,
+    390864618788812
+   ],
+   "event_offset_width_ns": 1437,
+   "forced_calls": 165,
+   "gen_deltas": [
+    164,
+    164,
+    164
+   ],
+   "impl": "native",
+   "measured_span_ns": 433880409,
+   "median_batch_ns_overall": 21697.0,
+   "mode": "forced",
+   "n": 16384,
+   "native_clock_offset_ns": [
+    -21,
+    20
+   ],
+   "native_clock_width_ns": 41,
+   "probe_gap_ns": {
+    "iqr": 11.0,
+    "max": 52055,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 4135,
+   "rep": 1,
+   "run": "r1-16384-forced-native",
+   "suspend_pairs_total": 165,
+   "window_inner_dur_ns": {
+    "iqr": 64324.0,
+    "max": 2415866,
+    "min": 366994,
+    "n": 164,
+    "p50": 474709.0,
+    "q1": 443645.75,
+    "q3": 507969.75
+   },
+   "window_outer_dur_ns": {
+    "iqr": 64324.0,
+    "max": 2418740,
+    "min": 369868,
+    "n": 164,
+    "p50": 477583.0,
+    "q1": 446519.75,
+    "q3": 510843.75
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 134,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 500000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 408810,
+     "min": 376,
+     "n": 500000,
+     "p50": 386.0,
+     "q1": 386.0,
+     "q3": 387.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 14701813068718370856,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390902610827710,
+    390902610829107
+   ],
+   "event_offset_width_ns": 1397,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 216475967,
+   "median_batch_ns_overall": 386.0,
+   "mode": "control",
+   "n": 256,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 22913,
+    "min": 20,
+    "n": 500000,
+    "p50": 21.0,
+    "q1": 20.0,
+    "q3": 30.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-256-control-managed",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 3453141119
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 500000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 305571,
+     "min": 376,
+     "n": 500000,
+     "p50": 386.0,
+     "q1": 386.0,
+     "q3": 387.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 14701813068718370856,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390903650500870,
+    390903650502287
+   ],
+   "event_offset_width_ns": 1417,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 220877991,
+   "median_batch_ns_overall": 386.0,
+   "mode": "control",
+   "n": 256,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 33667,
+    "min": 20,
+    "n": 500000,
+    "p50": 21.0,
+    "q1": 20.0,
+    "q3": 30.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-256-control-native",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 3453141119
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 499898,
+    "overlap": 102,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10.0,
+     "max": 51194,
+     "min": 375,
+     "n": 499898,
+     "p50": 386.0,
+     "q1": 386.0,
+     "q3": 396.0
+    },
+    "overlap": {
+     "iqr": 112019.75,
+     "max": 2153085,
+     "min": 416488,
+     "n": 102,
+     "p50": 530221.0,
+     "q1": 484529.5,
+     "q3": 596549.25
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 14701813068718370856,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 108,
+   "event_offset_ns": [
+    390859151268242,
+    390859151269677
+   ],
+   "event_offset_width_ns": 1435,
+   "forced_calls": 109,
+   "gen_deltas": [
+    108,
+    108,
+    108
+   ],
+   "impl": "managed",
+   "measured_span_ns": 289646675,
+   "median_batch_ns_overall": 386.0,
+   "mode": "forced",
+   "n": 256,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 2152547,
+    "min": 20,
+    "n": 500000,
+    "p50": 21.0,
+    "q1": 20.0,
+    "q3": 30.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-256-forced-managed",
+   "suspend_pairs_total": 110,
+   "window_inner_dur_ns": {
+    "iqr": 107359.0,
+    "max": 2090188,
+    "min": 380223,
+    "n": 108,
+    "p50": 485927.5,
+    "q1": 439869.25,
+    "q3": 547228.25
+   },
+   "window_outer_dur_ns": {
+    "iqr": 107359.0,
+    "max": 2093058,
+    "min": 383093,
+    "n": 108,
+    "p50": 488797.5,
+    "q1": 442739.25,
+    "q3": 550098.25
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 3453141119
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 499894,
+    "overlap": 106,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10.0,
+     "max": 101835,
+     "min": 375,
+     "n": 499894,
+     "p50": 386.0,
+     "q1": 386.0,
+     "q3": 396.0
+    },
+    "overlap": {
+     "iqr": 75532.0,
+     "max": 6121748,
+     "min": 404639,
+     "n": 106,
+     "p50": 505740.5,
+     "q1": 464416.5,
+     "q3": 539948.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 14701813068718370856,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 106,
+   "event_offset_ns": [
+    390860124282956,
+    390860124284361
+   ],
+   "event_offset_width_ns": 1405,
+   "forced_calls": 107,
+   "gen_deltas": [
+    106,
+    106,
+    106
+   ],
+   "impl": "native",
+   "measured_span_ns": 284691814,
+   "median_batch_ns_overall": 386.0,
+   "mode": "forced",
+   "n": 256,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 33136,
+    "min": 20,
+    "n": 500000,
+    "p50": 21.0,
+    "q1": 20.0,
+    "q3": 30.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-256-forced-native",
+   "suspend_pairs_total": 108,
+   "window_inner_dur_ns": {
+    "iqr": 71671.5,
+    "max": 6059353,
+    "min": 358514,
+    "n": 106,
+    "p50": 461705.5,
+    "q1": 419708.75,
+    "q3": 491380.25
+   },
+   "window_outer_dur_ns": {
+    "iqr": 71671.5,
+    "max": 6062163,
+    "min": 361324,
+    "n": 106,
+    "p50": 464515.5,
+    "q1": 422518.75,
+    "q3": 494190.25
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 3453141119
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 60000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 102.0,
+     "max": 104590,
+     "min": 5418,
+     "n": 60000,
+     "p50": 5530.0,
+     "q1": 5499.0,
+     "q3": 5601.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390904626862265,
+    390904626863692
+   ],
+   "event_offset_width_ns": 1427,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 359941194,
+   "median_batch_ns_overall": 5530.0,
+   "mode": "control",
+   "n": 4096,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 98624,
+    "min": 20,
+    "n": 960000,
+    "p50": 345.0,
+    "q1": 336.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-4096-control-managed",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 60000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 41.0,
+     "max": 47350,
+     "min": 5407,
+     "n": 60000,
+     "p50": 5428.0,
+     "q1": 5418.0,
+     "q3": 5459.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390905597948822,
+    390905597950229
+   ],
+   "event_offset_width_ns": 1407,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 332191185,
+   "median_batch_ns_overall": 5428.0,
+   "mode": "control",
+   "n": 4096,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 1.0,
+    "max": 42186,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 336.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-4096-control-native",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 59831,
+    "overlap": 169,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 101.0,
+     "max": 762834,
+     "min": 5414,
+     "n": 59831,
+     "p50": 5444.0,
+     "q1": 5425.0,
+     "q3": 5526.0
+    },
+    "overlap": {
+     "iqr": 90534.0,
+     "max": 36516229,
+     "min": 425428,
+     "n": 169,
+     "p50": 540390.0,
+     "q1": 498280.0,
+     "q3": 588814.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 174,
+   "event_offset_ns": [
+    390861072082093,
+    390861072083478
+   ],
+   "event_offset_width_ns": 1385,
+   "forced_calls": 175,
+   "gen_deltas": [
+    174,
+    174,
+    174
+   ],
+   "impl": "managed",
+   "measured_span_ns": 507013234,
+   "median_batch_ns_overall": 5444.0,
+   "mode": "forced",
+   "n": 4096,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 36510297,
+    "min": 20,
+    "n": 960000,
+    "p50": 335.0,
+    "q1": 335.0,
+    "q3": 345.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-4096-forced-managed",
+   "suspend_pairs_total": 175,
+   "window_inner_dur_ns": {
+    "iqr": 80555.0,
+    "max": 36425658,
+    "min": 384402,
+    "n": 174,
+    "p50": 489198.0,
+    "q1": 446777.0,
+    "q3": 527332.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 80555.0,
+    "max": 36428428,
+    "min": 387172,
+    "n": 174,
+    "p50": 491968.0,
+    "q1": 449547.0,
+    "q3": 530102.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 59824,
+    "overlap": 176,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 274.0,
+     "max": 255204,
+     "min": 5405,
+     "n": 59824,
+     "p50": 5517.0,
+     "q1": 5477.0,
+     "q3": 5751.0
+    },
+    "overlap": {
+     "iqr": 107449.0,
+     "max": 2682070,
+     "min": 408480,
+     "n": 176,
+     "p50": 554427.5,
+     "q1": 513854.75,
+     "q3": 621303.75
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 52,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 176,
+   "event_offset_ns": [
+    390862279574260,
+    390862279575685
+   ],
+   "event_offset_width_ns": 1425,
+   "forced_calls": 177,
+   "gen_deltas": [
+    176,
+    176,
+    176
+   ],
+   "impl": "native",
+   "measured_span_ns": 476169974,
+   "median_batch_ns_overall": 5527.0,
+   "mode": "forced",
+   "n": 4096,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 11.0,
+    "max": 67291,
+    "min": 20,
+    "n": 960000,
+    "p50": 345.0,
+    "q1": 335.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 195,
+   "rep": 1,
+   "run": "r1-4096-forced-native",
+   "suspend_pairs_total": 177,
+   "window_inner_dur_ns": {
+    "iqr": 100641.0,
+    "max": 2621156,
+    "min": 369250,
+    "n": 176,
+    "p50": 505488.0,
+    "q1": 467790.75,
+    "q3": 568431.75
+   },
+   "window_outer_dur_ns": {
+    "iqr": 100641.0,
+    "max": 2624006,
+    "min": 372100,
+    "n": 176,
+    "p50": 508338.0,
+    "q1": 470640.75,
+    "q3": 571281.75
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 52,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 4000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 490.0,
+     "max": 146325,
+     "min": 86140,
+     "n": 4000,
+     "p50": 86200.0,
+     "q1": 86190.0,
+     "q3": 86680.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 436670175305032521,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390908607207629,
+    390908607209036
+   ],
+   "event_offset_width_ns": 1407,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 350688198,
+   "median_batch_ns_overall": 86200.0,
+   "mode": "control",
+   "n": 65536,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 1.0,
+    "max": 50837,
+    "min": 20,
+    "n": 1024000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 336.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-65536-control-managed",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1027417070
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 4000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1179.0,
+     "max": 128263,
+     "min": 85986,
+     "n": 4000,
+     "p50": 86525.0,
+     "q1": 86007.0,
+     "q3": 87186.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 436670175305032521,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390909569755418,
+    390909569756856
+   ],
+   "event_offset_width_ns": 1438,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 350654193,
+   "median_batch_ns_overall": 86525.0,
+   "mode": "control",
+   "n": 65536,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 1.0,
+    "max": 42419,
+    "min": 20,
+    "n": 1024000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 336.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-65536-control-native",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1027417070
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 3824,
+    "overlap": 176,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 6028.0,
+     "max": 235315,
+     "min": 86155,
+     "n": 3824,
+     "p50": 86348.0,
+     "q1": 86166.0,
+     "q3": 92194.0
+    },
+    "overlap": {
+     "iqr": 92007.25,
+     "max": 4808698,
+     "min": 482555,
+     "n": 176,
+     "p50": 603624.0,
+     "q1": 557877.75,
+     "q3": 649885.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 436670175305032521,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 176,
+   "event_offset_ns": [
+    390865703820220,
+    390865703821972
+   ],
+   "event_offset_width_ns": 1752,
+   "forced_calls": 177,
+   "gen_deltas": [
+    176,
+    176,
+    176
+   ],
+   "impl": "managed",
+   "measured_span_ns": 467674039,
+   "median_batch_ns_overall": 86368.0,
+   "mode": "forced",
+   "n": 65536,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 4701130,
+    "min": 20,
+    "n": 1024000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 345.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 1,
+   "run": "r1-65536-forced-managed",
+   "suspend_pairs_total": 177,
+   "window_inner_dur_ns": {
+    "iqr": 78418.25,
+    "max": 4614211,
+    "min": 362399,
+    "n": 176,
+    "p50": 469111.5,
+    "q1": 422084.25,
+    "q3": 500502.5
+   },
+   "window_outer_dur_ns": {
+    "iqr": 78418.25,
+    "max": 4617715,
+    "min": 365903,
+    "n": 176,
+    "p50": 472615.5,
+    "q1": 425588.25,
+    "q3": 504006.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1027417070
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 3830,
+    "overlap": 170,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 8794.0,
+     "max": 166667,
+     "min": 85961,
+     "n": 3830,
+     "p50": 86541.0,
+     "q1": 86003.0,
+     "q3": 94797.0
+    },
+    "overlap": {
+     "iqr": 138605.5,
+     "max": 3079600,
+     "min": 425377,
+     "n": 170,
+     "p50": 581704.0,
+     "q1": 526917.0,
+     "q3": 665522.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 162,
+   "buffer": 436670175305032521,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 171,
+   "event_offset_ns": [
+    390866902629316,
+    390866902630743
+   ],
+   "event_offset_width_ns": 1427,
+   "forced_calls": 172,
+   "gen_deltas": [
+    171,
+    171,
+    171
+   ],
+   "impl": "native",
+   "measured_span_ns": 461062815,
+   "median_batch_ns_overall": 86623.0,
+   "mode": "forced",
+   "n": 65536,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 11.0,
+    "max": 58979,
+    "min": 20,
+    "n": 1024000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 21318,
+   "rep": 1,
+   "run": "r1-65536-forced-native",
+   "suspend_pairs_total": 172,
+   "window_inner_dur_ns": {
+    "iqr": 125201.5,
+    "max": 2593096,
+    "min": 360121,
+    "n": 171,
+    "p50": 481363.0,
+    "q1": 438641.0,
+    "q3": 563842.5
+   },
+   "window_outer_dur_ns": {
+    "iqr": 125201.5,
+    "max": 2595950,
+    "min": 362975,
+    "n": 171,
+    "p50": 484217.0,
+    "q1": 441495.0,
+    "q3": 566696.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 162,
+   "x": 1027417070
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 1000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10.0,
+     "max": 93675,
+     "min": 40,
+     "n": 1000000,
+     "p50": 51.0,
+     "q1": 41.0,
+     "q3": 51.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 3397208491572660224,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390910563203970,
+    390910563205387
+   ],
+   "event_offset_width_ns": 1417,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 80150219,
+   "median_batch_ns_overall": 51.0,
+   "mode": "control",
+   "n": 0,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-0-control-managed",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 1000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 209776,
+     "min": 40,
+     "n": 1000000,
+     "p50": 51.0,
+     "q1": 50.0,
+     "q3": 51.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 3397208491572660224,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390911313657995,
+    390911313659453
+   ],
+   "event_offset_width_ns": 1458,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 81790176,
+   "median_batch_ns_overall": 51.0,
+   "mode": "control",
+   "n": 0,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-0-control-native",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999974,
+    "overlap": 26,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 59757,
+     "min": 40,
+     "n": 999974,
+     "p50": 51.0,
+     "q1": 50.0,
+     "q3": 51.0
+    },
+    "overlap": {
+     "iqr": 87097.25,
+     "max": 2057513,
+     "min": 413057,
+     "n": 26,
+     "p50": 523344.5,
+     "q1": 469247.5,
+     "q3": 556344.75
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 3397208491572660224,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 41,
+   "event_offset_ns": [
+    390868193224036,
+    390868193225494
+   ],
+   "event_offset_width_ns": 1458,
+   "forced_calls": 42,
+   "gen_deltas": [
+    41,
+    41,
+    41
+   ],
+   "impl": "managed",
+   "measured_span_ns": 111116262,
+   "median_batch_ns_overall": 51.0,
+   "mode": "forced",
+   "n": 0,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-0-forced-managed",
+   "suspend_pairs_total": 43,
+   "window_inner_dur_ns": {
+    "iqr": 97194.0,
+    "max": 2327673,
+    "min": 375100,
+    "n": 41,
+    "p50": 487754.0,
+    "q1": 426869.0,
+    "q3": 524063.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 97194.0,
+    "max": 2330589,
+    "min": 378016,
+    "n": 41,
+    "p50": 490670.0,
+    "q1": 429785.0,
+    "q3": 526979.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999953,
+    "overlap": 47,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 704845,
+     "min": 40,
+     "n": 999953,
+     "p50": 51.0,
+     "q1": 51.0,
+     "q3": 51.0
+    },
+    "overlap": {
+     "iqr": 110418.5,
+     "max": 17798795,
+     "min": 422594,
+     "n": 47,
+     "p50": 558331.0,
+     "q1": 520794.0,
+     "q3": 631212.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 3397208491572660224,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 47,
+   "event_offset_ns": [
+    390869147867232,
+    390869147868659
+   ],
+   "event_offset_width_ns": 1427,
+   "forced_calls": 48,
+   "gen_deltas": [
+    47,
+    47,
+    47
+   ],
+   "impl": "native",
+   "measured_span_ns": 149352831,
+   "median_batch_ns_overall": 51.0,
+   "mode": "forced",
+   "n": 0,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-0-forced-native",
+   "suspend_pairs_total": 49,
+   "window_inner_dur_ns": {
+    "iqr": 69500.5,
+    "max": 17734898,
+    "min": 386648,
+    "n": 47,
+    "p50": 498377.0,
+    "q1": 461276.0,
+    "q3": 530776.5
+   },
+   "window_outer_dur_ns": {
+    "iqr": 69500.5,
+    "max": 17737752,
+    "min": 389502,
+    "n": 47,
+    "p50": 501231.0,
+    "q1": 464130.0,
+    "q3": 533630.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 1000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 57603,
+     "min": 50,
+     "n": 1000000,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 61.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 11990632648383198328,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390912240542096,
+    390912240543564
+   ],
+   "event_offset_width_ns": 1468,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 95928759,
+   "median_batch_ns_overall": 61.0,
+   "mode": "control",
+   "n": 16,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-16-control-managed",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2748056043
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 1000000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 183903,
+     "min": 50,
+     "n": 1000000,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 61.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 11990632648383198328,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390913061627903,
+    390913061629311
+   ],
+   "event_offset_width_ns": 1408,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 95955701,
+   "median_batch_ns_overall": 61.0,
+   "mode": "control",
+   "n": 16,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-16-control-native",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2748056043
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999965,
+    "overlap": 35,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 220765,
+     "min": 50,
+     "n": 999965,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 61.0
+    },
+    "overlap": {
+     "iqr": 69345.0,
+     "max": 2330774,
+     "min": 422532,
+     "n": 35,
+     "p50": 531904.0,
+     "q1": 505850.5,
+     "q3": 575195.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 11990632648383198328,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 51,
+   "event_offset_ns": [
+    390871617568403,
+    390871617569809
+   ],
+   "event_offset_width_ns": 1406,
+   "forced_calls": 52,
+   "gen_deltas": [
+    51,
+    51,
+    51
+   ],
+   "impl": "managed",
+   "measured_span_ns": 137632525,
+   "median_batch_ns_overall": 61.0,
+   "mode": "forced",
+   "n": 16,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-16-forced-managed",
+   "suspend_pairs_total": 53,
+   "window_inner_dur_ns": {
+    "iqr": 66679.5,
+    "max": 2195360,
+    "min": 382338,
+    "n": 51,
+    "p50": 485764.0,
+    "q1": 439118.5,
+    "q3": 505798.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 66679.5,
+    "max": 2198172,
+    "min": 385150,
+    "n": 51,
+    "p50": 488576.0,
+    "q1": 441930.5,
+    "q3": 508610.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2748056043
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999942,
+    "overlap": 58,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10.0,
+     "max": 263757,
+     "min": 50,
+     "n": 999942,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 71.0
+    },
+    "overlap": {
+     "iqr": 157315.5,
+     "max": 12748580,
+     "min": 437424,
+     "n": 58,
+     "p50": 601099.5,
+     "q1": 505521.5,
+     "q3": 662837.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 11990632648383198328,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 58,
+   "event_offset_ns": [
+    390872759377584,
+    390872759379001
+   ],
+   "event_offset_width_ns": 1417,
+   "forced_calls": 59,
+   "gen_deltas": [
+    58,
+    58,
+    58
+   ],
+   "impl": "native",
+   "measured_span_ns": 174067014,
+   "median_batch_ns_overall": 61.0,
+   "mode": "forced",
+   "n": 16,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-16-forced-native",
+   "suspend_pairs_total": 60,
+   "window_inner_dur_ns": {
+    "iqr": 149976.25,
+    "max": 12688106,
+    "min": 393722,
+    "n": 58,
+    "p50": 547055.5,
+    "q1": 460114.75,
+    "q3": 610091.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 149976.25,
+    "max": 12690940,
+    "min": 396556,
+    "n": 58,
+    "p50": 549889.5,
+    "q1": 462948.75,
+    "q3": 612925.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2748056043
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 15000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 274.0,
+     "max": 667537,
+     "min": 21566,
+     "n": 15000,
+     "p50": 21709.0,
+     "q1": 21587.0,
+     "q3": 21861.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390918037790100,
+    390918037791527
+   ],
+   "event_offset_width_ns": 1427,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 338780383,
+   "median_batch_ns_overall": 21709.0,
+   "mode": "control",
+   "n": 16384,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 11.0,
+    "max": 642412,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-16384-control-managed",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 15000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 142.0,
+     "max": 72833,
+     "min": 21525,
+     "n": 15000,
+     "p50": 21678.0,
+     "q1": 21668.0,
+     "q3": 21810.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390918971673549,
+    390918971674966
+   ],
+   "event_offset_width_ns": 1417,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 330507706,
+   "median_batch_ns_overall": 21678.0,
+   "mode": "control",
+   "n": 16384,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 51033,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 345.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-16384-control-native",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 14835,
+    "overlap": 165,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 381.0,
+     "max": 119112,
+     "min": 21570,
+     "n": 14835,
+     "p50": 21672.0,
+     "q1": 21591.0,
+     "q3": 21972.0
+    },
+    "overlap": {
+     "iqr": 98293.0,
+     "max": 2981650,
+     "min": 428355,
+     "n": 165,
+     "p50": 547071.0,
+     "q1": 505698.0,
+     "q3": 603991.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 165,
+   "event_offset_ns": [
+    390878613364250,
+    390878613365678
+   ],
+   "event_offset_width_ns": 1428,
+   "forced_calls": 166,
+   "gen_deltas": [
+    165,
+    165,
+    165
+   ],
+   "impl": "managed",
+   "measured_span_ns": 439802019,
+   "median_batch_ns_overall": 21672.0,
+   "mode": "forced",
+   "n": 16384,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 11.0,
+    "max": 2945200,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-16384-forced-managed",
+   "suspend_pairs_total": 166,
+   "window_inner_dur_ns": {
+    "iqr": 85387.0,
+    "max": 2878299,
+    "min": 371713,
+    "n": 165,
+    "p50": 481702.0,
+    "q1": 446046.0,
+    "q3": 531433.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 85387.0,
+    "max": 2881155,
+    "min": 374569,
+    "n": 165,
+    "p50": 484558.0,
+    "q1": 448902.0,
+    "q3": 534289.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 14838,
+    "overlap": 162,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 275.0,
+     "max": 77304,
+     "min": 21520,
+     "n": 14838,
+     "p50": 21672.0,
+     "q1": 21550.0,
+     "q3": 21825.0
+    },
+    "overlap": {
+     "iqr": 88252.75,
+     "max": 3454531,
+     "min": 401790,
+     "n": 162,
+     "p50": 532938.5,
+     "q1": 484904.75,
+     "q3": 573157.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 138,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 162,
+   "event_offset_ns": [
+    390879903822611,
+    390879903824028
+   ],
+   "event_offset_width_ns": 1417,
+   "forced_calls": 163,
+   "gen_deltas": [
+    162,
+    162,
+    162
+   ],
+   "impl": "native",
+   "measured_span_ns": 430916399,
+   "median_batch_ns_overall": 21672.0,
+   "mode": "forced",
+   "n": 16384,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 11.0,
+    "max": 52132,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 3799,
+   "rep": 2,
+   "run": "r2-16384-forced-native",
+   "suspend_pairs_total": 163,
+   "window_inner_dur_ns": {
+    "iqr": 80475.5,
+    "max": 3393386,
+    "min": 360985,
+    "n": 162,
+    "p50": 479242.0,
+    "q1": 436564.0,
+    "q3": 517039.5
+   },
+   "window_outer_dur_ns": {
+    "iqr": 80475.5,
+    "max": 3396220,
+    "min": 363819,
+    "n": 162,
+    "p50": 482076.0,
+    "q1": 439398.0,
+    "q3": 519873.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 138,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 500000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 121.0,
+     "max": 1303517,
+     "min": 386,
+     "n": 500000,
+     "p50": 498.0,
+     "q1": 397.0,
+     "q3": 518.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 14701813068718370856,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390914101101459,
+    390914101102897
+   ],
+   "event_offset_width_ns": 1438,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 261917928,
+   "median_batch_ns_overall": 498.0,
+   "mode": "control",
+   "n": 256,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 11.0,
+    "max": 21805,
+    "min": 20,
+    "n": 500000,
+    "p50": 30.0,
+    "q1": 20.0,
+    "q3": 31.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-256-control-managed",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 3453141119
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 500000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 45225,
+     "min": 376,
+     "n": 500000,
+     "p50": 387.0,
+     "q1": 386.0,
+     "q3": 387.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 14701813068718370856,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390915094239540,
+    390915094240947
+   ],
+   "event_offset_width_ns": 1407,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 212907363,
+   "median_batch_ns_overall": 387.0,
+   "mode": "control",
+   "n": 256,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 34161,
+    "min": 20,
+    "n": 500000,
+    "p50": 21.0,
+    "q1": 20.0,
+    "q3": 30.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-256-control-native",
+   "suspend_pairs_total": 1,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 3453141119
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 499902,
+    "overlap": 98,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10.0,
+     "max": 64403,
+     "min": 376,
+     "n": 499902,
+     "p50": 386.0,
+     "q1": 386.0,
+     "q3": 396.0
+    },
+    "overlap": {
+     "iqr": 83164.5,
+     "max": 2081600,
+     "min": 405771,
+     "n": 98,
+     "p50": 541305.5,
+     "q1": 498025.25,
+     "q3": 581189.75
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 14701813068718370856,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 107,
+   "event_offset_ns": [
+    390873803624191,
+    390873803625638
+   ],
+   "event_offset_width_ns": 1447,
+   "forced_calls": 108,
+   "gen_deltas": [
+    107,
+    107,
+    107
+   ],
+   "impl": "managed",
+   "measured_span_ns": 285813485,
+   "median_batch_ns_overall": 386.0,
+   "mode": "forced",
+   "n": 256,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 2081062,
+    "min": 20,
+    "n": 500000,
+    "p50": 21.0,
+    "q1": 20.0,
+    "q3": 30.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-256-forced-managed",
+   "suspend_pairs_total": 109,
+   "window_inner_dur_ns": {
+    "iqr": 77302.0,
+    "max": 2026882,
+    "min": 369358,
+    "n": 107,
+    "p50": 500065.0,
+    "q1": 458354.0,
+    "q3": 535656.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 77302.0,
+    "max": 2029776,
+    "min": 372252,
+    "n": 107,
+    "p50": 502959.0,
+    "q1": 461248.0,
+    "q3": 538550.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 3453141119
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 499892,
+    "overlap": 108,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 11.0,
+     "max": 221528,
+     "min": 376,
+     "n": 499892,
+     "p50": 386.0,
+     "q1": 386.0,
+     "q3": 397.0
+    },
+    "overlap": {
+     "iqr": 88282.0,
+     "max": 9077149,
+     "min": 421779,
+     "n": 108,
+     "p50": 525021.5,
+     "q1": 483014.25,
+     "q3": 571296.25
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 1,
+   "buffer": 14701813068718370856,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 108,
+   "event_offset_ns": [
+    390874960912562,
+    390874960913989
+   ],
+   "event_offset_width_ns": 1427,
+   "forced_calls": 109,
+   "gen_deltas": [
+    108,
+    108,
+    108
+   ],
+   "impl": "native",
+   "measured_span_ns": 295297230,
+   "median_batch_ns_overall": 386.0,
+   "mode": "forced",
+   "n": 256,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 32029,
+    "min": 20,
+    "n": 500000,
+    "p50": 21.0,
+    "q1": 20.0,
+    "q3": 30.0
+   },
+   "probes_in_inner_windows": 2,
+   "rep": 2,
+   "run": "r2-256-forced-native",
+   "suspend_pairs_total": 110,
+   "window_inner_dur_ns": {
+    "iqr": 80801.25,
+    "max": 9021547,
+    "min": 371838,
+    "n": 108,
+    "p50": 477570.0,
+    "q1": 442469.0,
+    "q3": 523270.25
+   },
+   "window_outer_dur_ns": {
+    "iqr": 80801.25,
+    "max": 9024401,
+    "min": 374692,
+    "n": 108,
+    "p50": 480424.0,
+    "q1": 445323.0,
+    "q3": 526124.25
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 1,
+   "x": 3453141119
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 60000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 40.0,
+     "max": 107181,
+     "min": 5420,
+     "n": 60000,
+     "p50": 5441.0,
+     "q1": 5431.0,
+     "q3": 5471.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390916032676773,
+    390916032678200
+   ],
+   "event_offset_width_ns": 1427,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 336828116,
+   "median_batch_ns_overall": 5441.0,
+   "mode": "control",
+   "n": 4096,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 1.0,
+    "max": 102065,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 336.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-4096-control-managed",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 60000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 50.0,
+     "max": 70565,
+     "min": 5409,
+     "n": 60000,
+     "p50": 5450.0,
+     "q1": 5420.0,
+     "q3": 5470.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390917046942815,
+    390917046944222
+   ],
+   "event_offset_width_ns": 1407,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 336417897,
+   "median_batch_ns_overall": 5450.0,
+   "mode": "control",
+   "n": 4096,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 1.0,
+    "max": 65441,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 336.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-4096-control-native",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 59829,
+    "overlap": 171,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 80.0,
+     "max": 49274,
+     "min": 5461,
+     "n": 59829,
+     "p50": 5573.0,
+     "q1": 5533.0,
+     "q3": 5613.0
+    },
+    "overlap": {
+     "iqr": 96625.5,
+     "max": 2668098,
+     "min": 429128,
+     "n": 171,
+     "p50": 548260.0,
+     "q1": 508811.5,
+     "q3": 605437.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 171,
+   "event_offset_ns": [
+    390876204104090,
+    390876204105518
+   ],
+   "event_offset_width_ns": 1428,
+   "forced_calls": 172,
+   "gen_deltas": [
+    171,
+    171,
+    171
+   ],
+   "impl": "managed",
+   "measured_span_ns": 460699624,
+   "median_batch_ns_overall": 5573.0,
+   "mode": "forced",
+   "n": 4096,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 1.0,
+    "max": 2662291,
+    "min": 20,
+    "n": 960000,
+    "p50": 346.0,
+    "q1": 345.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-4096-forced-managed",
+   "suspend_pairs_total": 172,
+   "window_inner_dur_ns": {
+    "iqr": 91480.5,
+    "max": 2598722,
+    "min": 380470,
+    "n": 171,
+    "p50": 497080.0,
+    "q1": 459532.0,
+    "q3": 551012.5
+   },
+   "window_outer_dur_ns": {
+    "iqr": 91480.5,
+    "max": 2601578,
+    "min": 383326,
+    "n": 171,
+    "p50": 499936.0,
+    "q1": 462388.0,
+    "q3": 553868.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 59836,
+    "overlap": 164,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 91.0,
+     "max": 55671,
+     "min": 5410,
+     "n": 59836,
+     "p50": 5431.0,
+     "q1": 5421.0,
+     "q3": 5512.0
+    },
+    "overlap": {
+     "iqr": 83724.75,
+     "max": 2274310,
+     "min": 405756,
+     "n": 164,
+     "p50": 532456.0,
+     "q1": 490026.75,
+     "q3": 573751.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 52,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 164,
+   "event_offset_ns": [
+    390877418411899,
+    390877418413327
+   ],
+   "event_offset_width_ns": 1428,
+   "forced_calls": 165,
+   "gen_deltas": [
+    164,
+    164,
+    164
+   ],
+   "impl": "native",
+   "measured_span_ns": 439323128,
+   "median_batch_ns_overall": 5431.0,
+   "mode": "forced",
+   "n": 4096,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 50098,
+    "min": 20,
+    "n": 960000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 345.0
+   },
+   "probes_in_inner_windows": 238,
+   "rep": 2,
+   "run": "r2-4096-forced-native",
+   "suspend_pairs_total": 165,
+   "window_inner_dur_ns": {
+    "iqr": 80885.0,
+    "max": 2223608,
+    "min": 369659,
+    "n": 164,
+    "p50": 484570.5,
+    "q1": 444851.25,
+    "q3": 525736.25
+   },
+   "window_outer_dur_ns": {
+    "iqr": 80885.0,
+    "max": 2226464,
+    "min": 372515,
+    "n": 164,
+    "p50": 487426.5,
+    "q1": 447707.25,
+    "q3": 528592.25
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 52,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 4000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 316.0,
+     "max": 139088,
+     "min": 86163,
+     "n": 4000,
+     "p50": 86183.0,
+     "q1": 86173.0,
+     "q3": 86489.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 436670175305032521,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390919902459406,
+    390919902460793
+   ],
+   "event_offset_width_ns": 1387,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "managed",
+   "measured_span_ns": 351586916,
+   "median_batch_ns_overall": 86183.0,
+   "mode": "control",
+   "n": 65536,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 1.0,
+    "max": 42909,
+    "min": 20,
+    "n": 1024000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 336.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-65536-control-managed",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1027417070
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 4000,
+    "overlap": 0,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1077.0,
+     "max": 824998,
+     "min": 85970,
+     "n": 4000,
+     "p50": 86519.0,
+     "q1": 85991.0,
+     "q3": 87068.0
+    },
+    "overlap": null,
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 436670175305032521,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 0,
+   "event_offset_ns": [
+    390920882126657,
+    390920882128084
+   ],
+   "event_offset_width_ns": 1427,
+   "forced_calls": 0,
+   "gen_deltas": [
+    0,
+    0,
+    0
+   ],
+   "impl": "native",
+   "measured_span_ns": 351302589,
+   "median_batch_ns_overall": 86519.0,
+   "mode": "control",
+   "n": 65536,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 1.0,
+    "max": 658996,
+    "min": 20,
+    "n": 1024000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 336.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-65536-control-native",
+   "suspend_pairs_total": 0,
+   "window_inner_dur_ns": null,
+   "window_outer_dur_ns": null,
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1027417070
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 3822,
+    "overlap": 178,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10908.0,
+     "max": 171437,
+     "min": 86181,
+     "n": 3822,
+     "p50": 88144.0,
+     "q1": 87046.0,
+     "q3": 97954.0
+    },
+    "overlap": {
+     "iqr": 82656.25,
+     "max": 2533617,
+     "min": 485215,
+     "n": 178,
+     "p50": 597621.0,
+     "q1": 565297.0,
+     "q3": 647953.25
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 436670175305032521,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 178,
+   "event_offset_ns": [
+    390881080158412,
+    390881080159850
+   ],
+   "event_offset_width_ns": 1438,
+   "forced_calls": 179,
+   "gen_deltas": [
+    178,
+    178,
+    178
+   ],
+   "impl": "managed",
+   "measured_span_ns": 469054598,
+   "median_batch_ns_overall": 88368.0,
+   "mode": "forced",
+   "n": 65536,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 2445676,
+    "min": 20,
+    "n": 1024000,
+    "p50": 346.0,
+    "q1": 336.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 2,
+   "run": "r2-65536-forced-managed",
+   "suspend_pairs_total": 179,
+   "window_inner_dur_ns": {
+    "iqr": 80891.0,
+    "max": 2384641,
+    "min": 356255,
+    "n": 178,
+    "p50": 463147.0,
+    "q1": 423219.5,
+    "q3": 504110.5
+   },
+   "window_outer_dur_ns": {
+    "iqr": 80891.0,
+    "max": 2387517,
+    "min": 359131,
+    "n": 178,
+    "p50": 466023.0,
+    "q1": 426095.5,
+    "q3": 506986.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1027417070
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 3829,
+    "overlap": 171,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 6774.0,
+     "max": 205121,
+     "min": 85988,
+     "n": 3829,
+     "p50": 86517.0,
+     "q1": 86008.0,
+     "q3": 92782.0
+    },
+    "overlap": {
+     "iqr": 81391.0,
+     "max": 2716080,
+     "min": 414737,
+     "n": 171,
+     "p50": 547469.0,
+     "q1": 512111.0,
+     "q3": 593502.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 161,
+   "buffer": 436670175305032521,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 171,
+   "event_offset_ns": [
+    390882259264303,
+    390882259265731
+   ],
+   "event_offset_width_ns": 1428,
+   "forced_calls": 172,
+   "gen_deltas": [
+    171,
+    171,
+    171
+   ],
+   "impl": "native",
+   "measured_span_ns": 451725797,
+   "median_batch_ns_overall": 86528.0,
+   "mode": "forced",
+   "n": 65536,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 57278,
+    "min": 20,
+    "n": 1024000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 345.0
+   },
+   "probes_in_inner_windows": 18981,
+   "rep": 2,
+   "run": "r2-65536-forced-native",
+   "suspend_pairs_total": 172,
+   "window_inner_dur_ns": {
+    "iqr": 62073.0,
+    "max": 2598243,
+    "min": 354200,
+    "n": 171,
+    "p50": 462380.0,
+    "q1": 431595.0,
+    "q3": 493668.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 62073.0,
+    "max": 2601099,
+    "min": 357056,
+    "n": 171,
+    "p50": 465236.0,
+    "q1": 434451.0,
+    "q3": 496524.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 161,
+   "x": 1027417070
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999969,
+    "overlap": 31,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 112930,
+     "min": 40,
+     "n": 999969,
+     "p50": 51.0,
+     "q1": 51.0,
+     "q3": 51.0
+    },
+    "overlap": {
+     "iqr": 120348.0,
+     "max": 2393086,
+     "min": 431060,
+     "n": 31,
+     "p50": 557038.0,
+     "q1": 502948.0,
+     "q3": 623296.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 3397208491572660224,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 43,
+   "event_offset_ns": [
+    390883403831351,
+    390883403832789
+   ],
+   "event_offset_width_ns": 1438,
+   "forced_calls": 44,
+   "gen_deltas": [
+    43,
+    43,
+    43
+   ],
+   "impl": "managed",
+   "measured_span_ns": 117936290,
+   "median_batch_ns_overall": 51.0,
+   "mode": "forced",
+   "n": 0,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 3,
+   "run": "r3-0-forced-managed",
+   "suspend_pairs_total": 45,
+   "window_inner_dur_ns": {
+    "iqr": 106828.0,
+    "max": 2326288,
+    "min": 391698,
+    "n": 43,
+    "p50": 513047.0,
+    "q1": 469829.0,
+    "q3": 576657.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 106828.0,
+    "max": 2329164,
+    "min": 394574,
+    "n": 43,
+    "p50": 515923.0,
+    "q1": 472705.0,
+    "q3": 579533.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999959,
+    "overlap": 41,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 1.0,
+     "max": 74841,
+     "min": 40,
+     "n": 999959,
+     "p50": 51.0,
+     "q1": 50.0,
+     "q3": 51.0
+    },
+    "overlap": {
+     "iqr": 92816.0,
+     "max": 33447271,
+     "min": 439407,
+     "n": 41,
+     "p50": 572322.0,
+     "q1": 531664.0,
+     "q3": 624480.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 3397208491572660224,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 41,
+   "event_offset_ns": [
+    390884420959026,
+    390884420960454
+   ],
+   "event_offset_width_ns": 1428,
+   "forced_calls": 43,
+   "gen_deltas": [
+    41,
+    41,
+    41
+   ],
+   "impl": "native",
+   "measured_span_ns": 149904166,
+   "median_batch_ns_overall": 51.0,
+   "mode": "forced",
+   "n": 0,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 3,
+   "run": "r3-0-forced-native",
+   "suspend_pairs_total": 44,
+   "window_inner_dur_ns": {
+    "iqr": 82689.0,
+    "max": 33384657,
+    "min": 399383,
+    "n": 41,
+    "p50": 524074.0,
+    "q1": 490706.0,
+    "q3": 573395.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 82689.0,
+    "max": 33387513,
+    "min": 402239,
+    "n": 41,
+    "p50": 526930.0,
+    "q1": 493562.0,
+    "q3": 576251.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999962,
+    "overlap": 38,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 257566,
+     "min": 50,
+     "n": 999962,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 61.0
+    },
+    "overlap": {
+     "iqr": 91597.5,
+     "max": 2058533,
+     "min": 425030,
+     "n": 38,
+     "p50": 577808.0,
+     "q1": 532548.5,
+     "q3": 624146.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 11990632648383198328,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 51,
+   "event_offset_ns": [
+    390885357731472,
+    390885357732879
+   ],
+   "event_offset_width_ns": 1407,
+   "forced_calls": 52,
+   "gen_deltas": [
+    51,
+    51,
+    51
+   ],
+   "impl": "managed",
+   "measured_span_ns": 140523787,
+   "median_batch_ns_overall": 61.0,
+   "mode": "forced",
+   "n": 16,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 3,
+   "run": "r3-16-forced-managed",
+   "suspend_pairs_total": 53,
+   "window_inner_dur_ns": {
+    "iqr": 99587.5,
+    "max": 2031078,
+    "min": 386106,
+    "n": 51,
+    "p50": 511681.0,
+    "q1": 471144.5,
+    "q3": 570732.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 99587.5,
+    "max": 2033892,
+    "min": 388920,
+    "n": 51,
+    "p50": 514495.0,
+    "q1": 473958.5,
+    "q3": 573546.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2748056043
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 999953,
+    "overlap": 47,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 0.0,
+     "max": 68913,
+     "min": 50,
+     "n": 999953,
+     "p50": 61.0,
+     "q1": 61.0,
+     "q3": 61.0
+    },
+    "overlap": {
+     "iqr": 72549.5,
+     "max": 2178679,
+     "min": 412951,
+     "n": 47,
+     "p50": 528798.0,
+     "q1": 478330.5,
+     "q3": 550880.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 11990632648383198328,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 47,
+   "event_offset_ns": [
+    390886408180548,
+    390886408181996
+   ],
+   "event_offset_width_ns": 1448,
+   "forced_calls": 48,
+   "gen_deltas": [
+    47,
+    47,
+    47
+   ],
+   "impl": "native",
+   "measured_span_ns": 126636708,
+   "median_batch_ns_overall": 61.0,
+   "mode": "forced",
+   "n": 16,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": null,
+   "probes_in_inner_windows": 0,
+   "rep": 3,
+   "run": "r3-16-forced-native",
+   "suspend_pairs_total": 49,
+   "window_inner_dur_ns": {
+    "iqr": 71830.0,
+    "max": 2124301,
+    "min": 375379,
+    "n": 47,
+    "p50": 478251.0,
+    "q1": 433368.0,
+    "q3": 505198.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 71830.0,
+    "max": 2127197,
+    "min": 378275,
+    "n": 47,
+    "p50": 481147.0,
+    "q1": 436264.0,
+    "q3": 508094.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2748056043
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 14835,
+    "overlap": 165,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 539.0,
+     "max": 134798,
+     "min": 21564,
+     "n": 14835,
+     "p50": 21981.0,
+     "q1": 21727.0,
+     "q3": 22266.0
+    },
+    "overlap": {
+     "iqr": 114342.0,
+     "max": 3015156,
+     "min": 426941,
+     "n": 165,
+     "p50": 558596.0,
+     "q1": 504995.0,
+     "q3": 619337.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 165,
+   "event_offset_ns": [
+    390891618886123,
+    390891618887520
+   ],
+   "event_offset_width_ns": 1397,
+   "forced_calls": 166,
+   "gen_deltas": [
+    165,
+    165,
+    165
+   ],
+   "impl": "managed",
+   "measured_span_ns": 447003491,
+   "median_batch_ns_overall": 21981.0,
+   "mode": "forced",
+   "n": 16384,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 2989880,
+    "min": 20,
+    "n": 960000,
+    "p50": 345.0,
+    "q1": 336.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 3,
+   "run": "r3-16384-forced-managed",
+   "suspend_pairs_total": 166,
+   "window_inner_dur_ns": {
+    "iqr": 106685.0,
+    "max": 2921075,
+    "min": 369411,
+    "n": 165,
+    "p50": 493014.0,
+    "q1": 435508.0,
+    "q3": 542193.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 106685.0,
+    "max": 2923869,
+    "min": 372205,
+    "n": 165,
+    "p50": 495808.0,
+    "q1": 438302.0,
+    "q3": 544987.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 14836,
+    "overlap": 164,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 559.0,
+     "max": 104756,
+     "min": 21514,
+     "n": 14836,
+     "p50": 21839.0,
+     "q1": 21667.0,
+     "q3": 22226.0
+    },
+    "overlap": {
+     "iqr": 96040.0,
+     "max": 2521996,
+     "min": 412435,
+     "n": 164,
+     "p50": 561344.5,
+     "q1": 518013.0,
+     "q3": 614053.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 128,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 164,
+   "event_offset_ns": [
+    390892709546131,
+    390892709547538
+   ],
+   "event_offset_width_ns": 1407,
+   "forced_calls": 165,
+   "gen_deltas": [
+    164,
+    164,
+    164
+   ],
+   "impl": "native",
+   "measured_span_ns": 441126907,
+   "median_batch_ns_overall": 21850.0,
+   "mode": "forced",
+   "n": 16384,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 63802,
+    "min": 20,
+    "n": 960000,
+    "p50": 345.0,
+    "q1": 336.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 3412,
+   "rep": 3,
+   "run": "r3-16384-forced-native",
+   "suspend_pairs_total": 165,
+   "window_inner_dur_ns": {
+    "iqr": 91261.5,
+    "max": 2468490,
+    "min": 371060,
+    "n": 164,
+    "p50": 503116.5,
+    "q1": 463548.75,
+    "q3": 554810.25
+   },
+   "window_outer_dur_ns": {
+    "iqr": 91261.5,
+    "max": 2471304,
+    "min": 373874,
+    "n": 164,
+    "p50": 505930.5,
+    "q1": 466362.75,
+    "q3": 557624.25
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 128,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 499891,
+    "overlap": 109,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10.0,
+     "max": 322402,
+     "min": 376,
+     "n": 499891,
+     "p50": 387.0,
+     "q1": 386.0,
+     "q3": 396.0
+    },
+    "overlap": {
+     "iqr": 93295.0,
+     "max": 2113976,
+     "min": 416916,
+     "n": 109,
+     "p50": 532639.0,
+     "q1": 492020.0,
+     "q3": 585315.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 14701813068718370856,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 122,
+   "event_offset_ns": [
+    390887288941775,
+    390887288943193
+   ],
+   "event_offset_width_ns": 1418,
+   "forced_calls": 123,
+   "gen_deltas": [
+    122,
+    122,
+    122
+   ],
+   "impl": "managed",
+   "measured_span_ns": 327719719,
+   "median_batch_ns_overall": 387.0,
+   "mode": "forced",
+   "n": 256,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 2113447,
+    "min": 20,
+    "n": 500000,
+    "p50": 21.0,
+    "q1": 20.0,
+    "q3": 30.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 3,
+   "run": "r3-256-forced-managed",
+   "suspend_pairs_total": 124,
+   "window_inner_dur_ns": {
+    "iqr": 90703.25,
+    "max": 2057156,
+    "min": 379080,
+    "n": 122,
+    "p50": 483751.0,
+    "q1": 442876.5,
+    "q3": 533579.75
+   },
+   "window_outer_dur_ns": {
+    "iqr": 90703.25,
+    "max": 2059992,
+    "min": 381916,
+    "n": 122,
+    "p50": 486587.0,
+    "q1": 445712.5,
+    "q3": 536415.75
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 3453141119
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 499892,
+    "overlap": 108,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 10.0,
+     "max": 258430,
+     "min": 376,
+     "n": 499892,
+     "p50": 387.0,
+     "q1": 386.0,
+     "q3": 396.0
+    },
+    "overlap": {
+     "iqr": 91161.5,
+     "max": 2488231,
+     "min": 398138,
+     "n": 108,
+     "p50": 530067.5,
+     "q1": 498495.75,
+     "q3": 589657.25
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 14701813068718370856,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 108,
+   "event_offset_ns": [
+    390888370506824,
+    390888370508241
+   ],
+   "event_offset_width_ns": 1417,
+   "forced_calls": 109,
+   "gen_deltas": [
+    108,
+    108,
+    108
+   ],
+   "impl": "native",
+   "measured_span_ns": 291623534,
+   "median_batch_ns_overall": 387.0,
+   "mode": "forced",
+   "n": 256,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 24178,
+    "min": 20,
+    "n": 500000,
+    "p50": 21.0,
+    "q1": 20.0,
+    "q3": 30.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 3,
+   "run": "r3-256-forced-native",
+   "suspend_pairs_total": 110,
+   "window_inner_dur_ns": {
+    "iqr": 86935.0,
+    "max": 2448218,
+    "min": 364227,
+    "n": 108,
+    "p50": 486380.5,
+    "q1": 458458.5,
+    "q3": 545393.5
+   },
+   "window_outer_dur_ns": {
+    "iqr": 86935.0,
+    "max": 2451052,
+    "min": 367061,
+    "n": 108,
+    "p50": 489214.5,
+    "q1": 461292.5,
+    "q3": 548227.5
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 3453141119
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 59829,
+    "overlap": 171,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 92.0,
+     "max": 104073,
+     "min": 5419,
+     "n": 59829,
+     "p50": 5531.0,
+     "q1": 5500.0,
+     "q3": 5592.0
+    },
+    "overlap": {
+     "iqr": 77087.5,
+     "max": 10100204,
+     "min": 403567,
+     "n": 171,
+     "p50": 524709.0,
+     "q1": 485845.0,
+     "q3": 562932.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 173,
+   "event_offset_ns": [
+    390889360979746,
+    390889360981214
+   ],
+   "event_offset_width_ns": 1468,
+   "forced_calls": 174,
+   "gen_deltas": [
+    173,
+    173,
+    173
+   ],
+   "impl": "managed",
+   "measured_span_ns": 490509290,
+   "median_batch_ns_overall": 5531.0,
+   "mode": "forced",
+   "n": 4096,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 10093850,
+    "min": 20,
+    "n": 960000,
+    "p50": 346.0,
+    "q1": 336.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 3,
+   "run": "r3-4096-forced-managed",
+   "suspend_pairs_total": 174,
+   "window_inner_dur_ns": {
+    "iqr": 74403.0,
+    "max": 20726862,
+    "min": 361929,
+    "n": 173,
+    "p50": 475536.0,
+    "q1": 436404.0,
+    "q3": 510807.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 74403.0,
+    "max": 20729798,
+    "min": 364865,
+    "n": 173,
+    "p50": 478472.0,
+    "q1": 439340.0,
+    "q3": 513743.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 59831,
+    "overlap": 169,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 111.0,
+     "max": 62651,
+     "min": 5409,
+     "n": 59831,
+     "p50": 5541.0,
+     "q1": 5491.0,
+     "q3": 5602.0
+    },
+    "overlap": {
+     "iqr": 90577.0,
+     "max": 3123691,
+     "min": 416103,
+     "n": 169,
+     "p50": 552322.0,
+     "q1": 505982.0,
+     "q3": 596559.0
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 57,
+   "buffer": 10407323354329713946,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 169,
+   "event_offset_ns": [
+    390890536543600,
+    390890536545007
+   ],
+   "event_offset_width_ns": 1407,
+   "forced_calls": 170,
+   "gen_deltas": [
+    169,
+    169,
+    169
+   ],
+   "impl": "native",
+   "measured_span_ns": 456627850,
+   "median_batch_ns_overall": 5541.0,
+   "mode": "forced",
+   "n": 4096,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 10.0,
+    "max": 46190,
+    "min": 20,
+    "n": 960000,
+    "p50": 346.0,
+    "q1": 336.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 275,
+   "rep": 3,
+   "run": "r3-4096-forced-native",
+   "suspend_pairs_total": 170,
+   "window_inner_dur_ns": {
+    "iqr": 86044.0,
+    "max": 3065755,
+    "min": 378847,
+    "n": 169,
+    "p50": 504961.0,
+    "q1": 461374.0,
+    "q3": 547418.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 86044.0,
+    "max": 3068569,
+    "min": 381661,
+    "n": 169,
+    "p50": 507775.0,
+    "q1": 464188.0,
+    "q3": 550232.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 57,
+   "x": 2340289672
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 3834,
+    "overlap": 166,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 6748.5,
+     "max": 182151,
+     "min": 86150,
+     "n": 3834,
+     "p50": 86708.0,
+     "q1": 86180.0,
+     "q3": 92928.5
+    },
+    "overlap": {
+     "iqr": 85229.0,
+     "max": 2470010,
+     "min": 480070,
+     "n": 166,
+     "p50": 598191.5,
+     "q1": 558851.5,
+     "q3": 644080.5
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 0,
+   "buffer": 436670175305032521,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 166,
+   "event_offset_ns": [
+    390893892695529,
+    390893892696937
+   ],
+   "event_offset_width_ns": 1408,
+   "forced_calls": 168,
+   "gen_deltas": [
+    166,
+    166,
+    166
+   ],
+   "impl": "managed",
+   "measured_span_ns": 454802070,
+   "median_batch_ns_overall": 86709.0,
+   "mode": "forced",
+   "n": 65536,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 11.0,
+    "max": 2362874,
+    "min": 20,
+    "n": 1024000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 0,
+   "rep": 3,
+   "run": "r3-65536-forced-managed",
+   "suspend_pairs_total": 168,
+   "window_inner_dur_ns": {
+    "iqr": 80018.0,
+    "max": 2305626,
+    "min": 356368,
+    "n": 166,
+    "p50": 463365.5,
+    "q1": 422565.75,
+    "q3": 502583.75
+   },
+   "window_outer_dur_ns": {
+    "iqr": 80018.0,
+    "max": 2308442,
+    "min": 359184,
+    "n": 166,
+    "p50": 466181.5,
+    "q1": 425381.75,
+    "q3": 505399.75
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 0,
+   "x": 1027417070
+  },
+  {
+   "allocated_main_thread": 0,
+   "batch_classes": {
+    "no_overlap": 3830,
+    "overlap": 170,
+    "uncertain": 0
+   },
+   "batch_duration_ns_by_class": {
+    "no_overlap": {
+     "iqr": 7455.5,
+     "max": 225496,
+     "min": 85966,
+     "n": 3830,
+     "p50": 86617.0,
+     "q1": 85987.0,
+     "q3": 93442.5
+    },
+    "overlap": {
+     "iqr": 104381.25,
+     "max": 2566562,
+     "min": 419035,
+     "n": 170,
+     "p50": 555702.0,
+     "q1": 509256.5,
+     "q3": 613637.75
+    },
+    "uncertain": null
+   },
+   "batches_with_stamp_strictly_inside": 163,
+   "buffer": 436670175305032521,
+   "checksum_x_buffer": null,
+   "confirmed_windows_in_measured": 170,
+   "event_offset_ns": [
+    390895392136035,
+    390895392137462
+   ],
+   "event_offset_width_ns": 1427,
+   "forced_calls": 171,
+   "gen_deltas": [
+    170,
+    170,
+    170
+   ],
+   "impl": "native",
+   "measured_span_ns": 453394374,
+   "median_batch_ns_overall": 87044.0,
+   "mode": "forced",
+   "n": 65536,
+   "native_clock_offset_ns": [
+    -20,
+    20
+   ],
+   "native_clock_width_ns": 40,
+   "probe_gap_ns": {
+    "iqr": 11.0,
+    "max": 76847,
+    "min": 20,
+    "n": 1024000,
+    "p50": 336.0,
+    "q1": 335.0,
+    "q3": 346.0
+   },
+   "probes_in_inner_windows": 20484,
+   "rep": 3,
+   "run": "r3-65536-forced-native",
+   "suspend_pairs_total": 171,
+   "window_inner_dur_ns": {
+    "iqr": 84383.5,
+    "max": 2508511,
+    "min": 359938,
+    "n": 170,
+    "p50": 469522.5,
+    "q1": 428794.5,
+    "q3": 513178.0
+   },
+   "window_outer_dur_ns": {
+    "iqr": 84383.5,
+    "max": 2511365,
+    "min": 362792,
+    "n": 170,
+    "p50": 472376.5,
+    "q1": 431648.5,
+    "q3": 516032.0
+   },
+   "windows_empty_after_mapping": 0,
+   "windows_with_progress_in_measured": 163,
+   "x": 1027417070
+  }
+ ],
+ "sizes": [
+  0,
+  16,
+  256,
+  4096,
+  16384,
+  65536
+ ],
+ "stampcost": {
+  "16": {
+   "block_batches": 125000,
+   "cells": {
+    "managed": {
+     "blocks_per_variant": 27,
+     "delta_ns_per_batch": 17.573,
+     "delta_ns_per_iter": 1.098316,
+     "ratio_stamped_over_unstamped": 1.85237,
+     "stamped_ns_per_batch": {
+      "iqr": 0.9180719999999951,
+      "max": 53.484784,
+      "min": 37.407864,
+      "n": 27,
+      "p50": 38.189744,
+      "q1": 37.850808,
+      "q3": 38.768879999999996
+     },
+     "unstamped_ns_per_batch": {
+      "iqr": 0.5355719999999984,
+      "max": 33.578016,
+      "min": 20.104472,
+      "n": 27,
+      "p50": 20.616688,
+      "q1": 20.398704000000002,
+      "q3": 20.934276
+     }
+    },
+    "native": {
+     "blocks_per_variant": 27,
+     "delta_ns_per_batch": 17.721,
+     "delta_ns_per_iter": 1.10754,
+     "ratio_stamped_over_unstamped": 1.85919,
+     "stamped_ns_per_batch": {
+      "iqr": 0.6026039999999995,
+      "max": 45.669984,
+      "min": 37.703104,
+      "n": 27,
+      "p50": 38.345472,
+      "q1": 38.06052,
+      "q3": 38.663123999999996
+     },
+     "unstamped_ns_per_batch": {
+      "iqr": 0.5387319999999995,
+      "max": 23.80848,
+      "min": 20.134792,
+      "n": 27,
+      "p50": 20.624832,
+      "q1": 20.346212,
+      "q3": 20.884944
+     }
+    }
+   },
+   "iters_per_block": 2000000
+  },
+  "16384": {
+   "block_batches": 122,
+   "cells": {
+    "managed": {
+     "blocks_per_variant": 27,
+     "delta_ns_per_batch": 1138.533,
+     "delta_ns_per_iter": 0.069491,
+     "ratio_stamped_over_unstamped": 1.053122,
+     "stamped_ns_per_batch": {
+      "iqr": 3827.4180327868853,
+      "max": 31865.93442622951,
+      "min": 21789.27049180328,
+      "n": 27,
+      "p50": 22570.991803278688,
+      "q1": 22372.745901639344,
+      "q3": 26200.16393442623
+     },
+     "unstamped_ns_per_batch": {
+      "iqr": 1370.7418032786882,
+      "max": 30378.418032786885,
+      "min": 20799.43442622951,
+      "n": 27,
+      "p50": 21432.45901639344,
+      "q1": 21185.75,
+      "q3": 22556.491803278688
+     }
+    },
+    "native": {
+     "blocks_per_variant": 27,
+     "delta_ns_per_batch": 887.984,
+     "delta_ns_per_iter": 0.054198,
+     "ratio_stamped_over_unstamped": 1.041875,
+     "stamped_ns_per_batch": {
+      "iqr": 867.1024590163943,
+      "max": 23916.55737704918,
+      "min": 21707.508196721312,
+      "n": 27,
+      "p50": 22093.319672131147,
+      "q1": 22013.274590163935,
+      "q3": 22880.37704918033
+     },
+     "unstamped_ns_per_batch": {
+      "iqr": 495.86885245901794,
+      "max": 25343.303278688523,
+      "min": 20757.090163934427,
+      "n": 27,
+      "p50": 21205.33606557377,
+      "q1": 21050.147540983606,
+      "q3": 21546.016393442624
+     }
+    }
+   },
+   "iters_per_block": 1998848
+  },
+  "256": {
+   "block_batches": 7812,
+   "cells": {
+    "managed": {
+     "blocks_per_variant": 27,
+     "delta_ns_per_batch": 40.784,
+     "delta_ns_per_iter": 0.159314,
+     "ratio_stamped_over_unstamped": 1.124062,
+     "stamped_ns_per_batch": {
+      "iqr": 4.750384024577613,
+      "max": 392.5400665642601,
+      "min": 364.2019969278034,
+      "n": 27,
+      "p50": 369.5257296466974,
+      "q1": 367.8126600102406,
+      "q3": 372.56304403481823
+     },
+     "unstamped_ns_per_batch": {
+      "iqr": 5.5586277521761644,
+      "max": 369.0177931387609,
+      "min": 324.10496671786996,
+      "n": 27,
+      "p50": 328.74142345110084,
+      "q1": 327.0804531490015,
+      "q3": 332.6390809011777
+     }
+    },
+    "native": {
+     "blocks_per_variant": 27,
+     "delta_ns_per_batch": 39.708,
+     "delta_ns_per_iter": 0.155109,
+     "ratio_stamped_over_unstamped": 1.120694,
+     "stamped_ns_per_batch": {
+      "iqr": 3.3816564260112614,
+      "max": 394.4820788530466,
+      "min": 362.9158986175115,
+      "n": 27,
+      "p50": 368.70570916538657,
+      "q1": 367.3819124423963,
+      "q3": 370.76356886840756
+     },
+     "unstamped_ns_per_batch": {
+      "iqr": 4.400217613927225,
+      "max": 367.42754736303124,
+      "min": 326.00652841781874,
+      "n": 27,
+      "p50": 328.99769585253455,
+      "q1": 327.55357142857144,
+      "q3": 331.95378904249867
+     }
+    }
+   },
+   "iters_per_block": 1999872
+  },
+  "4096": {
+   "block_batches": 488,
+   "cells": {
+    "managed": {
+     "blocks_per_variant": 27,
+     "delta_ns_per_batch": 268.984,
+     "delta_ns_per_iter": 0.06567,
+     "ratio_stamped_over_unstamped": 1.050515,
+     "stamped_ns_per_batch": {
+      "iqr": 61.468237704917556,
+      "max": 5947.3422131147545,
+      "min": 5496.555327868852,
+      "n": 27,
+      "p50": 5593.7786885245905,
+      "q1": 5549.40881147541,
+      "q3": 5610.877049180328
+     },
+     "unstamped_ns_per_batch": {
+      "iqr": 105.60143442622939,
+      "max": 5576.049180327869,
+      "min": 5194.045081967213,
+      "n": 27,
+      "p50": 5324.795081967213,
+      "q1": 5280.267418032787,
+      "q3": 5385.868852459016
+     }
+    },
+    "native": {
+     "blocks_per_variant": 27,
+     "delta_ns_per_batch": 288.695,
+     "delta_ns_per_iter": 0.070482,
+     "ratio_stamped_over_unstamped": 1.054813,
+     "stamped_ns_per_batch": {
+      "iqr": 48.42520491803316,
+      "max": 5688.0901639344265,
+      "min": 5445.631147540984,
+      "n": 27,
+      "p50": 5555.627049180328,
+      "q1": 5526.435450819672,
+      "q3": 5574.860655737705
+     },
+     "unstamped_ns_per_batch": {
+      "iqr": 64.29200819672133,
+      "max": 5436.856557377049,
+      "min": 5163.413934426229,
+      "n": 27,
+      "p50": 5266.93237704918,
+      "q1": 5236.104508196721,
+      "q3": 5300.396516393443
+     }
+    }
+   },
+   "iters_per_block": 1998848
+  },
+  "65536": {
+   "block_batches": 30,
+   "cells": {
+    "managed": {
+     "blocks_per_variant": 27,
+     "delta_ns_per_batch": 4301.9,
+     "delta_ns_per_iter": 0.065642,
+     "ratio_stamped_over_unstamped": 1.05155,
+     "stamped_ns_per_batch": {
+      "iqr": 1301.3833333333314,
+      "max": 90761.33333333333,
+      "min": 86627.53333333334,
+      "n": 27,
+      "p50": 87752.83333333333,
+      "q1": 87177.98333333334,
+      "q3": 88479.36666666667
+     },
+     "unstamped_ns_per_batch": {
+      "iqr": 1200.5833333333285,
+      "max": 89745.8,
+      "min": 82521.5,
+      "n": 27,
+      "p50": 83450.93333333333,
+      "q1": 83094.85,
+      "q3": 84295.43333333333
+     }
+    },
+    "native": {
+     "blocks_per_variant": 27,
+     "delta_ns_per_batch": 3868.4,
+     "delta_ns_per_iter": 0.059027,
+     "ratio_stamped_over_unstamped": 1.04642,
+     "stamped_ns_per_batch": {
+      "iqr": 651.3000000000029,
+      "max": 93856.63333333333,
+      "min": 86278.43333333333,
+      "n": 27,
+      "p50": 87203.4,
+      "q1": 86765.81666666667,
+      "q3": 87417.11666666667
+     },
+     "unstamped_ns_per_batch": {
+      "iqr": 722.8166666666657,
+      "max": 89882.4,
+      "min": 82525.56666666667,
+      "n": 27,
+      "p50": 83335.0,
+      "q1": 82928.93333333333,
+      "q3": 83651.75
+     }
+    }
+   },
+   "iters_per_block": 1966080
+  }
+ },
+ "verify_matches_python_model": true,
+ "x_buffer_per_n": {
+  "0": [
+   [
+    1,
+    3397208491572660224
+   ]
+  ],
+  "16": [
+   [
+    2748056043,
+    11990632648383198328
+   ]
+  ],
+  "16384": [
+   [
+    2340289672,
+    10407323354329713946
+   ]
+  ],
+  "256": [
+   [
+    3453141119,
+    14701813068718370856
+   ]
+  ],
+  "4096": [
+   [
+    2340289672,
+    10407323354329713946
+   ]
+  ],
+  "65536": [
+   [
+    1027417070,
+    436670175305032521
+   ]
+  ]
+ }
+}

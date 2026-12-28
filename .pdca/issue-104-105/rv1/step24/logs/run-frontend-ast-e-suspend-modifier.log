@@ -1,0 +1,174 @@
+# run run-frontend-ast-e-suspend-modifier.log
+recorded_utc_start=2026-12-27T16:35:58Z
+recorded_utc_end=2026-12-27T16:35:59Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/bin/Release/net10.0/kolt-frontend.dll', 'parse', '--dump-ast', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/e-suspend-modifier.kolt']
+exit=1
+--- stdout ---
+{
+  "kind": "file",
+  "span": {
+    "start": 0,
+    "length": 160
+  },
+  "package": null,
+  "packageSpan": null,
+  "imports": [
+    {
+      "kind": "import",
+      "path": "InteropProbe.Reader.ReadAsync",
+      "span": {
+        "start": 0,
+        "length": 38
+      }
+    }
+  ],
+  "functions": [
+    {
+      "kind": "function",
+      "name": "readValue",
+      "nameSpan": {
+        "start": 50,
+        "length": 9
+      },
+      "parameters": [
+        {
+          "kind": "parameter",
+          "name": "seed",
+          "nameSpan": {
+            "start": 60,
+            "length": 4
+          },
+          "type": {
+            "kind": "type",
+            "name": "Int",
+            "span": {
+              "start": 66,
+              "length": 3
+            }
+          },
+          "ownership": "none",
+          "ownershipSpan": null,
+          "span": {
+            "start": 60,
+            "length": 9
+          }
+        }
+      ],
+      "returnType": {
+        "kind": "type",
+        "name": "Int",
+        "span": {
+          "start": 72,
+          "length": 3
+        }
+      },
+      "body": [
+        {
+          "kind": "local",
+          "name": "task",
+          "nameSpan": {
+            "start": 86,
+            "length": 4
+          },
+          "declaredType": null,
+          "mutable": false,
+          "initializer": {
+            "kind": "call",
+            "callee": "ReadAsync",
+            "calleeSpan": {
+              "start": 93,
+              "length": 9
+            },
+            "arguments": [],
+            "span": {
+              "start": 93,
+              "length": 11
+            }
+          },
+          "ownership": "none",
+          "ownershipSpan": null,
+          "span": {
+            "start": 82,
+            "length": 22
+          }
+        },
+        {
+          "kind": "local",
+          "name": "value",
+          "nameSpan": {
+            "start": 113,
+            "length": 5
+          },
+          "declaredType": null,
+          "mutable": false,
+          "initializer": {
+            "kind": "member",
+            "receiver": {
+              "kind": "name",
+              "name": "task",
+              "span": {
+                "start": 121,
+                "length": 4
+              }
+            },
+            "member": "await",
+            "memberSpan": {
+              "start": 126,
+              "length": 5
+            },
+            "span": {
+              "start": 121,
+              "length": 10
+            }
+          },
+          "ownership": "none",
+          "ownershipSpan": null,
+          "span": {
+            "start": 109,
+            "length": 24
+          }
+        },
+        {
+          "kind": "return",
+          "value": {
+            "kind": "binary",
+            "operator": "\u002B",
+            "left": {
+              "kind": "name",
+              "name": "seed",
+              "span": {
+                "start": 145,
+                "length": 4
+              }
+            },
+            "right": {
+              "kind": "name",
+              "name": "value",
+              "span": {
+                "start": 152,
+                "length": 5
+              }
+            },
+            "span": {
+              "start": 145,
+              "length": 12
+            }
+          },
+          "span": {
+            "start": 138,
+            "length": 19
+          }
+        }
+      ],
+      "expressionBody": null,
+      "span": {
+        "start": 38,
+        "length": 121
+      }
+    }
+  ]
+}
+--- stderr ---
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/e-suspend-modifier.kolt(3,1): error KFE0002: function modifier or annotation is not supported by the .NET frontend syntax subset
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/e-suspend-modifier.kolt(5,27): error KFE0002: call on a non-name expression is not supported by the .NET frontend syntax subset

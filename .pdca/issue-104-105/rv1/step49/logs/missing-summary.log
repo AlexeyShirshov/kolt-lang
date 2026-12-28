@@ -1,0 +1,21 @@
+# step49 missing/registered/fault summary recorded_utc=2026-12-28T01:08:57Z
+registered-seed7 exit=0 ok=True result_line=RESULT=OK mode=registered callId=1 seed=7 result=49 successResultWouldBe=49 expectedMid=22 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 missingObservations=0 faultObservations=0 traceCalls=5 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1173269 osTid=1173269
+registered-seed13-fault exit=0 ok=True result_line=RESULT=FAULT_CONTAINED mode=registered callId=1 seed=13 result=-2147483647 successResultWouldBe=85 expectedMid=40 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 missingObservations=0 faultObservations=1 traceCalls=4 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1173277 osTid=1173277
+missing-seed7 exit=0 ok=True result_line=RESULT=MISSING_CALLBACK_REFUSED mode=missing callId=1 seed=7 result=-2147483648 successResultWouldBe=49 expectedMid=22 adapterInvocations=0 fixtureAdjustInvocations=0 fixtureTripleInvocations=0 missingObservations=1 faultObservations=0 traceCalls=4 handleAcquired=0 handleReleased=0 callbackCleared=0 failures=0 pid=1173285 osTid=1173285
+missing-seed0 exit=0 ok=True result_line=RESULT=MISSING_CALLBACK_REFUSED mode=missing callId=1 seed=0 result=-2147483648 successResultWouldBe=7 expectedMid=1 adapterInvocations=0 fixtureAdjustInvocations=0 fixtureTripleInvocations=0 missingObservations=1 faultObservations=0 traceCalls=4 handleAcquired=0 handleReleased=0 callbackCleared=0 failures=0 pid=1173293 osTid=1173293
+usage-no-args exit=2 ok=True result_line=exit=2 expected=2
+usage-no-seed exit=2 ok=True result_line=exit=2 expected=2
+usage-bad-mode exit=2 ok=True result_line=exit=2 expected=2
+usage-bad-seed exit=2 ok=True result_line=exit=2 expected=2
+libmissing_sha256=f4f1f69bcbf885036553ae239e6f9d3123fa2db520b788dc6b388e52967905cc
+missing_o_sha256=c9f6e1a1bb2e30860071d518d5decd1259239db1005ebd7343f5f5e680d6d8d1
+bridge_sha256=196dcb8ee0ab489503dafc23bd53dfe0d7f2562795aa20901fe3ffe6961dc796
+compiler_sha256=ea2200b40226e253bbd19dd0943bb4010813e00057c50631782184075683f66a
+sample_sha256=cff9a13d99b04bab3d82db5ff9335cb85da7e33d928af590d439b8d02b0b38fb
+host_sha256=a7e944ed021575b79e681bfccb0d3a49b4c39ef6fd65ddbf4b5b2f7a309f678d
+host_dll_sha256=e2bb15ae9a747a3b4dfd15fc0d8bfe3b178979a775d26b28fb4130d2446823df
+generated_cs_sha256=c3e1374a01baecaa5058420b64d8c11f3b30936018ae02057c9ae6e7f2a9cda8
+generated_csproj_sha256=335c3c8561510fc0d82fdb4e0e30c0a41749272cde26154ebe7f47aab71f206f
+generated_dll_sha256=031e24fd867c34ca45a400828b12bda969b8bb8698289008c26875e8ed1e602c
+fixture_sha256=ab30b31362c1a6f00715bcd4697e9eaf50898cf2a1a50a2692d773bcb7368416
+missing_ll_sha256=b1924f40c00a8aa612dce79fa1c4b0a0db85de8c65880f6654e4b78ef266a2e7

@@ -1,0 +1,411 @@
+# run objdump-lib-otherfault.log
+recorded_utc_start=2026-12-28T03:00:00Z
+recorded_utc_end=2026-12-28T03:00:00Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/libotherfault.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/libotherfault.so:	file format elf64-x86-64
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000: f3 0f 1e fa                  	endbr64
+    1004: 48 83 ec 08                  	subq	$8, %rsp
+    1008: 48 8b 05 d1 2f 00 00         	movq	12241(%rip), %rax       # 0x3fe0 <syscall@GLIBC_2.2.5+0x3fe0>
+    100f: 48 85 c0                     	testq	%rax, %rax
+    1012: 74 02                        	je	0x1016 <_init+0x16>
+    1014: ff d0                        	callq	*%rax
+    1016: 48 83 c4 08                  	addq	$8, %rsp
+    101a: c3                           	retq
+
+Disassembly of section .plt:
+
+0000000000001020 <.plt>:
+    1020: ff 35 e2 2f 00 00            	pushq	12258(%rip)             # 0x4008 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1026: ff 25 e4 2f 00 00            	jmpq	*12260(%rip)            # 0x4010 <_GLOBAL_OFFSET_TABLE_+0x10>
+    102c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000001030 <getpid@plt>:
+    1030: ff 25 e2 2f 00 00            	jmpq	*12258(%rip)            # 0x4018 <_GLOBAL_OFFSET_TABLE_+0x18>
+    1036: 68 00 00 00 00               	pushq	$0
+    103b: e9 e0 ff ff ff               	jmp	0x1020 <.plt>
+
+0000000000001040 <kolt_mixed_adjust_transition@plt>:
+    1040: ff 25 da 2f 00 00            	jmpq	*12250(%rip)            # 0x4020 <_GLOBAL_OFFSET_TABLE_+0x20>
+    1046: 68 01 00 00 00               	pushq	$1
+    104b: e9 d0 ff ff ff               	jmp	0x1020 <.plt>
+
+0000000000001050 <kolt_mixed_trace@plt>:
+    1050: ff 25 d2 2f 00 00            	jmpq	*12242(%rip)            # 0x4028 <_GLOBAL_OFFSET_TABLE_+0x28>
+    1056: 68 02 00 00 00               	pushq	$2
+    105b: e9 c0 ff ff ff               	jmp	0x1020 <.plt>
+
+0000000000001060 <syscall@plt>:
+    1060: ff 25 ca 2f 00 00            	jmpq	*12234(%rip)            # 0x4030 <_GLOBAL_OFFSET_TABLE_+0x30>
+    1066: 68 03 00 00 00               	pushq	$3
+    106b: e9 b0 ff ff ff               	jmp	0x1020 <.plt>
+
+0000000000001070 <fflush@plt>:
+    1070: ff 25 c2 2f 00 00            	jmpq	*12226(%rip)            # 0x4038 <_GLOBAL_OFFSET_TABLE_+0x38>
+    1076: 68 04 00 00 00               	pushq	$4
+    107b: e9 a0 ff ff ff               	jmp	0x1020 <.plt>
+
+0000000000001080 <__printf_chk@plt>:
+    1080: ff 25 ba 2f 00 00            	jmpq	*12218(%rip)            # 0x4040 <_GLOBAL_OFFSET_TABLE_+0x40>
+    1086: 68 05 00 00 00               	pushq	$5
+    108b: e9 90 ff ff ff               	jmp	0x1020 <.plt>
+
+Disassembly of section .plt.got:
+
+0000000000001090 <.plt.got>:
+    1090: ff 25 62 2f 00 00            	jmpq	*12130(%rip)            # 0x3ff8 <syscall@GLIBC_2.2.5+0x3ff8>
+    1096: 66 90                        	nop
+
+Disassembly of section .text:
+
+00000000000010a0 <deregister_tm_clones>:
+    10a0: 48 8d 3d a9 2f 00 00         	leaq	12201(%rip), %rdi       # 0x4050 <completed.0>
+    10a7: 48 8d 05 a2 2f 00 00         	leaq	12194(%rip), %rax       # 0x4050 <completed.0>
+    10ae: 48 39 f8                     	cmpq	%rdi, %rax
+    10b1: 74 15                        	je	0x10c8 <deregister_tm_clones+0x28>
+    10b3: 48 8b 05 16 2f 00 00         	movq	12054(%rip), %rax       # 0x3fd0 <syscall@GLIBC_2.2.5+0x3fd0>
+    10ba: 48 85 c0                     	testq	%rax, %rax
+    10bd: 74 09                        	je	0x10c8 <deregister_tm_clones+0x28>
+    10bf: ff e0                        	jmpq	*%rax
+    10c1: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    10c8: c3                           	retq
+    10c9: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+00000000000010d0 <register_tm_clones>:
+    10d0: 48 8d 3d 79 2f 00 00         	leaq	12153(%rip), %rdi       # 0x4050 <completed.0>
+    10d7: 48 8d 35 72 2f 00 00         	leaq	12146(%rip), %rsi       # 0x4050 <completed.0>
+    10de: 48 29 fe                     	subq	%rdi, %rsi
+    10e1: 48 89 f0                     	movq	%rsi, %rax
+    10e4: 48 c1 ee 3f                  	shrq	$63, %rsi
+    10e8: 48 c1 f8 03                  	sarq	$3, %rax
+    10ec: 48 01 c6                     	addq	%rax, %rsi
+    10ef: 48 d1 fe                     	sarq	%rsi
+    10f2: 74 14                        	je	0x1108 <register_tm_clones+0x38>
+    10f4: 48 8b 05 f5 2e 00 00         	movq	12021(%rip), %rax       # 0x3ff0 <syscall@GLIBC_2.2.5+0x3ff0>
+    10fb: 48 85 c0                     	testq	%rax, %rax
+    10fe: 74 08                        	je	0x1108 <register_tm_clones+0x38>
+    1100: ff e0                        	jmpq	*%rax
+    1102: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+    1108: c3                           	retq
+    1109: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+0000000000001110 <__do_global_dtors_aux>:
+    1110: f3 0f 1e fa                  	endbr64
+    1114: 80 3d 35 2f 00 00 00         	cmpb	$0, 12085(%rip)         # 0x4050 <completed.0>
+    111b: 75 2b                        	jne	0x1148 <__do_global_dtors_aux+0x38>
+    111d: 55                           	pushq	%rbp
+    111e: 48 83 3d d2 2e 00 00 00      	cmpq	$0, 11986(%rip)         # 0x3ff8 <syscall@GLIBC_2.2.5+0x3ff8>
+    1126: 48 89 e5                     	movq	%rsp, %rbp
+    1129: 74 0c                        	je	0x1137 <__do_global_dtors_aux+0x27>
+    112b: 48 8b 3d 16 2f 00 00         	movq	12054(%rip), %rdi       # 0x4048 <__dso_handle>
+    1132: e8 59 ff ff ff               	callq	0x1090 <.plt.got>
+    1137: e8 64 ff ff ff               	callq	0x10a0 <deregister_tm_clones>
+    113c: c6 05 0d 2f 00 00 01         	movb	$1, 12045(%rip)         # 0x4050 <completed.0>
+    1143: 5d                           	popq	%rbp
+    1144: c3                           	retq
+    1145: 0f 1f 00                     	nopl	(%rax)
+    1148: c3                           	retq
+    1149: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+0000000000001150 <frame_dummy>:
+    1150: f3 0f 1e fa                  	endbr64
+    1154: e9 77 ff ff ff               	jmp	0x10d0 <register_tm_clones>
+    1159: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+0000000000001160 <kolt_mixed_begin_call>:
+    1160: f3 0f 1e fa                  	endbr64
+    1164: 41 54                        	pushq	%r12
+    1166: 48 8b 05 f3 2e 00 00         	movq	12019(%rip), %rax       # 0x4060 <g_begin_calls>
+    116d: 41 89 fc                     	movl	%edi, %r12d
+    1170: 55                           	pushq	%rbp
+    1171: 53                           	pushq	%rbx
+    1172: 48 8d 58 01                  	leaq	1(%rax), %rbx
+    1176: 31 c0                        	xorl	%eax, %eax
+    1178: 89 3d f2 2e 00 00            	movl	%edi, 12018(%rip)       # 0x4070 <g_call_id>
+    117e: bf ba 00 00 00               	movl	$186, %edi
+    1183: 48 89 1d d6 2e 00 00         	movq	%rbx, 11990(%rip)       # 0x4060 <g_begin_calls>
+    118a: e8 d1 fe ff ff               	callq	0x1060 <syscall@plt>
+    118f: 48 89 c5                     	movq	%rax, %rbp
+    1192: e8 99 fe ff ff               	callq	0x1030 <getpid@plt>
+    1197: 49 89 d9                     	movq	%rbx, %r9
+    119a: 49 89 e8                     	movq	%rbp, %r8
+    119d: 44 89 e2                     	movl	%r12d, %edx
+    11a0: 48 63 c8                     	movslq	%eax, %rcx
+    11a3: bf 01 00 00 00               	movl	$1, %edi
+    11a8: 48 8d 35 51 0e 00 00         	leaq	3665(%rip), %rsi        # 0x2000 <syscall@GLIBC_2.2.5+0x2000>
+    11af: 31 c0                        	xorl	%eax, %eax
+    11b1: e8 ca fe ff ff               	callq	0x1080 <__printf_chk@plt>
+    11b6: 48 8b 05 1b 2e 00 00         	movq	11803(%rip), %rax       # 0x3fd8 <syscall@GLIBC_2.2.5+0x3fd8>
+    11bd: 5b                           	popq	%rbx
+    11be: 5d                           	popq	%rbp
+    11bf: 41 5c                        	popq	%r12
+    11c1: 48 8b 38                     	movq	(%rax), %rdi
+    11c4: e9 a7 fe ff ff               	jmp	0x1070 <fflush@plt>
+    11c9: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+00000000000011d0 <kolt_mixed_end_call>:
+    11d0: f3 0f 1e fa                  	endbr64
+    11d4: 41 55                        	pushq	%r13
+    11d6: 41 54                        	pushq	%r12
+    11d8: 41 89 fc                     	movl	%edi, %r12d
+    11db: bf ba 00 00 00               	movl	$186, %edi
+    11e0: 55                           	pushq	%rbp
+    11e1: 53                           	pushq	%rbx
+    11e2: 48 83 ec 08                  	subq	$8, %rsp
+    11e6: 48 8b 05 6b 2e 00 00         	movq	11883(%rip), %rax       # 0x4058 <g_end_calls>
+    11ed: 4c 8b 2d 74 2e 00 00         	movq	11892(%rip), %r13       # 0x4068 <g_trace_calls>
+    11f4: 48 8d 58 01                  	leaq	1(%rax), %rbx
+    11f8: 31 c0                        	xorl	%eax, %eax
+    11fa: 48 89 1d 57 2e 00 00         	movq	%rbx, 11863(%rip)       # 0x4058 <g_end_calls>
+    1201: e8 5a fe ff ff               	callq	0x1060 <syscall@plt>
+    1206: 48 89 c5                     	movq	%rax, %rbp
+    1209: e8 22 fe ff ff               	callq	0x1030 <getpid@plt>
+    120e: 41 55                        	pushq	%r13
+    1210: 8b 0d 5a 2e 00 00            	movl	11866(%rip), %ecx       # 0x4070 <g_call_id>
+    1216: 49 89 e9                     	movq	%rbp, %r9
+    1219: 53                           	pushq	%rbx
+    121a: 4c 63 c0                     	movslq	%eax, %r8
+    121d: 44 89 e2                     	movl	%r12d, %edx
+    1220: bf 01 00 00 00               	movl	$1, %edi
+    1225: 48 8d 35 14 0e 00 00         	leaq	3604(%rip), %rsi        # 0x2040 <syscall@GLIBC_2.2.5+0x2040>
+    122c: 31 c0                        	xorl	%eax, %eax
+    122e: e8 4d fe ff ff               	callq	0x1080 <__printf_chk@plt>
+    1233: 48 8b 05 9e 2d 00 00         	movq	11678(%rip), %rax       # 0x3fd8 <syscall@GLIBC_2.2.5+0x3fd8>
+    123a: 48 8b 38                     	movq	(%rax), %rdi
+    123d: 48 83 c4 18                  	addq	$24, %rsp
+    1241: 5b                           	popq	%rbx
+    1242: 5d                           	popq	%rbp
+    1243: 41 5c                        	popq	%r12
+    1245: 41 5d                        	popq	%r13
+    1247: e9 24 fe ff ff               	jmp	0x1070 <fflush@plt>
+    124c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000001250 <kolt_mixed_trace>:
+    1250: f3 0f 1e fa                  	endbr64
+    1254: 41 55                        	pushq	%r13
+    1256: 41 54                        	pushq	%r12
+    1258: 41 89 fc                     	movl	%edi, %r12d
+    125b: bf ba 00 00 00               	movl	$186, %edi
+    1260: 55                           	pushq	%rbp
+    1261: 89 f5                        	movl	%esi, %ebp
+    1263: 53                           	pushq	%rbx
+    1264: 48 83 ec 08                  	subq	$8, %rsp
+    1268: 48 8b 05 f9 2d 00 00         	movq	11769(%rip), %rax       # 0x4068 <g_trace_calls>
+    126f: 48 8d 58 01                  	leaq	1(%rax), %rbx
+    1273: 31 c0                        	xorl	%eax, %eax
+    1275: 48 89 1d ec 2d 00 00         	movq	%rbx, 11756(%rip)       # 0x4068 <g_trace_calls>
+    127c: e8 df fd ff ff               	callq	0x1060 <syscall@plt>
+    1281: 49 89 c5                     	movq	%rax, %r13
+    1284: e8 a7 fd ff ff               	callq	0x1030 <getpid@plt>
+    1289: 48 98                        	cltq
+    128b: 41 83 fc 0f                  	cmpl	$15, %r12d
+    128f: 77 17                        	ja	0x12a8 <kolt_mixed_trace+0x58>
+    1291: 48 8d 0d 60 0f 00 00         	leaq	3936(%rip), %rcx        # 0x21f8 <syscall@GLIBC_2.2.5+0x21f8>
+    1298: 44 89 e2                     	movl	%r12d, %edx
+    129b: 48 63 14 91                  	movslq	(%rcx,%rdx,4), %rdx
+    129f: 48 01 ca                     	addq	%rcx, %rdx
+    12a2: 3e ff e2                     	jmpq	*%rdx
+    12a5: 0f 1f 00                     	nopl	(%rax)
+    12a8: 4c 8d 05 41 0f 00 00         	leaq	3905(%rip), %r8         # 0x21f0 <syscall@GLIBC_2.2.5+0x21f0>
+    12af: 48 83 ec 08                  	subq	$8, %rsp
+    12b3: 8b 15 b7 2d 00 00            	movl	11703(%rip), %edx       # 0x4070 <g_call_id>
+    12b9: 41 89 e9                     	movl	%ebp, %r9d
+    12bc: 44 89 e1                     	movl	%r12d, %ecx
+    12bf: 53                           	pushq	%rbx
+    12c0: bf 01 00 00 00               	movl	$1, %edi
+    12c5: 48 8d 35 44 0e 00 00         	leaq	3652(%rip), %rsi        # 0x2110 <syscall@GLIBC_2.2.5+0x2110>
+    12cc: 41 55                        	pushq	%r13
+    12ce: 50                           	pushq	%rax
+    12cf: 31 c0                        	xorl	%eax, %eax
+    12d1: e8 aa fd ff ff               	callq	0x1080 <__printf_chk@plt>
+    12d6: 48 8b 05 fb 2c 00 00         	movq	11515(%rip), %rax       # 0x3fd8 <syscall@GLIBC_2.2.5+0x3fd8>
+    12dd: 48 8b 38                     	movq	(%rax), %rdi
+    12e0: 48 83 c4 28                  	addq	$40, %rsp
+    12e4: 5b                           	popq	%rbx
+    12e5: 5d                           	popq	%rbp
+    12e6: 41 5c                        	popq	%r12
+    12e8: 41 5d                        	popq	%r13
+    12ea: e9 81 fd ff ff               	jmp	0x1070 <fflush@plt>
+    12ef: 90                           	nop
+    12f0: 4c 8d 05 7c 0e 00 00         	leaq	3708(%rip), %r8         # 0x2173 <syscall@GLIBC_2.2.5+0x2173>
+    12f7: eb b6                        	jmp	0x12af <kolt_mixed_trace+0x5f>
+    12f9: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    1300: 4c 8d 05 7a 0e 00 00         	leaq	3706(%rip), %r8         # 0x2181 <syscall@GLIBC_2.2.5+0x2181>
+    1307: eb a6                        	jmp	0x12af <kolt_mixed_trace+0x5f>
+    1309: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    1310: 4c 8d 05 77 0e 00 00         	leaq	3703(%rip), %r8         # 0x218e <syscall@GLIBC_2.2.5+0x218e>
+    1317: eb 96                        	jmp	0x12af <kolt_mixed_trace+0x5f>
+    1319: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    1320: 4c 8d 05 75 0e 00 00         	leaq	3701(%rip), %r8         # 0x219c <syscall@GLIBC_2.2.5+0x219c>
+    1327: eb 86                        	jmp	0x12af <kolt_mixed_trace+0x5f>
+    1329: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    1330: 4c 8d 05 76 0e 00 00         	leaq	3702(%rip), %r8         # 0x21ad <syscall@GLIBC_2.2.5+0x21ad>
+    1337: e9 73 ff ff ff               	jmp	0x12af <kolt_mixed_trace+0x5f>
+    133c: 0f 1f 40 00                  	nopl	(%rax)
+    1340: 4c 8d 05 7b 0e 00 00         	leaq	3707(%rip), %r8         # 0x21c2 <syscall@GLIBC_2.2.5+0x21c2>
+    1347: e9 63 ff ff ff               	jmp	0x12af <kolt_mixed_trace+0x5f>
+    134c: 0f 1f 40 00                  	nopl	(%rax)
+    1350: 4c 8d 05 85 0e 00 00         	leaq	3717(%rip), %r8         # 0x21dc <syscall@GLIBC_2.2.5+0x21dc>
+    1357: e9 53 ff ff ff               	jmp	0x12af <kolt_mixed_trace+0x5f>
+    135c: 0f 1f 40 00                  	nopl	(%rax)
+    1360: 4c 8d 05 61 0d 00 00         	leaq	3425(%rip), %r8         # 0x20c8 <syscall@GLIBC_2.2.5+0x20c8>
+    1367: e9 43 ff ff ff               	jmp	0x12af <kolt_mixed_trace+0x5f>
+    136c: 0f 1f 40 00                  	nopl	(%rax)
+    1370: 4c 8d 05 79 0d 00 00         	leaq	3449(%rip), %r8         # 0x20f0 <syscall@GLIBC_2.2.5+0x20f0>
+    1377: e9 33 ff ff ff               	jmp	0x12af <kolt_mixed_trace+0x5f>
+    137c: 0f 1f 40 00                  	nopl	(%rax)
+    1380: 4c 8d 05 df 0d 00 00         	leaq	3551(%rip), %r8         # 0x2166 <syscall@GLIBC_2.2.5+0x2166>
+    1387: e9 23 ff ff ff               	jmp	0x12af <kolt_mixed_trace+0x5f>
+    138c: 0f 1f 40 00                  	nopl	(%rax)
+    1390: 4c 8d 05 09 0d 00 00         	leaq	3337(%rip), %r8         # 0x20a0 <syscall@GLIBC_2.2.5+0x20a0>
+    1397: e9 13 ff ff ff               	jmp	0x12af <kolt_mixed_trace+0x5f>
+    139c: 0f 1f 40 00                  	nopl	(%rax)
+
+00000000000013a0 <kolt_mixed_bridge_trace_calls>:
+    13a0: f3 0f 1e fa                  	endbr64
+    13a4: 48 8b 05 bd 2c 00 00         	movq	11453(%rip), %rax       # 0x4068 <g_trace_calls>
+    13ab: c3                           	retq
+    13ac: 0f 1f 40 00                  	nopl	(%rax)
+
+00000000000013b0 <kolt_mixed_bridge_begin_calls>:
+    13b0: f3 0f 1e fa                  	endbr64
+    13b4: 48 8b 05 a5 2c 00 00         	movq	11429(%rip), %rax       # 0x4060 <g_begin_calls>
+    13bb: c3                           	retq
+    13bc: 0f 1f 40 00                  	nopl	(%rax)
+
+00000000000013c0 <kolt_mixed_bridge_end_calls>:
+    13c0: f3 0f 1e fa                  	endbr64
+    13c4: 48 8b 05 8d 2c 00 00         	movq	11405(%rip), %rax       # 0x4058 <g_end_calls>
+    13cb: c3                           	retq
+    13cc: 0f 1f 40 00                  	nopl	(%rax)
+
+00000000000013d0 <kolt_mixed_bridge_call_id>:
+    13d0: f3 0f 1e fa                  	endbr64
+    13d4: 8b 05 96 2c 00 00            	movl	11414(%rip), %eax       # 0x4070 <g_call_id>
+    13da: c3                           	retq
+    13db: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+00000000000013e0 <kolt_mixed_set_adjust_callback>:
+    13e0: 48 8b 05 01 2c 00 00         	movq	11265(%rip), %rax       # 0x3fe8 <syscall@GLIBC_2.2.5+0x3fe8>
+    13e7: 48 89 38                     	movq	%rdi, (%rax)
+    13ea: c3                           	retq
+    13eb: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+00000000000013f0 <kolt_mixed_adjust_transition>:
+    13f0: 48 83 ec 28                  	subq	$40, %rsp
+    13f4: 48 89 f0                     	movq	%rsi, %rax
+    13f7: 89 fe                        	movl	%edi, %esi
+    13f9: 89 74 24 0c                  	movl	%esi, 12(%rsp)
+    13fd: 48 89 44 24 10               	movq	%rax, 16(%rsp)
+    1402: bf 0a 00 00 00               	movl	$10, %edi
+    1407: e8 44 fc ff ff               	callq	0x1050 <kolt_mixed_trace@plt>
+    140c: c7 44 24 24 00 00 00 00      	movl	$0, 36(%rsp)
+    1414: 48 8b 05 cd 2b 00 00         	movq	11213(%rip), %rax       # 0x3fe8 <syscall@GLIBC_2.2.5+0x3fe8>
+    141b: 48 8b 00                     	movq	(%rax), %rax
+    141e: 48 89 44 24 18               	movq	%rax, 24(%rsp)
+    1423: 48 83 f8 00                  	cmpq	$0, %rax
+    1427: 75 23                        	jne	0x144c <kolt_mixed_adjust_transition+0x5c>
+    1429: 8b 74 24 0c                  	movl	12(%rsp), %esi
+    142d: bf 0e 00 00 00               	movl	$14, %edi
+    1432: e8 19 fc ff ff               	callq	0x1050 <kolt_mixed_trace@plt>
+    1437: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    143c: c7 00 00 00 00 00            	movl	$0, (%rax)
+    1442: b8 02 00 00 00               	movl	$2, %eax
+    1447: 48 83 c4 28                  	addq	$40, %rsp
+    144b: c3                           	retq
+    144c: 48 8b 44 24 18               	movq	24(%rsp), %rax
+    1451: 8b 7c 24 0c                  	movl	12(%rsp), %edi
+    1455: 48 8d 74 24 24               	leaq	36(%rsp), %rsi
+    145a: ff d0                        	callq	*%rax
+    145c: 48 8b 4c 24 10               	movq	16(%rsp), %rcx
+    1461: 89 44 24 04                  	movl	%eax, 4(%rsp)
+    1465: 8b 54 24 24                  	movl	36(%rsp), %edx
+    1469: 89 54 24 08                  	movl	%edx, 8(%rsp)
+    146d: 89 11                        	movl	%edx, (%rcx)
+    146f: 83 f8 00                     	cmpl	$0, %eax
+    1472: 75 15                        	jne	0x1489 <kolt_mixed_adjust_transition+0x99>
+    1474: 8b 74 24 08                  	movl	8(%rsp), %esi
+    1478: bf 0b 00 00 00               	movl	$11, %edi
+    147d: e8 ce fb ff ff               	callq	0x1050 <kolt_mixed_trace@plt>
+    1482: 31 c0                        	xorl	%eax, %eax
+    1484: 48 83 c4 28                  	addq	$40, %rsp
+    1488: c3                           	retq
+    1489: 8b 74 24 08                  	movl	8(%rsp), %esi
+    148d: bf 0c 00 00 00               	movl	$12, %edi
+    1492: e8 b9 fb ff ff               	callq	0x1050 <kolt_mixed_trace@plt>
+    1497: 8b 44 24 04                  	movl	4(%rsp), %eax
+    149b: 48 83 c4 28                  	addq	$40, %rsp
+    149f: c3                           	retq
+
+00000000000014a0 <kernel>:
+    14a0: 48 83 ec 28                  	subq	$40, %rsp
+    14a4: 48 89 f0                     	movq	%rsi, %rax
+    14a7: 89 fe                        	movl	%edi, %esi
+    14a9: 89 74 24 18                  	movl	%esi, 24(%rsp)
+    14ad: 48 89 44 24 08               	movq	%rax, 8(%rsp)
+    14b2: 48 89 54 24 10               	movq	%rdx, 16(%rsp)
+    14b7: bf 01 00 00 00               	movl	$1, %edi
+    14bc: e8 8f fb ff ff               	callq	0x1050 <kolt_mixed_trace@plt>
+    14c1: 8b 7c 24 18                  	movl	24(%rsp), %edi
+    14c5: c7 44 24 24 00 00 00 00      	movl	$0, 36(%rsp)
+    14cd: 48 8d 74 24 24               	leaq	36(%rsp), %rsi
+    14d2: e8 69 fb ff ff               	callq	0x1040 <kolt_mixed_adjust_transition@plt>
+    14d7: 89 44 24 1c                  	movl	%eax, 28(%rsp)
+    14db: 8b 4c 24 24                  	movl	36(%rsp), %ecx
+    14df: 89 4c 24 20                  	movl	%ecx, 32(%rsp)
+    14e3: 83 f8 02                     	cmpl	$2, %eax
+    14e6: 75 29                        	jne	0x1511 <kernel+0x71>
+    14e8: 8b 74 24 20                  	movl	32(%rsp), %esi
+    14ec: bf 0f 00 00 00               	movl	$15, %edi
+    14f1: e8 5a fb ff ff               	callq	0x1050 <kolt_mixed_trace@plt>
+    14f6: 48 8b 54 24 08               	movq	8(%rsp), %rdx
+    14fb: 8b 4c 24 20                  	movl	32(%rsp), %ecx
+    14ff: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    1504: c7 02 02 00 00 00            	movl	$2, (%rdx)
+    150a: 89 08                        	movl	%ecx, (%rax)
+    150c: 48 83 c4 28                  	addq	$40, %rsp
+    1510: c3                           	retq
+    1511: 8b 44 24 1c                  	movl	28(%rsp), %eax
+    1515: 83 f8 00                     	cmpl	$0, %eax
+    1518: 74 29                        	je	0x1543 <kernel+0xa3>
+    151a: 8b 74 24 20                  	movl	32(%rsp), %esi
+    151e: bf 0d 00 00 00               	movl	$13, %edi
+    1523: e8 28 fb ff ff               	callq	0x1050 <kolt_mixed_trace@plt>
+    1528: 8b 74 24 1c                  	movl	28(%rsp), %esi
+    152c: 48 8b 54 24 08               	movq	8(%rsp), %rdx
+    1531: 8b 4c 24 20                  	movl	32(%rsp), %ecx
+    1535: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    153a: 89 32                        	movl	%esi, (%rdx)
+    153c: 89 08                        	movl	%ecx, (%rax)
+    153e: 48 83 c4 28                  	addq	$40, %rsp
+    1542: c3                           	retq
+    1543: 8b 74 24 20                  	movl	32(%rsp), %esi
+    1547: bf 02 00 00 00               	movl	$2, %edi
+    154c: e8 ff fa ff ff               	callq	0x1050 <kolt_mixed_trace@plt>
+    1551: 8b 74 24 20                  	movl	32(%rsp), %esi
+    1555: bf 03 00 00 00               	movl	$3, %edi
+    155a: e8 f1 fa ff ff               	callq	0x1050 <kolt_mixed_trace@plt>
+    155f: 48 8b 54 24 08               	movq	8(%rsp), %rdx
+    1564: 8b 4c 24 20                  	movl	32(%rsp), %ecx
+    1568: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    156d: c7 02 00 00 00 00            	movl	$0, (%rdx)
+    1573: 89 08                        	movl	%ecx, (%rax)
+    1575: 48 83 c4 28                  	addq	$40, %rsp
+    1579: c3                           	retq
+
+Disassembly of section .fini:
+
+000000000000157c <_fini>:
+    157c: f3 0f 1e fa                  	endbr64
+    1580: 48 83 ec 08                  	subq	$8, %rsp
+    1584: 48 83 c4 08                  	addq	$8, %rsp
+    1588: c3                           	retq
+--- stderr ---

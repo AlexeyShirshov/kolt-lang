@@ -1,0 +1,77 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/host-out/LendHost.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:24:39Z
+env_overrides={'DOTNET_TieredCompilation': '0', 'LD_LIBRARY_PATH': '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/host-out'}
+---
+RUN pid=1093793 tid=1
+OWNER_ALLOC addr=0x5C934B338E50
+SNAPSHOT init addr=0x5C934B338E50 values=[10,20,30,40,50,60,70,80] sum=360
+LEND_OPEN mode=shared buf=0x5c934b338e50 token=1 len=8
+LEND_CLOSE mode=shared buf=0x5c934b338e50 token=1
+RESULT shared_sum=360
+CHECK shared_sum==360 PASS
+SNAPSHOT shared_after addr=0x5C934B338E50 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK shared_after==init PASS
+LEND_OPEN mode=shared buf=0x5c934b338e50 token=2 len=8
+RESULT token_shared=2
+CHECK shared_token>0 PASS
+LEND_DENY_WRITE buf=0x5c934b338e50 token=2 reason=shared-token
+RESULT probe_write_shared_token=-12
+CHECK probe_write_shared_token==-12 PASS
+SNAPSHOT write_deny_shared addr=0x5C934B338E50 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK write_deny_shared==init PASS
+RESULT probe_read_shared_token=360
+CHECK probe_read_shared_token==360 PASS
+LEND_DENY_ACQUIRE mode=mutable buf=0x5c934b338e50 len=8 reason=borrow-active
+RESULT acquire_mutable_during_shared=0
+CHECK acquire_mutable_during_shared==0 PASS
+LEND_CLOSE mode=shared buf=0x5c934b338e50 token=2
+RESULT release_shared=1
+CHECK release_shared==1 PASS
+LEND_DENY_WRITE buf=0x5c934b338e50 token=2 reason=not-active-token
+RESULT probe_write_stale_shared=-12
+CHECK probe_write_stale_shared==-12 PASS
+LEND_DENY_READ buf=0x5c934b338e50 token=2 reason=not-active-token
+RESULT probe_read_stale_shared=-11
+CHECK probe_read_stale_shared==-11 PASS
+SNAPSHOT stale_shared_after addr=0x5C934B338E50 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK stale_shared_after==init PASS
+LEND_OPEN mode=mutable buf=0x5c934b338e50 token=3 len=8
+RESULT token_mutable=3
+CHECK mutable_token>0_and_fresh PASS
+LEND_DENY_ACQUIRE mode=shared buf=0x5c934b338e50 len=8 reason=mutable-active
+RESULT acquire_shared_during_mutable=0
+CHECK acquire_shared_during_mutable==0 PASS
+LEND_DENY_ACQUIRE mode=mutable buf=0x5c934b338e50 len=8 reason=borrow-active
+RESULT acquire_mutable_during_mutable=0
+CHECK acquire_mutable_during_mutable==0 PASS
+RESULT probe_write_mutable_token=8
+CHECK probe_write_mutable_token==8 PASS
+SNAPSHOT mutable_held_after addr=0x5C934B338E50 values=[17,27,37,47,57,67,77,87] sum=416
+CHECK mutable_held_after==init+7 PASS
+LEND_CLOSE mode=mutable buf=0x5c934b338e50 token=3
+RESULT release_mutable=1
+CHECK release_mutable==1 PASS
+LEND_DENY_WRITE buf=0x5c934b338e50 token=3 reason=not-active-token
+RESULT probe_write_stale_mutable=-12
+CHECK probe_write_stale_mutable==-12 PASS
+SNAPSHOT stale_mutable_after addr=0x5C934B338E50 values=[17,27,37,47,57,67,77,87] sum=416
+CHECK stale_mutable_after==init+7 PASS
+LEND_OPEN mode=mutable buf=0x5c934b338e50 token=4 len=8
+LEND_CLOSE mode=mutable buf=0x5c934b338e50 token=4
+RESULT mutable_caller=8
+CHECK mutable_caller==8 PASS
+SNAPSHOT mutable_caller_after addr=0x5C934B338E50 values=[117,127,137,147,157,167,177,187] sum=1216
+CHECK mutable_caller_after==init+107 PASS
+LEND_OPEN mode=shared buf=0x5c934b338e50 token=5 len=8
+LEND_CLOSE mode=shared buf=0x5c934b338e50 token=5
+RESULT shared_sum_after_mutable=1216
+CHECK shared_sum_after_mutable==1216 PASS
+OWNER_REUSE addr=0x5C934B338E50 elem0=0xDEADBEEF
+CHECK owner_reuse_elem0_sentinel PASS
+SNAPSHOT owner_final_before_free addr=0x5C934B338E50 values=[-559038737,127,137,147,157,167,177,187] sum=-559037638
+CHECK owner_final_values PASS
+OWNER_FREED addr=0x5C934B338E50
+RUN_OK
+---
+exit=0 utc_end=2026-12-28T00:24:39Z

@@ -1,0 +1,1421 @@
+# Step 20 run 002: separated allocation accounting O0/direct/small (LD_PRELOAD interposer)
+run_id=step20-run-002
+started_utc=2026-12-27T15:23:09Z
+ended_utc=2026-12-27T15:23:07Z
+treatment=O0 opt -passes=default<O0> + llc -O0 on accepted Step 17 post-lowering; host20 direct/small only (static Op, marks-only tracing in window); alloctrace.so LD_PRELOAD interposes PLT malloc/calloc/realloc/free/memalign/aligned_alloc/posix_memalign/valloc/pvalloc/strdup/strndup/reallocarray process-wide (exe+libuv loop+libuv workers)
+boundary=per-read ITER_BEGIN..ITER_COMPLETE marks (preparation incl. buffer reset/uv_buf_init, entry/ramp, submit, in-flight wait incl. worker threads, callback: req cleanup, outcome, resume, destroy); uv_fs_open before first iteration and uv_fs_close after last are OUTSIDE the per-read boundary (once per process); warmup excluded by SNAPSHOT/iteration>=20 denominator
+classification=exactly one bucket per event by priority: frame(ramp caller+ptr==handle) > request(uv_fs_read bufs heap-copy callsite) > buffer(adapter caller+ptr==embedded buffer) > libuv(caller/libuv-next-frame, loop/worker sublabel) > adapter(exe adapter/host caller) > unattributed(other/instrumentation/libc-internal). Frees inherit the category of the allocation that produced the pointer; realloc removes oldptr mapping. Request/buffer embeddability is structural: static Op + nbufs=1 embedded branch in uv_fs_read disassembly.
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105 LD_LIBRARY_PATH_for_llvm_tools=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+input_sha256:
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step17/ir/post-lowering.ll sha256=8603e0bdc0a576c1168200c962bb143ed88bbb540f448e230bea9b59a2093551
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step17/ir/pre-lowering.ll sha256=a4e9a3356f67c4c04b27bccf9cd7f7f8f4e899e504fb61a447d688a7df28973a
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step17/src/gen17.cpp sha256=8bed5904340bef484de97b1c2f73983e4f3ffb65c4980459519d8ed620528638
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step17/src/host.cpp sha256=bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf0917234752d0a5a321c1d6029d
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/plan-step20-boundary.md sha256=450ec4408de0f14ffbfe70f5c56db45f7bb3cb4a8224073d85206a0c22792f2f
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/src/host20.cpp sha256=3512ecf517f620ad58182fc5e4588993863bd67a019dab4153fc199471f86ea7
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/src/alloctrace.c sha256=56683e64567fc107dabaee63a579168322c056e6c30ee9b85672466c062cb94a
+fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/input.txt len=20 sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01 hex=6c696275762d686f73742d73746570322d6f6b0a seed=67 warmup=20 measured=100
+versions={'llvm-config': (0, '14.0.0'), 'opt': (0, 'Ubuntu LLVM version 14.0.0'), 'llc': (0, 'Ubuntu LLVM version 14.0.0'), 'g++': (0, 'g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0'), 'gcc': (0, 'gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0'), 'python3': (0, 'Python 3.10.12')}
+libuv_path=/usr/lib/x86_64-linux-gnu/libuv.so.1.0.0 sha256=553416c6997adcb8b61eb6a15747736f5deccc6a79e5dca0e7747ba96703c750 size=198744 bufs_heap_return_offsets=['0x1cfa9']
+obj=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.o sha256=f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0 size=7200 ir=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.ll sha256=7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88 size=46589
+alloctrace_so=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/alloctrace.so sha256=bf11ee54c1af02acdd9a5796dd6f77de24ec510e698781d56feac51b4d08fdc4 size=47200 argv=['gcc', '-O2', '-g', '-fPIC', '-shared', '-fno-omit-frame-pointer', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/src/alloctrace.c', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/alloctrace.so', '-ldl', '-lpthread']
+host20_exe=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/host20 sha256=38cf6490236554175e0bd553f1557209d61a71476418baa84c8758b41da9e7c1 size=24136 argv=['g++', '-std=c++20', '-O2', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/src/host20.cpp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/host20', '-luv']
+host_run_argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/host20', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/input.txt', '67', '20', '100'] env_LD_PRELOAD=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/alloctrace.so env_ALLOC_TRACE_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/trace.bin host_exit=0
+host_start={'loop_owner_tid': '4141943', 'trace_loop_tid': '4141943', 'trace_present': '1', 'libuv_version': '1.43.0', 'seed': '67', 'warmup': '20', 'measured': '100', 'entry_mode': 'direct', 'selected_target': 'small', 'op_ptr': '0x61ca9dbed020', 'read_req_offset': '480', 'buffer_offset': '1365', 'buf_offset': '1432', 'open_req_offset': '40', 'close_req_offset': '920', 'op_sizeof': '1704', 'uv_fs_t_sizeof': '440', 'uv_buf_t_sizeof': '16', 'buffer_capacity': '64', 'read_nbufs': '1'}
+
+## measured totals (iteration>=warmup, ok=1)
+MEASURED category=frame alloc=100 bytes=4000 free=100 per_read_alloc_Q6=1000000 per_read_bytes_Q6=40000000
+MEASURED category=request alloc=0 bytes=0 free=0 per_read_alloc_Q6=0 per_read_bytes_Q6=0
+MEASURED category=buffer alloc=0 bytes=0 free=0 per_read_alloc_Q6=0 per_read_bytes_Q6=0
+MEASURED category=adapter alloc=0 bytes=0 free=0 per_read_alloc_Q6=0 per_read_bytes_Q6=0
+MEASURED category=libuv alloc=0 bytes=0 free=0 per_read_alloc_Q6=0 per_read_bytes_Q6=0
+MEASURED category=unattributed alloc=0 bytes=0 free=0 per_read_alloc_Q6=0 per_read_bytes_Q6=0
+
+## warmup totals (iteration<warmup, ok=1, context only)
+WARMUP category=frame alloc=20 bytes=800 free=20
+WARMUP category=request alloc=0 bytes=0 free=0
+WARMUP category=buffer alloc=0 bytes=0 free=0
+WARMUP category=adapter alloc=0 bytes=0 free=0
+WARMUP category=libuv alloc=0 bytes=0 free=0
+WARMUP category=unattributed alloc=0 bytes=0 free=0
+
+## measured sublabels (top 40)
+MEASURED_SUB frame:ramp+32 count=100
+
+## measured phase split
+MEASURED_PHASE frame:entry_pre_submit count=100
+
+## spread per iteration (measured)
+SPREAD category=frame {'alloc_values': [1], 'bytes_values': [40]}
+SPREAD category=request {'alloc_values': [0], 'bytes_values': [0]}
+SPREAD category=buffer {'alloc_values': [0], 'bytes_values': [0]}
+SPREAD category=adapter {'alloc_values': [0], 'bytes_values': [0]}
+SPREAD category=libuv {'alloc_values': [0], 'bytes_values': [0]}
+SPREAD category=unattributed {'alloc_values': [0], 'bytes_values': [0]}
+trace_records=1940 trace_bytes=263840 modules=[{'name': '(main)', 'base': 107522857795584, 'end': 107522857817872}, {'name': 'linux-vdso.so.1', 'base': 140478902349824, 'end': 140478902355158}, {'name': 'alloctrace.so', 'base': 140478902276096, 'end': 140478902313288}, {'name': 'libuv.so.1', 'base': 140478902042624, 'end': 140478902245072}, {'name': 'libc.so.6', 'base': 140478899027968, 'end': 140478901292624}, {'name': 'ld-linux-x86-64.so.2', 'base': 140478902358016, 'end': 140478902600408}, {'name': 'libgcc_s.so.1', 'base': 140478901899264, 'end': 140478902026984}]
+
+checks:
+  PASS gen17_sha 8bed5904340bef484de97b1c2f73983e4f3ffb65c4980459519d8ed620528638
+  PASS host17_sha_preserved bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf0917234752d0a5a321c1d6029d
+  PASS pre_sha a4e9a3356f67c4c04b27bccf9cd7f7f8f4e899e504fb61a447d688a7df28973a
+  PASS post_sha 8603e0bdc0a576c1168200c962bb143ed88bbb540f448e230bea9b59a2093551
+  PASS plan_sha 450ec4408de0f14ffbfe70f5c56db45f7bb3cb4a8224073d85206a0c22792f2f
+  PASS fixture seed=67
+  PASS git_binding /home/alex/sources/kolt-lang-worktrees/issue-104-105 931e353f53a6879b3202f5ff6c87d1bf0952717e experiment/104-105-native-async
+  PASS kit_llvm-config_version_exit0 14.0.0
+  PASS kit_opt_version_exit0 Ubuntu LLVM version 14.0.0
+  PASS kit_llc_version_exit0 Ubuntu LLVM version 14.0.0
+  PASS tool_g++_version_exit0 g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+  PASS tool_gcc_version_exit0 gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+  PASS tool_python3_version_exit0 Python 3.10.12
+  PASS o0_opt_exit0 exit=0
+  PASS o0_ir_verify_exit0 exit=0
+  PASS o0_ll_sha_step17_canonical 7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88
+  PASS o0_llc_exit0 exit=0
+  PASS o0_obj_sha_step17_canonical f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0
+  PASS obj_inspect_nm_S_exit0 exit=0
+  PASS obj_inspect_nm_u_exit0 exit=0
+  PASS obj_inspect_objdump_dr_exit0 exit=0
+  PASS obj_undefined_needed 
+  PASS obj_direct_small_calls_ramp  |      260: 50                           	pushq	%rax |      261: e8 00 00 00 00               	callq	0x266 <call_entry_direct_small+0x6> | 		0000000000000262:  R_X86
+  PASS libuv_file /usr/lib/x86_64-linux-gnu/libuv.so.1.0.0 sha256=553416c6997adcb8b61eb6a15747736f5deccc6a79e5dca0e7747ba96703c750 size=198744
+  PASS libuv_uv_fs_read_disasm_exit0 exit=0
+  PASS libuv_nbufs_le4_embedded_branch 
+  PASS libuv_bufs_embedded_offset_0x178 
+  PASS libuv_bufs_heap_callsite_present_gt4 returns=['0x1cfa9']
+  PASS alloctrace_build_exit0 exit=0 stderr=
+  PASS host20_build_exit0 exit=0 stderr=
+  PASS host20_no_wrap_flags 
+  PASS exe_nm_exit0 exit=0
+  PASS exe_defines_suspend_read_small suspend_read_small
+  PASS exe_defines_call_entry_direct_small call_entry_direct_small
+  PASS exe_defines_adapter_submit_read adapter_submit_read
+  PASS exe_defines_adapter_coro_done adapter_coro_done
+  PASS exe_defines_adapter_resume_or_destroy adapter_resume_or_destroy
+  PASS exe_undefined_uv_fs_read 
+  PASS exe_no_wrap_malloc 
+  PASS exe_links_libuv_so 	linux-vdso.so.1 (0x00007c7c47892000) 	libuv.so.1 => /lib/x86_64-linux-gnu/libuv.so.1 (0x00007c7c4784b000) 	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007c7c47600000) 	/lib64/ld-linux-x86-64.so
+  PASS host_exit0 exit=0 timeout=False stderr=
+  PASS host_result_ok {'RESULT': 'OK', 'MODE': 'generated_coroutine_separated_read_allocations'}
+  PASS host_counts 
+  PASS host_trace_present 10
+  PASS host_structural_sizes {'loop_owner_tid': '4141943', 'trace_loop_tid': '4141943', 'trace_present': '1', 'libuv_version': '1.43.0', 'seed': '67', 'warmup': '20', 'measured': '100', 'entry_mode': 'direct', 'selected_target': 'small', 'op_ptr': '0x61ca9dbed020', 'read_req_offset': '480', 'buffer_offset': '1365', 'buf_offset': '1432', 'open_req_offset': '40', 'close_req_offset': '920', 'op_sizeof': '1704', 'uv_fs_t_sizeof': '440', 'uv_buf_t_sizeof': '16', 'buffer_capacity': '64', 'read_nbufs': '1'}
+  PASS host_structural_offsets_distinct {'read_req_offset': '480', 'buffer_offset': '1365', 'buf_offset': '1432', 'open_req_offset': '40', 'close_req_offset': '920'}
+  PASS host_trace_file_nonempty size=263840
+  PASS trace_seq_strictly_increasing records=1940
+  PASS trace_modules_include_libuv_libc_exe_preload ['(main)', 'linux-vdso.so.1', 'alloctrace.so', 'libuv.so.1', 'libc.so.6', 'ld-linux-x86-64.so.2', 'libgcc_s.so.1']
+  PASS trace_snapshot_once_at_warmup [20]
+  PASS trace_windows_all_iters n=120
+  PASS trace_mark_sequence_each_window 
+  PASS trace_submit_rc0_all 
+  PASS trace_callback_result20_all 
+  PASS trace_ramp_pending_all 
+  PASS trace_resume_done_all 
+  PASS trace_outcome_tag1_count20_all 
+  PASS trace_iter_ok_all 
+  PASS denominator_trace_eq_host trace=100
+  PASS trace_no_iter_mismatch mismatch=0
+  PASS measured_frame_1x40_per_read {'alloc': 100, 'bytes': 4000, 'free': 100}
+  PASS warmup_frame_1x40_per_read {'alloc': 20, 'bytes': 800, 'free': 20}
+  PASS measured_total_partition_alloc 
+  PASS measured_total_partition_bytes 
+  PASS measured_partition_vs_raw_events raw_alloc=100 raw_bytes=4000
+  PASS measured_spread_request_recorded {'alloc_values': [0], 'bytes_values': [0]}
+  PASS measured_spread_buffer_recorded {'alloc_values': [0], 'bytes_values': [0]}
+  PASS measured_spread_adapter_recorded {'alloc_values': [0], 'bytes_values': [0]}
+  PASS measured_spread_libuv_recorded {'alloc_values': [0], 'bytes_values': [0]}
+  PASS measured_spread_unattributed_recorded {'alloc_values': [0], 'bytes_values': [0]}
+  PASS measured_frame_spread_degenerate {'alloc_values': [1], 'bytes_values': [40]}
+  PASS trace_dropped_zero_after_snapshot at_snapshot=10 at_host_end=10 summary=10 (pre-snapshot drops are startup/warmup coverage, excluded by the snapshot boundary)
+  PASS worker_tids_inside_measured_recorded worker_tids=[] loop_tid=4141943
+checks_passed=73/73 checks_failed=0
+--- command records ---
+
+[git top] argv=['git', 'rev-parse', '--show-toplevel'] -> exit 0 timeout=False
+stdout:
+/home/alex/sources/kolt-lang-worktrees/issue-104-105
+
+[git head] argv=['git', 'rev-parse', 'HEAD'] -> exit 0 timeout=False
+stdout:
+931e353f53a6879b3202f5ff6c87d1bf0952717e
+
+[git branch] argv=['git', 'branch', '--show-current'] -> exit 0 timeout=False
+stdout:
+experiment/104-105-native-async
+
+[llvm-config --version] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--version'] -> exit 0 timeout=False
+stdout:
+14.0.0
+
+[opt --version] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '--version'] -> exit 0 timeout=False
+stdout:
+Ubuntu LLVM version 14.0.0
+  
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver3
+
+[llc --version] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc', '--version'] -> exit 0 timeout=False
+stdout:
+Ubuntu LLVM version 14.0.0
+  
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver3
+
+  Registered Targets:
+    aarch64    - AArch64 (little endian)
+    aarch64_32 - AArch64 (little endian ILP32)
+    aarch64_be - AArch64 (big endian)
+    amdgcn     - AMD GCN GPUs
+    arm        - ARM
+    arm64      - ARM64 (little endian)
+    arm64_32   - ARM64 (little endian ILP32)
+    armeb      - ARM (big endian)
+    avr        - Atmel AVR Microcontroller
+    bpf        - BPF (host endian)
+    bpfeb      - BPF (big endian)
+    bpfel      - BPF (little endian)
+    hexagon    - Hexagon
+    lanai      - Lanai
+    m68k       - Motorola 68000 family
+    mips       - MIPS (32-bit big endian)
+    mips64     - MIPS (64-bit big endian)
+    mips64el   - MIPS (64-bit little endian)
+    mipsel     - MIPS (32-bit little endian)
+    msp430     - MSP430 [experimental]
+    nvptx      - NVIDIA PTX 32-bit
+    nvptx64    - NVIDIA PTX 64-bit
+    ppc32      - PowerPC 32
+    ppc32le    - PowerPC 32 LE
+    ppc64      - PowerPC 64
+    ppc64le    - PowerPC 64 LE
+    r600       - AMD GPUs HD2XXX-HD6XXX
+    riscv32    - 32-bit RISC-V
+    riscv64    - 64-bit RISC-V
+    sparc      - Sparc
+    sparcel    - Sparc LE
+    sparcv9    - Sparc V9
+    systemz    - SystemZ
+    thumb      - Thumb
+    thumbeb    - Thumb (big endian)
+    ve         - VE
+    wasm32     - WebAssembly 32-bit
+    wasm64     - WebAssembly 64-bit
+    x86        - 32-bit X86: Pentium-Pro and above
+    x86-64     - 64-bit X86: EM64T and AMD64
+    xcore      - XCore
+
+[g++ --version] argv=['g++', '--version'] -> exit 0 timeout=False
+stdout:
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+[gcc --version] argv=['gcc', '--version'] -> exit 0 timeout=False
+stdout:
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+[python3 --version] argv=['python3', '--version'] -> exit 0 timeout=False
+stdout:
+Python 3.10.12
+
+[opt o0] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-passes=default<O0>', '-S', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step17/ir/post-lowering.ll', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.ll'] -> exit 0 timeout=False
+stdout:
+(empty)
+
+[opt verify o0] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-passes=verify', '-S', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.ll', '-o', '/dev/null'] -> exit 0 timeout=False
+stdout:
+(empty)
+
+[llc o0] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', '-relocation-model=pic', '-O0', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.ll', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.o'] -> exit 0 timeout=False
+stdout:
+(empty)
+
+[obj inspect nm_S] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-S', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.o'] -> exit 0 timeout=False
+stdout:
+                                  U adapter_cleanup_request_once
+                                  U adapter_copied_first_byte
+00000000000002b0 000000000000000a T adapter_coro_done
+                                  U adapter_live_checksum
+                                  U adapter_live_word
+                                  U adapter_outcome_count
+                                  U adapter_outcome_tag
+                                  U adapter_publish_submit_rejected
+00000000000002c0 0000000000000027 T adapter_resume_or_destroy
+                                  U adapter_store_result_valid
+                                  U adapter_submit_read
+0000000000000270 0000000000000008 T call_entry_direct_large
+0000000000000260 0000000000000008 T call_entry_direct_small
+0000000000000280 000000000000002d T call_entry_indirect
+                                  U free
+                                  U malloc
+00000000000000d0 0000000000000187 T suspend_read_large
+0000000000000960 00000000000001b3 t suspend_read_large.cleanup
+0000000000000790 00000000000001c2 t suspend_read_large.destroy
+00000000000005f0 000000000000019f t suspend_read_large.resume
+0000000000000000 00000000000000c7 T suspend_read_small
+00000000000004f0 00000000000000f7 t suspend_read_small.cleanup
+00000000000003e0 0000000000000106 t suspend_read_small.destroy
+00000000000002f0 00000000000000e3 t suspend_read_small.resume
+
+[obj inspect nm_u] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-u', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.o'] -> exit 0 timeout=False
+stdout:
+                 U adapter_cleanup_request_once
+                 U adapter_copied_first_byte
+                 U adapter_live_checksum
+                 U adapter_live_word
+                 U adapter_outcome_count
+                 U adapter_outcome_tag
+                 U adapter_publish_submit_rejected
+                 U adapter_store_result_valid
+                 U adapter_submit_read
+                 U free
+                 U malloc
+
+[obj inspect objdump_dr] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-dr', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.o'] -> exit 0 timeout=False
+stdout:
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <suspend_read_small>:
+       0: 48 83 ec 38                  	subq	$56, %rsp
+       4: 89 7c 24 1c                  	movl	%edi, 28(%rsp)
+       8: 48 89 74 24 10               	movq	%rsi, 16(%rsp)
+       d: 48 89 54 24 08               	movq	%rdx, 8(%rsp)
+      12: b8 28 00 00 00               	movl	$40, %eax
+      17: 89 c0                        	movl	%eax, %eax
+      19: 89 c7                        	movl	%eax, %edi
+      1b: e8 00 00 00 00               	callq	0x20 <suspend_read_small+0x20>
+		000000000000001c:  R_X86_64_PLT32	malloc-0x4
+      20: 48 8b 54 24 08               	movq	8(%rsp), %rdx
+      25: 48 8b 74 24 10               	movq	16(%rsp), %rsi
+      2a: 8b 7c 24 1c                  	movl	28(%rsp), %edi
+      2e: 48 89 44 24 20               	movq	%rax, 32(%rsp)
+      33: 48 89 c1                     	movq	%rax, %rcx
+      36: 48 89 4c 24 28               	movq	%rcx, 40(%rsp)
+      3b: 48 8d 0d ae 02 00 00         	leaq	686(%rip), %rcx         # 0x2f0 <suspend_read_small.resume>
+      42: 48 89 08                     	movq	%rcx, (%rax)
+      45: 41 b1 01                     	movb	$1, %r9b
+      48: 48 8d 0d a1 04 00 00         	leaq	1185(%rip), %rcx        # 0x4f0 <suspend_read_small.cleanup>
+      4f: 4c 8d 05 8a 03 00 00         	leaq	906(%rip), %r8          # 0x3e0 <suspend_read_small.destroy>
+      56: 41 f6 c1 01                  	testb	$1, %r9b
+      5a: 49 0f 45 c8                  	cmovneq	%r8, %rcx
+      5e: 48 89 48 08                  	movq	%rcx, 8(%rax)
+      62: 48 89 50 18                  	movq	%rdx, 24(%rax)
+      66: 48 89 70 10                  	movq	%rsi, 16(%rax)
+      6a: 89 78 20                     	movl	%edi, 32(%rax)
+      6d: c6 40 24 00                  	movb	$0, 36(%rax)
+      71: 48 8b 70 18                  	movq	24(%rax), %rsi
+      75: 48 8b 78 10                  	movq	16(%rax), %rdi
+      79: e8 00 00 00 00               	callq	0x7e <suspend_read_small+0x7e>
+		000000000000007a:  R_X86_64_PLT32	adapter_submit_read-0x4
+      7e: 89 44 24 34                  	movl	%eax, 52(%rsp)
+      82: 83 f8 00                     	cmpl	$0, %eax
+      85: 7d 36                        	jge	0xbd <suspend_read_small+0xbd>
+      87: 48 8b 44 24 28               	movq	40(%rsp), %rax
+      8c: 48 8b 78 10                  	movq	16(%rax), %rdi
+      90: 48 89 3c 24                  	movq	%rdi, (%rsp)
+      94: e8 00 00 00 00               	callq	0x99 <suspend_read_small+0x99>
+		0000000000000095:  R_X86_64_PLT32	adapter_cleanup_request_once-0x4
+      99: 8b 74 24 34                  	movl	52(%rsp), %esi
+      9d: 48 8b 3c 24                  	movq	(%rsp), %rdi
+      a1: e8 00 00 00 00               	callq	0xa6 <suspend_read_small+0xa6>
+		00000000000000a2:  R_X86_64_PLT32	adapter_publish_submit_rejected-0x4
+      a6: 48 8b 3c 24                  	movq	(%rsp), %rdi
+      aa: 31 f6                        	xorl	%esi, %esi
+      ac: e8 00 00 00 00               	callq	0xb1 <suspend_read_small+0xb1>
+		00000000000000ad:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+      b1: 48 8b 44 24 28               	movq	40(%rsp), %rax
+      b6: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+      bd: 48 8b 44 24 20               	movq	32(%rsp), %rax
+      c2: 48 83 c4 38                  	addq	$56, %rsp
+      c6: c3                           	retq
+      c7: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+
+00000000000000d0 <suspend_read_large>:
+      d0: 48 83 ec 38                  	subq	$56, %rsp
+      d4: 89 7c 24 14                  	movl	%edi, 20(%rsp)
+      d8: 48 89 74 24 20               	movq	%rsi, 32(%rsp)
+      dd: 48 89 54 24 08               	movq	%rdx, 8(%rsp)
+      e2: b8 48 00 00 00               	movl	$72, %eax
+      e7: 89 c0                        	movl	%eax, %eax
+      e9: 89 c7                        	movl	%eax, %edi
+      eb: e8 00 00 00 00               	callq	0xf0 <suspend_read_large+0x20>
+		00000000000000ec:  R_X86_64_PLT32	malloc-0x4
+      f0: 48 8b 54 24 08               	movq	8(%rsp), %rdx
+      f5: 8b 4c 24 14                  	movl	20(%rsp), %ecx
+      f9: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+      fe: 48 89 44 24 28               	movq	%rax, 40(%rsp)
+     103: 48 89 c6                     	movq	%rax, %rsi
+     106: 48 89 74 24 18               	movq	%rsi, 24(%rsp)
+     10b: 48 8d 35 de 04 00 00         	leaq	1246(%rip), %rsi        # 0x5f0 <suspend_read_large.resume>
+     112: 48 89 30                     	movq	%rsi, (%rax)
+     115: 41 b1 01                     	movb	$1, %r9b
+     118: 48 8d 35 41 08 00 00         	leaq	2113(%rip), %rsi        # 0x960 <suspend_read_large.cleanup>
+     11f: 4c 8d 05 6a 06 00 00         	leaq	1642(%rip), %r8         # 0x790 <suspend_read_large.destroy>
+     126: 41 f6 c1 01                  	testb	$1, %r9b
+     12a: 49 0f 45 f0                  	cmovneq	%r8, %rsi
+     12e: 48 89 70 08                  	movq	%rsi, 8(%rax)
+     132: 48 89 50 18                  	movq	%rdx, 24(%rax)
+     136: 48 89 78 10                  	movq	%rdi, 16(%rax)
+     13a: 89 48 20                     	movl	%ecx, 32(%rax)
+     13d: 31 f6                        	xorl	%esi, %esi
+     13f: e8 00 00 00 00               	callq	0x144 <suspend_read_large+0x74>
+		0000000000000140:  R_X86_64_PLT32	adapter_live_word-0x4
+     144: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     149: 89 c1                        	movl	%eax, %ecx
+     14b: 48 8b 44 24 28               	movq	40(%rsp), %rax
+     150: 89 48 24                     	movl	%ecx, 36(%rax)
+     153: be 01 00 00 00               	movl	$1, %esi
+     158: e8 00 00 00 00               	callq	0x15d <suspend_read_large+0x8d>
+		0000000000000159:  R_X86_64_PLT32	adapter_live_word-0x4
+     15d: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     162: 89 c1                        	movl	%eax, %ecx
+     164: 48 8b 44 24 28               	movq	40(%rsp), %rax
+     169: 89 48 28                     	movl	%ecx, 40(%rax)
+     16c: be 02 00 00 00               	movl	$2, %esi
+     171: e8 00 00 00 00               	callq	0x176 <suspend_read_large+0xa6>
+		0000000000000172:  R_X86_64_PLT32	adapter_live_word-0x4
+     176: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     17b: 89 c1                        	movl	%eax, %ecx
+     17d: 48 8b 44 24 28               	movq	40(%rsp), %rax
+     182: 89 48 2c                     	movl	%ecx, 44(%rax)
+     185: be 03 00 00 00               	movl	$3, %esi
+     18a: e8 00 00 00 00               	callq	0x18f <suspend_read_large+0xbf>
+		000000000000018b:  R_X86_64_PLT32	adapter_live_word-0x4
+     18f: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     194: 89 c1                        	movl	%eax, %ecx
+     196: 48 8b 44 24 28               	movq	40(%rsp), %rax
+     19b: 89 48 30                     	movl	%ecx, 48(%rax)
+     19e: be 04 00 00 00               	movl	$4, %esi
+     1a3: e8 00 00 00 00               	callq	0x1a8 <suspend_read_large+0xd8>
+		00000000000001a4:  R_X86_64_PLT32	adapter_live_word-0x4
+     1a8: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     1ad: 89 c1                        	movl	%eax, %ecx
+     1af: 48 8b 44 24 28               	movq	40(%rsp), %rax
+     1b4: 89 48 34                     	movl	%ecx, 52(%rax)
+     1b7: be 05 00 00 00               	movl	$5, %esi
+     1bc: e8 00 00 00 00               	callq	0x1c1 <suspend_read_large+0xf1>
+		00000000000001bd:  R_X86_64_PLT32	adapter_live_word-0x4
+     1c1: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     1c6: 89 c1                        	movl	%eax, %ecx
+     1c8: 48 8b 44 24 28               	movq	40(%rsp), %rax
+     1cd: 89 48 38                     	movl	%ecx, 56(%rax)
+     1d0: be 06 00 00 00               	movl	$6, %esi
+     1d5: e8 00 00 00 00               	callq	0x1da <suspend_read_large+0x10a>
+		00000000000001d6:  R_X86_64_PLT32	adapter_live_word-0x4
+     1da: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     1df: 89 c1                        	movl	%eax, %ecx
+     1e1: 48 8b 44 24 28               	movq	40(%rsp), %rax
+     1e6: 89 48 3c                     	movl	%ecx, 60(%rax)
+     1e9: be 07 00 00 00               	movl	$7, %esi
+     1ee: e8 00 00 00 00               	callq	0x1f3 <suspend_read_large+0x123>
+		00000000000001ef:  R_X86_64_PLT32	adapter_live_word-0x4
+     1f3: 89 c1                        	movl	%eax, %ecx
+     1f5: 48 8b 44 24 28               	movq	40(%rsp), %rax
+     1fa: 89 48 40                     	movl	%ecx, 64(%rax)
+     1fd: c6 40 44 00                  	movb	$0, 68(%rax)
+     201: 48 8b 70 18                  	movq	24(%rax), %rsi
+     205: 48 8b 78 10                  	movq	16(%rax), %rdi
+     209: e8 00 00 00 00               	callq	0x20e <suspend_read_large+0x13e>
+		000000000000020a:  R_X86_64_PLT32	adapter_submit_read-0x4
+     20e: 89 44 24 34                  	movl	%eax, 52(%rsp)
+     212: 83 f8 00                     	cmpl	$0, %eax
+     215: 7d 36                        	jge	0x24d <suspend_read_large+0x17d>
+     217: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     21c: 48 8b 78 10                  	movq	16(%rax), %rdi
+     220: 48 89 3c 24                  	movq	%rdi, (%rsp)
+     224: e8 00 00 00 00               	callq	0x229 <suspend_read_large+0x159>
+		0000000000000225:  R_X86_64_PLT32	adapter_cleanup_request_once-0x4
+     229: 8b 74 24 34                  	movl	52(%rsp), %esi
+     22d: 48 8b 3c 24                  	movq	(%rsp), %rdi
+     231: e8 00 00 00 00               	callq	0x236 <suspend_read_large+0x166>
+		0000000000000232:  R_X86_64_PLT32	adapter_publish_submit_rejected-0x4
+     236: 48 8b 3c 24                  	movq	(%rsp), %rdi
+     23a: 31 f6                        	xorl	%esi, %esi
+     23c: e8 00 00 00 00               	callq	0x241 <suspend_read_large+0x171>
+		000000000000023d:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     241: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     246: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     24d: 48 8b 44 24 28               	movq	40(%rsp), %rax
+     252: 48 83 c4 38                  	addq	$56, %rsp
+     256: c3                           	retq
+     257: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+
+0000000000000260 <call_entry_direct_small>:
+     260: 50                           	pushq	%rax
+     261: e8 00 00 00 00               	callq	0x266 <call_entry_direct_small+0x6>
+		0000000000000262:  R_X86_64_PLT32	suspend_read_small-0x4
+     266: 59                           	popq	%rcx
+     267: c3                           	retq
+     268: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+0000000000000270 <call_entry_direct_large>:
+     270: 50                           	pushq	%rax
+     271: e8 00 00 00 00               	callq	0x276 <call_entry_direct_large+0x6>
+		0000000000000272:  R_X86_64_PLT32	suspend_read_large-0x4
+     276: 59                           	popq	%rcx
+     277: c3                           	retq
+     278: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+0000000000000280 <call_entry_indirect>:
+     280: 48 83 ec 18                  	subq	$24, %rsp
+     284: 48 89 0c 24                  	movq	%rcx, (%rsp)
+     288: 48 89 d0                     	movq	%rdx, %rax
+     28b: 48 8b 14 24                  	movq	(%rsp), %rdx
+     28f: 48 89 44 24 08               	movq	%rax, 8(%rsp)
+     294: 89 f0                        	movl	%esi, %eax
+     296: 48 8b 74 24 08               	movq	8(%rsp), %rsi
+     29b: 89 44 24 14                  	movl	%eax, 20(%rsp)
+     29f: 48 89 f8                     	movq	%rdi, %rax
+     2a2: 8b 7c 24 14                  	movl	20(%rsp), %edi
+     2a6: ff d0                        	callq	*%rax
+     2a8: 48 83 c4 18                  	addq	$24, %rsp
+     2ac: c3                           	retq
+     2ad: 0f 1f 00                     	nopl	(%rax)
+
+00000000000002b0 <adapter_coro_done>:
+     2b0: 48 8b 07                     	movq	(%rdi), %rax
+     2b3: 48 85 c0                     	testq	%rax, %rax
+     2b6: 0f 94 c0                     	sete	%al
+     2b9: c3                           	retq
+     2ba: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+
+00000000000002c0 <adapter_resume_or_destroy>:
+     2c0: 50                           	pushq	%rax
+     2c1: 48 89 3c 24                  	movq	%rdi, (%rsp)
+     2c5: 40 88 f0                     	movb	%sil, %al
+     2c8: a8 01                        	testb	$1, %al
+     2ca: 75 0f                        	jne	0x2db <adapter_resume_or_destroy+0x1b>
+     2cc: eb 02                        	jmp	0x2d0 <adapter_resume_or_destroy+0x10>
+     2ce: 58                           	popq	%rax
+     2cf: c3                           	retq
+     2d0: 48 8b 04 24                  	movq	(%rsp), %rax
+     2d4: 48 89 c7                     	movq	%rax, %rdi
+     2d7: ff 10                        	callq	*(%rax)
+     2d9: eb f3                        	jmp	0x2ce <adapter_resume_or_destroy+0xe>
+     2db: 48 8b 04 24                  	movq	(%rsp), %rax
+     2df: 48 89 c7                     	movq	%rax, %rdi
+     2e2: ff 50 08                     	callq	*8(%rax)
+     2e5: eb e7                        	jmp	0x2ce <adapter_resume_or_destroy+0xe>
+     2e7: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+
+00000000000002f0 <suspend_read_small.resume>:
+     2f0: 48 83 ec 28                  	subq	$40, %rsp
+     2f4: 48 89 7c 24 18               	movq	%rdi, 24(%rsp)
+     2f9: 48 89 7c 24 20               	movq	%rdi, 32(%rsp)
+     2fe: e9 cb 00 00 00               	jmp	0x3ce <suspend_read_small.resume+0xde>
+     303: eb 00                        	jmp	0x305 <suspend_read_small.resume+0x15>
+     305: eb 00                        	jmp	0x307 <suspend_read_small.resume+0x17>
+     307: b0 01                        	movb	$1, %al
+     309: 84 c0                        	testb	%al, %al
+     30b: 75 11                        	jne	0x31e <suspend_read_small.resume+0x2e>
+     30d: eb 00                        	jmp	0x30f <suspend_read_small.resume+0x1f>
+     30f: 31 c0                        	xorl	%eax, %eax
+     311: 84 c0                        	testb	%al, %al
+     313: 0f 85 99 00 00 00            	jne	0x3b2 <suspend_read_small.resume+0xc2>
+     319: e9 a9 00 00 00               	jmp	0x3c7 <suspend_read_small.resume+0xd7>
+     31e: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     323: 48 8b 78 10                  	movq	16(%rax), %rdi
+     327: e8 00 00 00 00               	callq	0x32c <suspend_read_small.resume+0x3c>
+		0000000000000328:  R_X86_64_PLT32	adapter_outcome_tag-0x4
+     32c: 83 f8 01                     	cmpl	$1, %eax
+     32f: 74 12                        	je	0x343 <suspend_read_small.resume+0x53>
+     331: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     336: 48 8b 78 10                  	movq	16(%rax), %rdi
+     33a: 31 f6                        	xorl	%esi, %esi
+     33c: e8 00 00 00 00               	callq	0x341 <suspend_read_small.resume+0x51>
+		000000000000033d:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     341: eb 4d                        	jmp	0x390 <suspend_read_small.resume+0xa0>
+     343: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     348: 48 8b 78 10                  	movq	16(%rax), %rdi
+     34c: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+     351: 8b 40 20                     	movl	32(%rax), %eax
+     354: 83 c0 29                     	addl	$41, %eax
+     357: 89 44 24 08                  	movl	%eax, 8(%rsp)
+     35b: e8 00 00 00 00               	callq	0x360 <suspend_read_small.resume+0x70>
+		000000000000035c:  R_X86_64_PLT32	adapter_outcome_count-0x4
+     360: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+     365: 89 44 24 0c                  	movl	%eax, 12(%rsp)
+     369: e8 00 00 00 00               	callq	0x36e <suspend_read_small.resume+0x7e>
+		000000000000036a:  R_X86_64_PLT32	adapter_copied_first_byte-0x4
+     36e: 8b 54 24 08                  	movl	8(%rsp), %edx
+     372: 8b 4c 24 0c                  	movl	12(%rsp), %ecx
+     376: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+     37b: 38 d0                        	cmpb	%dl, %al
+     37d: 0f 94 c0                     	sete	%al
+     380: 83 f9 00                     	cmpl	$0, %ecx
+     383: 0f 95 c1                     	setne	%cl
+     386: 20 c8                        	andb	%cl, %al
+     388: 0f b6 f0                     	movzbl	%al, %esi
+     38b: e8 00 00 00 00               	callq	0x390 <suspend_read_small.resume+0xa0>
+		000000000000038c:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     390: eb 00                        	jmp	0x392 <suspend_read_small.resume+0xa2>
+     392: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     397: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     39e: eb 00                        	jmp	0x3a0 <suspend_read_small.resume+0xb0>
+     3a0: eb 00                        	jmp	0x3a2 <suspend_read_small.resume+0xb2>
+     3a2: 31 c0                        	xorl	%eax, %eax
+     3a4: 84 c0                        	testb	%al, %al
+     3a6: 75 0a                        	jne	0x3b2 <suspend_read_small.resume+0xc2>
+     3a8: eb 00                        	jmp	0x3aa <suspend_read_small.resume+0xba>
+     3aa: 31 c0                        	xorl	%eax, %eax
+     3ac: 84 c0                        	testb	%al, %al
+     3ae: 75 02                        	jne	0x3b2 <suspend_read_small.resume+0xc2>
+     3b0: eb 15                        	jmp	0x3c7 <suspend_read_small.resume+0xd7>
+     3b2: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     3b7: 48 83 f8 00                  	cmpq	$0, %rax
+     3bb: 74 0a                        	je	0x3c7 <suspend_read_small.resume+0xd7>
+     3bd: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     3c2: e8 00 00 00 00               	callq	0x3c7 <suspend_read_small.resume+0xd7>
+		00000000000003c3:  R_X86_64_PLT32	free-0x4
+     3c7: eb 00                        	jmp	0x3c9 <suspend_read_small.resume+0xd9>
+     3c9: 48 83 c4 28                  	addq	$40, %rsp
+     3cd: c3                           	retq
+     3ce: e9 30 ff ff ff               	jmp	0x303 <suspend_read_small.resume+0x13>
+     3d3: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+     3dd: 0f 1f 00                     	nopl	(%rax)
+
+00000000000003e0 <suspend_read_small.destroy>:
+     3e0: 48 83 ec 28                  	subq	$40, %rsp
+     3e4: 48 89 7c 24 18               	movq	%rdi, 24(%rsp)
+     3e9: 48 89 7c 24 20               	movq	%rdi, 32(%rsp)
+     3ee: e9 e3 00 00 00               	jmp	0x4d6 <suspend_read_small.destroy+0xf6>
+     3f3: eb 00                        	jmp	0x3f5 <suspend_read_small.destroy+0x15>
+     3f5: eb 00                        	jmp	0x3f7 <suspend_read_small.destroy+0x17>
+     3f7: 31 c0                        	xorl	%eax, %eax
+     3f9: 84 c0                        	testb	%al, %al
+     3fb: 75 11                        	jne	0x40e <suspend_read_small.destroy+0x2e>
+     3fd: eb 00                        	jmp	0x3ff <suspend_read_small.destroy+0x1f>
+     3ff: b0 01                        	movb	$1, %al
+     401: 84 c0                        	testb	%al, %al
+     403: 0f 85 b1 00 00 00            	jne	0x4ba <suspend_read_small.destroy+0xda>
+     409: e9 c1 00 00 00               	jmp	0x4cf <suspend_read_small.destroy+0xef>
+     40e: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     413: 48 8b 78 10                  	movq	16(%rax), %rdi
+     417: e8 00 00 00 00               	callq	0x41c <suspend_read_small.destroy+0x3c>
+		0000000000000418:  R_X86_64_PLT32	adapter_outcome_tag-0x4
+     41c: 83 f8 01                     	cmpl	$1, %eax
+     41f: 74 12                        	je	0x433 <suspend_read_small.destroy+0x53>
+     421: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     426: 48 8b 78 10                  	movq	16(%rax), %rdi
+     42a: 31 f6                        	xorl	%esi, %esi
+     42c: e8 00 00 00 00               	callq	0x431 <suspend_read_small.destroy+0x51>
+		000000000000042d:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     431: eb 4d                        	jmp	0x480 <suspend_read_small.destroy+0xa0>
+     433: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     438: 48 8b 78 10                  	movq	16(%rax), %rdi
+     43c: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+     441: 8b 40 20                     	movl	32(%rax), %eax
+     444: 83 c0 29                     	addl	$41, %eax
+     447: 89 44 24 08                  	movl	%eax, 8(%rsp)
+     44b: e8 00 00 00 00               	callq	0x450 <suspend_read_small.destroy+0x70>
+		000000000000044c:  R_X86_64_PLT32	adapter_outcome_count-0x4
+     450: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+     455: 89 44 24 0c                  	movl	%eax, 12(%rsp)
+     459: e8 00 00 00 00               	callq	0x45e <suspend_read_small.destroy+0x7e>
+		000000000000045a:  R_X86_64_PLT32	adapter_copied_first_byte-0x4
+     45e: 8b 54 24 08                  	movl	8(%rsp), %edx
+     462: 8b 4c 24 0c                  	movl	12(%rsp), %ecx
+     466: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+     46b: 38 d0                        	cmpb	%dl, %al
+     46d: 0f 94 c0                     	sete	%al
+     470: 83 f9 00                     	cmpl	$0, %ecx
+     473: 0f 95 c1                     	setne	%cl
+     476: 20 c8                        	andb	%cl, %al
+     478: 0f b6 f0                     	movzbl	%al, %esi
+     47b: e8 00 00 00 00               	callq	0x480 <suspend_read_small.destroy+0xa0>
+		000000000000047c:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     480: eb 00                        	jmp	0x482 <suspend_read_small.destroy+0xa2>
+     482: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     487: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     48e: b0 ff                        	movb	$-1, %al
+     490: 88 44 24 07                  	movb	%al, 7(%rsp)
+     494: eb 08                        	jmp	0x49e <suspend_read_small.destroy+0xbe>
+     496: b0 01                        	movb	$1, %al
+     498: 88 44 24 07                  	movb	%al, 7(%rsp)
+     49c: eb 00                        	jmp	0x49e <suspend_read_small.destroy+0xbe>
+     49e: 8a 44 24 07                  	movb	7(%rsp), %al
+     4a2: 88 44 24 06                  	movb	%al, 6(%rsp)
+     4a6: 8a 44 24 06                  	movb	6(%rsp), %al
+     4aa: 84 c0                        	testb	%al, %al
+     4ac: 74 0c                        	je	0x4ba <suspend_read_small.destroy+0xda>
+     4ae: eb 00                        	jmp	0x4b0 <suspend_read_small.destroy+0xd0>
+     4b0: 8a 44 24 06                  	movb	6(%rsp), %al
+     4b4: 2c 01                        	subb	$1, %al
+     4b6: 74 02                        	je	0x4ba <suspend_read_small.destroy+0xda>
+     4b8: eb 15                        	jmp	0x4cf <suspend_read_small.destroy+0xef>
+     4ba: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     4bf: 48 83 f8 00                  	cmpq	$0, %rax
+     4c3: 74 0a                        	je	0x4cf <suspend_read_small.destroy+0xef>
+     4c5: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     4ca: e8 00 00 00 00               	callq	0x4cf <suspend_read_small.destroy+0xef>
+		00000000000004cb:  R_X86_64_PLT32	free-0x4
+     4cf: eb 00                        	jmp	0x4d1 <suspend_read_small.destroy+0xf1>
+     4d1: 48 83 c4 28                  	addq	$40, %rsp
+     4d5: c3                           	retq
+     4d6: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     4db: 48 83 38 00                  	cmpq	$0, (%rax)
+     4df: 74 b5                        	je	0x496 <suspend_read_small.destroy+0xb6>
+     4e1: e9 0d ff ff ff               	jmp	0x3f3 <suspend_read_small.destroy+0x13>
+     4e6: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+
+00000000000004f0 <suspend_read_small.cleanup>:
+     4f0: 48 83 ec 28                  	subq	$40, %rsp
+     4f4: 48 89 7c 24 20               	movq	%rdi, 32(%rsp)
+     4f9: e9 d9 00 00 00               	jmp	0x5d7 <suspend_read_small.cleanup+0xe7>
+     4fe: eb 00                        	jmp	0x500 <suspend_read_small.cleanup+0x10>
+     500: eb 00                        	jmp	0x502 <suspend_read_small.cleanup+0x12>
+     502: 31 c0                        	xorl	%eax, %eax
+     504: 84 c0                        	testb	%al, %al
+     506: 75 11                        	jne	0x519 <suspend_read_small.cleanup+0x29>
+     508: eb 00                        	jmp	0x50a <suspend_read_small.cleanup+0x1a>
+     50a: b0 01                        	movb	$1, %al
+     50c: 84 c0                        	testb	%al, %al
+     50e: 0f 85 b1 00 00 00            	jne	0x5c5 <suspend_read_small.cleanup+0xd5>
+     514: e9 b7 00 00 00               	jmp	0x5d0 <suspend_read_small.cleanup+0xe0>
+     519: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     51e: 48 8b 78 10                  	movq	16(%rax), %rdi
+     522: e8 00 00 00 00               	callq	0x527 <suspend_read_small.cleanup+0x37>
+		0000000000000523:  R_X86_64_PLT32	adapter_outcome_tag-0x4
+     527: 83 f8 01                     	cmpl	$1, %eax
+     52a: 74 12                        	je	0x53e <suspend_read_small.cleanup+0x4e>
+     52c: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     531: 48 8b 78 10                  	movq	16(%rax), %rdi
+     535: 31 f6                        	xorl	%esi, %esi
+     537: e8 00 00 00 00               	callq	0x53c <suspend_read_small.cleanup+0x4c>
+		0000000000000538:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     53c: eb 4d                        	jmp	0x58b <suspend_read_small.cleanup+0x9b>
+     53e: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     543: 48 8b 78 10                  	movq	16(%rax), %rdi
+     547: 48 89 7c 24 18               	movq	%rdi, 24(%rsp)
+     54c: 8b 40 20                     	movl	32(%rax), %eax
+     54f: 83 c0 29                     	addl	$41, %eax
+     552: 89 44 24 10                  	movl	%eax, 16(%rsp)
+     556: e8 00 00 00 00               	callq	0x55b <suspend_read_small.cleanup+0x6b>
+		0000000000000557:  R_X86_64_PLT32	adapter_outcome_count-0x4
+     55b: 48 8b 7c 24 18               	movq	24(%rsp), %rdi
+     560: 89 44 24 14                  	movl	%eax, 20(%rsp)
+     564: e8 00 00 00 00               	callq	0x569 <suspend_read_small.cleanup+0x79>
+		0000000000000565:  R_X86_64_PLT32	adapter_copied_first_byte-0x4
+     569: 8b 54 24 10                  	movl	16(%rsp), %edx
+     56d: 8b 4c 24 14                  	movl	20(%rsp), %ecx
+     571: 48 8b 7c 24 18               	movq	24(%rsp), %rdi
+     576: 38 d0                        	cmpb	%dl, %al
+     578: 0f 94 c0                     	sete	%al
+     57b: 83 f9 00                     	cmpl	$0, %ecx
+     57e: 0f 95 c1                     	setne	%cl
+     581: 20 c8                        	andb	%cl, %al
+     583: 0f b6 f0                     	movzbl	%al, %esi
+     586: e8 00 00 00 00               	callq	0x58b <suspend_read_small.cleanup+0x9b>
+		0000000000000587:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     58b: eb 00                        	jmp	0x58d <suspend_read_small.cleanup+0x9d>
+     58d: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     592: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     599: b0 ff                        	movb	$-1, %al
+     59b: 88 44 24 0f                  	movb	%al, 15(%rsp)
+     59f: eb 08                        	jmp	0x5a9 <suspend_read_small.cleanup+0xb9>
+     5a1: b0 01                        	movb	$1, %al
+     5a3: 88 44 24 0f                  	movb	%al, 15(%rsp)
+     5a7: eb 00                        	jmp	0x5a9 <suspend_read_small.cleanup+0xb9>
+     5a9: 8a 44 24 0f                  	movb	15(%rsp), %al
+     5ad: 88 44 24 0e                  	movb	%al, 14(%rsp)
+     5b1: 8a 44 24 0e                  	movb	14(%rsp), %al
+     5b5: 84 c0                        	testb	%al, %al
+     5b7: 74 0c                        	je	0x5c5 <suspend_read_small.cleanup+0xd5>
+     5b9: eb 00                        	jmp	0x5bb <suspend_read_small.cleanup+0xcb>
+     5bb: 8a 44 24 0e                  	movb	14(%rsp), %al
+     5bf: 2c 01                        	subb	$1, %al
+     5c1: 74 02                        	je	0x5c5 <suspend_read_small.cleanup+0xd5>
+     5c3: eb 0b                        	jmp	0x5d0 <suspend_read_small.cleanup+0xe0>
+     5c5: eb 09                        	jmp	0x5d0 <suspend_read_small.cleanup+0xe0>
+     5c7: 31 c0                        	xorl	%eax, %eax
+     5c9: 89 c7                        	movl	%eax, %edi
+     5cb: e8 00 00 00 00               	callq	0x5d0 <suspend_read_small.cleanup+0xe0>
+		00000000000005cc:  R_X86_64_PLT32	free-0x4
+     5d0: eb 00                        	jmp	0x5d2 <suspend_read_small.cleanup+0xe2>
+     5d2: 48 83 c4 28                  	addq	$40, %rsp
+     5d6: c3                           	retq
+     5d7: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     5dc: 48 83 38 00                  	cmpq	$0, (%rax)
+     5e0: 74 bf                        	je	0x5a1 <suspend_read_small.cleanup+0xb1>
+     5e2: e9 17 ff ff ff               	jmp	0x4fe <suspend_read_small.cleanup+0xe>
+     5e7: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+
+00000000000005f0 <suspend_read_large.resume>:
+     5f0: 55                           	pushq	%rbp
+     5f1: 53                           	pushq	%rbx
+     5f2: 48 83 ec 48                  	subq	$72, %rsp
+     5f6: 48 89 7c 24 38               	movq	%rdi, 56(%rsp)
+     5fb: 48 89 7c 24 40               	movq	%rdi, 64(%rsp)
+     600: e9 85 01 00 00               	jmp	0x78a <suspend_read_large.resume+0x19a>
+     605: eb 00                        	jmp	0x607 <suspend_read_large.resume+0x17>
+     607: eb 00                        	jmp	0x609 <suspend_read_large.resume+0x19>
+     609: b0 01                        	movb	$1, %al
+     60b: 84 c0                        	testb	%al, %al
+     60d: 75 11                        	jne	0x620 <suspend_read_large.resume+0x30>
+     60f: eb 00                        	jmp	0x611 <suspend_read_large.resume+0x21>
+     611: 31 c0                        	xorl	%eax, %eax
+     613: 84 c0                        	testb	%al, %al
+     615: 0f 85 51 01 00 00            	jne	0x76c <suspend_read_large.resume+0x17c>
+     61b: e9 61 01 00 00               	jmp	0x781 <suspend_read_large.resume+0x191>
+     620: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     625: 48 8b 78 10                  	movq	16(%rax), %rdi
+     629: e8 00 00 00 00               	callq	0x62e <suspend_read_large.resume+0x3e>
+		000000000000062a:  R_X86_64_PLT32	adapter_outcome_tag-0x4
+     62e: 83 f8 01                     	cmpl	$1, %eax
+     631: 74 15                        	je	0x648 <suspend_read_large.resume+0x58>
+     633: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     638: 48 8b 78 10                  	movq	16(%rax), %rdi
+     63c: 31 f6                        	xorl	%esi, %esi
+     63e: e8 00 00 00 00               	callq	0x643 <suspend_read_large.resume+0x53>
+		000000000000063f:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     643: e9 02 01 00 00               	jmp	0x74a <suspend_read_large.resume+0x15a>
+     648: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     64d: 44 8b 50 40                  	movl	64(%rax), %r10d
+     651: 44 8b 48 3c                  	movl	60(%rax), %r9d
+     655: 44 8b 40 38                  	movl	56(%rax), %r8d
+     659: 8b 70 34                     	movl	52(%rax), %esi
+     65c: 8b 50 30                     	movl	48(%rax), %edx
+     65f: 8b 58 2c                     	movl	44(%rax), %ebx
+     662: 8b 68 28                     	movl	40(%rax), %ebp
+     665: 8b 48 24                     	movl	36(%rax), %ecx
+     668: 48 8b 78 10                  	movq	16(%rax), %rdi
+     66c: 48 89 7c 24 28               	movq	%rdi, 40(%rsp)
+     671: 8b 40 20                     	movl	32(%rax), %eax
+     674: 89 44 24 04                  	movl	%eax, 4(%rsp)
+     678: 41 01 c2                     	addl	%eax, %r10d
+     67b: 44 89 54 24 24               	movl	%r10d, 36(%rsp)
+     680: 41 01 c1                     	addl	%eax, %r9d
+     683: 44 89 4c 24 20               	movl	%r9d, 32(%rsp)
+     688: 41 01 c0                     	addl	%eax, %r8d
+     68b: 44 89 44 24 1c               	movl	%r8d, 28(%rsp)
+     690: 01 c6                        	addl	%eax, %esi
+     692: 89 74 24 18                  	movl	%esi, 24(%rsp)
+     696: 01 c2                        	addl	%eax, %edx
+     698: 89 54 24 14                  	movl	%edx, 20(%rsp)
+     69c: 01 c3                        	addl	%eax, %ebx
+     69e: 01 c5                        	addl	%eax, %ebp
+     6a0: 01 c1                        	addl	%eax, %ecx
+     6a2: 89 4c 24 10                  	movl	%ecx, 16(%rsp)
+     6a6: 83 c0 29                     	addl	$41, %eax
+     6a9: 89 44 24 08                  	movl	%eax, 8(%rsp)
+     6ad: e8 00 00 00 00               	callq	0x6b2 <suspend_read_large.resume+0xc2>
+		00000000000006ae:  R_X86_64_PLT32	adapter_outcome_count-0x4
+     6b2: 48 8b 7c 24 28               	movq	40(%rsp), %rdi
+     6b7: 89 44 24 0c                  	movl	%eax, 12(%rsp)
+     6bb: e8 00 00 00 00               	callq	0x6c0 <suspend_read_large.resume+0xd0>
+		00000000000006bc:  R_X86_64_PLT32	adapter_copied_first_byte-0x4
+     6c0: 8b 54 24 08                  	movl	8(%rsp), %edx
+     6c4: 8b 4c 24 0c                  	movl	12(%rsp), %ecx
+     6c8: 48 8b 7c 24 28               	movq	40(%rsp), %rdi
+     6cd: 38 d0                        	cmpb	%dl, %al
+     6cf: 0f 94 c0                     	sete	%al
+     6d2: 83 f9 00                     	cmpl	$0, %ecx
+     6d5: 0f 95 c1                     	setne	%cl
+     6d8: 20 c8                        	andb	%cl, %al
+     6da: 88 44 24 37                  	movb	%al, 55(%rsp)
+     6de: e8 00 00 00 00               	callq	0x6e3 <suspend_read_large.resume+0xf3>
+		00000000000006df:  R_X86_64_PLT32	adapter_live_checksum-0x4
+     6e3: 8b 4c 24 10                  	movl	16(%rsp), %ecx
+     6e7: 44 8b 5c 24 14               	movl	20(%rsp), %r11d
+     6ec: 44 8b 54 24 18               	movl	24(%rsp), %r10d
+     6f1: 44 8b 4c 24 1c               	movl	28(%rsp), %r9d
+     6f6: 44 8b 44 24 20               	movl	32(%rsp), %r8d
+     6fb: 8b 74 24 24                  	movl	36(%rsp), %esi
+     6ff: 48 8b 7c 24 28               	movq	40(%rsp), %rdi
+     704: 89 c2                        	movl	%eax, %edx
+     706: 8a 44 24 37                  	movb	55(%rsp), %al
+     70a: c1 e1 00                     	shll	$0, %ecx
+     70d: 83 c1 00                     	addl	$0, %ecx
+     710: 6b ed 03                     	imull	$3, %ebp, %ebp
+     713: 01 e9                        	addl	%ebp, %ecx
+     715: 6b db 05                     	imull	$5, %ebx, %ebx
+     718: 01 d9                        	addl	%ebx, %ecx
+     71a: 45 6b db 07                  	imull	$7, %r11d, %r11d
+     71e: 44 01 d9                     	addl	%r11d, %ecx
+     721: 45 6b d2 09                  	imull	$9, %r10d, %r10d
+     725: 44 01 d1                     	addl	%r10d, %ecx
+     728: 45 6b c9 0b                  	imull	$11, %r9d, %r9d
+     72c: 44 01 c9                     	addl	%r9d, %ecx
+     72f: 45 6b c0 0d                  	imull	$13, %r8d, %r8d
+     733: 44 01 c1                     	addl	%r8d, %ecx
+     736: 6b f6 0f                     	imull	$15, %esi, %esi
+     739: 01 f1                        	addl	%esi, %ecx
+     73b: 39 d1                        	cmpl	%edx, %ecx
+     73d: 0f 94 c1                     	sete	%cl
+     740: 20 c8                        	andb	%cl, %al
+     742: 0f b6 f0                     	movzbl	%al, %esi
+     745: e8 00 00 00 00               	callq	0x74a <suspend_read_large.resume+0x15a>
+		0000000000000746:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     74a: eb 00                        	jmp	0x74c <suspend_read_large.resume+0x15c>
+     74c: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     751: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     758: eb 00                        	jmp	0x75a <suspend_read_large.resume+0x16a>
+     75a: eb 00                        	jmp	0x75c <suspend_read_large.resume+0x16c>
+     75c: 31 c0                        	xorl	%eax, %eax
+     75e: 84 c0                        	testb	%al, %al
+     760: 75 0a                        	jne	0x76c <suspend_read_large.resume+0x17c>
+     762: eb 00                        	jmp	0x764 <suspend_read_large.resume+0x174>
+     764: 31 c0                        	xorl	%eax, %eax
+     766: 84 c0                        	testb	%al, %al
+     768: 75 02                        	jne	0x76c <suspend_read_large.resume+0x17c>
+     76a: eb 15                        	jmp	0x781 <suspend_read_large.resume+0x191>
+     76c: 48 8b 44 24 40               	movq	64(%rsp), %rax
+     771: 48 83 f8 00                  	cmpq	$0, %rax
+     775: 74 0a                        	je	0x781 <suspend_read_large.resume+0x191>
+     777: 48 8b 7c 24 40               	movq	64(%rsp), %rdi
+     77c: e8 00 00 00 00               	callq	0x781 <suspend_read_large.resume+0x191>
+		000000000000077d:  R_X86_64_PLT32	free-0x4
+     781: eb 00                        	jmp	0x783 <suspend_read_large.resume+0x193>
+     783: 48 83 c4 48                  	addq	$72, %rsp
+     787: 5b                           	popq	%rbx
+     788: 5d                           	popq	%rbp
+     789: c3                           	retq
+     78a: e9 76 fe ff ff               	jmp	0x605 <suspend_read_large.resume+0x15>
+     78f: 90                           	nop
+
+0000000000000790 <suspend_read_large.destroy>:
+     790: 55                           	pushq	%rbp
+     791: 53                           	pushq	%rbx
+     792: 48 83 ec 48                  	subq	$72, %rsp
+     796: 48 89 7c 24 38               	movq	%rdi, 56(%rsp)
+     79b: 48 89 7c 24 40               	movq	%rdi, 64(%rsp)
+     7a0: e9 9d 01 00 00               	jmp	0x942 <suspend_read_large.destroy+0x1b2>
+     7a5: eb 00                        	jmp	0x7a7 <suspend_read_large.destroy+0x17>
+     7a7: eb 00                        	jmp	0x7a9 <suspend_read_large.destroy+0x19>
+     7a9: 31 c0                        	xorl	%eax, %eax
+     7ab: 84 c0                        	testb	%al, %al
+     7ad: 75 11                        	jne	0x7c0 <suspend_read_large.destroy+0x30>
+     7af: eb 00                        	jmp	0x7b1 <suspend_read_large.destroy+0x21>
+     7b1: b0 01                        	movb	$1, %al
+     7b3: 84 c0                        	testb	%al, %al
+     7b5: 0f 85 69 01 00 00            	jne	0x924 <suspend_read_large.destroy+0x194>
+     7bb: e9 79 01 00 00               	jmp	0x939 <suspend_read_large.destroy+0x1a9>
+     7c0: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     7c5: 48 8b 78 10                  	movq	16(%rax), %rdi
+     7c9: e8 00 00 00 00               	callq	0x7ce <suspend_read_large.destroy+0x3e>
+		00000000000007ca:  R_X86_64_PLT32	adapter_outcome_tag-0x4
+     7ce: 83 f8 01                     	cmpl	$1, %eax
+     7d1: 74 15                        	je	0x7e8 <suspend_read_large.destroy+0x58>
+     7d3: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     7d8: 48 8b 78 10                  	movq	16(%rax), %rdi
+     7dc: 31 f6                        	xorl	%esi, %esi
+     7de: e8 00 00 00 00               	callq	0x7e3 <suspend_read_large.destroy+0x53>
+		00000000000007df:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     7e3: e9 02 01 00 00               	jmp	0x8ea <suspend_read_large.destroy+0x15a>
+     7e8: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     7ed: 44 8b 50 40                  	movl	64(%rax), %r10d
+     7f1: 44 8b 48 3c                  	movl	60(%rax), %r9d
+     7f5: 44 8b 40 38                  	movl	56(%rax), %r8d
+     7f9: 8b 70 34                     	movl	52(%rax), %esi
+     7fc: 8b 50 30                     	movl	48(%rax), %edx
+     7ff: 8b 58 2c                     	movl	44(%rax), %ebx
+     802: 8b 68 28                     	movl	40(%rax), %ebp
+     805: 8b 48 24                     	movl	36(%rax), %ecx
+     808: 48 8b 78 10                  	movq	16(%rax), %rdi
+     80c: 48 89 7c 24 28               	movq	%rdi, 40(%rsp)
+     811: 8b 40 20                     	movl	32(%rax), %eax
+     814: 89 44 24 04                  	movl	%eax, 4(%rsp)
+     818: 41 01 c2                     	addl	%eax, %r10d
+     81b: 44 89 54 24 24               	movl	%r10d, 36(%rsp)
+     820: 41 01 c1                     	addl	%eax, %r9d
+     823: 44 89 4c 24 20               	movl	%r9d, 32(%rsp)
+     828: 41 01 c0                     	addl	%eax, %r8d
+     82b: 44 89 44 24 1c               	movl	%r8d, 28(%rsp)
+     830: 01 c6                        	addl	%eax, %esi
+     832: 89 74 24 18                  	movl	%esi, 24(%rsp)
+     836: 01 c2                        	addl	%eax, %edx
+     838: 89 54 24 14                  	movl	%edx, 20(%rsp)
+     83c: 01 c3                        	addl	%eax, %ebx
+     83e: 01 c5                        	addl	%eax, %ebp
+     840: 01 c1                        	addl	%eax, %ecx
+     842: 89 4c 24 10                  	movl	%ecx, 16(%rsp)
+     846: 83 c0 29                     	addl	$41, %eax
+     849: 89 44 24 08                  	movl	%eax, 8(%rsp)
+     84d: e8 00 00 00 00               	callq	0x852 <suspend_read_large.destroy+0xc2>
+		000000000000084e:  R_X86_64_PLT32	adapter_outcome_count-0x4
+     852: 48 8b 7c 24 28               	movq	40(%rsp), %rdi
+     857: 89 44 24 0c                  	movl	%eax, 12(%rsp)
+     85b: e8 00 00 00 00               	callq	0x860 <suspend_read_large.destroy+0xd0>
+		000000000000085c:  R_X86_64_PLT32	adapter_copied_first_byte-0x4
+     860: 8b 54 24 08                  	movl	8(%rsp), %edx
+     864: 8b 4c 24 0c                  	movl	12(%rsp), %ecx
+     868: 48 8b 7c 24 28               	movq	40(%rsp), %rdi
+     86d: 38 d0                        	cmpb	%dl, %al
+     86f: 0f 94 c0                     	sete	%al
+     872: 83 f9 00                     	cmpl	$0, %ecx
+     875: 0f 95 c1                     	setne	%cl
+     878: 20 c8                        	andb	%cl, %al
+     87a: 88 44 24 37                  	movb	%al, 55(%rsp)
+     87e: e8 00 00 00 00               	callq	0x883 <suspend_read_large.destroy+0xf3>
+		000000000000087f:  R_X86_64_PLT32	adapter_live_checksum-0x4
+     883: 8b 4c 24 10                  	movl	16(%rsp), %ecx
+     887: 44 8b 5c 24 14               	movl	20(%rsp), %r11d
+     88c: 44 8b 54 24 18               	movl	24(%rsp), %r10d
+     891: 44 8b 4c 24 1c               	movl	28(%rsp), %r9d
+     896: 44 8b 44 24 20               	movl	32(%rsp), %r8d
+     89b: 8b 74 24 24                  	movl	36(%rsp), %esi
+     89f: 48 8b 7c 24 28               	movq	40(%rsp), %rdi
+     8a4: 89 c2                        	movl	%eax, %edx
+     8a6: 8a 44 24 37                  	movb	55(%rsp), %al
+     8aa: c1 e1 00                     	shll	$0, %ecx
+     8ad: 83 c1 00                     	addl	$0, %ecx
+     8b0: 6b ed 03                     	imull	$3, %ebp, %ebp
+     8b3: 01 e9                        	addl	%ebp, %ecx
+     8b5: 6b db 05                     	imull	$5, %ebx, %ebx
+     8b8: 01 d9                        	addl	%ebx, %ecx
+     8ba: 45 6b db 07                  	imull	$7, %r11d, %r11d
+     8be: 44 01 d9                     	addl	%r11d, %ecx
+     8c1: 45 6b d2 09                  	imull	$9, %r10d, %r10d
+     8c5: 44 01 d1                     	addl	%r10d, %ecx
+     8c8: 45 6b c9 0b                  	imull	$11, %r9d, %r9d
+     8cc: 44 01 c9                     	addl	%r9d, %ecx
+     8cf: 45 6b c0 0d                  	imull	$13, %r8d, %r8d
+     8d3: 44 01 c1                     	addl	%r8d, %ecx
+     8d6: 6b f6 0f                     	imull	$15, %esi, %esi
+     8d9: 01 f1                        	addl	%esi, %ecx
+     8db: 39 d1                        	cmpl	%edx, %ecx
+     8dd: 0f 94 c1                     	sete	%cl
+     8e0: 20 c8                        	andb	%cl, %al
+     8e2: 0f b6 f0                     	movzbl	%al, %esi
+     8e5: e8 00 00 00 00               	callq	0x8ea <suspend_read_large.destroy+0x15a>
+		00000000000008e6:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     8ea: eb 00                        	jmp	0x8ec <suspend_read_large.destroy+0x15c>
+     8ec: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     8f1: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     8f8: b0 ff                        	movb	$-1, %al
+     8fa: 88 44 24 03                  	movb	%al, 3(%rsp)
+     8fe: eb 08                        	jmp	0x908 <suspend_read_large.destroy+0x178>
+     900: b0 01                        	movb	$1, %al
+     902: 88 44 24 03                  	movb	%al, 3(%rsp)
+     906: eb 00                        	jmp	0x908 <suspend_read_large.destroy+0x178>
+     908: 8a 44 24 03                  	movb	3(%rsp), %al
+     90c: 88 44 24 02                  	movb	%al, 2(%rsp)
+     910: 8a 44 24 02                  	movb	2(%rsp), %al
+     914: 84 c0                        	testb	%al, %al
+     916: 74 0c                        	je	0x924 <suspend_read_large.destroy+0x194>
+     918: eb 00                        	jmp	0x91a <suspend_read_large.destroy+0x18a>
+     91a: 8a 44 24 02                  	movb	2(%rsp), %al
+     91e: 2c 01                        	subb	$1, %al
+     920: 74 02                        	je	0x924 <suspend_read_large.destroy+0x194>
+     922: eb 15                        	jmp	0x939 <suspend_read_large.destroy+0x1a9>
+     924: 48 8b 44 24 40               	movq	64(%rsp), %rax
+     929: 48 83 f8 00                  	cmpq	$0, %rax
+     92d: 74 0a                        	je	0x939 <suspend_read_large.destroy+0x1a9>
+     92f: 48 8b 7c 24 40               	movq	64(%rsp), %rdi
+     934: e8 00 00 00 00               	callq	0x939 <suspend_read_large.destroy+0x1a9>
+		0000000000000935:  R_X86_64_PLT32	free-0x4
+     939: eb 00                        	jmp	0x93b <suspend_read_large.destroy+0x1ab>
+     93b: 48 83 c4 48                  	addq	$72, %rsp
+     93f: 5b                           	popq	%rbx
+     940: 5d                           	popq	%rbp
+     941: c3                           	retq
+     942: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     947: 48 83 38 00                  	cmpq	$0, (%rax)
+     94b: 74 b3                        	je	0x900 <suspend_read_large.destroy+0x170>
+     94d: e9 53 fe ff ff               	jmp	0x7a5 <suspend_read_large.destroy+0x15>
+     952: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+     95c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000000960 <suspend_read_large.cleanup>:
+     960: 55                           	pushq	%rbp
+     961: 53                           	pushq	%rbx
+     962: 48 83 ec 48                  	subq	$72, %rsp
+     966: 48 89 7c 24 40               	movq	%rdi, 64(%rsp)
+     96b: e9 93 01 00 00               	jmp	0xb03 <suspend_read_large.cleanup+0x1a3>
+     970: eb 00                        	jmp	0x972 <suspend_read_large.cleanup+0x12>
+     972: eb 00                        	jmp	0x974 <suspend_read_large.cleanup+0x14>
+     974: 31 c0                        	xorl	%eax, %eax
+     976: 84 c0                        	testb	%al, %al
+     978: 75 11                        	jne	0x98b <suspend_read_large.cleanup+0x2b>
+     97a: eb 00                        	jmp	0x97c <suspend_read_large.cleanup+0x1c>
+     97c: b0 01                        	movb	$1, %al
+     97e: 84 c0                        	testb	%al, %al
+     980: 0f 85 69 01 00 00            	jne	0xaef <suspend_read_large.cleanup+0x18f>
+     986: e9 6f 01 00 00               	jmp	0xafa <suspend_read_large.cleanup+0x19a>
+     98b: 48 8b 44 24 40               	movq	64(%rsp), %rax
+     990: 48 8b 78 10                  	movq	16(%rax), %rdi
+     994: e8 00 00 00 00               	callq	0x999 <suspend_read_large.cleanup+0x39>
+		0000000000000995:  R_X86_64_PLT32	adapter_outcome_tag-0x4
+     999: 83 f8 01                     	cmpl	$1, %eax
+     99c: 74 15                        	je	0x9b3 <suspend_read_large.cleanup+0x53>
+     99e: 48 8b 44 24 40               	movq	64(%rsp), %rax
+     9a3: 48 8b 78 10                  	movq	16(%rax), %rdi
+     9a7: 31 f6                        	xorl	%esi, %esi
+     9a9: e8 00 00 00 00               	callq	0x9ae <suspend_read_large.cleanup+0x4e>
+		00000000000009aa:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     9ae: e9 02 01 00 00               	jmp	0xab5 <suspend_read_large.cleanup+0x155>
+     9b3: 48 8b 44 24 40               	movq	64(%rsp), %rax
+     9b8: 44 8b 50 40                  	movl	64(%rax), %r10d
+     9bc: 44 8b 48 3c                  	movl	60(%rax), %r9d
+     9c0: 44 8b 40 38                  	movl	56(%rax), %r8d
+     9c4: 8b 70 34                     	movl	52(%rax), %esi
+     9c7: 8b 50 30                     	movl	48(%rax), %edx
+     9ca: 8b 58 2c                     	movl	44(%rax), %ebx
+     9cd: 8b 68 28                     	movl	40(%rax), %ebp
+     9d0: 8b 48 24                     	movl	36(%rax), %ecx
+     9d3: 48 8b 78 10                  	movq	16(%rax), %rdi
+     9d7: 48 89 7c 24 30               	movq	%rdi, 48(%rsp)
+     9dc: 8b 40 20                     	movl	32(%rax), %eax
+     9df: 89 44 24 0c                  	movl	%eax, 12(%rsp)
+     9e3: 41 01 c2                     	addl	%eax, %r10d
+     9e6: 44 89 54 24 2c               	movl	%r10d, 44(%rsp)
+     9eb: 41 01 c1                     	addl	%eax, %r9d
+     9ee: 44 89 4c 24 28               	movl	%r9d, 40(%rsp)
+     9f3: 41 01 c0                     	addl	%eax, %r8d
+     9f6: 44 89 44 24 24               	movl	%r8d, 36(%rsp)
+     9fb: 01 c6                        	addl	%eax, %esi
+     9fd: 89 74 24 20                  	movl	%esi, 32(%rsp)
+     a01: 01 c2                        	addl	%eax, %edx
+     a03: 89 54 24 1c                  	movl	%edx, 28(%rsp)
+     a07: 01 c3                        	addl	%eax, %ebx
+     a09: 01 c5                        	addl	%eax, %ebp
+     a0b: 01 c1                        	addl	%eax, %ecx
+     a0d: 89 4c 24 18                  	movl	%ecx, 24(%rsp)
+     a11: 83 c0 29                     	addl	$41, %eax
+     a14: 89 44 24 10                  	movl	%eax, 16(%rsp)
+     a18: e8 00 00 00 00               	callq	0xa1d <suspend_read_large.cleanup+0xbd>
+		0000000000000a19:  R_X86_64_PLT32	adapter_outcome_count-0x4
+     a1d: 48 8b 7c 24 30               	movq	48(%rsp), %rdi
+     a22: 89 44 24 14                  	movl	%eax, 20(%rsp)
+     a26: e8 00 00 00 00               	callq	0xa2b <suspend_read_large.cleanup+0xcb>
+		0000000000000a27:  R_X86_64_PLT32	adapter_copied_first_byte-0x4
+     a2b: 8b 54 24 10                  	movl	16(%rsp), %edx
+     a2f: 8b 4c 24 14                  	movl	20(%rsp), %ecx
+     a33: 48 8b 7c 24 30               	movq	48(%rsp), %rdi
+     a38: 38 d0                        	cmpb	%dl, %al
+     a3a: 0f 94 c0                     	sete	%al
+     a3d: 83 f9 00                     	cmpl	$0, %ecx
+     a40: 0f 95 c1                     	setne	%cl
+     a43: 20 c8                        	andb	%cl, %al
+     a45: 88 44 24 3f                  	movb	%al, 63(%rsp)
+     a49: e8 00 00 00 00               	callq	0xa4e <suspend_read_large.cleanup+0xee>
+		0000000000000a4a:  R_X86_64_PLT32	adapter_live_checksum-0x4
+     a4e: 8b 4c 24 18                  	movl	24(%rsp), %ecx
+     a52: 44 8b 5c 24 1c               	movl	28(%rsp), %r11d
+     a57: 44 8b 54 24 20               	movl	32(%rsp), %r10d
+     a5c: 44 8b 4c 24 24               	movl	36(%rsp), %r9d
+     a61: 44 8b 44 24 28               	movl	40(%rsp), %r8d
+     a66: 8b 74 24 2c                  	movl	44(%rsp), %esi
+     a6a: 48 8b 7c 24 30               	movq	48(%rsp), %rdi
+     a6f: 89 c2                        	movl	%eax, %edx
+     a71: 8a 44 24 3f                  	movb	63(%rsp), %al
+     a75: c1 e1 00                     	shll	$0, %ecx
+     a78: 83 c1 00                     	addl	$0, %ecx
+     a7b: 6b ed 03                     	imull	$3, %ebp, %ebp
+     a7e: 01 e9                        	addl	%ebp, %ecx
+     a80: 6b db 05                     	imull	$5, %ebx, %ebx
+     a83: 01 d9                        	addl	%ebx, %ecx
+     a85: 45 6b db 07                  	imull	$7, %r11d, %r11d
+     a89: 44 01 d9                     	addl	%r11d, %ecx
+     a8c: 45 6b d2 09                  	imull	$9, %r10d, %r10d
+     a90: 44 01 d1                     	addl	%r10d, %ecx
+     a93: 45 6b c9 0b                  	imull	$11, %r9d, %r9d
+     a97: 44 01 c9                     	addl	%r9d, %ecx
+     a9a: 45 6b c0 0d                  	imull	$13, %r8d, %r8d
+     a9e: 44 01 c1                     	addl	%r8d, %ecx
+     aa1: 6b f6 0f                     	imull	$15, %esi, %esi
+     aa4: 01 f1                        	addl	%esi, %ecx
+     aa6: 39 d1                        	cmpl	%edx, %ecx
+     aa8: 0f 94 c1                     	sete	%cl
+     aab: 20 c8                        	andb	%cl, %al
+     aad: 0f b6 f0                     	movzbl	%al, %esi
+     ab0: e8 00 00 00 00               	callq	0xab5 <suspend_read_large.cleanup+0x155>
+		0000000000000ab1:  R_X86_64_PLT32	adapter_store_result_valid-0x4
+     ab5: eb 00                        	jmp	0xab7 <suspend_read_large.cleanup+0x157>
+     ab7: 48 8b 44 24 40               	movq	64(%rsp), %rax
+     abc: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     ac3: b0 ff                        	movb	$-1, %al
+     ac5: 88 44 24 0b                  	movb	%al, 11(%rsp)
+     ac9: eb 08                        	jmp	0xad3 <suspend_read_large.cleanup+0x173>
+     acb: b0 01                        	movb	$1, %al
+     acd: 88 44 24 0b                  	movb	%al, 11(%rsp)
+     ad1: eb 00                        	jmp	0xad3 <suspend_read_large.cleanup+0x173>
+     ad3: 8a 44 24 0b                  	movb	11(%rsp), %al
+     ad7: 88 44 24 0a                  	movb	%al, 10(%rsp)
+     adb: 8a 44 24 0a                  	movb	10(%rsp), %al
+     adf: 84 c0                        	testb	%al, %al
+     ae1: 74 0c                        	je	0xaef <suspend_read_large.cleanup+0x18f>
+     ae3: eb 00                        	jmp	0xae5 <suspend_read_large.cleanup+0x185>
+     ae5: 8a 44 24 0a                  	movb	10(%rsp), %al
+     ae9: 2c 01                        	subb	$1, %al
+     aeb: 74 02                        	je	0xaef <suspend_read_large.cleanup+0x18f>
+     aed: eb 0b                        	jmp	0xafa <suspend_read_large.cleanup+0x19a>
+     aef: eb 09                        	jmp	0xafa <suspend_read_large.cleanup+0x19a>
+     af1: 31 c0                        	xorl	%eax, %eax
+     af3: 89 c7                        	movl	%eax, %edi
+     af5: e8 00 00 00 00               	callq	0xafa <suspend_read_large.cleanup+0x19a>
+		0000000000000af6:  R_X86_64_PLT32	free-0x4
+     afa: eb 00                        	jmp	0xafc <suspend_read_large.cleanup+0x19c>
+     afc: 48 83 c4 48                  	addq	$72, %rsp
+     b00: 5b                           	popq	%rbx
+     b01: 5d                           	popq	%rbp
+     b02: c3                           	retq
+     b03: 48 8b 44 24 40               	movq	64(%rsp), %rax
+     b08: 48 83 38 00                  	cmpq	$0, (%rax)
+     b0c: 74 bd                        	je	0xacb <suspend_read_large.cleanup+0x16b>
+     b0e: e9 5d fe ff ff               	jmp	0x970 <suspend_read_large.cleanup+0x10>
+
+[ldd libuv path] argv=['ldd', '/lib/x86_64-linux-gnu/libuv.so.1'] -> exit 0 timeout=False
+stdout:
+	linux-vdso.so.1 (0x000079d10867b000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000079d108400000)
+	/lib64/ld-linux-x86-64.so.2 (0x000079d10867d000)
+
+[objdump uv_fs_read] argv=['objdump', '-d', '--disassemble=uv_fs_read', '/usr/lib/x86_64-linux-gnu/libuv.so.1.0.0'] -> exit 0 timeout=False
+stdout:
+
+/usr/lib/x86_64-linux-gnu/libuv.so.1.0.0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+000000000001ce20 <uv_fs_read@@Base>:
+   1ce20:	f3 0f 1e fa          	endbr64 
+   1ce24:	41 57                	push   %r15
+   1ce26:	41 56                	push   %r14
+   1ce28:	41 55                	push   %r13
+   1ce2a:	41 54                	push   %r12
+   1ce2c:	55                   	push   %rbp
+   1ce2d:	53                   	push   %rbx
+   1ce2e:	48 83 ec 08          	sub    $0x8,%rsp
+   1ce32:	4c 8b 74 24 40       	mov    0x40(%rsp),%r14
+   1ce37:	48 85 f6             	test   %rsi,%rsi
+   1ce3a:	0f 84 b0 01 00 00    	je     1cff0 <uv_fs_read@@Base+0x1d0>
+   1ce40:	c7 46 08 06 00 00 00 	movl   $0x6,0x8(%rsi)
+   1ce47:	48 89 fd             	mov    %rdi,%rbp
+   1ce4a:	48 89 f3             	mov    %rsi,%rbx
+   1ce4d:	49 89 cc             	mov    %rcx,%r12
+   1ce50:	c7 46 40 03 00 00 00 	movl   $0x3,0x40(%rsi)
+   1ce57:	48 c7 46 58 00 00 00 	movq   $0x0,0x58(%rsi)
+   1ce5e:	00 
+   1ce5f:	48 c7 46 60 00 00 00 	movq   $0x0,0x60(%rsi)
+   1ce66:	00 
+   1ce67:	48 89 7e 48          	mov    %rdi,0x48(%rsi)
+   1ce6b:	48 c7 46 68 00 00 00 	movq   $0x0,0x68(%rsi)
+   1ce72:	00 
+   1ce73:	48 c7 86 10 01 00 00 	movq   $0x0,0x110(%rsi)
+   1ce7a:	00 00 00 00 
+   1ce7e:	48 c7 86 28 01 00 00 	movq   $0x0,0x128(%rsi)
+   1ce85:	00 00 00 00 
+   1ce89:	4c 89 76 50          	mov    %r14,0x50(%rsi)
+   1ce8d:	48 85 c9             	test   %rcx,%rcx
+   1ce90:	0f 84 5a 01 00 00    	je     1cff0 <uv_fs_read@@Base+0x1d0>
+   1ce96:	45 85 c0             	test   %r8d,%r8d
+   1ce99:	0f 84 51 01 00 00    	je     1cff0 <uv_fs_read@@Base+0x1d0>
+   1ce9f:	48 8d be 78 01 00 00 	lea    0x178(%rsi),%rdi
+   1cea6:	45 89 c7             	mov    %r8d,%r15d
+   1cea9:	89 96 18 01 00 00    	mov    %edx,0x118(%rsi)
+   1ceaf:	4d 89 cd             	mov    %r9,%r13
+   1ceb2:	44 89 86 24 01 00 00 	mov    %r8d,0x124(%rsi)
+   1ceb9:	49 c1 e7 04          	shl    $0x4,%r15
+   1cebd:	48 89 be 28 01 00 00 	mov    %rdi,0x128(%rsi)
+   1cec4:	41 83 f8 04          	cmp    $0x4,%r8d
+   1cec8:	0f 87 d2 00 00 00    	ja     1cfa0 <uv_fs_read@@Base+0x180>
+   1cece:	4c 89 fa             	mov    %r15,%rdx
+   1ced1:	4c 89 e6             	mov    %r12,%rsi
+   1ced4:	e8 47 b4 fe ff       	call   8320 <memcpy@plt>
+   1ced9:	4c 89 ab 30 01 00 00 	mov    %r13,0x130(%rbx)
+   1cee0:	4d 85 f6             	test   %r14,%r14
+   1cee3:	0f 84 df 00 00 00    	je     1cfc8 <uv_fs_read@@Base+0x1a8>
+   1cee9:	83 45 20 01          	addl   $0x1,0x20(%rbp)
+   1ceed:	48 8d 35 ac 52 ff ff 	lea    -0xad54(%rip),%rsi        # 121a0 <uv_metrics_idle_time@@Base+0x2c0>
+   1cef4:	48 8d 3d 6d 42 01 00 	lea    0x1426d(%rip),%rdi        # 31168 <uv_cpu_info@@Base+0xc6e8>
+   1cefb:	4c 8d a3 68 01 00 00 	lea    0x168(%rbx),%r12
+   1cf02:	e8 b9 c8 ff ff       	call   197c0 <uv_once@@Base>
+   1cf07:	48 8d 05 d2 c8 ff ff 	lea    -0x372e(%rip),%rax        # 197e0 <uv_once@@Base+0x20>
+   1cf0e:	48 89 ab 60 01 00 00 	mov    %rbp,0x160(%rbx)
+   1cf15:	48 8d 2d 24 42 01 00 	lea    0x14224(%rip),%rbp        # 31140 <uv_cpu_info@@Base+0xc6c0>
+   1cf1c:	48 89 83 50 01 00 00 	mov    %rax,0x150(%rbx)
+   1cf23:	48 8d 05 a6 67 ff ff 	lea    -0x985a(%rip),%rax        # 136d0 <uv_fs_poll_stop@@Base+0x810>
+   1cf2a:	48 89 ef             	mov    %rbp,%rdi
+   1cf2d:	48 89 83 58 01 00 00 	mov    %rax,0x158(%rbx)
+   1cf34:	e8 17 bd ff ff       	call   18c50 <uv_mutex_lock@@Base>
+   1cf39:	48 8d 05 c0 41 01 00 	lea    0x141c0(%rip),%rax        # 31100 <uv_cpu_info@@Base+0xc680>
+   1cf40:	48 89 83 68 01 00 00 	mov    %rax,0x168(%rbx)
+   1cf47:	48 8b 05 ba 41 01 00 	mov    0x141ba(%rip),%rax        # 31108 <uv_cpu_info@@Base+0xc688>
+   1cf4e:	48 89 83 70 01 00 00 	mov    %rax,0x170(%rbx)
+   1cf55:	4c 89 20             	mov    %r12,(%rax)
+   1cf58:	8b 05 92 41 01 00    	mov    0x14192(%rip),%eax        # 310f0 <uv_cpu_info@@Base+0xc670>
+   1cf5e:	4c 89 25 a3 41 01 00 	mov    %r12,0x141a3(%rip)        # 31108 <uv_cpu_info@@Base+0xc688>
+   1cf65:	85 c0                	test   %eax,%eax
+   1cf67:	75 1f                	jne    1cf88 <uv_fs_read@@Base+0x168>
+   1cf69:	48 89 ef             	mov    %rbp,%rdi
+   1cf6c:	e8 3f bd ff ff       	call   18cb0 <uv_mutex_unlock@@Base>
+   1cf71:	31 c0                	xor    %eax,%eax
+   1cf73:	48 83 c4 08          	add    $0x8,%rsp
+   1cf77:	5b                   	pop    %rbx
+   1cf78:	5d                   	pop    %rbp
+   1cf79:	41 5c                	pop    %r12
+   1cf7b:	41 5d                	pop    %r13
+   1cf7d:	41 5e                	pop    %r14
+   1cf7f:	41 5f                	pop    %r15
+   1cf81:	c3                   	ret    
+   1cf82:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   1cf88:	48 8d 3d 31 41 01 00 	lea    0x14131(%rip),%rdi        # 310c0 <uv_cpu_info@@Base+0xc640>
+   1cf8f:	e8 ac e3 ff ff       	call   1b340 <uv_cond_signal@@Base>
+   1cf94:	eb d3                	jmp    1cf69 <uv_fs_read@@Base+0x149>
+   1cf96:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   1cf9d:	00 00 00 
+   1cfa0:	4c 89 ff             	mov    %r15,%rdi
+   1cfa3:	ff 15 97 40 01 00    	call   *0x14097(%rip)        # 31040 <uv_cpu_info@@Base+0xc5c0>
+   1cfa9:	48 89 83 28 01 00 00 	mov    %rax,0x128(%rbx)
+   1cfb0:	48 89 c7             	mov    %rax,%rdi
+   1cfb3:	48 85 c0             	test   %rax,%rax
+   1cfb6:	0f 85 12 ff ff ff    	jne    1cece <uv_fs_read@@Base+0xae>
+   1cfbc:	b8 f4 ff ff ff       	mov    $0xfffffff4,%eax
+   1cfc1:	eb b0                	jmp    1cf73 <uv_fs_read@@Base+0x153>
+   1cfc3:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   1cfc8:	48 8d bb 50 01 00 00 	lea    0x150(%rbx),%rdi
+   1cfcf:	e8 0c c8 ff ff       	call   197e0 <uv_once@@Base+0x20>
+   1cfd4:	8b 43 58             	mov    0x58(%rbx),%eax
+   1cfd7:	48 83 c4 08          	add    $0x8,%rsp
+   1cfdb:	5b                   	pop    %rbx
+   1cfdc:	5d                   	pop    %rbp
+   1cfdd:	41 5c                	pop    %r12
+   1cfdf:	41 5d                	pop    %r13
+   1cfe1:	41 5e                	pop    %r14
+   1cfe3:	41 5f                	pop    %r15
+   1cfe5:	c3                   	ret    
+   1cfe6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   1cfed:	00 00 00 
+   1cff0:	b8 ea ff ff ff       	mov    $0xffffffea,%eax
+   1cff5:	e9 79 ff ff ff       	jmp    1cf73 <uv_fs_read@@Base+0x153>
+
+Disassembly of section .fini:
+
+[build alloctrace.so] argv=['gcc', '-O2', '-g', '-fPIC', '-shared', '-fno-omit-frame-pointer', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/src/alloctrace.c', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/alloctrace.so', '-ldl', '-lpthread'] -> exit 0 timeout=False
+stdout:
+(empty)
+
+[build host20] argv=['g++', '-std=c++20', '-O2', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/src/host20.cpp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/o0.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/host20', '-luv'] -> exit 0 timeout=False
+stdout:
+(empty)
+
+[exe nm -g -S] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-g', '-S', '--defined-only', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/host20'] -> exit 0 timeout=False
+stdout:
+0000000000003000 0000000000000004 R _IO_stdin_used
+00000000000056c8 0000000000000000 D __TMC_END__
+00000000000056c8 0000000000000000 B __bss_start
+0000000000005000 0000000000000000 D __data_start
+0000000000005008 0000000000000000 D __dso_handle
+00000000000056c8 0000000000000000 D _edata
+0000000000005710 0000000000000000 B _end
+0000000000002fc4 0000000000000000 T _fini
+0000000000001000 0000000000000000 T _init
+00000000000018a0 0000000000000026 T _start
+0000000000002300 00000000000000bd T adapter_cleanup_request_once
+0000000000002420 000000000000001b T adapter_copied_first_byte
+0000000000002760 000000000000000a T adapter_coro_done
+0000000000002460 0000000000000016 T adapter_live_checksum
+0000000000002440 0000000000000016 T adapter_live_word
+0000000000002400 000000000000001a T adapter_outcome_count
+00000000000023e0 000000000000001a T adapter_outcome_tag
+00000000000023c0 0000000000000014 T adapter_publish_submit_rejected
+0000000000002770 0000000000000027 T adapter_resume_or_destroy
+0000000000002480 0000000000000022 T adapter_store_result_valid
+0000000000002240 00000000000000b1 T adapter_submit_read
+0000000000002720 0000000000000008 T call_entry_direct_large
+0000000000002710 0000000000000008 T call_entry_direct_small
+0000000000002730 000000000000002d T call_entry_indirect
+0000000000005000 0000000000000000 W data_start
+0000000000001180 000000000000071b T main
+0000000000005700 0000000000000008 B stderr@GLIBC_2.2.5
+00000000000056e0 0000000000000008 B stdout@GLIBC_2.2.5
+0000000000002580 0000000000000187 T suspend_read_large
+00000000000024b0 00000000000000c7 T suspend_read_small
+
+[exe nm -u] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-u', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/host20'] -> exit 0 timeout=False
+stdout:
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 w __cxa_finalize@GLIBC_2.2.5
+                 U __fprintf_chk@GLIBC_2.3.4
+                 w __gmon_start__
+                 U __libc_start_main@GLIBC_2.34
+                 U __printf_chk@GLIBC_2.3.4
+                 U __stack_chk_fail@GLIBC_2.4
+                 w alloc_trace_dropped
+                 w alloc_trace_loop_tid
+                 w alloc_trace_mark
+                 U free@GLIBC_2.2.5
+                 U malloc@GLIBC_2.2.5
+                 U setvbuf@GLIBC_2.2.5
+                 U strlen@GLIBC_2.2.5
+                 U strtol@GLIBC_2.2.5
+                 U syscall@GLIBC_2.2.5
+                 U uv_buf_init
+                 U uv_default_loop
+                 U uv_fs_close
+                 U uv_fs_open
+                 U uv_fs_read
+                 U uv_fs_req_cleanup
+                 U uv_loop_alive
+                 U uv_loop_close
+                 U uv_run
+                 U uv_version_string
+
+[ldd exe] argv=['ldd', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/host20'] -> exit 0 timeout=False
+stdout:
+	linux-vdso.so.1 (0x00007c7c47892000)
+	libuv.so.1 => /lib/x86_64-linux-gnu/libuv.so.1 (0x00007c7c4784b000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007c7c47600000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007c7c47894000)
+
+[host20 run] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/host20', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-002/input.txt', '67', '20', '100'] -> exit 0 timeout=False
+stdout:
+HOST_START loop_owner_tid=4141943 trace_loop_tid=4141943 trace_present=1 libuv_version=1.43.0 seed=67 warmup=20 measured=100 entry_mode=direct selected_target=small op_ptr=0x61ca9dbed020 read_req_offset=480 buffer_offset=1365 buf_offset=1432 open_req_offset=40 close_req_offset=920 op_sizeof=1704 uv_fs_t_sizeof=440 uv_buf_t_sizeof=16 buffer_capacity=64 read_nbufs=1
+MODE=generated_coroutine_separated_read_allocations
+RESULT=OK
+FAILURE=
+LIBUV_VERSION=1.43.0
+SEED=67
+WARMUP_REQUESTED=20
+MEASURED_REQUESTED=100
+ITERATIONS_COMPLETED=120
+SUCCESSFUL_READS_TOTAL=120
+SUCCESSFUL_WARMUP_READS=20
+SUCCESSFUL_MEASURED_READS=100
+MEASUREMENT_SNAPSHOT_TAKEN=1
+READ_CALLBACK_TOTAL=120
+RESUME_TOTAL=120
+DESTROY_TOTAL=120
+READ_CLEANUP_TOTAL=120
+GENERATED_CLEANUP_TOTAL=0
+PUBLISH_REJECTED_TOTAL=0
+TAG_CALLS_TOTAL=120
+COUNT_CALLS_TOTAL=120
+FIRST_CALLS_TOTAL=120
+STORE_CALLS_TOTAL=120
+LIVE_WORD_CALLS_TOTAL=0
+LIVE_CHECKSUM_CALLS_TOTAL=0
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+UV_RUN_RC=0
+LOOP_ALIVE_AFTER_RUN=0
+LOOP_CLOSE_RC=0
+LOOP_OK=1
+READS_OK=1
+TRACE_DROPPED=10
+TRACE_PRESENT=1
+DENOMINATOR_DEFINITION=successful_measured_reads_iterations_ge_warmup_same_process
+
+RESULT=PASS

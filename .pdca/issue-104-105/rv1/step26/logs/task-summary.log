@@ -1,0 +1,4 @@
+# canonical task runs recorded_utc=2026-12-27T17:41:17Z
+run=1 exit=0 RESULT=OK mode=call handle=1 invocations=1 bridgeCalls=1 allocRoots=1 releaseCount=1
+run=2 exit=0 RESULT=OK mode=call handle=1 invocations=1 bridgeCalls=1 allocRoots=1 releaseCount=1
+run=3 exit=0 RESULT=OK mode=call handle=1 invocations=1 bridgeCalls=1 allocRoots=1 releaseCount=1

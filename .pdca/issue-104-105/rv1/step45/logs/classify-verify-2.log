@@ -1,0 +1,25 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/build/classify-out/classify.dll', 'verify']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:03:22Z
+env_overrides={'DOTNET_TieredCompilation': '0', 'LD_LIBRARY_PATH': '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/build'}
+---
+verify,managed,n=0,x=1,buffer=3397208491572660224,marks=1,expectedMarksPerCall=1
+verify,native,n=0,x=1,buffer=3397208491572660224,marks=1,expectedMarksPerCall=1
+verify,native-unstamped,n=0,x=1,buffer=3397208491572660224,marks=0,expectedMarksPerCall=1
+verify,managed,n=16,x=1917428785,buffer=12989700748578802064,marks=1,expectedMarksPerCall=1
+verify,native,n=16,x=1917428785,buffer=12989700748578802064,marks=1,expectedMarksPerCall=1
+verify,native-unstamped,n=16,x=1917428785,buffer=12989700748578802064,marks=0,expectedMarksPerCall=1
+verify,managed,n=256,x=19662337,buffer=4053630497120078592,marks=2,expectedMarksPerCall=2
+verify,native,n=256,x=19662337,buffer=4053630497120078592,marks=2,expectedMarksPerCall=2
+verify,native-unstamped,n=256,x=19662337,buffer=4053630497120078592,marks=0,expectedMarksPerCall=2
+verify,managed,n=4096,x=2132803585,buffer=17732010252585306112,marks=17,expectedMarksPerCall=17
+verify,native,n=4096,x=2132803585,buffer=17732010252585306112,marks=17,expectedMarksPerCall=17
+verify,native-unstamped,n=4096,x=2132803585,buffer=17732010252585306112,marks=0,expectedMarksPerCall=17
+verify,managed,n=16384,x=2844189697,buffer=18296435443617132032,marks=65,expectedMarksPerCall=65
+verify,native,n=16384,x=2844189697,buffer=18296435443617132032,marks=65,expectedMarksPerCall=65
+verify,native-unstamped,n=16384,x=2844189697,buffer=18296435443617132032,marks=0,expectedMarksPerCall=65
+verify,managed,n=65536,x=1087795713,buffer=13951355559673446912,marks=257,expectedMarksPerCall=257
+verify,native,n=65536,x=1087795713,buffer=13951355559673446912,marks=257,expectedMarksPerCall=257
+verify,native-unstamped,n=65536,x=1087795713,buffer=13951355559673446912,marks=0,expectedMarksPerCall=257
+---
+exit=0 utc_end=2026-12-28T00:03:22Z

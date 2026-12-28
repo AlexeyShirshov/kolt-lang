@@ -1,0 +1,10 @@
+# run regression-fault-on-race-cancel.log
+recorded_utc_start=2026-12-27T19:58:42Z
+recorded_utc_end=2026-12-27T19:58:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step33/race_predicate33.py', 'fault', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step33/logs/run-race-cancel-seed7.log']
+race predicate mode=fault trace=run-race-cancel-seed7.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=fault trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step33/logs/run-race-cancel-seed7.log reasons=['RESULT mode=race-cancel expected=fault', 'TASK_FAULT_EXTRACT count=0 expected=1', 'TASK_FAULT_EXTRACT does not bind Faulted status to the controlled fixture exception/code', 'RESULT result=-987654322 expected=-987654321', 'RESULT faultKind/faultCode not 2/31031', 'RESULT faultExtracts/resultExtracts not 1/0', 'RESULT bridgeResult/bridgeFaultCode not 0/1', 'fault trace shows cancel outcome leakage (bridgeCancelCode/cancelExtracts/cancelFlag/outcomeKind)', 'RESULT faultType/faultMessage do not bind the fixture exception', 'HOST_FAULT_GATE_DONE does not prove same-task Faulted after ack', "fault order violated indices=[3489, 4051, 4342, -1, -1, 8759, 8972, 9219, 9466, -1] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'LOOP_DISPATCH_EXECUTED item=1', 'HOST_FAULTING_GATE ', 'HOST_FAULT_GATE_DONE', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ', 'CORO_PROBE_AFTER token=', 'TASK_FAULT_EXTRACT ']", 'fault extraction not after CORO_PROBE_AFTER in the resumed segment']
+--- stderr ---

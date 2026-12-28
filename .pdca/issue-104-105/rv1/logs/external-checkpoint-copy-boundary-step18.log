@@ -1,0 +1,21 @@
+# Step 18 boundary external checkpoint copy
+recorded_utc=2026-12-27T14:20:06Z
+head=89882b0c507611050b570f3dcdaafe3db48c3c90 (exit 0)
+branch=experiment/104-105-native-async (exit 0)
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+destination=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+source_sha256=ba186918094c986c0ae5c576acd9d35689af8e026f185e4218328d571e126020 size=669564 mtime_utc=2026-12-27T14:20:06.834127+00:00
+destination_sha256=ba186918094c986c0ae5c576acd9d35689af8e026f185e4218328d571e126020 size=669564 mtime_utc=2026-12-27T14:20:06.872440+00:00
+identical=True
+--- command records ---
+
+[cp] argv=['cp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] -> exit 0
+stdout:
+(empty)
+
+[cmp] argv=['cmp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] -> exit 0
+stdout:
+(empty)
+
+RESULT=PASS
+note: status unchanged after copy; attestation PENDING primary.

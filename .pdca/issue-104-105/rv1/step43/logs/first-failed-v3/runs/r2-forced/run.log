@@ -1,0 +1,12 @@
+# run run.log
+recorded_utc_start=2026-12-27T23:28:36Z
+recorded_utc_end=2026-12-27T23:28:37Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.dotnet/tools/dotnet-trace', 'collect', '--show-child-io', '--rundown', 'false', '--providers', 'Microsoft-Windows-DotNETRuntime:0x1:4,GC-Probe-Clock:0x0:4', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/runs/r2-forced/raw.nettrace', '--', 'dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/host-out/CallbackHost.dll', 'run', 'forced', '1000', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/runs/r2-forced']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build
+step43 traced run rep=2 mode=forced phaseMs=1000 workers=16 seed=7 expected_result=49
+exit=0
+--- stdout ---
+summary mode=forced; workers=16; phaseMs=1000; totalCalls=3121380; storedPairs=80524; callbackEntries=3121380; fixtureDelta=3121380; resultFails=0; gen0=0->231; gen1=0->231; gen2=0->231; forcedCalls=231; traceCount=13833683; frequency=1000000000; .NET 10.0.12
+--- stderr ---
+exit=0

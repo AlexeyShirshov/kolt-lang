@@ -1,0 +1,7 @@
+argv=['gcc', '-O2', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step44/src/control.c', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step44/build/kernel.o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step44/build/empty.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step44/build/control']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-27T23:43:42Z
+env_overrides={}
+---
+---
+exit=0 utc_end=2026-12-27T23:43:42Z

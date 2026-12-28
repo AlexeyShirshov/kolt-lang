@@ -1,0 +1,77 @@
+def check_success_run(out, seed):
+    problems = []
+    lines = (out or "").splitlines()
+    mid = wrap32(seed * 3 + 1)
+    expected = mid
+    seq = [
+        ("HANDLE_ACQUIRED ", "handle-acquired"),
+        ("CALLBACK_REGISTERED ", "callback-registered"),
+        ("BRIDGE_BEGIN_CALL ", "bridge-begin"),
+        ("LOADER_ENTER ", "loader-enter"),
+        ("LINK1_MANAGED_CALLER_ENTER ", "link1"),
+        ("NATIVE_TRACE callId=1 stage=1 ", "kernel-enter"),
+        ("NATIVE_TRACE callId=1 stage=10 ", "transition-enter"),
+        ("CALLBACK_ADAPTER_ENTER ", "adapter-enter"),
+        ("FIXTURE_ADJUST_ENTER ", "fixture-enter"),
+        ("FIXTURE_ADJUST_RETURN ", "fixture-return"),
+        ("CALLBACK_ADAPTER_RETURN ", "adapter-return"),
+        ("NATIVE_TRACE callId=1 stage=11 ", "transition-ok"),
+        ("NATIVE_TRACE callId=1 stage=2 ", "kernel-continuation"),
+        ("NATIVE_TRACE callId=1 stage=3 ", "kernel-result"),
+        ("LINK5_MANAGED_CALLER_RETURN ", "link5-return"),
+        ("LOADER_RETURN ", "loader-return"),
+        ("CALLBACK_CLEARED ", "callback-cleared"),
+        ("HANDLE_RELEASED ", "handle-released"),
+        ("BRIDGE_END_CALL ", "bridge-end"),
+        ("RESULT=", "result"),
+    ]
+    check_sequence(lines, seq, problems, f"success-seed{seed}")
+    check_absent(lines, ["FIXTURE_ADJUST_THROW ", "CALLBACK_ADAPTER_CATCH ",
+                         "NATIVE_TRACE callId=1 stage=12 ", "NATIVE_TRACE callId=1 stage=13 ",
+                         "NATIVE_TRACE callId=1 stage=14 ", "NATIVE_TRACE callId=1 stage=15 ",
+                         "LINK5_MANAGED_CALLER_ERROR_RETURN ", "LINK5_MANAGED_CALLER_MISSING_RETURN ",
+                         "CALLER_FAILURE_OBSERVED ", "MISSING_CALLBACK_OBSERVED ",
+                         "CALLBACK_NOT_REGISTERED ", "HANDLE_NOT_ACQUIRED "],
+                 problems, f"success-seed{seed}")
+    if "CHECK_FAIL" in (out or "") or "Unhandled exception" in (out or ""):
+        problems.append(f"success-seed{seed}: CHECK_FAIL/Unhandled marker present")
+
+    def val(prefix, key):
+        hits = [ln for ln in lines if ln.startswith(prefix)]
+        return fld(hits[0], key) if hits else None
+
+    checks = [
+        (val("FIXTURE_ADJUST_RETURN ", "result"), str(mid), "fixture result (callback payload)"),
+        (val("CALLBACK_ADAPTER_RETURN ", "outcome"), "0", "adapter outcome success"),
+        (val("CALLBACK_ADAPTER_RETURN ", "payload"), str(mid), "adapter payload"),
+        (val("NATIVE_TRACE callId=1 stage=11 ", "value"), str(mid), "transition-ok payload (callback->native boundary)"),
+        (val("NATIVE_TRACE callId=1 stage=2 ", "value"), str(mid), "continuation value"),
+        (val("NATIVE_TRACE callId=1 stage=3 ", "value"), str(expected), "kernel result"),
+        (val("LINK5_MANAGED_CALLER_RETURN ", "outcome"), "0", "link5 outcome success"),
+        (val("LINK5_MANAGED_CALLER_RETURN ", "payload"), str(expected), "link5 payload (native->caller boundary)"),
+        (val("LINK5_MANAGED_CALLER_RETURN ", "result"), str(expected), "link5 result"),
+        (val("LOADER_RETURN ", "outcome"), "0", "loader outcome"),
+        (val("LOADER_RETURN ", "payload"), str(expected), "loader payload (receiver-observed)"),
+        (val("LOADER_RETURN ", "result"), str(expected), "loader result"),
+        (val("CALLBACK_ADAPTER_ENTER ", "arg"), str(seed), "adapter arg"),
+        (val("FIXTURE_ADJUST_ENTER ", "arg"), str(seed), "fixture arg"),
+        (val("LOADER_ENTER ", "mode"), "registered", "loader mode"),
+    ]
+    for got, want, lab in checks:
+        if got != want:
+            problems.append(f"success-seed{seed}: {lab}={got} expected={want}")
+    result_line = next((ln for ln in lines if ln.startswith("RESULT=")), "")
+    if not result_line.startswith("RESULT=OK "):
+        problems.append(f"success-seed{seed}: RESULT not OK: {result_line[:160]}")
+    for key, want in [("mode", "registered"), ("seed", str(seed)), ("outcome", "0"),
+                      ("payload", str(expected)), ("result", str(expected)),
+                      ("adapterInvocations", "1"), ("fixtureAdjustInvocations", "1"),
+                      ("fixtureTripleInvocations", "0"), ("missingObservations", "0"),
+                      ("faultObservations", "0"), ("traceCalls", "5"),
+                      ("handleAcquired", "1"), ("handleReleased", "1"),
+                      ("callbackCleared", "1"), ("failures", "0")]:
+        if fld(result_line, key) != want:
+            problems.append(f"success-seed{seed}: RESULT {key}={fld(result_line, key)} expected={want}")
+    check_registered_handle_history(lines, problems, f"success-seed{seed}")
+    return problems
+

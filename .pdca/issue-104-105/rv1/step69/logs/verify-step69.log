@@ -1,0 +1,90 @@
+# verify step69 recorded_utc=2026-12-28T06:14:58Z
+PASS pin .pdca/issue-104-105/rv1/step39/compiler/kolt_repeat_native.py a1477e108e33
+PASS pin .pdca/issue-104-105/rv1/step39/bridge/bridge.c b3cd3118effb
+PASS pin .pdca/issue-104-105/rv1/step39/round1-probehost/Program.cs f1374a60eeaa
+PASS pin .pdca/issue-104-105/rv1/step39/build/librepeat.so b2311c2dcd8a
+PASS pin .pdca/issue-104-105/rv1/step69/proto/compiler/kolt_repeat_native.py a1477e108e33
+PASS pin .pdca/issue-104-105/rv1/step69/proto/bridge/bridge.c b3cd3118effb
+PASS pin .pdca/issue-104-105/rv1/step69/build/librepeat69.so b2311c2dcd8a
+PASS pin .pdca/issue-104-105/rv1/step69/build/migrationawait.ll 09c0e30a3bca
+PASS step69 lib byte-identical to accepted step39 fix2 lib 
+PASS host69 differs from step39 probehost (g1reuse patch) 1afbeba84a27
+PASS scaffold identity all identical 
+PASS run-summary RESULT=PASS 
+PASS run-after-seed7.log exit=0 exit=0
+PASS run-after-seed7.log no CHECK_FAIL 
+PASS run-obtain.log exit=0 exit=0
+PASS run-obtain.log no CHECK_FAIL 
+PASS run-g1reuse-seed7.log exit=0 exit=0
+PASS run-g1reuse-seed7.log no CHECK_FAIL 
+PASS run-g1reuse-seed1000.log exit=0 exit=0
+PASS run-g1reuse-seed1000.log no CHECK_FAIL 
+PASS after control result=42 claim=1 
+PASS obtain control Task-only 
+PASS binding probes exit1 no output 
+PASS seed7 9 cycles OK 
+PASS seed7 cycle1 closed gen1 
+PASS seed7 cycle9 result/claim 
+PASS seed7 cycle1 cleanup released once 
+PASS seed7 same slot TOKEN_CREATE ptr/slot 0x7a3a7792a480 vs 0x7a3a7792a480
+PASS seed7 ADMIT_1 current admitted 
+PASS seed7 REFUSE_1 stale refused no disclosure 
+PASS seed7 REFUSE_1 stale entries refused 
+PASS seed7 REFUSE_1 live op untouched 
+PASS seed7 ADMIT_2 current re-admitted same resolve 
+PASS seed7 HAMMER 300x12 refused second thread 
+PASS seed7 POSTCOMPLETE stale refused after outcome 
+PASS seed7 cleanup9 exactly once 
+PASS seed7 station ordering 497<503<505<506<2608<2640<2648<2654
+PASS seed7 stage13 count>=606 n13=622
+PASS seed7 OWNERSHIP_RESUME_STALE_REFUSED>=301 count=302
+PASS seed7 OWNERSHIP_TEARDOWN_CLOSE_STALE_REFUSED>=301 count=302
+PASS seed7 OWNERSHIP_RESUME_RELEASE_STALE_REFUSED>=300 count=301
+PASS seed7 OWNERSHIP_TEARDOWN_WAIT_STALE_REFUSED>=300 count=301
+PASS seed7 RESULT g1reuse 9/9 
+PASS seed7 exactly one result extract for cycle9 handle handle=9 extracts=1
+PASS seed1000 9 cycles OK 
+PASS seed1000 cycle1 closed gen1 
+PASS seed1000 cycle9 result/claim 
+PASS seed1000 cycle1 cleanup released once 
+PASS seed1000 same slot TOKEN_CREATE ptr/slot 0x7df5a434b480 vs 0x7df5a434b480
+PASS seed1000 ADMIT_1 current admitted 
+PASS seed1000 REFUSE_1 stale refused no disclosure 
+PASS seed1000 REFUSE_1 stale entries refused 
+PASS seed1000 REFUSE_1 live op untouched 
+PASS seed1000 ADMIT_2 current re-admitted same resolve 
+PASS seed1000 HAMMER 300x12 refused second thread 
+PASS seed1000 POSTCOMPLETE stale refused after outcome 
+PASS seed1000 cleanup9 exactly once 
+PASS seed1000 station ordering 497<503<505<506<2608<2640<2648<2654
+PASS seed1000 stage13 count>=606 n13=622
+PASS seed1000 OWNERSHIP_RESUME_STALE_REFUSED>=301 count=302
+PASS seed1000 OWNERSHIP_TEARDOWN_CLOSE_STALE_REFUSED>=301 count=302
+PASS seed1000 OWNERSHIP_RESUME_RELEASE_STALE_REFUSED>=300 count=301
+PASS seed1000 OWNERSHIP_TEARDOWN_WAIT_STALE_REFUSED>=300 count=301
+PASS seed1000 RESULT g1reuse 9/9 
+PASS seed1000 exactly one result extract for cycle9 handle handle=9 extracts=1
+PASS IR @kolt_resume_token resolve is first call kolt_clr_token_resolve_handle
+PASS IR @kolt_resume_token stale block traces+INT_MIN before live check 
+PASS IR @kolt_resume_token no frame gep before live.check 
+PASS IR @kolt_token_ack_yield resolve is first call kolt_clr_token_resolve_handle
+PASS IR @kolt_token_ack_yield stale block traces+INT_MIN before live check 
+PASS IR @kolt_token_ack_yield no frame gep before live.check 
+PASS bridge anchor: resolve_handle 
+PASS bridge anchor: live_for_presented gen compare 
+PASS bridge anchor: ownership gen match helper 
+PASS bridge anchor: try_resume stale refused 
+PASS bridge anchor: close stale refused 
+PASS bridge anchor: wait stale refused 
+PASS bridge anchor: release_resume stale refused 
+PASS bridge anchor: release gen check 
+PASS bridge anchor: generation_of mismatch -1 
+PASS bridge anchor: is_retired gen compare 
+PASS bridge anchor: stale trace stage13 
+PASS first-failed metadata attempt preserved 
+PASS run-summary present 
+PASS per-step working delta confined .pdca/ paths=1 ['.pdca/status/issue-104-105.md']
+PASS cumulative a35..HEAD confined .pdca/ paths=9676
+RESULT 86/86 PASS
+librepeat69_sha256=b2311c2dcd8ac3ff3adb0d1f989776403dbdb7af6eb4dc01b8be8d3a3e6c7987
+note: verifier re-parses persisted logs/artifacts only; prototype not rerun

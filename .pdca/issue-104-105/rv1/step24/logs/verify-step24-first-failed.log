@@ -1,0 +1,82 @@
+# verify step24 recorded_utc=2026-12-27T16:37:27Z
+FAIL report governing clause verbatim 
+PASS report mentions 105-BASE-1 
+PASS report mentions 105-BASE-2 
+PASS report mentions 105-BASE-3 
+PASS report labels binder outcome PREDICTED not observed 
+PASS sample hash a-obtain-task 70a5a511b117
+FAIL report truncated hash a-obtain-task 
+PASS sample hash b-await-seed 722d633ea20c
+FAIL report truncated hash b-await-seed 
+PASS sample hash b2-await-member 5c9e66a55304
+PASS report truncated hash b2-await-member 
+PASS sample hash c-direct-caller e6b68741f3a4
+FAIL report truncated hash c-direct-caller 
+PASS sample hash d-generic-task-type 841772d529ec
+FAIL report truncated hash d-generic-task-type 
+PASS sample hash e-suspend-modifier b09c0b1f361c
+FAIL report truncated hash e-suspend-modifier 
+PASS sample hash p-proposed-syntax 543f77c007b8
+FAIL report truncated hash p-proposed-syntax 
+PASS fixture dll exists 
+PASS fixture dll hash 
+PASS metadata blob present 00001512390108
+PASS blob conv/params/genericinst/class/argc/i4 bytes=[0, 0, 21, 18, 57, 1, 8]
+PASS blob coded index = TypeRef row 14 (Task`1) coded=0x39 tag=1 row=14
+PASS inspector TypeRefRow14 is System.Threading.Tasks Task`1 
+PASS metadata log has AssemblyName=InteropProbe 
+PASS metadata log has Type=InteropProbe.Reader 
+PASS metadata log has MethodAttributes=Public, Static, HideBySig 
+PASS metadata log has MethodGenericParameterCount=0 
+PASS metadata log has FoundMethod=True 
+PASS frontend summary has 21 rows rows=21
+PASS exit a-obtain-task/parse exit=0
+PASS exit a-obtain-task/ast exit=0
+PASS exit a-obtain-task/check exit=0
+PASS exit b-await-seed/parse exit=1
+PASS exit b-await-seed/ast exit=1
+PASS exit b-await-seed/check exit=1
+PASS exit b2-await-member/parse exit=0
+PASS exit b2-await-member/ast exit=0
+PASS exit b2-await-member/check exit=0
+PASS exit c-direct-caller/parse exit=1
+PASS exit c-direct-caller/ast exit=1
+PASS exit c-direct-caller/check exit=1
+PASS exit d-generic-task-type/parse exit=1
+PASS exit d-generic-task-type/ast exit=1
+PASS exit d-generic-task-type/check exit=1
+PASS exit e-suspend-modifier/parse exit=1
+PASS exit e-suspend-modifier/ast exit=1
+PASS exit e-suspend-modifier/check exit=1
+PASS exit p-proposed-syntax/parse exit=1
+PASS exit p-proposed-syntax/ast exit=1
+PASS exit p-proposed-syntax/check exit=1
+PASS diag b-await-seed: b-await-seed.kolt(5,27): error KFE0002: call on a non-name e 
+PASS diag c-direct-caller: c-direct-caller.kolt(5,27): error KFE0002: call on a non-nam 
+PASS diag d-generic-task-type: d-generic-task-type.kolt(3,20): error KFE0002: generic type  
+PASS diag e-suspend-modifier: e-suspend-modifier.kolt(3,1): error KFE0002: function modifi 
+PASS diag e-suspend-modifier: e-suspend-modifier.kolt(5,27): error KFE0002: call on a non- 
+PASS diag p-proposed-syntax: p-proposed-syntax.kolt(4,32): error KFE0002: call on a non-n 
+PASS diag p-proposed-syntax: p-proposed-syntax.kolt(5,27): error KFE0002: call on a non-n 
+PASS accepted a-obtain-task 
+PASS accepted b2-await-member 
+PASS AST a call ReadAsync simple-name 
+PASS AST b2 member await 
+FAIL java -version exit 127 recorded 
+PASS semantic dll absent recorded 
+PASS frontend dll hash matches report 
+PASS frontend/semantic sources unchanged since task-start 
+PASS AstBuilder call-on-non-name anchor 
+PASS AstBuilder generic-args anchor 
+PASS AstBuilder function-modifier anchor 
+PASS ClrMetadata Int32 decode anchor 
+PASS AstBinder KSE0017 anchor 
+PASS AstBinder KSE0008 anchor 
+PASS AstBinder supported-gate anchor 
+PASS semantic build.sh stage0 anchor 
+PASS dll2klib AddAwaitBridge anchor 
+PASS bir2cir Awaitable anchor 
+PASS foundation coroutines out-of-scope anchor 
+PASS KoltFrontend check = parse+ownership anchor 
+PASS cumulative delta nonempty and all .pdca/ count=1002
+TOTAL 72/80 FAIL

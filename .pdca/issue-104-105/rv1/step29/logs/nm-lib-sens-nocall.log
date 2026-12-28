@@ -1,0 +1,58 @@
+# run nm-lib-sens-nocall.log
+recorded_utc_start=2026-12-27T18:55:39Z
+recorded_utc_end=2026-12-27T18:55:39Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-D', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/sensitivity/work/libmigrationawait.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 w __cxa_finalize@GLIBC_2.2.5
+                 w __gmon_start__
+                 U __printf_chk@GLIBC_2.3.4
+                 U __snprintf_chk@GLIBC_2.3.4
+                 U __stack_chk_fail@GLIBC_2.4
+                 U access@GLIBC_2.2.5
+0000000000001bd0 T caller
+                 U calloc@GLIBC_2.2.5
+                 U fflush@GLIBC_2.2.5
+                 U free@GLIBC_2.2.5
+                 U getpid@GLIBC_2.2.5
+0000000000001b60 T kolt_clr_bridge_is_completed_calls
+0000000000001b50 T kolt_clr_bridge_read_calls
+0000000000001b90 T kolt_clr_bridge_register_calls
+0000000000001b80 T kolt_clr_bridge_release_calls
+0000000000001b70 T kolt_clr_bridge_result_calls
+0000000000001ba0 T kolt_clr_bridge_token_create_calls
+0000000000001bb0 T kolt_clr_bridge_token_release_calls
+00000000000018d0 T kolt_clr_coro_probe_after
+0000000000001820 T kolt_clr_coro_probe_before
+00000000000015d0 T kolt_clr_last_token
+00000000000011a0 T kolt_clr_reader_read_async
+0000000000001720 T kolt_clr_resume_trace
+00000000000017d0 T kolt_clr_set_a_tid
+0000000000001af0 T kolt_clr_set_callbacks
+0000000000001250 T kolt_clr_task_is_completed
+0000000000001490 T kolt_clr_task_register_continuation
+00000000000013d0 T kolt_clr_task_release
+0000000000001310 T kolt_clr_task_result_i32
+0000000000001ad0 T kolt_clr_token_a_alive_at_after
+0000000000001a70 T kolt_clr_token_a_tid
+0000000000001ab0 T kolt_clr_token_after_seq
+0000000000001a50 T kolt_clr_token_after_tid
+0000000000001a90 T kolt_clr_token_before_seq
+0000000000001a30 T kolt_clr_token_before_tid
+0000000000001620 T kolt_clr_token_child
+0000000000001610 T kolt_clr_token_child_done
+0000000000001600 T kolt_clr_token_claim_count
+0000000000001570 T kolt_clr_token_create
+00000000000015f0 T kolt_clr_token_done
+0000000000001640 T kolt_clr_token_parent
+0000000000001660 T kolt_clr_token_release
+00000000000015e0 T kolt_clr_token_result
+0000000000001be0 T obtainTask
+0000000000001bc0 T readValue
+                 U stdout@GLIBC_2.2.5
+                 U syscall@GLIBC_2.2.5
+--- stderr ---

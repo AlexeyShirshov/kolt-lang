@@ -1,0 +1,22 @@
+# run metadata-inspector-host.log
+recorded_utc_start=2026-12-28T03:00:03Z
+recorded_utc_end=2026-12-28T03:00:03Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/inspector-out/Step57Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/host-out/OtherFaultHost.dll', 'metadata']
+exit=0
+--- stdout ---
+IsAssembly=True
+AssemblyName=OtherFaultHost
+AssemblyVersion=1.0.0.0
+TypeDef row=1 Type=.<Module> Attributes=NotPublic
+TypeDef row=2 Type=.OtherFaultHostProgram Attributes=Abstract, Sealed, BeforeFieldInit
+MethodDef row=1 Type=.OtherFaultHostProgram Method=SetAdjustCallback Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010118
+MethodDef row=2 Type=.OtherFaultHostProgram Method=BeginCall Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010108
+MethodDef row=3 Type=.OtherFaultHostProgram Method=EndCall Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010108
+MethodDef row=4 Type=.OtherFaultHostProgram Method=TraceCalls Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=00000A
+MethodDef row=5 Type=.OtherFaultHostProgram Method=gettid Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=6 Type=.OtherFaultHostProgram Method=OsTid Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8272 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=7 Type=.OtherFaultHostProgram Method=Expect Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8316 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=000201020E
+MethodDef row=8 Type=.OtherFaultHostProgram Method=Main Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8372 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=0001081D0E
+TypeDef row=3 Type=.<>O Attributes=NestedPrivate, Abstract, Sealed, BeforeFieldInit
+--- stderr ---

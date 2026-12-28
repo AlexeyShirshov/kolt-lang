@@ -1,0 +1,10 @@
+# run compile-probe-rejected-triple.log
+recorded_utc_start=2026-12-28T00:55:01Z
+recorded_utc_end=2026-12-28T00:55:01Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/compiler/kolt_eligibility_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/samples/rejected-triple.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/probe-rejected-triple.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/metadata-descriptor.json', '--capability-report', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/probe-rejected-triple-capability.json', '--managed-out', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/probe-managed-rejected-triple']
+exit=1
+--- stdout ---
+
+--- stderr ---
+unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Triple reason=no-applicable-adapter function=kernel boundDeclaration=InteropProbe.SyncProbe.Adjust(int):int

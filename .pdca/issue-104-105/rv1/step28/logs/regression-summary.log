@@ -1,0 +1,11 @@
+# regression receipt summary recorded_utc=2026-12-27T18:42:15Z
+predicate=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/regression_loop_dispatch28.py sha256=b17132e973858472feb7c8830fba401b9fa1063ce21f0fe7598f4d5049c85ec9
+frozen_library=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/libpendingawait.so sha256=067dc548bc1fccda7804700a0cc9f79618ba013761a3e681ef68550a4e5dae8e
+case=red-old-001 kind=red predicate_exit=1 case_ok=True missing_dispatch_reason=True log=logs/regression-red-old-001.log trace_sha256=de58ee04109f886872895cecdaf1385f49867701006d6cfe1fbfa95327fba29e
+case=run-pending-001 kind=green predicate_exit=0 case_ok=True missing_dispatch_reason=False log=logs/regression-run-pending-001.log trace_sha256=9287c6beedda5524dfdc068b23fc837632b5245f57070b7d42ccc5de2afc1c02
+case=run-pending-002 kind=green predicate_exit=0 case_ok=True missing_dispatch_reason=False log=logs/regression-run-pending-002.log trace_sha256=63bf8d22b152ad7f9c1cc1366def88f0f63d6bebdf9560384cb285b307b7dc52
+case=run-pending-003 kind=green predicate_exit=0 case_ok=True missing_dispatch_reason=False log=logs/regression-run-pending-003.log trace_sha256=eee9d7c7213a7b081cabfc906b89e2cc4375d7179721178cbedd89de88b47a89
+case=run-pending-seed0 kind=green predicate_exit=0 case_ok=True missing_dispatch_reason=False log=logs/regression-run-pending-seed0.log trace_sha256=ae1e04ba1f1b49390674dbfea304c999c02474a13187b2f14f96f4d9aee8df02
+case=run-pending-seed10 kind=green predicate_exit=0 case_ok=True missing_dispatch_reason=False log=logs/regression-run-pending-seed10.log trace_sha256=f2c6ec05a73f984e4bc4fc4512f52836d9d43665fb5e7a38dc6ee55abe2ce2d2
+note: identical predicate (no mode flag) on every case; RED rejected specifically for missing required owner-loop dispatch (count=0 vs expected 3 between yield ACK and gate), GREEN accepted with 3 bound dispatch events. No candidate builds/reruns performed.
+RESULT=PASS

@@ -1,0 +1,205 @@
+# Step 19 wrong-seed semantic probe (expected-negative)
+recorded_utc=2026-12-27T15:03:43Z
+rationale=seed=0 -> generated expected=(0+41)&0xff=41 != hook first byte 'h'=104, so generated store_result_valid=false; host must report FAIL with zero confirmed pairs (success not fabricated); entry/resume/destroy still execute once, depths checked against the static chain for the cell
+exe host-o0 sha256=0cbc6526ef1dba954e2729a23c07ebcb41504b6db02148aa9dbaa004f09b7f41
+exe host-o2 sha256=42723b97f60de901ff919718d540ff3625f376ac74dc477866d43ae997a25a22
+checks:
+  PASS case_o0_direct_large_exit1_expected_negative exit=1
+  PASS case_o0_direct_large_result_fail_no_success {'RESULT': 'FAIL_HOOK_STACK_PAIRS', 'SUCCESSFUL_WARMUP': '0', 'SUCCESSFUL_MEASURED': '0', 'CONFIRMED_PAIRS_MEASURED': '0'}
+  PASS case_o0_direct_large_one_stack_line_ok0 [{'iteration': '0', 'phase': 'warmup', 'entry_depth': '88', 'resume_depth': '120', 'destroy_depth': '120', 'entry_baseline_sp': '0x7ffc196112e0', 'resume_baseline_sp': '0x7ffc196112e0', 'destroy_baseline_sp': '0x7ffc196112e0', 'entry_min_sample_sp': '0x7ffc19611288', 'resume_min_sample_sp': '0x7ffc19611268', 'destroy_min_sample_sp': '0x7ffc19611268', 'ok': '0', 'handle_ptr': '0x63a8822c6ec0', 'selected_fn_ptr': '0x63a878e3ae60', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '8', 'live_checksum_calls': '1', 'points_ok': '1'}]
+  PASS case_o0_direct_large_generated_validate_false_resume_once {'iteration': '0', 'phase': 'warmup', 'entry_depth': '88', 'resume_depth': '120', 'destroy_depth': '120', 'entry_baseline_sp': '0x7ffc196112e0', 'resume_baseline_sp': '0x7ffc196112e0', 'destroy_baseline_sp': '0x7ffc196112e0', 'entry_min_sample_sp': '0x7ffc19611288', 'resume_min_sample_sp': '0x7ffc19611268', 'destroy_min_sample_sp': '0x7ffc19611268', 'ok': '0', 'handle_ptr': '0x63a8822c6ec0', 'selected_fn_ptr': '0x63a878e3ae60', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '8', 'live_checksum_calls': '1', 'points_ok': '1'}
+  PASS case_o0_direct_large_depths_equal_static_points_ok depths=88/120/120 expected=88/120/120 points_ok=1
+  PASS case_o0_direct_large_hook_no_libuv_point_counts {'POINT_COUNT_MALLOC_WRAP': '1', 'POINT_COUNT_FREE_WRAP': '1', 'POINT_COUNT_LIVE_WORD': '8', 'POINT_COUNT_LIVE_CHECKSUM': '1', 'HOOK_SUBMIT_TOTAL': '1'}
+  PASS case_o2_indirect_small_exit1_expected_negative exit=1
+  PASS case_o2_indirect_small_result_fail_no_success {'RESULT': 'FAIL_HOOK_STACK_PAIRS', 'SUCCESSFUL_WARMUP': '0', 'SUCCESSFUL_MEASURED': '0', 'CONFIRMED_PAIRS_MEASURED': '0'}
+  PASS case_o2_indirect_small_one_stack_line_ok0 [{'iteration': '0', 'phase': 'warmup', 'entry_depth': '72', 'resume_depth': '56', 'destroy_depth': '8', 'entry_baseline_sp': '0x7fffa0cfda70', 'resume_baseline_sp': '0x7fffa0cfda70', 'destroy_baseline_sp': '0x7fffa0cfda70', 'entry_min_sample_sp': '0x7fffa0cfda28', 'resume_min_sample_sp': '0x7fffa0cfda38', 'destroy_min_sample_sp': '0x7fffa0cfda68', 'ok': '0', 'handle_ptr': '0x5a1dfe23eec0', 'selected_fn_ptr': '0x5a1de6265d90', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '0', 'live_checksum_calls': '0', 'points_ok': '1'}]
+  PASS case_o2_indirect_small_generated_validate_false_resume_once {'iteration': '0', 'phase': 'warmup', 'entry_depth': '72', 'resume_depth': '56', 'destroy_depth': '8', 'entry_baseline_sp': '0x7fffa0cfda70', 'resume_baseline_sp': '0x7fffa0cfda70', 'destroy_baseline_sp': '0x7fffa0cfda70', 'entry_min_sample_sp': '0x7fffa0cfda28', 'resume_min_sample_sp': '0x7fffa0cfda38', 'destroy_min_sample_sp': '0x7fffa0cfda68', 'ok': '0', 'handle_ptr': '0x5a1dfe23eec0', 'selected_fn_ptr': '0x5a1de6265d90', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '0', 'live_checksum_calls': '0', 'points_ok': '1'}
+  PASS case_o2_indirect_small_depths_equal_static_points_ok depths=72/56/8 expected=72/56/8 points_ok=1
+  PASS case_o2_indirect_small_hook_no_libuv_point_counts {'POINT_COUNT_MALLOC_WRAP': '1', 'POINT_COUNT_FREE_WRAP': '1', 'POINT_COUNT_LIVE_WORD': '0', 'POINT_COUNT_LIVE_CHECKSUM': '0', 'HOOK_SUBMIT_TOTAL': '1'}
+  PASS case_o2_indirect_large_exit1_expected_negative exit=1
+  PASS case_o2_indirect_large_result_fail_no_success {'RESULT': 'FAIL_HOOK_STACK_PAIRS', 'SUCCESSFUL_WARMUP': '0', 'SUCCESSFUL_MEASURED': '0', 'CONFIRMED_PAIRS_MEASURED': '0'}
+  PASS case_o2_indirect_large_one_stack_line_ok0 [{'iteration': '0', 'phase': 'warmup', 'entry_depth': '72', 'resume_depth': '120', 'destroy_depth': '8', 'entry_baseline_sp': '0x7ffca04f3880', 'resume_baseline_sp': '0x7ffca04f3880', 'destroy_baseline_sp': '0x7ffca04f3880', 'entry_min_sample_sp': '0x7ffca04f3838', 'resume_min_sample_sp': '0x7ffca04f3808', 'destroy_min_sample_sp': '0x7ffca04f3878', 'ok': '0', 'handle_ptr': '0x5d7c59f5fec0', 'selected_fn_ptr': '0x5d7c2836be20', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '8', 'live_checksum_calls': '1', 'points_ok': '1'}]
+  PASS case_o2_indirect_large_generated_validate_false_resume_once {'iteration': '0', 'phase': 'warmup', 'entry_depth': '72', 'resume_depth': '120', 'destroy_depth': '8', 'entry_baseline_sp': '0x7ffca04f3880', 'resume_baseline_sp': '0x7ffca04f3880', 'destroy_baseline_sp': '0x7ffca04f3880', 'entry_min_sample_sp': '0x7ffca04f3838', 'resume_min_sample_sp': '0x7ffca04f3808', 'destroy_min_sample_sp': '0x7ffca04f3878', 'ok': '0', 'handle_ptr': '0x5d7c59f5fec0', 'selected_fn_ptr': '0x5d7c2836be20', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '8', 'live_checksum_calls': '1', 'points_ok': '1'}
+  PASS case_o2_indirect_large_depths_equal_static_points_ok depths=72/120/8 expected=72/120/8 points_ok=1
+  PASS case_o2_indirect_large_hook_no_libuv_point_counts {'POINT_COUNT_MALLOC_WRAP': '1', 'POINT_COUNT_FREE_WRAP': '1', 'POINT_COUNT_LIVE_WORD': '8', 'POINT_COUNT_LIVE_CHECKSUM': '1', 'HOOK_SUBMIT_TOTAL': '1'}
+checks_passed=18/18
+--- command records ---
+
+[o0 direct large] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step19/build/run-001/host-o0', '0', '1', '1', 'direct', 'large'] -> exit 1
+stdout:
+HOST_START tid=4095232 seed=0 warmup=1 measured=1 buffer_ptr=0x7ffc19611450 op_ptr=0x7ffc19611430 entry_mode=direct selected_target=large selected_fn_ptr=0x63a878e3ae60 target_ptr=0x63a878e3ae60 suspend_read_small_ptr=0x63a878e3ad90 suspend_read_large_ptr=0x63a878e3ae60 call_entry_direct_small_ptr=0x63a878e3aff0 call_entry_direct_large_ptr=0x63a878e3b000 call_entry_indirect_ptr=0x63a878e3b010 adapter_coro_done_ptr=0x63a878e3b040 adapter_resume_or_destroy_ptr=0x63a878e3b050 submit_path=HOOK_NO_LIBUV no_file=1 probe=FIXED_POINTS_RSP_SAMPLER host_no_red_zone=1
+STACK iteration=0 phase=warmup entry_depth=88 resume_depth=120 destroy_depth=120 entry_baseline_sp=0x7ffc196112e0 resume_baseline_sp=0x7ffc196112e0 destroy_baseline_sp=0x7ffc196112e0 entry_min_sample_sp=0x7ffc19611288 resume_min_sample_sp=0x7ffc19611268 destroy_min_sample_sp=0x7ffc19611268 ok=0 handle_ptr=0x63a8822c6ec0 selected_fn_ptr=0x63a878e3ae60 done_before=0 done_after=1 result_valid=0 resume_count=1 destroy_count=1 submit_source=3 live_word_calls=8 live_checksum_calls=1 points_ok=1
+MODE=stack_generated_coroutine_hook_pairs
+ENTRY_MODE=direct
+SELECTED_TARGET=large
+RESULT=FAIL_HOOK_STACK_PAIRS
+FAILURE=iteration did not meet confirmed-pair/stack conditions
+SEED=0
+WARMUP_REQUESTED=1
+MEASURED_REQUESTED=1
+ITERATIONS_COMPLETED=1
+SUCCESSFUL_WARMUP=0
+SUCCESSFUL_MEASURED=0
+CONFIRMED_PAIRS_MEASURED=0
+HOOK_SUBMIT_TOTAL=1
+HOOK_PUBLISH_TOTAL=1
+LIBUV_CALLED_TOTAL=0
+READ_CALLBACK_TOTAL=0
+RESUME_TOTAL=1
+DESTROY_TOTAL=1
+LIVE_WORD_TOTAL=8
+LIVE_CHECKSUM_TOTAL=1
+TOTAL_MAX_ENTRY_DEPTH=88
+TOTAL_MAX_RESUME_DEPTH=120
+TOTAL_MAX_DESTROY_DEPTH=120
+SAMPLES_ENTRY=10
+SAMPLES_RESUME=5
+SAMPLES_DESTROY=1
+POINT_COUNT_MALLOC_WRAP=1
+POINT_COUNT_FREE_WRAP=1
+POINT_COUNT_SUBMIT=1
+POINT_COUNT_LIVE_WORD=8
+POINT_COUNT_LIVE_CHECKSUM=1
+POINT_COUNT_TAG=1
+POINT_COUNT_COUNT=1
+POINT_COUNT_FIRST=1
+POINT_COUNT_STORE=1
+POINT_COUNT_CLEANUP_ONCE=0
+POINT_COUNT_PUBLISH_REJECTED=0
+POINT_MAX_DEPTH_MALLOC_WRAP=88
+POINT_MAX_DEPTH_FREE_WRAP=120
+POINT_MAX_DEPTH_SUBMIT=88
+POINT_MAX_DEPTH_LIVE_WORD=88
+POINT_MAX_DEPTH_LIVE_CHECKSUM=120
+POINT_MAX_DEPTH_TAG=120
+POINT_MAX_DEPTH_COUNT=120
+POINT_MAX_DEPTH_FIRST=120
+POINT_MAX_DEPTH_STORE=120
+POINT_MAX_DEPTH_CLEANUP_ONCE=0
+POINT_MAX_DEPTH_PUBLISH_REJECTED=0
+DENOMINATOR_DEFINITION=confirmed_measured_pairs_pending_yield_resumed_once_result_valid_same_frame_destroyed_once
+ENTRY_BASELINE=RSP_immediately_before_host_entry_call_statement_in_main_same_thread
+RESUME_BASELINE=RSP_immediately_before_adapter_resume_or_destroy_false_call_statement_in_main_same_thread
+DESTROY_BASELINE=RSP_immediately_before_adapter_resume_or_destroy_true_call_statement_in_main_same_thread
+DEPTH_DEFINITION=max_over_active_phase_samples_of_baseline_sp_minus_sample_rsp_after_sampled_function_prologue_bytes_never_summed_across_phases
+PHASE_WINDOW_EXCLUSIONS=reset_resolve_done_checks_ack_publish_printf_between_iterations_compile_startup_other_threads
+
+[o2 indirect small] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step19/build/run-001/host-o2', '0', '1', '1', 'indirect', 'small'] -> exit 1
+stdout:
+HOST_START tid=4095233 seed=0 warmup=1 measured=1 buffer_ptr=0x7fffa0cfdbe0 op_ptr=0x7fffa0cfdbc0 entry_mode=indirect selected_target=small selected_fn_ptr=0x5a1de6265d90 target_ptr=0x5a1de6265d90 suspend_read_small_ptr=0x5a1de6265d90 suspend_read_large_ptr=0x5a1de6265e20 call_entry_direct_small_ptr=0x5a1de6265f20 call_entry_direct_large_ptr=0x5a1de6265f30 call_entry_indirect_ptr=0x5a1de6265f40 adapter_coro_done_ptr=0x5a1de6265f50 adapter_resume_or_destroy_ptr=0x5a1de6265f60 submit_path=HOOK_NO_LIBUV no_file=1 probe=FIXED_POINTS_RSP_SAMPLER host_no_red_zone=1
+STACK iteration=0 phase=warmup entry_depth=72 resume_depth=56 destroy_depth=8 entry_baseline_sp=0x7fffa0cfda70 resume_baseline_sp=0x7fffa0cfda70 destroy_baseline_sp=0x7fffa0cfda70 entry_min_sample_sp=0x7fffa0cfda28 resume_min_sample_sp=0x7fffa0cfda38 destroy_min_sample_sp=0x7fffa0cfda68 ok=0 handle_ptr=0x5a1dfe23eec0 selected_fn_ptr=0x5a1de6265d90 done_before=0 done_after=1 result_valid=0 resume_count=1 destroy_count=1 submit_source=3 live_word_calls=0 live_checksum_calls=0 points_ok=1
+MODE=stack_generated_coroutine_hook_pairs
+ENTRY_MODE=indirect
+SELECTED_TARGET=small
+RESULT=FAIL_HOOK_STACK_PAIRS
+FAILURE=iteration did not meet confirmed-pair/stack conditions
+SEED=0
+WARMUP_REQUESTED=1
+MEASURED_REQUESTED=1
+ITERATIONS_COMPLETED=1
+SUCCESSFUL_WARMUP=0
+SUCCESSFUL_MEASURED=0
+CONFIRMED_PAIRS_MEASURED=0
+HOOK_SUBMIT_TOTAL=1
+HOOK_PUBLISH_TOTAL=1
+LIBUV_CALLED_TOTAL=0
+READ_CALLBACK_TOTAL=0
+RESUME_TOTAL=1
+DESTROY_TOTAL=1
+LIVE_WORD_TOTAL=0
+LIVE_CHECKSUM_TOTAL=0
+TOTAL_MAX_ENTRY_DEPTH=72
+TOTAL_MAX_RESUME_DEPTH=56
+TOTAL_MAX_DESTROY_DEPTH=8
+SAMPLES_ENTRY=2
+SAMPLES_RESUME=4
+SAMPLES_DESTROY=1
+POINT_COUNT_MALLOC_WRAP=1
+POINT_COUNT_FREE_WRAP=1
+POINT_COUNT_SUBMIT=1
+POINT_COUNT_LIVE_WORD=0
+POINT_COUNT_LIVE_CHECKSUM=0
+POINT_COUNT_TAG=1
+POINT_COUNT_COUNT=1
+POINT_COUNT_FIRST=1
+POINT_COUNT_STORE=1
+POINT_COUNT_CLEANUP_ONCE=0
+POINT_COUNT_PUBLISH_REJECTED=0
+POINT_MAX_DEPTH_MALLOC_WRAP=72
+POINT_MAX_DEPTH_FREE_WRAP=8
+POINT_MAX_DEPTH_SUBMIT=72
+POINT_MAX_DEPTH_LIVE_WORD=0
+POINT_MAX_DEPTH_LIVE_CHECKSUM=0
+POINT_MAX_DEPTH_TAG=56
+POINT_MAX_DEPTH_COUNT=56
+POINT_MAX_DEPTH_FIRST=56
+POINT_MAX_DEPTH_STORE=56
+POINT_MAX_DEPTH_CLEANUP_ONCE=0
+POINT_MAX_DEPTH_PUBLISH_REJECTED=0
+DENOMINATOR_DEFINITION=confirmed_measured_pairs_pending_yield_resumed_once_result_valid_same_frame_destroyed_once
+ENTRY_BASELINE=RSP_immediately_before_host_entry_call_statement_in_main_same_thread
+RESUME_BASELINE=RSP_immediately_before_adapter_resume_or_destroy_false_call_statement_in_main_same_thread
+DESTROY_BASELINE=RSP_immediately_before_adapter_resume_or_destroy_true_call_statement_in_main_same_thread
+DEPTH_DEFINITION=max_over_active_phase_samples_of_baseline_sp_minus_sample_rsp_after_sampled_function_prologue_bytes_never_summed_across_phases
+PHASE_WINDOW_EXCLUSIONS=reset_resolve_done_checks_ack_publish_printf_between_iterations_compile_startup_other_threads
+
+[o2 indirect large] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step19/build/run-001/host-o2', '0', '1', '1', 'indirect', 'large'] -> exit 1
+stdout:
+HOST_START tid=4095234 seed=0 warmup=1 measured=1 buffer_ptr=0x7ffca04f39f0 op_ptr=0x7ffca04f39d0 entry_mode=indirect selected_target=large selected_fn_ptr=0x5d7c2836be20 target_ptr=0x5d7c2836be20 suspend_read_small_ptr=0x5d7c2836bd90 suspend_read_large_ptr=0x5d7c2836be20 call_entry_direct_small_ptr=0x5d7c2836bf20 call_entry_direct_large_ptr=0x5d7c2836bf30 call_entry_indirect_ptr=0x5d7c2836bf40 adapter_coro_done_ptr=0x5d7c2836bf50 adapter_resume_or_destroy_ptr=0x5d7c2836bf60 submit_path=HOOK_NO_LIBUV no_file=1 probe=FIXED_POINTS_RSP_SAMPLER host_no_red_zone=1
+STACK iteration=0 phase=warmup entry_depth=72 resume_depth=120 destroy_depth=8 entry_baseline_sp=0x7ffca04f3880 resume_baseline_sp=0x7ffca04f3880 destroy_baseline_sp=0x7ffca04f3880 entry_min_sample_sp=0x7ffca04f3838 resume_min_sample_sp=0x7ffca04f3808 destroy_min_sample_sp=0x7ffca04f3878 ok=0 handle_ptr=0x5d7c59f5fec0 selected_fn_ptr=0x5d7c2836be20 done_before=0 done_after=1 result_valid=0 resume_count=1 destroy_count=1 submit_source=3 live_word_calls=8 live_checksum_calls=1 points_ok=1
+MODE=stack_generated_coroutine_hook_pairs
+ENTRY_MODE=indirect
+SELECTED_TARGET=large
+RESULT=FAIL_HOOK_STACK_PAIRS
+FAILURE=iteration did not meet confirmed-pair/stack conditions
+SEED=0
+WARMUP_REQUESTED=1
+MEASURED_REQUESTED=1
+ITERATIONS_COMPLETED=1
+SUCCESSFUL_WARMUP=0
+SUCCESSFUL_MEASURED=0
+CONFIRMED_PAIRS_MEASURED=0
+HOOK_SUBMIT_TOTAL=1
+HOOK_PUBLISH_TOTAL=1
+LIBUV_CALLED_TOTAL=0
+READ_CALLBACK_TOTAL=0
+RESUME_TOTAL=1
+DESTROY_TOTAL=1
+LIVE_WORD_TOTAL=8
+LIVE_CHECKSUM_TOTAL=1
+TOTAL_MAX_ENTRY_DEPTH=72
+TOTAL_MAX_RESUME_DEPTH=120
+TOTAL_MAX_DESTROY_DEPTH=8
+SAMPLES_ENTRY=10
+SAMPLES_RESUME=5
+SAMPLES_DESTROY=1
+POINT_COUNT_MALLOC_WRAP=1
+POINT_COUNT_FREE_WRAP=1
+POINT_COUNT_SUBMIT=1
+POINT_COUNT_LIVE_WORD=8
+POINT_COUNT_LIVE_CHECKSUM=1
+POINT_COUNT_TAG=1
+POINT_COUNT_COUNT=1
+POINT_COUNT_FIRST=1
+POINT_COUNT_STORE=1
+POINT_COUNT_CLEANUP_ONCE=0
+POINT_COUNT_PUBLISH_REJECTED=0
+POINT_MAX_DEPTH_MALLOC_WRAP=72
+POINT_MAX_DEPTH_FREE_WRAP=8
+POINT_MAX_DEPTH_SUBMIT=72
+POINT_MAX_DEPTH_LIVE_WORD=72
+POINT_MAX_DEPTH_LIVE_CHECKSUM=120
+POINT_MAX_DEPTH_TAG=120
+POINT_MAX_DEPTH_COUNT=120
+POINT_MAX_DEPTH_FIRST=120
+POINT_MAX_DEPTH_STORE=120
+POINT_MAX_DEPTH_CLEANUP_ONCE=0
+POINT_MAX_DEPTH_PUBLISH_REJECTED=0
+DENOMINATOR_DEFINITION=confirmed_measured_pairs_pending_yield_resumed_once_result_valid_same_frame_destroyed_once
+ENTRY_BASELINE=RSP_immediately_before_host_entry_call_statement_in_main_same_thread
+RESUME_BASELINE=RSP_immediately_before_adapter_resume_or_destroy_false_call_statement_in_main_same_thread
+DESTROY_BASELINE=RSP_immediately_before_adapter_resume_or_destroy_true_call_statement_in_main_same_thread
+DEPTH_DEFINITION=max_over_active_phase_samples_of_baseline_sp_minus_sample_rsp_after_sampled_function_prologue_bytes_never_summed_across_phases
+PHASE_WINDOW_EXCLUSIONS=reset_resolve_done_checks_ack_publish_printf_between_iterations_compile_startup_other_threads
+
+RESULT=PASS

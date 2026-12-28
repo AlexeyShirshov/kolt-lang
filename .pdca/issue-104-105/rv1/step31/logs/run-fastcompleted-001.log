@@ -1,0 +1,52 @@
+# run run-fastcompleted-001.log
+recorded_utc_start=2026-12-27T19:26:08Z
+recorded_utc_end=2026-12-27T19:26:08Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step31/build/host-completed-out/MigrationCompletedHost', 'fastcompleted', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step31/build/libfaultawait.so', '7']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+completed fast-path control: same canonical lib, completed fixture, no registration/claim/fault query
+exit=0
+--- stdout ---
+HOST_START mode=fastcompleted lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step31/build/libfaultawait.so seed=7 thread=1 osTid=444250
+HOST_LIB_LOADED exports_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0 thread=1 osTid=444250
+BRIDGE_CALLBACKS_REGISTERED
+HOST_CALLBACKS_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+HOST_CALLING_GENERATED caller seed=7 thread=1 osTid=444250
+TOKEN_CREATE token=0x63a977f1ac80 calls=1
+BRIDGE_ENTER op=read_async calls=1 read_set=1
+CALLBACK_ENTER invocations_before=0 thread=1 osTid=444250
+CALLBACK_AFTER_READER invocations=1 handle=1 taskId=1 completed=True status=RanToCompletion sameAsLast=True liveRoots=1 thread=1 osTid=444250
+BRIDGE_EXIT op=read_async handle=1 calls=1
+BRIDGE_ENTER op=is_completed handle=1 calls=1
+TASK_QUERY_COMPLETED handle=1 taskId=1 completed=True status=RanToCompletion queries=1 thread=1 osTid=444250
+BRIDGE_EXIT op=is_completed handle=1 completed=1 calls=1
+BRIDGE_ENTER op=result_i32 handle=1 calls=1
+TASK_RESULT_ENTER handle=1 taskId=1 completed_before_extract=True status=RanToCompletion thread=1 osTid=444250
+TASK_RESULT_EXTRACT handle=1 taskId=1 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=1 thread=1 osTid=444250
+BRIDGE_EXIT op=result_i32 handle=1 value=35 calls=1
+BRIDGE_ENTER op=release handle=1 calls=1
+TASK_RELEASE_CALLBACK handle=1 ret=1 bridge_release_callbacks=1 liveRoots=0 releaseCount=1 thread=1 osTid=444250
+BRIDGE_EXIT op=release handle=1 ret=1 calls=1
+HOST_AFTER_GENERATED_RETURN parent=0x63a9777f0d10 thread=1 osTid=444250
+HOST_FASTCOMPLETED_OBSERVED handle=1 parent=0x63a9777f0d10 token=0x63a977f1ac80 child=0x63a977ed2740 parentDone=1 childDone=1 tokenDone=1 outcome=0 acked=0 claim=0 bridgeRegister=0 continuationEnter=0 tokenResult=42
+CHECK_PASS fastcompleted tokenResult=42 expected=seed+35=42
+CHECK_PASS fastcompleted parentDone=1 tokenDone=1 claim=0 expected=1/1/0 (no trampoline claim)
+CHECK_PASS fastcompleted outcome/acked=0/0 expected=0/0 (claim protocol never engaged)
+CHECK_PASS fastcompleted faultKind/code/queries=0/0/0/0 expected=0/0/0/0 (no fault query on the completed fast path)
+CHECK_PASS fastcompleted register bridge/managed/continuation=0/0/0 expected=0/0/0
+CHECK_PASS fastcompleted bridges read/is/result/release=1/1/1/1 expected=1/1/1/1
+HOST_DESTROY_BOTH child=0x63a977ed2740 parent=0x63a9777f0d10 destroy_count=2 thread=1 osTid=444250
+TOKEN_RELEASE token=0x63a977f1ac80 ret=1 calls=1
+TOKEN_RELEASE token=0x63a977f1ac80 ret=0 calls=1 note=no_op_or_already_released
+HOST_TOKEN_RELEASE token=0x63a977f1ac80 first=1 second=0 bridgeTokenRelease=1
+CHECK_PASS fastcompleted destroys/tokenRelease=2/1/0 expected=2/1/0
+RESUME_TRACE stage=10 token=0x63a977f1ac80 retired=1 entry=resume_token osTid=444250
+RESUME_TRACE stage=10 token=0x63a977f1ac80 retired=1 entry=ack_yield osTid=444250
+HOST_RETIRED_PROBE token=0x63a977f1ac80 resume_result=-2147483648 ack_result=-2147483648 retired_claim_before=0 retired_claim_after=0 thread=1 osTid=444250
+CHECK_PASS fastcompleted retired probe resume/ack/claimBefore/claimAfter=-2147483648/-2147483648/0/0 expected=-2147483648/-2147483648/0/0
+CHECK_PASS fastcompleted second handle release ret=0 releaseCount=1 expected=0/1
+RESULT=OK mode=fastcompleted result=42 seed=7 invocations=1 bridgeRead=1 bridgeRegister=0 claim=0 destroys=2 tokenRelease=1/0 retiredResume=-2147483648 retiredAck=-2147483648 retiredClaim=0
+--- stderr ---

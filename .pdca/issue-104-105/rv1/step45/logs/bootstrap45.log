@@ -1,0 +1,13 @@
+STEP45 BOOTSTRAP SENSITIVITY seed=20261228 resamples=20000 (secondary; primary bound is quartile-difference)
+control batch=0: pooled_med_delta=6.197ns boot95=[6.1567085, 6.226385000000001] paired_med_delta=6.190ns boot95=[6.161111, 6.216660999999999] n_pool=122/122 n_paired=122
+control batch=16: pooled_med_delta=0.163ns boot95=[0.10297599999999818, 0.2593379999999996] paired_med_delta=0.147ns boot95=[0.10648399999999825, 0.17547200000000096] n_pool=122/122 n_paired=122
+control batch=256: pooled_med_delta=1.168ns boot95=[-2.4106125000000134, 5.731112499999995] paired_med_delta=1.575ns boot95=[1.3499249999999847, 1.9325000000000045] n_pool=122/122 n_paired=122
+control batch=4096: pooled_med_delta=6.962ns boot95=[-44.470000000000255, 72.54325000000063] paired_med_delta=3.732ns boot95=[-5.322000000000116, 10.814000000000306] n_pool=122/122 n_paired=122
+control batch=16384: pooled_med_delta=29.451ns boot95=[-104.42499999999927, 213.00299999999697] paired_med_delta=-9.337ns boot95=[-23.674000000000888, 24.488999999999578] n_pool=122/122 n_paired=122
+control batch=65536: pooled_med_delta=128.544ns boot95=[-63.13199999999779, 233.96399999999267] paired_med_delta=23.720ns boot95=[-41.14400000000023, 128.32799999999406] n_pool=122/122 n_paired=122
+forced batch=0: pooled_med_delta=8.010ns boot95=[7.9339155, 8.105556] paired_med_delta=8.036ns boot95=[7.93477, 8.111168] n_pool=122/122 n_paired=122
+forced batch=16: pooled_med_delta=-0.343ns boot95=[-0.7049640000000004, 0.09646199999999894] paired_med_delta=-0.432ns boot95=[-1.0130400000000002, 0.053585999999999245] n_pool=122/122 n_paired=122
+forced batch=256: pooled_med_delta=0.757ns boot95=[-3.2015250000000606, 5.274000000000001] paired_med_delta=-1.375ns boot95=[-6.526324999999986, 4.135175000000004] n_pool=122/122 n_paired=122
+forced batch=4096: pooled_med_delta=-132.707ns boot95=[-205.69574999999986, -45.7519999999995] paired_med_delta=-120.470ns boot95=[-196.66650000000027, -31.512499999999818] n_pool=122/122 n_paired=122
+forced batch=16384: pooled_med_delta=-513.258ns boot95=[-831.1719999999987, -169.36999999999898] paired_med_delta=-665.785ns boot95=[-788.6880000000019, -472.7980000000007] n_pool=122/122 n_paired=122
+forced batch=65536: pooled_med_delta=-4680.120ns boot95=[-6240.188000000009, -3521.12000000001] paired_med_delta=-5494.132ns boot95=[-6195.263999999996, -4855.899999999994] n_pool=122/122 n_paired=122

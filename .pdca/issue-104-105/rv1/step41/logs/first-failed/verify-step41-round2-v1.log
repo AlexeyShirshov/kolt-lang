@@ -1,0 +1,41 @@
+PASS recheck r1(n2) pinned sha
+PASS round2 observation sha
+PASS IL inspection log sha
+PASS preserved host.dll identity | 8192
+PASS inspection log binds DLL sha
+PASS tool version recorded
+PASS IL log contains 'Method begins at RVA 0x2050'
+PASS IL log contains 'ldc.i4 4095'
+PASS IL log contains 'ldelem.u4'
+PASS IL log contains 'xor'
+PASS IL log contains 'ldc.i4 1664525'
+PASS IL log contains 'mul'
+PASS IL log contains 'ldc.i4 1013904223'
+PASS IL log contains 'add'
+PASS IL log contains 'stelem.i4'
+PASS IL log contains 'blt.s'
+PASS IL log contains 'ret'
+PASS IL log contains 'exit=0'
+PASS provenance hash host/Program.cs
+PASS provenance hash logs/build-host.log
+PASS provenance hash logs/host-timing-1.log
+PASS provenance hash logs/host-verify.log
+PASS provenance hash logs/inspector-host.log
+PASS provenance hash src/kernel.ll
+PASS provenance hash build/kernel.o
+PASS round2 obs binds DLL sha256
+PASS round2 obs binds tool+body location
+PASS round2 obs: body not substituted by source statement present
+PASS untouched observation-step41.md
+PASS untouched do-report-step41.md
+PASS untouched check-packet-step41-n2-pending-attestation.md
+PASS untouched src/kernel.ll
+PASS untouched host/Program.cs
+PASS untouched logs/host-timing-1.log
+PASS untouched logs/analysis41.json
+PASS untouched logs/verify-step41-n2.log
+PASS PLAN sha unchanged
+FAIL status still at attested n=2 freeze (pre-round2 bindings)
+PASS status unchanged before round2 binding write
+PASS compat: committed diff vs a35bd10 confined to .pdca/ | []
+TOTAL checks=40 fails=1

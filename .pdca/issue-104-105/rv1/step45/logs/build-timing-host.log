@@ -1,0 +1,16 @@
+argv=['dotnet', 'build', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj', '-c', 'Release', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/build/timing-out']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:03:08Z
+env_overrides={}
+---
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  timing -> /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/build/timing-out/timing.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.57
+---
+exit=0 utc_end=2026-12-28T00:03:09Z

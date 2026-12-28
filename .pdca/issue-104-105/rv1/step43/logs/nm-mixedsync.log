@@ -1,0 +1,21 @@
+# run nm-mixedsync.log
+recorded_utc_start=2026-12-27T23:29:42Z
+recorded_utc_end=2026-12-27T23:29:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/mixedsync.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+00000000000000d0 T kernel
+0000000000000008 B kolt_cb_attempts
+0000000000000010 T kolt_cb_get_attempt
+0000000000000020 T kolt_cb_get_seq
+0000000000000208 B kolt_cb_seqs
+                 U kolt_cb_slot
+0000000000000000 B kolt_mixed_adjust_cb
+0000000000000030 T kolt_mixed_adjust_transition
+0000000000000000 T kolt_mixed_set_adjust_callback
+                 U kolt_mixed_trace
+                 U stamp
+--- stderr ---
+exit=0

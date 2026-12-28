@@ -1,0 +1,19 @@
+step3 boundary checkpoint copy (outgoing Step 2 writer; Step 3 authorized-not-opened, N=2→N=3) — evidence record
+source:      /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+destination: /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+mode: copy (overwrite; designated external path only)
+HEAD (verified pre-copy): 69391ec38a5a18a268760e444e01104a537a5fc2 (git exit 0)
+branch: experiment/104-105-native-async (git exit 0)
+pre-copy source sha256:      ba2c2bcb5a13726bc322f99411ad7915a86a5f8a2013df9c23798b29041d0888
+pre-copy destination sha256: eaa75b03473b97e0df0e405bf995f499dbae339ece77ff9c3c027daa61d5a2da
+copy command: cp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+copy exit: 0
+UTC timestamp (observed immediately after copy in same run): 2026-12-27T09:32:16Z
+post-copy sha256 source:      ba2c2bcb5a13726bc322f99411ad7915a86a5f8a2013df9c23798b29041d0888
+post-copy sha256 destination: ba2c2bcb5a13726bc322f99411ad7915a86a5f8a2013df9c23798b29041d0888
+sizes: source=58242 destination=58242
+cmp command: cmp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+cmp exit: 0
+authorization: standing primary designation for this exact external path; each refresh still needs fresh primary pair verification + attestation before reliance
+attestation: PENDING fresh primary independent comparison of this boundary pair; status kept byte-identical pending attestation (no status modification after copy)
+scope: boundary copy only — Step 3 NOT opened, no implementation/tests/commit/publication, no other external writes

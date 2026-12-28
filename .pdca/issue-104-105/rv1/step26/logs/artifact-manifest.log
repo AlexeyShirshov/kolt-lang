@@ -1,0 +1,37 @@
+# artifact manifest recorded_utc=2026-12-27T17:41:19Z
+fixture_dll sha256=ed322d6358a3b6c4113be4e5bf0cfa7f657c9a1baa34c69429271293a2e2c67d size=5120
+descriptor sha256=e878a9fd13955500d7efa027a1a1d5e48d58d0018a3655bb7eeaf0f8bc87ec7b size=361
+{
+  "assemblyName": "InteropProbe",
+  "genericParameterCount": 0,
+  "isStatic": true,
+  "method": "ReadAsync",
+  "returnCodedKind": 1,
+  "returnGenericArgElementType": "08",
+  "returnTypeRefName": "Task`1",
+  "returnTypeRefNamespace": "System.Threading.Tasks",
+  "returnTypeRefRow": 15,
+  "signatureBlobHex": "000015123d0108",
+  "type": "InteropProbe.Reader"
+}
+build/host-int-v1.c sha256=f16dc93870a67df5d7c1b0f704b594217d1458464a8d3b58c49eeafb6f250cce size=743
+build/host-int-v2.c sha256=f16dc93870a67df5d7c1b0f704b594217d1458464a8d3b58c49eeafb6f250cce size=743
+build/int-v1.ll sha256=84d2cfaf6825d93db61862919044fe4dd1c0616e78447dc2bba484f2386b9682 size=390
+build/int-v1.o sha256=fa2e868fcce61b941cde39864d7a4607fddc586500d6b5709d9699e6e484453d size=776
+build/int-v2.ll sha256=37aab8a9706c7c41aa56aec07ab8dc864da0253e95323842b710b985c1e683ba size=391
+build/int-v2.o sha256=1358c36bf47f412fd38adac630741c9ed579f1b1ac5a7cf6aea93020944c2beb size=776
+build/libtask.so sha256=686c0422d40706da665206580e8b875eb91493154ba64a9e8ee8a00ed67ecbbf size=15776
+build/metadata-descriptor-TAMPERED.json sha256=9ab468afc53d9105908be781fe003e177515cc4a086d2cb1f9f17f3c3ccffba9 size=361
+build/metadata-descriptor.json sha256=e878a9fd13955500d7efa027a1a1d5e48d58d0018a3655bb7eeaf0f8bc87ec7b size=361
+build/native-int-v1 sha256=83e828f3d33cb71d105fcf5b41b955727f2fbb3931b0dde326b3896043522631 size=16208
+build/native-int-v2 sha256=a7442432bb12b65fcd8c4e954fb0b23ec0370f9a7f7e1ba19bc4ff324b05d7b3 size=16208
+build/obtain-task.ll sha256=e931b90b5296b8d0a25d4a99f1a7716387441966827f0b32d9d069ce9469cab1 size=413
+build/obtain-task.o sha256=8fd5c6c6acb7cb69307563c1ba1f131026f385316e650df83af7d1324840cc0c size=920
+sensitivity/preserved/call/libtask.so sha256=1cfc9e4e341e705f4400d64f994b33b588c131da7bbb4e6faedae98759efa188 size=15768
+sensitivity/preserved/call/task.kolt sha256=c959fda8ed3fac76e150c6f85544381a6fec06be2b8cdef2794fb9d782808b73 size=111
+sensitivity/preserved/call/task.ll sha256=0e3dca63c873cf3221f6160329a48471d71940fa82cacda29cad1150a8b38661 size=399
+sensitivity/preserved/call/task.o sha256=4135941946ef254f5ec2af032e8f4530bfd583fceef45479868469fa729ac459 size=912
+sensitivity/preserved/nocall/libtask.so sha256=5f2716039b6592bfa3640eb9355d3c0bb1e8a0f232b9020db9c41a27d82b6a04 size=15760
+sensitivity/preserved/nocall/task.kolt sha256=81d5f6a51a76d3024a80b9cc9caea20dd91d6f050b2a73a75ebc780f074210d6 size=74
+sensitivity/preserved/nocall/task.ll sha256=3ebfabe909f33b4216041852f807fece45d5de99431cac38d0135aa5b5ceb328 size=307
+sensitivity/preserved/nocall/task.o sha256=4ed19876ab01f099180f6687648521fa979d769a017447b416797e628795cbc5 size=768

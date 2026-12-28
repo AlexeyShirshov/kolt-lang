@@ -1,0 +1,10 @@
+# run regression-faultdiag-on-faultbefore.log
+recorded_utc_start=2026-12-28T04:53:58Z
+recorded_utc_end=2026-12-28T04:53:58Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/faultmig_predicate64.py', 'faultdiag', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/logs/run-faultbefore-001.log']
+predicate mode=faultdiag trace=run-faultbefore-001.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=faultdiag trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/logs/run-faultbefore-001.log reasons=['RESULT mode=faultbefore expected=faultdiag', 'deferred traces: expected exactly one stage=5 (ack deferred) and no stage=4', 'RESULT origin=2 expected=1', 'HOST_ACK_RETURN does not prove ack-before-outcome (ack_result/acked/outcome/claim)', 'probe_after tid is not continuation osTid', 'loop progress while pending not observed exactly 3x with claim=0', 'HOST_FAULT_GATE_DONE does not prove same-task Faulted after ack', "faultdiag order violated indices=[5724, 7779, -1, -1, 4609, 3742, 3957, 5997, 6201, 6580, 6734] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'LOOP_DISPATCH_EXECUTED item=1', 'HOST_FAULTING_GATE ', 'HOST_FAULT_GATE_DONE', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ', 'CORO_PROBE_AFTER token=', 'DIAG_MESSAGE_GETTER_ATTEMPT ', 'TASK_FAULT_EXTRACT ']"]
+--- stderr ---

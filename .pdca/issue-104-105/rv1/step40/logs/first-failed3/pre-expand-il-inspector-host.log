@@ -1,0 +1,210 @@
+# run il-inspector-host.log
+recorded_utc_start=2026-12-27T22:24:21Z
+recorded_utc_end=2026-12-27T22:24:21Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/inspector-out/Step40Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/host-out/MixedHost.dll', 'il']
+exit=0
+--- stdout ---
+IlAssembly=MixedHost Location=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/host-out/MixedHost.dll
+IlType=Program
+IlMethodAttr=Program.NativeCaller Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libmixedsync.so"] NamedArgs=[EntryPoint=caller;CharSet=1;ExactSpelling=False;SetLastError=False;PreserveSig=True;CallingConvention=2;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethodAttr=Program.NativeCaller Attr=System.Runtime.InteropServices.UnmanagedCallConvAttribute CtorArgs=[] NamedArgs=[CallConvs=System.Collections.ObjectModel.ReadOnlyCollection`1[System.Reflection.CustomAttributeTypedArgument]]
+IlMethod=Program.NativeCaller IL=null
+IlMethodAttr=Program.SetAdjustCallback Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libmixedsync.so"] NamedArgs=[EntryPoint=kolt_mixed_set_adjust_callback;CharSet=1;ExactSpelling=False;SetLastError=False;PreserveSig=True;CallingConvention=2;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethod=Program.SetAdjustCallback IL=null
+IlMethodAttr=Program.BeginCall Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libmixedsync.so"] NamedArgs=[EntryPoint=kolt_mixed_begin_call;CharSet=1;ExactSpelling=False;SetLastError=False;PreserveSig=True;CallingConvention=2;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethod=Program.BeginCall IL=null
+IlMethodAttr=Program.EndCall Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libmixedsync.so"] NamedArgs=[EntryPoint=kolt_mixed_end_call;CharSet=1;ExactSpelling=False;SetLastError=False;PreserveSig=True;CallingConvention=2;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethod=Program.EndCall IL=null
+IlMethodAttr=Program.TraceCalls Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libmixedsync.so"] NamedArgs=[EntryPoint=kolt_mixed_bridge_trace_calls;CharSet=1;ExactSpelling=False;SetLastError=False;PreserveSig=True;CallingConvention=2;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethod=Program.TraceCalls IL=null
+IlMethodAttr=Program.gettid Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libc"] NamedArgs=[EntryPoint=gettid;CharSet=1;ExactSpelling=False;SetLastError=True;PreserveSig=True;CallingConvention=1;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethod=Program.gettid IL=null
+IlMethod=Program.OsTid ILLen=15 ILHex=28060000060ADE0526150ADE00062A
+IlCall from=Program.OsTid at IL_0000 op=call token=0x06000006 target=Program.gettid
+IlMethod=Program.Expect ILLen=52 ILHex=022D0772010000702B05721900007003280E00000A280F00000A281000000A6F1100000A022D0C7E04000004175880040000042A
+IlCall from=Program.Expect at IL_0010 op=call token=0x0a00000e target=System.String.Concat
+IlCall from=Program.Expect at IL_0015 op=call token=0x0a00000f target=System.Console.WriteLine
+IlCall from=Program.Expect at IL_001a op=call token=0x0a000010 target=System.Console.get_Out
+IlCall from=Program.Expect at IL_001f op=callvirt token=0x0a000011 target=System.IO.TextWriter.Flush
+IlMethod=Program.OnAdjustCallback ILLen=366 ILHex=7F03000004281200000A0A12021F621B281300000A12027231000070281400000A120217280100002B1202727B000070281400000A120206280100002B12027295000070281400000A120202280100002B120272A1000070281400000A120272A5000070281400000A1202281600000A6F1700000A280100002B120272B5000070281400000A12022807000006280100002B120272C5000070281400000A1202281800000A280F00000A281000000A6F1100000A02281900000A0B12031F4D1C281300000A12037203010070281400000A120317280100002B1203727B000070281400000A120306280100002B12037295000070281400000A120302280100002B1203724F010070281400000A120307280100002B120372A1000070281400000A120372A5000070281400000A1203281600000A6F1700000A280100002B120372B5000070281400000A12032807000006280100002B1203281800000A280F00000A281000000A6F1100000A072A
+IlCall from=Program.OnAdjustCallback at IL_0005 op=call token=0x0a000012 target=System.Threading.Interlocked.Increment
+IlCall from=Program.OnAdjustCallback at IL_0010 op=call token=0x0a000013 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+IlCall from=Program.OnAdjustCallback at IL_001c op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_0024 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.OnAdjustCallback at IL_0030 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_0038 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.OnAdjustCallback at IL_0044 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_004c op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.OnAdjustCallback at IL_0058 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_0064 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_006b op=call token=0x0a000016 target=System.Threading.Thread.get_CurrentThread
+IlCall from=Program.OnAdjustCallback at IL_0070 op=callvirt token=0x0a000017 target=System.Threading.Thread.get_ManagedThreadId
+IlCall from=Program.OnAdjustCallback at IL_0075 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.OnAdjustCallback at IL_0081 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_0088 op=call token=0x06000007 target=Program.OsTid
+IlCall from=Program.OnAdjustCallback at IL_008d op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.OnAdjustCallback at IL_0099 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_00a0 op=call token=0x0a000018 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=Program.OnAdjustCallback at IL_00a5 op=call token=0x0a00000f target=System.Console.WriteLine
+IlCall from=Program.OnAdjustCallback at IL_00aa op=call token=0x0a000010 target=System.Console.get_Out
+IlCall from=Program.OnAdjustCallback at IL_00af op=callvirt token=0x0a000011 target=System.IO.TextWriter.Flush
+IlCall from=Program.OnAdjustCallback at IL_00b5 op=call token=0x0a000019 target=InteropProbe.SyncProbe.Adjust
+IlCall from=Program.OnAdjustCallback at IL_00c0 op=call token=0x0a000013 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+IlCall from=Program.OnAdjustCallback at IL_00cc op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_00d4 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.OnAdjustCallback at IL_00e0 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_00e8 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.OnAdjustCallback at IL_00f4 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_00fc op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.OnAdjustCallback at IL_0108 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_0110 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.OnAdjustCallback at IL_011c op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_0128 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_012f op=call token=0x0a000016 target=System.Threading.Thread.get_CurrentThread
+IlCall from=Program.OnAdjustCallback at IL_0134 op=callvirt token=0x0a000017 target=System.Threading.Thread.get_ManagedThreadId
+IlCall from=Program.OnAdjustCallback at IL_0139 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.OnAdjustCallback at IL_0145 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.OnAdjustCallback at IL_014c op=call token=0x06000007 target=Program.OsTid
+IlCall from=Program.OnAdjustCallback at IL_0151 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.OnAdjustCallback at IL_0158 op=call token=0x0a000018 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=Program.OnAdjustCallback at IL_015d op=call token=0x0a00000f target=System.Console.WriteLine
+IlCall from=Program.OnAdjustCallback at IL_0162 op=call token=0x0a000010 target=System.Console.get_Out
+IlCall from=Program.OnAdjustCallback at IL_0167 op=callvirt token=0x0a000011 target=System.IO.TextWriter.Flush
+IlMethod=Program.Main ILLen=1297 ILHex=028E6917330C02169A1200281A00000A2D11281B00000A72610100706F1C00000A182A06195A17580B07185A1B580C281D00000A6F1E00000A0D7E02000004280200002B28020000067E02000004282000000A172803000006200000008013041F6C1B731300000A130712077299010070281400000A120717280100002B120772DF010070281400000A120706280100002B120772ED010070281400000A120709280100002B120772A1000070281400000A120772A5000070281400000A1207281600000A6F1700000A280100002B120772B5000070281400000A12072807000006280100002B120772F9010070281400000A1207281800000A280F00000A281000000A6F1100000A06280100000613041F4F1D731300000A13081208725B020070281400000A120817280100002B120872DF010070281400000A120806280100002B1208724F010070281400000A12081104280100002B120872A1000070281400000A120872A3020070281400000A120808280100002B120872ED010070281400000A120809280100002B120872A1000070281400000A120872A5000070281400000A1208281600000A6F1700000A280100002B120872B5000070281400000A12082807000006280100002B1208281800000A280F00000A281000000A6F1100000A110408FE011F1D19731300000A1309120972B7020070281400000A12091104280100002B120972D3020070281400000A120908280100002B120972DF010070281400000A120906280100002B1209281800000A28080000067E0300000417FE011F1F17731300000A130A120A72E9020070281400000A120A7E03000004280100002B120A7213030070281400000A120A281800000A2808000006282100000A17FE011F1E17731300000A130B120B722B030070281400000A120B282100000A280100002B120B7213030070281400000A120B281800000A28080000062805000006130611061D6AFE01208500000017731300000A130C120C7253030070281400000A120C1106280300002B120C726B030070281400000A120C281800000A2808000006DD91000000130D120E1F491A281300000A120E7262040070281400000A120E17280100002B120E72DF010070281400000A120E06280100002B120E72A8040070281400000A120E110D6F2200000A6F2300000A282400000A120E72C8040070281400000A120E110D6F2500000A282400000A120E281800000A280F00000A281000000A6F1100000A17280400000617130FDD720100001728040000067E0400000416FE0113051210208E0000001F0C281300000A121072EE040070281400000A121011052D0772FE0400702B057208050070282400000A1210720E050070281400000A121017280100002B121072DF010070281400000A121006280100002B121072A1000070281400000A1210723E050070281400000A12101104280100002B121072D3020070281400000A121008280100002B1210724E050070281400000A121007280100002B121072A1000070281400000A121072E9020070281400000A12107E03000004280100002B1210726A050070281400000A1210282100000A280100002B121072A1000070281400000A12107253030070281400000A12102805000006280300002B12107294050070281400000A12107E04000004280100002B121072ED010070281400000A121009280100002B121072B5000070281400000A12102807000006280100002B1210281800000A280F00000A281000000A6F1100000A110516FE012A110F2A
+IlCall from=Program.Main at IL_000b op=call token=0x0a00001a target=System.Int32.TryParse
+IlCall from=Program.Main at IL_0012 op=call token=0x0a00001b target=System.Console.get_Error
+IlCall from=Program.Main at IL_001c op=callvirt token=0x0a00001c target=System.IO.TextWriter.WriteLine
+IlCall from=Program.Main at IL_002f op=call token=0x0a00001d target=System.Diagnostics.Process.GetCurrentProcess
+IlCall from=Program.Main at IL_0034 op=callvirt token=0x0a00001e target=System.Diagnostics.Process.get_Id
+IlCall from=Program.Main at IL_003f op=call token=0x2b000002 target=System.Runtime.InteropServices.Marshal.GetFunctionPointerForDelegate
+IlCall from=Program.Main at IL_0044 op=call token=0x06000002 target=Program.SetAdjustCallback
+IlCall from=Program.Main at IL_004e op=call token=0x0a000020 target=System.GC.KeepAlive
+IlCall from=Program.Main at IL_0054 op=call token=0x06000003 target=Program.BeginCall
+IlCall from=Program.Main at IL_0071 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0079 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0085 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_008d op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0099 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_00a1 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_00ad op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_00b9 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_00c0 op=call token=0x0a000016 target=System.Threading.Thread.get_CurrentThread
+IlCall from=Program.Main at IL_00c5 op=callvirt token=0x0a000017 target=System.Threading.Thread.get_ManagedThreadId
+IlCall from=Program.Main at IL_00ca op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_00d6 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_00dd op=call token=0x06000007 target=Program.OsTid
+IlCall from=Program.Main at IL_00e2 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_00ee op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_00f5 op=call token=0x0a000018 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=Program.Main at IL_00fa op=call token=0x0a00000f target=System.Console.WriteLine
+IlCall from=Program.Main at IL_00ff op=call token=0x0a000010 target=System.Console.get_Out
+IlCall from=Program.Main at IL_0104 op=callvirt token=0x0a000011 target=System.IO.TextWriter.Flush
+IlCall from=Program.Main at IL_010a op=call token=0x06000001 target=Program.NativeCaller
+IlCall from=Program.Main at IL_0122 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_012a op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0136 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_013e op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_014a op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0153 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_015f op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_016b op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0173 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_017f op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0187 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0193 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_019f op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_01a6 op=call token=0x0a000016 target=System.Threading.Thread.get_CurrentThread
+IlCall from=Program.Main at IL_01ab op=callvirt token=0x0a000017 target=System.Threading.Thread.get_ManagedThreadId
+IlCall from=Program.Main at IL_01b0 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_01bc op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_01c3 op=call token=0x06000007 target=Program.OsTid
+IlCall from=Program.Main at IL_01c8 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_01cf op=call token=0x0a000018 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=Program.Main at IL_01d4 op=call token=0x0a00000f target=System.Console.WriteLine
+IlCall from=Program.Main at IL_01d9 op=call token=0x0a000010 target=System.Console.get_Out
+IlCall from=Program.Main at IL_01de op=callvirt token=0x0a000011 target=System.IO.TextWriter.Flush
+IlCall from=Program.Main at IL_01f9 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0202 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_020e op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0216 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0222 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_022a op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0231 op=call token=0x0a000018 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=Program.Main at IL_0236 op=call token=0x06000008 target=Program.Expect
+IlCall from=Program.Main at IL_0254 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0260 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_026c op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0273 op=call token=0x0a000018 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=Program.Main at IL_0278 op=call token=0x06000008 target=Program.Expect
+IlCall from=Program.Main at IL_027d op=call token=0x0a000021 target=InteropProbe.SyncProbe.get_InvocationCount
+IlCall from=Program.Main at IL_0296 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_029d op=call token=0x0a000021 target=InteropProbe.SyncProbe.get_InvocationCount
+IlCall from=Program.Main at IL_02a2 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_02ae op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_02b5 op=call token=0x0a000018 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=Program.Main at IL_02ba op=call token=0x06000008 target=Program.Expect
+IlCall from=Program.Main at IL_02bf op=call token=0x06000005 target=Program.TraceCalls
+IlCall from=Program.Main at IL_02e0 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_02e9 op=call token=0x2b000003 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_02f5 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_02fc op=call token=0x0a000018 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=Program.Main at IL_0301 op=call token=0x06000008 target=Program.Expect
+IlCall from=Program.Main at IL_0312 op=call token=0x0a000013 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+IlCall from=Program.Main at IL_031e op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0326 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0332 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_033a op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0346 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_034f op=callvirt token=0x0a000022 target=System.Exception.GetType
+IlCall from=Program.Main at IL_0354 op=callvirt token=0x0a000023 target=System.Type.get_FullName
+IlCall from=Program.Main at IL_0359 op=call token=0x0a000024 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0365 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_036e op=callvirt token=0x0a000025 target=System.Exception.get_Message
+IlCall from=Program.Main at IL_0373 op=call token=0x0a000024 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_037a op=call token=0x0a000018 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=Program.Main at IL_037f op=call token=0x0a00000f target=System.Console.WriteLine
+IlCall from=Program.Main at IL_0384 op=call token=0x0a000010 target=System.Console.get_Out
+IlCall from=Program.Main at IL_0389 op=callvirt token=0x0a000011 target=System.IO.TextWriter.Flush
+IlCall from=Program.Main at IL_038f op=call token=0x06000004 target=Program.EndCall
+IlCall from=Program.Main at IL_039d op=call token=0x06000004 target=Program.EndCall
+IlCall from=Program.Main at IL_03b5 op=call token=0x0a000013 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+IlCall from=Program.Main at IL_03c1 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_03d8 op=call token=0x0a000024 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_03e4 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_03ec op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_03f8 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0400 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_040c op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0418 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0421 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_042d op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0435 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0441 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0449 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0455 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0461 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_046d op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0479 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_0480 op=call token=0x0a000021 target=InteropProbe.SyncProbe.get_InvocationCount
+IlCall from=Program.Main at IL_0485 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_0491 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_049d op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_04a4 op=call token=0x06000005 target=Program.TraceCalls
+IlCall from=Program.Main at IL_04a9 op=call token=0x2b000003 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_04b5 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_04c1 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_04cd op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_04d5 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_04e1 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=Program.Main at IL_04e8 op=call token=0x06000007 target=Program.OsTid
+IlCall from=Program.Main at IL_04ed op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=Program.Main at IL_04f4 op=call token=0x0a000018 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=Program.Main at IL_04f9 op=call token=0x0a00000f target=System.Console.WriteLine
+IlCall from=Program.Main at IL_04fe op=call token=0x0a000010 target=System.Console.get_Out
+IlCall from=Program.Main at IL_0503 op=callvirt token=0x0a000011 target=System.IO.TextWriter.Flush
+IlType=Program+AdjustCallback
+IlMethod=Program+AdjustCallback.Invoke IL=null
+IlMethod=Program+AdjustCallback.BeginInvoke IL=null
+IlMethod=Program+AdjustCallback.EndInvoke IL=null
+--- stderr ---

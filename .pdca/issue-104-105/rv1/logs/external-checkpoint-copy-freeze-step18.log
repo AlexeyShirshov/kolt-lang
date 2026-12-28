@@ -1,0 +1,21 @@
+# Step 18 freeze external checkpoint copy
+recorded_utc=2026-12-27T14:25:46Z
+head=89882b0c507611050b570f3dcdaafe3db48c3c90 (exit 0)
+branch=experiment/104-105-native-async (exit 0)
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+destination=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+source_sha256=c76b581b352e6427b5d39ae53f04c257a25c2812df951c0a866e9faa18be4e71 size=686454 mtime_utc=2026-12-27T14:25:43.162897+00:00
+destination_sha256=c76b581b352e6427b5d39ae53f04c257a25c2812df951c0a866e9faa18be4e71 size=686454 mtime_utc=2026-12-27T14:25:46.371840+00:00
+identical=True
+--- command records ---
+
+[cp] argv=['cp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] -> exit 0
+stdout:
+(empty)
+
+[cmp] argv=['cmp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] -> exit 0
+stdout:
+(empty)
+
+RESULT=PASS
+note: status unchanged after copy; attestation PENDING primary; no ready receipt before attestation.

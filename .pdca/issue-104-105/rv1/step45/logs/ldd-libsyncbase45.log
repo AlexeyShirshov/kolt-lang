@@ -1,0 +1,8 @@
+argv=['ldd', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/build/libsyncbase45.so']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:03:08Z
+env_overrides={}
+---
+	statically linked
+---
+exit=0 utc_end=2026-12-28T00:03:08Z

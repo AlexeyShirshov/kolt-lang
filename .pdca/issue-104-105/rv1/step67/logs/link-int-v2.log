@@ -1,0 +1,9 @@
+# run link-int-v2.log
+recorded_utc_start=2026-12-28T05:39:05Z
+recorded_utc_end=2026-12-28T05:39:05Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/usr/bin/gcc', '-O2', '-std=c11', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step67/build/host-int-v2.c', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step67/build/int-v2.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step67/build/native-int-v2']
+exit=0
+--- stdout ---
+
+--- stderr ---

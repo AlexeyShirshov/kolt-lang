@@ -1,0 +1,17 @@
+# run objdump-sens-nocall.log
+recorded_utc_start=2026-12-27T17:41:17Z
+recorded_utc_end=2026-12-27T17:41:18Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/sensitivity/work/task.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/sensitivity/work/task.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <obtainTask>:
+       0: 31 c0                        	xorl	%eax, %eax
+       2: c3                           	retq
+--- stderr ---

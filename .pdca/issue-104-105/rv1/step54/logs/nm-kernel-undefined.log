@@ -1,0 +1,16 @@
+argv=['nm', '-u', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step54/build/kernel.o']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T02:12:00Z
+env_overrides={}
+---
+                 U lend_acquire_mutable
+                 U lend_acquire_shared
+                 U lend_check_read
+                 U lend_check_write
+                 U lend_release
+                 U lend_trace_kernel_mutable
+                 U lend_trace_kernel_read_wrong
+                 U lend_trace_kernel_shared
+                 U lend_trace_kernel_shared_write
+---
+exit=0 utc_end=2026-12-28T02:12:00Z

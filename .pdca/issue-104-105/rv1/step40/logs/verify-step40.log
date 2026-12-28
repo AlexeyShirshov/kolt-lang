@@ -1,0 +1,152 @@
+# step40 n=2 verify (independent re-parse, no re-execution)
+PASS pin step39/observation-step39.md
+PASS pin step39/compiler/kolt_repeat_native.py
+PASS pin step39/bridge/bridge.c
+PASS pin step39/host/Program.cs
+PASS pin step39/build/librepeat.so
+PASS pin step39/samples/migrationawait.kolt
+PASS pin step38/observation-step38.md
+PASS pin plan-step40-boundary.md
+PASS pin check-receipt-step1-ready.md
+PASS pin scout-issue-104.md
+PASS pin scout-issue-105.md
+PASS pin step40/check-report-step40-r1.md
+PASS pin step40/n1-snapshots/manifest.log
+PASS pin step40/n1-snapshots/compiler__kolt_mixed_native.py
+PASS pin step40/n1-snapshots/host__Program.cs
+PASS pin step40/n1-snapshots/samples__mixedsync.kolt
+PASS exit env-opt-version.log == 0 (got 0)
+PASS exit env-llc-version.log == 0 (got 0)
+PASS exit env-dotnet-version.log == 0 (got 0)
+PASS exit env-gcc-version.log == 0 (got 0)
+PASS exit build-fixture.log == 0 (got 0)
+PASS exit build-inspector.log == 0 (got 0)
+PASS exit build-generated.log == 0 (got 0)
+PASS exit build-host.log == 0 (got 0)
+PASS exit compile-mixedsync-n2.log == 0 (got 0)
+PASS exit opt-verify-mixedsync.log == 0 (got 0)
+PASS exit llc-mixedsync.log == 0 (got 0)
+PASS exit gcc-link-mixedsync.log == 0 (got 0)
+PASS exit run-mixed-seed7.log == 0 (got 0)
+PASS exit run-mixed-seed1000.log == 0 (got 0)
+PASS exit run-usage-noargs.log == 2 (got 2)
+PASS exit run-usage-badseed.log == 2 (got 2)
+PASS exit compile-probe-u-unannotated.log == 1 (got 1)
+PASS exit compile-probe-u-managed-adjust.log == 1 (got 1)
+PASS exit compile-probe-u-managed-nontail.log == 1 (got 1)
+PASS pinned LLVM 14 opt version present
+PASS descriptor blob 00010808
+PASS descriptor paramCount 1
+PASS capability kernel adapterCalls=1
+PASS capability managedCaller region
+PASS capability managedCaller callsNative kernel
+PASS capability generatedManaged identity
+PASS Kolt sample has @managed managedCaller
+PASS Kolt sample has @native kernel
+PASS IR target triple
+PASS IR defines kernel
+PASS IR has no native @caller (managed caller is generated IL)
+PASS IR defines generated transition stub
+PASS IR defines generated stub setter
+PASS kernel calls transition stub
+PASS IR order: transition return -> continuation trace -> mul -> add
+PASS stub calls registered callback pointer
+PASS IR has no coroutine intrinsics
+PASS kernel uses transition result before mul
+PASS generated C# header names Kolt compiler
+PASS generated C# P/Invoke EntryPoint=kernel
+PASS generated C# P/Invoke Cdecl
+PASS generated C# applies CallConvCdecl
+PASS generated C# has no suppress callconv type
+PASS generated C# claims no SuppressGCTransition DllImport argument
+PASS generated caller traces LINK1/LINK5
+PASS generated method maps Kolt managedCaller
+PASS generated metadata has managedCaller
+PASS generated metadata Native_kernel PinvokeImpl
+PASS generated IL DllImport EntryPoint=kernel
+PASS generated IL CallingConvention=2 (Cdecl)
+PASS generated IL CallConvs=[CallConvCdecl]
+PASS generated IL has no suppress callconv
+PASS generated managedCaller IL calls Native_kernel P/Invoke
+PASS generated-source log binds generated file
+PASS host invokes generated managed entry
+PASS host source has no kernel P/Invoke entry
+PASS host source has no NativeCaller
+PASS host never applies suppress callconv
+PASS host Main IL calls generated managedCaller
+PASS host IL has no NativeCaller
+PASS host IL has no kernel EntryPoint
+PASS host callback IL calls SyncProbe.Adjust
+PASS host Main IL registers callback delegate
+PASS fixture metadata Adjust blob
+PASS fixture computes adapter result only
+PASS fixture does not compute kernel final
+PASS bridge has no kernel arithmetic and does not define the transition stub
+PASS lib exports T kernel
+PASS lib exports T kolt_mixed_adjust_transition
+PASS lib exports T kolt_mixed_set_adjust_callback
+PASS lib has no native caller export (caller is managed IL)
+PASS run-mixed-seed7.log loader/generated-caller/native/callback/native/generated order, one event each
+PASS run-mixed-seed7.log LINK1 (generated caller) seed
+PASS run-mixed-seed7.log kernel-enter value=seed
+PASS run-mixed-seed7.log callback arg=seed
+PASS run-mixed-seed7.log callback result=mid
+PASS run-mixed-seed7.log native continuation value=mid
+PASS run-mixed-seed7.log kernel result=final
+PASS run-mixed-seed7.log LINK5 (generated caller) result=final
+PASS run-mixed-seed7.log loader observes final
+PASS run-mixed-seed7.log single pid/osTid
+PASS run-mixed-seed7.log no CHECK_FAIL
+PASS run-mixed-seed7.log RESULT line traceCalls=5
+PASS run-mixed-seed1000.log loader/generated-caller/native/callback/native/generated order, one event each
+PASS run-mixed-seed1000.log LINK1 (generated caller) seed
+PASS run-mixed-seed1000.log kernel-enter value=seed
+PASS run-mixed-seed1000.log callback arg=seed
+PASS run-mixed-seed1000.log callback result=mid
+PASS run-mixed-seed1000.log native continuation value=mid
+PASS run-mixed-seed1000.log kernel result=final
+PASS run-mixed-seed1000.log LINK5 (generated caller) result=final
+PASS run-mixed-seed1000.log loader observes final
+PASS run-mixed-seed1000.log single pid/osTid
+PASS run-mixed-seed1000.log no CHECK_FAIL
+PASS run-mixed-seed1000.log RESULT line traceCalls=5
+PASS probe u-await refused, no IR/managed output
+PASS probe u-unknown-managed refused, no IR/managed output
+PASS probe u-no-import refused, no IR/managed output
+PASS probe u-unannotated refused, no IR/managed output
+PASS probe u-managed-adjust refused, no IR/managed output
+PASS probe u-managed-nontail refused, no IR/managed output
+PASS probe tampered-descriptor refused, no IR/managed output
+PASS probe no-descriptor refused, no IR/managed output
+PASS preserved first-failed-n2/build-generated.log
+PASS preserved first-failed-n2/build-host.log
+PASS preserved first-failed/build-host.log
+PASS preserved first-failed2/compile-mixedsync.log
+PASS boundary doc contains: only through an explicit adapter
+PASS boundary doc contains: does not describe, and does not prove, a general
+PASS boundary doc contains: mid * 2 + 5
+PASS boundary doc contains: EntryPoint = "kernel"
+PASS boundary doc contains: has no `SuppressGCTransition` named argument
+PASS boundary doc contains: CallConvCdecl
+PASS boundary doc contains: generated managed caller
+PASS boundary doc contains: SyncProbe.Adjust(expr)
+PASS boundary doc contains: @managed
+PASS boundary claims no absent SuppressGCTransition=false DllImport argument
+PASS boundary non-claim mentions: lend
+PASS boundary non-claim mentions: forced blocking GC
+PASS boundary non-claim mentions: eligibility
+PASS boundary non-claim mentions: ABA
+PASS summary libmixedsync_sha256 matches file
+PASS summary bridge_sha256 matches file
+PASS summary compiler_sha256 matches file
+PASS summary sample_sha256 matches file
+PASS summary host_sha256 matches file
+PASS summary host_dll_sha256 matches file
+PASS summary generated_cs_sha256 matches file
+PASS summary generated_csproj_sha256 matches file
+PASS summary generated_dll_sha256 matches file
+PASS summary fixture_sha256 matches file
+PASS summary mixedsync_ll_sha256 matches file
+PASS tracked diff vs HEAD confined to .pdca/
+PASS task-start compat log present
+RESULT PASS 150/150

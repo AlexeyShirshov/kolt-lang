@@ -1,0 +1,22 @@
+STEP42 CORRECTIVE n=2 ENDPOINT SUMMARY (recomputed from preserved traces only)
+provenance: script=analyze42_n2.py udp=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/analyze42_n2.py inputs=runs/*/points.bin+events.csv+anchors.csv+clocks.csv (unchanged n=1 traces) original_analysis_sha256=ad39a6f196085ec565e19ce46d4b10df4e5cc6a74e463c62219b4f7c72dc6652 original_summary_sha256=bad72c69569b7a4996706b92160d808a83e4c7cf0fd32a31e6f71957ce728cdd
+mark_semantics: k=0..255 after completing 256*(k+1) iterations (stamp call follows the iteration store); k=256 final after-loop stamp at 65536; stamp-gap: completed-by-L upper = first later mark count (not count-1) in rigorous bound
+native_forced_windows=444 with_strict_marks=425 no_strict_marks=19 one_mark_windows=1 windows_with_straddling_marks=57
+rigorous_LB_all_windows={'n': 444, 'min': 0, 'p50': 27392, 'p99': 62208, 'max': 64000, 'sum': 12891392}
+rigorous_LB_with_marks_windows={'n': 425, 'min': 0, 'p50': 30208, 'p99': 62208, 'max': 64000, 'sum': 12891392}
+rigorous_LB_one_mark_windows={'n': 1, 'min': 0, 'p50': 0, 'p99': 0, 'max': 0, 'sum': 0}
+no_mark_hidden_iterations_upper_bound={'n': 19, 'min': 0, 'p50': 0, 'p99': 0, 'max': 0, 'sum': 0} classification=no-strictly-counted-marks with rigorous upper bound 0 inside guaranteed inner window for all 19 (adjacent final-mark/next-batch-start proof in CSV); n=1 blanket absence claim replaced by this per-window proof scoped to the inner window
+original_n1_LB_recomputed={'n': 444, 'min': 0, 'p50': 27393, 'p99': 62209, 'max': 64001, 'sum': 12891817} (n=1 JSON p50 27393 reproduced by original arithmetic; endpoint flaw is the -1 stamp-gap term, corrected above)
+affected_windows_csv=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/logs/endpoint-proof-step42.csv rows=444 sha256=7658750e1389222db5cc884c74b5f088ff0bd27fdc81a8d683b0aebe48dc17d9
+managed_forced_inner_dur_ns={'n': 449, 'min': 347032, 'p50': 472158, 'p99': 2799119, 'max': 37668839, 'sum': 284908975}
+managed_forced_outer_dur_ns={'n': 449, 'min': 349834, 'p50': 474960, 'p99': 2801921, 'max': 37671611, 'sum': 286171213} (n=1 observation table incorrectly listed outer quantiles as inner)
+native_forced_inner_dur_ns={'n': 444, 'min': 350824, 'p50': 493454, 'p99': 2668173, 'max': 19777752, 'sum': 271927722}
+clock_widths managed-control: event_max=1455 native_clock_max=40
+clock_widths managed-forced: event_max=1440 native_clock_max=40
+clock_widths native-control: event_max=1440 native_clock_max=40
+clock_widths native-forced: event_max=1449 native_clock_max=40
+clock_widths overall: event_max=1455 native_clock_max=40 (n=1 report statement <=1449ns was native-forced only)
+stampcost_units managed: stamped=1.389882 unstamped=1.329002 delta_ns_per_iter=0.06088 ratio=1.045809 delta_ns_per_mark(x256)=15.585
+stampcost_units native: stamped=1.369525 unstamped=1.302907 delta_ns_per_iter=0.066618 ratio=1.05113 delta_ns_per_mark(x256)=17.054
+claim_status: counted-mark progress in 425/444 native-forced windows is established by strict marks; the summary median is downgraded/corrected to the median of rigorous per-window lower bounds (27392, not the n=1 27393); per-window iteration counts beyond rigorous LB are NOT established (the single one-mark window has rigorous LB 0 = counted-mark evidence only); the 19 no-mark windows have no strictly counted marks and a rigorous upper bound of 0 iterations inside the guaranteed inner window (proven per window in CSV via adjacent final mark + next batch start), while iterations in the <=1455ns mapping slivers outside the inner window are not established either way
+wrote /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step42/logs/endpoint-proof-step42.csv rows=444 sha256=7658750e1389222db5cc884c74b5f088ff0bd27fdc81a8d683b0aebe48dc17d9

@@ -1,0 +1,11 @@
+{
+  "step23_commit": "65a4c180e8251d6e7321ae925b1e27329a9c28de",
+  "head": "42e6dfb823d7b10c56e3f0501f19f20b8ed96eaf",
+  "scope": "all paths at step23 commit under .pdca/issue-104-105/rv1/",
+  "compared": 1001,
+  "divergences": [],
+  "diff_kinds": {
+    "A": 8611
+  },
+  "utc": "2026-12-28T06:01:09Z"
+}

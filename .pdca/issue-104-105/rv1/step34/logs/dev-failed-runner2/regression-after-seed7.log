@@ -1,0 +1,10 @@
+# run regression-after-seed7.log
+recorded_utc_start=2026-12-27T20:15:11Z
+recorded_utc_end=2026-12-27T20:15:11Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/late_predicate34.py', 'after', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/logs/run-after-seed7.log']
+race predicate mode=after trace=run-after-seed7.log expected_exit=0
+exit=1
+--- stdout ---
+FAIL mode=after trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/logs/run-after-seed7.log reasons=["after order violated indices=[3437, 3999, 5855, 8536, 5928, 6318, 6565] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'HOST_COMPLETING_GATE ', 'HOST_GATE_COMPLETED ', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ']"]
+--- stderr ---

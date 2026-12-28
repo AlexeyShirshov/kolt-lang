@@ -1,0 +1,21 @@
+# step39 n=2 snapshots preserved before corrective fix 2 (n=3)
+observation-step39.md -> n2-snapshots/observation-step39.md sha256=04f10dff75a3ed839bbd71de8c5a168bcda15fc32f93a17079a1808a7816522e identical=True
+do-report-step39.md -> n2-snapshots/do-report-step39.md sha256=e4f5554d724591268b873a9c45af89fb6b92deb3f7ec35e86910d9b6b17ede16 identical=True
+check-packet-step39-pending-attestation-n2.md -> n2-snapshots/check-packet-step39-pending-attestation-n2.md sha256=0195840cae10d77a2c0e810454ebd65e9b008a98c2b6a6c69ed7819477b9866d identical=True
+check-receipt-step39-recheck-n2-ready.md -> n2-snapshots/check-receipt-step39-recheck-n2-ready.md sha256=2a4f26ed09f251d48eaa3d5b3e4d42b8b3e0b85702fafa2e4f7372c75562b5ae identical=True
+check-report-step39-r1.md -> n2-snapshots/check-report-step39-r1.md sha256=bd4b1eae34f8f5fd08ff4b58b4468acded8877c2258b34a4c4ffa1db5a1e516b identical=True
+check-report-step39-r2.md -> n2-snapshots/check-report-step39-r2.md sha256=c1761eff7c4b0fe2811fd1cb5b8ef1b0b30087db467bae14252ffeaca605cc02 identical=True
+check-report-step39-r3.md -> n2-snapshots/check-report-step39-r3.md sha256=6a4abefda133bc22f8cc4e5eb373c5b07af925a39ed7c660be81028ea9c1d343 identical=True
+scout-step39-repeat-stale-token.md -> n2-snapshots/scout-step39-repeat-stale-token.md sha256=802f291f43e738d858e7e7c4c7cc1763585411adbed69b480c12ed5f8146ca5d identical=True
+repeat-stale-token-natural-reuse-round1.md -> n2-snapshots/repeat-stale-token-natural-reuse-round1.md sha256=7dccab7417aa3e7c27b85182516811749944156f52d7ea1b39385afdaa339437 identical=True
+compiler/kolt_repeat_native.py -> n2-snapshots/compiler__kolt_repeat_native.py sha256=a1477e108e33c9d0de6dd80aa26a8ccb8efc2de8bff705c1e77225d78c5ae504 identical=True
+bridge/bridge.c -> n2-snapshots/bridge__bridge.c sha256=f5a600811a0bb4bd960fcfe52781ae97880fe2eb57dc4894b5929fec65ace510 identical=True
+host/Program.cs -> n2-snapshots/host__Program.cs sha256=00eb8e60710873ebbd747bd0939c90445b962b02e89c4bd7d6f4ae8f40072ea0 identical=True
+host-sequential/Program.cs -> n2-snapshots/host-sequential__Program.cs sha256=2fcd6e2bfaefa0e4560d71f761f96107a9789bf5b81e1229c3ce574e18618e23 identical=True
+round1-probehost/Program.cs -> n2-snapshots/round1-probehost__Program.cs sha256=f1374a60eeaaaad92bfa7fd5571974ac429549b57fd4255143569eb3e8e83eea identical=True
+build/librepeat.so -> n2-snapshots/build__librepeat.so sha256=7c117c0663f675d7eedd4192d8cf3d1cc052500d46be255e14ba459cd35f7666 identical=True
+build/migrationawait.ll -> n2-snapshots/build__migrationawait.ll sha256=09c0e30a3bcab18914e0a069bf9e45b3272f8589698b878d43b9eac44b2284fd identical=True
+build/migrationawait-lowered.ll -> n2-snapshots/build__migrationawait-lowered.ll sha256=8288f97fc690681ac428b370d2edba57cf81b5b035a8ba06773035f3f8a6fbf5 identical=True
+logs/round1-n2/round1-n2-summary.log -> n2-snapshots/logs__round1-n2__round1-n2-summary.log sha256=894e12c0b699cb9f105b96244196641ca26b9be39c629dddd4256c50106106b3 identical=True
+logs/round1-n2/run-stale-query-seed7.log -> n2-snapshots/logs__round1-n2__run-stale-query-seed7.log sha256=2e9ca0ea545b63255bb210f194a8b0b67a6cf3ea09c48e1a085a72c9e1d4aa18 identical=True
+status -> n2-snapshots/status-n2-frozen.md sha256=a9bff48b0f8a409470ff722d7c664b26f892da9d66e6f14fda05e92eba1514b7 identical=True

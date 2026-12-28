@@ -1,0 +1,13 @@
+# run llc-fastawait.log
+recorded_utc_start=2026-12-27T18:03:27Z
+recorded_utc_end=2026-12-27T18:03:27Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', '-O0', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/fastawait.ll', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/fastawait.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=1
+--- stdout ---
+
+--- stderr ---
+/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc: error: /home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc: /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/fastawait.ll:36:34: error: expected value token
+  %v1 = call i32 @readValue(%seed)
+                                 ^

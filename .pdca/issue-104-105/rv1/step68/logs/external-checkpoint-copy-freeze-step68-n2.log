@@ -1,0 +1,10 @@
+external-checkpoint-copy-freeze-step68-n2 UTC=2026-12-28T06:02:33Z
+argv: python3 .pdca/issue-104-105/rv1/step68/copy_checkpoint_freeze68_n2.py (shutil.copyfile equivalent of cp; then cmp subprocess)
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+external=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+cp_exit=0
+cmp_exit=0 argv=cmp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+source_sha256=99a2fe8800e4824e7a1907e3b4090d3293a05c2cf5c27e6e5ca763c7f6d46d3e size=3375524 mtime=2026-12-28 11:02:28 +0500
+external_sha256=99a2fe8800e4824e7a1907e3b4090d3293a05c2cf5c27e6e5ca763c7f6d46d3e size=3375524 mtime=2026-12-28 11:02:33 +0500
+identical=True
+status unchanged after copy in this dispatch until fresh primary attestation; no ready receipt issued

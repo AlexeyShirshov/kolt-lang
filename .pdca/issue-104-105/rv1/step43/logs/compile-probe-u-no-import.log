@@ -1,0 +1,11 @@
+# run compile-probe-u-no-import.log
+recorded_utc_start=2026-12-27T23:29:42Z
+recorded_utc_end=2026-12-27T23:29:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/compiler/kolt_callback_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/samples/u-no-import.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/probe-u-no-import.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/metadata-descriptor.json', '--managed-out', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/probe-managed-u-no-import']
+exit=1
+--- stdout ---
+
+--- stderr ---
+unsupported: unsupported expression: SyncProbe.Adjust requires the exact import InteropProbe.SyncProbe
+exit=1

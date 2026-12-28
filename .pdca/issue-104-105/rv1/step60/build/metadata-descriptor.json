@@ -1,0 +1,13 @@
+{
+  "assemblyName": "InteropProbe",
+  "genericParameterCount": 0,
+  "isStatic": true,
+  "method": "ReadAsync",
+  "returnCodedKind": 1,
+  "returnGenericArgElementType": "08",
+  "returnTypeRefName": "Task`1",
+  "returnTypeRefNamespace": "System.Threading.Tasks",
+  "returnTypeRefRow": 14,
+  "signatureBlobHex": "00001512390108",
+  "type": "InteropProbe.Reader"
+}

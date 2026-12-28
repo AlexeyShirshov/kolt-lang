@@ -1,0 +1,307 @@
+argv=['/home/alex/.dotnet/tools/ilspycmd', '-il', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated-out/LendGenerated.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:24:38Z
+env_overrides={'DOTNET_ROLL_FORWARD': 'LatestMajor'}
+---
+// IL code: LendGenerated
+.class private auto ansi '<Module>'
+{
+} // end of class <Module>
+
+.class public auto ansi abstract sealed beforefieldinit LendGen.LendGenerated
+	extends [System.Runtime]System.Object
+{
+	// Methods
+	.method private hidebysig static pinvokeimpl("liblendbuf.so" as "acquireShared" cdecl) 
+		int32 Native_acquireShared (
+			int64 buf,
+			int32 len
+		) cil managed preservesig 
+	{
+		.custom instance void [System.Runtime.InteropServices]System.Runtime.InteropServices.UnmanagedCallConvAttribute::.ctor() = (
+			01 00 01 00 53 1d 50 09 43 61 6c 6c 43 6f 6e 76
+			73 01 00 00 00 80 81 53 79 73 74 65 6d 2e 52 75
+			6e 74 69 6d 65 2e 43 6f 6d 70 69 6c 65 72 53 65
+			72 76 69 63 65 73 2e 43 61 6c 6c 43 6f 6e 76 43
+			64 65 63 6c 2c 20 53 79 73 74 65 6d 2e 52 75 6e
+			74 69 6d 65 2c 20 56 65 72 73 69 6f 6e 3d 31 30
+			2e 30 2e 30 2e 30 2c 20 43 75 6c 74 75 72 65 3d
+			6e 65 75 74 72 61 6c 2c 20 50 75 62 6c 69 63 4b
+			65 79 54 6f 6b 65 6e 3d 62 30 33 66 35 66 37 66
+			31 31 64 35 30 61 33 61
+		)
+	} // end of method LendGenerated::Native_acquireShared
+
+	.method private hidebysig static pinvokeimpl("liblendbuf.so" as "acquireMutable" cdecl) 
+		int32 Native_acquireMutable (
+			int64 buf,
+			int32 len
+		) cil managed preservesig 
+	{
+		.custom instance void [System.Runtime.InteropServices]System.Runtime.InteropServices.UnmanagedCallConvAttribute::.ctor() = (
+			01 00 01 00 53 1d 50 09 43 61 6c 6c 43 6f 6e 76
+			73 01 00 00 00 80 81 53 79 73 74 65 6d 2e 52 75
+			6e 74 69 6d 65 2e 43 6f 6d 70 69 6c 65 72 53 65
+			72 76 69 63 65 73 2e 43 61 6c 6c 43 6f 6e 76 43
+			64 65 63 6c 2c 20 53 79 73 74 65 6d 2e 52 75 6e
+			74 69 6d 65 2c 20 56 65 72 73 69 6f 6e 3d 31 30
+			2e 30 2e 30 2e 30 2c 20 43 75 6c 74 75 72 65 3d
+			6e 65 75 74 72 61 6c 2c 20 50 75 62 6c 69 63 4b
+			65 79 54 6f 6b 65 6e 3d 62 30 33 66 35 66 37 66
+			31 31 64 35 30 61 33 61
+		)
+	} // end of method LendGenerated::Native_acquireMutable
+
+	.method private hidebysig static pinvokeimpl("liblendbuf.so" as "releaseLend" cdecl) 
+		int32 Native_releaseLend (
+			int32 token
+		) cil managed preservesig 
+	{
+		.custom instance void [System.Runtime.InteropServices]System.Runtime.InteropServices.UnmanagedCallConvAttribute::.ctor() = (
+			01 00 01 00 53 1d 50 09 43 61 6c 6c 43 6f 6e 76
+			73 01 00 00 00 80 81 53 79 73 74 65 6d 2e 52 75
+			6e 74 69 6d 65 2e 43 6f 6d 70 69 6c 65 72 53 65
+			72 76 69 63 65 73 2e 43 61 6c 6c 43 6f 6e 76 43
+			64 65 63 6c 2c 20 53 79 73 74 65 6d 2e 52 75 6e
+			74 69 6d 65 2c 20 56 65 72 73 69 6f 6e 3d 31 30
+			2e 30 2e 30 2e 30 2c 20 43 75 6c 74 75 72 65 3d
+			6e 65 75 74 72 61 6c 2c 20 50 75 62 6c 69 63 4b
+			65 79 54 6f 6b 65 6e 3d 62 30 33 66 35 66 37 66
+			31 31 64 35 30 61 33 61
+		)
+	} // end of method LendGenerated::Native_releaseLend
+
+	.method private hidebysig static pinvokeimpl("liblendbuf.so" as "sharedRead" cdecl) 
+		int32 Native_sharedRead (
+			int64 buf,
+			int32 len,
+			int32 token
+		) cil managed preservesig 
+	{
+		.custom instance void [System.Runtime.InteropServices]System.Runtime.InteropServices.UnmanagedCallConvAttribute::.ctor() = (
+			01 00 01 00 53 1d 50 09 43 61 6c 6c 43 6f 6e 76
+			73 01 00 00 00 80 81 53 79 73 74 65 6d 2e 52 75
+			6e 74 69 6d 65 2e 43 6f 6d 70 69 6c 65 72 53 65
+			72 76 69 63 65 73 2e 43 61 6c 6c 43 6f 6e 76 43
+			64 65 63 6c 2c 20 53 79 73 74 65 6d 2e 52 75 6e
+			74 69 6d 65 2c 20 56 65 72 73 69 6f 6e 3d 31 30
+			2e 30 2e 30 2e 30 2c 20 43 75 6c 74 75 72 65 3d
+			6e 65 75 74 72 61 6c 2c 20 50 75 62 6c 69 63 4b
+			65 79 54 6f 6b 65 6e 3d 62 30 33 66 35 66 37 66
+			31 31 64 35 30 61 33 61
+		)
+	} // end of method LendGenerated::Native_sharedRead
+
+	.method private hidebysig static pinvokeimpl("liblendbuf.so" as "mutableAdd" cdecl) 
+		int32 Native_mutableAdd (
+			int64 buf,
+			int32 len,
+			int32 token,
+			int32 delta
+		) cil managed preservesig 
+	{
+		.custom instance void [System.Runtime.InteropServices]System.Runtime.InteropServices.UnmanagedCallConvAttribute::.ctor() = (
+			01 00 01 00 53 1d 50 09 43 61 6c 6c 43 6f 6e 76
+			73 01 00 00 00 80 81 53 79 73 74 65 6d 2e 52 75
+			6e 74 69 6d 65 2e 43 6f 6d 70 69 6c 65 72 53 65
+			72 76 69 63 65 73 2e 43 61 6c 6c 43 6f 6e 76 43
+			64 65 63 6c 2c 20 53 79 73 74 65 6d 2e 52 75 6e
+			74 69 6d 65 2c 20 56 65 72 73 69 6f 6e 3d 31 30
+			2e 30 2e 30 2e 30 2c 20 43 75 6c 74 75 72 65 3d
+			6e 65 75 74 72 61 6c 2c 20 50 75 62 6c 69 63 4b
+			65 79 54 6f 6b 65 6e 3d 62 30 33 66 35 66 37 66
+			31 31 64 35 30 61 33 61
+		)
+	} // end of method LendGenerated::Native_mutableAdd
+
+	.method public hidebysig static 
+		int32 sharedCaller (
+			int64 buf,
+			int32 len
+		) cil managed 
+	{
+		// Method begins at RVA 0x2050
+		// Header size: 12
+		// Code size: 36 (0x24)
+		.maxstack 3
+		.locals init (
+			[0] int32,
+			[1] int32
+		)
+
+		IL_0000: ldarg.0
+		IL_0001: ldarg.1
+		IL_0002: call int32 LendGen.LendGenerated::Native_acquireShared(int64, int32)
+		IL_0007: stloc.0
+		IL_0008: ldloc.0
+		IL_0009: brtrue.s IL_000e
+
+		IL_000b: ldc.i4.s -21
+		IL_000d: ret
+
+		IL_000e: nop
+		.try
+		{
+			IL_000f: ldarg.0
+			IL_0010: ldarg.1
+			IL_0011: ldloc.0
+			IL_0012: call int32 LendGen.LendGenerated::Native_sharedRead(int64, int32, int32)
+			IL_0017: stloc.1
+			IL_0018: leave.s IL_0022
+		} // end .try
+		finally
+		{
+			IL_001a: ldloc.0
+			IL_001b: call int32 LendGen.LendGenerated::Native_releaseLend(int32)
+			IL_0020: pop
+			IL_0021: endfinally
+		} // end handler
+
+		IL_0022: ldloc.1
+		IL_0023: ret
+	} // end of method LendGenerated::sharedCaller
+
+	.method public hidebysig static 
+		int32 mutableCaller (
+			int64 buf,
+			int32 len,
+			int32 delta
+		) cil managed 
+	{
+		// Method begins at RVA 0x2090
+		// Header size: 12
+		// Code size: 37 (0x25)
+		.maxstack 4
+		.locals init (
+			[0] int32,
+			[1] int32
+		)
+
+		IL_0000: ldarg.0
+		IL_0001: ldarg.1
+		IL_0002: call int32 LendGen.LendGenerated::Native_acquireMutable(int64, int32)
+		IL_0007: stloc.0
+		IL_0008: ldloc.0
+		IL_0009: brtrue.s IL_000e
+
+		IL_000b: ldc.i4.s -21
+		IL_000d: ret
+
+		IL_000e: nop
+		.try
+		{
+			IL_000f: ldarg.0
+			IL_0010: ldarg.1
+			IL_0011: ldloc.0
+			IL_0012: ldarg.2
+			IL_0013: call int32 LendGen.LendGenerated::Native_mutableAdd(int64, int32, int32, int32)
+			IL_0018: stloc.1
+			IL_0019: leave.s IL_0023
+		} // end .try
+		finally
+		{
+			IL_001b: ldloc.0
+			IL_001c: call int32 LendGen.LendGenerated::Native_releaseLend(int32)
+			IL_0021: pop
+			IL_0022: endfinally
+		} // end handler
+
+		IL_0023: ldloc.1
+		IL_0024: ret
+	} // end of method LendGenerated::mutableCaller
+
+	.method public hidebysig static 
+		int32 probeRead (
+			int64 buf,
+			int32 len,
+			int32 token
+		) cil managed 
+	{
+		// Method begins at RVA 0x20d4
+		// Header size: 1
+		// Code size: 9 (0x9)
+		.maxstack 8
+
+		IL_0000: ldarg.0
+		IL_0001: ldarg.1
+		IL_0002: ldarg.2
+		IL_0003: call int32 LendGen.LendGenerated::Native_sharedRead(int64, int32, int32)
+		IL_0008: ret
+	} // end of method LendGenerated::probeRead
+
+	.method public hidebysig static 
+		int32 probeWrite (
+			int64 buf,
+			int32 len,
+			int32 token,
+			int32 delta
+		) cil managed 
+	{
+		// Method begins at RVA 0x20de
+		// Header size: 1
+		// Code size: 10 (0xa)
+		.maxstack 8
+
+		IL_0000: ldarg.0
+		IL_0001: ldarg.1
+		IL_0002: ldarg.2
+		IL_0003: ldarg.3
+		IL_0004: call int32 LendGen.LendGenerated::Native_mutableAdd(int64, int32, int32, int32)
+		IL_0009: ret
+	} // end of method LendGenerated::probeWrite
+
+	.method public hidebysig static 
+		int32 probeAcquireShared (
+			int64 buf,
+			int32 len
+		) cil managed 
+	{
+		// Method begins at RVA 0x20e9
+		// Header size: 1
+		// Code size: 8 (0x8)
+		.maxstack 8
+
+		IL_0000: ldarg.0
+		IL_0001: ldarg.1
+		IL_0002: call int32 LendGen.LendGenerated::Native_acquireShared(int64, int32)
+		IL_0007: ret
+	} // end of method LendGenerated::probeAcquireShared
+
+	.method public hidebysig static 
+		int32 probeAcquireMutable (
+			int64 buf,
+			int32 len
+		) cil managed 
+	{
+		// Method begins at RVA 0x20f2
+		// Header size: 1
+		// Code size: 8 (0x8)
+		.maxstack 8
+
+		IL_0000: ldarg.0
+		IL_0001: ldarg.1
+		IL_0002: call int32 LendGen.LendGenerated::Native_acquireMutable(int64, int32)
+		IL_0007: ret
+	} // end of method LendGenerated::probeAcquireMutable
+
+	.method public hidebysig static 
+		int32 probeRelease (
+			int32 token
+		) cil managed 
+	{
+		// Method begins at RVA 0x20fb
+		// Header size: 1
+		// Code size: 7 (0x7)
+		.maxstack 8
+
+		IL_0000: ldarg.0
+		IL_0001: call int32 LendGen.LendGenerated::Native_releaseLend(int32)
+		IL_0006: ret
+	} // end of method LendGenerated::probeRelease
+
+} // end of class LendGen.LendGenerated
+
+You are not using the latest version of the tool, please update.
+Latest version is '11.3.0.10298' (yours is '9.1.0.7988')
+---
+exit=0 utc_end=2026-12-28T00:24:38Z

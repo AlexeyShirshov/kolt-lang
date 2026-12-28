@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+import datetime, sys
+WT="/home/alex/sources/kolt-lang-worktrees/issue-104-105"
+P=WT+"/.pdca/status/issue-104-105.md"
+s=open(P).read()
+now=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+SES="ses_d48a54ddbffeinH6B1QvhWbLX9"
+def rep(old,new):
+    global s
+    assert old in s, "missing: "+old[:100]
+    assert s.count(old)==1, f"not unique ({s.count(old)}): "+old[:100]
+    s=s.replace(old,new,1)
+rep("pending (DO in progress; candidate not yet frozen)",
+"""Кандидат заморожен (pending attestation + CHECK): .pdca/issue-104-105/rv1/step10/do-report-step10.md (sha256 942a12c8f24db8667388f8b93d2040e9151102065ac8ad39922e6a6134731934). Продукт: step10/obj/suspend_read_104.o (3624 bytes, sha256 c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9; ELF64 LE relocatable EM_X86_64 из принятого post-lowering IR sha256 7f7fbbc1…50df, рецепт llc -mtriple=x86_64-pc-linux-gnu -filetype=obj -relocation-model=pic -O0 закреплённым китом 1:14.0.0-1ubuntu1.1; .text 1047 bytes, defined global suspend_read/adapter_coro_done/adapter_resume_or_destroy, local outlined .resume/.destroy/.cleanup, resumers в .data.rel.ro; 9 undefined внешних (malloc/free + 7 adapter_*), 23 PLT32-релокэйшена; без libuv линковки и исполнения), step10/obj/run-001|suspend_read_104.o и run-002/ (байт-в-байт равен кандидату, cmp 0), step10/observation-step10.md (sha256 4cc3217151e279d5c1692a5fc73a711341f474d2cee28a8cc1cc35c841aa294b; карта IR↔object, граница defined/undefined adapter). Evidence: emit_object.py + logs/run-step10-run-001/002/003.log (все llc exit 0 PASS, инспекции exit 0; run-003 выпустил кандидатный объект); verify_step10.py + logs/verify-step10.log (exit 0, 56/56; первый failed checker-run 51/56 сохранён); probe_pre_object.py + logs/probe-pre-lowering-object.log (llc на pre IR exit -11, объекта нет — негативный контроль входа); compat + task-start-compat exit 0 PASS (367 tracked-путей только под .pdca/, 9 коммитов, ignored входы step10 на момент записи — 14; исходный генератор/IR шага 9 неизменны). CHECK-пакет: check-packet-step10-pending-attestation.md (sha256 33ee15b0cb9879391a4505b7ed9fcbc14534531c03cedfc95540597d0f150b8f; complete check.md + pdca-coder секции дословно; PENDING attestation, не ready receipt). Кандидат при упаковке не менялся и эмиссии не повторялись (хеши объекта/IR перепроверены верификатором). Вердикт принадлежит CHECK.""")
+rep("not run: DO candidate not yet frozen",
+"not run: candidate FROZEN by DO pending fresh primary attestation of the freeze checkpoint pair; CHECK not run in this dispatch, no ready receipt before attestation")
+rep("- .pdca/status/issue-104-105.md → открытие шага 10 (память/координаты/Checkpoint/Step 10 record/Progress log); история шагов 1–9, исторический STOP и retrospective-campaign.md сохранены без изменений",
+"""- .pdca/status/issue-104-105.md → открытие+freeze шага 10 (память/координаты/Checkpoint/Step 10 record/Progress log); история шагов 1–9, исторический STOP и retrospective-campaign.md сохранены без изменений
+- .pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o → единственный кандидатный объект шага 10 (3624 bytes, relocatable x86_64 object из принятого post-lowering IR)
+- .pdca/issue-104-105/rv1/step10/obj/run-001|suspend_read_104.o, obj/run-002/suspend_read_104.o → независимые эмиссии runs 001/002 (байт-в-байт равны кандидату)
+- .pdca/issue-104-105/rv1/step10/{observation-step10.md, do-report-step10.md, check-packet-step10-pending-attestation.md} → candidate-bound observation, DO-отчёт, CHECK-пакет (pending attestation; complete check.md + pdca-coder секции дословно)
+- .pdca/issue-104-105/rv1/step10/{emit_object.py, verify_step10.py, probe_pre_object.py, collect_compat.py, collect_task_start_compat.py, open_status.py, freeze_status.py, build_packet.py, copy_checkpoint.py} → runner/верификатор/проба/compat/сборщик пакета и freeze/checkpoint-скрипты (bookkeeping only)
+- .pdca/issue-104-105/rv1/step10/logs/* → source-bound evidence logs (runs 001–003 PASS, probe pre-lowering llc -11, verify 56/56 + first-failed 51/56, compat/task-start-compat PASS)
+- .pdca/issue-104-105/rv1/step10/probes/ → пустой exploratory каталог пробы pre-lowering (объект пробы не создан)""")
+rep("modified this dispatch (Step 10 opening), tracked в HEAD bea13d7e87eb610e4cdf2949517d09c17ffd1ab4 как принятый шаг 9",
+"modified this dispatch (Step 10 opening+freeze), tracked в HEAD bea13d7e87eb610e4cdf2949517d09c17ffd1ab4 как принятый шаг 9")
+rep("freeze-копия будет выполнена после финальной freeze-записи.",
+"freeze-копия этого status в designated external path выполняется после этой финальной freeze-записи (лог: logs/external-checkpoint-copy-freeze-step10.log); status после копии не изменяется до свежей primary attestation freeze-пары; ready CHECK receipt только после аттестации.")
+rep("→ verdict: pending → evidence: .pdca/issue-104-105/rv1/step10/ (overlay pdca-coder)",
+"→ credited: FROZEN pending attestation (obj sha256 c1f72e3d…a39d9; runs 001–003 PASS cmp 0; verify 56/56) → verdict: pending → evidence: .pdca/issue-104-105/rv1/step10/ (overlay pdca-coder)")
+rep("против attested boundary-пары c394f790…467083d7; кандидат в работе в .pdca/issue-104-105/rv1/step10/, коммита до независимого CHECK нет.",
+"против attested boundary-пары c394f790…467083d7; кандидат FROZEN pending attestation в .pdca/issue-104-105/rv1/step10/ (obj sha256 c1f72e3d…a39d9; runs 001–003 PASS; verify 56/56); freeze-пара — refresh финального status сразу после этой записи, ready receipt только после primary attestation, коммита до независимого CHECK нет.")
+rep("именно против этой пары открыт шаг 10, superseding a1d9bf90… pair; freeze-пара шага 10 будет новым refresh'ом финального status после заморозки кандидата, аттестация PENDING primary, reliance до аттестации нет.",
+"именно против этой пары открыт шаг 10, superseding a1d9bf90… pair. Step10-freeze refresh этого диспетча: копия финального freeze status в тот же внешний путь сразу после записи; доказательство — logs/external-checkpoint-copy-freeze-step10.log (cp/cmp exits, пути, UTC, оба хеша, размеры, HEAD/branch); аттестация этой пары PENDING primary, reliance до аттестации нет, status после копии не изменяется.")
+tail="| .pdca/status/issue-104-105.md (§Step 10); plan-step10-boundary.md (sha256 ae32c163…ae9c)"
+assert s.count(tail)==1, s.count(tail)
+rows=(f"\n{now} | DO | r1 | n=1 | runs recorded (recording-time row; per-run UTC inside logs): step10-run-001/002/003 kit llc (-mtriple=x86_64-pc-linux-gnu -filetype=obj -relocation-model=pic -O0, LD_LIBRARY_PATH recorded) on accepted post-lowering IR sha256 7f7fbbc1…50df — llc exit 0, inspections exit 0, object 3624B sha256 c1f72e3d…a39d9 each time, cmp run-001/run-002/candidate exit 0/0/0; probe-pre-lowering-object llc exit -11 (SIGSEGV X86 DAG->DAG on @suspend_read), no object, DISTINGUISHES=True (exploratory, outside candidate); verify-step10 first run 51/56 FAIL (verifier-side ELF-offset/regex bugs, preserved first-failed; candidate unchanged), second run 56/56 PASS exit 0; compat-step10 + task-start-compat-step10 exit 0 PASS confined to .pdca/ (9 commits, 367 tracked paths, ignored step10 inputs 14 at recording); original Step 9 generator/IR hashes unchanged; no candidate rerun/re-emission at packaging | step10/logs/run-step10-run-*.log; probe-pre-lowering-object.log; verify-step10.log; verify-step10-first-failed.log; compat-step10.log; task-start-compat-step10.log"
+f"\n{now} | DO | r1 | n=1 | Step 10 candidate FROZEN pending attestation (obj sha256 c1f72e3d…a39d9; observation-step10.md sha256 4cc32171…294b; do-report-step10.md sha256 942a12c8…1934; check-packet-step10-pending-attestation.md sha256 33ee15b0…50b8f — complete check.md + pdca-coder sections verbatim, NOT a ready receipt; runs 001–003 PASS, verify 56/56, compat PASS confined to .pdca/); final status written BEFORE external checkpoint refresh at this dispatch; status unchanged after copy until fresh primary attestation; CHECK not run; no commit/push/PR/fetch/provisioning | step10/do-report-step10.md; step10/check-packet-step10-pending-attestation.md; logs/external-checkpoint-copy-freeze-step10.log (written at copy)")
+s=s.replace(tail,tail+rows,1)
+open(P,"w").write(s)
+print(f"frozen step10 utc={now} bytes={len(s.encode())}")

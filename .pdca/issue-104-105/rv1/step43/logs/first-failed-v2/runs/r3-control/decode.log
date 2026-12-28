@@ -1,0 +1,11 @@
+# run decode.log
+recorded_utc_start=2026-12-27T23:26:49Z
+recorded_utc_end=2026-12-27T23:26:49Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/host-out/CallbackHost.dll', 'decode', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/runs/r3-control/raw.nettrace', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/runs/r3-control/events.csv']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build
+exit=0
+--- stdout ---
+
+--- stderr ---
+exit=0

@@ -1,0 +1,64 @@
+# run il-inspector-generated.log
+recorded_utc_start=2026-12-27T22:30:45Z
+recorded_utc_end=2026-12-27T22:30:45Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/inspector-out/Step40Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/generated-out/MixedGenerated.dll', 'il']
+exit=0
+--- stdout ---
+IlAssembly=MixedGenerated Location=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/generated-out/MixedGenerated.dll
+IlType=MixedGenerated.ManagedCaller
+IlMethodAttr=MixedGenerated.ManagedCaller.Native_kernel Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libmixedsync.so"] NamedArgs=[EntryPoint=kernel;CharSet=1;ExactSpelling=False;SetLastError=False;PreserveSig=True;CallingConvention=2;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethodAttr=MixedGenerated.ManagedCaller.Native_kernel Attr=System.Runtime.InteropServices.UnmanagedCallConvAttribute CtorArgs=[] NamedArgs=[CallConvs=[System.Runtime.CompilerServices.CallConvCdecl]]
+IlMethod=MixedGenerated.ManagedCaller.Native_kernel IL=null
+IlMethodAttr=MixedGenerated.ManagedCaller.BridgeCallId Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libmixedsync.so"] NamedArgs=[EntryPoint=kolt_mixed_bridge_call_id;CharSet=1;ExactSpelling=False;SetLastError=False;PreserveSig=True;CallingConvention=2;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethodAttr=MixedGenerated.ManagedCaller.BridgeCallId Attr=System.Runtime.InteropServices.UnmanagedCallConvAttribute CtorArgs=[] NamedArgs=[CallConvs=[System.Runtime.CompilerServices.CallConvCdecl]]
+IlMethod=MixedGenerated.ManagedCaller.BridgeCallId IL=null
+IlMethodAttr=MixedGenerated.ManagedCaller.gettid Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libc"] NamedArgs=[EntryPoint=gettid;CharSet=1;ExactSpelling=False;SetLastError=True;PreserveSig=True;CallingConvention=1;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethod=MixedGenerated.ManagedCaller.gettid IL=null
+IlMethod=MixedGenerated.ManagedCaller.managedCaller ILLen=355 ILHex=28020000060A12021F6D1B280D00000A12027201000070280E00000A120206280100002B12027247000070280E00000A120202280100002B12027255000070280E00000A1202281000000A6F1100000A280100002B12027261000070280E00000A1202281200000A6F1300000A280100002B12027273000070280E00000A12022803000006280100002B12027283000070280E00000A1202281400000A281500000A281600000A6F1700000A0228010000060B12031F451C280D00000A120372E7000070280E00000A120306280100002B12037247000070280E00000A120302280100002B1203722F010070280E00000A120307280100002B12037255000070280E00000A1203281000000A6F1100000A280100002B12037261000070280E00000A1203281200000A6F1300000A280100002B12037273000070280E00000A12032803000006280100002B1203281400000A281500000A281600000A6F1700000A072A
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0000 op=call token=0x06000002 target=MixedGenerated.ManagedCaller.BridgeCallId
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_000b op=call token=0x0a00000d target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0017 op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_001f op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_002b op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0033 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_003f op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0046 op=call token=0x0a000010 target=System.Diagnostics.Process.GetCurrentProcess
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_004b op=callvirt token=0x0a000011 target=System.Diagnostics.Process.get_Id
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0050 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_005c op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0063 op=call token=0x0a000012 target=System.Threading.Thread.get_CurrentThread
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0068 op=callvirt token=0x0a000013 target=System.Threading.Thread.get_ManagedThreadId
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_006d op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0079 op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0080 op=call token=0x06000003 target=MixedGenerated.ManagedCaller.gettid
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0085 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0091 op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0098 op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_009d op=call token=0x0a000015 target=System.Console.WriteLine
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_00a2 op=call token=0x0a000016 target=System.Console.get_Out
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_00a7 op=callvirt token=0x0a000017 target=System.IO.TextWriter.Flush
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_00ad op=call token=0x06000001 target=MixedGenerated.ManagedCaller.Native_kernel
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_00b8 op=call token=0x0a00000d target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_00c4 op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_00cc op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_00d8 op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_00e0 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_00ec op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_00f4 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0100 op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0107 op=call token=0x0a000010 target=System.Diagnostics.Process.GetCurrentProcess
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_010c op=callvirt token=0x0a000011 target=System.Diagnostics.Process.get_Id
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0111 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_011d op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0124 op=call token=0x0a000012 target=System.Threading.Thread.get_CurrentThread
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0129 op=callvirt token=0x0a000013 target=System.Threading.Thread.get_ManagedThreadId
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_012e op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_013a op=call token=0x0a00000e target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0141 op=call token=0x06000003 target=MixedGenerated.ManagedCaller.gettid
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0146 op=call token=0x2b000001 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_014d op=call token=0x0a000014 target=System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0152 op=call token=0x0a000015 target=System.Console.WriteLine
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0157 op=call token=0x0a000016 target=System.Console.get_Out
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_015c op=callvirt token=0x0a000017 target=System.IO.TextWriter.Flush
+--- stderr ---

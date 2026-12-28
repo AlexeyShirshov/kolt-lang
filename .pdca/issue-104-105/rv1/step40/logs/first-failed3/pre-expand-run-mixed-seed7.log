@@ -1,0 +1,30 @@
+# run run-mixed-seed7.log
+recorded_utc_start=2026-12-27T22:24:22Z
+recorded_utc_end=2026-12-27T22:24:22Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/host-out/MixedHost', '7']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/host-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step40 single synchronous mixed call: LINK1 ordinary P/Invoke (SuppressGCTransition=false) caller(seed=7) -> generated native caller/kernel -> generated transition stub -> LINK3 reverse-P/Invoke managed callback arg=7 -> fixture Adjust mid=22 -> LINK4 native continuation computes 22*2+5=49 -> LINK5 managed caller observes result=49; one process, one call, one OS thread
+exit=0
+--- stdout ---
+BRIDGE_BEGIN_CALL callId=1 pid=847267 osTid=847267 beginCalls=1
+LINK1_MANAGED_CALLER_ENTER callId=1 seed=7 pid=847267 thread=1 osTid=847267 path=ordinary_pinvoke_no_suppress_gc_transition
+NATIVE_TRACE callId=1 stage=4 stageName=caller-enter value=7 pid=847267 osTid=847267 traceSeq=1
+NATIVE_TRACE callId=1 stage=1 stageName=kernel-enter value=7 pid=847267 osTid=847267 traceSeq=2
+NATIVE_TRACE callId=1 stage=10 stageName=transition-enter value=7 pid=847267 osTid=847267 traceSeq=3
+LINK3_MANAGED_CALLBACK_ENTER callId=1 invocation=1 arg=7 thread=1 osTid=847267 path=reverse_pinvoke_delegate
+FIXTURE_ADJUST_ENTER invocation=1 arg=7 thread=1 osTid=847267
+FIXTURE_ADJUST_RETURN invocation=1 arg=7 result=22 thread=1 osTid=847267
+LINK3_MANAGED_CALLBACK_RETURN callId=1 invocation=1 arg=7 result=22 thread=1 osTid=847267
+NATIVE_TRACE callId=1 stage=11 stageName=transition-return value=22 pid=847267 osTid=847267 traceSeq=4
+NATIVE_TRACE callId=1 stage=2 stageName=kernel-continuation-after-adjust value=22 pid=847267 osTid=847267 traceSeq=5
+NATIVE_TRACE callId=1 stage=3 stageName=kernel-result value=49 pid=847267 osTid=847267 traceSeq=6
+NATIVE_TRACE callId=1 stage=5 stageName=caller-result value=49 pid=847267 osTid=847267 traceSeq=7
+LINK5_MANAGED_CALLER_RETURN callId=1 seed=7 result=49 expected=49 pid=847267 thread=1 osTid=847267
+CHECK_PASS link5 result=49 expected=49 seed=7
+CHECK_PASS callbackInvocations=1 expected=1
+CHECK_PASS fixtureInvocations=1 expected=1
+CHECK_PASS traceCalls=7 expected=7 (caller-enter,kernel-enter,transition-enter,transition-return,kernel-continuation,kernel-result,caller-result)
+BRIDGE_END_CALL callId=1 expectedCallId=1 pid=847267 osTid=847267 endCalls=1 traceCalls=7
+RESULT=OK mode=mixedsync callId=1 seed=7 result=49 expected=49 expectedMid=22 callbackInvocations=1 fixtureInvocations=1 traceCalls=7 failures=0 pid=847267 osTid=847267
+--- stderr ---

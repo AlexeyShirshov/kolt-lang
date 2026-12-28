@@ -1,0 +1,24 @@
+# run build-host-before.log
+recorded_utc_start=2026-12-28T02:34:31Z
+recorded_utc_end=2026-12-28T02:34:32Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.dotnet/dotnet', 'build', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-before/HandoffBeforeHost.csproj', '-c', 'Release', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/build/host-before-out', '--nologo', '-v', 'q']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=1
+--- stdout ---
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-handoff/Program.cs(933,99): error CS0103: The name 'retiredAck' does not exist in the current context [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-before/HandoffBeforeHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-handoff/Program.cs(938,84): error CS0103: The name 'retiredAck' does not exist in the current context [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-before/HandoffBeforeHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-handoff/Program.cs(992,99): error CS0103: The name 'retiredAck' does not exist in the current context [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-before/HandoffBeforeHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-handoff/Program.cs(996,98): error CS0103: The name 'retiredAck' does not exist in the current context [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-before/HandoffBeforeHost.csproj]
+
+Build FAILED.
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-handoff/Program.cs(933,99): error CS0103: The name 'retiredAck' does not exist in the current context [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-before/HandoffBeforeHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-handoff/Program.cs(938,84): error CS0103: The name 'retiredAck' does not exist in the current context [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-before/HandoffBeforeHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-handoff/Program.cs(992,99): error CS0103: The name 'retiredAck' does not exist in the current context [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-before/HandoffBeforeHost.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-handoff/Program.cs(996,98): error CS0103: The name 'retiredAck' does not exist in the current context [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/host-before/HandoffBeforeHost.csproj]
+    0 Warning(s)
+    4 Error(s)
+
+Time Elapsed 00:00:01.65
+--- stderr ---

@@ -1,0 +1,9 @@
+# run compile-sens-call.log
+recorded_utc_start=2026-12-27T21:07:11Z
+recorded_utc_end=2026-12-27T21:07:11Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step37/compiler/kolt_multi_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step37/sensitivity/work/fast.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step37/sensitivity/work/fast.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step37/build/metadata-descriptor.json', '--capability-report', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step37/sensitivity/work/fast-capability.json']
+exit=0
+--- stdout ---
+
+--- stderr ---

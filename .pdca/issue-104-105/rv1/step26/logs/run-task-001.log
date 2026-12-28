@@ -1,0 +1,48 @@
+# run run-task-001.log
+recorded_utc_start=2026-12-27T17:41:16Z
+recorded_utc_end=2026-12-27T17:41:16Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/build/host-out/TaskOnlyHost', 'call', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/build/libtask.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+canonical call run 1 of 3
+exit=0
+--- stdout ---
+HOST_START mode=call lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/build/libtask.so
+HOST_LIB_LOADED obtainTask_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0
+BRIDGE_CALLBACK_REGISTERED
+HOST_CALLBACK_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+HOST_CALLING_GENERATED obtainTask
+BRIDGE_ENTER calls=1 callback_set=1
+CALLBACK_ENTER invocations_before=0
+CALLBACK_AFTER_READER invocations=1 handle=1 taskId=1 pending=True sameAsLast=True
+BRIDGE_EXIT handle=1 calls=1
+HOST_AFTER_GENERATED_RETURN handle=1
+HOST_AFTER_RETURN invocations=1 bridgeCalls=1
+CHECK_PASS call handle_nonzero handle=1
+CHECK_PASS call invocations=1 expected=1
+CHECK_PASS call bridgeCalls=1 expected=1
+HOST_STATE_AFTER_RETURN state=Pending taskId=1 lastTaskId=1 lastTaskPending=True
+CHECK_PASS call state_after_return=Pending expected=Pending
+CHECK_PASS call handle_taskId=1 equals_last_invocation=1
+CHECK_PASS call fixture_last_task_pending=True
+HOST_AFTER_GC state=Pending liveRoots=1 allocRoots=1
+CHECK_PASS call state_after_gc=Pending expected=Pending (handle roots the Task)
+HOST_COMPLETING_GATE completePending_ret=1
+HOST_STATE_AFTER_COMPLETION state=Completed result=35 observer=managed_only_not_native_await
+CHECK_PASS call completePending_ret=1 expected=1
+CHECK_PASS call state_after_completion=Completed expected=Completed
+CHECK_PASS call observed_result=35 expected=35
+HOST_RELEASE_FIRST ret=1 liveRoots=0 releaseCount=1
+CHECK_PASS call release_first ret=1 expected=1
+CHECK_PASS call after_release liveRoots=0 releaseCount=1 expected=0/1
+HOST_RELEASE_SECOND ret=0 liveRoots=0 releaseCount=1
+CHECK_PASS call release_second ret=0 expected=0 (exactly-once)
+CHECK_PASS call releaseCount_after_second=1 expected=1
+HOST_STATE_AFTER_RELEASE state=Missing
+CHECK_PASS call state_after_release=Missing expected=Missing
+CHECK_PASS call release_zero ret=0 releaseCount=1 expected=0/1
+RESULT=OK mode=call handle=1 invocations=1 bridgeCalls=1 allocRoots=1 releaseCount=1
+--- stderr ---

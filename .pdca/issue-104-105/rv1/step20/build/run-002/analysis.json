@@ -1,0 +1,135 @@
+{
+  "denominator": 100,
+  "host_kv": {
+    "LIBUV_VERSION": "1.43.0",
+    "SEED": "67"
+  },
+  "loop_tid": 4141943,
+  "measured_phases": {
+    "frame:entry_pre_submit": 100
+  },
+  "measured_subs": {
+    "frame:ramp+32": 100
+  },
+  "measured_totals": {
+    "adapter": {
+      "alloc": 0,
+      "bytes": 0,
+      "free": 0
+    },
+    "buffer": {
+      "alloc": 0,
+      "bytes": 0,
+      "free": 0
+    },
+    "frame": {
+      "alloc": 100,
+      "bytes": 4000,
+      "free": 100
+    },
+    "libuv": {
+      "alloc": 0,
+      "bytes": 0,
+      "free": 0
+    },
+    "request": {
+      "alloc": 0,
+      "bytes": 0,
+      "free": 0
+    },
+    "unattributed": {
+      "alloc": 0,
+      "bytes": 0,
+      "free": 0
+    }
+  },
+  "records": 1940,
+  "run": "002",
+  "spread": {
+    "adapter": {
+      "alloc_values": [
+        0
+      ],
+      "bytes_values": [
+        0
+      ]
+    },
+    "buffer": {
+      "alloc_values": [
+        0
+      ],
+      "bytes_values": [
+        0
+      ]
+    },
+    "frame": {
+      "alloc_values": [
+        1
+      ],
+      "bytes_values": [
+        40
+      ]
+    },
+    "libuv": {
+      "alloc_values": [
+        0
+      ],
+      "bytes_values": [
+        0
+      ]
+    },
+    "request": {
+      "alloc_values": [
+        0
+      ],
+      "bytes_values": [
+        0
+      ]
+    },
+    "unattributed": {
+      "alloc_values": [
+        0
+      ],
+      "bytes_values": [
+        0
+      ]
+    }
+  },
+  "trace_bytes": 263840,
+  "warmup_subs": {
+    "frame:ramp+32": 20
+  },
+  "warmup_totals": {
+    "adapter": {
+      "alloc": 0,
+      "bytes": 0,
+      "free": 0
+    },
+    "buffer": {
+      "alloc": 0,
+      "bytes": 0,
+      "free": 0
+    },
+    "frame": {
+      "alloc": 20,
+      "bytes": 800,
+      "free": 20
+    },
+    "libuv": {
+      "alloc": 0,
+      "bytes": 0,
+      "free": 0
+    },
+    "request": {
+      "alloc": 0,
+      "bytes": 0,
+      "free": 0
+    },
+    "unattributed": {
+      "alloc": 0,
+      "bytes": 0,
+      "free": 0
+    }
+  },
+  "worker_tids_measured": []
+}

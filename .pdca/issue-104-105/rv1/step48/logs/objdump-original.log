@@ -1,0 +1,67 @@
+# run objdump-original.log
+recorded_utc_start=2026-12-28T00:55:02Z
+recorded_utc_end=2026-12-28T00:55:02Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/original.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/original.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <kolt_mixed_set_adjust_callback>:
+       0: 48 8b 05 00 00 00 00         	movq	(%rip), %rax            # 0x7 <kolt_mixed_set_adjust_callback+0x7>
+       7: 48 89 38                     	movq	%rdi, (%rax)
+       a: c3                           	retq
+       b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+0000000000000010 <kolt_mixed_adjust_transition>:
+      10: 48 83 ec 18                  	subq	$24, %rsp
+      14: 89 fe                        	movl	%edi, %esi
+      16: 89 74 24 0c                  	movl	%esi, 12(%rsp)
+      1a: bf 0a 00 00 00               	movl	$10, %edi
+      1f: e8 00 00 00 00               	callq	0x24 <kolt_mixed_adjust_transition+0x14>
+      24: 48 8b 05 00 00 00 00         	movq	(%rip), %rax            # 0x2b <kolt_mixed_adjust_transition+0x1b>
+      2b: 48 8b 00                     	movq	(%rax), %rax
+      2e: 48 89 44 24 10               	movq	%rax, 16(%rsp)
+      33: 48 83 f8 00                  	cmpq	$0, %rax
+      37: 75 0a                        	jne	0x43 <kolt_mixed_adjust_transition+0x33>
+      39: b8 00 00 00 80               	movl	$2147483648, %eax       # imm = 0x80000000
+      3e: 48 83 c4 18                  	addq	$24, %rsp
+      42: c3                           	retq
+      43: 48 8b 44 24 10               	movq	16(%rsp), %rax
+      48: 8b 7c 24 0c                  	movl	12(%rsp), %edi
+      4c: ff d0                        	callq	*%rax
+      4e: 89 c6                        	movl	%eax, %esi
+      50: 89 74 24 08                  	movl	%esi, 8(%rsp)
+      54: bf 0b 00 00 00               	movl	$11, %edi
+      59: e8 00 00 00 00               	callq	0x5e <kolt_mixed_adjust_transition+0x4e>
+      5e: 8b 44 24 08                  	movl	8(%rsp), %eax
+      62: 48 83 c4 18                  	addq	$24, %rsp
+      66: c3                           	retq
+      67: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+
+0000000000000070 <kernel>:
+      70: 48 83 ec 18                  	subq	$24, %rsp
+      74: 89 fe                        	movl	%edi, %esi
+      76: 89 74 24 0c                  	movl	%esi, 12(%rsp)
+      7a: bf 01 00 00 00               	movl	$1, %edi
+      7f: e8 00 00 00 00               	callq	0x84 <kernel+0x14>
+      84: 8b 7c 24 0c                  	movl	12(%rsp), %edi
+      88: e8 00 00 00 00               	callq	0x8d <kernel+0x1d>
+      8d: 89 c6                        	movl	%eax, %esi
+      8f: 89 74 24 10                  	movl	%esi, 16(%rsp)
+      93: bf 02 00 00 00               	movl	$2, %edi
+      98: e8 00 00 00 00               	callq	0x9d <kernel+0x2d>
+      9d: 8b 74 24 10                  	movl	16(%rsp), %esi
+      a1: c1 e6 01                     	shll	$1, %esi
+      a4: 83 c6 05                     	addl	$5, %esi
+      a7: 89 74 24 14                  	movl	%esi, 20(%rsp)
+      ab: bf 03 00 00 00               	movl	$3, %edi
+      b0: e8 00 00 00 00               	callq	0xb5 <kernel+0x45>
+      b5: 8b 44 24 14                  	movl	20(%rsp), %eax
+      b9: 48 83 c4 18                  	addq	$24, %rsp
+      bd: c3                           	retq
+--- stderr ---

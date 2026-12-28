@@ -1,0 +1,15 @@
+# step9 opt-v2-nohelpers
+recorded_utc=2026-12-27T11:41:19Z
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-coro-early', '-coro-split', '-coro-elide', '-coro-cleanup', '-S', '.pdca/issue-104-105/rv1/step9/probes/run-v2/nohelpers.ll', '-o', '.pdca/issue-104-105/rv1/step9/probes/run-v2/nohelpers-opt.ll']
+LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+src=.pdca/issue-104-105/rv1/step9/probes/run-v2/nohelpers.ll sha256=131dd362f457bc28edf80ad3473824daf8ffe41e8e6514491cd5cefc19283dab
+out=.pdca/issue-104-105/rv1/step9/probes/run-v2/nohelpers-opt.ll sha256=24db89f28be1030fbcf14246fad4d4a064cff7cd000505a42a17fbf2b3a34c16 size=3686
+contains_coro_suspend=3
+contains_resume_fn=False
+contains_destroy_fn=False
+presplit_present=False
+stdout:
+(empty)
+stderr:
+(empty)

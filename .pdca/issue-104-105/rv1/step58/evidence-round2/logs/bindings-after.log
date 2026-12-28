@@ -1,0 +1,18 @@
+# candidate bindings AFTER recorded_utc=2026-12-28T03:20:19Z
+.pdca/issue-104-105/rv1/step58/build/generated/ManagedCaller.cs sha256=e010b64ede8296ab808ce8d11cdcdbce9b7636d2949ec8acf8b69d8a2ced864b size=7969
+.pdca/issue-104-105/rv1/step58/build/generated/UnifiedFaultGenerated.csproj sha256=ff89b435e330d8705a5fb666b9552caaaa81a614ebf946743d9273d47aafd963 size=496
+.pdca/issue-104-105/rv1/step58/build/generated-out/UnifiedFaultGenerated.dll sha256=02a4da020abb0d18dd01be39b58e8daa3615eb352176b32d38e055832c993015 size=9216
+.pdca/issue-104-105/rv1/step58/build/libunifiedfault.so sha256=499d408d76a8a08c76788d3c0fafdd58ffc0e29ab883e75fc44bd0716009e5c0 size=16320
+.pdca/issue-104-105/rv1/step58/build/host-out/libunifiedfault.so sha256=499d408d76a8a08c76788d3c0fafdd58ffc0e29ab883e75fc44bd0716009e5c0 size=16320
+.pdca/issue-104-105/rv1/step58/build/unifiedfault.ll sha256=65cf36689b6c398bc2a1f625d5befcc95133b159bb4d2414c616cf58912bfcb4 size=4088
+.pdca/issue-104-105/rv1/step58/build/unifiedfault-capability.json sha256=385cd877ce12bc42ead566d9ac5edb8bfa76fc25f5274a917a99746730b70d0a size=2306
+.pdca/issue-104-105/rv1/step58/compiler/kolt_unifiedfault_native.py sha256=8ba7647d38e6e06c5aaccc333c2a50d6f34adfafc236c7e23cf05c9b641425c4 size=57591
+.pdca/issue-104-105/rv1/step58/fixture/SyncProbe.cs sha256=2ecd1502193e800887d35c56bb780774415034b1acdb67e4fe2ec07919139f7b size=5084
+.pdca/issue-104-105/rv1/step58/host/Program.cs sha256=17fe19eff825543a2a356a757596ac5a77b7462853c2475f8ace45acaf20ca2c size=13832
+.pdca/issue-104-105/rv1/step58/bridge/bridge.c sha256=cbba04a6dfd2461533017bce4749379c2cfe9d6bef0ceca00f4f2ca85a05b3d2 size=2556
+.pdca/issue-104-105/rv1/step58/samples/unifiedfaultsync.kolt sha256=8acf1741302d5d9438e9c0230d58942cb4634ee97dea977fecc42e697dea7d21 size=194
+.pdca/issue-104-105/rv1/step58/observation-step58.md sha256=0a1fec8c8dbf76bcbc5806cf16db77318769bfd4a503d9e37a2c69c65464434a size=26258
+.pdca/issue-104-105/rv1/step58/do-report-step58.md sha256=6ffe67eaa77d5878001ed2c48add788d1cfcc25c21a8a42818fd99a8a308cfd9 size=9518
+.pdca/issue-104-105/rv1/step58/check-packet-step58-pending-attestation.md sha256=b24e34d67c9b645c5a935ddb150544ee6f089fe12b1f1f39f3cbc8fab7170523 size=54139
+.pdca/issue-104-105/rv1/step58/check-receipt-step58-ready.md sha256=b38915eb3b07568d10705ab035dc2e4fb68163c7aebed2c9d36ba4cdcf97e169 size=62965
+.pdca/issue-104-105/rv1/step58/logs/verify-step58.log sha256=720b87ab602ea6898f0153b42c7496b0876d49f5da0fcda158a2dadb20b13a87 size=13732

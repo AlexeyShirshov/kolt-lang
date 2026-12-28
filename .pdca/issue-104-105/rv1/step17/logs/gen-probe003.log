@@ -1,0 +1,70 @@
+# step9 generator run probe003
+run_id=probe003
+started_utc=2026-12-27T13:56:03Z
+ended_utc=2026-12-27T13:56:07Z
+src=.pdca/issue-104-105/rv1/step17/src/gen17.cpp sha256=ce634f38f123e0e74c4b5983abca46152caee7e27e553f5be802d130cbc99c19
+binary=.pdca/issue-104-105/rv1/step17/ir/gen sha256=8188d4a50bc9a9906877c844582cfa6f8087a176023892877c3ef68350652021 size=175072
+pre_ir=.pdca/issue-104-105/rv1/step17/ir/pre-lowering.ll sha256=2647f270cf02450d9de7891a2406ca29240355d303d2b24524541189e8e4051a size=10472
+post_ir=.pdca/issue-104-105/rv1/step17/ir/post-lowering.ll sha256=e56034702f98f2e0bdfdc40cca69d2572f4d1b084e2af2c4456931b2f8b79678 size=40620
+llvm_config=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config version=14.0.0 includedir=/home/alex/.local/llvm-14/usr/lib/llvm-14/include libdir=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib
+LD_LIBRARY_PATH_for_extracted_tools=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+generator_binary_rpath_baked=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu (run with LD_LIBRARY_PATH unset)
+gxx=/usr/bin/g++ version_line='g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0'
+build_exit=0
+generator_exit=0
+VERIFY_PRE_OK_present=True
+VERIFY_POST_OK_present=True
+RESULT=PASS
+--- command records ---
+
+[llvm-config --version] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--version'] -> exit 0
+stdout:
+14.0.0
+
+[llvm-config --includedir] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--includedir'] -> exit 0
+stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/include
+
+[llvm-config --libdir] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--libdir'] -> exit 0
+stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/lib
+
+[llvm-config --bindir] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--bindir'] -> exit 0
+stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/bin
+
+[llvm-config --cxxflags] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--cxxflags'] -> exit 0
+stdout:
+-I/home/alex/.local/llvm-14/usr/lib/llvm-14/include -std=c++14   -fno-exceptions -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS
+
+[llvm-config --ldflags] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--ldflags'] -> exit 0
+stdout:
+-L/home/alex/.local/llvm-14/usr/lib/llvm-14/lib 
+
+[llvm-config --libs core coroutines support] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--libs', 'core', 'coroutines', 'support'] -> exit 0
+stdout:
+-lLLVM-14
+
+[llvm-config --system-libs] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--system-libs'] -> exit 0
+stdout:
+
+
+[g++ --version] argv=['/usr/bin/g++', '--version'] -> exit 0
+stdout:
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+[build probe003] argv=['/usr/bin/g++', '-O0', '-g0', '-I/home/alex/.local/llvm-14/usr/lib/llvm-14/include', '-fno-exceptions', '-D_GNU_SOURCE', '-D__STDC_CONSTANT_MACROS', '-D__STDC_FORMAT_MACROS', '-D__STDC_LIMIT_MACROS', '-std=c++20', '-I', '/home/alex/.local/llvm-14/usr/lib/llvm-14/include', '.pdca/issue-104-105/rv1/step17/src/gen17.cpp', '-o', '.pdca/issue-104-105/rv1/step17/ir/gen', '-L/home/alex/.local/llvm-14/usr/lib/llvm-14/lib', '-lLLVM-14', '-Wl,-rpath,/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu'] -> exit 0
+stdout:
+(empty)
+
+[run generator probe003 (LD_LIBRARY_PATH unset, rpath baked)] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step17/ir/gen', '.pdca/issue-104-105/rv1/step17/ir/pre-lowering.ll', '.pdca/issue-104-105/rv1/step17/ir/post-lowering.ll'] -> exit 0
+stdout:
+VERIFY_PRE_OK
+VERIFY_POST_OK
+LOWERING_DONE target=x86_64-pc-linux-gnu version14 targets=suspend_read_small,suspend_read_large
+stderr:
+STAGE module_built

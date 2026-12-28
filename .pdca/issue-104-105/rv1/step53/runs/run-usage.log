@@ -1,0 +1,8 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step53/build/host-out/LendOutcomeHost.dll', 'bogus']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T01:59:05Z
+env_overrides={'DOTNET_TieredCompilation': '0', 'LD_LIBRARY_PATH': '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step53/build/host-out'}
+---
+usage: LendOutcomeHost (no arguments)
+---
+exit=2 utc_end=2026-12-28T01:59:05Z

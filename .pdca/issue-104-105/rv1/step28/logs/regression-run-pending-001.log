@@ -1,0 +1,20 @@
+# regression predicate case run-pending-001 kind=green
+recorded_utc_start=2026-12-27T18:42:15Z
+recorded_utc_end=2026-12-27T18:42:15Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/regression_loop_dispatch28.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/logs/run-pending-001.log']
+exit=0
+trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/logs/run-pending-001.log sha256=9287c6beedda5524dfdc068b23fc837632b5245f57070b7d42ccc5de2afc1c02
+predicate=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/regression_loop_dispatch28.py sha256=b17132e973858472feb7c8830fba401b9fa1063ce21f0fe7598f4d5049c85ec9
+frozen_library=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/libpendingawait.so sha256=067dc548bc1fccda7804700a0cc9f79618ba013761a3e681ef68550a4e5dae8e
+--- stdout ---
+PASS trace-exit-0 exit=0
+PASS trace-result-ok
+PASS yield-ack-present
+PASS gate-after-ack-same-token ack_token=0x646fb7591fd0 gate_token=0x646fb7591fd0
+PASS owner-loop-dispatch-present count=3
+PASS dispatch-items-ordered items=[('1', 'lib-bytes'), ('2', 'lib-text'), ('3', 'payload-checksum')]
+PASS dispatch-between-ack-and-gate-on-owner-pending between=True owner_thread=True pending=True
+PASS dispatch-results-bound-to-frozen-artifact lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/libpendingawait.so sha256=067dc548bc1fccda7804700a0cc9f79618ba013761a3e681ef68550a4e5dae8e length=18056 checksum=960127 lines=52 weighted=34632
+REGRESSION_PREDICATE=PASS trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/logs/run-pending-001.log sha256=9287c6beedda5524dfdc068b23fc837632b5245f57070b7d42ccc5de2afc1c02 failures=[]
+--- stderr ---

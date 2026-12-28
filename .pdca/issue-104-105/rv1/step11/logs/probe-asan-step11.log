@@ -1,0 +1,84 @@
+# Step 11 ASan/UBSan probe (exploratory, outside candidate)
+started_utc=2026-12-27T12:13:14Z
+ended_utc=2026-12-27T12:13:16Z
+object=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o sha256=c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9
+host_src=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step11/src/host.cpp sha256=fcd6a591d59e9c5b2b4fe91e29cd3a2ef648c0796c98212226f7452a3d711d59
+BUILD argv=['g++', '-std=c++20', '-O1', '-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step11/src/host.cpp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step11/probes/asan/build/host', '-luv'] exit=0 timeout=False
+stdout:
+(empty)
+stderr:
+(empty)
+HOST argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step11/probes/asan/build/host', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step11/probes/asan/build/input.txt', '67'] env ASAN_OPTIONS=detect_leaks=1 exit=0 timeout=False
+stdout:
+HOST_START loop_owner_tid=3718418 libuv_version=1.43.0 seed=67 op_ptr=0x51c000000080 buffer_ptr=0x51c0000005cd read_req_ptr=0x51c000000258
+EVENT seq=1 name=open_submit_returned tid=3718418 rc=0 req_ptr=0x51c0000000a0
+EVENT seq=2 name=before_uv_run tid=3718418
+EVENT seq=3 name=open_callback tid=3718418 result=9 req_ptr=0x51c0000000a0
+EVENT seq=4 name=open_cleanup tid=3718418 count=1 req_ptr=0x51c0000000a0
+EVENT seq=5 name=suspend_read_call_begin tid=3718418 seed=67 op_ptr=0x51c000000080 buf_ptr=0x51c0000005cd file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3718418 buf_ptr=0x51c0000005cd buffer_ptr=0x51c0000005cd buf_is_buffer=1 op_ptr=0x51c000000080 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3718418 rc=0 source=LIBUV req_ptr=0x51c000000258 op_ptr=0x51c000000080 file=9
+EVENT seq=8 name=suspend_read_returned tid=3718418 handle_ptr=0x504000000010 done=0 op_ptr=0x51c000000080
+EVENT seq=9 name=yield_confirmed tid=3718418 handle_ptr=0x504000000010 op_ptr=0x51c000000080 read_req_ptr=0x51c000000258
+EVENT seq=10 name=read_callback tid=3718418 result=20 req_ptr=0x51c000000258 op_ptr=0x51c000000080
+EVENT seq=11 name=read_bytes_copied tid=3718418 count=20 first_byte=108 buffer_ptr=0x51c0000005cd req_ptr=0x51c000000258
+EVENT seq=12 name=read_cleanup tid=3718418 count=1 req_ptr=0x51c000000258
+EVENT seq=13 name=outcome_published tid=3718418 tag=1 count=20 first_byte=108 op_ptr=0x51c000000080
+EVENT seq=14 name=resume_begin tid=3718418 handle_ptr=0x504000000010 op_ptr=0x51c000000080
+EVENT seq=15 name=adapter_outcome_tag_call tid=3718418 value=1 call_count=1 op_ptr=0x51c000000080
+EVENT seq=16 name=adapter_outcome_count_call tid=3718418 value=20 call_count=1 op_ptr=0x51c000000080
+EVENT seq=17 name=adapter_copied_first_byte_call tid=3718418 value=108 call_count=1 op_ptr=0x51c000000080
+EVENT seq=18 name=adapter_store_result_valid tid=3718418 value=1 call_count=1 op_ptr=0x51c000000080
+EVENT seq=19 name=resume_end tid=3718418 handle_ptr=0x504000000010 done=1 op_ptr=0x51c000000080
+EVENT seq=20 name=buffer_reusable_after_completion tid=3718418 buffer_ptr=0x51c0000005cd req_ptr=0x51c000000258
+EVENT seq=21 name=destroy_begin tid=3718418 handle_ptr=0x504000000010 done=1
+EVENT seq=22 name=destroy_end tid=3718418 handle_ptr=0x504000000010
+EVENT seq=23 name=close_submit_returned tid=3718418 rc=0 file=9 req_ptr=0x51c000000410
+EVENT seq=24 name=close_callback tid=3718418 result=0 req_ptr=0x51c000000410
+EVENT seq=25 name=close_cleanup tid=3718418 count=1 req_ptr=0x51c000000410
+UV_RUN_RC=0
+MODE=native_run_generated_coroutine
+SEED=67
+HANDLE_PTR=0x504000000010
+FRAME_DONE_BEFORE_RESUME=0
+FRAME_DONE_AFTER_RESUME=1
+YIELD_CONFIRMED=1
+SUBMIT_SOURCE=LIBUV
+SUBMIT_RC=0
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=20
+READ_N=20
+READ_HEX=6c696275762d686f73742d73746570322d6f6b0a
+COPIED_COUNT=20
+OUTCOME_TAG=1
+OUTCOME_COUNT=20
+COPIED_FIRST_BYTE=108
+RESUME_COUNT=1
+DESTROY_COUNT=1
+GENERATED_CLEANUP_CALLS=0
+PUBLISH_REJECTED_CALLS=0
+TAG_GETTER_CALLS=1
+COUNT_GETTER_CALLS=1
+FIRST_GETTER_CALLS=1
+STORE_VALID_COUNT=1
+RESULT_VALID_STORED=1
+OPEN_CLEANUP_COUNT=1
+READ_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=OK
+LOOP_CLOSE_RC=0
+
+stderr:
+(empty)
+checks:
+  PASS build_exit_0 exit=0
+  PASS host_exit_0 exit=0
+  PASS result_ok OK
+  PASS no_sanitizer_diagnostics stderr_len=0
+  PASS exactly_once_counts 
+checks_passed=5/5
+RESULT=PASS

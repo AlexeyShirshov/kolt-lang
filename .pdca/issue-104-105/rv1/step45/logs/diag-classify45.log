@@ -1,0 +1,14 @@
+run=r1-0-forced-native elo=390856306558747 ehi=390856306560163 width=1416
+batches=1000000 first_start=390856387388971 last_end=390856497909636
+windows_total=43
+win0 outerL=390856372396432 L=390856372397848 R=390856373100523 outerR=390856373101939 inner_dur=702675 band_only_batches=0 inner_batches=0
+  band_sample=[] inner_sample=[]
+win1 outerL=390856388126593 L=390856388128009 R=390856390244704 outerR=390856390246120 inner_dur=2116695 band_only_batches=0 inner_batches=1
+  band_sample=[] inner_sample=[(390856388121428, 390856390279235)]
+win2 outerL=390856392383071 L=390856392384487 R=390856394567263 outerR=390856394568679 inner_dur=2182776 band_only_batches=0 inner_batches=1
+  band_sample=[] inner_sample=[(390856392375511, 390856394604034)]
+win3 outerL=390856396703090 L=390856396704506 R=390856397291083 outerR=390856397292499 inner_dur=586577 band_only_batches=0 inner_batches=1
+  band_sample=[] inner_sample=[(390856396696178, 390856397328434)]
+win4 outerL=390856399449113 L=390856399450529 R=390856399912145 outerR=390856399913561 inner_dur=461616 band_only_batches=0 inner_batches=1
+  band_sample=[] inner_sample=[(390856399444577, 390856399945050)]
+direct_scan_all_windows counted_overlap_batch_window_pairs=41 band_only_batch_window_pairs=0

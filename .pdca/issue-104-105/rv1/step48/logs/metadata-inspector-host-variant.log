@@ -1,0 +1,22 @@
+# run metadata-inspector-host-variant.log
+recorded_utc_start=2026-12-28T00:55:09Z
+recorded_utc_end=2026-12-28T00:55:09Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/inspector-out/Step48Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/host-out/EligibilityHost.dll', 'metadata']
+exit=0
+--- stdout ---
+IsAssembly=True
+AssemblyName=EligibilityHost
+AssemblyVersion=1.0.0.0
+TypeDef row=1 Type=.<Module> Attributes=NotPublic
+TypeDef row=2 Type=.EligibilityHostProgram Attributes=Abstract, Sealed, BeforeFieldInit
+MethodDef row=1 Type=.EligibilityHostProgram Method=SetAdjustCallback Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010118
+MethodDef row=2 Type=.EligibilityHostProgram Method=BeginCall Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010108
+MethodDef row=3 Type=.EligibilityHostProgram Method=EndCall Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010108
+MethodDef row=4 Type=.EligibilityHostProgram Method=TraceCalls Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=00000A
+MethodDef row=5 Type=.EligibilityHostProgram Method=gettid Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=6 Type=.EligibilityHostProgram Method=OsTid Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8272 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=7 Type=.EligibilityHostProgram Method=Expect Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8316 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=000201020E
+MethodDef row=8 Type=.EligibilityHostProgram Method=Main Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8372 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=0001081D0E
+TypeDef row=3 Type=.<>O Attributes=NestedPrivate, Abstract, Sealed, BeforeFieldInit
+--- stderr ---

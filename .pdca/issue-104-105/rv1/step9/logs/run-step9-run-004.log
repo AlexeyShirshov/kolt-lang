@@ -1,0 +1,71 @@
+# step9 generator run step9-run-004
+run_id=step9-run-004
+started_utc=2026-12-27T11:40:20Z
+ended_utc=2026-12-27T11:40:24Z
+src=.pdca/issue-104-105/rv1/step9/src/gen.cpp sha256=6dc9d0f7558c084458a33d84aba86838f85ef0e6f38725071d58c08babfaf28d
+binary=.pdca/issue-104-105/rv1/step9/probes/run-004/gen sha256=1bd76568436ced5e459fb2e02e80adc4811087cdd65d949ac5f90a8563a4bc8f size=141592
+pre_ir=.pdca/issue-104-105/rv1/step9/probes/run-004/pre-lowering.ll sha256=9e9a7407a708f05f37af41481b017391d3d7d0ff71ef3bfc370a01bf2367e64d size=5066
+post_ir=.pdca/issue-104-105/rv1/step9/probes/run-004/post-lowering.ll sha256=2ee4e885dc04a531059662a6314b880eb0bf82d8c5b0b67e2cd775e595926c83 size=5234
+llvm_config=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config version=14.0.0 includedir=/home/alex/.local/llvm-14/usr/lib/llvm-14/include libdir=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib
+LD_LIBRARY_PATH_for_extracted_tools=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+generator_binary_rpath_baked=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu (run with LD_LIBRARY_PATH unset)
+gxx=/usr/bin/g++ version_line='g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0'
+build_exit=0
+generator_exit=0
+VERIFY_PRE_OK_present=True
+VERIFY_POST_OK_present=True
+RESULT=PASS
+--- command records ---
+
+[llvm-config --version] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--version'] -> exit 0
+stdout:
+14.0.0
+
+[llvm-config --includedir] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--includedir'] -> exit 0
+stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/include
+
+[llvm-config --libdir] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--libdir'] -> exit 0
+stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/lib
+
+[llvm-config --bindir] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--bindir'] -> exit 0
+stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/bin
+
+[llvm-config --cxxflags] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--cxxflags'] -> exit 0
+stdout:
+-I/home/alex/.local/llvm-14/usr/lib/llvm-14/include -std=c++14   -fno-exceptions -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS
+
+[llvm-config --ldflags] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--ldflags'] -> exit 0
+stdout:
+-L/home/alex/.local/llvm-14/usr/lib/llvm-14/lib 
+
+[llvm-config --libs core coroutines support] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--libs', 'core', 'coroutines', 'support'] -> exit 0
+stdout:
+-lLLVM-14
+
+[llvm-config --system-libs] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--system-libs'] -> exit 0
+stdout:
+
+
+[g++ --version] argv=['/usr/bin/g++', '--version'] -> exit 0
+stdout:
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+[build step9-run-004] argv=['/usr/bin/g++', '-O0', '-g0', '-I/home/alex/.local/llvm-14/usr/lib/llvm-14/include', '-fno-exceptions', '-D_GNU_SOURCE', '-D__STDC_CONSTANT_MACROS', '-D__STDC_FORMAT_MACROS', '-D__STDC_LIMIT_MACROS', '-std=c++20', '-I', '/home/alex/.local/llvm-14/usr/lib/llvm-14/include', '.pdca/issue-104-105/rv1/step9/src/gen.cpp', '-o', '.pdca/issue-104-105/rv1/step9/probes/run-004/gen', '-L/home/alex/.local/llvm-14/usr/lib/llvm-14/lib', '-lLLVM-14', '-Wl,-rpath,/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu'] -> exit 0
+stdout:
+(empty)
+
+[run generator step9-run-004 (LD_LIBRARY_PATH unset, rpath baked)] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step9/probes/run-004/gen', '.pdca/issue-104-105/rv1/step9/probes/run-004/pre-lowering.ll', '.pdca/issue-104-105/rv1/step9/probes/run-004/post-lowering.ll'] -> exit 0
+stdout:
+VERIFY_PRE_OK
+VERIFY_POST_OK
+LOWERING_DONE target=x86_64-pc-linux-gnu version14
+stderr:
+STAGE intrinsics_declared
+STAGE module_built

@@ -1,0 +1,77 @@
+PASS pin37-compiler/kolt_multi_native.py 
+PASS pin37-observation-step37.md 
+PASS pin37-bridge/bridge.c 
+PASS pin37-host/Program.cs 
+PASS pin37-fixture-completed/Reader.cs 
+PASS pin37-fixture-pending/Reader.cs 
+PASS pin37-fixture-cancel/Reader.cs 
+PASS identical-compiler/kolt_cost_native.py 
+PASS identical-bridge/bridge.c 
+PASS identical-host/Program.cs 
+PASS identical-fixture-completed/Reader.cs 
+PASS identical-fixture-pending/Reader.cs 
+PASS identical-fixture-cancel/Reader.cs 
+PASS identical-samples/migrationawait.kolt 
+PASS plan-sha f51a308e373e05c5d76349c88692f614ee458ffb561a72aa56c13ed6d685c66f
+PASS original-check-receipt-step1-ready.md 
+PASS original-scout-issue-104.md 
+PASS original-scout-issue-105.md 
+PASS metadata-all-equal 
+PASS metadata-identity 
+PASS descriptor-identity 
+PASS capability-await {"functions": {"caller": {"callees": ["readValue"], "canSuspend": true, "directAwait": false, "reason": "propagated: calls suspension-capable 'readValue'", "ret
+PASS ir-target 
+PASS ir-coro-intrinsics 
+FAIL ir-single-cmpxchg count=4
+PASS ir-frame-types 
+PASS ir-outlined 
+PASS frame40-readValue 
+PASS frame32-caller 
+FAIL token-calloc-88 
+PASS token-struct-88-doc 
+PASS registry-cap-128 
+PASS released-token-guard 
+PASS dt-textrel-note link log inspected (non-blocking as accepted steps)
+PASS canon-fastcompleted-exit 
+PASS canon-fastcompleted-result 
+PASS canon-fastcompleted-completed 
+PASS canon-fastcompleted-no-register 
+PASS canon-after-exit 
+PASS canon-after-result 
+PASS canon-after-pending 
+PASS canon-after-ack-before-gate 
+PASS canon-after-extract 
+PASS canon-after-bridges 
+PASS canon-obtain 
+PASS costhost-callbacks-quiet 
+PASS costhost-precise-total 
+PASS costhost-no-sleep-waitresult 
+PASS costhost-single-op 
+PASS cost-await-completed-200-files n=200
+FAIL cost-await-completed-all-fields 
+STATS await-completed n=200 min=120 median=120 max=120 mean=120.000 distinct=1 counter={120: 200}
+PASS cost-await-pending-200-files n=200
+FAIL cost-await-pending-all-fields 
+STATS await-pending n=200 min=368 median=392 max=608 mean=392.920 distinct=4 counter={392: 194, 368: 4, 456: 1, 608: 1}
+PASS cost-obtain-completed-200-files n=200
+FAIL cost-obtain-completed-all-fields 
+STATS obtain-completed n=200 min=120 median=120 max=472 mean=123.480 distinct=4 counter={120: 197, 208: 1, 472: 1, 376: 1}
+PASS cost-obtain-pending-200-files n=200
+FAIL cost-obtain-pending-all-fields 
+STATS obtain-pending n=200 min=144 median=144 max=560 mean=146.080 distinct=2 counter={144: 199, 560: 1}
+PASS cost-await-completed-distribution got min=120 median=120 max=120 mean=120.0
+PASS cost-obtain-completed-distribution got min=120 median=120 max=472 mean=123.48
+PASS cost-await-pending-distribution got min=368 median=392 max=608 mean=392.92
+PASS cost-obtain-pending-distribution got min=144 median=144 max=560 mean=146.08
+ADDED completed median=0 mean=-3.480
+ADDED pending median=248 mean=246.840
+PASS added-completed-median-0 
+PASS added-pending-median-248 
+FAIL observation-added-numbers 
+PASS observation-native-160 
+PASS first-loop-preserved 
+PASS first-loop-completed-pattern 
+PASS probes-exit1-no-output 
+PASS compat-compat-step38.log 
+PASS compat-task-start-compat-step38.log 
+verify written /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step38/logs/verify-step38.log sha256=af2a51091e9df8ba9f2cc04f74b982ac2c0bb74364b572ac0355528984d5f253

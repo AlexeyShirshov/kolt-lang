@@ -1,0 +1,21 @@
+# run objdump-v3.log
+recorded_utc_start=2026-12-27T17:18:56Z
+recorded_utc_end=2026-12-27T17:18:56Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/build/v3.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/build/v3.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <compute>:
+       0: c1 e6 01                     	shll	$1, %esi
+       3: 89 f8                        	movl	%edi, %eax
+       5: 01 f0                        	addl	%esi, %eax
+       7: 29 f8                        	subl	%edi, %eax
+       9: c1 e0 02                     	shll	$2, %eax
+       c: c3                           	retq
+--- stderr ---

@@ -1,0 +1,10 @@
+# run nm-int-v1.log
+recorded_utc_start=2026-12-28T05:07:43Z
+recorded_utc_end=2026-12-28T05:07:43Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step65/build/int-v1.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+0000000000000000 T compute
+--- stderr ---

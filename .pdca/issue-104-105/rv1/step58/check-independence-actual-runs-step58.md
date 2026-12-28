@@ -1,0 +1,7 @@
+PRIMARY ACTUAL-RUN INDEPENDENCE ATTESTATION — step 58 accepted on recheck (N=58/r=1/n=2/3, incl. corrective attempt and evidence round), live host DB re-read this session (`~/.local/share/opencode/opencode.db`, session_message type='assistant', read-only):
+
+- Executor ses_d456052fcffedMWmVOgt0PNMeO ("Unify callback exception containment", dir /home/alex/sources/kolt-lang-worktrees/issue-104-105): 116 assistant records, ALL agent=pdca-executor providerID=opencode-go modelID=muse-ember-1.1 variant=max; 0 errors.
+- CHECK ses_d455bc17fffeN9NfYz56q6xR8H ("Verify unified exception containment"): 24 assistant records (initial + evidence recheck + corrective recheck), ALL agent=pdca-check providerID=openai modelID=gpt-6.2-sol variant=high; 0 errors.
+- No alternate model/variant or failover records in either session.
+
+Conclusion: DO and CHECK producers for the accepted step-58 candidate (incl. corrective attempt) used different models on actual runs — independence satisfied on actuals. Scope preserved: accepted = unified containment on one build (common adapter rule converts FormatException and InvalidOperationException to fault before return through C ABI; additionally the seed-41 exception whose Message read throws now converts normally to fault with native return and exactly-once cleanup — diagnostic Message reading no longer interrupts conversion; target/success variants preserved); other throwing accessors, fatal failures, other ABI paths, async, concurrent release, forced GC, static ownership and #105 overall remain open (later steps).

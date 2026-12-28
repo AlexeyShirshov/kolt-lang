@@ -1,0 +1,10 @@
+# bindings-after.log recorded_utc=2026-12-28T03:45:29Z
+host sha256=4fcf8ba92f815108969de4cba4daa1cec89c4b6092373bebf1b7fc1f460f1226 size=161532 path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/host/Program.cs
+compiler sha256=7212801888aeded13c917347ef67ed6465800fbbde65ff7b78b9d039db626c1d size=64494 path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/compiler/kolt_own_native.py
+bridge sha256=b855b9cdf54491d6cdd57aad9a4373ede57f232c300fee7ef6437715158d7490 size=31801 path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/bridge/bridge.c
+predicate sha256=4d5a2085ed5df73616a6ccaab1a29efdcc74a32347db1dfe451d65e9c3ec5e26 size=82715 path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/own_predicate59.py
+libownawait sha256=6397c896c9e8affa777a0c81493de5437014b1b837b54c77fee83d77a64ebb32 size=37888 path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/build/libownawait.so
+n2_trace_seed7 sha256=63755aee568118f72e43d66855ffdc5087f9aae13c4b5e4fce1f7b519a51bbe1 size=25540 path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/logs/run-gc-own-resume-seed7.log
+n2_trace_seed0 sha256=d670707b15ffd7882be8f110cfea298c251fc765748a3ab6f2ba377f06923bf2 size=25540 path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/logs/run-gc-own-resume-seed0.log
+n1_trace_seed7 sha256=c2ecc00e9b7e76fee1b5ff39d3ad57d74ae4c317b0e96e67b690c24cb47b0a44 size=24670 path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/n1-snapshots/logs/run-gc-own-resume-seed7.log
+n1_trace_seed0 sha256=721852b8831077f8a5f93f0ca0ee779281a5325b77eb7947d5f4ff75b2d04b68 size=24670 path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/n1-snapshots/logs/run-gc-own-resume-seed0.log

@@ -1,0 +1,10 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/build/inspector-out/inspector.dll', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/build/host-out/host.dll']
+---
+assembly=host.dll
+typerefs-containing-Suppress:
+suppress-typeref-count=0
+type=Program method=NativeBatch rva=0 attrs=[]
+type=Program method=IlKernel rva=8272 attrs=[]
+type=Program method=Fill rva=8332 attrs=[]
+type=Program method=Fnv rva=8380 attrs=[]
+type=Program method=Main rva=8440 attrs=[]

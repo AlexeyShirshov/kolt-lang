@@ -1,0 +1,35 @@
+sha256 a63359b83bfa52bedc51869414ba24058c376671a7d28f75503470b2c8cc9dda  src/kernel.ll
+sha256 d67d2c6846bb9b1b97b2131d3e602f7c086622dc4ccc4188aee67de41bb8fb6b  src/control.c
+sha256 2fd46c13cc5267663465578ce36c1023476727b283b3a6ece09ad4121787517c  host/Program.cs
+sha256 fe02a819b9399fd50be497c885da5afaf7676bc45f5e46ce6dfc3a343533ca92  build/kernel.o
+sha256 d649a1a2a0ea6e2f14cfc50a77d0631d2f2f676ad47a1ff3eecd0aa085e26e3d  build/libsyncbase.so
+sha256 23d1bd3311c546b61c0ec5d97ba23d251595d7ce1510a3a81301e68a1349c438  build/control
+sha256 5ebe1b1989f18627dcb276903e5f88582b10a5f32f55aec524b83ea8dff14cdb  logs/host-timing-1.log
+sha256 379049c08983742e6c5729799e48461578d696a5dc8d80e8eb71253f3368d8fd  logs/control-timing-1.log
+sha256 10e8c5313600d7c422f70e3a2ebf2792e6147e32ba19fdf72d36140d5e49d27a  logs/control-timing-2.log
+sha256 6a6378a202c9886a85988404f5c2e6f24606b6f5a335da91eedd246eaf23ad13  logs/analysis41.json
+sha256 80d20badb5eb42eaf0e229aa663420c8a07cc17d5a8669488aeee1a4101d8f19  logs/analysis41-summary.log
+sha256 6e4ccf1fd29f1d5c4154ba42a22b2d12a2b531bc7e91018ca52805cb04700e03  logs/host-verify.log
+sha256 12317788a57db870a49cc8e019765581d794c0fab1d448828106e851453c9fd8  logs/control-verify.log
+sha256 eec0be18d1e2e396a83c5a9bf71c9a3396f4cf96c11b1b033510c951fcf3b5df  logs/inspector-host.log
+sha256 313b630018a67f6ec648cc65dc9cb317e3c84743f8773bb07912532d0908de8c  logs/verify-step41.log
+$ nm -u /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/build/kernel.o
+exit=0
+
+$ nm -D /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/build/libsyncbase.so
+exit=0
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 w __cxa_finalize
+                 w __gmon_start__
+0000000000001100 T batch
+
+$ grep -n  call  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/src/kernel.ll
+exit=1
+
+ir_call_grep_exit=1 (1 = no call instructions in IR)
+$ bash -c objdump -d /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step41/build/kernel.o | grep -E '<(malloc|calloc|realloc|free|operator new|operator delete)' | head -20; echo objdump_grep_done
+exit=0
+objdump_grep_done
+
+kernel.o undefined symbols (nm -u): EMPTY (no undefined symbols)

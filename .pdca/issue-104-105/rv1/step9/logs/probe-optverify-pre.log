@@ -1,0 +1,15 @@
+# step9 opt-verify-pre
+recorded_utc=2026-12-27T11:42:22Z
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-passes=verify', '-S', '.pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll', '-o', '.pdca/issue-104-105/rv1/step9/probes/optverify-pre.ll']
+LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+src=.pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll sha256=9981efbd43798b5a5d0e2ff35f37c20dde65b3de3b289cc117e6356c803ea18e
+out=.pdca/issue-104-105/rv1/step9/probes/optverify-pre.ll sha256=0672a16ab99c57135e6e25a06134617c978768a30029bcd8ac10f88a2db54c8e size=5187
+contains_coro_suspend=3
+contains_resume_fn=False
+contains_destroy_fn=False
+presplit_present=True
+stdout:
+(empty)
+stderr:
+(empty)

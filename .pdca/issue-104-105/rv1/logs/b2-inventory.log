@@ -1,0 +1,177 @@
+## PATH tools (shutil.which)
+gcc: /usr/bin/gcc
+g++: /usr/bin/g++
+cc: /usr/bin/cc
+c++: /usr/bin/c++
+clang: MISSING
+clang++: MISSING
+cmake: /home/alex/.local/bin/cmake
+ninja: MISSING
+make: /usr/bin/make
+python3: /usr/bin/python3
+dotnet: /home/alex/.dotnet/dotnet
+java: MISSING
+llvm-config: MISSING
+llvm-config-14: MISSING
+opt: MISSING
+llc: MISSING
+lli: MISSING
+## uname
+$ uname -a
+exit=0
+Linux alex-asus 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+## os-release-5
+$ head -n 5 /etc/os-release
+exit=0
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+
+## g++ --version
+$ g++ --version
+exit=0
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+## gcc --version
+$ gcc --version
+exit=0
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+## cmake --version
+$ cmake --version
+exit=0
+cmake version 4.4.4
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+## dotnet --info
+$ dotnet --info
+exit=0
+.NET SDK:
+ Version:           10.0.401
+ Commit:            e34a38d2ae
+ Workload version:  10.0.400-manifests.63b36e85
+ MSBuild version:   18.9.11+e34a38d2a
+
+Runtime Environment:
+ OS Name:     ubuntu
+ OS Version:  22.04
+ OS Platform: Linux
+ RID:         linux-x64
+ Base Path:   /home/alex/.dotnet/sdk/10.0.401/
+
+.NET workloads installed:
+There are no installed workloads to display.
+Configured to use workload sets when installing new manifests.
+No workload sets are installed. Run "dotnet workload restore" to install a workload set.
+
+Host:
+  Version:      11.0.0
+  Architecture: x64
+  Commit:       297acf930f
+
+.NET SDKs installed:
+  10.0.401 [/home/alex/.dotnet/sdk]
+  11.0.100 [/home/alex/.dotnet/sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 10.0.12 [/home/alex/.dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 11.0.0 [/home/alex/.dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 10.0.12 [/home/alex/.dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 11.0.0 [/home/alex/.dotnet/shared/Microsoft.NETCore.App]
+
+Other architectures found:
+  None
+
+Environment variables:
+  DOTNET_CLI_TELEMETRY_OPTOUT              [1]
+  DOTNET_ROOT                              [/home/alex/.dotnet]
+
+global.json file:
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/global.json
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download
+
+## ls /usr/lib/llvm-14
+$ ls -lR /usr/lib/llvm-14
+exit=0
+/usr/lib/llvm-14:
+total 4
+drwxr-xr-x 2 root root 4096 Sep 16 14:29 lib
+
+/usr/lib/llvm-14/lib:
+total 1200
+lrwxrwxrwx 1 root root     13 Jul 14  2023 libc++.so.1 -> libc++.so.1.0
+-rw-r--r-- 1 root root 970688 Jul 14  2023 libc++.so.1.0
+lrwxrwxrwx 1 root root     16 Jul 14  2023 libc++abi.so.1 -> libc++abi.so.1.0
+-rw-r--r-- 1 root root 215736 Jul 14  2023 libc++abi.so.1.0
+lrwxrwxrwx 1 root root     16 Jul 14  2023 libunwind.so.1 -> libunwind.so.1.0
+-rw-r--r-- 1 root root  38456 Jul 14  2023 libunwind.so.1.0
+
+## ls /usr/lib/llvm*
+$ ls -d /usr/lib/llvm-14
+exit=0
+/usr/lib/llvm-14
+
+## test IRBuilder.h
+$ test -f /usr/lib/llvm-14/include/llvm/IR/IRBuilder.h
+exit=1
+
+## test libLLVM
+$ test -f /usr/lib/llvm-14/lib/libLLVM.so
+exit=1
+
+## ls uv headers/lib
+$ ls -l /usr/include/uv.h /usr/lib/x86_64-linux-gnu/libuv.so /usr/lib/x86_64-linux-gnu/libuv_a.a
+exit=0
+-rw-r--r-- 1 root root  67166 Jan  4  2022 /usr/include/uv.h
+lrwxrwxrwx 1 root root     10 Feb 14  2024 /usr/lib/x86_64-linux-gnu/libuv.so -> libuv.so.1
+-rw-r--r-- 1 root root 375450 Feb 14  2024 /usr/lib/x86_64-linux-gnu/libuv_a.a
+
+## uv version grep
+$ grep -E UV_VERSION_(MAJOR|MINOR|PATCH) /usr/include/uv/version.h
+exit=0
+ * whenever you bump UV_VERSION_MAJOR or UV_VERSION_MINOR (but
+ * not UV_VERSION_PATCH.)
+#define UV_VERSION_MAJOR 1
+#define UV_VERSION_MINOR 43
+#define UV_VERSION_PATCH 0
+#define UV_VERSION_HEX  ((UV_VERSION_MAJOR << 16) | \
+                         (UV_VERSION_MINOR <<  8) | \
+                         (UV_VERSION_PATCH))
+
+## ls /usr/lib/jvm
+$ ls /usr/lib/jvm
+exit=2
+ls: cannot access '/usr/lib/jvm': No such file or directory
+
+## java -version
+$ java -version
+exit=-1
+FileNotFoundError: [Errno 2] No such file or directory: 'java'
+
+## dpkg llvm/clang/libuv (filtered to llvm/clang/libuv/libc++ lines)
+$ dpkg -l
+exit=0
+ii  libc++1:amd64                                               1:14.0-55~exp2                                   amd64        LLVM C++ Standard library
+ii  libc++1-14:amd64                                            1:14.0.0-1ubuntu1.1                              amd64        LLVM C++ Standard library
+ii  libc++abi1-14:amd64                                         1:14.0.0-1ubuntu1.1                              amd64        LLVM low level support for a standard C++ library
+ii  libllvm11:amd64                                             1:11.1.0-6                                       amd64        Modular compiler and toolchain technologies, runtime library
+ii  libllvm15:amd64                                             1:15.0.7-0ubuntu0.22.04.3                        amd64        Modular compiler and toolchain technologies, runtime library
+ii  libuv1:amd64                                                1.43.0-1ubuntu0.1                                amd64        asynchronous event notification library - runtime library
+ii  libuv1-dev:amd64                                            1.43.0-1ubuntu0.1                                amd64        asynchronous event notification library - development files

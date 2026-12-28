@@ -1,0 +1,45 @@
+{
+  "boundAdapterDeclaration": "InteropProbe.SyncProbe.Adjust(int):int",
+  "functions": {
+    "kernel": {
+      "adapterCalls": 1,
+      "adapterRoutes": [
+        {
+          "boundDeclaration": "InteropProbe.SyncProbe.Adjust(int):int",
+          "operation": "SyncProbe.Adjust",
+          "route": "ADAPTER_ROUTE",
+          "setter": "@kolt_mixed_set_adjust_callback",
+          "stub": "@kolt_mixed_adjust_transition"
+        }
+      ],
+      "callees": [],
+      "decision": "native-eligible",
+      "reason": "native Int arithmetic / same-program calls execute natively; the managed Adjust call is NOT native-eligible and runs only through the labelled ADAPTER_ROUTE to the bound declaration",
+      "region": "native"
+    },
+    "managedCaller": {
+      "adapterCalls": 0,
+      "adapterRoutes": [],
+      "callsNative": [
+        "kernel"
+      ],
+      "decision": "managed-caller-entry-not-native",
+      "generatedManaged": "UnifiedFaultGenerated.ManagedCaller.managedCaller",
+      "reason": "managed caller generated from this @managed function; invokes the native kernel through ordinary P/Invoke (ADAPTER_ROUTE is the native->managed direction only)",
+      "region": "managed"
+    }
+  },
+  "outcomeAbi": {
+    "callbackFault": 1,
+    "containmentRule": "ONE common handler catch (System.Exception) in generated CallbackAdapter.ContainedAdjust on the managed side of the reverse boundary, before return through the C ABI; dummy payload 0 + outcome CallbackFault=1 on the separate channel; conversion does not match any fixture exception type name; Message diagnostic read is protected (try/catch around ex.Message, fallback <message-getter-threw>) so a throwing Message getter cannot interrupt conversion",
+    "containmentScope": "ordinary catchable managed exceptions escaping the supported synchronous callback body only; fatal process failures, other ABI paths and general CLR exception lowering outside scope and not exercised or claimed",
+    "exceptionTypesExercisedOnThisBuild": [
+      "System.FormatException",
+      "System.InvalidOperationException"
+    ],
+    "missingCallback": 2,
+    "payloadChannel": "separate out-parameter on both boundaries; payload never compared with outcome codes; no successful payload value is excluded",
+    "success": 0
+  },
+  "ruleId": "105-S4"
+}

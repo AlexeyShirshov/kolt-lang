@@ -1,0 +1,9 @@
+# run link-v1.log
+recorded_utc_start=2026-12-27T17:18:55Z
+recorded_utc_end=2026-12-27T17:18:55Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/usr/bin/gcc', '-O2', '-std=c11', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/build/host-v1.c', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/build/v1.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/build/native-v1']
+exit=0
+--- stdout ---
+
+--- stderr ---

@@ -1,0 +1,90 @@
+# Step 11 semantic probe: wrong seed (exploratory, outside candidate)
+started_utc=2026-12-27T12:13:26Z
+ended_utc=2026-12-27T12:13:27Z
+kind=expected-negative-probe
+object=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o sha256=c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9
+host_src=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step11/src/host.cpp sha256=fcd6a591d59e9c5b2b4fe91e29cd3a2ef648c0796c98212226f7452a3d711d59
+fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step11/probes/wrong-seed/build/input.txt len=20 sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01 first_byte=108 correct_seed=67 probe_seed=68 probe_expected_byte=109
+BUILD argv=['g++', '-std=c++20', '-O2', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step11/src/host.cpp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step11/probes/wrong-seed/build/host', '-luv'] exit=0 timeout=False
+stdout:
+(empty)
+stderr:
+(empty)
+HOST argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step11/probes/wrong-seed/build/host', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step11/probes/wrong-seed/build/input.txt', '68'] exit=1 timeout=False
+stdout:
+HOST_START loop_owner_tid=3718888 libuv_version=1.43.0 seed=68 op_ptr=0x6418969a4f90 buffer_ptr=0x6418969a54dd read_req_ptr=0x6418969a5168
+EVENT seq=1 name=open_submit_returned tid=3718888 rc=0 req_ptr=0x6418969a4fb0
+EVENT seq=2 name=before_uv_run tid=3718888
+EVENT seq=3 name=open_callback tid=3718888 result=9 req_ptr=0x6418969a4fb0
+EVENT seq=4 name=open_cleanup tid=3718888 count=1 req_ptr=0x6418969a4fb0
+EVENT seq=5 name=suspend_read_call_begin tid=3718888 seed=68 op_ptr=0x6418969a4f90 buf_ptr=0x6418969a54dd file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3718888 buf_ptr=0x6418969a54dd buffer_ptr=0x6418969a54dd buf_is_buffer=1 op_ptr=0x6418969a4f90 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3718888 rc=0 source=LIBUV req_ptr=0x6418969a5168 op_ptr=0x6418969a4f90 file=9
+EVENT seq=8 name=suspend_read_returned tid=3718888 handle_ptr=0x6418969a6c70 done=0 op_ptr=0x6418969a4f90
+EVENT seq=9 name=yield_confirmed tid=3718888 handle_ptr=0x6418969a6c70 op_ptr=0x6418969a4f90 read_req_ptr=0x6418969a5168
+EVENT seq=10 name=read_callback tid=3718888 result=20 req_ptr=0x6418969a5168 op_ptr=0x6418969a4f90
+EVENT seq=11 name=read_bytes_copied tid=3718888 count=20 first_byte=108 buffer_ptr=0x6418969a54dd req_ptr=0x6418969a5168
+EVENT seq=12 name=read_cleanup tid=3718888 count=1 req_ptr=0x6418969a5168
+EVENT seq=13 name=outcome_published tid=3718888 tag=1 count=20 first_byte=108 op_ptr=0x6418969a4f90
+EVENT seq=14 name=resume_begin tid=3718888 handle_ptr=0x6418969a6c70 op_ptr=0x6418969a4f90
+EVENT seq=15 name=adapter_outcome_tag_call tid=3718888 value=1 call_count=1 op_ptr=0x6418969a4f90
+EVENT seq=16 name=adapter_outcome_count_call tid=3718888 value=20 call_count=1 op_ptr=0x6418969a4f90
+EVENT seq=17 name=adapter_copied_first_byte_call tid=3718888 value=108 call_count=1 op_ptr=0x6418969a4f90
+EVENT seq=18 name=adapter_store_result_valid tid=3718888 value=0 call_count=1 op_ptr=0x6418969a4f90
+EVENT seq=19 name=resume_end tid=3718888 handle_ptr=0x6418969a6c70 done=1 op_ptr=0x6418969a4f90
+EVENT seq=20 name=buffer_reusable_after_completion tid=3718888 buffer_ptr=0x6418969a54dd req_ptr=0x6418969a5168
+EVENT seq=21 name=destroy_begin tid=3718888 handle_ptr=0x6418969a6c70 done=1
+EVENT seq=22 name=destroy_end tid=3718888 handle_ptr=0x6418969a6c70
+EVENT seq=23 name=close_submit_returned tid=3718888 rc=0 file=9 req_ptr=0x6418969a5320
+EVENT seq=24 name=close_callback tid=3718888 result=0 req_ptr=0x6418969a5320
+EVENT seq=25 name=close_cleanup tid=3718888 count=1 req_ptr=0x6418969a5320
+UV_RUN_RC=0
+MODE=native_run_generated_coroutine
+SEED=68
+HANDLE_PTR=0x6418969a6c70
+FRAME_DONE_BEFORE_RESUME=0
+FRAME_DONE_AFTER_RESUME=1
+YIELD_CONFIRMED=1
+SUBMIT_SOURCE=LIBUV
+SUBMIT_RC=0
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=20
+READ_N=20
+READ_HEX=6c696275762d686f73742d73746570322d6f6b0a
+COPIED_COUNT=20
+OUTCOME_TAG=1
+OUTCOME_COUNT=20
+COPIED_FIRST_BYTE=108
+RESUME_COUNT=1
+DESTROY_COUNT=1
+GENERATED_CLEANUP_CALLS=0
+PUBLISH_REJECTED_CALLS=0
+TAG_GETTER_CALLS=1
+COUNT_GETTER_CALLS=1
+FIRST_GETTER_CALLS=1
+STORE_VALID_COUNT=1
+RESULT_VALID_STORED=0
+OPEN_CLEANUP_COUNT=1
+READ_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=FAIL_GENERATED_VALIDATION failure=
+LOOP_CLOSE_RC=0
+
+stderr:
+(empty)
+checks:
+  PASS build_exit_0 exit=0
+  PASS host_exit_1_expected_negative exit=1
+  PASS result_fail_generated_validation FAIL_GENERATED_VALIDATION failure=
+  PASS generated_store_valid_false_once 
+  PASS resume_and_destroy_still_once 
+  PASS getters_saw_true_outcome 
+  PASS cleanup_and_loop_still_clean 
+  PASS bytes_were_really_read 
+checks_passed=8/8
+RESULT=PASS
+interpretation: real bytes were read and published (tag=1,count=20,first=108) and the same frame was resumed once, but the generated continuation stored valid=false because trunc(68+41)=109 != 108; the saved-local comparison in generated code is therefore load-bearing, not host-side coincidence. Probe only; not a delivered failure path.

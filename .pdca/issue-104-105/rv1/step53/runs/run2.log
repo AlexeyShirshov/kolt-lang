@@ -1,0 +1,115 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step53/build/host-out/LendOutcomeHost.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T01:59:04Z
+env_overrides={'DOTNET_TieredCompilation': '0', 'LD_LIBRARY_PATH': '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step53/build/host-out'}
+---
+RUN pid=1264570 tid=1
+OWNER_ALLOC addr=0x5F2B73415210
+SNAPSHOT init addr=0x5F2B73415210 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK init_pattern PASS
+LEND_OPEN mode=mutable buf=0x5f2b73415210 token=1 len=8
+MUTABLE_SCOPE_HELD addr=0x5F2B73415210 token=1
+RESULT token_mutable_held=1
+CHECK mutable_token_held>0 PASS
+SNAPSHOT mutable_held_before_denied addr=0x5F2B73415210 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK mutable_held_before_denied==init PASS
+LINK_ENTER caller=sharedCaller buf=0x5F2B73415210 len=8
+LEND_DENY_ACQUIRE mode=shared buf=0x5f2b73415210 len=8 reason=mutable-active
+LINK_ACQUIRE caller=sharedCaller buf=0x5F2B73415210 token=0
+LINK_REFUSAL caller=sharedCaller buf=0x5F2B73415210 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false
+RESULT shared_caller_denied outcome=1 payload=0
+CHECK shared_denied_outcome1_payload0 PASS
+SNAPSHOT after_denied_attempt addr=0x5F2B73415210 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK after_denied_attempt==init PASS
+KERNEL_ENTER mutableAdd buf=0x5f2b73415210 token=1 delta=0
+RESULT mutable_write0_after_denied=10
+CHECK mutable_write0_after_denied==10 PASS
+SNAPSHOT after_mutable_write0_after_denied addr=0x5F2B73415210 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK after_mutable_write0_after_denied==init PASS
+LEND_CLOSE mode=mutable buf=0x5f2b73415210 token=1
+MUTABLE_SCOPE_CLOSED addr=0x5F2B73415210 token=1 released=1
+RESULT release_mutable=1
+CHECK release_mutable==1 PASS
+LINK_ENTER caller=sharedCaller buf=0x5F2B73415210 len=8
+LEND_OPEN mode=shared buf=0x5f2b73415210 token=2 len=8
+LINK_ACQUIRE caller=sharedCaller buf=0x5F2B73415210 token=2
+LINK_KERNEL_ENTER caller=sharedCaller target=sharedRead buf=0x5F2B73415210 token=2
+KERNEL_ENTER sharedRead buf=0x5f2b73415210 token=2
+LINK_KERNEL_RETURN caller=sharedCaller target=sharedRead buf=0x5F2B73415210 token=2 result=360 outcome=0
+LEND_CLOSE mode=shared buf=0x5f2b73415210 token=2
+LINK_RELEASE caller=sharedCaller buf=0x5F2B73415210 token=2 released=1
+RESULT shared_caller_after_close outcome=0 payload=360
+CHECK shared_caller_after_close_outcome0_payload360 PASS
+SNAPSHOT shared_caller_after addr=0x5F2B73415210 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK shared_caller_after==init PASS
+SNAPSHOT refill_m21_before addr=0x5F2B73415210 values=[-21,0,0,0,0,0,0,0] sum=-21
+CHECK refill_m21_before==B PASS
+LINK_ENTER caller=sharedCaller buf=0x5F2B73415210 len=8
+LEND_OPEN mode=shared buf=0x5f2b73415210 token=3 len=8
+LINK_ACQUIRE caller=sharedCaller buf=0x5F2B73415210 token=3
+LINK_KERNEL_ENTER caller=sharedCaller target=sharedRead buf=0x5F2B73415210 token=3
+KERNEL_ENTER sharedRead buf=0x5f2b73415210 token=3
+LINK_KERNEL_RETURN caller=sharedCaller target=sharedRead buf=0x5F2B73415210 token=3 result=-21 outcome=0
+LEND_CLOSE mode=shared buf=0x5f2b73415210 token=3
+LINK_RELEASE caller=sharedCaller buf=0x5F2B73415210 token=3 released=1
+RESULT shared_success_m21 outcome=0 payload=-21
+CHECK shared_success_m21_outcome0_payload-21 PASS
+SNAPSHOT shared_m21_after addr=0x5F2B73415210 values=[-21,0,0,0,0,0,0,0] sum=-21
+CHECK shared_m21_after==B PASS
+LEND_OPEN mode=shared buf=0x5f2b73415210 token=4 len=8
+SHARED_SCOPE_HELD addr=0x5F2B73415210 token=4
+RESULT token_shared_held=4
+CHECK shared_token_held>0 PASS
+SNAPSHOT shared_held_before_denied addr=0x5F2B73415210 values=[-21,0,0,0,0,0,0,0] sum=-21
+CHECK shared_held_before_denied==B PASS
+LINK_ENTER caller=mutableCaller buf=0x5F2B73415210 len=8 delta=100
+LEND_DENY_ACQUIRE mode=mutable buf=0x5f2b73415210 len=8 reason=borrow-active
+LINK_ACQUIRE caller=mutableCaller buf=0x5F2B73415210 token=0
+LINK_REFUSAL caller=mutableCaller buf=0x5F2B73415210 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false
+RESULT mutable_caller_denied outcome=1 payload=0
+CHECK mutable_denied_outcome1_payload0 PASS
+SNAPSHOT after_mutable_denied addr=0x5F2B73415210 values=[-21,0,0,0,0,0,0,0] sum=-21
+CHECK after_mutable_denied==B PASS
+KERNEL_ENTER sharedRead buf=0x5f2b73415210 token=4
+RESULT shared_read_after_denied=-21
+CHECK shared_read_after_denied==-21 PASS
+SNAPSHOT after_shared_read_after_denied addr=0x5F2B73415210 values=[-21,0,0,0,0,0,0,0] sum=-21
+CHECK after_shared_read_after_denied==B PASS
+LEND_CLOSE mode=shared buf=0x5f2b73415210 token=4
+SHARED_SCOPE_CLOSED addr=0x5F2B73415210 token=4 released=1
+RESULT release_shared=1
+CHECK release_shared==1 PASS
+SNAPSHOT refill_mutable_before addr=0x5F2B73415210 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK refill_mutable_before==A PASS
+LINK_ENTER caller=mutableCaller buf=0x5F2B73415210 len=8 delta=-31
+LEND_OPEN mode=mutable buf=0x5f2b73415210 token=5 len=8
+LINK_ACQUIRE caller=mutableCaller buf=0x5F2B73415210 token=5
+LINK_KERNEL_ENTER caller=mutableCaller target=mutableAdd buf=0x5F2B73415210 token=5 delta=-31
+KERNEL_ENTER mutableAdd buf=0x5f2b73415210 token=5 delta=-31
+LINK_KERNEL_RETURN caller=mutableCaller target=mutableAdd buf=0x5F2B73415210 token=5 result=-21 outcome=0
+LEND_CLOSE mode=mutable buf=0x5f2b73415210 token=5
+LINK_RELEASE caller=mutableCaller buf=0x5F2B73415210 token=5 released=1
+RESULT mutable_success_m21 outcome=0 payload=-21
+CHECK mutable_success_m21_outcome0_payload-21 PASS
+SNAPSHOT mutable_m21_after addr=0x5F2B73415210 values=[-21,-11,-1,9,19,29,39,49] sum=112
+CHECK mutable_m21_after==A-31 PASS
+SNAPSHOT refill_mutable_ordinary_before addr=0x5F2B73415210 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK refill_mutable_ordinary_before==A PASS
+LINK_ENTER caller=mutableCaller buf=0x5F2B73415210 len=8 delta=5
+LEND_OPEN mode=mutable buf=0x5f2b73415210 token=6 len=8
+LINK_ACQUIRE caller=mutableCaller buf=0x5F2B73415210 token=6
+LINK_KERNEL_ENTER caller=mutableCaller target=mutableAdd buf=0x5F2B73415210 token=6 delta=5
+KERNEL_ENTER mutableAdd buf=0x5f2b73415210 token=6 delta=5
+LINK_KERNEL_RETURN caller=mutableCaller target=mutableAdd buf=0x5F2B73415210 token=6 result=15 outcome=0
+LEND_CLOSE mode=mutable buf=0x5f2b73415210 token=6
+LINK_RELEASE caller=mutableCaller buf=0x5F2B73415210 token=6 released=1
+RESULT mutable_caller_after_close outcome=0 payload=15
+CHECK mutable_after_close_outcome0_payload15 PASS
+SNAPSHOT mutable_caller_after addr=0x5F2B73415210 values=[15,25,35,45,55,65,75,85] sum=400
+CHECK mutable_caller_after==A+5 PASS
+OWNER_REUSE addr=0x5F2B73415210 elem0=0xDEADBEEF
+CHECK owner_reuse_elem0_sentinel PASS
+OWNER_FREED addr=0x5F2B73415210
+RUN_OK
+---
+exit=0 utc_end=2026-12-28T01:59:05Z

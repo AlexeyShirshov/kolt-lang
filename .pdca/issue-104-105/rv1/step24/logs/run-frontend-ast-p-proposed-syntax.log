@@ -1,0 +1,181 @@
+# run run-frontend-ast-p-proposed-syntax.log
+recorded_utc_start=2026-12-27T16:35:59Z
+recorded_utc_end=2026-12-27T16:36:00Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/bin/Release/net10.0/kolt-frontend.dll', 'parse', '--dump-ast', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/p-proposed-syntax.kolt']
+exit=1
+--- stdout ---
+{
+  "kind": "file",
+  "span": {
+    "start": 0,
+    "length": 149
+  },
+  "package": null,
+  "packageSpan": null,
+  "imports": [
+    {
+      "kind": "import",
+      "path": "InteropProbe.Reader",
+      "span": {
+        "start": 0,
+        "length": 28
+      }
+    }
+  ],
+  "functions": [
+    {
+      "kind": "function",
+      "name": "readValue",
+      "nameSpan": {
+        "start": 32,
+        "length": 9
+      },
+      "parameters": [
+        {
+          "kind": "parameter",
+          "name": "seed",
+          "nameSpan": {
+            "start": 42,
+            "length": 4
+          },
+          "type": {
+            "kind": "type",
+            "name": "Int",
+            "span": {
+              "start": 48,
+              "length": 3
+            }
+          },
+          "ownership": "none",
+          "ownershipSpan": null,
+          "span": {
+            "start": 42,
+            "length": 9
+          }
+        }
+      ],
+      "returnType": {
+        "kind": "type",
+        "name": "Int",
+        "span": {
+          "start": 54,
+          "length": 3
+        }
+      },
+      "body": [
+        {
+          "kind": "local",
+          "name": "task",
+          "nameSpan": {
+            "start": 68,
+            "length": 4
+          },
+          "declaredType": null,
+          "mutable": false,
+          "initializer": {
+            "kind": "member",
+            "receiver": {
+              "kind": "name",
+              "name": "Reader",
+              "span": {
+                "start": 75,
+                "length": 6
+              }
+            },
+            "member": "ReadAsync",
+            "memberSpan": {
+              "start": 82,
+              "length": 9
+            },
+            "span": {
+              "start": 75,
+              "length": 16
+            }
+          },
+          "ownership": "none",
+          "ownershipSpan": null,
+          "span": {
+            "start": 64,
+            "length": 29
+          }
+        },
+        {
+          "kind": "local",
+          "name": "value",
+          "nameSpan": {
+            "start": 102,
+            "length": 5
+          },
+          "declaredType": null,
+          "mutable": false,
+          "initializer": {
+            "kind": "member",
+            "receiver": {
+              "kind": "name",
+              "name": "task",
+              "span": {
+                "start": 110,
+                "length": 4
+              }
+            },
+            "member": "await",
+            "memberSpan": {
+              "start": 115,
+              "length": 5
+            },
+            "span": {
+              "start": 110,
+              "length": 10
+            }
+          },
+          "ownership": "none",
+          "ownershipSpan": null,
+          "span": {
+            "start": 98,
+            "length": 24
+          }
+        },
+        {
+          "kind": "return",
+          "value": {
+            "kind": "binary",
+            "operator": "\u002B",
+            "left": {
+              "kind": "name",
+              "name": "seed",
+              "span": {
+                "start": 134,
+                "length": 4
+              }
+            },
+            "right": {
+              "kind": "name",
+              "name": "value",
+              "span": {
+                "start": 141,
+                "length": 5
+              }
+            },
+            "span": {
+              "start": 134,
+              "length": 12
+            }
+          },
+          "span": {
+            "start": 127,
+            "length": 19
+          }
+        }
+      ],
+      "expressionBody": null,
+      "span": {
+        "start": 28,
+        "length": 120
+      }
+    }
+  ]
+}
+--- stderr ---
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/p-proposed-syntax.kolt(4,32): error KFE0002: call on a non-name expression is not supported by the .NET frontend syntax subset
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/p-proposed-syntax.kolt(5,27): error KFE0002: call on a non-name expression is not supported by the .NET frontend syntax subset

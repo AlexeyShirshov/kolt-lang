@@ -1,0 +1,7 @@
+probe_late_repeat host=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step8/build/host source_sha256=1e134196f877d4f2d2d5a35d4920c0e03ce1ddbec38c5bbf014abcc8e74c6b24 fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/input.txt
+repeat=1 exit=0 CANCEL_RC=-16 CANCEL_ACCEPTED=0 READ_CALLBACK_RESULT=20 RESULT=OK ORDER_OK=1 good=1
+repeat=2 exit=0 CANCEL_RC=-16 CANCEL_ACCEPTED=0 READ_CALLBACK_RESULT=20 RESULT=OK ORDER_OK=1 good=1
+repeat=3 exit=0 CANCEL_RC=-16 CANCEL_ACCEPTED=0 READ_CALLBACK_RESULT=20 RESULT=OK ORDER_OK=1 good=1
+repeat=4 exit=0 CANCEL_RC=-16 CANCEL_ACCEPTED=0 READ_CALLBACK_RESULT=20 RESULT=OK ORDER_OK=1 good=1
+repeat=5 exit=0 CANCEL_RC=-16 CANCEL_ACCEPTED=0 READ_CALLBACK_RESULT=20 RESULT=OK ORDER_OK=1 good=1
+repeats_good=5/5 overall_exit=0

@@ -1,0 +1,14 @@
+# run run-mixed-seed7.log
+recorded_utc_start=2026-12-27T22:30:31Z
+recorded_utc_end=2026-12-27T22:30:31Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/host-out/MixedHost', '7']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/host-out:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/generated-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step40 n=2 single synchronous mixed call through the Kolt-generated managed caller: loader invokes MixedGenerated.ManagedCaller.managedCaller(seed=7) -> LINK1 generated managed caller -> ordinary P/Invoke kernel Cdecl no suppress callconv -> generated native kernel -> transition stub -> LINK3 reverse-P/Invoke managed callback arg=7 -> fixture Adjust mid=22 -> LINK4 native continuation computes 22*2+5=49 -> LINK5 generated managed caller returns 49 -> loader observes; one process, one call, one OS thread
+exit=1
+--- stdout ---
+BRIDGE_BEGIN_CALL callId=1 pid=860191 osTid=860191 beginCalls=1
+LINK1_MANAGED_CALLER_ENTER callId=1 seed=7 pid=860191 thread=1 osTid=860191 path=ordinary_pinvoke_no_suppress_gc_transition
+RESULT=FAIL mode=mixedsync callId=1 seed=7 exceptionType=System.EntryPointNotFoundException exceptionMessage=Unable to find an entry point named 'caller' in shared library 'libmixedsync.so'.
+BRIDGE_END_CALL callId=1 expectedCallId=1 pid=860191 osTid=860191 endCalls=1 traceCalls=0
+--- stderr ---

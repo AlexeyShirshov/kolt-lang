@@ -1,0 +1,44 @@
+# run nm-lib-sens-nocall.log
+recorded_utc_start=2026-12-27T18:37:56Z
+recorded_utc_end=2026-12-27T18:37:56Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-D', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/sensitivity/work/libpendingawait.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 w __cxa_finalize@GLIBC_2.2.5
+                 w __gmon_start__
+                 U __printf_chk@GLIBC_2.3.4
+0000000000001830 T caller
+                 U calloc@GLIBC_2.2.5
+                 U fflush@GLIBC_2.2.5
+                 U free@GLIBC_2.2.5
+00000000000017c0 T kolt_clr_bridge_is_completed_calls
+00000000000017b0 T kolt_clr_bridge_read_calls
+00000000000017f0 T kolt_clr_bridge_register_calls
+00000000000017e0 T kolt_clr_bridge_release_calls
+00000000000017d0 T kolt_clr_bridge_result_calls
+0000000000001800 T kolt_clr_bridge_token_create_calls
+0000000000001810 T kolt_clr_bridge_token_release_calls
+0000000000001580 T kolt_clr_last_token
+0000000000001150 T kolt_clr_reader_read_async
+00000000000016d0 T kolt_clr_resume_trace
+0000000000001750 T kolt_clr_set_callbacks
+0000000000001200 T kolt_clr_task_is_completed
+0000000000001440 T kolt_clr_task_register_continuation
+0000000000001380 T kolt_clr_task_release
+00000000000012c0 T kolt_clr_task_result_i32
+00000000000015d0 T kolt_clr_token_child
+00000000000015c0 T kolt_clr_token_child_done
+00000000000015b0 T kolt_clr_token_claim_count
+0000000000001520 T kolt_clr_token_create
+00000000000015a0 T kolt_clr_token_done
+00000000000015f0 T kolt_clr_token_parent
+0000000000001610 T kolt_clr_token_release
+0000000000001590 T kolt_clr_token_result
+0000000000001840 T obtainTask
+0000000000001820 T readValue
+                 U stdout@GLIBC_2.2.5
+--- stderr ---

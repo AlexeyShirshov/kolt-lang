@@ -1,0 +1,8 @@
+PRIMARY ACTUAL-RUN INDEPENDENCE ATTESTATION — step 44 accepted on recheck (N=44/r=1/n=1/3, incl. evidence round), live host DB re-read this session (`~/.local/share/opencode/opencode.db`, session_message type='assistant', read-only):
+
+- Executor ses_d461e7536ffeOKdhfr61lILsX2 ("Isolate PInvoke transition cost", dir /home/alex/sources/kolt-lang-worktrees/issue-104-105): 100 assistant records, ALL agent=pdca-executor providerID=opencode-go modelID=muse-ember-1.1 variant=max; 0 errors.
+- CHECK ses_d4619925cffeA3a308aiW09sdQ ("Verify separate transition cost"): 17 assistant records (initial + evidence recheck), ALL agent=pdca-check providerID=openai modelID=gpt-6.2-sol variant=high; 0 errors.
+- Scout ses_d4617ec4fffekZ7MYoVRfrfNGk ("Observe caller loop comparability"): 11 assistant records, ALL agent=pdca-scout providerID=openai modelID=gpt-6-luna variant=default; 0 errors.
+- No alternate model/variant or failover records in any session.
+
+Conclusion: DO and CHECK producers for the accepted step-44 candidate (incl. evidence round) used different models on actual runs — independence satisfied on actuals. Scope preserved: accepted = separate round-trip transition overhead at batch0 (+8.181 ns/completed round-trip call, interval [+6.250, +10.938]; caller-loop comparability established from frozen artifacts — path selection once per repetition, per-iteration outside-call work matching except callee/local pointers, residual caller-loop difference bounded; stub/pinning/call-site remain inside the headline estimate); batch crossover, forced GC and full 105-S2 acceptance remain open (later steps).

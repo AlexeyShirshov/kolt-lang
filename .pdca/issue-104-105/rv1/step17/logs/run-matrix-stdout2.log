@@ -1,0 +1,28 @@
+run-001: checks=321/321 RESULT=PASS log=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step17/logs/run-step17-run-001.log
+  o0 direct   small alloc=100/100 bytes=4000 frameB=40
+  o0 direct   large alloc=100/100 bytes=7200 frameB=72
+  o0 indirect small alloc=100/100 bytes=4000 frameB=40
+  o0 indirect large alloc=100/100 bytes=7200 frameB=72
+  o2 direct   small alloc=100/100 bytes=4000 frameB=40
+  o2 direct   large alloc=100/100 bytes=7200 frameB=72
+  o2 indirect small alloc=100/100 bytes=4000 frameB=40
+  o2 indirect large alloc=100/100 bytes=7200 frameB=72
+run-002: checks=321/321 RESULT=PASS log=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step17/logs/run-step17-run-002.log
+  o0 direct   small alloc=100/100 bytes=4000 frameB=40
+  o0 direct   large alloc=100/100 bytes=7200 frameB=72
+  o0 indirect small alloc=100/100 bytes=4000 frameB=40
+  o0 indirect large alloc=100/100 bytes=7200 frameB=72
+  o2 direct   small alloc=100/100 bytes=4000 frameB=40
+  o2 direct   large alloc=100/100 bytes=7200 frameB=72
+  o2 indirect small alloc=100/100 bytes=4000 frameB=40
+  o2 indirect large alloc=100/100 bytes=7200 frameB=72
+run-003: checks=321/321 RESULT=PASS log=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step17/logs/run-step17-run-003.log
+  o0 direct   small alloc=100/100 bytes=4000 frameB=40
+  o0 direct   large alloc=100/100 bytes=7200 frameB=72
+  o0 indirect small alloc=100/100 bytes=4000 frameB=40
+  o0 indirect large alloc=100/100 bytes=7200 frameB=72
+  o2 direct   small alloc=100/100 bytes=4000 frameB=40
+  o2 direct   large alloc=100/100 bytes=7200 frameB=72
+  o2 indirect small alloc=100/100 bytes=4000 frameB=40
+  o2 indirect large alloc=100/100 bytes=7200 frameB=72
+ALL_RUNS_PASS

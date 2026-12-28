@@ -1,0 +1,17 @@
+# Step 16 corrective freeze external checkpoint copy (n=2)
+started_utc=2026-12-27T13:42:30Z
+ended_utc=2026-12-27T13:42:30Z
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+size=604734
+sha256=f99be59125cb042ead1000c16bc0418e7b716ae55223a2d48baa085cefa8183a
+destination=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+size=604734
+sha256=f99be59125cb042ead1000c16bc0418e7b716ae55223a2d48baa085cefa8183a
+cp_argv=['cp', '--', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] cp_exit=0
+cmp_argv=['cmp', '--', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] cmp_exit=0
+hashes_identical=True
+sizes_identical=True
+head=978340b2195bb5cee1ff4d907aa5d6066cce2027
+branch=experiment/104-105-native-async
+note: status unchanged after this copy pending fresh primary attestation of the corrective pair; ready receipt only after attestation; no ready receipt is produced by this dispatch.
+COPY_RESULT=PASS

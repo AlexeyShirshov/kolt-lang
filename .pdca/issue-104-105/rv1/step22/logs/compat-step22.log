@@ -1,0 +1,14 @@
+# Step 22 existing-test compatibility comparison (backward-compatible)
+recorded_utc=2026-12-27T15:54:18Z
+mode=backward-compatible
+head=ee8e4481942447b6c81e24b2d42489c70ef87876 (exit 0) expected_head=ee8e4481942447b6c81e24b2d42489c70ef87876 match=True
+branch=experiment/104-105-native-async (exit 0)
+git_status_exit=0
+git_status_short=' M .pdca/status/issue-104-105.md\n'
+git_diff_name_only_HEAD_exit=0
+diff_name_only_HEAD=['.pdca/status/issue-104-105.md']
+only_status_modified_vs_HEAD=True
+existing_test_or_src_touches=[] (maker checks: diff vs HEAD is status only; step22 artefacts are new ignored/candidate files under .pdca/issue-104-105/rv1/step22/, no production/src/test path in diff)
+accepted_steps_1_21_artifacts_unaltered_claim=checked by cumulative diff below (all tracked changes under .pdca/) plus no diff outside .pdca in a35..HEAD
+existing_tests_run=not applicable: no existing test file changed; isolated native kernel exercised by step22 runner only (no JDK/full gate claimed)
+COMPAT_RESULT=PASS

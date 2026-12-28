@@ -1,0 +1,305 @@
+bash tests/frontend-parser/run.sh
+== verify-frontend: gate selector wiring ==
+frontend-parser gate selection: GREEN
+== verify-frontend: build the frontend library, CLI adapter and tests (no Java) ==
+  Determining projects to restore...
+  Restored /home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend/Kolt.Frontend.csproj (in 389 ms).
+  Kolt.Frontend -> /home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend/bin/Release/net10.0/Kolt.Frontend.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.39
+  Determining projects to restore...
+  Restored /home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/Kolt.Frontend.Cli.csproj (in 319 ms).
+  1 of 2 projects are up-to-date for restore.
+  Kolt.Frontend -> /home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend/bin/Release/net10.0/Kolt.Frontend.dll
+  Kolt.Frontend.Cli -> /home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/bin/Release/net10.0/kolt-frontend.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.27
+== verify-frontend: frontend tests ==
+  Determining projects to restore...
+  Restored /home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/Kolt.Frontend.Tests.csproj (in 12.29 sec).
+  1 of 2 projects are up-to-date for restore.
+  Kolt.Frontend -> /home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend/bin/Release/net10.0/Kolt.Frontend.dll
+  Kolt.Frontend.Tests -> /home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/bin/Release/net10.0/Kolt.Frontend.Tests.dll
+Test run for /home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/bin/Release/net10.0/Kolt.Frontend.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    32, Skipped:     0, Total:    32, Duration: 2 s - Kolt.Frontend.Tests.dll (net10.0)
+== verify-frontend: CLI executable-path admission ==
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/fixtures/positive/kernel.kolt: parsed 2 function(s), 0 import(s)
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/fixtures/positive/fib.kolt: accepted for the executable path (2 function(s), 0 import(s))
+{
+  "kind": "file",
+  "span": {
+    "start": 0,
+    "length": 137
+  },
+  "package": null,
+  "packageSpan": null,
+  "imports": [],
+  "functions": [
+    {
+      "kind": "function",
+      "name": "fib",
+      "nameSpan": {
+        "start": 4,
+        "length": 3
+      },
+      "parameters": [
+        {
+          "kind": "parameter",
+          "name": "n",
+          "nameSpan": {
+            "start": 8,
+            "length": 1
+          },
+          "type": {
+            "kind": "type",
+            "name": "Int",
+            "span": {
+              "start": 11,
+              "length": 3
+            }
+          },
+          "ownership": "none",
+          "ownershipSpan": null,
+          "span": {
+            "start": 8,
+            "length": 6
+          }
+        }
+      ],
+      "returnType": {
+        "kind": "type",
+        "name": "Int",
+        "span": {
+          "start": 17,
+          "length": 3
+        }
+      },
+      "body": [
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "binary",
+            "operator": "\u003C",
+            "left": {
+              "kind": "name",
+              "name": "n",
+              "span": {
+                "start": 31,
+                "length": 1
+              }
+            },
+            "right": {
+              "kind": "int",
+              "value": 2,
+              "span": {
+                "start": 35,
+                "length": 1
+              }
+            },
+            "span": {
+              "start": 31,
+              "length": 5
+            }
+          },
+          "then": [
+            {
+              "kind": "return",
+              "value": {
+                "kind": "name",
+                "name": "n",
+                "span": {
+                  "start": 55,
+                  "length": 1
+                }
+              },
+              "span": {
+                "start": 48,
+                "length": 8
+              }
+            }
+          ],
+          "else": null,
+          "span": {
+            "start": 27,
+            "length": 35
+          }
+        },
+        {
+          "kind": "return",
+          "value": {
+            "kind": "binary",
+            "operator": "\u002B",
+            "left": {
+              "kind": "call",
+              "callee": "fib",
+              "calleeSpan": {
+                "start": 74,
+                "length": 3
+              },
+              "arguments": [
+                {
+                  "kind": "binary",
+                  "operator": "-",
+                  "left": {
+                    "kind": "name",
+                    "name": "n",
+                    "span": {
+                      "start": 78,
+                      "length": 1
+                    }
+                  },
+                  "right": {
+                    "kind": "int",
+                    "value": 1,
+                    "span": {
+                      "start": 82,
+                      "length": 1
+                    }
+                  },
+                  "span": {
+                    "start": 78,
+                    "length": 5
+                  }
+                }
+              ],
+              "span": {
+                "start": 74,
+                "length": 10
+              }
+            },
+            "right": {
+              "kind": "call",
+              "callee": "fib",
+              "calleeSpan": {
+                "start": 87,
+                "length": 3
+              },
+              "arguments": [
+                {
+                  "kind": "binary",
+                  "operator": "-",
+                  "left": {
+                    "kind": "name",
+                    "name": "n",
+                    "span": {
+                      "start": 91,
+                      "length": 1
+                    }
+                  },
+                  "right": {
+                    "kind": "int",
+                    "value": 2,
+                    "span": {
+                      "start": 95,
+                      "length": 1
+                    }
+                  },
+                  "span": {
+                    "start": 91,
+                    "length": 5
+                  }
+                }
+              ],
+              "span": {
+                "start": 87,
+                "length": 10
+              }
+            },
+            "span": {
+              "start": 74,
+              "length": 23
+            }
+          },
+          "span": {
+            "start": 67,
+            "length": 30
+          }
+        }
+      ],
+      "expressionBody": null,
+      "span": {
+        "start": 0,
+        "length": 99
+      }
+    },
+    {
+      "kind": "function",
+      "name": "main",
+      "nameSpan": {
+        "start": 105,
+        "length": 4
+      },
+      "parameters": [],
+      "returnType": null,
+      "body": [
+        {
+          "kind": "expressionStatement",
+          "expression": {
+            "kind": "call",
+            "callee": "println",
+            "calleeSpan": {
+              "start": 118,
+              "length": 7
+            },
+            "arguments": [
+              {
+                "kind": "call",
+                "callee": "fib",
+                "calleeSpan": {
+                  "start": 126,
+                  "length": 3
+                },
+                "arguments": [
+                  {
+                    "kind": "int",
+                    "value": 10,
+                    "span": {
+                      "start": 130,
+                      "length": 2
+                    }
+                  }
+                ],
+                "span": {
+                  "start": 126,
+                  "length": 7
+                }
+              }
+            ],
+            "span": {
+              "start": 118,
+              "length": 16
+            }
+          },
+          "span": {
+            "start": 118,
+            "length": 16
+          }
+        }
+      ],
+      "expressionBody": null,
+      "span": {
+        "start": 101,
+        "length": 35
+      }
+    }
+  ]
+}
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/fixtures/ownership/executable-rejected.kolt: rejected for the executable path
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/fixtures/ownership/executable-rejected.kolt(1,13): error KFE0003: ownership modifier 'move' is not supported on the executable path; ownership semantics are not implemented
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/fixtures/ownership/executable-rejected.kolt(1,26): error KFE0003: ownership modifier 'borrow' is not supported on the executable path; ownership semantics are not implemented
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/fixtures/ownership/executable-rejected.kolt(2,5): error KFE0003: ownership modifier 'owned' is not supported on the executable path; ownership semantics are not implemented
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/fixtures/ownership/executable-rejected.kolt(3,5): error KFE0003: ownership modifier 'borrow' is not supported on the executable path; ownership semantics are not implemented
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/fixtures/negative/malformed.kolt(1,11): error KFE0001: mismatched input '{' expecting {RPAREN, '@', '@file', '@all', 'import', 'context', 'constructor', 'by', 'companion', 'init', 'where', 'owned', 'borrow', 'move', 'catch', 'finally', 'in', 'out', '@field', 'field', '@property', '@get', '@set', 'get', 'set', '@receiver', '@param', '@setparam', '@delegate', 'dynamic', 'public', 'private', 'protected', 'internal', 'enum', 'sealed', 'annotation', 'data', 'inner', 'tailrec', 'operator', 'inline', 'infix', 'external', 'suspend', 'override', 'abstract', 'final', 'open', 'const', 'lateinit', 'vararg', 'noinline', 'crossinline', 'reified', 'expect', 'actual', 'value', Identifier, LabelReference}
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/fixtures/negative/prefix-remainder.kolt: rejected for the executable path
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/tests/frontend-parser/fixtures/negative/prefix-remainder.kolt(3,1): error KFE0002: class declaration is not supported by the .NET frontend syntax subset
+verify-frontend: OK — frontend build, tests and CLI checks passed with no Java invocation

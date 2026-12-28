@@ -1,0 +1,9 @@
+## pinned commit type
+$ git cat-file -t 59b86dbd58f874d09c4a078c67df2c9f80fd0441
+exit=0
+commit
+
+## diff --stat 59b86dbd58f874d09c4a078c67df2c9f80fd0441..a35bd10c25993937e578e981adc92c2c908fc7a4 (ADR 0004 + guide/async)
+$ git diff --stat 59b86dbd58f874d09c4a078c67df2c9f80fd0441..a35bd10c25993937e578e981adc92c2c908fc7a4 -- docs/kolt/adr/0004-async-interop.md docs/guide/async.md
+exit=0
+(empty: files unchanged between pinned commit and HEAD)

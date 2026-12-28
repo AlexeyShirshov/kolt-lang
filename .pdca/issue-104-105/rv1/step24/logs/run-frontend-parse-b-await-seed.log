@@ -1,0 +1,10 @@
+# run run-frontend-parse-b-await-seed.log
+recorded_utc_start=2026-12-27T16:35:55Z
+recorded_utc_end=2026-12-27T16:35:55Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/bin/Release/net10.0/kolt-frontend.dll', 'parse', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/b-await-seed.kolt']
+exit=1
+--- stdout ---
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/b-await-seed.kolt: parsed 1 function(s), 1 import(s)
+--- stderr ---
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/b-await-seed.kolt(5,27): error KFE0002: call on a non-name expression is not supported by the .NET frontend syntax subset

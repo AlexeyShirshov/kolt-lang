@@ -1,0 +1,10 @@
+# run compile-probe-u-unknown-managed.log
+recorded_utc_start=2026-12-27T22:30:42Z
+recorded_utc_end=2026-12-27T22:30:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/compiler/kolt_mixed_native2.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/samples/u-unknown-managed.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/probe-u-unknown-managed.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/metadata-descriptor.json', '--managed-out', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step40/build/probe-managed-u-unknown-managed']
+exit=1
+--- stdout ---
+
+--- stderr ---
+unsupported: unsupported member 'Other' of SyncProbe: only the exact bound adapter declaration SyncProbe.Adjust(int) is supported

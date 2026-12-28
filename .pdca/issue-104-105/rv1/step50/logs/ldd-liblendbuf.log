@@ -1,0 +1,10 @@
+argv=['ldd', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step50/build/liblendbuf.so']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T01:22:28Z
+env_overrides={}
+---
+	linux-vdso.so.1 (0x00007528324f9000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000752832200000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007528324fb000)
+---
+exit=0 utc_end=2026-12-28T01:22:28Z

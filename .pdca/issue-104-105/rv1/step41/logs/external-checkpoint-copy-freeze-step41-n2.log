@@ -1,0 +1,12 @@
+utc=2026-12-27T22:49:19Z
+src=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+dst=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+cp_exit=0
+cmp_exit=0
+sha_src=a06c57d93002e964fe8c088cacd48c5732f0a79270d9f9ac19763cdf4fd6b5d3
+sha_dst=a06c57d93002e964fe8c088cacd48c5732f0a79270d9f9ac19763cdf4fd6b5d3
+size_src=1963709
+size_dst=1963709
+head=e0cf3fa41cb100cb7d3f924757c9a78bc2aa1139
+branch=experiment/104-105-native-async
+status_unchanged_after_copy=true

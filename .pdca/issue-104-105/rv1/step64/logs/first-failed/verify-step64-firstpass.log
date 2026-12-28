@@ -1,0 +1,226 @@
+# verify step64 recorded checks=224 passed=223 failed=1
+PASS plan-sha
+PASS git-head 0567c7bfa53c7b0b77fa7fc794ef4684ecd3c816
+PASS git-branch experiment/104-105-native-async
+PASS step31-pin-compiler/kolt_fault_native.py
+PASS step31-pin-observation-step31.md
+PASS step31-pin-bridge/bridge.c
+PASS step31-pin-host/Program.cs
+PASS step31-pin-fixture-fault/Reader.cs
+PASS step30-pin-compiler/kolt_handoff_native.py
+PASS step30-pin-observation-step30.md
+PASS step30-pin-bridge/bridge.c
+PASS step30-pin-host/Program.cs
+PASS step30-pin-fixture-completed/Reader.cs
+PASS step30-pin-fixture-pending/Reader.cs
+PASS step30-pin-fixture-inline/Reader.cs
+PASS step29-pin-compiler/kolt_migration_native.py
+PASS step29-pin-observation-step29.md
+PASS step28-pin-compiler/kolt_pending_native.py
+PASS step28-pin-observation-step28.md
+PASS step27-pin-compiler/kolt_fastawait_native.py
+PASS step27-pin-observation-step27.md
+PASS step26-pin-compiler/kolt_task_native.py
+PASS step26-pin-observation-step26.md
+PASS step25-pin-compiler/kolt_native.py
+PASS step25-pin-observation-step25.md
+PASS step24-pin-fixture/Reader.cs
+PASS step24-pin-fixture/out/InteropProbe.dll
+PASS step61-pin-compiler/kolt_fault_native.py
+PASS step61-pin-observation-step61.md
+PASS step61-pin-bridge/bridge.c
+PASS step61-pin-host/Program.cs
+PASS step61-pin-fixture-faultdiag/Reader.cs
+PASS step61-pin-diag_predicate61.py
+PASS step61-pin-run_step61.py
+PASS step62-pin-compiler/kolt_fault_native.py
+PASS step62-pin-observation-step62.md
+PASS step62-pin-bridge/bridge.c
+PASS step62-pin-host/Program.cs
+PASS step62-pin-fixture-faultdiag/Reader.cs
+PASS step62-pin-earlyfault_predicate62.py
+PASS step62-pin-run_step62.py
+PASS step62-pin-verify_step62.py
+PASS step63-pin-compiler/kolt_fault_native.py
+PASS step63-pin-observation-step63.md
+PASS step63-pin-bridge/bridge.c
+PASS step63-pin-host/Program.cs
+PASS step63-pin-fixture-faultinline/Reader.cs
+PASS step63-pin-inlinefault_predicate63.py
+PASS step63-pin-run_step63.py
+PASS step63-pin-verify_step63.py
+PASS env-identity-no-pin-mismatch
+PASS env-identity-plan-sha
+PASS metadata-completed-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-pending-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-faultdiag-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-faultinline-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-step24-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS kolt-source-sha
+PASS fixture-faultpending
+PASS fixture-badmessage-getter
+PASS fixture-faultpendingbadmessage
+PASS fixture-readasync-decl
+PASS fixture-inline-no-rca-step63
+PASS fixture-inline-badmessage-step63
+PASS fixture-inline-faultpendingbadmessage
+PASS fixture-inline-readasync-decl
+PASS host-fault-sentinel
+PASS host-result-guard-before-result
+PASS host-faultcode-never-result
+PASS host-faultcode-protected-message
+PASS host-faultdiag-mode-and-gate
+PASS host-faultbefore-mode-and-gate
+PASS host-faultinline-mode-and-gate
+PASS host-faultmig-mode-and-distinct-expect
+PASS capability-direct-await
+PASS ir-declares-fault-ops
+PASS ir-single-cmpxchg count=1
+PASS ir-success-branch-extracts
+PASS ir-fault-branch-no-result
+PASS ir-fault-outcome-stores
+PASS ir-fault-branch-before-final
+PASS ir-resume-queries-faulted-first
+PASS ir-probe-before-immediately-before-suspend pb=8387 susp=8442
+PASS ir-probe-after-first-in-resume-segment pa=8713
+PASS lowered-single-cmpxchg count=1
+PASS lowered-fault-ops-and-sentinel
+PASS run-faultdiag-001.log-exit0 exit=0
+PASS run-faultdiag-001.log-stderr-empty
+PASS run-faultdiag-001.log-no-crash-text
+PASS run-faultdiag-001.log-faultdiag-result RESULT=OK mode=faultdiag result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=1 re
+PASS run-faultdiag-001.log-faultdiag-extract-binding
+PASS run-faultdiag-001.log-getter-actually-threw-on-async-path
+PASS run-faultdiag-001.log-ack-before-fault-same-task
+PASS run-faultdiag-001.log-order indices=[3474, 3951, 4243, 5766, 5884, 6142, 6561, 6765, 7144, 7298, 7909, 8706, 11240, 11457, 12856, 13031, 13200, 13881, 14833]
+PASS run-faultdiag-001.log-single-claim-resume
+PASS run-faultdiag-002.log-exit0 exit=0
+PASS run-faultdiag-002.log-stderr-empty
+PASS run-faultdiag-002.log-no-crash-text
+PASS run-faultdiag-002.log-faultdiag-result RESULT=OK mode=faultdiag result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=1 re
+PASS run-faultdiag-002.log-faultdiag-extract-binding
+PASS run-faultdiag-002.log-getter-actually-threw-on-async-path
+PASS run-faultdiag-002.log-ack-before-fault-same-task
+PASS run-faultdiag-002.log-order indices=[3474, 3951, 4243, 5766, 5884, 6142, 6561, 6765, 7144, 7298, 7909, 8706, 11240, 11457, 12856, 13031, 13200, 13881, 14833]
+PASS run-faultdiag-002.log-single-claim-resume
+PASS run-faultdiag-seed0.log-exit0 exit=0
+PASS run-faultdiag-seed0.log-stderr-empty
+PASS run-faultdiag-seed0.log-no-crash-text
+PASS run-faultdiag-seed0.log-faultdiag-result RESULT=OK mode=faultdiag result=-987654321 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=1 re
+PASS run-faultdiag-seed0.log-faultdiag-extract-binding
+PASS run-faultdiag-seed0.log-getter-actually-threw-on-async-path
+PASS run-faultdiag-seed0.log-ack-before-fault-same-task
+PASS run-faultdiag-seed0.log-order indices=[3474, 3951, 4243, 5766, 5884, 6142, 6561, 6765, 7144, 7298, 7909, 8706, 11240, 11457, 12856, 13031, 13200, 13881, 14833]
+PASS run-faultdiag-seed0.log-single-claim-resume
+PASS run-faultbefore-001.log-exit0 exit=0
+PASS run-faultbefore-001.log-stderr-empty
+PASS run-faultbefore-001.log-no-crash-text
+PASS run-faultbefore-001.log-faultbefore-result RESULT=OK mode=faultbefore result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=2
+PASS run-faultbefore-001.log-faultbefore-extract-binding
+PASS run-faultbefore-001.log-getter-actually-threw-after-ack-on-A
+PASS run-faultbefore-001.log-fault-published-before-ack-same-task
+PASS run-faultbefore-001.log-deferred-no-premature-resume
+PASS run-faultbefore-001.log-order indices=[2146, 3478, 3742, 3957, 4161, 4491, 4609, 5040, 5724, 5792, 5997, 6201, 6580, 6734, 7345, 7562, 7779, 8305, 10951, 11168, 12567, 12742, 12911, 13592, 14546]
+PASS run-faultbefore-001.log-single-claim-resume
+PASS run-faultbefore-002.log-exit0 exit=0
+PASS run-faultbefore-002.log-stderr-empty
+PASS run-faultbefore-002.log-no-crash-text
+PASS run-faultbefore-002.log-faultbefore-result RESULT=OK mode=faultbefore result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=2
+PASS run-faultbefore-002.log-faultbefore-extract-binding
+PASS run-faultbefore-002.log-getter-actually-threw-after-ack-on-A
+PASS run-faultbefore-002.log-fault-published-before-ack-same-task
+PASS run-faultbefore-002.log-deferred-no-premature-resume
+PASS run-faultbefore-002.log-order indices=[2146, 3478, 3742, 3957, 4161, 4491, 4609, 5040, 5724, 5792, 5997, 6201, 6580, 6734, 7345, 7562, 7779, 8305, 10951, 11168, 12567, 12742, 12911, 13592, 14546]
+PASS run-faultbefore-002.log-single-claim-resume
+PASS run-faultbefore-seed0.log-exit0 exit=0
+PASS run-faultbefore-seed0.log-stderr-empty
+PASS run-faultbefore-seed0.log-no-crash-text
+PASS run-faultbefore-seed0.log-faultbefore-result RESULT=OK mode=faultbefore result=-987654321 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=2
+PASS run-faultbefore-seed0.log-faultbefore-extract-binding
+PASS run-faultbefore-seed0.log-getter-actually-threw-after-ack-on-A
+PASS run-faultbefore-seed0.log-fault-published-before-ack-same-task
+PASS run-faultbefore-seed0.log-deferred-no-premature-resume
+PASS run-faultbefore-seed0.log-order indices=[2146, 3478, 3742, 3957, 4161, 4491, 4609, 5040, 5724, 5792, 5997, 6201, 6580, 6734, 7345, 7562, 7779, 8305, 10951, 11168, 12567, 12742, 12911, 13592, 14546]
+PASS run-faultbefore-seed0.log-single-claim-resume
+PASS run-faultmig-001.log-exit0 exit=0
+PASS run-faultmig-001.log-stderr-empty
+PASS run-faultmig-001.log-no-crash-text
+PASS run-faultmig-001.log-faultmig-result RESULT=OK mode=faultmig result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=1 resume_count=1 ack_resu
+PASS run-faultmig-001.log-faultmig-extract-binding
+PASS run-faultmig-001.log-faultmig-distinct-in-coroutine-tids
+PASS run-faultmig-001.log-faultmig-ack-before-fault-same-task
+PASS run-faultmig-001.log-faultmig-loop-progress-pending
+PASS run-faultmig-001.log-order indices=[0, 196, 859, 1042, 1487, 1660, 1751, 1964, 2071, 2140, 3472, 3540, 3745, 3949, 4241, 5764, 5882, 6140, 6250, 6355, 6559, 6763, 7142, 7666, 7883, 8463, 10833, 11050, 12449, 12624, 12793, 13474, 14338]
+PASS run-faultmig-001.log-single-claim-resume
+PASS run-faultmig-002.log-exit0 exit=0
+PASS run-faultmig-002.log-stderr-empty
+PASS run-faultmig-002.log-no-crash-text
+PASS run-faultmig-002.log-faultmig-result RESULT=OK mode=faultmig result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=1 resume_count=1 ack_resu
+PASS run-faultmig-002.log-faultmig-extract-binding
+PASS run-faultmig-002.log-faultmig-distinct-in-coroutine-tids
+PASS run-faultmig-002.log-faultmig-ack-before-fault-same-task
+PASS run-faultmig-002.log-faultmig-loop-progress-pending
+PASS run-faultmig-002.log-order indices=[0, 196, 859, 1042, 1487, 1660, 1751, 1964, 2071, 2140, 3472, 3540, 3745, 3949, 4241, 5764, 5882, 6140, 6250, 6355, 6559, 6763, 7142, 7666, 7883, 8463, 10833, 11050, 12449, 12624, 12793, 13474, 14338]
+PASS run-faultmig-002.log-single-claim-resume
+PASS run-faultmig-seed0.log-exit0 exit=0
+PASS run-faultmig-seed0.log-stderr-empty
+PASS run-faultmig-seed0.log-no-crash-text
+PASS run-faultmig-seed0.log-faultmig-result RESULT=OK mode=faultmig result=-987654321 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=1 resume_count=1 ack_resu
+PASS run-faultmig-seed0.log-faultmig-extract-binding
+PASS run-faultmig-seed0.log-faultmig-distinct-in-coroutine-tids
+PASS run-faultmig-seed0.log-faultmig-ack-before-fault-same-task
+PASS run-faultmig-seed0.log-faultmig-loop-progress-pending
+PASS run-faultmig-seed0.log-order indices=[0, 196, 859, 1042, 1487, 1660, 1751, 1964, 2071, 2140, 3472, 3540, 3745, 3949, 4241, 5764, 5882, 6140, 6250, 6355, 6559, 6763, 7142, 7666, 7883, 8463, 10833, 11050, 12449, 12624, 12793, 13474, 14338]
+PASS run-faultmig-seed0.log-single-claim-resume
+PASS run-faultinline-001.log-exit0 exit=0
+PASS run-faultinline-001.log-stderr-empty
+PASS run-faultinline-001.log-no-crash-text
+PASS run-faultinline-001.log-faultinline-result RESULT=OK mode=faultinline result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=2
+PASS run-faultinline-001.log-faultinline-extract-binding
+PASS run-faultinline-001.log-getter-actually-threw-after-ack-on-A
+PASS run-faultinline-001.log-pending-then-faulted-inside-registration
+PASS run-faultinline-001.log-inline-same-thread-tid
+PASS run-faultinline-001.log-deferred-no-premature-resume
+PASS run-faultinline-001.log-order indices=[1493, 1757, 1919, 2073, 2288, 2492, 2822, 2940, 3152, 3328, 5000, 5928, 5996, 6201, 6405, 6784, 6938, 7549, 7766, 7983, 8470, 11151, 11368, 12767, 12942, 13111, 13792, 14745]
+PASS run-faultinline-001.log-single-claim-resume
+PASS run-faultinline-002.log-exit0 exit=0
+PASS run-faultinline-002.log-stderr-empty
+PASS run-faultinline-002.log-no-crash-text
+PASS run-faultinline-002.log-faultinline-result RESULT=OK mode=faultinline result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=2
+PASS run-faultinline-002.log-faultinline-extract-binding
+PASS run-faultinline-002.log-getter-actually-threw-after-ack-on-A
+PASS run-faultinline-002.log-pending-then-faulted-inside-registration
+PASS run-faultinline-002.log-inline-same-thread-tid
+PASS run-faultinline-002.log-deferred-no-premature-resume
+PASS run-faultinline-002.log-order indices=[1493, 1757, 1919, 2073, 2288, 2492, 2822, 2940, 3152, 3328, 5000, 5928, 5996, 6201, 6405, 6784, 6938, 7549, 7766, 7983, 8470, 11151, 11368, 12767, 12942, 13111, 13792, 14745]
+PASS run-faultinline-002.log-single-claim-resume
+PASS run-faultinline-seed0.log-exit0 exit=0
+PASS run-faultinline-seed0.log-stderr-empty
+PASS run-faultinline-seed0.log-no-crash-text
+PASS run-faultinline-seed0.log-faultinline-result RESULT=OK mode=faultinline result=-987654321 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=2
+PASS run-faultinline-seed0.log-faultinline-extract-binding
+PASS run-faultinline-seed0.log-getter-actually-threw-after-ack-on-A
+PASS run-faultinline-seed0.log-pending-then-faulted-inside-registration
+PASS run-faultinline-seed0.log-inline-same-thread-tid
+PASS run-faultinline-seed0.log-deferred-no-premature-resume
+PASS run-faultinline-seed0.log-order indices=[1493, 1757, 1919, 2073, 2288, 2492, 2822, 2940, 3152, 3328, 5000, 5928, 5996, 6201, 6405, 6784, 6938, 7549, 7766, 7983, 8470, 11151, 11368, 12767, 12942, 13111, 13792, 14745]
+PASS run-faultinline-seed0.log-single-claim-resume
+PASS run-faultreg-seed7.log-faultreg-result RESULT=OK mode=fault result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 cla
+PASS run-faultreg-seed7.log-order indices=[3466, 3943, 4235, 5758, 5876, 6134, 6553, 6757, 7136, 7660, 8457, 10694, 10911, 12310, 12485, 12654, 13335, 14196]
+PASS run-faultreg-seed0.log-faultreg-result RESULT=OK mode=fault result=-987654321 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 cla
+PASS run-faultreg-seed0.log-order indices=[3466, 3943, 4235, 5758, 5876, 6134, 6553, 6757, 7136, 7660, 8457, 10694, 10911, 12310, 12485, 12654, 13335, 14196]
+PASS run-after-seed7.log-after-regression RESULT=OK mode=after result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=0 continuationEnter=1 claim=1 ori
+PASS run-after-seed0.log-after-regression RESULT=OK mode=after result=35 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=0 continuationEnter=1 claim=1 ori
+PASS fastcompleted-control
+PASS obtain-control
+PASS fault-summary-runs
+PASS predicate-receipts
+PASS sensitivity-call-fault
+PASS int-slice
+PASS unsupported-probes
+PASS compat-compat-step64.log
+PASS compat-task-start-compat-step64.log
+PASS compat-vs-head-only-pdca paths=['.pdca/status/issue-104-105.md']
+PASS artifact-manifest
+FAIL first-verifier-pass-preserved first runner pass exit 0 failures=[]; first verifier pass preserved (sole failure: this preservation check before its snapshot existed)
+RESULT=FAIL 223/224

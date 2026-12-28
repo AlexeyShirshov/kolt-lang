@@ -1,0 +1,121 @@
+# verify-step23 log
+head=fa6f3bc5081a648d5a9d67354935e2670a499ba0 branch=experiment/104-105-native-async top=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+report_sha256=d3b0bb45c81aa765dcda3624b4e678dd882d629c9e9872dc152ad7d0272a72a8 report_size=66164
+PASS top==WT /home/alex/sources/kolt-lang-worktrees/issue-104-105
+PASS branch experiment/104-105-native-async
+PASS HEAD fa6f3bc5081a648d5a9d67354935e2670a499ba0
+PASS plan sha in report pin table/status 
+PASS report sha pin self-recorded later (no self pin) report_sha=d3b0bb45c81aa765dcda3624b4e678dd882d629c9e9872dc152ad7d0272a72a8
+PASS pin check-receipt-step1-ready.md e2c97bee054cfe6967b29c55756d6c8589cb9fb60f4fb6648a026bca0464c198
+PASS pin scout-issue-104.md 182ede9ee9432b2bf9b7290b53b9975aa242489b67532122ae71cb2f142c7487
+PASS pin scout-issue-105.md 9890006409fe5cf68b1be33c904597a004beec4c97fff3da2dc5bf57246c9c54
+PASS pin step6/ownership-model-104.md 404a55ca9b52658b470975cad643b963ddcd6a0a40e3ce2dc83b2172f32a2499
+PASS pin step9/observation-step9.md a61890f2816ff43f8e4329e7092b088ae2f4db553e8106bb8db26b27a3579ed9
+PASS pin step11/observation-step11.md 31f2286b11ac9ac9e5a8618a1a93b835edcde82f0b5a89e010f21ea5f84cae2f
+PASS pin step12/observation-step12.md 657ac79eb48e236c03a1fad2fbf09373bb1711a4f582b190c79138f1e6e006c7
+PASS pin step13/observation-step13.md be914041fb95feada947fccd2e1d18321d6bd9923a3ce5a2ff7ae10bd8231238
+PASS pin step14/observation-step14.md 0eb12211ea55de2ccb9274a866fc5036fea28d4ebaf5c8a29fa105a6b13b2c64
+PASS pin step15/observation-step15.md f104105e55356602a464fc053269d2bb4a7d650a5ff595dd3fcaf24a6b224049
+PASS pin step16/observation-step16.md d6c95384114898a8059487882614d37ff6f865c43814ff266578d7284aa881e0
+PASS pin step17/observation-step17.md 9ea76ae29f5afafb6cca2fa09650c1da356fa958a738cdef40814332f641632b
+PASS pin step18/observation-step18.md 6ac9cfa4c8b7c5783757790bf10b433d231c971697b799e4b71c11d0c2e4af7a
+PASS pin step19/observation-step19.md 798aad53b123e9a688ab4667a88348230056aecbba23a34cd48c0e60c51d3109
+PASS pin step20/observation-step20.md 0c9dd81b9e77f74fcec2174d4d6cfc59e9b1ec3a71dbd0bec7da11b55132444f
+PASS pin step21/observation-step21.md a410c253cad4a969d0b9027b3355fda514634284770e728b432e5f8fd6c59792
+PASS pin step22/observation-step22.md f6ff696a941efca2164696238ed1630d110546c7ebeff1f5617148220ea03873
+PASS pin step17/src/gen17.cpp 8bed5904340bef484de97b1c2f73983e4f3ffb65c4980459519d8ed620528638
+PASS pin step17/src/host.cpp bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf0917234752d0a5a321c1d6029d
+PASS pin plan-step23-boundary.md 78ffc47f1a3b102012f530aef86ecb36c3e2faa6e0978eeda632ee64475076ed
+PASS report has '1.000000 на успешное чтение' 
+PASS step17/observation-step17.md has '100/100 = 1.000000' 
+PASS report has '40.000000 B/read' 
+PASS step17/observation-step17.md has '4000/100 = 40.000000' 
+PASS report has '72.000000 B/read' 
+PASS step17/observation-step17.md has '7200/100 = 72.000000' 
+PASS report has '46589' 
+PASS step17/observation-step17.md has '| O0 | 46589 | 7200 | 2835 | 943 | 1699 | 980 | 1736 |' 
+PASS report has '16070' 
+PASS step17/observation-step17.md has '| O2 | 16070 | 3960 | 917 | 244 | 562 | 252 | 570 |' 
+PASS report has '15 store' 
+PASS step17/observation-step17.md has 'ramp large — 15 store' 
+PASS report has '152' 
+PASS step18/observation-step18.md has '76 / 86 / **152**' 
+PASS report has '21 нс' 
+PASS step18/observation-step18.md has 'min ровно 21 нс' 
+PASS report has '54–152 нс' 
+PASS step18/observation-step18.md has '54–152 нс' 
+PASS report has '88' 
+PASS step19/observation-step19.md has '| O0 direct small | 88 | 72 | 72 |' 
+PASS report has '104' 
+PASS step19/observation-step19.md has '| O0 indirect large | 104 | 120 | 120 |' 
+PASS report has 'UNKNOWN_malloc' 
+PASS step19/observation-step19.md has 'UNKNOWN_malloc' 
+PASS report has 'UNKNOWN_free' 
+PASS step19/observation-step19.md has 'UNKNOWN_free' 
+PASS report has '300 успешных measured чтений' 
+PASS step20/observation-step20.md has '300 успешных измеренных чтений' 
+PASS report has '1704 B' 
+PASS step20/observation-step20.md has '1704 B' 
+PASS report has '440 B' 
+PASS step20/observation-step20.md has '440 B' 
+PASS report has '267' 
+PASS step21/observation-step21.md has '**267**' 
+PASS report has '858' 
+PASS step21/observation-step21.md has '**858**' 
+PASS report has '11722' 
+PASS step22/observation-step22.md has '6000 | 11722' 
+PASS report has '5872' 
+PASS step22/observation-step22.md has '6000 | 5872' 
+PASS report has '315715585' 
+PASS step22/observation-step22.md has '315715585' 
+PASS report has '16052861133302284288' 
+PASS step22/observation-step22.md has '16052861133302284288' 
+PASS report has 'OWN-I1' 
+PASS step6/ownership-model-104.md has 'OWN-I1' 
+PASS report has 'UV_EISDIR' 
+PASS step13/observation-step13.md has 'UV_EISDIR' 
+PASS report has 'UV_ECANCELED' 
+PASS step14/observation-step14.md has 'UV_ECANCELED' 
+PASS report has 'NOT_CALLED' 
+PASS step12/observation-step12.md has 'NOT_CALLED' 
+PASS report has 'yield_confirmed' 
+PASS step15/observation-step15.md has 'yield_confirmed' 
+PASS report has '40 B' 
+PASS step16/observation-step16.md has '40 bytes' 
+PASS step20 queue offset 0x168 
+PASS report queue/structural not claimed as time 
+PASS corrected unmeasured wording 
+PASS stronger step21 phrasing absent 
+PASS step18 no causal attribution 
+PASS step19 no worst-case claim 
+PASS step20 zeros scoped 
+PASS step22 native-only 
+PASS sync/coroutine separated 
+PASS no cleanup-merger claim 
+PASS no cleanup-frees-live claim 
+PASS no unqualified adapter-enforces claim 
+PASS free(null) cleanup distinction present 
+PASS dyn.free destroy-path present 
+PASS terminal done=1/yield_confirmed=0 present 
+PASS completed->destroyed distinction present 
+PASS step9 source free(null) 
+PASS step12 source terminal trace 
+PASS GO scoped present 
+PASS #105 not opened by step 
+PASS CHECK gate separate 
+PASS estimate low sum 39 39
+PASS estimate high sum 76 76
+PASS estimate row 3–6 in report 
+PASS estimate row 8–14 in report 
+PASS estimate row 4–8 in report 
+PASS estimate row 10–20 in report 
+PASS estimate row 3–6 in report 
+PASS estimate row 5–10 in report 
+PASS estimate row 4–8 in report 
+PASS estimate row 2–4 in report 
+PASS estimate total 39–76 in report 
+PASS status boundary attestation BA present 
+PASS status Step23 opened N=23 
+PASS status Step22 closed preserved 
+PASS tracked diff vs HEAD only status .pdca/status/issue-104-105.md
+RESULT=PASS 117/117

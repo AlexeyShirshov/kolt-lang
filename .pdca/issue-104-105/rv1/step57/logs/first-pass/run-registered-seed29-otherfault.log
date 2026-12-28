@@ -1,0 +1,38 @@
+# run run-registered-seed29-otherfault.log
+recorded_utc_start=2026-12-28T02:59:31Z
+recorded_utc_end=2026-12-28T02:59:31Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/host-out/OtherFaultHost', 'registered', '29']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/host-out:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/generated-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step57 registered fault control on same outcome protocol: seed=29 -> fixture throws ordinary application FormatException controlled-other-fault-step57 -> generated adapter catches FormatException only (managed side only, before returning through the C ABI) and returns outcome=1 payload dummy 0 -> stub stage12/kernel stage13 propagate code 1 without success continuation -> exactly one OtherFaultGenerated.MixedFaultException after native return; would-be 88 not delivered; no unwinding through C ABI (exception never leaves managed adapter)
+exit=0
+--- stdout ---
+HANDLE_ACQUIRED count=1 handle=0x71D6D55313A0 pid=1372121 thread=1 osTid=1372121 role=rooted_delegate
+CALLBACK_REGISTERED cbPtr=0x71D656A22778 nonzero=True pid=1372121 osTid=1372121
+CHECK_PASS registered callback pointer nonzero
+BRIDGE_BEGIN_CALL callId=1 pid=1372121 osTid=1372121 beginCalls=1
+LOADER_ENTER generatedManagedCaller=OtherFaultGenerated.ManagedCaller.managedCaller callId=1 mode=registered seed=29 pid=1372121 thread=1 osTid=1372121 role=loader_only
+LINK1_MANAGED_CALLER_ENTER callId=1 seed=29 pid=1372121 thread=1 osTid=1372121 path=ordinary_pinvoke_cdecl_no_suppress_callconv
+NATIVE_TRACE callId=1 stage=1 stageName=kernel-enter value=29 pid=1372121 osTid=1372121 traceSeq=1
+NATIVE_TRACE callId=1 stage=10 stageName=transition-enter value=29 pid=1372121 osTid=1372121 traceSeq=2
+CALLBACK_ADAPTER_ENTER invocation=1 arg=29 pid=1372121 thread=1 osTid=1372121
+FIXTURE_ADJUST_ENTER invocation=1 arg=29 thread=1 osTid=1372121
+FIXTURE_ADJUST_THROW invocation=1 arg=29 exceptionType=System.FormatException exceptionMessage=controlled-other-fault-step57 thread=1 osTid=1372121
+CALLBACK_ADAPTER_CATCH invocation=1 arg=29 exceptionType=System.FormatException exceptionMessage=controlled-other-fault-step57 outcome=1 payload=0 pid=1372121 thread=1 osTid=1372121
+NATIVE_TRACE callId=1 stage=12 stageName=transition-fault-detected value=0 pid=1372121 osTid=1372121 traceSeq=3
+NATIVE_TRACE callId=1 stage=13 stageName=kernel-fault-return value=0 pid=1372121 osTid=1372121 traceSeq=4
+LINK5_MANAGED_CALLER_ERROR_RETURN callId=1 seed=29 outcome=1 code=1 payload=0 pid=1372121 thread=1 osTid=1372121 nativeReturned=true
+CALLER_FAILURE_OBSERVED count=1 callId=1 mode=registered seed=29 exceptionType=OtherFaultGenerated.MixedFaultException outcome=1 code=1 payload=0 exceptionMessage=mixed-native-callback-fault pid=1372121 osTid=1372121 afterNativeReturn=true
+LOADER_FAULT_RETURN callId=1 mode=registered seed=29 outcome=1 abiCode=1 payload=0 successResultWouldBe=88 notDelivered=true pid=1372121 osTid=1372121 role=loader_only
+CHECK_PASS MixedFaultException observed only for registered fault seed
+CHECK_PASS fault outcome=1 expected=1
+CHECK_PASS faultObservations=1 expected=1
+CHECK_PASS traceCalls=4 expected=4 mode=registered seed=29
+CHECK_PASS generatedAdapterInvocations=1 expected=1
+CHECK_PASS fixtureAdjustInvocations=1 expected=1
+CHECK_PASS fixtureTripleInvocations=0 expected=0
+CALLBACK_CLEARED count=1 ptr=0x0 pid=1372121 osTid=1372121
+HANDLE_RELEASED releaseCount=1 pid=1372121 osTid=1372121 beforeExit=true
+BRIDGE_END_CALL callId=1 expectedCallId=1 pid=1372121 osTid=1372121 endCalls=1 traceCalls=4
+RESULT=FAULT_CONTAINED mode=registered callId=1 seed=29 outcome=1 payload=0 result=0 successResultWouldBe=88 expectedMid=88 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 missingObservations=0 faultObservations=1 traceCalls=4 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1372121 osTid=1372121
+--- stderr ---

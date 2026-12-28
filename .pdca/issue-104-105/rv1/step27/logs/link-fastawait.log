@@ -1,0 +1,9 @@
+# run link-fastawait.log
+recorded_utc_start=2026-12-27T18:04:23Z
+recorded_utc_end=2026-12-27T18:04:23Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/usr/bin/gcc', '-O2', '-std=c11', '-Wall', '-Wextra', '-Werror', '-shared', '-fPIC', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/bridge/bridge.c', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/fastawait.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/libfastawait.so']
+exit=0
+--- stdout ---
+
+--- stderr ---

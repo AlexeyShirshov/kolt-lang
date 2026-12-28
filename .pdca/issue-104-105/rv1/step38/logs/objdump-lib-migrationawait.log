@@ -1,0 +1,3032 @@
+# run objdump-lib-migrationawait.log
+recorded_utc_start=2026-12-27T21:22:38Z
+recorded_utc_end=2026-12-27T21:22:38Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step38/build/libcostawait.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step38/build/libcostawait.so:	file format elf64-x86-64
+
+Disassembly of section .init:
+
+0000000000002000 <_init>:
+    2000: f3 0f 1e fa                  	endbr64
+    2004: 48 83 ec 08                  	subq	$8, %rsp
+    2008: 48 8b 05 d9 5f 00 00         	movq	24537(%rip), %rax       # 0x7fe8 <syscall@GLIBC_2.2.5+0x7fe8>
+    200f: 48 85 c0                     	testq	%rax, %rax
+    2012: 74 02                        	je	0x2016 <_init+0x16>
+    2014: ff d0                        	callq	*%rax
+    2016: 48 83 c4 08                  	addq	$8, %rsp
+    201a: c3                           	retq
+
+Disassembly of section .plt:
+
+0000000000002020 <.plt>:
+    2020: ff 35 e2 5f 00 00            	pushq	24546(%rip)             # 0x8008 <_GLOBAL_OFFSET_TABLE_+0x8>
+    2026: ff 25 e4 5f 00 00            	jmpq	*24548(%rip)            # 0x8010 <_GLOBAL_OFFSET_TABLE_+0x10>
+    202c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000002030 <kolt_clr_token_ownership_refused_trace@plt>:
+    2030: ff 25 e2 5f 00 00            	jmpq	*24546(%rip)            # 0x8018 <_GLOBAL_OFFSET_TABLE_+0x18>
+    2036: 68 00 00 00 00               	pushq	$0
+    203b: e9 e0 ff ff ff               	jmp	0x2020 <.plt>
+
+0000000000002040 <__snprintf_chk@plt>:
+    2040: ff 25 da 5f 00 00            	jmpq	*24538(%rip)            # 0x8020 <_GLOBAL_OFFSET_TABLE_+0x20>
+    2046: 68 01 00 00 00               	pushq	$1
+    204b: e9 d0 ff ff ff               	jmp	0x2020 <.plt>
+
+0000000000002050 <free@plt>:
+    2050: ff 25 d2 5f 00 00            	jmpq	*24530(%rip)            # 0x8028 <_GLOBAL_OFFSET_TABLE_+0x28>
+    2056: 68 02 00 00 00               	pushq	$2
+    205b: e9 c0 ff ff ff               	jmp	0x2020 <.plt>
+
+0000000000002060 <kolt_clr_task_is_faulted@plt>:
+    2060: ff 25 ca 5f 00 00            	jmpq	*24522(%rip)            # 0x8030 <_GLOBAL_OFFSET_TABLE_+0x30>
+    2066: 68 03 00 00 00               	pushq	$3
+    206b: e9 b0 ff ff ff               	jmp	0x2020 <.plt>
+
+0000000000002070 <pthread_cond_broadcast@plt>:
+    2070: ff 25 c2 5f 00 00            	jmpq	*24514(%rip)            # 0x8038 <_GLOBAL_OFFSET_TABLE_+0x38>
+    2076: 68 04 00 00 00               	pushq	$4
+    207b: e9 a0 ff ff ff               	jmp	0x2020 <.plt>
+
+0000000000002080 <getpid@plt>:
+    2080: ff 25 ba 5f 00 00            	jmpq	*24506(%rip)            # 0x8040 <_GLOBAL_OFFSET_TABLE_+0x40>
+    2086: 68 05 00 00 00               	pushq	$5
+    208b: e9 90 ff ff ff               	jmp	0x2020 <.plt>
+
+0000000000002090 <pthread_cond_wait@plt>:
+    2090: ff 25 b2 5f 00 00            	jmpq	*24498(%rip)            # 0x8048 <_GLOBAL_OFFSET_TABLE_+0x48>
+    2096: 68 06 00 00 00               	pushq	$6
+    209b: e9 80 ff ff ff               	jmp	0x2020 <.plt>
+
+00000000000020a0 <kolt_clr_task_result_i32@plt>:
+    20a0: ff 25 aa 5f 00 00            	jmpq	*24490(%rip)            # 0x8050 <_GLOBAL_OFFSET_TABLE_+0x50>
+    20a6: 68 07 00 00 00               	pushq	$7
+    20ab: e9 70 ff ff ff               	jmp	0x2020 <.plt>
+
+00000000000020b0 <__stack_chk_fail@plt>:
+    20b0: ff 25 a2 5f 00 00            	jmpq	*24482(%rip)            # 0x8058 <_GLOBAL_OFFSET_TABLE_+0x58>
+    20b6: 68 08 00 00 00               	pushq	$8
+    20bb: e9 60 ff ff ff               	jmp	0x2020 <.plt>
+
+00000000000020c0 <kolt_clr_token_retired_trace@plt>:
+    20c0: ff 25 9a 5f 00 00            	jmpq	*24474(%rip)            # 0x8060 <_GLOBAL_OFFSET_TABLE_+0x60>
+    20c6: 68 09 00 00 00               	pushq	$9
+    20cb: e9 50 ff ff ff               	jmp	0x2020 <.plt>
+
+00000000000020d0 <kolt_clr_token_ownership_release_resume@plt>:
+    20d0: ff 25 92 5f 00 00            	jmpq	*24466(%rip)            # 0x8068 <_GLOBAL_OFFSET_TABLE_+0x68>
+    20d6: 68 0a 00 00 00               	pushq	$10
+    20db: e9 40 ff ff ff               	jmp	0x2020 <.plt>
+
+00000000000020e0 <calloc@plt>:
+    20e0: ff 25 8a 5f 00 00            	jmpq	*24458(%rip)            # 0x8070 <_GLOBAL_OFFSET_TABLE_+0x70>
+    20e6: 68 0b 00 00 00               	pushq	$11
+    20eb: e9 30 ff ff ff               	jmp	0x2020 <.plt>
+
+00000000000020f0 <kolt_coro_done@plt>:
+    20f0: ff 25 82 5f 00 00            	jmpq	*24450(%rip)            # 0x8078 <_GLOBAL_OFFSET_TABLE_+0x78>
+    20f6: 68 0c 00 00 00               	pushq	$12
+    20fb: e9 20 ff ff ff               	jmp	0x2020 <.plt>
+
+0000000000002100 <syscall@plt>:
+    2100: ff 25 7a 5f 00 00            	jmpq	*24442(%rip)            # 0x8080 <_GLOBAL_OFFSET_TABLE_+0x80>
+    2106: 68 0d 00 00 00               	pushq	$13
+    210b: e9 10 ff ff ff               	jmp	0x2020 <.plt>
+
+0000000000002110 <caller.coro@plt>:
+    2110: ff 25 72 5f 00 00            	jmpq	*24434(%rip)            # 0x8088 <_GLOBAL_OFFSET_TABLE_+0x88>
+    2116: 68 0e 00 00 00               	pushq	$14
+    211b: e9 00 ff ff ff               	jmp	0x2020 <.plt>
+
+0000000000002120 <kolt_clr_task_register_continuation@plt>:
+    2120: ff 25 6a 5f 00 00            	jmpq	*24426(%rip)            # 0x8090 <_GLOBAL_OFFSET_TABLE_+0x90>
+    2126: 68 0f 00 00 00               	pushq	$15
+    212b: e9 f0 fe ff ff               	jmp	0x2020 <.plt>
+
+0000000000002130 <kolt_clr_task_fault_code@plt>:
+    2130: ff 25 62 5f 00 00            	jmpq	*24418(%rip)            # 0x8098 <_GLOBAL_OFFSET_TABLE_+0x98>
+    2136: 68 10 00 00 00               	pushq	$16
+    213b: e9 e0 fe ff ff               	jmp	0x2020 <.plt>
+
+0000000000002140 <kolt_clr_coro_probe_before@plt>:
+    2140: ff 25 5a 5f 00 00            	jmpq	*24410(%rip)            # 0x80a0 <_GLOBAL_OFFSET_TABLE_+0xa0>
+    2146: 68 11 00 00 00               	pushq	$17
+    214b: e9 d0 fe ff ff               	jmp	0x2020 <.plt>
+
+0000000000002150 <pthread_mutex_unlock@plt>:
+    2150: ff 25 52 5f 00 00            	jmpq	*24402(%rip)            # 0x80a8 <_GLOBAL_OFFSET_TABLE_+0xa8>
+    2156: 68 12 00 00 00               	pushq	$18
+    215b: e9 c0 fe ff ff               	jmp	0x2020 <.plt>
+
+0000000000002160 <malloc@plt>:
+    2160: ff 25 4a 5f 00 00            	jmpq	*24394(%rip)            # 0x80b0 <_GLOBAL_OFFSET_TABLE_+0xb0>
+    2166: 68 13 00 00 00               	pushq	$19
+    216b: e9 b0 fe ff ff               	jmp	0x2020 <.plt>
+
+0000000000002170 <fflush@plt>:
+    2170: ff 25 42 5f 00 00            	jmpq	*24386(%rip)            # 0x80b8 <_GLOBAL_OFFSET_TABLE_+0xb8>
+    2176: 68 14 00 00 00               	pushq	$20
+    217b: e9 a0 fe ff ff               	jmp	0x2020 <.plt>
+
+0000000000002180 <kolt_clr_token_create@plt>:
+    2180: ff 25 3a 5f 00 00            	jmpq	*24378(%rip)            # 0x80c0 <_GLOBAL_OFFSET_TABLE_+0xc0>
+    2186: 68 15 00 00 00               	pushq	$21
+    218b: e9 90 fe ff ff               	jmp	0x2020 <.plt>
+
+0000000000002190 <__printf_chk@plt>:
+    2190: ff 25 32 5f 00 00            	jmpq	*24370(%rip)            # 0x80c8 <_GLOBAL_OFFSET_TABLE_+0xc8>
+    2196: 68 16 00 00 00               	pushq	$22
+    219b: e9 80 fe ff ff               	jmp	0x2020 <.plt>
+
+00000000000021a0 <kolt_clr_token_ownership_try_resume@plt>:
+    21a0: ff 25 2a 5f 00 00            	jmpq	*24362(%rip)            # 0x80d0 <_GLOBAL_OFFSET_TABLE_+0xd0>
+    21a6: 68 17 00 00 00               	pushq	$23
+    21ab: e9 70 fe ff ff               	jmp	0x2020 <.plt>
+
+00000000000021b0 <kolt_clr_resume_trace@plt>:
+    21b0: ff 25 22 5f 00 00            	jmpq	*24354(%rip)            # 0x80d8 <_GLOBAL_OFFSET_TABLE_+0xd8>
+    21b6: 68 18 00 00 00               	pushq	$24
+    21bb: e9 60 fe ff ff               	jmp	0x2020 <.plt>
+
+00000000000021c0 <kolt_clr_task_release@plt>:
+    21c0: ff 25 1a 5f 00 00            	jmpq	*24346(%rip)            # 0x80e0 <_GLOBAL_OFFSET_TABLE_+0xe0>
+    21c6: 68 19 00 00 00               	pushq	$25
+    21cb: e9 50 fe ff ff               	jmp	0x2020 <.plt>
+
+00000000000021d0 <kolt_clr_task_is_canceled@plt>:
+    21d0: ff 25 12 5f 00 00            	jmpq	*24338(%rip)            # 0x80e8 <_GLOBAL_OFFSET_TABLE_+0xe8>
+    21d6: 68 1a 00 00 00               	pushq	$26
+    21db: e9 40 fe ff ff               	jmp	0x2020 <.plt>
+
+00000000000021e0 <access@plt>:
+    21e0: ff 25 0a 5f 00 00            	jmpq	*24330(%rip)            # 0x80f0 <_GLOBAL_OFFSET_TABLE_+0xf0>
+    21e6: 68 1b 00 00 00               	pushq	$27
+    21eb: e9 30 fe ff ff               	jmp	0x2020 <.plt>
+
+00000000000021f0 <kolt_clr_task_is_completed@plt>:
+    21f0: ff 25 02 5f 00 00            	jmpq	*24322(%rip)            # 0x80f8 <_GLOBAL_OFFSET_TABLE_+0xf8>
+    21f6: 68 1c 00 00 00               	pushq	$28
+    21fb: e9 20 fe ff ff               	jmp	0x2020 <.plt>
+
+0000000000002200 <kolt_clr_coro_probe_after@plt>:
+    2200: ff 25 fa 5e 00 00            	jmpq	*24314(%rip)            # 0x8100 <_GLOBAL_OFFSET_TABLE_+0x100>
+    2206: 68 1d 00 00 00               	pushq	$29
+    220b: e9 10 fe ff ff               	jmp	0x2020 <.plt>
+
+0000000000002210 <kolt_clr_token_is_retired@plt>:
+    2210: ff 25 f2 5e 00 00            	jmpq	*24306(%rip)            # 0x8108 <_GLOBAL_OFFSET_TABLE_+0x108>
+    2216: 68 1e 00 00 00               	pushq	$30
+    221b: e9 00 fe ff ff               	jmp	0x2020 <.plt>
+
+0000000000002220 <kolt_clr_task_cancel_code@plt>:
+    2220: ff 25 ea 5e 00 00            	jmpq	*24298(%rip)            # 0x8110 <_GLOBAL_OFFSET_TABLE_+0x110>
+    2226: 68 1f 00 00 00               	pushq	$31
+    222b: e9 f0 fd ff ff               	jmp	0x2020 <.plt>
+
+0000000000002230 <pthread_mutex_lock@plt>:
+    2230: ff 25 e2 5e 00 00            	jmpq	*24290(%rip)            # 0x8118 <_GLOBAL_OFFSET_TABLE_+0x118>
+    2236: 68 20 00 00 00               	pushq	$32
+    223b: e9 e0 fd ff ff               	jmp	0x2020 <.plt>
+
+0000000000002240 <kolt_clr_reader_read_async@plt>:
+    2240: ff 25 da 5e 00 00            	jmpq	*24282(%rip)            # 0x8120 <_GLOBAL_OFFSET_TABLE_+0x120>
+    2246: 68 21 00 00 00               	pushq	$33
+    224b: e9 d0 fd ff ff               	jmp	0x2020 <.plt>
+
+0000000000002250 <readValue.coro@plt>:
+    2250: ff 25 d2 5e 00 00            	jmpq	*24274(%rip)            # 0x8128 <_GLOBAL_OFFSET_TABLE_+0x128>
+    2256: 68 22 00 00 00               	pushq	$34
+    225b: e9 c0 fd ff ff               	jmp	0x2020 <.plt>
+
+Disassembly of section .plt.got:
+
+0000000000002260 <.plt.got>:
+    2260: ff 25 92 5d 00 00            	jmpq	*23954(%rip)            # 0x7ff8 <syscall@GLIBC_2.2.5+0x7ff8>
+    2266: 66 90                        	nop
+
+Disassembly of section .text:
+
+0000000000002270 <deregister_tm_clones>:
+    2270: 48 8d 3d 11 5f 00 00         	leaq	24337(%rip), %rdi       # 0x8188 <__TMC_END__>
+    2277: 48 8d 05 0a 5f 00 00         	leaq	24330(%rip), %rax       # 0x8188 <__TMC_END__>
+    227e: 48 39 f8                     	cmpq	%rdi, %rax
+    2281: 74 15                        	je	0x2298 <deregister_tm_clones+0x28>
+    2283: 48 8b 05 4e 5d 00 00         	movq	23886(%rip), %rax       # 0x7fd8 <syscall@GLIBC_2.2.5+0x7fd8>
+    228a: 48 85 c0                     	testq	%rax, %rax
+    228d: 74 09                        	je	0x2298 <deregister_tm_clones+0x28>
+    228f: ff e0                        	jmpq	*%rax
+    2291: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    2298: c3                           	retq
+    2299: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+00000000000022a0 <register_tm_clones>:
+    22a0: 48 8d 3d e1 5e 00 00         	leaq	24289(%rip), %rdi       # 0x8188 <__TMC_END__>
+    22a7: 48 8d 35 da 5e 00 00         	leaq	24282(%rip), %rsi       # 0x8188 <__TMC_END__>
+    22ae: 48 29 fe                     	subq	%rdi, %rsi
+    22b1: 48 89 f0                     	movq	%rsi, %rax
+    22b4: 48 c1 ee 3f                  	shrq	$63, %rsi
+    22b8: 48 c1 f8 03                  	sarq	$3, %rax
+    22bc: 48 01 c6                     	addq	%rax, %rsi
+    22bf: 48 d1 fe                     	sarq	%rsi
+    22c2: 74 14                        	je	0x22d8 <register_tm_clones+0x38>
+    22c4: 48 8b 05 25 5d 00 00         	movq	23845(%rip), %rax       # 0x7ff0 <syscall@GLIBC_2.2.5+0x7ff0>
+    22cb: 48 85 c0                     	testq	%rax, %rax
+    22ce: 74 08                        	je	0x22d8 <register_tm_clones+0x38>
+    22d0: ff e0                        	jmpq	*%rax
+    22d2: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+    22d8: c3                           	retq
+    22d9: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+00000000000022e0 <__do_global_dtors_aux>:
+    22e0: f3 0f 1e fa                  	endbr64
+    22e4: 80 3d b5 5e 00 00 00         	cmpb	$0, 24245(%rip)         # 0x81a0 <completed.0>
+    22eb: 75 2b                        	jne	0x2318 <__do_global_dtors_aux+0x38>
+    22ed: 55                           	pushq	%rbp
+    22ee: 48 83 3d 02 5d 00 00 00      	cmpq	$0, 23810(%rip)         # 0x7ff8 <syscall@GLIBC_2.2.5+0x7ff8>
+    22f6: 48 89 e5                     	movq	%rsp, %rbp
+    22f9: 74 0c                        	je	0x2307 <__do_global_dtors_aux+0x27>
+    22fb: 48 8b 3d 3e 5e 00 00         	movq	24126(%rip), %rdi       # 0x8140 <__dso_handle>
+    2302: e8 59 ff ff ff               	callq	0x2260 <.plt.got>
+    2307: e8 64 ff ff ff               	callq	0x2270 <deregister_tm_clones>
+    230c: c6 05 8d 5e 00 00 01         	movb	$1, 24205(%rip)         # 0x81a0 <completed.0>
+    2313: 5d                           	popq	%rbp
+    2314: c3                           	retq
+    2315: 0f 1f 00                     	nopl	(%rax)
+    2318: c3                           	retq
+    2319: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+0000000000002320 <frame_dummy>:
+    2320: f3 0f 1e fa                  	endbr64
+    2324: e9 77 ff ff ff               	jmp	0x22a0 <register_tm_clones>
+    2329: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+0000000000002330 <kolt_clr_reader_read_async>:
+    2330: f3 0f 1e fa                  	endbr64
+    2334: 41 54                        	pushq	%r12
+    2336: 31 c9                        	xorl	%ecx, %ecx
+    2338: 48 8d 35 c1 2c 00 00         	leaq	11457(%rip), %rsi       # 0x5000 <syscall@GLIBC_2.2.5+0x5000>
+    233f: bf 01 00 00 00               	movl	$1, %edi
+    2344: 53                           	pushq	%rbx
+    2345: 48 83 ec 08                  	subq	$8, %rsp
+    2349: 48 8b 05 50 73 00 00         	movq	29520(%rip), %rax       # 0x96a0 <g_read_calls>
+    2350: 48 83 3d 90 73 00 00 00      	cmpq	$0, 29584(%rip)         # 0x96e8 <g_read_cb>
+    2358: 0f 95 c1                     	setne	%cl
+    235b: 48 8d 50 01                  	leaq	1(%rax), %rdx
+    235f: 31 c0                        	xorl	%eax, %eax
+    2361: 48 89 15 38 73 00 00         	movq	%rdx, 29496(%rip)       # 0x96a0 <g_read_calls>
+    2368: e8 23 fe ff ff               	callq	0x2190 <__printf_chk@plt>
+    236d: 48 8b 1d 6c 5c 00 00         	movq	23660(%rip), %rbx       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    2374: 48 8b 3b                     	movq	(%rbx), %rdi
+    2377: e8 f4 fd ff ff               	callq	0x2170 <fflush@plt>
+    237c: 48 8b 05 65 73 00 00         	movq	29541(%rip), %rax       # 0x96e8 <g_read_cb>
+    2383: 48 85 c0                     	testq	%rax, %rax
+    2386: 74 38                        	je	0x23c0 <kolt_clr_reader_read_async+0x90>
+    2388: ff d0                        	callq	*%rax
+    238a: 48 8b 0d 0f 73 00 00         	movq	29455(%rip), %rcx       # 0x96a0 <g_read_calls>
+    2391: bf 01 00 00 00               	movl	$1, %edi
+    2396: 48 8d 35 c3 2c 00 00         	leaq	11459(%rip), %rsi       # 0x5060 <syscall@GLIBC_2.2.5+0x5060>
+    239d: 48 89 c2                     	movq	%rax, %rdx
+    23a0: 49 89 c4                     	movq	%rax, %r12
+    23a3: 31 c0                        	xorl	%eax, %eax
+    23a5: e8 e6 fd ff ff               	callq	0x2190 <__printf_chk@plt>
+    23aa: 48 8b 3b                     	movq	(%rbx), %rdi
+    23ad: e8 be fd ff ff               	callq	0x2170 <fflush@plt>
+    23b2: 48 83 c4 08                  	addq	$8, %rsp
+    23b6: 4c 89 e0                     	movq	%r12, %rax
+    23b9: 5b                           	popq	%rbx
+    23ba: 41 5c                        	popq	%r12
+    23bc: c3                           	retq
+    23bd: 0f 1f 00                     	nopl	(%rax)
+    23c0: 48 8d 35 71 2c 00 00         	leaq	11377(%rip), %rsi       # 0x5038 <syscall@GLIBC_2.2.5+0x5038>
+    23c7: bf 01 00 00 00               	movl	$1, %edi
+    23cc: 45 31 e4                     	xorl	%r12d, %r12d
+    23cf: e8 bc fd ff ff               	callq	0x2190 <__printf_chk@plt>
+    23d4: 48 8b 3b                     	movq	(%rbx), %rdi
+    23d7: e8 94 fd ff ff               	callq	0x2170 <fflush@plt>
+    23dc: eb d4                        	jmp	0x23b2 <kolt_clr_reader_read_async+0x82>
+    23de: 66 90                        	nop
+
+00000000000023e0 <kolt_clr_task_is_completed>:
+    23e0: f3 0f 1e fa                  	endbr64
+    23e4: 41 55                        	pushq	%r13
+    23e6: 48 8b 05 ab 72 00 00         	movq	29355(%rip), %rax       # 0x9698 <g_is_completed_calls>
+    23ed: 48 89 fa                     	movq	%rdi, %rdx
+    23f0: 48 8d 35 a1 2c 00 00         	leaq	11425(%rip), %rsi       # 0x5098 <syscall@GLIBC_2.2.5+0x5098>
+    23f7: 41 54                        	pushq	%r12
+    23f9: 49 89 fc                     	movq	%rdi, %r12
+    23fc: bf 01 00 00 00               	movl	$1, %edi
+    2401: 53                           	pushq	%rbx
+    2402: 48 8d 48 01                  	leaq	1(%rax), %rcx
+    2406: 31 c0                        	xorl	%eax, %eax
+    2408: 48 89 0d 89 72 00 00         	movq	%rcx, 29321(%rip)       # 0x9698 <g_is_completed_calls>
+    240f: e8 7c fd ff ff               	callq	0x2190 <__printf_chk@plt>
+    2414: 48 8b 1d c5 5b 00 00         	movq	23493(%rip), %rbx       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    241b: 48 8b 3b                     	movq	(%rbx), %rdi
+    241e: e8 4d fd ff ff               	callq	0x2170 <fflush@plt>
+    2423: 48 8b 05 b6 72 00 00         	movq	29366(%rip), %rax       # 0x96e0 <g_is_completed_cb>
+    242a: 48 85 c0                     	testq	%rax, %rax
+    242d: 74 41                        	je	0x2470 <kolt_clr_task_is_completed+0x90>
+    242f: 4c 89 e7                     	movq	%r12, %rdi
+    2432: ff d0                        	callq	*%rax
+    2434: 4c 8b 05 5d 72 00 00         	movq	29277(%rip), %r8        # 0x9698 <g_is_completed_calls>
+    243b: bf 01 00 00 00               	movl	$1, %edi
+    2440: 4c 89 e2                     	movq	%r12, %rdx
+    2443: 89 c1                        	movl	%eax, %ecx
+    2445: 41 89 c5                     	movl	%eax, %r13d
+    2448: 48 8d 35 b9 2c 00 00         	leaq	11449(%rip), %rsi       # 0x5108 <syscall@GLIBC_2.2.5+0x5108>
+    244f: 31 c0                        	xorl	%eax, %eax
+    2451: e8 3a fd ff ff               	callq	0x2190 <__printf_chk@plt>
+    2456: 48 8b 3b                     	movq	(%rbx), %rdi
+    2459: e8 12 fd ff ff               	callq	0x2170 <fflush@plt>
+    245e: 44 89 e8                     	movl	%r13d, %eax
+    2461: 5b                           	popq	%rbx
+    2462: 41 5c                        	popq	%r12
+    2464: 41 5d                        	popq	%r13
+    2466: c3                           	retq
+    2467: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+    2470: 4c 89 e2                     	movq	%r12, %rdx
+    2473: 48 8d 35 56 2c 00 00         	leaq	11350(%rip), %rsi       # 0x50d0 <syscall@GLIBC_2.2.5+0x50d0>
+    247a: bf 01 00 00 00               	movl	$1, %edi
+    247f: 45 31 ed                     	xorl	%r13d, %r13d
+    2482: e8 09 fd ff ff               	callq	0x2190 <__printf_chk@plt>
+    2487: 48 8b 3b                     	movq	(%rbx), %rdi
+    248a: e8 e1 fc ff ff               	callq	0x2170 <fflush@plt>
+    248f: eb cd                        	jmp	0x245e <kolt_clr_task_is_completed+0x7e>
+    2491: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    249c: 0f 1f 40 00                  	nopl	(%rax)
+
+00000000000024a0 <kolt_clr_task_result_i32>:
+    24a0: f3 0f 1e fa                  	endbr64
+    24a4: 41 55                        	pushq	%r13
+    24a6: 48 8b 05 e3 71 00 00         	movq	29155(%rip), %rax       # 0x9690 <g_result_calls>
+    24ad: 48 89 fa                     	movq	%rdi, %rdx
+    24b0: 48 8d 35 99 2c 00 00         	leaq	11417(%rip), %rsi       # 0x5150 <syscall@GLIBC_2.2.5+0x5150>
+    24b7: 41 54                        	pushq	%r12
+    24b9: 49 89 fc                     	movq	%rdi, %r12
+    24bc: bf 01 00 00 00               	movl	$1, %edi
+    24c1: 53                           	pushq	%rbx
+    24c2: 48 8d 48 01                  	leaq	1(%rax), %rcx
+    24c6: 31 c0                        	xorl	%eax, %eax
+    24c8: 48 89 0d c1 71 00 00         	movq	%rcx, 29121(%rip)       # 0x9690 <g_result_calls>
+    24cf: e8 bc fc ff ff               	callq	0x2190 <__printf_chk@plt>
+    24d4: 48 8b 1d 05 5b 00 00         	movq	23301(%rip), %rbx       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    24db: 48 8b 3b                     	movq	(%rbx), %rdi
+    24de: e8 8d fc ff ff               	callq	0x2170 <fflush@plt>
+    24e3: 48 8b 05 ee 71 00 00         	movq	29166(%rip), %rax       # 0x96d8 <g_result_cb>
+    24ea: 48 85 c0                     	testq	%rax, %rax
+    24ed: 74 41                        	je	0x2530 <kolt_clr_task_result_i32+0x90>
+    24ef: 4c 89 e7                     	movq	%r12, %rdi
+    24f2: ff d0                        	callq	*%rax
+    24f4: 4c 8b 05 95 71 00 00         	movq	29077(%rip), %r8        # 0x9690 <g_result_calls>
+    24fb: bf 01 00 00 00               	movl	$1, %edi
+    2500: 4c 89 e2                     	movq	%r12, %rdx
+    2503: 89 c1                        	movl	%eax, %ecx
+    2505: 41 89 c5                     	movl	%eax, %r13d
+    2508: 48 8d 35 b1 2c 00 00         	leaq	11441(%rip), %rsi       # 0x51c0 <syscall@GLIBC_2.2.5+0x51c0>
+    250f: 31 c0                        	xorl	%eax, %eax
+    2511: e8 7a fc ff ff               	callq	0x2190 <__printf_chk@plt>
+    2516: 48 8b 3b                     	movq	(%rbx), %rdi
+    2519: e8 52 fc ff ff               	callq	0x2170 <fflush@plt>
+    251e: 44 89 e8                     	movl	%r13d, %eax
+    2521: 5b                           	popq	%rbx
+    2522: 41 5c                        	popq	%r12
+    2524: 41 5d                        	popq	%r13
+    2526: c3                           	retq
+    2527: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+    2530: 4c 89 e2                     	movq	%r12, %rdx
+    2533: 48 8d 35 4e 2c 00 00         	leaq	11342(%rip), %rsi       # 0x5188 <syscall@GLIBC_2.2.5+0x5188>
+    253a: bf 01 00 00 00               	movl	$1, %edi
+    253f: 45 31 ed                     	xorl	%r13d, %r13d
+    2542: e8 49 fc ff ff               	callq	0x2190 <__printf_chk@plt>
+    2547: 48 8b 3b                     	movq	(%rbx), %rdi
+    254a: e8 21 fc ff ff               	callq	0x2170 <fflush@plt>
+    254f: eb cd                        	jmp	0x251e <kolt_clr_task_result_i32+0x7e>
+    2551: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    255c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000002560 <kolt_clr_task_is_faulted>:
+    2560: f3 0f 1e fa                  	endbr64
+    2564: 41 55                        	pushq	%r13
+    2566: 48 8b 05 0b 71 00 00         	movq	28939(%rip), %rax       # 0x9678 <g_is_faulted_calls>
+    256d: 48 89 fa                     	movq	%rdi, %rdx
+    2570: 48 8d 35 89 2c 00 00         	leaq	11401(%rip), %rsi       # 0x5200 <syscall@GLIBC_2.2.5+0x5200>
+    2577: 41 54                        	pushq	%r12
+    2579: 49 89 fc                     	movq	%rdi, %r12
+    257c: bf 01 00 00 00               	movl	$1, %edi
+    2581: 53                           	pushq	%rbx
+    2582: 48 8d 48 01                  	leaq	1(%rax), %rcx
+    2586: 31 c0                        	xorl	%eax, %eax
+    2588: 48 89 0d e9 70 00 00         	movq	%rcx, 28905(%rip)       # 0x9678 <g_is_faulted_calls>
+    258f: e8 fc fb ff ff               	callq	0x2190 <__printf_chk@plt>
+    2594: 48 8b 1d 45 5a 00 00         	movq	23109(%rip), %rbx       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    259b: 48 8b 3b                     	movq	(%rbx), %rdi
+    259e: e8 cd fb ff ff               	callq	0x2170 <fflush@plt>
+    25a3: 48 8b 05 16 71 00 00         	movq	28950(%rip), %rax       # 0x96c0 <g_is_faulted_cb>
+    25aa: 48 85 c0                     	testq	%rax, %rax
+    25ad: 74 41                        	je	0x25f0 <kolt_clr_task_is_faulted+0x90>
+    25af: 4c 89 e7                     	movq	%r12, %rdi
+    25b2: ff d0                        	callq	*%rax
+    25b4: 4c 8b 05 bd 70 00 00         	movq	28861(%rip), %r8        # 0x9678 <g_is_faulted_calls>
+    25bb: bf 01 00 00 00               	movl	$1, %edi
+    25c0: 4c 89 e2                     	movq	%r12, %rdx
+    25c3: 89 c1                        	movl	%eax, %ecx
+    25c5: 41 89 c5                     	movl	%eax, %r13d
+    25c8: 48 8d 35 a1 2c 00 00         	leaq	11425(%rip), %rsi       # 0x5270 <syscall@GLIBC_2.2.5+0x5270>
+    25cf: 31 c0                        	xorl	%eax, %eax
+    25d1: e8 ba fb ff ff               	callq	0x2190 <__printf_chk@plt>
+    25d6: 48 8b 3b                     	movq	(%rbx), %rdi
+    25d9: e8 92 fb ff ff               	callq	0x2170 <fflush@plt>
+    25de: 44 89 e8                     	movl	%r13d, %eax
+    25e1: 5b                           	popq	%rbx
+    25e2: 41 5c                        	popq	%r12
+    25e4: 41 5d                        	popq	%r13
+    25e6: c3                           	retq
+    25e7: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+    25f0: 4c 89 e2                     	movq	%r12, %rdx
+    25f3: 48 8d 35 3e 2c 00 00         	leaq	11326(%rip), %rsi       # 0x5238 <syscall@GLIBC_2.2.5+0x5238>
+    25fa: bf 01 00 00 00               	movl	$1, %edi
+    25ff: 45 31 ed                     	xorl	%r13d, %r13d
+    2602: e8 89 fb ff ff               	callq	0x2190 <__printf_chk@plt>
+    2607: 48 8b 3b                     	movq	(%rbx), %rdi
+    260a: e8 61 fb ff ff               	callq	0x2170 <fflush@plt>
+    260f: eb cd                        	jmp	0x25de <kolt_clr_task_is_faulted+0x7e>
+    2611: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    261c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000002620 <kolt_clr_task_fault_code>:
+    2620: f3 0f 1e fa                  	endbr64
+    2624: 41 55                        	pushq	%r13
+    2626: 48 8b 05 43 70 00 00         	movq	28739(%rip), %rax       # 0x9670 <g_fault_code_calls>
+    262d: 48 89 fa                     	movq	%rdi, %rdx
+    2630: 48 8d 35 79 2c 00 00         	leaq	11385(%rip), %rsi       # 0x52b0 <syscall@GLIBC_2.2.5+0x52b0>
+    2637: 41 54                        	pushq	%r12
+    2639: 49 89 fc                     	movq	%rdi, %r12
+    263c: bf 01 00 00 00               	movl	$1, %edi
+    2641: 53                           	pushq	%rbx
+    2642: 48 8d 48 01                  	leaq	1(%rax), %rcx
+    2646: 31 c0                        	xorl	%eax, %eax
+    2648: 48 89 0d 21 70 00 00         	movq	%rcx, 28705(%rip)       # 0x9670 <g_fault_code_calls>
+    264f: e8 3c fb ff ff               	callq	0x2190 <__printf_chk@plt>
+    2654: 48 8b 1d 85 59 00 00         	movq	22917(%rip), %rbx       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    265b: 48 8b 3b                     	movq	(%rbx), %rdi
+    265e: e8 0d fb ff ff               	callq	0x2170 <fflush@plt>
+    2663: 48 8b 05 4e 70 00 00         	movq	28750(%rip), %rax       # 0x96b8 <g_fault_code_cb>
+    266a: 48 85 c0                     	testq	%rax, %rax
+    266d: 74 41                        	je	0x26b0 <kolt_clr_task_fault_code+0x90>
+    266f: 4c 89 e7                     	movq	%r12, %rdi
+    2672: ff d0                        	callq	*%rax
+    2674: 4c 8b 05 f5 6f 00 00         	movq	28661(%rip), %r8        # 0x9670 <g_fault_code_calls>
+    267b: bf 01 00 00 00               	movl	$1, %edi
+    2680: 4c 89 e2                     	movq	%r12, %rdx
+    2683: 89 c1                        	movl	%eax, %ecx
+    2685: 41 89 c5                     	movl	%eax, %r13d
+    2688: 48 8d 35 91 2c 00 00         	leaq	11409(%rip), %rsi       # 0x5320 <syscall@GLIBC_2.2.5+0x5320>
+    268f: 31 c0                        	xorl	%eax, %eax
+    2691: e8 fa fa ff ff               	callq	0x2190 <__printf_chk@plt>
+    2696: 48 8b 3b                     	movq	(%rbx), %rdi
+    2699: e8 d2 fa ff ff               	callq	0x2170 <fflush@plt>
+    269e: 44 89 e8                     	movl	%r13d, %eax
+    26a1: 5b                           	popq	%rbx
+    26a2: 41 5c                        	popq	%r12
+    26a4: 41 5d                        	popq	%r13
+    26a6: c3                           	retq
+    26a7: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+    26b0: 4c 89 e2                     	movq	%r12, %rdx
+    26b3: 48 8d 35 2e 2c 00 00         	leaq	11310(%rip), %rsi       # 0x52e8 <syscall@GLIBC_2.2.5+0x52e8>
+    26ba: bf 01 00 00 00               	movl	$1, %edi
+    26bf: 41 bd 3f 79 00 00            	movl	$31039, %r13d           # imm = 0x793F
+    26c5: e8 c6 fa ff ff               	callq	0x2190 <__printf_chk@plt>
+    26ca: 48 8b 3b                     	movq	(%rbx), %rdi
+    26cd: e8 9e fa ff ff               	callq	0x2170 <fflush@plt>
+    26d2: eb ca                        	jmp	0x269e <kolt_clr_task_fault_code+0x7e>
+    26d4: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    26df: 90                           	nop
+
+00000000000026e0 <kolt_clr_task_is_canceled>:
+    26e0: f3 0f 1e fa                  	endbr64
+    26e4: 41 55                        	pushq	%r13
+    26e6: 48 8b 05 7b 6f 00 00         	movq	28539(%rip), %rax       # 0x9668 <g_is_canceled_calls>
+    26ed: 48 89 fa                     	movq	%rdi, %rdx
+    26f0: 48 8d 35 69 2c 00 00         	leaq	11369(%rip), %rsi       # 0x5360 <syscall@GLIBC_2.2.5+0x5360>
+    26f7: 41 54                        	pushq	%r12
+    26f9: 49 89 fc                     	movq	%rdi, %r12
+    26fc: bf 01 00 00 00               	movl	$1, %edi
+    2701: 53                           	pushq	%rbx
+    2702: 48 8d 48 01                  	leaq	1(%rax), %rcx
+    2706: 31 c0                        	xorl	%eax, %eax
+    2708: 48 89 0d 59 6f 00 00         	movq	%rcx, 28505(%rip)       # 0x9668 <g_is_canceled_calls>
+    270f: e8 7c fa ff ff               	callq	0x2190 <__printf_chk@plt>
+    2714: 48 8b 1d c5 58 00 00         	movq	22725(%rip), %rbx       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    271b: 48 8b 3b                     	movq	(%rbx), %rdi
+    271e: e8 4d fa ff ff               	callq	0x2170 <fflush@plt>
+    2723: 48 8b 05 86 6f 00 00         	movq	28550(%rip), %rax       # 0x96b0 <g_is_canceled_cb>
+    272a: 48 85 c0                     	testq	%rax, %rax
+    272d: 74 41                        	je	0x2770 <kolt_clr_task_is_canceled+0x90>
+    272f: 4c 89 e7                     	movq	%r12, %rdi
+    2732: ff d0                        	callq	*%rax
+    2734: 4c 8b 05 2d 6f 00 00         	movq	28461(%rip), %r8        # 0x9668 <g_is_canceled_calls>
+    273b: bf 01 00 00 00               	movl	$1, %edi
+    2740: 4c 89 e2                     	movq	%r12, %rdx
+    2743: 89 c1                        	movl	%eax, %ecx
+    2745: 41 89 c5                     	movl	%eax, %r13d
+    2748: 48 8d 35 81 2c 00 00         	leaq	11393(%rip), %rsi       # 0x53d0 <syscall@GLIBC_2.2.5+0x53d0>
+    274f: 31 c0                        	xorl	%eax, %eax
+    2751: e8 3a fa ff ff               	callq	0x2190 <__printf_chk@plt>
+    2756: 48 8b 3b                     	movq	(%rbx), %rdi
+    2759: e8 12 fa ff ff               	callq	0x2170 <fflush@plt>
+    275e: 44 89 e8                     	movl	%r13d, %eax
+    2761: 5b                           	popq	%rbx
+    2762: 41 5c                        	popq	%r12
+    2764: 41 5d                        	popq	%r13
+    2766: c3                           	retq
+    2767: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+    2770: 4c 89 e2                     	movq	%r12, %rdx
+    2773: 48 8d 35 1e 2c 00 00         	leaq	11294(%rip), %rsi       # 0x5398 <syscall@GLIBC_2.2.5+0x5398>
+    277a: bf 01 00 00 00               	movl	$1, %edi
+    277f: 45 31 ed                     	xorl	%r13d, %r13d
+    2782: e8 09 fa ff ff               	callq	0x2190 <__printf_chk@plt>
+    2787: 48 8b 3b                     	movq	(%rbx), %rdi
+    278a: e8 e1 f9 ff ff               	callq	0x2170 <fflush@plt>
+    278f: eb cd                        	jmp	0x275e <kolt_clr_task_is_canceled+0x7e>
+    2791: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    279c: 0f 1f 40 00                  	nopl	(%rax)
+
+00000000000027a0 <kolt_clr_task_cancel_code>:
+    27a0: f3 0f 1e fa                  	endbr64
+    27a4: 41 55                        	pushq	%r13
+    27a6: 48 8b 05 b3 6e 00 00         	movq	28339(%rip), %rax       # 0x9660 <g_cancel_code_calls>
+    27ad: 48 89 fa                     	movq	%rdi, %rdx
+    27b0: 48 8d 35 59 2c 00 00         	leaq	11353(%rip), %rsi       # 0x5410 <syscall@GLIBC_2.2.5+0x5410>
+    27b7: 41 54                        	pushq	%r12
+    27b9: 49 89 fc                     	movq	%rdi, %r12
+    27bc: bf 01 00 00 00               	movl	$1, %edi
+    27c1: 53                           	pushq	%rbx
+    27c2: 48 8d 48 01                  	leaq	1(%rax), %rcx
+    27c6: 31 c0                        	xorl	%eax, %eax
+    27c8: 48 89 0d 91 6e 00 00         	movq	%rcx, 28305(%rip)       # 0x9660 <g_cancel_code_calls>
+    27cf: e8 bc f9 ff ff               	callq	0x2190 <__printf_chk@plt>
+    27d4: 48 8b 1d 05 58 00 00         	movq	22533(%rip), %rbx       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    27db: 48 8b 3b                     	movq	(%rbx), %rdi
+    27de: e8 8d f9 ff ff               	callq	0x2170 <fflush@plt>
+    27e3: 48 8b 05 be 6e 00 00         	movq	28350(%rip), %rax       # 0x96a8 <g_cancel_code_cb>
+    27ea: 48 85 c0                     	testq	%rax, %rax
+    27ed: 74 41                        	je	0x2830 <kolt_clr_task_cancel_code+0x90>
+    27ef: 4c 89 e7                     	movq	%r12, %rdi
+    27f2: ff d0                        	callq	*%rax
+    27f4: 4c 8b 05 65 6e 00 00         	movq	28261(%rip), %r8        # 0x9660 <g_cancel_code_calls>
+    27fb: bf 01 00 00 00               	movl	$1, %edi
+    2800: 4c 89 e2                     	movq	%r12, %rdx
+    2803: 89 c1                        	movl	%eax, %ecx
+    2805: 41 89 c5                     	movl	%eax, %r13d
+    2808: 48 8d 35 71 2c 00 00         	leaq	11377(%rip), %rsi       # 0x5480 <syscall@GLIBC_2.2.5+0x5480>
+    280f: 31 c0                        	xorl	%eax, %eax
+    2811: e8 7a f9 ff ff               	callq	0x2190 <__printf_chk@plt>
+    2816: 48 8b 3b                     	movq	(%rbx), %rdi
+    2819: e8 52 f9 ff ff               	callq	0x2170 <fflush@plt>
+    281e: 44 89 e8                     	movl	%r13d, %eax
+    2821: 5b                           	popq	%rbx
+    2822: 41 5c                        	popq	%r12
+    2824: 41 5d                        	popq	%r13
+    2826: c3                           	retq
+    2827: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+    2830: 4c 89 e2                     	movq	%r12, %rdx
+    2833: 48 8d 35 0e 2c 00 00         	leaq	11278(%rip), %rsi       # 0x5448 <syscall@GLIBC_2.2.5+0x5448>
+    283a: bf 01 00 00 00               	movl	$1, %edi
+    283f: 41 bd 27 7d 00 00            	movl	$32039, %r13d           # imm = 0x7D27
+    2845: e8 46 f9 ff ff               	callq	0x2190 <__printf_chk@plt>
+    284a: 48 8b 3b                     	movq	(%rbx), %rdi
+    284d: e8 1e f9 ff ff               	callq	0x2170 <fflush@plt>
+    2852: eb ca                        	jmp	0x281e <kolt_clr_task_cancel_code+0x7e>
+    2854: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    285f: 90                           	nop
+
+0000000000002860 <kolt_clr_task_release>:
+    2860: f3 0f 1e fa                  	endbr64
+    2864: 41 55                        	pushq	%r13
+    2866: 48 8b 05 1b 6e 00 00         	movq	28187(%rip), %rax       # 0x9688 <g_release_calls>
+    286d: 48 89 fa                     	movq	%rdi, %rdx
+    2870: 48 8d 35 49 2c 00 00         	leaq	11337(%rip), %rsi       # 0x54c0 <syscall@GLIBC_2.2.5+0x54c0>
+    2877: 41 54                        	pushq	%r12
+    2879: 49 89 fc                     	movq	%rdi, %r12
+    287c: bf 01 00 00 00               	movl	$1, %edi
+    2881: 53                           	pushq	%rbx
+    2882: 48 8d 48 01                  	leaq	1(%rax), %rcx
+    2886: 31 c0                        	xorl	%eax, %eax
+    2888: 48 89 0d f9 6d 00 00         	movq	%rcx, 28153(%rip)       # 0x9688 <g_release_calls>
+    288f: e8 fc f8 ff ff               	callq	0x2190 <__printf_chk@plt>
+    2894: 48 8b 1d 45 57 00 00         	movq	22341(%rip), %rbx       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    289b: 48 8b 3b                     	movq	(%rbx), %rdi
+    289e: e8 cd f8 ff ff               	callq	0x2170 <fflush@plt>
+    28a3: 48 8b 05 26 6e 00 00         	movq	28198(%rip), %rax       # 0x96d0 <g_release_cb>
+    28aa: 48 85 c0                     	testq	%rax, %rax
+    28ad: 74 41                        	je	0x28f0 <kolt_clr_task_release+0x90>
+    28af: 4c 89 e7                     	movq	%r12, %rdi
+    28b2: ff d0                        	callq	*%rax
+    28b4: 4c 8b 05 cd 6d 00 00         	movq	28109(%rip), %r8        # 0x9688 <g_release_calls>
+    28bb: bf 01 00 00 00               	movl	$1, %edi
+    28c0: 4c 89 e2                     	movq	%r12, %rdx
+    28c3: 89 c1                        	movl	%eax, %ecx
+    28c5: 41 89 c5                     	movl	%eax, %r13d
+    28c8: 48 8d 35 59 2c 00 00         	leaq	11353(%rip), %rsi       # 0x5528 <syscall@GLIBC_2.2.5+0x5528>
+    28cf: 31 c0                        	xorl	%eax, %eax
+    28d1: e8 ba f8 ff ff               	callq	0x2190 <__printf_chk@plt>
+    28d6: 48 8b 3b                     	movq	(%rbx), %rdi
+    28d9: e8 92 f8 ff ff               	callq	0x2170 <fflush@plt>
+    28de: 44 89 e8                     	movl	%r13d, %eax
+    28e1: 5b                           	popq	%rbx
+    28e2: 41 5c                        	popq	%r12
+    28e4: 41 5d                        	popq	%r13
+    28e6: c3                           	retq
+    28e7: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+    28f0: 4c 89 e2                     	movq	%r12, %rdx
+    28f3: 48 8d 35 f6 2b 00 00         	leaq	11254(%rip), %rsi       # 0x54f0 <syscall@GLIBC_2.2.5+0x54f0>
+    28fa: bf 01 00 00 00               	movl	$1, %edi
+    28ff: 45 31 ed                     	xorl	%r13d, %r13d
+    2902: e8 89 f8 ff ff               	callq	0x2190 <__printf_chk@plt>
+    2907: 48 8b 3b                     	movq	(%rbx), %rdi
+    290a: e8 61 f8 ff ff               	callq	0x2170 <fflush@plt>
+    290f: eb cd                        	jmp	0x28de <kolt_clr_task_release+0x7e>
+    2911: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    291c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000002920 <kolt_clr_task_register_continuation>:
+    2920: f3 0f 1e fa                  	endbr64
+    2924: 41 55                        	pushq	%r13
+    2926: 45 31 c9                     	xorl	%r9d, %r9d
+    2929: 48 89 f1                     	movq	%rsi, %rcx
+    292c: 48 89 fa                     	movq	%rdi, %rdx
+    292f: 41 54                        	pushq	%r12
+    2931: 49 89 fc                     	movq	%rdi, %r12
+    2934: bf 01 00 00 00               	movl	$1, %edi
+    2939: 55                           	pushq	%rbp
+    293a: 48 89 f5                     	movq	%rsi, %rbp
+    293d: 48 8d 35 1c 2c 00 00         	leaq	11292(%rip), %rsi       # 0x5560 <syscall@GLIBC_2.2.5+0x5560>
+    2944: 53                           	pushq	%rbx
+    2945: 48 83 ec 08                  	subq	$8, %rsp
+    2949: 48 8b 05 30 6d 00 00         	movq	27952(%rip), %rax       # 0x9680 <g_register_calls>
+    2950: 48 83 3d 70 6d 00 00 00      	cmpq	$0, 28016(%rip)         # 0x96c8 <g_register_cb>
+    2958: 41 0f 95 c1                  	setne	%r9b
+    295c: 4c 8d 40 01                  	leaq	1(%rax), %r8
+    2960: 31 c0                        	xorl	%eax, %eax
+    2962: 4c 89 05 17 6d 00 00         	movq	%r8, 27927(%rip)        # 0x9680 <g_register_calls>
+    2969: e8 22 f8 ff ff               	callq	0x2190 <__printf_chk@plt>
+    296e: 48 8b 1d 6b 56 00 00         	movq	22123(%rip), %rbx       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    2975: 48 8b 3b                     	movq	(%rbx), %rdi
+    2978: e8 f3 f7 ff ff               	callq	0x2170 <fflush@plt>
+    297d: 48 8b 05 44 6d 00 00         	movq	27972(%rip), %rax       # 0x96c8 <g_register_cb>
+    2984: 48 85 c0                     	testq	%rax, %rax
+    2987: 74 47                        	je	0x29d0 <kolt_clr_task_register_continuation+0xb0>
+    2989: 48 89 ee                     	movq	%rbp, %rsi
+    298c: 4c 89 e7                     	movq	%r12, %rdi
+    298f: ff d0                        	callq	*%rax
+    2991: 4c 8b 05 e8 6c 00 00         	movq	27880(%rip), %r8        # 0x9680 <g_register_calls>
+    2998: bf 01 00 00 00               	movl	$1, %edi
+    299d: 4c 89 e2                     	movq	%r12, %rdx
+    29a0: 89 c1                        	movl	%eax, %ecx
+    29a2: 41 89 c5                     	movl	%eax, %r13d
+    29a5: 48 8d 35 4c 2c 00 00         	leaq	11340(%rip), %rsi       # 0x55f8 <syscall@GLIBC_2.2.5+0x55f8>
+    29ac: 31 c0                        	xorl	%eax, %eax
+    29ae: e8 dd f7 ff ff               	callq	0x2190 <__printf_chk@plt>
+    29b3: 48 8b 3b                     	movq	(%rbx), %rdi
+    29b6: e8 b5 f7 ff ff               	callq	0x2170 <fflush@plt>
+    29bb: 48 83 c4 08                  	addq	$8, %rsp
+    29bf: 44 89 e8                     	movl	%r13d, %eax
+    29c2: 5b                           	popq	%rbx
+    29c3: 5d                           	popq	%rbp
+    29c4: 41 5c                        	popq	%r12
+    29c6: 41 5d                        	popq	%r13
+    29c8: c3                           	retq
+    29c9: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    29d0: 4c 89 e2                     	movq	%r12, %rdx
+    29d3: 48 8d 35 de 2b 00 00         	leaq	11230(%rip), %rsi       # 0x55b8 <syscall@GLIBC_2.2.5+0x55b8>
+    29da: bf 01 00 00 00               	movl	$1, %edi
+    29df: 45 31 ed                     	xorl	%r13d, %r13d
+    29e2: e8 a9 f7 ff ff               	callq	0x2190 <__printf_chk@plt>
+    29e7: 48 8b 3b                     	movq	(%rbx), %rdi
+    29ea: e8 81 f7 ff ff               	callq	0x2170 <fflush@plt>
+    29ef: eb ca                        	jmp	0x29bb <kolt_clr_task_register_continuation+0x9b>
+    29f1: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    29fc: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000002a00 <kolt_clr_token_create>:
+    2a00: f3 0f 1e fa                  	endbr64
+    2a04: 41 55                        	pushq	%r13
+    2a06: be 58 00 00 00               	movl	$88, %esi
+    2a0b: bf 01 00 00 00               	movl	$1, %edi
+    2a10: 41 54                        	pushq	%r12
+    2a12: 55                           	pushq	%rbp
+    2a13: 48 8d 2d 46 57 00 00         	leaq	22342(%rip), %rbp       # 0x8160 <g_ownership_mutex>
+    2a1a: 53                           	pushq	%rbx
+    2a1b: 48 83 ec 08                  	subq	$8, %rsp
+    2a1f: e8 bc f6 ff ff               	callq	0x20e0 <calloc@plt>
+    2a24: 48 89 ef                     	movq	%rbp, %rdi
+    2a27: 48 83 05 99 57 00 00 01      	addq	$1, 22425(%rip)         # 0x81c8 <g_token_create_calls>
+    2a2f: 48 89 05 a2 57 00 00         	movq	%rax, 22434(%rip)       # 0x81d8 <g_last_token>
+    2a36: 49 89 c4                     	movq	%rax, %r12
+    2a39: e8 f2 f7 ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    2a3e: 48 89 ef                     	movq	%rbp, %rdi
+    2a41: e8 ea f7 ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    2a46: 8b 15 e4 5f 00 00            	movl	24548(%rip), %edx       # 0x8a30 <g_retired_token_count>
+    2a4c: 85 d2                        	testl	%edx, %edx
+    2a4e: 0f 8e 64 01 00 00            	jle	0x2bb8 <kolt_clr_token_create+0x1b8>
+    2a54: 4c 8d 2d e5 5f 00 00         	leaq	24549(%rip), %r13       # 0x8a40 <g_retired_tokens>
+    2a5b: 31 db                        	xorl	%ebx, %ebx
+    2a5d: 4c 89 e8                     	movq	%r13, %rax
+    2a60: eb 15                        	jmp	0x2a77 <kolt_clr_token_create+0x77>
+    2a62: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+    2a68: 83 c3 01                     	addl	$1, %ebx
+    2a6b: 48 83 c0 10                  	addq	$16, %rax
+    2a6f: 39 d3                        	cmpl	%edx, %ebx
+    2a71: 0f 84 41 01 00 00            	je	0x2bb8 <kolt_clr_token_create+0x1b8>
+    2a77: 4c 3b 20                     	cmpq	(%rax), %r12
+    2a7a: 75 ec                        	jne	0x2a68 <kolt_clr_token_create+0x68>
+    2a7c: 48 89 ef                     	movq	%rbp, %rdi
+    2a7f: 48 63 db                     	movslq	%ebx, %rbx
+    2a82: e8 c9 f6 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2a87: 8b 05 a3 5f 00 00            	movl	24483(%rip), %eax       # 0x8a30 <g_retired_token_count>
+    2a8d: 48 c1 e3 04                  	shlq	$4, %rbx
+    2a91: 83 e8 01                     	subl	$1, %eax
+    2a94: 48 63 d0                     	movslq	%eax, %rdx
+    2a97: 89 05 93 5f 00 00            	movl	%eax, 24467(%rip)       # 0x8a30 <g_retired_token_count>
+    2a9d: 48 c1 e2 04                  	shlq	$4, %rdx
+    2aa1: 66 41 0f 6f 44 15 00         	movdqa	(%r13,%rdx), %xmm0
+    2aa8: 41 0f 29 44 1d 00            	movaps	%xmm0, (%r13,%rbx)
+    2aae: 48 89 ef                     	movq	%rbp, %rdi
+    2ab1: e8 7a f7 ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    2ab6: 8b 15 84 67 00 00            	movl	26500(%rip), %edx       # 0x9240 <g_live_token_count>
+    2abc: 85 d2                        	testl	%edx, %edx
+    2abe: 0f 8e bc 00 00 00            	jle	0x2b80 <kolt_clr_token_create+0x180>
+    2ac4: 48 8d 05 95 67 00 00         	leaq	26517(%rip), %rax       # 0x9260 <g_live_tokens>
+    2acb: 8d 4a ff                     	leal	-1(%rdx), %ecx
+    2ace: 48 8d 50 08                  	leaq	8(%rax), %rdx
+    2ad2: 48 8d 14 ca                  	leaq	(%rdx,%rcx,8), %rdx
+    2ad6: eb 15                        	jmp	0x2aed <kolt_clr_token_create+0xed>
+    2ad8: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+    2ae0: 48 83 c0 08                  	addq	$8, %rax
+    2ae4: 48 39 c2                     	cmpq	%rax, %rdx
+    2ae7: 0f 84 93 00 00 00            	je	0x2b80 <kolt_clr_token_create+0x180>
+    2aed: 4c 3b 20                     	cmpq	(%rax), %r12
+    2af0: 75 ee                        	jne	0x2ae0 <kolt_clr_token_create+0xe0>
+    2af2: 48 89 ef                     	movq	%rbp, %rdi
+    2af5: e8 56 f6 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2afa: 8b 0d f0 56 00 00            	movl	22256(%rip), %ecx       # 0x81f0 <g_ownership_count>
+    2b00: 48 8d 35 f9 56 00 00         	leaq	22265(%rip), %rsi       # 0x8200 <g_ownership>
+    2b07: 31 c0                        	xorl	%eax, %eax
+    2b09: 48 89 f2                     	movq	%rsi, %rdx
+    2b0c: 85 c9                        	testl	%ecx, %ecx
+    2b0e: 7f 17                        	jg	0x2b27 <kolt_clr_token_create+0x127>
+    2b10: e9 bc 00 00 00               	jmp	0x2bd1 <kolt_clr_token_create+0x1d1>
+    2b15: 0f 1f 00                     	nopl	(%rax)
+    2b18: 83 c0 01                     	addl	$1, %eax
+    2b1b: 48 83 c2 10                  	addq	$16, %rdx
+    2b1f: 39 c8                        	cmpl	%ecx, %eax
+    2b21: 0f 84 a1 00 00 00            	je	0x2bc8 <kolt_clr_token_create+0x1c8>
+    2b27: 4c 3b 22                     	cmpq	(%rdx), %r12
+    2b2a: 75 ec                        	jne	0x2b18 <kolt_clr_token_create+0x118>
+    2b2c: 48 98                        	cltq
+    2b2e: 48 c1 e0 04                  	shlq	$4, %rax
+    2b32: c7 44 06 08 00 00 00 00      	movl	$0, 8(%rsi,%rax)
+    2b3a: 48 89 ef                     	movq	%rbp, %rdi
+    2b3d: e8 0e f6 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2b42: 4c 89 e2                     	movq	%r12, %rdx
+    2b45: bf 01 00 00 00               	movl	$1, %edi
+    2b4a: 31 c0                        	xorl	%eax, %eax
+    2b4c: 48 8b 0d 75 56 00 00         	movq	22133(%rip), %rcx       # 0x81c8 <g_token_create_calls>
+    2b53: 48 8d 35 e6 2a 00 00         	leaq	10982(%rip), %rsi       # 0x5640 <syscall@GLIBC_2.2.5+0x5640>
+    2b5a: e8 31 f6 ff ff               	callq	0x2190 <__printf_chk@plt>
+    2b5f: 48 8b 05 7a 54 00 00         	movq	21626(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    2b66: 48 8b 38                     	movq	(%rax), %rdi
+    2b69: e8 02 f6 ff ff               	callq	0x2170 <fflush@plt>
+    2b6e: 48 83 c4 08                  	addq	$8, %rsp
+    2b72: 4c 89 e0                     	movq	%r12, %rax
+    2b75: 5b                           	popq	%rbx
+    2b76: 5d                           	popq	%rbp
+    2b77: 41 5c                        	popq	%r12
+    2b79: 41 5d                        	popq	%r13
+    2b7b: c3                           	retq
+    2b7c: 0f 1f 40 00                  	nopl	(%rax)
+    2b80: 48 89 ef                     	movq	%rbp, %rdi
+    2b83: e8 c8 f5 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2b88: 48 63 05 b1 66 00 00         	movslq	26289(%rip), %rax       # 0x9240 <g_live_token_count>
+    2b8f: 83 f8 7f                     	cmpl	$127, %eax
+    2b92: 0f 8f 62 ff ff ff            	jg	0x2afa <kolt_clr_token_create+0xfa>
+    2b98: 8d 50 01                     	leal	1(%rax), %edx
+    2b9b: 89 15 9f 66 00 00            	movl	%edx, 26271(%rip)       # 0x9240 <g_live_token_count>
+    2ba1: 48 8d 15 b8 66 00 00         	leaq	26296(%rip), %rdx       # 0x9260 <g_live_tokens>
+    2ba8: 4c 89 24 c2                  	movq	%r12, (%rdx,%rax,8)
+    2bac: e9 49 ff ff ff               	jmp	0x2afa <kolt_clr_token_create+0xfa>
+    2bb1: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    2bb8: 48 89 ef                     	movq	%rbp, %rdi
+    2bbb: e8 90 f5 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2bc0: e9 e9 fe ff ff               	jmp	0x2aae <kolt_clr_token_create+0xae>
+    2bc5: 0f 1f 00                     	nopl	(%rax)
+    2bc8: 83 f9 7f                     	cmpl	$127, %ecx
+    2bcb: 0f 8f 69 ff ff ff            	jg	0x2b3a <kolt_clr_token_create+0x13a>
+    2bd1: 48 63 c1                     	movslq	%ecx, %rax
+    2bd4: 83 c1 01                     	addl	$1, %ecx
+    2bd7: 48 c1 e0 04                  	shlq	$4, %rax
+    2bdb: 89 0d 0f 56 00 00            	movl	%ecx, 22031(%rip)       # 0x81f0 <g_ownership_count>
+    2be1: 48 01 c6                     	addq	%rax, %rsi
+    2be4: 4c 89 26                     	movq	%r12, (%rsi)
+    2be7: c7 46 08 00 00 00 00         	movl	$0, 8(%rsi)
+    2bee: e9 47 ff ff ff               	jmp	0x2b3a <kolt_clr_token_create+0x13a>
+    2bf3: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    2bfe: 66 90                        	nop
+
+0000000000002c00 <kolt_clr_token_is_retired>:
+    2c00: f3 0f 1e fa                  	endbr64
+    2c04: 41 54                        	pushq	%r12
+    2c06: 45 31 e4                     	xorl	%r12d, %r12d
+    2c09: 55                           	pushq	%rbp
+    2c0a: 53                           	pushq	%rbx
+    2c0b: 48 85 ff                     	testq	%rdi, %rdi
+    2c0e: 74 49                        	je	0x2c59 <kolt_clr_token_is_retired+0x59>
+    2c10: 48 8d 2d 49 55 00 00         	leaq	21833(%rip), %rbp       # 0x8160 <g_ownership_mutex>
+    2c17: 48 89 fb                     	movq	%rdi, %rbx
+    2c1a: 48 89 ef                     	movq	%rbp, %rdi
+    2c1d: e8 0e f6 ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    2c22: 8b 15 18 66 00 00            	movl	26136(%rip), %edx       # 0x9240 <g_live_token_count>
+    2c28: 85 d2                        	testl	%edx, %edx
+    2c2a: 7e 3c                        	jle	0x2c68 <kolt_clr_token_is_retired+0x68>
+    2c2c: 48 8d 05 2d 66 00 00         	leaq	26157(%rip), %rax       # 0x9260 <g_live_tokens>
+    2c33: 8d 4a ff                     	leal	-1(%rdx), %ecx
+    2c36: 48 8d 50 08                  	leaq	8(%rax), %rdx
+    2c3a: 48 8d 14 ca                  	leaq	(%rdx,%rcx,8), %rdx
+    2c3e: eb 09                        	jmp	0x2c49 <kolt_clr_token_is_retired+0x49>
+    2c40: 48 83 c0 08                  	addq	$8, %rax
+    2c44: 48 39 d0                     	cmpq	%rdx, %rax
+    2c47: 74 1f                        	je	0x2c68 <kolt_clr_token_is_retired+0x68>
+    2c49: 48 3b 18                     	cmpq	(%rax), %rbx
+    2c4c: 75 f2                        	jne	0x2c40 <kolt_clr_token_is_retired+0x40>
+    2c4e: 48 89 ef                     	movq	%rbp, %rdi
+    2c51: 45 31 e4                     	xorl	%r12d, %r12d
+    2c54: e8 f7 f4 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2c59: 44 89 e0                     	movl	%r12d, %eax
+    2c5c: 5b                           	popq	%rbx
+    2c5d: 5d                           	popq	%rbp
+    2c5e: 41 5c                        	popq	%r12
+    2c60: c3                           	retq
+    2c61: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    2c68: 48 89 ef                     	movq	%rbp, %rdi
+    2c6b: e8 e0 f4 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2c70: 48 89 ef                     	movq	%rbp, %rdi
+    2c73: e8 b8 f5 ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    2c78: 8b 0d b2 5d 00 00            	movl	23986(%rip), %ecx       # 0x8a30 <g_retired_token_count>
+    2c7e: 48 8d 05 bb 5d 00 00         	leaq	23995(%rip), %rax       # 0x8a40 <g_retired_tokens>
+    2c85: 31 d2                        	xorl	%edx, %edx
+    2c87: 85 c9                        	testl	%ecx, %ecx
+    2c89: 7f 10                        	jg	0x2c9b <kolt_clr_token_is_retired+0x9b>
+    2c8b: eb 33                        	jmp	0x2cc0 <kolt_clr_token_is_retired+0xc0>
+    2c8d: 0f 1f 00                     	nopl	(%rax)
+    2c90: 83 c2 01                     	addl	$1, %edx
+    2c93: 48 83 c0 10                  	addq	$16, %rax
+    2c97: 39 d1                        	cmpl	%edx, %ecx
+    2c99: 74 25                        	je	0x2cc0 <kolt_clr_token_is_retired+0xc0>
+    2c9b: 48 3b 18                     	cmpq	(%rax), %rbx
+    2c9e: 75 f0                        	jne	0x2c90 <kolt_clr_token_is_retired+0x90>
+    2ca0: 41 bc 01 00 00 00            	movl	$1, %r12d
+    2ca6: 48 89 ef                     	movq	%rbp, %rdi
+    2ca9: e8 a2 f4 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2cae: 44 89 e0                     	movl	%r12d, %eax
+    2cb1: 5b                           	popq	%rbx
+    2cb2: 5d                           	popq	%rbp
+    2cb3: 41 5c                        	popq	%r12
+    2cb5: c3                           	retq
+    2cb6: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+    2cc0: 45 31 e4                     	xorl	%r12d, %r12d
+    2cc3: eb e1                        	jmp	0x2ca6 <kolt_clr_token_is_retired+0xa6>
+    2cc5: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+
+0000000000002cd0 <kolt_clr_token_retired_claim>:
+    2cd0: f3 0f 1e fa                  	endbr64
+    2cd4: 48 85 ff                     	testq	%rdi, %rdi
+    2cd7: 0f 84 c1 00 00 00            	je	0x2d9e <kolt_clr_token_retired_claim+0xce>
+    2cdd: 41 55                        	pushq	%r13
+    2cdf: 4c 8d 2d 7a 54 00 00         	leaq	21626(%rip), %r13       # 0x8160 <g_ownership_mutex>
+    2ce6: 41 54                        	pushq	%r12
+    2ce8: 49 89 fc                     	movq	%rdi, %r12
+    2ceb: 4c 89 ef                     	movq	%r13, %rdi
+    2cee: 55                           	pushq	%rbp
+    2cef: 53                           	pushq	%rbx
+    2cf0: 48 83 ec 08                  	subq	$8, %rsp
+    2cf4: e8 37 f5 ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    2cf9: 8b 15 31 5d 00 00            	movl	23857(%rip), %edx       # 0x8a30 <g_retired_token_count>
+    2cff: 85 d2                        	testl	%edx, %edx
+    2d01: 7e 6b                        	jle	0x2d6e <kolt_clr_token_retired_claim+0x9e>
+    2d03: 48 8d 2d 36 5d 00 00         	leaq	23862(%rip), %rbp       # 0x8a40 <g_retired_tokens>
+    2d0a: 31 db                        	xorl	%ebx, %ebx
+    2d0c: 48 89 e8                     	movq	%rbp, %rax
+    2d0f: eb 12                        	jmp	0x2d23 <kolt_clr_token_retired_claim+0x53>
+    2d11: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    2d18: 83 c3 01                     	addl	$1, %ebx
+    2d1b: 48 83 c0 10                  	addq	$16, %rax
+    2d1f: 39 d3                        	cmpl	%edx, %ebx
+    2d21: 74 4b                        	je	0x2d6e <kolt_clr_token_retired_claim+0x9e>
+    2d23: 4c 3b 20                     	cmpq	(%rax), %r12
+    2d26: 75 f0                        	jne	0x2d18 <kolt_clr_token_retired_claim+0x48>
+    2d28: 4c 89 ef                     	movq	%r13, %rdi
+    2d2b: e8 20 f4 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2d30: 4c 89 ef                     	movq	%r13, %rdi
+    2d33: e8 f8 f4 ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    2d38: 8b 15 02 65 00 00            	movl	25858(%rip), %edx       # 0x9240 <g_live_token_count>
+    2d3e: 85 d2                        	testl	%edx, %edx
+    2d40: 7e 3e                        	jle	0x2d80 <kolt_clr_token_retired_claim+0xb0>
+    2d42: 48 8d 05 17 65 00 00         	leaq	25879(%rip), %rax       # 0x9260 <g_live_tokens>
+    2d49: 8d 4a ff                     	leal	-1(%rdx), %ecx
+    2d4c: 48 8d 50 08                  	leaq	8(%rax), %rdx
+    2d50: 48 8d 14 ca                  	leaq	(%rdx,%rcx,8), %rdx
+    2d54: eb 13                        	jmp	0x2d69 <kolt_clr_token_retired_claim+0x99>
+    2d56: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+    2d60: 48 83 c0 08                  	addq	$8, %rax
+    2d64: 48 39 c2                     	cmpq	%rax, %rdx
+    2d67: 74 17                        	je	0x2d80 <kolt_clr_token_retired_claim+0xb0>
+    2d69: 4c 3b 20                     	cmpq	(%rax), %r12
+    2d6c: 75 f2                        	jne	0x2d60 <kolt_clr_token_retired_claim+0x90>
+    2d6e: 4c 89 ef                     	movq	%r13, %rdi
+    2d71: e8 da f3 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2d76: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    2d7b: eb 16                        	jmp	0x2d93 <kolt_clr_token_retired_claim+0xc3>
+    2d7d: 0f 1f 00                     	nopl	(%rax)
+    2d80: 48 63 db                     	movslq	%ebx, %rbx
+    2d83: 4c 89 ef                     	movq	%r13, %rdi
+    2d86: e8 c5 f3 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2d8b: 48 c1 e3 04                  	shlq	$4, %rbx
+    2d8f: 8b 44 1d 08                  	movl	8(%rbp,%rbx), %eax
+    2d93: 48 83 c4 08                  	addq	$8, %rsp
+    2d97: 5b                           	popq	%rbx
+    2d98: 5d                           	popq	%rbp
+    2d99: 41 5c                        	popq	%r12
+    2d9b: 41 5d                        	popq	%r13
+    2d9d: c3                           	retq
+    2d9e: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    2da3: c3                           	retq
+    2da4: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    2daf: 90                           	nop
+
+0000000000002db0 <kolt_clr_token_retired_trace>:
+    2db0: f3 0f 1e fa                  	endbr64
+    2db4: 41 54                        	pushq	%r12
+    2db6: 31 c0                        	xorl	%eax, %eax
+    2db8: 49 89 fc                     	movq	%rdi, %r12
+    2dbb: bf ba 00 00 00               	movl	$186, %edi
+    2dc0: 53                           	pushq	%rbx
+    2dc1: 89 f3                        	movl	%esi, %ebx
+    2dc3: 48 83 ec 08                  	subq	$8, %rsp
+    2dc7: e8 34 f3 ff ff               	callq	0x2100 <syscall@plt>
+    2dcc: 83 fb 02                     	cmpl	$2, %ebx
+    2dcf: bf 01 00 00 00               	movl	$1, %edi
+    2dd4: 48 8d 15 4a 31 00 00         	leaq	12618(%rip), %rdx       # 0x5f25 <syscall@GLIBC_2.2.5+0x5f25>
+    2ddb: 48 8d 0d 39 31 00 00         	leaq	12601(%rip), %rcx       # 0x5f1b <syscall@GLIBC_2.2.5+0x5f1b>
+    2de2: 41 89 c0                     	movl	%eax, %r8d
+    2de5: 48 8d 35 7c 28 00 00         	leaq	10364(%rip), %rsi       # 0x5668 <syscall@GLIBC_2.2.5+0x5668>
+    2dec: 48 0f 45 ca                  	cmovneq	%rdx, %rcx
+    2df0: 4c 89 e2                     	movq	%r12, %rdx
+    2df3: 31 c0                        	xorl	%eax, %eax
+    2df5: e8 96 f3 ff ff               	callq	0x2190 <__printf_chk@plt>
+    2dfa: 48 8b 05 df 51 00 00         	movq	20959(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    2e01: 48 8b 38                     	movq	(%rax), %rdi
+    2e04: 48 83 c4 08                  	addq	$8, %rsp
+    2e08: 5b                           	popq	%rbx
+    2e09: 41 5c                        	popq	%r12
+    2e0b: e9 60 f3 ff ff               	jmp	0x2170 <fflush@plt>
+
+0000000000002e10 <kolt_clr_token_ownership_try_resume>:
+    2e10: f3 0f 1e fa                  	endbr64
+    2e14: 41 56                        	pushq	%r14
+    2e16: 41 55                        	pushq	%r13
+    2e18: 49 89 fd                     	movq	%rdi, %r13
+    2e1b: 41 54                        	pushq	%r12
+    2e1d: 55                           	pushq	%rbp
+    2e1e: 48 8d 2d 3b 53 00 00         	leaq	21307(%rip), %rbp       # 0x8160 <g_ownership_mutex>
+    2e25: 53                           	pushq	%rbx
+    2e26: 48 89 ef                     	movq	%rbp, %rdi
+    2e29: e8 02 f4 ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    2e2e: 48 8b 05 b3 53 00 00         	movq	21427(%rip), %rax       # 0x81e8 <g_ownership_seq>
+    2e35: 4c 8d 60 01                  	leaq	1(%rax), %r12
+    2e39: 4c 89 25 a8 53 00 00         	movq	%r12, 21416(%rip)       # 0x81e8 <g_ownership_seq>
+    2e40: 4d 85 ed                     	testq	%r13, %r13
+    2e43: 0f 84 ff 01 00 00            	je	0x3048 <kolt_clr_token_ownership_try_resume+0x238>
+    2e49: 8b 0d a1 53 00 00            	movl	21409(%rip), %ecx       # 0x81f0 <g_ownership_count>
+    2e4f: 85 c9                        	testl	%ecx, %ecx
+    2e51: 0f 8e f1 01 00 00            	jle	0x3048 <kolt_clr_token_ownership_try_resume+0x238>
+    2e57: 4c 8d 35 a2 53 00 00         	leaq	21410(%rip), %r14       # 0x8200 <g_ownership>
+    2e5e: 31 c0                        	xorl	%eax, %eax
+    2e60: 4c 89 f2                     	movq	%r14, %rdx
+    2e63: eb 12                        	jmp	0x2e77 <kolt_clr_token_ownership_try_resume+0x67>
+    2e65: 0f 1f 00                     	nopl	(%rax)
+    2e68: 83 c0 01                     	addl	$1, %eax
+    2e6b: 48 83 c2 10                  	addq	$16, %rdx
+    2e6f: 39 c8                        	cmpl	%ecx, %eax
+    2e71: 0f 84 d1 01 00 00            	je	0x3048 <kolt_clr_token_ownership_try_resume+0x238>
+    2e77: 4c 3b 2a                     	cmpq	(%rdx), %r13
+    2e7a: 75 ec                        	jne	0x2e68 <kolt_clr_token_ownership_try_resume+0x58>
+    2e7c: 48 63 d8                     	movslq	%eax, %rbx
+    2e7f: 48 89 d8                     	movq	%rbx, %rax
+    2e82: 48 c1 e0 04                  	shlq	$4, %rax
+    2e86: 41 83 7c 06 08 02            	cmpl	$2, 8(%r14,%rax)
+    2e8c: 0f 84 66 01 00 00            	je	0x2ff8 <kolt_clr_token_ownership_try_resume+0x1e8>
+    2e92: 48 89 ef                     	movq	%rbp, %rdi
+    2e95: e8 96 f3 ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    2e9a: 8b 15 90 5b 00 00            	movl	23440(%rip), %edx       # 0x8a30 <g_retired_token_count>
+    2ea0: 85 d2                        	testl	%edx, %edx
+    2ea2: 7e 7c                        	jle	0x2f20 <kolt_clr_token_ownership_try_resume+0x110>
+    2ea4: 48 8d 05 95 5b 00 00         	leaq	23445(%rip), %rax       # 0x8a40 <g_retired_tokens>
+    2eab: 83 ea 01                     	subl	$1, %edx
+    2eae: 48 c1 e2 04                  	shlq	$4, %rdx
+    2eb2: 48 8d 48 10                  	leaq	16(%rax), %rcx
+    2eb6: 48 01 ca                     	addq	%rcx, %rdx
+    2eb9: eb 0e                        	jmp	0x2ec9 <kolt_clr_token_ownership_try_resume+0xb9>
+    2ebb: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+    2ec0: 48 83 c0 10                  	addq	$16, %rax
+    2ec4: 48 39 d0                     	cmpq	%rdx, %rax
+    2ec7: 74 57                        	je	0x2f20 <kolt_clr_token_ownership_try_resume+0x110>
+    2ec9: 4c 3b 28                     	cmpq	(%rax), %r13
+    2ecc: 75 f2                        	jne	0x2ec0 <kolt_clr_token_ownership_try_resume+0xb0>
+    2ece: 48 89 ef                     	movq	%rbp, %rdi
+    2ed1: e8 7a f2 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2ed6: bf ba 00 00 00               	movl	$186, %edi
+    2edb: 31 c0                        	xorl	%eax, %eax
+    2edd: e8 1e f2 ff ff               	callq	0x2100 <syscall@plt>
+    2ee2: 4c 89 e9                     	movq	%r13, %rcx
+    2ee5: 4c 89 e2                     	movq	%r12, %rdx
+    2ee8: 48 8d 35 21 29 00 00         	leaq	10529(%rip), %rsi       # 0x5810 <syscall@GLIBC_2.2.5+0x5810>
+    2eef: 41 89 c0                     	movl	%eax, %r8d
+    2ef2: bf 01 00 00 00               	movl	$1, %edi
+    2ef7: 31 c0                        	xorl	%eax, %eax
+    2ef9: e8 92 f2 ff ff               	callq	0x2190 <__printf_chk@plt>
+    2efe: 48 8b 05 db 50 00 00         	movq	20699(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    2f05: 48 8b 38                     	movq	(%rax), %rdi
+    2f08: e8 63 f2 ff ff               	callq	0x2170 <fflush@plt>
+    2f0d: 48 89 ef                     	movq	%rbp, %rdi
+    2f10: e8 3b f2 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2f15: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    2f1a: eb 79                        	jmp	0x2f95 <kolt_clr_token_ownership_try_resume+0x185>
+    2f1c: 0f 1f 40 00                  	nopl	(%rax)
+    2f20: 48 89 ef                     	movq	%rbp, %rdi
+    2f23: e8 28 f2 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2f28: 48 89 d8                     	movq	%rbx, %rax
+    2f2b: 48 c1 e0 04                  	shlq	$4, %rax
+    2f2f: 4c 01 f0                     	addq	%r14, %rax
+    2f32: 8b 50 08                     	movl	8(%rax), %edx
+    2f35: 85 d2                        	testl	%edx, %edx
+    2f37: 74 67                        	je	0x2fa0 <kolt_clr_token_ownership_try_resume+0x190>
+    2f39: 83 fa 01                     	cmpl	$1, %edx
+    2f3c: 48 8d 05 fb 2f 00 00         	leaq	12283(%rip), %rax       # 0x5f3e <syscall@GLIBC_2.2.5+0x5f3e>
+    2f43: bf ba 00 00 00               	movl	$186, %edi
+    2f48: 48 8d 1d e3 2f 00 00         	leaq	12259(%rip), %rbx       # 0x5f32 <syscall@GLIBC_2.2.5+0x5f32>
+    2f4f: 48 0f 45 d8                  	cmovneq	%rax, %rbx
+    2f53: 31 c0                        	xorl	%eax, %eax
+    2f55: e8 a6 f1 ff ff               	callq	0x2100 <syscall@plt>
+    2f5a: 4c 89 e9                     	movq	%r13, %rcx
+    2f5d: 4c 89 e2                     	movq	%r12, %rdx
+    2f60: bf 01 00 00 00               	movl	$1, %edi
+    2f65: 41 89 c0                     	movl	%eax, %r8d
+    2f68: 49 89 d9                     	movq	%rbx, %r9
+    2f6b: 48 8d 35 4e 28 00 00         	leaq	10318(%rip), %rsi       # 0x57c0 <syscall@GLIBC_2.2.5+0x57c0>
+    2f72: 31 c0                        	xorl	%eax, %eax
+    2f74: e8 17 f2 ff ff               	callq	0x2190 <__printf_chk@plt>
+    2f79: 48 8b 05 60 50 00 00         	movq	20576(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    2f80: 48 8b 38                     	movq	(%rax), %rdi
+    2f83: e8 e8 f1 ff ff               	callq	0x2170 <fflush@plt>
+    2f88: 48 89 ef                     	movq	%rbp, %rdi
+    2f8b: e8 c0 f1 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2f90: b8 02 00 00 00               	movl	$2, %eax
+    2f95: 5b                           	popq	%rbx
+    2f96: 5d                           	popq	%rbp
+    2f97: 41 5c                        	popq	%r12
+    2f99: 41 5d                        	popq	%r13
+    2f9b: 41 5e                        	popq	%r14
+    2f9d: c3                           	retq
+    2f9e: 66 90                        	nop
+    2fa0: c7 40 08 01 00 00 00         	movl	$1, 8(%rax)
+    2fa7: bf ba 00 00 00               	movl	$186, %edi
+    2fac: 31 c0                        	xorl	%eax, %eax
+    2fae: e8 4d f1 ff ff               	callq	0x2100 <syscall@plt>
+    2fb3: 4c 89 e9                     	movq	%r13, %rcx
+    2fb6: 4c 89 e2                     	movq	%r12, %rdx
+    2fb9: bf 01 00 00 00               	movl	$1, %edi
+    2fbe: 41 89 c0                     	movl	%eax, %r8d
+    2fc1: 48 8d 35 98 27 00 00         	leaq	10136(%rip), %rsi       # 0x5760 <syscall@GLIBC_2.2.5+0x5760>
+    2fc8: 31 c0                        	xorl	%eax, %eax
+    2fca: e8 c1 f1 ff ff               	callq	0x2190 <__printf_chk@plt>
+    2fcf: 48 8b 05 0a 50 00 00         	movq	20490(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    2fd6: 48 8b 38                     	movq	(%rax), %rdi
+    2fd9: e8 92 f1 ff ff               	callq	0x2170 <fflush@plt>
+    2fde: 48 89 ef                     	movq	%rbp, %rdi
+    2fe1: e8 6a f1 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    2fe6: 5b                           	popq	%rbx
+    2fe7: b8 01 00 00 00               	movl	$1, %eax
+    2fec: 5d                           	popq	%rbp
+    2fed: 41 5c                        	popq	%r12
+    2fef: 41 5d                        	popq	%r13
+    2ff1: 41 5e                        	popq	%r14
+    2ff3: c3                           	retq
+    2ff4: 0f 1f 40 00                  	nopl	(%rax)
+    2ff8: bf ba 00 00 00               	movl	$186, %edi
+    2ffd: 31 c0                        	xorl	%eax, %eax
+    2fff: e8 fc f0 ff ff               	callq	0x2100 <syscall@plt>
+    3004: 4c 89 e9                     	movq	%r13, %rcx
+    3007: 4c 89 e2                     	movq	%r12, %rdx
+    300a: bf 01 00 00 00               	movl	$1, %edi
+    300f: 41 89 c0                     	movl	%eax, %r8d
+    3012: 48 8d 35 df 26 00 00         	leaq	9951(%rip), %rsi        # 0x56f8 <syscall@GLIBC_2.2.5+0x56f8>
+    3019: 31 c0                        	xorl	%eax, %eax
+    301b: e8 70 f1 ff ff               	callq	0x2190 <__printf_chk@plt>
+    3020: 48 8b 05 b9 4f 00 00         	movq	20409(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    3027: 48 8b 38                     	movq	(%rax), %rdi
+    302a: e8 41 f1 ff ff               	callq	0x2170 <fflush@plt>
+    302f: 48 89 ef                     	movq	%rbp, %rdi
+    3032: e8 19 f1 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    3037: 5b                           	popq	%rbx
+    3038: 31 c0                        	xorl	%eax, %eax
+    303a: 5d                           	popq	%rbp
+    303b: 41 5c                        	popq	%r12
+    303d: 41 5d                        	popq	%r13
+    303f: 41 5e                        	popq	%r14
+    3041: c3                           	retq
+    3042: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+    3048: bf ba 00 00 00               	movl	$186, %edi
+    304d: 31 c0                        	xorl	%eax, %eax
+    304f: e8 ac f0 ff ff               	callq	0x2100 <syscall@plt>
+    3054: 4c 89 e9                     	movq	%r13, %rcx
+    3057: 4c 89 e2                     	movq	%r12, %rdx
+    305a: 48 8d 35 47 26 00 00         	leaq	9799(%rip), %rsi        # 0x56a8 <syscall@GLIBC_2.2.5+0x56a8>
+    3061: 41 89 c0                     	movl	%eax, %r8d
+    3064: e9 89 fe ff ff               	jmp	0x2ef2 <kolt_clr_token_ownership_try_resume+0xe2>
+    3069: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+0000000000003070 <kolt_clr_token_ownership_refused_trace>:
+    3070: f3 0f 1e fa                  	endbr64
+    3074: 41 54                        	pushq	%r12
+    3076: 31 c0                        	xorl	%eax, %eax
+    3078: 49 89 fc                     	movq	%rdi, %r12
+    307b: bf ba 00 00 00               	movl	$186, %edi
+    3080: e8 7b f0 ff ff               	callq	0x2100 <syscall@plt>
+    3085: 4c 89 e2                     	movq	%r12, %rdx
+    3088: bf 01 00 00 00               	movl	$1, %edi
+    308d: 48 8d 35 cc 27 00 00         	leaq	10188(%rip), %rsi       # 0x5860 <syscall@GLIBC_2.2.5+0x5860>
+    3094: 89 c1                        	movl	%eax, %ecx
+    3096: 31 c0                        	xorl	%eax, %eax
+    3098: e8 f3 f0 ff ff               	callq	0x2190 <__printf_chk@plt>
+    309d: 48 8b 05 3c 4f 00 00         	movq	20284(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    30a4: 41 5c                        	popq	%r12
+    30a6: 48 8b 38                     	movq	(%rax), %rdi
+    30a9: e9 c2 f0 ff ff               	jmp	0x2170 <fflush@plt>
+    30ae: 66 90                        	nop
+
+00000000000030b0 <kolt_clr_token_ownership_close_for_teardown>:
+    30b0: f3 0f 1e fa                  	endbr64
+    30b4: 41 56                        	pushq	%r14
+    30b6: 41 55                        	pushq	%r13
+    30b8: 41 54                        	pushq	%r12
+    30ba: 49 89 fc                     	movq	%rdi, %r12
+    30bd: 55                           	pushq	%rbp
+    30be: 48 8d 2d 9b 50 00 00         	leaq	20635(%rip), %rbp       # 0x8160 <g_ownership_mutex>
+    30c5: 48 89 ef                     	movq	%rbp, %rdi
+    30c8: 48 83 ec 08                  	subq	$8, %rsp
+    30cc: e8 5f f1 ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    30d1: 48 8b 05 10 51 00 00         	movq	20752(%rip), %rax       # 0x81e8 <g_ownership_seq>
+    30d8: 4c 8d 70 01                  	leaq	1(%rax), %r14
+    30dc: 4c 89 35 05 51 00 00         	movq	%r14, 20741(%rip)       # 0x81e8 <g_ownership_seq>
+    30e3: 4d 85 e4                     	testq	%r12, %r12
+    30e6: 0f 84 54 01 00 00            	je	0x3240 <kolt_clr_token_ownership_close_for_teardown+0x190>
+    30ec: 8b 0d fe 50 00 00            	movl	20734(%rip), %ecx       # 0x81f0 <g_ownership_count>
+    30f2: 85 c9                        	testl	%ecx, %ecx
+    30f4: 0f 8e 46 01 00 00            	jle	0x3240 <kolt_clr_token_ownership_close_for_teardown+0x190>
+    30fa: 48 8d 35 ff 50 00 00         	leaq	20735(%rip), %rsi       # 0x8200 <g_ownership>
+    3101: 31 c0                        	xorl	%eax, %eax
+    3103: 48 89 f2                     	movq	%rsi, %rdx
+    3106: eb 17                        	jmp	0x311f <kolt_clr_token_ownership_close_for_teardown+0x6f>
+    3108: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+    3110: 83 c0 01                     	addl	$1, %eax
+    3113: 48 83 c2 10                  	addq	$16, %rdx
+    3117: 39 c8                        	cmpl	%ecx, %eax
+    3119: 0f 84 21 01 00 00            	je	0x3240 <kolt_clr_token_ownership_close_for_teardown+0x190>
+    311f: 4c 3b 22                     	cmpq	(%rdx), %r12
+    3122: 75 ec                        	jne	0x3110 <kolt_clr_token_ownership_close_for_teardown+0x60>
+    3124: 48 98                        	cltq
+    3126: 48 c1 e0 04                  	shlq	$4, %rax
+    312a: 48 01 c6                     	addq	%rax, %rsi
+    312d: 44 8b 6e 08                  	movl	8(%rsi), %r13d
+    3131: 45 85 ed                     	testl	%r13d, %r13d
+    3134: 74 6a                        	je	0x31a0 <kolt_clr_token_ownership_close_for_teardown+0xf0>
+    3136: bf ba 00 00 00               	movl	$186, %edi
+    313b: 31 c0                        	xorl	%eax, %eax
+    313d: 41 83 fd 01                  	cmpl	$1, %r13d
+    3141: 0f 84 c9 00 00 00            	je	0x3210 <kolt_clr_token_ownership_close_for_teardown+0x160>
+    3147: 41 83 fd 03                  	cmpl	$3, %r13d
+    314b: 0f 84 8f 00 00 00            	je	0x31e0 <kolt_clr_token_ownership_close_for_teardown+0x130>
+    3151: e8 aa ef ff ff               	callq	0x2100 <syscall@plt>
+    3156: 4c 89 e1                     	movq	%r12, %rcx
+    3159: 4c 89 f2                     	movq	%r14, %rdx
+    315c: bf 01 00 00 00               	movl	$1, %edi
+    3161: 41 89 c0                     	movl	%eax, %r8d
+    3164: 48 8d 35 dd 28 00 00         	leaq	10461(%rip), %rsi       # 0x5a48 <syscall@GLIBC_2.2.5+0x5a48>
+    316b: 31 c0                        	xorl	%eax, %eax
+    316d: 45 31 ed                     	xorl	%r13d, %r13d
+    3170: e8 1b f0 ff ff               	callq	0x2190 <__printf_chk@plt>
+    3175: 48 8b 05 64 4e 00 00         	movq	20068(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    317c: 48 8b 38                     	movq	(%rax), %rdi
+    317f: e8 ec ef ff ff               	callq	0x2170 <fflush@plt>
+    3184: 48 89 ef                     	movq	%rbp, %rdi
+    3187: e8 c4 ef ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    318c: 48 83 c4 08                  	addq	$8, %rsp
+    3190: 44 89 e8                     	movl	%r13d, %eax
+    3193: 5d                           	popq	%rbp
+    3194: 41 5c                        	popq	%r12
+    3196: 41 5d                        	popq	%r13
+    3198: 41 5e                        	popq	%r14
+    319a: c3                           	retq
+    319b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+    31a0: c7 46 08 02 00 00 00         	movl	$2, 8(%rsi)
+    31a7: bf ba 00 00 00               	movl	$186, %edi
+    31ac: 31 c0                        	xorl	%eax, %eax
+    31ae: 41 bd 01 00 00 00            	movl	$1, %r13d
+    31b4: e8 47 ef ff ff               	callq	0x2100 <syscall@plt>
+    31b9: 4c 89 e1                     	movq	%r12, %rcx
+    31bc: 4c 89 f2                     	movq	%r14, %rdx
+    31bf: bf 01 00 00 00               	movl	$1, %edi
+    31c4: 41 89 c0                     	movl	%eax, %r8d
+    31c7: 48 8d 35 3a 27 00 00         	leaq	10042(%rip), %rsi       # 0x5908 <syscall@GLIBC_2.2.5+0x5908>
+    31ce: 31 c0                        	xorl	%eax, %eax
+    31d0: e8 bb ef ff ff               	callq	0x2190 <__printf_chk@plt>
+    31d5: eb 9e                        	jmp	0x3175 <kolt_clr_token_ownership_close_for_teardown+0xc5>
+    31d7: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+    31e0: e8 1b ef ff ff               	callq	0x2100 <syscall@plt>
+    31e5: 4c 89 e1                     	movq	%r12, %rcx
+    31e8: 4c 89 f2                     	movq	%r14, %rdx
+    31eb: bf 01 00 00 00               	movl	$1, %edi
+    31f0: 41 89 c0                     	movl	%eax, %r8d
+    31f3: 48 8d 35 e6 27 00 00         	leaq	10214(%rip), %rsi       # 0x59e0 <syscall@GLIBC_2.2.5+0x59e0>
+    31fa: 31 c0                        	xorl	%eax, %eax
+    31fc: e8 8f ef ff ff               	callq	0x2190 <__printf_chk@plt>
+    3201: e9 6f ff ff ff               	jmp	0x3175 <kolt_clr_token_ownership_close_for_teardown+0xc5>
+    3206: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+    3210: e8 eb ee ff ff               	callq	0x2100 <syscall@plt>
+    3215: 4c 89 e1                     	movq	%r12, %rcx
+    3218: 4c 89 f2                     	movq	%r14, %rdx
+    321b: bf 01 00 00 00               	movl	$1, %edi
+    3220: 41 89 c0                     	movl	%eax, %r8d
+    3223: 48 8d 35 46 27 00 00         	leaq	10054(%rip), %rsi       # 0x5970 <syscall@GLIBC_2.2.5+0x5970>
+    322a: 31 c0                        	xorl	%eax, %eax
+    322c: 41 bd 02 00 00 00            	movl	$2, %r13d
+    3232: e8 59 ef ff ff               	callq	0x2190 <__printf_chk@plt>
+    3237: e9 39 ff ff ff               	jmp	0x3175 <kolt_clr_token_ownership_close_for_teardown+0xc5>
+    323c: 0f 1f 40 00                  	nopl	(%rax)
+    3240: bf ba 00 00 00               	movl	$186, %edi
+    3245: 31 c0                        	xorl	%eax, %eax
+    3247: 41 bd ff ff ff ff            	movl	$4294967295, %r13d      # imm = 0xFFFFFFFF
+    324d: e8 ae ee ff ff               	callq	0x2100 <syscall@plt>
+    3252: 4c 89 e1                     	movq	%r12, %rcx
+    3255: 4c 89 f2                     	movq	%r14, %rdx
+    3258: bf 01 00 00 00               	movl	$1, %edi
+    325d: 41 89 c0                     	movl	%eax, %r8d
+    3260: 48 8d 35 59 26 00 00         	leaq	9817(%rip), %rsi        # 0x58c0 <syscall@GLIBC_2.2.5+0x58c0>
+    3267: 31 c0                        	xorl	%eax, %eax
+    3269: e8 22 ef ff ff               	callq	0x2190 <__printf_chk@plt>
+    326e: 48 8b 05 6b 4d 00 00         	movq	19819(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    3275: 48 8b 38                     	movq	(%rax), %rdi
+    3278: e8 f3 ee ff ff               	callq	0x2170 <fflush@plt>
+    327d: 48 89 ef                     	movq	%rbp, %rdi
+    3280: e8 cb ee ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    3285: e9 02 ff ff ff               	jmp	0x318c <kolt_clr_token_ownership_close_for_teardown+0xdc>
+    328a: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+
+0000000000003290 <kolt_clr_token_ownership_wait_resume_done>:
+    3290: f3 0f 1e fa                  	endbr64
+    3294: 41 57                        	pushq	%r15
+    3296: 49 89 ff                     	movq	%rdi, %r15
+    3299: 41 56                        	pushq	%r14
+    329b: 41 55                        	pushq	%r13
+    329d: 41 54                        	pushq	%r12
+    329f: 4c 8d 25 ba 4e 00 00         	leaq	20154(%rip), %r12       # 0x8160 <g_ownership_mutex>
+    32a6: 55                           	pushq	%rbp
+    32a7: 4c 89 e7                     	movq	%r12, %rdi
+    32aa: 53                           	pushq	%rbx
+    32ab: 48 83 ec 18                  	subq	$24, %rsp
+    32af: e8 7c ef ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    32b4: 48 8b 05 2d 4f 00 00         	movq	20269(%rip), %rax       # 0x81e8 <g_ownership_seq>
+    32bb: 48 83 c0 01                  	addq	$1, %rax
+    32bf: 48 89 44 24 08               	movq	%rax, 8(%rsp)
+    32c4: 48 89 05 1d 4f 00 00         	movq	%rax, 20253(%rip)       # 0x81e8 <g_ownership_seq>
+    32cb: 4d 85 ff                     	testq	%r15, %r15
+    32ce: 0f 84 4c 01 00 00            	je	0x3420 <kolt_clr_token_ownership_wait_resume_done+0x190>
+    32d4: 8b 35 16 4f 00 00            	movl	20246(%rip), %esi       # 0x81f0 <g_ownership_count>
+    32da: 85 f6                        	testl	%esi, %esi
+    32dc: 0f 8e 3e 01 00 00            	jle	0x3420 <kolt_clr_token_ownership_wait_resume_done+0x190>
+    32e2: 48 8d 2d 17 4f 00 00         	leaq	20247(%rip), %rbp       # 0x8200 <g_ownership>
+    32e9: 31 c0                        	xorl	%eax, %eax
+    32eb: 48 89 ea                     	movq	%rbp, %rdx
+    32ee: eb 0f                        	jmp	0x32ff <kolt_clr_token_ownership_wait_resume_done+0x6f>
+    32f0: 83 c0 01                     	addl	$1, %eax
+    32f3: 48 83 c2 10                  	addq	$16, %rdx
+    32f7: 39 f0                        	cmpl	%esi, %eax
+    32f9: 0f 84 21 01 00 00            	je	0x3420 <kolt_clr_token_ownership_wait_resume_done+0x190>
+    32ff: 4c 3b 3a                     	cmpq	(%rdx), %r15
+    3302: 75 ec                        	jne	0x32f0 <kolt_clr_token_ownership_wait_resume_done+0x60>
+    3304: 48 63 d8                     	movslq	%eax, %rbx
+    3307: 48 c1 e3 04                  	shlq	$4, %rbx
+    330b: 4c 8d 74 1d 00               	leaq	(%rbp,%rbx), %r14
+    3310: 45 8b 6e 08                  	movl	8(%r14), %r13d
+    3314: 41 83 fd 01                  	cmpl	$1, %r13d
+    3318: 0f 85 a2 00 00 00            	jne	0x33c0 <kolt_clr_token_ownership_wait_resume_done+0x130>
+    331e: bf ba 00 00 00               	movl	$186, %edi
+    3323: 31 c0                        	xorl	%eax, %eax
+    3325: e8 d6 ed ff ff               	callq	0x2100 <syscall@plt>
+    332a: 48 8b 54 24 08               	movq	8(%rsp), %rdx
+    332f: 4c 89 f9                     	movq	%r15, %rcx
+    3332: 48 8d 35 c7 27 00 00         	leaq	10183(%rip), %rsi       # 0x5b00 <syscall@GLIBC_2.2.5+0x5b00>
+    3339: 41 89 c0                     	movl	%eax, %r8d
+    333c: bf 01 00 00 00               	movl	$1, %edi
+    3341: 31 c0                        	xorl	%eax, %eax
+    3343: e8 48 ee ff ff               	callq	0x2190 <__printf_chk@plt>
+    3348: 48 8b 05 91 4c 00 00         	movq	19601(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    334f: 48 8b 38                     	movq	(%rax), %rdi
+    3352: e8 19 ee ff ff               	callq	0x2170 <fflush@plt>
+    3357: 41 83 7e 08 01               	cmpl	$1, 8(%r14)
+    335c: 75 1c                        	jne	0x337a <kolt_clr_token_ownership_wait_resume_done+0xea>
+    335e: 4c 8d 35 9b 56 00 00         	leaq	22171(%rip), %r14       # 0x8a00 <g_ownership_cond>
+    3365: 0f 1f 00                     	nopl	(%rax)
+    3368: 4c 89 e6                     	movq	%r12, %rsi
+    336b: 4c 89 f7                     	movq	%r14, %rdi
+    336e: e8 1d ed ff ff               	callq	0x2090 <pthread_cond_wait@plt>
+    3373: 83 7c 1d 08 01               	cmpl	$1, 8(%rbp,%rbx)
+    3378: 74 ee                        	je	0x3368 <kolt_clr_token_ownership_wait_resume_done+0xd8>
+    337a: bf ba 00 00 00               	movl	$186, %edi
+    337f: 31 c0                        	xorl	%eax, %eax
+    3381: e8 7a ed ff ff               	callq	0x2100 <syscall@plt>
+    3386: 48 8b 54 24 08               	movq	8(%rsp), %rdx
+    338b: 4c 89 f9                     	movq	%r15, %rcx
+    338e: 48 8d 35 bb 27 00 00         	leaq	10171(%rip), %rsi       # 0x5b50 <syscall@GLIBC_2.2.5+0x5b50>
+    3395: 41 89 c0                     	movl	%eax, %r8d
+    3398: bf 01 00 00 00               	movl	$1, %edi
+    339d: 31 c0                        	xorl	%eax, %eax
+    339f: e8 ec ed ff ff               	callq	0x2190 <__printf_chk@plt>
+    33a4: 48 8b 05 35 4c 00 00         	movq	19509(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    33ab: 48 8b 38                     	movq	(%rax), %rdi
+    33ae: e8 bd ed ff ff               	callq	0x2170 <fflush@plt>
+    33b3: 4c 89 e7                     	movq	%r12, %rdi
+    33b6: e8 95 ed ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    33bb: eb 4a                        	jmp	0x3407 <kolt_clr_token_ownership_wait_resume_done+0x177>
+    33bd: 0f 1f 00                     	nopl	(%rax)
+    33c0: bf ba 00 00 00               	movl	$186, %edi
+    33c5: 31 c0                        	xorl	%eax, %eax
+    33c7: e8 34 ed ff ff               	callq	0x2100 <syscall@plt>
+    33cc: 48 8b 54 24 08               	movq	8(%rsp), %rdx
+    33d1: 45 89 e9                     	movl	%r13d, %r9d
+    33d4: 4c 89 f9                     	movq	%r15, %rcx
+    33d7: 41 89 c0                     	movl	%eax, %r8d
+    33da: 48 8d 35 cf 26 00 00         	leaq	9935(%rip), %rsi        # 0x5ab0 <syscall@GLIBC_2.2.5+0x5ab0>
+    33e1: 31 c0                        	xorl	%eax, %eax
+    33e3: 45 31 ed                     	xorl	%r13d, %r13d
+    33e6: bf 01 00 00 00               	movl	$1, %edi
+    33eb: e8 a0 ed ff ff               	callq	0x2190 <__printf_chk@plt>
+    33f0: 48 8b 05 e9 4b 00 00         	movq	19433(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    33f7: 48 8b 38                     	movq	(%rax), %rdi
+    33fa: e8 71 ed ff ff               	callq	0x2170 <fflush@plt>
+    33ff: 4c 89 e7                     	movq	%r12, %rdi
+    3402: e8 49 ed ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    3407: 48 83 c4 18                  	addq	$24, %rsp
+    340b: 44 89 e8                     	movl	%r13d, %eax
+    340e: 5b                           	popq	%rbx
+    340f: 5d                           	popq	%rbp
+    3410: 41 5c                        	popq	%r12
+    3412: 41 5d                        	popq	%r13
+    3414: 41 5e                        	popq	%r14
+    3416: 41 5f                        	popq	%r15
+    3418: c3                           	retq
+    3419: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    3420: 4c 89 e7                     	movq	%r12, %rdi
+    3423: 41 bd ff ff ff ff            	movl	$4294967295, %r13d      # imm = 0xFFFFFFFF
+    3429: e8 22 ed ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    342e: eb d7                        	jmp	0x3407 <kolt_clr_token_ownership_wait_resume_done+0x177>
+
+0000000000003430 <kolt_clr_token_ownership_release_resume>:
+    3430: f3 0f 1e fa                  	endbr64
+    3434: 41 56                        	pushq	%r14
+    3436: 41 55                        	pushq	%r13
+    3438: 41 54                        	pushq	%r12
+    343a: 49 89 fc                     	movq	%rdi, %r12
+    343d: 55                           	pushq	%rbp
+    343e: 48 8d 2d 1b 4d 00 00         	leaq	19739(%rip), %rbp       # 0x8160 <g_ownership_mutex>
+    3445: 48 89 ef                     	movq	%rbp, %rdi
+    3448: 48 83 ec 08                  	subq	$8, %rsp
+    344c: e8 df ed ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    3451: 48 8b 05 90 4d 00 00         	movq	19856(%rip), %rax       # 0x81e8 <g_ownership_seq>
+    3458: 4c 8d 68 01                  	leaq	1(%rax), %r13
+    345c: 4c 89 2d 85 4d 00 00         	movq	%r13, 19845(%rip)       # 0x81e8 <g_ownership_seq>
+    3463: 4d 85 e4                     	testq	%r12, %r12
+    3466: 0f 84 a4 00 00 00            	je	0x3510 <kolt_clr_token_ownership_release_resume+0xe0>
+    346c: 8b 0d 7e 4d 00 00            	movl	19838(%rip), %ecx       # 0x81f0 <g_ownership_count>
+    3472: 85 c9                        	testl	%ecx, %ecx
+    3474: 0f 8e 96 00 00 00            	jle	0x3510 <kolt_clr_token_ownership_release_resume+0xe0>
+    347a: 48 8d 35 7f 4d 00 00         	leaq	19839(%rip), %rsi       # 0x8200 <g_ownership>
+    3481: 31 c0                        	xorl	%eax, %eax
+    3483: 48 89 f2                     	movq	%rsi, %rdx
+    3486: eb 13                        	jmp	0x349b <kolt_clr_token_ownership_release_resume+0x6b>
+    3488: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+    3490: 83 c0 01                     	addl	$1, %eax
+    3493: 48 83 c2 10                  	addq	$16, %rdx
+    3497: 39 c8                        	cmpl	%ecx, %eax
+    3499: 74 75                        	je	0x3510 <kolt_clr_token_ownership_release_resume+0xe0>
+    349b: 4c 3b 22                     	cmpq	(%rdx), %r12
+    349e: 75 f0                        	jne	0x3490 <kolt_clr_token_ownership_release_resume+0x60>
+    34a0: 48 98                        	cltq
+    34a2: 48 c1 e0 04                  	shlq	$4, %rax
+    34a6: 48 01 c6                     	addq	%rax, %rsi
+    34a9: 44 8b 76 08                  	movl	8(%rsi), %r14d
+    34ad: 41 83 fe 01                  	cmpl	$1, %r14d
+    34b1: 75 63                        	jne	0x3516 <kolt_clr_token_ownership_release_resume+0xe6>
+    34b3: c7 46 08 03 00 00 00         	movl	$3, 8(%rsi)
+    34ba: bf ba 00 00 00               	movl	$186, %edi
+    34bf: 31 c0                        	xorl	%eax, %eax
+    34c1: e8 3a ec ff ff               	callq	0x2100 <syscall@plt>
+    34c6: 4c 89 e1                     	movq	%r12, %rcx
+    34c9: 4c 89 ea                     	movq	%r13, %rdx
+    34cc: bf 01 00 00 00               	movl	$1, %edi
+    34d1: 41 89 c0                     	movl	%eax, %r8d
+    34d4: 48 8d 35 cd 26 00 00         	leaq	9933(%rip), %rsi        # 0x5ba8 <syscall@GLIBC_2.2.5+0x5ba8>
+    34db: 31 c0                        	xorl	%eax, %eax
+    34dd: e8 ae ec ff ff               	callq	0x2190 <__printf_chk@plt>
+    34e2: 48 8b 05 f7 4a 00 00         	movq	19191(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    34e9: 48 8b 38                     	movq	(%rax), %rdi
+    34ec: e8 7f ec ff ff               	callq	0x2170 <fflush@plt>
+    34f1: 48 8d 3d 08 55 00 00         	leaq	21768(%rip), %rdi       # 0x8a00 <g_ownership_cond>
+    34f8: e8 73 eb ff ff               	callq	0x2070 <pthread_cond_broadcast@plt>
+    34fd: 48 89 ef                     	movq	%rbp, %rdi
+    3500: e8 4b ec ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    3505: eb 54                        	jmp	0x355b <kolt_clr_token_ownership_release_resume+0x12b>
+    3507: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+    3510: 41 be ff ff ff ff            	movl	$4294967295, %r14d      # imm = 0xFFFFFFFF
+    3516: bf ba 00 00 00               	movl	$186, %edi
+    351b: 31 c0                        	xorl	%eax, %eax
+    351d: e8 de eb ff ff               	callq	0x2100 <syscall@plt>
+    3522: 45 89 f1                     	movl	%r14d, %r9d
+    3525: 4c 89 e1                     	movq	%r12, %rcx
+    3528: 4c 89 ea                     	movq	%r13, %rdx
+    352b: 41 89 c0                     	movl	%eax, %r8d
+    352e: 48 8d 35 e3 26 00 00         	leaq	9955(%rip), %rsi        # 0x5c18 <syscall@GLIBC_2.2.5+0x5c18>
+    3535: 31 c0                        	xorl	%eax, %eax
+    3537: 45 31 f6                     	xorl	%r14d, %r14d
+    353a: bf 01 00 00 00               	movl	$1, %edi
+    353f: e8 4c ec ff ff               	callq	0x2190 <__printf_chk@plt>
+    3544: 48 8b 05 95 4a 00 00         	movq	19093(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    354b: 48 8b 38                     	movq	(%rax), %rdi
+    354e: e8 1d ec ff ff               	callq	0x2170 <fflush@plt>
+    3553: 48 89 ef                     	movq	%rbp, %rdi
+    3556: e8 f5 eb ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    355b: 48 83 c4 08                  	addq	$8, %rsp
+    355f: 44 89 f0                     	movl	%r14d, %eax
+    3562: 5d                           	popq	%rbp
+    3563: 41 5c                        	popq	%r12
+    3565: 41 5d                        	popq	%r13
+    3567: 41 5e                        	popq	%r14
+    3569: c3                           	retq
+    356a: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+
+0000000000003570 <kolt_clr_token_ownership_state>:
+    3570: f3 0f 1e fa                  	endbr64
+    3574: 41 54                        	pushq	%r12
+    3576: 55                           	pushq	%rbp
+    3577: 48 8d 2d e2 4b 00 00         	leaq	19426(%rip), %rbp       # 0x8160 <g_ownership_mutex>
+    357e: 53                           	pushq	%rbx
+    357f: 48 89 fb                     	movq	%rdi, %rbx
+    3582: 48 89 ef                     	movq	%rbp, %rdi
+    3585: e8 a6 ec ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    358a: 48 85 db                     	testq	%rbx, %rbx
+    358d: 74 51                        	je	0x35e0 <kolt_clr_token_ownership_state+0x70>
+    358f: 8b 0d 5b 4c 00 00            	movl	19547(%rip), %ecx       # 0x81f0 <g_ownership_count>
+    3595: 85 c9                        	testl	%ecx, %ecx
+    3597: 7e 47                        	jle	0x35e0 <kolt_clr_token_ownership_state+0x70>
+    3599: 48 8d 35 60 4c 00 00         	leaq	19552(%rip), %rsi       # 0x8200 <g_ownership>
+    35a0: 31 c0                        	xorl	%eax, %eax
+    35a2: 48 89 f2                     	movq	%rsi, %rdx
+    35a5: eb 14                        	jmp	0x35bb <kolt_clr_token_ownership_state+0x4b>
+    35a7: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+    35b0: 83 c0 01                     	addl	$1, %eax
+    35b3: 48 83 c2 10                  	addq	$16, %rdx
+    35b7: 39 c8                        	cmpl	%ecx, %eax
+    35b9: 74 25                        	je	0x35e0 <kolt_clr_token_ownership_state+0x70>
+    35bb: 48 3b 1a                     	cmpq	(%rdx), %rbx
+    35be: 75 f0                        	jne	0x35b0 <kolt_clr_token_ownership_state+0x40>
+    35c0: 48 98                        	cltq
+    35c2: 48 89 ef                     	movq	%rbp, %rdi
+    35c5: 48 c1 e0 04                  	shlq	$4, %rax
+    35c9: 44 8b 64 06 08               	movl	8(%rsi,%rax), %r12d
+    35ce: e8 7d eb ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    35d3: 5b                           	popq	%rbx
+    35d4: 5d                           	popq	%rbp
+    35d5: 44 89 e0                     	movl	%r12d, %eax
+    35d8: 41 5c                        	popq	%r12
+    35da: c3                           	retq
+    35db: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+    35e0: 41 bc ff ff ff ff            	movl	$4294967295, %r12d      # imm = 0xFFFFFFFF
+    35e6: 48 89 ef                     	movq	%rbp, %rdi
+    35e9: e8 62 eb ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    35ee: 44 89 e0                     	movl	%r12d, %eax
+    35f1: 5b                           	popq	%rbx
+    35f2: 5d                           	popq	%rbp
+    35f3: 41 5c                        	popq	%r12
+    35f5: c3                           	retq
+    35f6: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+
+0000000000003600 <kolt_clr_last_token>:
+    3600: f3 0f 1e fa                  	endbr64
+    3604: 48 8b 05 cd 4b 00 00         	movq	19405(%rip), %rax       # 0x81d8 <g_last_token>
+    360b: c3                           	retq
+    360c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003610 <kolt_clr_token_result>:
+    3610: f3 0f 1e fa                  	endbr64
+    3614: 31 c0                        	xorl	%eax, %eax
+    3616: 48 85 ff                     	testq	%rdi, %rdi
+    3619: 74 03                        	je	0x361e <kolt_clr_token_result+0xe>
+    361b: 8b 47 10                     	movl	16(%rdi), %eax
+    361e: c3                           	retq
+    361f: 90                           	nop
+
+0000000000003620 <kolt_clr_token_done>:
+    3620: f3 0f 1e fa                  	endbr64
+    3624: 31 c0                        	xorl	%eax, %eax
+    3626: 48 85 ff                     	testq	%rdi, %rdi
+    3629: 74 03                        	je	0x362e <kolt_clr_token_done+0xe>
+    362b: 8b 47 14                     	movl	20(%rdi), %eax
+    362e: c3                           	retq
+    362f: 90                           	nop
+
+0000000000003630 <kolt_clr_token_claim_count>:
+    3630: f3 0f 1e fa                  	endbr64
+    3634: 31 c0                        	xorl	%eax, %eax
+    3636: 48 85 ff                     	testq	%rdi, %rdi
+    3639: 74 03                        	je	0x363e <kolt_clr_token_claim_count+0xe>
+    363b: 8b 47 18                     	movl	24(%rdi), %eax
+    363e: c3                           	retq
+    363f: 90                           	nop
+
+0000000000003640 <kolt_clr_token_child_done>:
+    3640: f3 0f 1e fa                  	endbr64
+    3644: 31 c0                        	xorl	%eax, %eax
+    3646: 48 85 ff                     	testq	%rdi, %rdi
+    3649: 74 03                        	je	0x364e <kolt_clr_token_child_done+0xe>
+    364b: 8b 47 1c                     	movl	28(%rdi), %eax
+    364e: c3                           	retq
+    364f: 90                           	nop
+
+0000000000003650 <kolt_clr_token_child>:
+    3650: f3 0f 1e fa                  	endbr64
+    3654: 48 85 ff                     	testq	%rdi, %rdi
+    3657: 74 07                        	je	0x3660 <kolt_clr_token_child+0x10>
+    3659: 48 8b 07                     	movq	(%rdi), %rax
+    365c: c3                           	retq
+    365d: 0f 1f 00                     	nopl	(%rax)
+    3660: 31 c0                        	xorl	%eax, %eax
+    3662: c3                           	retq
+    3663: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    366e: 66 90                        	nop
+
+0000000000003670 <kolt_clr_token_parent>:
+    3670: f3 0f 1e fa                  	endbr64
+    3674: 48 85 ff                     	testq	%rdi, %rdi
+    3677: 74 07                        	je	0x3680 <kolt_clr_token_parent+0x10>
+    3679: 48 8b 47 08                  	movq	8(%rdi), %rax
+    367d: c3                           	retq
+    367e: 66 90                        	nop
+    3680: 31 c0                        	xorl	%eax, %eax
+    3682: c3                           	retq
+    3683: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    368e: 66 90                        	nop
+
+0000000000003690 <kolt_clr_token_outcome_ready>:
+    3690: f3 0f 1e fa                  	endbr64
+    3694: 48 85 ff                     	testq	%rdi, %rdi
+    3697: 74 04                        	je	0x369d <kolt_clr_token_outcome_ready+0xd>
+    3699: 8b 47 20                     	movl	32(%rdi), %eax
+    369c: c3                           	retq
+    369d: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    36a2: c3                           	retq
+    36a3: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    36ae: 66 90                        	nop
+
+00000000000036b0 <kolt_clr_token_yield_acked>:
+    36b0: f3 0f 1e fa                  	endbr64
+    36b4: 48 85 ff                     	testq	%rdi, %rdi
+    36b7: 74 04                        	je	0x36bd <kolt_clr_token_yield_acked+0xd>
+    36b9: 8b 47 24                     	movl	36(%rdi), %eax
+    36bc: c3                           	retq
+    36bd: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    36c2: c3                           	retq
+    36c3: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    36ce: 66 90                        	nop
+
+00000000000036d0 <kolt_clr_token_claim_origin>:
+    36d0: f3 0f 1e fa                  	endbr64
+    36d4: 48 85 ff                     	testq	%rdi, %rdi
+    36d7: 74 04                        	je	0x36dd <kolt_clr_token_claim_origin+0xd>
+    36d9: 8b 47 28                     	movl	40(%rdi), %eax
+    36dc: c3                           	retq
+    36dd: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    36e2: c3                           	retq
+    36e3: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    36ee: 66 90                        	nop
+
+00000000000036f0 <kolt_clr_token_resume_count>:
+    36f0: f3 0f 1e fa                  	endbr64
+    36f4: 48 85 ff                     	testq	%rdi, %rdi
+    36f7: 74 04                        	je	0x36fd <kolt_clr_token_resume_count+0xd>
+    36f9: 8b 47 2c                     	movl	44(%rdi), %eax
+    36fc: c3                           	retq
+    36fd: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3702: c3                           	retq
+    3703: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    370e: 66 90                        	nop
+
+0000000000003710 <kolt_clr_token_release>:
+    3710: f3 0f 1e fa                  	endbr64
+    3714: 41 55                        	pushq	%r13
+    3716: 41 54                        	pushq	%r12
+    3718: 49 89 fc                     	movq	%rdi, %r12
+    371b: 55                           	pushq	%rbp
+    371c: 53                           	pushq	%rbx
+    371d: 48 83 ec 08                  	subq	$8, %rsp
+    3721: 48 85 ff                     	testq	%rdi, %rdi
+    3724: 74 50                        	je	0x3776 <kolt_clr_token_release+0x66>
+    3726: 48 39 3d a3 4a 00 00         	cmpq	%rdi, 19107(%rip)       # 0x81d0 <g_released_token>
+    372d: 74 47                        	je	0x3776 <kolt_clr_token_release+0x66>
+    372f: 4c 8d 2d 2a 4a 00 00         	leaq	18986(%rip), %r13       # 0x8160 <g_ownership_mutex>
+    3736: 4c 89 ef                     	movq	%r13, %rdi
+    3739: e8 f2 ea ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    373e: 8b 15 ec 52 00 00            	movl	21228(%rip), %edx       # 0x8a30 <g_retired_token_count>
+    3744: 85 d2                        	testl	%edx, %edx
+    3746: 7e 68                        	jle	0x37b0 <kolt_clr_token_release+0xa0>
+    3748: 48 8d 05 f1 52 00 00         	leaq	21233(%rip), %rax       # 0x8a40 <g_retired_tokens>
+    374f: 83 ea 01                     	subl	$1, %edx
+    3752: 48 c1 e2 04                  	shlq	$4, %rdx
+    3756: 48 8d 48 10                  	leaq	16(%rax), %rcx
+    375a: 48 01 ca                     	addq	%rcx, %rdx
+    375d: eb 0a                        	jmp	0x3769 <kolt_clr_token_release+0x59>
+    375f: 90                           	nop
+    3760: 48 83 c0 10                  	addq	$16, %rax
+    3764: 48 39 c2                     	cmpq	%rax, %rdx
+    3767: 74 47                        	je	0x37b0 <kolt_clr_token_release+0xa0>
+    3769: 4c 3b 20                     	cmpq	(%rax), %r12
+    376c: 75 f2                        	jne	0x3760 <kolt_clr_token_release+0x50>
+    376e: 4c 89 ef                     	movq	%r13, %rdi
+    3771: e8 da e9 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    3776: 48 8b 0d 43 4a 00 00         	movq	19011(%rip), %rcx       # 0x81c0 <g_token_release_calls>
+    377d: 4c 89 e2                     	movq	%r12, %rdx
+    3780: bf 01 00 00 00               	movl	$1, %edi
+    3785: 31 c0                        	xorl	%eax, %eax
+    3787: 48 8d 35 da 24 00 00         	leaq	9434(%rip), %rsi        # 0x5c68 <syscall@GLIBC_2.2.5+0x5c68>
+    378e: e8 fd e9 ff ff               	callq	0x2190 <__printf_chk@plt>
+    3793: 48 8b 05 46 48 00 00         	movq	18502(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    379a: 48 8b 38                     	movq	(%rax), %rdi
+    379d: e8 ce e9 ff ff               	callq	0x2170 <fflush@plt>
+    37a2: 48 83 c4 08                  	addq	$8, %rsp
+    37a6: 31 c0                        	xorl	%eax, %eax
+    37a8: 5b                           	popq	%rbx
+    37a9: 5d                           	popq	%rbp
+    37aa: 41 5c                        	popq	%r12
+    37ac: 41 5d                        	popq	%r13
+    37ae: c3                           	retq
+    37af: 90                           	nop
+    37b0: 4c 89 ef                     	movq	%r13, %rdi
+    37b3: e8 98 e9 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    37b8: 4c 89 ef                     	movq	%r13, %rdi
+    37bb: 41 8b 5c 24 10               	movl	16(%r12), %ebx
+    37c0: 41 8b 6c 24 18               	movl	24(%r12), %ebp
+    37c5: e8 66 ea ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    37ca: 48 63 35 6f 5a 00 00         	movslq	23151(%rip), %rsi       # 0x9240 <g_live_token_count>
+    37d1: 31 c0                        	xorl	%eax, %eax
+    37d3: 48 8d 15 86 5a 00 00         	leaq	23174(%rip), %rdx       # 0x9260 <g_live_tokens>
+    37da: 48 89 f7                     	movq	%rsi, %rdi
+    37dd: 85 f6                        	testl	%esi, %esi
+    37df: 7f 10                        	jg	0x37f1 <kolt_clr_token_release+0xe1>
+    37e1: eb 2b                        	jmp	0x380e <kolt_clr_token_release+0xfe>
+    37e3: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+    37e8: 48 83 c0 01                  	addq	$1, %rax
+    37ec: 48 39 f0                     	cmpq	%rsi, %rax
+    37ef: 74 1d                        	je	0x380e <kolt_clr_token_release+0xfe>
+    37f1: 48 63 c8                     	movslq	%eax, %rcx
+    37f4: 4c 3b 24 c2                  	cmpq	(%rdx,%rax,8), %r12
+    37f8: 75 ee                        	jne	0x37e8 <kolt_clr_token_release+0xd8>
+    37fa: 83 ef 01                     	subl	$1, %edi
+    37fd: 48 63 c7                     	movslq	%edi, %rax
+    3800: 89 3d 3a 5a 00 00            	movl	%edi, 23098(%rip)       # 0x9240 <g_live_token_count>
+    3806: 48 8b 04 c2                  	movq	(%rdx,%rax,8), %rax
+    380a: 48 89 04 ca                  	movq	%rax, (%rdx,%rcx,8)
+    380e: 4c 89 ef                     	movq	%r13, %rdi
+    3811: e8 1a ea ff ff               	callq	0x2230 <pthread_mutex_lock@plt>
+    3816: 8b 15 14 52 00 00            	movl	21012(%rip), %edx       # 0x8a30 <g_retired_token_count>
+    381c: 85 d2                        	testl	%edx, %edx
+    381e: 0f 8e a4 00 00 00            	jle	0x38c8 <kolt_clr_token_release+0x1b8>
+    3824: 48 8d 05 15 52 00 00         	leaq	21013(%rip), %rax       # 0x8a40 <g_retired_tokens>
+    382b: 83 ea 01                     	subl	$1, %edx
+    382e: 48 c1 e2 04                  	shlq	$4, %rdx
+    3832: 48 8d 48 10                  	leaq	16(%rax), %rcx
+    3836: 48 01 ca                     	addq	%rcx, %rdx
+    3839: eb 0e                        	jmp	0x3849 <kolt_clr_token_release+0x139>
+    383b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+    3840: 48 83 c0 10                  	addq	$16, %rax
+    3844: 48 39 d0                     	cmpq	%rdx, %rax
+    3847: 74 7f                        	je	0x38c8 <kolt_clr_token_release+0x1b8>
+    3849: 4c 3b 20                     	cmpq	(%rax), %r12
+    384c: 75 f2                        	jne	0x3840 <kolt_clr_token_release+0x130>
+    384e: 4c 89 ef                     	movq	%r13, %rdi
+    3851: e8 fa e8 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    3856: 4c 89 ef                     	movq	%r13, %rdi
+    3859: e8 f2 e8 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    385e: 4c 89 e7                     	movq	%r12, %rdi
+    3861: e8 ea e7 ff ff               	callq	0x2050 <free@plt>
+    3866: 4c 39 25 6b 49 00 00         	cmpq	%r12, 18795(%rip)       # 0x81d8 <g_last_token>
+    386d: 4c 89 25 5c 49 00 00         	movq	%r12, 18780(%rip)       # 0x81d0 <g_released_token>
+    3874: 0f 84 96 00 00 00            	je	0x3910 <kolt_clr_token_release+0x200>
+    387a: 48 8b 05 3f 49 00 00         	movq	18751(%rip), %rax       # 0x81c0 <g_token_release_calls>
+    3881: 4c 89 e2                     	movq	%r12, %rdx
+    3884: bf 01 00 00 00               	movl	$1, %edi
+    3889: 48 8d 35 20 24 00 00         	leaq	9248(%rip), %rsi        # 0x5cb0 <syscall@GLIBC_2.2.5+0x5cb0>
+    3890: 48 8d 48 01                  	leaq	1(%rax), %rcx
+    3894: 31 c0                        	xorl	%eax, %eax
+    3896: 48 89 0d 23 49 00 00         	movq	%rcx, 18723(%rip)       # 0x81c0 <g_token_release_calls>
+    389d: e8 ee e8 ff ff               	callq	0x2190 <__printf_chk@plt>
+    38a2: 48 8b 05 37 47 00 00         	movq	18231(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    38a9: 48 8b 38                     	movq	(%rax), %rdi
+    38ac: e8 bf e8 ff ff               	callq	0x2170 <fflush@plt>
+    38b1: 48 83 c4 08                  	addq	$8, %rsp
+    38b5: b8 01 00 00 00               	movl	$1, %eax
+    38ba: 5b                           	popq	%rbx
+    38bb: 5d                           	popq	%rbp
+    38bc: 41 5c                        	popq	%r12
+    38be: 41 5d                        	popq	%r13
+    38c0: c3                           	retq
+    38c1: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    38c8: 4c 89 ef                     	movq	%r13, %rdi
+    38cb: e8 80 e8 ff ff               	callq	0x2150 <pthread_mutex_unlock@plt>
+    38d0: 8b 05 5a 51 00 00            	movl	20826(%rip), %eax       # 0x8a30 <g_retired_token_count>
+    38d6: 83 f8 7f                     	cmpl	$127, %eax
+    38d9: 0f 8f 77 ff ff ff            	jg	0x3856 <kolt_clr_token_release+0x146>
+    38df: 48 63 c8                     	movslq	%eax, %rcx
+    38e2: 48 8d 15 57 51 00 00         	leaq	20823(%rip), %rdx       # 0x8a40 <g_retired_tokens>
+    38e9: 83 c0 01                     	addl	$1, %eax
+    38ec: 48 c1 e1 04                  	shlq	$4, %rcx
+    38f0: 89 05 3a 51 00 00            	movl	%eax, 20794(%rip)       # 0x8a30 <g_retired_token_count>
+    38f6: 48 01 ca                     	addq	%rcx, %rdx
+    38f9: 4c 89 22                     	movq	%r12, (%rdx)
+    38fc: 89 6a 08                     	movl	%ebp, 8(%rdx)
+    38ff: 89 5a 0c                     	movl	%ebx, 12(%rdx)
+    3902: e9 4f ff ff ff               	jmp	0x3856 <kolt_clr_token_release+0x146>
+    3907: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+    3910: 48 c7 05 bd 48 00 00 00 00 00 00     	movq	$0, 18621(%rip) # 0x81d8 <g_last_token>
+    391b: e9 5a ff ff ff               	jmp	0x387a <kolt_clr_token_release+0x16a>
+
+0000000000003920 <kolt_clr_resume_trace>:
+    3920: f3 0f 1e fa                  	endbr64
+    3924: 41 55                        	pushq	%r13
+    3926: 41 89 fd                     	movl	%edi, %r13d
+    3929: 41 54                        	pushq	%r12
+    392b: 48 83 ec 08                  	subq	$8, %rsp
+    392f: 48 85 f6                     	testq	%rsi, %rsi
+    3932: 0f 84 98 00 00 00            	je	0x39d0 <kolt_clr_resume_trace+0xb0>
+    3938: bf ba 00 00 00               	movl	$186, %edi
+    393d: 31 c0                        	xorl	%eax, %eax
+    393f: 49 89 f4                     	movq	%rsi, %r12
+    3942: e8 b9 e7 ff ff               	callq	0x2100 <syscall@plt>
+    3947: 41 8b 54 24 4c               	movl	76(%r12), %edx
+    394c: bf 01 00 00 00               	movl	$1, %edi
+    3951: 48 8d 35 b0 23 00 00         	leaq	9136(%rip), %rsi        # 0x5d08 <syscall@GLIBC_2.2.5+0x5d08>
+    3958: 49 89 c0                     	movq	%rax, %r8
+    395b: 41 8b 44 24 48               	movl	72(%r12), %eax
+    3960: 41 50                        	pushq	%r8
+    3962: 41 8b 4c 24 50               	movl	80(%r12), %ecx
+    3967: 51                           	pushq	%rcx
+    3968: 4c 89 e1                     	movq	%r12, %rcx
+    396b: 52                           	pushq	%rdx
+    396c: 50                           	pushq	%rax
+    396d: 52                           	pushq	%rdx
+    396e: 44 89 ea                     	movl	%r13d, %edx
+    3971: 50                           	pushq	%rax
+    3972: 41 8b 44 24 2c               	movl	44(%r12), %eax
+    3977: 50                           	pushq	%rax
+    3978: 41 8b 44 24 28               	movl	40(%r12), %eax
+    397d: 50                           	pushq	%rax
+    397e: 41 8b 44 24 24               	movl	36(%r12), %eax
+    3983: 50                           	pushq	%rax
+    3984: 41 8b 44 24 20               	movl	32(%r12), %eax
+    3989: 50                           	pushq	%rax
+    398a: 41 8b 44 24 1c               	movl	28(%r12), %eax
+    398f: 50                           	pushq	%rax
+    3990: 41 8b 44 24 18               	movl	24(%r12), %eax
+    3995: 50                           	pushq	%rax
+    3996: 41 8b 44 24 14               	movl	20(%r12), %eax
+    399b: 50                           	pushq	%rax
+    399c: 41 8b 44 24 10               	movl	16(%r12), %eax
+    39a1: 50                           	pushq	%rax
+    39a2: 4d 8b 4c 24 08               	movq	8(%r12), %r9
+    39a7: 31 c0                        	xorl	%eax, %eax
+    39a9: 4d 8b 04 24                  	movq	(%r12), %r8
+    39ad: e8 de e7 ff ff               	callq	0x2190 <__printf_chk@plt>
+    39b2: 48 8b 05 27 46 00 00         	movq	17959(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    39b9: 48 8b 38                     	movq	(%rax), %rdi
+    39bc: 48 83 c4 78                  	addq	$120, %rsp
+    39c0: 41 5c                        	popq	%r12
+    39c2: 41 5d                        	popq	%r13
+    39c4: e9 a7 e7 ff ff               	jmp	0x2170 <fflush@plt>
+    39c9: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+    39d0: 89 fa                        	movl	%edi, %edx
+    39d2: 48 8d 35 07 23 00 00         	leaq	8967(%rip), %rsi        # 0x5ce0 <syscall@GLIBC_2.2.5+0x5ce0>
+    39d9: bf 01 00 00 00               	movl	$1, %edi
+    39de: 31 c0                        	xorl	%eax, %eax
+    39e0: e8 ab e7 ff ff               	callq	0x2190 <__printf_chk@plt>
+    39e5: 48 8b 05 f4 45 00 00         	movq	17908(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    39ec: 48 8b 38                     	movq	(%rax), %rdi
+    39ef: 48 83 c4 08                  	addq	$8, %rsp
+    39f3: 41 5c                        	popq	%r12
+    39f5: 41 5d                        	popq	%r13
+    39f7: e9 74 e7 ff ff               	jmp	0x2170 <fflush@plt>
+    39fc: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003a00 <kolt_clr_set_a_tid>:
+    3a00: f3 0f 1e fa                  	endbr64
+    3a04: 41 54                        	pushq	%r12
+    3a06: 31 c0                        	xorl	%eax, %eax
+    3a08: 41 89 fc                     	movl	%edi, %r12d
+    3a0b: 89 3d cf 47 00 00            	movl	%edi, 18383(%rip)       # 0x81e0 <g_a_tid>
+    3a11: bf ba 00 00 00               	movl	$186, %edi
+    3a16: e8 e5 e6 ff ff               	callq	0x2100 <syscall@plt>
+    3a1b: 44 89 e2                     	movl	%r12d, %edx
+    3a1e: bf 01 00 00 00               	movl	$1, %edi
+    3a23: 48 8d 35 be 23 00 00         	leaq	9150(%rip), %rsi        # 0x5de8 <syscall@GLIBC_2.2.5+0x5de8>
+    3a2a: 89 c1                        	movl	%eax, %ecx
+    3a2c: 31 c0                        	xorl	%eax, %eax
+    3a2e: e8 5d e7 ff ff               	callq	0x2190 <__printf_chk@plt>
+    3a33: 48 8b 05 a6 45 00 00         	movq	17830(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    3a3a: 41 5c                        	popq	%r12
+    3a3c: 48 8b 38                     	movq	(%rax), %rdi
+    3a3f: e9 2c e7 ff ff               	jmp	0x2170 <fflush@plt>
+    3a44: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3a4f: 90                           	nop
+
+0000000000003a50 <kolt_clr_coro_probe_before>:
+    3a50: f3 0f 1e fa                  	endbr64
+    3a54: 41 54                        	pushq	%r12
+    3a56: 48 85 ff                     	testq	%rdi, %rdi
+    3a59: 74 6d                        	je	0x3ac8 <kolt_clr_coro_probe_before+0x78>
+    3a5b: 49 89 fc                     	movq	%rdi, %r12
+    3a5e: 31 c0                        	xorl	%eax, %eax
+    3a60: bf ba 00 00 00               	movl	$186, %edi
+    3a65: e8 96 e6 ff ff               	callq	0x2100 <syscall@plt>
+    3a6a: 41 8b 4c 24 3c               	movl	60(%r12), %ecx
+    3a6f: 31 d2                        	xorl	%edx, %edx
+    3a71: bf 01 00 00 00               	movl	$1, %edi
+    3a76: 41 89 44 24 30               	movl	%eax, 48(%r12)
+    3a7b: 49 89 c0                     	movq	%rax, %r8
+    3a7e: 8b 05 5c 47 00 00            	movl	18268(%rip), %eax       # 0x81e0 <g_a_tid>
+    3a84: 48 8d 35 b5 23 00 00         	leaq	9141(%rip), %rsi        # 0x5e40 <syscall@GLIBC_2.2.5+0x5e40>
+    3a8b: 44 8d 49 01                  	leal	1(%rcx), %r9d
+    3a8f: 44 39 c0                     	cmpl	%r8d, %eax
+    3a92: 41 89 44 24 38               	movl	%eax, 56(%r12)
+    3a97: 0f 94 c2                     	sete	%dl
+    3a9a: 45 89 4c 24 3c               	movl	%r9d, 60(%r12)
+    3a9f: 52                           	pushq	%rdx
+    3aa0: 4c 89 e2                     	movq	%r12, %rdx
+    3aa3: 50                           	pushq	%rax
+    3aa4: 49 8b 0c 24                  	movq	(%r12), %rcx
+    3aa8: 31 c0                        	xorl	%eax, %eax
+    3aaa: e8 e1 e6 ff ff               	callq	0x2190 <__printf_chk@plt>
+    3aaf: 58                           	popq	%rax
+    3ab0: 48 8b 05 29 45 00 00         	movq	17705(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    3ab7: 5a                           	popq	%rdx
+    3ab8: 41 5c                        	popq	%r12
+    3aba: 48 8b 38                     	movq	(%rax), %rdi
+    3abd: e9 ae e6 ff ff               	jmp	0x2170 <fflush@plt>
+    3ac2: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+    3ac8: bf ba 00 00 00               	movl	$186, %edi
+    3acd: 31 c0                        	xorl	%eax, %eax
+    3acf: e8 2c e6 ff ff               	callq	0x2100 <syscall@plt>
+    3ad4: bf 01 00 00 00               	movl	$1, %edi
+    3ad9: 48 8d 35 38 23 00 00         	leaq	9016(%rip), %rsi        # 0x5e18 <syscall@GLIBC_2.2.5+0x5e18>
+    3ae0: 89 c2                        	movl	%eax, %edx
+    3ae2: 31 c0                        	xorl	%eax, %eax
+    3ae4: e8 a7 e6 ff ff               	callq	0x2190 <__printf_chk@plt>
+    3ae9: 48 8b 05 f0 44 00 00         	movq	17648(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    3af0: 41 5c                        	popq	%r12
+    3af2: 48 8b 38                     	movq	(%rax), %rdi
+    3af5: e9 76 e6 ff ff               	jmp	0x2170 <fflush@plt>
+    3afa: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+
+0000000000003b00 <kolt_clr_coro_probe_after>:
+    3b00: f3 0f 1e fa                  	endbr64
+    3b04: 41 55                        	pushq	%r13
+    3b06: 41 54                        	pushq	%r12
+    3b08: 55                           	pushq	%rbp
+    3b09: 53                           	pushq	%rbx
+    3b0a: 48 83 ec 58                  	subq	$88, %rsp
+    3b0e: 64 48 8b 04 25 28 00 00 00   	movq	%fs:40, %rax
+    3b17: 48 89 44 24 48               	movq	%rax, 72(%rsp)
+    3b1c: 31 c0                        	xorl	%eax, %eax
+    3b1e: 48 85 ff                     	testq	%rdi, %rdi
+    3b21: 0f 84 e9 00 00 00            	je	0x3c10 <kolt_clr_coro_probe_after+0x110>
+    3b27: 49 89 fc                     	movq	%rdi, %r12
+    3b2a: 31 c0                        	xorl	%eax, %eax
+    3b2c: bf ba 00 00 00               	movl	$186, %edi
+    3b31: 48 89 e5                     	movq	%rsp, %rbp
+    3b34: e8 c7 e5 ff ff               	callq	0x2100 <syscall@plt>
+    3b39: 41 83 44 24 40 01            	addl	$1, 64(%r12)
+    3b3f: 45 8b 6c 24 38               	movl	56(%r12), %r13d
+    3b44: 41 89 44 24 34               	movl	%eax, 52(%r12)
+    3b49: 48 89 c3                     	movq	%rax, %rbx
+    3b4c: e8 2f e5 ff ff               	callq	0x2080 <getpid@plt>
+    3b51: 48 83 ec 08                  	subq	$8, %rsp
+    3b55: ba 01 00 00 00               	movl	$1, %edx
+    3b5a: 48 89 ef                     	movq	%rbp, %rdi
+    3b5d: 41 55                        	pushq	%r13
+    3b5f: 41 89 c1                     	movl	%eax, %r9d
+    3b62: 4c 8d 05 e1 23 00 00         	leaq	9185(%rip), %r8         # 0x5f4a <syscall@GLIBC_2.2.5+0x5f4a>
+    3b69: 31 c0                        	xorl	%eax, %eax
+    3b6b: b9 40 00 00 00               	movl	$64, %ecx
+    3b70: be 40 00 00 00               	movl	$64, %esi
+    3b75: e8 c6 e4 ff ff               	callq	0x2040 <__snprintf_chk@plt>
+    3b7a: 41 8b 44 24 38               	movl	56(%r12), %eax
+    3b7f: 48 89 ec                     	movq	%rbp, %rsp
+    3b82: 31 d2                        	xorl	%edx, %edx
+    3b84: 85 c0                        	testl	%eax, %eax
+    3b86: 7f 68                        	jg	0x3bf0 <kolt_clr_coro_probe_after+0xf0>
+    3b88: 31 c9                        	xorl	%ecx, %ecx
+    3b8a: 39 c3                        	cmpl	%eax, %ebx
+    3b8c: 41 89 54 24 44               	movl	%edx, 68(%r12)
+    3b91: bf 01 00 00 00               	movl	$1, %edi
+    3b96: 0f 95 c1                     	setne	%cl
+    3b99: 55                           	pushq	%rbp
+    3b9a: 41 89 d8                     	movl	%ebx, %r8d
+    3b9d: 48 8d 35 14 23 00 00         	leaq	8980(%rip), %rsi        # 0x5eb8 <syscall@GLIBC_2.2.5+0x5eb8>
+    3ba4: 51                           	pushq	%rcx
+    3ba5: 52                           	pushq	%rdx
+    3ba6: 4c 89 e2                     	movq	%r12, %rdx
+    3ba9: 50                           	pushq	%rax
+    3baa: 45 8b 4c 24 40               	movl	64(%r12), %r9d
+    3baf: 31 c0                        	xorl	%eax, %eax
+    3bb1: 49 8b 0c 24                  	movq	(%r12), %rcx
+    3bb5: e8 d6 e5 ff ff               	callq	0x2190 <__printf_chk@plt>
+    3bba: 48 8b 05 1f 44 00 00         	movq	17439(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    3bc1: 48 83 c4 20                  	addq	$32, %rsp
+    3bc5: 48 8b 38                     	movq	(%rax), %rdi
+    3bc8: e8 a3 e5 ff ff               	callq	0x2170 <fflush@plt>
+    3bcd: 48 8b 44 24 48               	movq	72(%rsp), %rax
+    3bd2: 64 48 2b 04 25 28 00 00 00   	subq	%fs:40, %rax
+    3bdb: 75 7b                        	jne	0x3c58 <kolt_clr_coro_probe_after+0x158>
+    3bdd: 48 83 c4 58                  	addq	$88, %rsp
+    3be1: 5b                           	popq	%rbx
+    3be2: 5d                           	popq	%rbp
+    3be3: 41 5c                        	popq	%r12
+    3be5: 41 5d                        	popq	%r13
+    3be7: c3                           	retq
+    3be8: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+    3bf0: 31 f6                        	xorl	%esi, %esi
+    3bf2: 48 89 ef                     	movq	%rbp, %rdi
+    3bf5: e8 e6 e5 ff ff               	callq	0x21e0 <access@plt>
+    3bfa: 31 d2                        	xorl	%edx, %edx
+    3bfc: 85 c0                        	testl	%eax, %eax
+    3bfe: 41 8b 44 24 38               	movl	56(%r12), %eax
+    3c03: 0f 94 c2                     	sete	%dl
+    3c06: eb 80                        	jmp	0x3b88 <kolt_clr_coro_probe_after+0x88>
+    3c08: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+    3c10: bf ba 00 00 00               	movl	$186, %edi
+    3c15: e8 e6 e4 ff ff               	callq	0x2100 <syscall@plt>
+    3c1a: 48 8d 35 6f 22 00 00         	leaq	8815(%rip), %rsi        # 0x5e90 <syscall@GLIBC_2.2.5+0x5e90>
+    3c21: bf 01 00 00 00               	movl	$1, %edi
+    3c26: 89 c2                        	movl	%eax, %edx
+    3c28: 31 c0                        	xorl	%eax, %eax
+    3c2a: e8 61 e5 ff ff               	callq	0x2190 <__printf_chk@plt>
+    3c2f: 48 8b 44 24 48               	movq	72(%rsp), %rax
+    3c34: 64 48 2b 04 25 28 00 00 00   	subq	%fs:40, %rax
+    3c3d: 75 19                        	jne	0x3c58 <kolt_clr_coro_probe_after+0x158>
+    3c3f: 48 8b 05 9a 43 00 00         	movq	17306(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    3c46: 48 8b 38                     	movq	(%rax), %rdi
+    3c49: 48 83 c4 58                  	addq	$88, %rsp
+    3c4d: 5b                           	popq	%rbx
+    3c4e: 5d                           	popq	%rbp
+    3c4f: 41 5c                        	popq	%r12
+    3c51: 41 5d                        	popq	%r13
+    3c53: e9 18 e5 ff ff               	jmp	0x2170 <fflush@plt>
+    3c58: e8 53 e4 ff ff               	callq	0x20b0 <__stack_chk_fail@plt>
+    3c5d: 0f 1f 00                     	nopl	(%rax)
+
+0000000000003c60 <kolt_clr_token_before_tid>:
+    3c60: f3 0f 1e fa                  	endbr64
+    3c64: 48 85 ff                     	testq	%rdi, %rdi
+    3c67: 74 04                        	je	0x3c6d <kolt_clr_token_before_tid+0xd>
+    3c69: 8b 47 30                     	movl	48(%rdi), %eax
+    3c6c: c3                           	retq
+    3c6d: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3c72: c3                           	retq
+    3c73: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3c7e: 66 90                        	nop
+
+0000000000003c80 <kolt_clr_token_after_tid>:
+    3c80: f3 0f 1e fa                  	endbr64
+    3c84: 48 85 ff                     	testq	%rdi, %rdi
+    3c87: 74 04                        	je	0x3c8d <kolt_clr_token_after_tid+0xd>
+    3c89: 8b 47 34                     	movl	52(%rdi), %eax
+    3c8c: c3                           	retq
+    3c8d: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3c92: c3                           	retq
+    3c93: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3c9e: 66 90                        	nop
+
+0000000000003ca0 <kolt_clr_token_a_tid>:
+    3ca0: f3 0f 1e fa                  	endbr64
+    3ca4: 48 85 ff                     	testq	%rdi, %rdi
+    3ca7: 74 04                        	je	0x3cad <kolt_clr_token_a_tid+0xd>
+    3ca9: 8b 47 38                     	movl	56(%rdi), %eax
+    3cac: c3                           	retq
+    3cad: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3cb2: c3                           	retq
+    3cb3: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3cbe: 66 90                        	nop
+
+0000000000003cc0 <kolt_clr_token_before_seq>:
+    3cc0: f3 0f 1e fa                  	endbr64
+    3cc4: 48 85 ff                     	testq	%rdi, %rdi
+    3cc7: 74 04                        	je	0x3ccd <kolt_clr_token_before_seq+0xd>
+    3cc9: 8b 47 3c                     	movl	60(%rdi), %eax
+    3ccc: c3                           	retq
+    3ccd: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3cd2: c3                           	retq
+    3cd3: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3cde: 66 90                        	nop
+
+0000000000003ce0 <kolt_clr_token_after_seq>:
+    3ce0: f3 0f 1e fa                  	endbr64
+    3ce4: 48 85 ff                     	testq	%rdi, %rdi
+    3ce7: 74 04                        	je	0x3ced <kolt_clr_token_after_seq+0xd>
+    3ce9: 8b 47 40                     	movl	64(%rdi), %eax
+    3cec: c3                           	retq
+    3ced: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3cf2: c3                           	retq
+    3cf3: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3cfe: 66 90                        	nop
+
+0000000000003d00 <kolt_clr_token_a_alive_at_after>:
+    3d00: f3 0f 1e fa                  	endbr64
+    3d04: 48 85 ff                     	testq	%rdi, %rdi
+    3d07: 74 04                        	je	0x3d0d <kolt_clr_token_a_alive_at_after+0xd>
+    3d09: 8b 47 44                     	movl	68(%rdi), %eax
+    3d0c: c3                           	retq
+    3d0d: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3d12: c3                           	retq
+    3d13: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3d1e: 66 90                        	nop
+
+0000000000003d20 <kolt_clr_token_fault_kind>:
+    3d20: f3 0f 1e fa                  	endbr64
+    3d24: 48 85 ff                     	testq	%rdi, %rdi
+    3d27: 74 04                        	je	0x3d2d <kolt_clr_token_fault_kind+0xd>
+    3d29: 8b 47 48                     	movl	72(%rdi), %eax
+    3d2c: c3                           	retq
+    3d2d: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3d32: c3                           	retq
+    3d33: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3d3e: 66 90                        	nop
+
+0000000000003d40 <kolt_clr_token_fault_code>:
+    3d40: f3 0f 1e fa                  	endbr64
+    3d44: 48 85 ff                     	testq	%rdi, %rdi
+    3d47: 74 04                        	je	0x3d4d <kolt_clr_token_fault_code+0xd>
+    3d49: 8b 47 4c                     	movl	76(%rdi), %eax
+    3d4c: c3                           	retq
+    3d4d: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3d52: c3                           	retq
+    3d53: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3d5e: 66 90                        	nop
+
+0000000000003d60 <kolt_clr_token_outcome_kind>:
+    3d60: f3 0f 1e fa                  	endbr64
+    3d64: 48 85 ff                     	testq	%rdi, %rdi
+    3d67: 74 04                        	je	0x3d6d <kolt_clr_token_outcome_kind+0xd>
+    3d69: 8b 47 48                     	movl	72(%rdi), %eax
+    3d6c: c3                           	retq
+    3d6d: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3d72: c3                           	retq
+    3d73: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3d7e: 66 90                        	nop
+
+0000000000003d80 <kolt_clr_token_outcome_code>:
+    3d80: f3 0f 1e fa                  	endbr64
+    3d84: 48 85 ff                     	testq	%rdi, %rdi
+    3d87: 74 04                        	je	0x3d8d <kolt_clr_token_outcome_code+0xd>
+    3d89: 8b 47 4c                     	movl	76(%rdi), %eax
+    3d8c: c3                           	retq
+    3d8d: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3d92: c3                           	retq
+    3d93: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3d9e: 66 90                        	nop
+
+0000000000003da0 <kolt_clr_token_cancel_flag>:
+    3da0: f3 0f 1e fa                  	endbr64
+    3da4: 48 85 ff                     	testq	%rdi, %rdi
+    3da7: 74 04                        	je	0x3dad <kolt_clr_token_cancel_flag+0xd>
+    3da9: 8b 47 50                     	movl	80(%rdi), %eax
+    3dac: c3                           	retq
+    3dad: b8 ff ff ff ff               	movl	$4294967295, %eax       # imm = 0xFFFFFFFF
+    3db2: c3                           	retq
+    3db3: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+    3dbe: 66 90                        	nop
+
+0000000000003dc0 <kolt_clr_token_cancel_code>:
+    3dc0: f3 0f 1e fa                  	endbr64
+    3dc4: 31 c0                        	xorl	%eax, %eax
+    3dc6: 48 85 ff                     	testq	%rdi, %rdi
+    3dc9: 74 0a                        	je	0x3dd5 <kolt_clr_token_cancel_code+0x15>
+    3dcb: 8b 47 50                     	movl	80(%rdi), %eax
+    3dce: 85 c0                        	testl	%eax, %eax
+    3dd0: 74 03                        	je	0x3dd5 <kolt_clr_token_cancel_code+0x15>
+    3dd2: 8b 47 4c                     	movl	76(%rdi), %eax
+    3dd5: c3                           	retq
+    3dd6: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+
+0000000000003de0 <kolt_clr_set_callbacks>:
+    3de0: f3 0f 1e fa                  	endbr64
+    3de4: 48 83 ec 08                  	subq	$8, %rsp
+    3de8: 48 89 3d f9 58 00 00         	movq	%rdi, 22777(%rip)       # 0x96e8 <g_read_cb>
+    3def: bf 01 00 00 00               	movl	$1, %edi
+    3df4: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    3df9: 48 89 35 e0 58 00 00         	movq	%rsi, 22752(%rip)       # 0x96e0 <g_is_completed_cb>
+    3e00: 48 8d 35 54 21 00 00         	leaq	8532(%rip), %rsi        # 0x5f5b <syscall@GLIBC_2.2.5+0x5f5b>
+    3e07: 48 89 15 ca 58 00 00         	movq	%rdx, 22730(%rip)       # 0x96d8 <g_result_cb>
+    3e0e: 48 89 05 a3 58 00 00         	movq	%rax, 22691(%rip)       # 0x96b8 <g_fault_code_cb>
+    3e15: 48 8b 44 24 18               	movq	24(%rsp), %rax
+    3e1a: 48 89 0d af 58 00 00         	movq	%rcx, 22703(%rip)       # 0x96d0 <g_release_cb>
+    3e21: 48 89 05 88 58 00 00         	movq	%rax, 22664(%rip)       # 0x96b0 <g_is_canceled_cb>
+    3e28: 48 8b 44 24 20               	movq	32(%rsp), %rax
+    3e2d: 4c 89 05 94 58 00 00         	movq	%r8, 22676(%rip)        # 0x96c8 <g_register_cb>
+    3e34: 48 89 05 6d 58 00 00         	movq	%rax, 22637(%rip)       # 0x96a8 <g_cancel_code_cb>
+    3e3b: 31 c0                        	xorl	%eax, %eax
+    3e3d: 4c 89 0d 7c 58 00 00         	movq	%r9, 22652(%rip)        # 0x96c0 <g_is_faulted_cb>
+    3e44: e8 47 e3 ff ff               	callq	0x2190 <__printf_chk@plt>
+    3e49: 48 8b 05 90 41 00 00         	movq	16784(%rip), %rax       # 0x7fe0 <syscall@GLIBC_2.2.5+0x7fe0>
+    3e50: 48 8b 38                     	movq	(%rax), %rdi
+    3e53: 48 83 c4 08                  	addq	$8, %rsp
+    3e57: e9 14 e3 ff ff               	jmp	0x2170 <fflush@plt>
+    3e5c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003e60 <kolt_clr_bridge_read_calls>:
+    3e60: f3 0f 1e fa                  	endbr64
+    3e64: 48 8b 05 35 58 00 00         	movq	22581(%rip), %rax       # 0x96a0 <g_read_calls>
+    3e6b: c3                           	retq
+    3e6c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003e70 <kolt_clr_bridge_is_completed_calls>:
+    3e70: f3 0f 1e fa                  	endbr64
+    3e74: 48 8b 05 1d 58 00 00         	movq	22557(%rip), %rax       # 0x9698 <g_is_completed_calls>
+    3e7b: c3                           	retq
+    3e7c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003e80 <kolt_clr_bridge_result_calls>:
+    3e80: f3 0f 1e fa                  	endbr64
+    3e84: 48 8b 05 05 58 00 00         	movq	22533(%rip), %rax       # 0x9690 <g_result_calls>
+    3e8b: c3                           	retq
+    3e8c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003e90 <kolt_clr_bridge_release_calls>:
+    3e90: f3 0f 1e fa                  	endbr64
+    3e94: 48 8b 05 ed 57 00 00         	movq	22509(%rip), %rax       # 0x9688 <g_release_calls>
+    3e9b: c3                           	retq
+    3e9c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003ea0 <kolt_clr_bridge_register_calls>:
+    3ea0: f3 0f 1e fa                  	endbr64
+    3ea4: 48 8b 05 d5 57 00 00         	movq	22485(%rip), %rax       # 0x9680 <g_register_calls>
+    3eab: c3                           	retq
+    3eac: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003eb0 <kolt_clr_bridge_token_create_calls>:
+    3eb0: f3 0f 1e fa                  	endbr64
+    3eb4: 48 8b 05 0d 43 00 00         	movq	17165(%rip), %rax       # 0x81c8 <g_token_create_calls>
+    3ebb: c3                           	retq
+    3ebc: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003ec0 <kolt_clr_bridge_token_release_calls>:
+    3ec0: f3 0f 1e fa                  	endbr64
+    3ec4: 48 8b 05 f5 42 00 00         	movq	17141(%rip), %rax       # 0x81c0 <g_token_release_calls>
+    3ecb: c3                           	retq
+    3ecc: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003ed0 <kolt_clr_bridge_is_faulted_calls>:
+    3ed0: f3 0f 1e fa                  	endbr64
+    3ed4: 48 8b 05 9d 57 00 00         	movq	22429(%rip), %rax       # 0x9678 <g_is_faulted_calls>
+    3edb: c3                           	retq
+    3edc: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003ee0 <kolt_clr_bridge_fault_code_calls>:
+    3ee0: f3 0f 1e fa                  	endbr64
+    3ee4: 48 8b 05 85 57 00 00         	movq	22405(%rip), %rax       # 0x9670 <g_fault_code_calls>
+    3eeb: c3                           	retq
+    3eec: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003ef0 <kolt_clr_bridge_is_canceled_calls>:
+    3ef0: f3 0f 1e fa                  	endbr64
+    3ef4: 48 8b 05 6d 57 00 00         	movq	22381(%rip), %rax       # 0x9668 <g_is_canceled_calls>
+    3efb: c3                           	retq
+    3efc: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003f00 <kolt_clr_bridge_cancel_code_calls>:
+    3f00: f3 0f 1e fa                  	endbr64
+    3f04: 48 8b 05 55 57 00 00         	movq	22357(%rip), %rax       # 0x9660 <g_cancel_code_calls>
+    3f0b: c3                           	retq
+    3f0c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003f10 <kolt_coro_done>:
+    3f10: 48 8b 07                     	movq	(%rdi), %rax
+    3f13: 48 85 c0                     	testq	%rax, %rax
+    3f16: 0f 94 c0                     	sete	%al
+    3f19: c3                           	retq
+    3f1a: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+
+0000000000003f20 <kolt_coro_is_done>:
+    3f20: 50                           	pushq	%rax
+    3f21: e8 ca e1 ff ff               	callq	0x20f0 <kolt_coro_done@plt>
+    3f26: 24 01                        	andb	$1, %al
+    3f28: 0f b6 c0                     	movzbl	%al, %eax
+    3f2b: 59                           	popq	%rcx
+    3f2c: c3                           	retq
+    3f2d: 0f 1f 00                     	nopl	(%rax)
+
+0000000000003f30 <kolt_coro_destroy>:
+    3f30: 50                           	pushq	%rax
+    3f31: 48 89 f8                     	movq	%rdi, %rax
+    3f34: 48 89 c7                     	movq	%rax, %rdi
+    3f37: ff 50 08                     	callq	*8(%rax)
+    3f3a: 58                           	popq	%rax
+    3f3b: c3                           	retq
+    3f3c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000003f40 <kolt_token_try_claim_resume>:
+    3f40: 48 83 ec 28                  	subq	$40, %rsp
+    3f44: 48 89 7c 24 18               	movq	%rdi, 24(%rsp)
+    3f49: 89 74 24 24                  	movl	%esi, 36(%rsp)
+    3f4d: 8b 47 20                     	movl	32(%rdi), %eax
+    3f50: 8b 4f 24                     	movl	36(%rdi), %ecx
+    3f53: 85 c0                        	testl	%eax, %eax
+    3f55: 0f 95 c0                     	setne	%al
+    3f58: 85 c9                        	testl	%ecx, %ecx
+    3f5a: 0f 95 c1                     	setne	%cl
+    3f5d: 20 c8                        	andb	%cl, %al
+    3f5f: a8 01                        	testb	$1, %al
+    3f61: 75 44                        	jne	0x3fa7 <kolt_token_try_claim_resume+0x67>
+    3f63: 8b 44 24 24                  	movl	36(%rsp), %eax
+    3f67: 83 f8 01                     	cmpl	$1, %eax
+    3f6a: 75 1a                        	jne	0x3f86 <kolt_token_try_claim_resume+0x46>
+    3f6c: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+    3f71: bf 04 00 00 00               	movl	$4, %edi
+    3f76: e8 35 e2 ff ff               	callq	0x21b0 <kolt_clr_resume_trace@plt>
+    3f7b: b8 01 00 00 80               	movl	$2147483649, %eax       # imm = 0x80000001
+    3f80: 89 44 24 14                  	movl	%eax, 20(%rsp)
+    3f84: eb 18                        	jmp	0x3f9e <kolt_token_try_claim_resume+0x5e>
+    3f86: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+    3f8b: bf 05 00 00 00               	movl	$5, %edi
+    3f90: e8 1b e2 ff ff               	callq	0x21b0 <kolt_clr_resume_trace@plt>
+    3f95: b8 01 00 00 80               	movl	$2147483649, %eax       # imm = 0x80000001
+    3f9a: 89 44 24 14                  	movl	%eax, 20(%rsp)
+    3f9e: 8b 44 24 14                  	movl	20(%rsp), %eax
+    3fa2: 48 83 c4 28                  	addq	$40, %rsp
+    3fa6: c3                           	retq
+    3fa7: 48 8b 4c 24 18               	movq	24(%rsp), %rcx
+    3fac: 31 c0                        	xorl	%eax, %eax
+    3fae: ba 01 00 00 00               	movl	$1, %edx
+    3fb3: f0                           	lock
+    3fb4: 0f b1 51 18                  	cmpxchgl	%edx, 24(%rcx)
+    3fb8: 0f 94 c1                     	sete	%cl
+    3fbb: 83 f8 00                     	cmpl	$0, %eax
+    3fbe: 74 14                        	je	0x3fd4 <kolt_token_try_claim_resume+0x94>
+    3fc0: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+    3fc5: bf 09 00 00 00               	movl	$9, %edi
+    3fca: e8 e1 e1 ff ff               	callq	0x21b0 <kolt_clr_resume_trace@plt>
+    3fcf: e9 9c 00 00 00               	jmp	0x4070 <kolt_token_try_claim_resume+0x130>
+    3fd4: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+    3fd9: 8b 44 24 24                  	movl	36(%rsp), %eax
+    3fdd: 89 46 28                     	movl	%eax, 40(%rsi)
+    3fe0: c7 46 2c 01 00 00 00         	movl	$1, 44(%rsi)
+    3fe7: bf 06 00 00 00               	movl	$6, %edi
+    3fec: e8 bf e1 ff ff               	callq	0x21b0 <kolt_clr_resume_trace@plt>
+    3ff1: 48 8b 44 24 18               	movq	24(%rsp), %rax
+    3ff6: 48 8b 00                     	movq	(%rax), %rax
+    3ff9: 48 89 44 24 08               	movq	%rax, 8(%rsp)
+    3ffe: 48 83 38 00                  	cmpq	$0, (%rax)
+    4002: 74 0a                        	je	0x400e <kolt_token_try_claim_resume+0xce>
+    4004: 48 8b 44 24 08               	movq	8(%rsp), %rax
+    4009: 48 89 c7                     	movq	%rax, %rdi
+    400c: ff 10                        	callq	*(%rax)
+    400e: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+    4013: 48 8b 44 24 08               	movq	8(%rsp), %rax
+    4018: 48 83 38 00                  	cmpq	$0, (%rax)
+    401c: 0f 94 c0                     	sete	%al
+    401f: 24 01                        	andb	$1, %al
+    4021: 0f b6 c0                     	movzbl	%al, %eax
+    4024: 89 46 1c                     	movl	%eax, 28(%rsi)
+    4027: bf 02 00 00 00               	movl	$2, %edi
+    402c: e8 7f e1 ff ff               	callq	0x21b0 <kolt_clr_resume_trace@plt>
+    4031: 48 8b 44 24 18               	movq	24(%rsp), %rax
+    4036: 48 8b 40 08                  	movq	8(%rax), %rax
+    403a: 48 89 04 24                  	movq	%rax, (%rsp)
+    403e: 48 83 f8 00                  	cmpq	$0, %rax
+    4042: 74 13                        	je	0x4057 <kolt_token_try_claim_resume+0x117>
+    4044: 48 8b 04 24                  	movq	(%rsp), %rax
+    4048: 48 83 38 00                  	cmpq	$0, (%rax)
+    404c: 74 09                        	je	0x4057 <kolt_token_try_claim_resume+0x117>
+    404e: 48 8b 04 24                  	movq	(%rsp), %rax
+    4052: 48 89 c7                     	movq	%rax, %rdi
+    4055: ff 10                        	callq	*(%rax)
+    4057: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+    405c: bf 03 00 00 00               	movl	$3, %edi
+    4061: e8 4a e1 ff ff               	callq	0x21b0 <kolt_clr_resume_trace@plt>
+    4066: 48 8b 7c 24 18               	movq	24(%rsp), %rdi
+    406b: e8 60 e0 ff ff               	callq	0x20d0 <kolt_clr_token_ownership_release_resume@plt>
+    4070: 48 8b 44 24 18               	movq	24(%rsp), %rax
+    4075: 8b 40 10                     	movl	16(%rax), %eax
+    4078: 89 44 24 14                  	movl	%eax, 20(%rsp)
+    407c: e9 1d ff ff ff               	jmp	0x3f9e <kolt_token_try_claim_resume+0x5e>
+    4081: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+    408b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+0000000000004090 <kolt_resume_token>:
+    4090: 48 83 ec 18                  	subq	$24, %rsp
+    4094: 48 89 7c 24 08               	movq	%rdi, 8(%rsp)
+    4099: e8 02 e1 ff ff               	callq	0x21a0 <kolt_clr_token_ownership_try_resume@plt>
+    409e: 89 44 24 14                  	movl	%eax, 20(%rsp)
+    40a2: 83 f8 01                     	cmpl	$1, %eax
+    40a5: 74 3f                        	je	0x40e6 <kolt_resume_token+0x56>
+    40a7: 8b 44 24 14                  	movl	20(%rsp), %eax
+    40ab: 83 f8 02                     	cmpl	$2, %eax
+    40ae: 74 36                        	je	0x40e6 <kolt_resume_token+0x56>
+    40b0: 8b 44 24 14                  	movl	20(%rsp), %eax
+    40b4: 83 f8 00                     	cmpl	$0, %eax
+    40b7: 75 14                        	jne	0x40cd <kolt_resume_token+0x3d>
+    40b9: 48 8b 7c 24 08               	movq	8(%rsp), %rdi
+    40be: e8 6d df ff ff               	callq	0x2030 <kolt_clr_token_ownership_refused_trace@plt>
+    40c3: b8 00 00 00 80               	movl	$2147483648, %eax       # imm = 0x80000000
+    40c8: 48 83 c4 18                  	addq	$24, %rsp
+    40cc: c3                           	retq
+    40cd: 48 8b 7c 24 08               	movq	8(%rsp), %rdi
+    40d2: be 01 00 00 00               	movl	$1, %esi
+    40d7: e8 e4 df ff ff               	callq	0x20c0 <kolt_clr_token_retired_trace@plt>
+    40dc: b8 00 00 00 80               	movl	$2147483648, %eax       # imm = 0x80000000
+    40e1: 48 83 c4 18                  	addq	$24, %rsp
+    40e5: c3                           	retq
+    40e6: 48 8b 74 24 08               	movq	8(%rsp), %rsi
+    40eb: bf 01 00 00 00               	movl	$1, %edi
+    40f0: 89 7c 24 04                  	movl	%edi, 4(%rsp)
+    40f4: e8 b7 e0 ff ff               	callq	0x21b0 <kolt_clr_resume_trace@plt>
+    40f9: 8b 44 24 04                  	movl	4(%rsp), %eax
+    40fd: 48 8b 7c 24 08               	movq	8(%rsp), %rdi
+    4102: 87 47 20                     	xchgl	%eax, 32(%rdi)
+    4105: 0f ae f0                     	mfence
+    4108: be 01 00 00 00               	movl	$1, %esi
+    410d: e8 2e fe ff ff               	callq	0x3f40 <kolt_token_try_claim_resume>
+    4112: 48 83 c4 18                  	addq	$24, %rsp
+    4116: c3                           	retq
+    4117: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+
+0000000000004120 <kolt_token_ack_yield>:
+    4120: 50                           	pushq	%rax
+    4121: 48 89 3c 24                  	movq	%rdi, (%rsp)
+    4125: e8 e6 e0 ff ff               	callq	0x2210 <kolt_clr_token_is_retired@plt>
+    412a: a8 01                        	testb	$1, %al
+    412c: 75 02                        	jne	0x4130 <kolt_token_ack_yield+0x10>
+    412e: eb 15                        	jmp	0x4145 <kolt_token_ack_yield+0x25>
+    4130: 48 8b 3c 24                  	movq	(%rsp), %rdi
+    4134: be 02 00 00 00               	movl	$2, %esi
+    4139: e8 82 df ff ff               	callq	0x20c0 <kolt_clr_token_retired_trace@plt>
+    413e: b8 00 00 00 80               	movl	$2147483648, %eax       # imm = 0x80000000
+    4143: 59                           	popq	%rcx
+    4144: c3                           	retq
+    4145: 48 8b 34 24                  	movq	(%rsp), %rsi
+    4149: bf 0b 00 00 00               	movl	$11, %edi
+    414e: e8 5d e0 ff ff               	callq	0x21b0 <kolt_clr_resume_trace@plt>
+    4153: 48 8b 3c 24                  	movq	(%rsp), %rdi
+    4157: b8 01 00 00 00               	movl	$1, %eax
+    415c: 87 47 24                     	xchgl	%eax, 36(%rdi)
+    415f: 0f ae f0                     	mfence
+    4162: be 02 00 00 00               	movl	$2, %esi
+    4167: e8 d4 fd ff ff               	callq	0x3f40 <kolt_token_try_claim_resume>
+    416c: 59                           	popq	%rcx
+    416d: c3                           	retq
+    416e: 66 90                        	nop
+
+0000000000004170 <readValue.coro>:
+    4170: 48 83 ec 48                  	subq	$72, %rsp
+    4174: 89 7c 24 2c                  	movl	%edi, 44(%rsp)
+    4178: 48 89 74 24 20               	movq	%rsi, 32(%rsp)
+    417d: b8 28 00 00 00               	movl	$40, %eax
+    4182: 89 c0                        	movl	%eax, %eax
+    4184: 89 c7                        	movl	%eax, %edi
+    4186: e8 d5 df ff ff               	callq	0x2160 <malloc@plt>
+    418b: 48 8b 74 24 20               	movq	32(%rsp), %rsi
+    4190: 8b 7c 24 2c                  	movl	44(%rsp), %edi
+    4194: 48 89 c1                     	movq	%rax, %rcx
+    4197: 48 89 4c 24 38               	movq	%rcx, 56(%rsp)
+    419c: 48 89 c8                     	movq	%rcx, %rax
+    419f: 48 89 44 24 30               	movq	%rax, 48(%rsp)
+    41a4: 48 b8 70 43 00 00 00 00 00 00	movabsq	$17264, %rax            # imm = 0x4370
+    41ae: 48 89 01                     	movq	%rax, (%rcx)
+    41b1: 41 b0 01                     	movb	$1, %r8b
+    41b4: 48 b8 f0 46 00 00 00 00 00 00	movabsq	$18160, %rax            # imm = 0x46F0
+    41be: 48 ba 20 45 00 00 00 00 00 00	movabsq	$17696, %rdx            # imm = 0x4520
+    41c8: 41 f6 c0 01                  	testb	$1, %r8b
+    41cc: 48 0f 45 c2                  	cmovneq	%rdx, %rax
+    41d0: 48 89 41 08                  	movq	%rax, 8(%rcx)
+    41d4: 48 89 71 10                  	movq	%rsi, 16(%rcx)
+    41d8: 89 79 20                     	movl	%edi, 32(%rcx)
+    41db: c6 41 24 00                  	movb	$0, 36(%rcx)
+    41df: 48 8b 41 10                  	movq	16(%rcx), %rax
+    41e3: 48 89 08                     	movq	%rcx, (%rax)
+    41e6: e8 55 e0 ff ff               	callq	0x2240 <kolt_clr_reader_read_async@plt>
+    41eb: 48 89 c7                     	movq	%rax, %rdi
+    41ee: 48 8b 44 24 38               	movq	56(%rsp), %rax
+    41f3: 48 89 7c 24 40               	movq	%rdi, 64(%rsp)
+    41f8: 48 89 78 18                  	movq	%rdi, 24(%rax)
+    41fc: e8 ef df ff ff               	callq	0x21f0 <kolt_clr_task_is_completed@plt>
+    4201: 83 f8 00                     	cmpl	$0, %eax
+    4204: 74 4d                        	je	0x4253 <readValue.coro+0xe3>
+    4206: 48 8b 44 24 30               	movq	48(%rsp), %rax
+    420b: 48 8b 7c 24 40               	movq	64(%rsp), %rdi
+    4210: 48 8b 48 10                  	movq	16(%rax), %rcx
+    4214: 48 89 4c 24 18               	movq	%rcx, 24(%rsp)
+    4219: 8b 40 20                     	movl	32(%rax), %eax
+    421c: 89 44 24 10                  	movl	%eax, 16(%rsp)
+    4220: e8 7b de ff ff               	callq	0x20a0 <kolt_clr_task_result_i32@plt>
+    4225: 48 8b 7c 24 40               	movq	64(%rsp), %rdi
+    422a: 89 44 24 14                  	movl	%eax, 20(%rsp)
+    422e: e8 8d df ff ff               	callq	0x21c0 <kolt_clr_task_release@plt>
+    4233: 8b 54 24 10                  	movl	16(%rsp), %edx
+    4237: 8b 74 24 14                  	movl	20(%rsp), %esi
+    423b: 48 8b 4c 24 18               	movq	24(%rsp), %rcx
+    4240: 48 8b 44 24 30               	movq	48(%rsp), %rax
+    4245: 01 f2                        	addl	%esi, %edx
+    4247: 89 51 10                     	movl	%edx, 16(%rcx)
+    424a: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+    4251: eb 22                        	jmp	0x4275 <readValue.coro+0x105>
+    4253: 48 8b 7c 24 40               	movq	64(%rsp), %rdi
+    4258: 48 8b 44 24 30               	movq	48(%rsp), %rax
+    425d: 48 8b 70 10                  	movq	16(%rax), %rsi
+    4261: 48 89 74 24 08               	movq	%rsi, 8(%rsp)
+    4266: e8 b5 de ff ff               	callq	0x2120 <kolt_clr_task_register_continuation@plt>
+    426b: 48 8b 7c 24 08               	movq	8(%rsp), %rdi
+    4270: e8 cb de ff ff               	callq	0x2140 <kolt_clr_coro_probe_before@plt>
+    4275: 48 8b 44 24 38               	movq	56(%rsp), %rax
+    427a: 48 83 c4 48                  	addq	$72, %rsp
+    427e: c3                           	retq
+    427f: 90                           	nop
+
+0000000000004280 <caller.coro>:
+    4280: 48 83 ec 28                  	subq	$40, %rsp
+    4284: 89 7c 24 14                  	movl	%edi, 20(%rsp)
+    4288: 48 89 74 24 08               	movq	%rsi, 8(%rsp)
+    428d: b8 20 00 00 00               	movl	$32, %eax
+    4292: 89 c0                        	movl	%eax, %eax
+    4294: 89 c7                        	movl	%eax, %edi
+    4296: e8 c5 de ff ff               	callq	0x2160 <malloc@plt>
+    429b: 48 8b 74 24 08               	movq	8(%rsp), %rsi
+    42a0: 8b 7c 24 14                  	movl	20(%rsp), %edi
+    42a4: 48 89 44 24 18               	movq	%rax, 24(%rsp)
+    42a9: 48 89 c1                     	movq	%rax, %rcx
+    42ac: 48 89 4c 24 20               	movq	%rcx, 32(%rsp)
+    42b1: 48 b9 b0 48 00 00 00 00 00 00	movabsq	$18608, %rcx            # imm = 0x48B0
+    42bb: 48 89 08                     	movq	%rcx, (%rax)
+    42be: 41 b0 01                     	movb	$1, %r8b
+    42c1: 48 b9 f0 49 00 00 00 00 00 00	movabsq	$18928, %rcx            # imm = 0x49F0
+    42cb: 48 ba 40 49 00 00 00 00 00 00	movabsq	$18752, %rdx            # imm = 0x4940
+    42d5: 41 f6 c0 01                  	testb	$1, %r8b
+    42d9: 48 0f 45 ca                  	cmovneq	%rdx, %rcx
+    42dd: 48 89 48 08                  	movq	%rcx, 8(%rax)
+    42e1: 48 89 70 10                  	movq	%rsi, 16(%rax)
+    42e5: 89 78 18                     	movl	%edi, 24(%rax)
+    42e8: c6 40 1c 00                  	movb	$0, 28(%rax)
+    42ec: 48 8b 70 10                  	movq	16(%rax), %rsi
+    42f0: 8b 78 18                     	movl	24(%rax), %edi
+    42f3: 48 89 46 08                  	movq	%rax, 8(%rsi)
+    42f7: e8 54 df ff ff               	callq	0x2250 <readValue.coro@plt>
+    42fc: 48 83 38 00                  	cmpq	$0, (%rax)
+    4300: 75 17                        	jne	0x4319 <caller.coro+0x99>
+    4302: 48 8b 44 24 20               	movq	32(%rsp), %rax
+    4307: 48 8b 48 10                  	movq	16(%rax), %rcx
+    430b: c7 41 14 01 00 00 00         	movl	$1, 20(%rcx)
+    4312: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+    4319: 48 8b 44 24 18               	movq	24(%rsp), %rax
+    431e: 48 83 c4 28                  	addq	$40, %rsp
+    4322: c3                           	retq
+    4323: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+    432d: 0f 1f 00                     	nopl	(%rax)
+
+0000000000004330 <caller>:
+    4330: 50                           	pushq	%rax
+    4331: 89 7c 24 04                  	movl	%edi, 4(%rsp)
+    4335: e8 46 de ff ff               	callq	0x2180 <kolt_clr_token_create@plt>
+    433a: 8b 7c 24 04                  	movl	4(%rsp), %edi
+    433e: 48 89 c6                     	movq	%rax, %rsi
+    4341: e8 ca dd ff ff               	callq	0x2110 <caller.coro@plt>
+    4346: 59                           	popq	%rcx
+    4347: c3                           	retq
+    4348: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+0000000000004350 <obtainTask>:
+    4350: 50                           	pushq	%rax
+    4351: e8 ea de ff ff               	callq	0x2240 <kolt_clr_reader_read_async@plt>
+    4356: 59                           	popq	%rcx
+    4357: c3                           	retq
+    4358: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+    4360: c3                           	retq
+    4361: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+    436b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+0000000000004370 <readValue.coro.resume>:
+    4370: 48 83 ec 68                  	subq	$104, %rsp
+    4374: 48 89 7c 24 58               	movq	%rdi, 88(%rsp)
+    4379: 48 89 7c 24 60               	movq	%rdi, 96(%rsp)
+    437e: e9 8b 01 00 00               	jmp	0x450e <readValue.coro.resume+0x19e>
+    4383: eb 00                        	jmp	0x4385 <readValue.coro.resume+0x15>
+    4385: eb 00                        	jmp	0x4387 <readValue.coro.resume+0x17>
+    4387: b0 01                        	movb	$1, %al
+    4389: 84 c0                        	testb	%al, %al
+    438b: 75 11                        	jne	0x439e <readValue.coro.resume+0x2e>
+    438d: eb 00                        	jmp	0x438f <readValue.coro.resume+0x1f>
+    438f: 31 c0                        	xorl	%eax, %eax
+    4391: 84 c0                        	testb	%al, %al
+    4393: 0f 85 59 01 00 00            	jne	0x44f2 <readValue.coro.resume+0x182>
+    4399: e9 69 01 00 00               	jmp	0x4507 <readValue.coro.resume+0x197>
+    439e: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    43a3: 48 8b 48 18                  	movq	24(%rax), %rcx
+    43a7: 48 89 4c 24 50               	movq	%rcx, 80(%rsp)
+    43ac: 48 8b 78 10                  	movq	16(%rax), %rdi
+    43b0: e8 4b de ff ff               	callq	0x2200 <kolt_clr_coro_probe_after@plt>
+    43b5: 48 8b 7c 24 50               	movq	80(%rsp), %rdi
+    43ba: e8 11 de ff ff               	callq	0x21d0 <kolt_clr_task_is_canceled@plt>
+    43bf: 83 f8 00                     	cmpl	$0, %eax
+    43c2: 0f 85 bd 00 00 00            	jne	0x4485 <readValue.coro.resume+0x115>
+    43c8: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    43cd: 48 8b 78 18                  	movq	24(%rax), %rdi
+    43d1: e8 8a dc ff ff               	callq	0x2060 <kolt_clr_task_is_faulted@plt>
+    43d6: 83 f8 00                     	cmpl	$0, %eax
+    43d9: 75 5d                        	jne	0x4438 <readValue.coro.resume+0xc8>
+    43db: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    43e0: 48 8b 78 18                  	movq	24(%rax), %rdi
+    43e4: 48 89 7c 24 38               	movq	%rdi, 56(%rsp)
+    43e9: 48 8b 48 10                  	movq	16(%rax), %rcx
+    43ed: 48 89 4c 24 48               	movq	%rcx, 72(%rsp)
+    43f2: 8b 40 20                     	movl	32(%rax), %eax
+    43f5: 89 44 24 40                  	movl	%eax, 64(%rsp)
+    43f9: e8 a2 dc ff ff               	callq	0x20a0 <kolt_clr_task_result_i32@plt>
+    43fe: 48 8b 7c 24 38               	movq	56(%rsp), %rdi
+    4403: 89 44 24 44                  	movl	%eax, 68(%rsp)
+    4407: e8 b4 dd ff ff               	callq	0x21c0 <kolt_clr_task_release@plt>
+    440c: 8b 4c 24 40                  	movl	64(%rsp), %ecx
+    4410: 8b 54 24 44                  	movl	68(%rsp), %edx
+    4414: 48 8b 44 24 48               	movq	72(%rsp), %rax
+    4419: 01 d1                        	addl	%edx, %ecx
+    441b: 89 48 10                     	movl	%ecx, 16(%rax)
+    441e: c7 40 48 00 00 00 00         	movl	$0, 72(%rax)
+    4425: c7 40 4c 00 00 00 00         	movl	$0, 76(%rax)
+    442c: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+    4433: e9 98 00 00 00               	jmp	0x44d0 <readValue.coro.resume+0x160>
+    4438: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    443d: 48 8b 78 18                  	movq	24(%rax), %rdi
+    4441: 48 89 7c 24 20               	movq	%rdi, 32(%rsp)
+    4446: 48 8b 40 10                  	movq	16(%rax), %rax
+    444a: 48 89 44 24 30               	movq	%rax, 48(%rsp)
+    444f: e8 dc dc ff ff               	callq	0x2130 <kolt_clr_task_fault_code@plt>
+    4454: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+    4459: 89 44 24 2c                  	movl	%eax, 44(%rsp)
+    445d: e8 5e dd ff ff               	callq	0x21c0 <kolt_clr_task_release@plt>
+    4462: 8b 4c 24 2c                  	movl	44(%rsp), %ecx
+    4466: 48 8b 44 24 30               	movq	48(%rsp), %rax
+    446b: c7 40 48 02 00 00 00         	movl	$2, 72(%rax)
+    4472: 89 48 4c                     	movl	%ecx, 76(%rax)
+    4475: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+    447c: c7 40 10 4f 97 21 c5         	movl	$3307312975, 16(%rax)   # imm = 0xC521974F
+    4483: eb 4b                        	jmp	0x44d0 <readValue.coro.resume+0x160>
+    4485: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    448a: 48 8b 78 18                  	movq	24(%rax), %rdi
+    448e: 48 89 7c 24 08               	movq	%rdi, 8(%rsp)
+    4493: 48 8b 40 10                  	movq	16(%rax), %rax
+    4497: 48 89 44 24 18               	movq	%rax, 24(%rsp)
+    449c: e8 7f dd ff ff               	callq	0x2220 <kolt_clr_task_cancel_code@plt>
+    44a1: 48 8b 7c 24 08               	movq	8(%rsp), %rdi
+    44a6: 89 44 24 14                  	movl	%eax, 20(%rsp)
+    44aa: e8 11 dd ff ff               	callq	0x21c0 <kolt_clr_task_release@plt>
+    44af: 8b 4c 24 14                  	movl	20(%rsp), %ecx
+    44b3: 48 8b 44 24 18               	movq	24(%rsp), %rax
+    44b8: c7 40 48 03 00 00 00         	movl	$3, 72(%rax)
+    44bf: 89 48 4c                     	movl	%ecx, 76(%rax)
+    44c2: c7 40 50 01 00 00 00         	movl	$1, 80(%rax)
+    44c9: c7 40 10 4e 97 21 c5         	movl	$3307312974, 16(%rax)   # imm = 0xC521974E
+    44d0: eb 00                        	jmp	0x44d2 <readValue.coro.resume+0x162>
+    44d2: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    44d7: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+    44de: eb 00                        	jmp	0x44e0 <readValue.coro.resume+0x170>
+    44e0: eb 00                        	jmp	0x44e2 <readValue.coro.resume+0x172>
+    44e2: 31 c0                        	xorl	%eax, %eax
+    44e4: 84 c0                        	testb	%al, %al
+    44e6: 75 0a                        	jne	0x44f2 <readValue.coro.resume+0x182>
+    44e8: eb 00                        	jmp	0x44ea <readValue.coro.resume+0x17a>
+    44ea: 31 c0                        	xorl	%eax, %eax
+    44ec: 84 c0                        	testb	%al, %al
+    44ee: 75 02                        	jne	0x44f2 <readValue.coro.resume+0x182>
+    44f0: eb 15                        	jmp	0x4507 <readValue.coro.resume+0x197>
+    44f2: 48 8b 44 24 60               	movq	96(%rsp), %rax
+    44f7: 48 83 f8 00                  	cmpq	$0, %rax
+    44fb: 74 0a                        	je	0x4507 <readValue.coro.resume+0x197>
+    44fd: 48 8b 7c 24 60               	movq	96(%rsp), %rdi
+    4502: e8 49 db ff ff               	callq	0x2050 <free@plt>
+    4507: eb 00                        	jmp	0x4509 <readValue.coro.resume+0x199>
+    4509: 48 83 c4 68                  	addq	$104, %rsp
+    450d: c3                           	retq
+    450e: e9 70 fe ff ff               	jmp	0x4383 <readValue.coro.resume+0x13>
+    4513: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+    451d: 0f 1f 00                     	nopl	(%rax)
+
+0000000000004520 <readValue.coro.destroy>:
+    4520: 48 83 ec 68                  	subq	$104, %rsp
+    4524: 48 89 7c 24 58               	movq	%rdi, 88(%rsp)
+    4529: 48 89 7c 24 60               	movq	%rdi, 96(%rsp)
+    452e: e9 a3 01 00 00               	jmp	0x46d6 <readValue.coro.destroy+0x1b6>
+    4533: eb 00                        	jmp	0x4535 <readValue.coro.destroy+0x15>
+    4535: eb 00                        	jmp	0x4537 <readValue.coro.destroy+0x17>
+    4537: 31 c0                        	xorl	%eax, %eax
+    4539: 84 c0                        	testb	%al, %al
+    453b: 75 11                        	jne	0x454e <readValue.coro.destroy+0x2e>
+    453d: eb 00                        	jmp	0x453f <readValue.coro.destroy+0x1f>
+    453f: b0 01                        	movb	$1, %al
+    4541: 84 c0                        	testb	%al, %al
+    4543: 0f 85 71 01 00 00            	jne	0x46ba <readValue.coro.destroy+0x19a>
+    4549: e9 81 01 00 00               	jmp	0x46cf <readValue.coro.destroy+0x1af>
+    454e: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    4553: 48 8b 48 18                  	movq	24(%rax), %rcx
+    4557: 48 89 4c 24 50               	movq	%rcx, 80(%rsp)
+    455c: 48 8b 78 10                  	movq	16(%rax), %rdi
+    4560: e8 9b dc ff ff               	callq	0x2200 <kolt_clr_coro_probe_after@plt>
+    4565: 48 8b 7c 24 50               	movq	80(%rsp), %rdi
+    456a: e8 61 dc ff ff               	callq	0x21d0 <kolt_clr_task_is_canceled@plt>
+    456f: 83 f8 00                     	cmpl	$0, %eax
+    4572: 0f 85 bd 00 00 00            	jne	0x4635 <readValue.coro.destroy+0x115>
+    4578: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    457d: 48 8b 78 18                  	movq	24(%rax), %rdi
+    4581: e8 da da ff ff               	callq	0x2060 <kolt_clr_task_is_faulted@plt>
+    4586: 83 f8 00                     	cmpl	$0, %eax
+    4589: 75 5d                        	jne	0x45e8 <readValue.coro.destroy+0xc8>
+    458b: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    4590: 48 8b 78 18                  	movq	24(%rax), %rdi
+    4594: 48 89 7c 24 38               	movq	%rdi, 56(%rsp)
+    4599: 48 8b 48 10                  	movq	16(%rax), %rcx
+    459d: 48 89 4c 24 48               	movq	%rcx, 72(%rsp)
+    45a2: 8b 40 20                     	movl	32(%rax), %eax
+    45a5: 89 44 24 40                  	movl	%eax, 64(%rsp)
+    45a9: e8 f2 da ff ff               	callq	0x20a0 <kolt_clr_task_result_i32@plt>
+    45ae: 48 8b 7c 24 38               	movq	56(%rsp), %rdi
+    45b3: 89 44 24 44                  	movl	%eax, 68(%rsp)
+    45b7: e8 04 dc ff ff               	callq	0x21c0 <kolt_clr_task_release@plt>
+    45bc: 8b 4c 24 40                  	movl	64(%rsp), %ecx
+    45c0: 8b 54 24 44                  	movl	68(%rsp), %edx
+    45c4: 48 8b 44 24 48               	movq	72(%rsp), %rax
+    45c9: 01 d1                        	addl	%edx, %ecx
+    45cb: 89 48 10                     	movl	%ecx, 16(%rax)
+    45ce: c7 40 48 00 00 00 00         	movl	$0, 72(%rax)
+    45d5: c7 40 4c 00 00 00 00         	movl	$0, 76(%rax)
+    45dc: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+    45e3: e9 98 00 00 00               	jmp	0x4680 <readValue.coro.destroy+0x160>
+    45e8: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    45ed: 48 8b 78 18                  	movq	24(%rax), %rdi
+    45f1: 48 89 7c 24 20               	movq	%rdi, 32(%rsp)
+    45f6: 48 8b 40 10                  	movq	16(%rax), %rax
+    45fa: 48 89 44 24 30               	movq	%rax, 48(%rsp)
+    45ff: e8 2c db ff ff               	callq	0x2130 <kolt_clr_task_fault_code@plt>
+    4604: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+    4609: 89 44 24 2c                  	movl	%eax, 44(%rsp)
+    460d: e8 ae db ff ff               	callq	0x21c0 <kolt_clr_task_release@plt>
+    4612: 8b 4c 24 2c                  	movl	44(%rsp), %ecx
+    4616: 48 8b 44 24 30               	movq	48(%rsp), %rax
+    461b: c7 40 48 02 00 00 00         	movl	$2, 72(%rax)
+    4622: 89 48 4c                     	movl	%ecx, 76(%rax)
+    4625: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+    462c: c7 40 10 4f 97 21 c5         	movl	$3307312975, 16(%rax)   # imm = 0xC521974F
+    4633: eb 4b                        	jmp	0x4680 <readValue.coro.destroy+0x160>
+    4635: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    463a: 48 8b 78 18                  	movq	24(%rax), %rdi
+    463e: 48 89 7c 24 08               	movq	%rdi, 8(%rsp)
+    4643: 48 8b 40 10                  	movq	16(%rax), %rax
+    4647: 48 89 44 24 18               	movq	%rax, 24(%rsp)
+    464c: e8 cf db ff ff               	callq	0x2220 <kolt_clr_task_cancel_code@plt>
+    4651: 48 8b 7c 24 08               	movq	8(%rsp), %rdi
+    4656: 89 44 24 14                  	movl	%eax, 20(%rsp)
+    465a: e8 61 db ff ff               	callq	0x21c0 <kolt_clr_task_release@plt>
+    465f: 8b 4c 24 14                  	movl	20(%rsp), %ecx
+    4663: 48 8b 44 24 18               	movq	24(%rsp), %rax
+    4668: c7 40 48 03 00 00 00         	movl	$3, 72(%rax)
+    466f: 89 48 4c                     	movl	%ecx, 76(%rax)
+    4672: c7 40 50 01 00 00 00         	movl	$1, 80(%rax)
+    4679: c7 40 10 4e 97 21 c5         	movl	$3307312974, 16(%rax)   # imm = 0xC521974E
+    4680: eb 00                        	jmp	0x4682 <readValue.coro.destroy+0x162>
+    4682: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    4687: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+    468e: b0 ff                        	movb	$-1, %al
+    4690: 88 44 24 07                  	movb	%al, 7(%rsp)
+    4694: eb 08                        	jmp	0x469e <readValue.coro.destroy+0x17e>
+    4696: b0 01                        	movb	$1, %al
+    4698: 88 44 24 07                  	movb	%al, 7(%rsp)
+    469c: eb 00                        	jmp	0x469e <readValue.coro.destroy+0x17e>
+    469e: 8a 44 24 07                  	movb	7(%rsp), %al
+    46a2: 88 44 24 06                  	movb	%al, 6(%rsp)
+    46a6: 8a 44 24 06                  	movb	6(%rsp), %al
+    46aa: 84 c0                        	testb	%al, %al
+    46ac: 74 0c                        	je	0x46ba <readValue.coro.destroy+0x19a>
+    46ae: eb 00                        	jmp	0x46b0 <readValue.coro.destroy+0x190>
+    46b0: 8a 44 24 06                  	movb	6(%rsp), %al
+    46b4: 2c 01                        	subb	$1, %al
+    46b6: 74 02                        	je	0x46ba <readValue.coro.destroy+0x19a>
+    46b8: eb 15                        	jmp	0x46cf <readValue.coro.destroy+0x1af>
+    46ba: 48 8b 44 24 60               	movq	96(%rsp), %rax
+    46bf: 48 83 f8 00                  	cmpq	$0, %rax
+    46c3: 74 0a                        	je	0x46cf <readValue.coro.destroy+0x1af>
+    46c5: 48 8b 7c 24 60               	movq	96(%rsp), %rdi
+    46ca: e8 81 d9 ff ff               	callq	0x2050 <free@plt>
+    46cf: eb 00                        	jmp	0x46d1 <readValue.coro.destroy+0x1b1>
+    46d1: 48 83 c4 68                  	addq	$104, %rsp
+    46d5: c3                           	retq
+    46d6: 48 8b 44 24 58               	movq	88(%rsp), %rax
+    46db: 48 83 38 00                  	cmpq	$0, (%rax)
+    46df: 74 b5                        	je	0x4696 <readValue.coro.destroy+0x176>
+    46e1: e9 4d fe ff ff               	jmp	0x4533 <readValue.coro.destroy+0x13>
+    46e6: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+
+00000000000046f0 <readValue.coro.cleanup>:
+    46f0: 48 83 ec 68                  	subq	$104, %rsp
+    46f4: 48 89 7c 24 60               	movq	%rdi, 96(%rsp)
+    46f9: e9 99 01 00 00               	jmp	0x4897 <readValue.coro.cleanup+0x1a7>
+    46fe: eb 00                        	jmp	0x4700 <readValue.coro.cleanup+0x10>
+    4700: eb 00                        	jmp	0x4702 <readValue.coro.cleanup+0x12>
+    4702: 31 c0                        	xorl	%eax, %eax
+    4704: 84 c0                        	testb	%al, %al
+    4706: 75 11                        	jne	0x4719 <readValue.coro.cleanup+0x29>
+    4708: eb 00                        	jmp	0x470a <readValue.coro.cleanup+0x1a>
+    470a: b0 01                        	movb	$1, %al
+    470c: 84 c0                        	testb	%al, %al
+    470e: 0f 85 71 01 00 00            	jne	0x4885 <readValue.coro.cleanup+0x195>
+    4714: e9 77 01 00 00               	jmp	0x4890 <readValue.coro.cleanup+0x1a0>
+    4719: 48 8b 44 24 60               	movq	96(%rsp), %rax
+    471e: 48 8b 48 18                  	movq	24(%rax), %rcx
+    4722: 48 89 4c 24 58               	movq	%rcx, 88(%rsp)
+    4727: 48 8b 78 10                  	movq	16(%rax), %rdi
+    472b: e8 d0 da ff ff               	callq	0x2200 <kolt_clr_coro_probe_after@plt>
+    4730: 48 8b 7c 24 58               	movq	88(%rsp), %rdi
+    4735: e8 96 da ff ff               	callq	0x21d0 <kolt_clr_task_is_canceled@plt>
+    473a: 83 f8 00                     	cmpl	$0, %eax
+    473d: 0f 85 bd 00 00 00            	jne	0x4800 <readValue.coro.cleanup+0x110>
+    4743: 48 8b 44 24 60               	movq	96(%rsp), %rax
+    4748: 48 8b 78 18                  	movq	24(%rax), %rdi
+    474c: e8 0f d9 ff ff               	callq	0x2060 <kolt_clr_task_is_faulted@plt>
+    4751: 83 f8 00                     	cmpl	$0, %eax
+    4754: 75 5d                        	jne	0x47b3 <readValue.coro.cleanup+0xc3>
+    4756: 48 8b 44 24 60               	movq	96(%rsp), %rax
+    475b: 48 8b 78 18                  	movq	24(%rax), %rdi
+    475f: 48 89 7c 24 40               	movq	%rdi, 64(%rsp)
+    4764: 48 8b 48 10                  	movq	16(%rax), %rcx
+    4768: 48 89 4c 24 50               	movq	%rcx, 80(%rsp)
+    476d: 8b 40 20                     	movl	32(%rax), %eax
+    4770: 89 44 24 48                  	movl	%eax, 72(%rsp)
+    4774: e8 27 d9 ff ff               	callq	0x20a0 <kolt_clr_task_result_i32@plt>
+    4779: 48 8b 7c 24 40               	movq	64(%rsp), %rdi
+    477e: 89 44 24 4c                  	movl	%eax, 76(%rsp)
+    4782: e8 39 da ff ff               	callq	0x21c0 <kolt_clr_task_release@plt>
+    4787: 8b 4c 24 48                  	movl	72(%rsp), %ecx
+    478b: 8b 54 24 4c                  	movl	76(%rsp), %edx
+    478f: 48 8b 44 24 50               	movq	80(%rsp), %rax
+    4794: 01 d1                        	addl	%edx, %ecx
+    4796: 89 48 10                     	movl	%ecx, 16(%rax)
+    4799: c7 40 48 00 00 00 00         	movl	$0, 72(%rax)
+    47a0: c7 40 4c 00 00 00 00         	movl	$0, 76(%rax)
+    47a7: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+    47ae: e9 98 00 00 00               	jmp	0x484b <readValue.coro.cleanup+0x15b>
+    47b3: 48 8b 44 24 60               	movq	96(%rsp), %rax
+    47b8: 48 8b 78 18                  	movq	24(%rax), %rdi
+    47bc: 48 89 7c 24 28               	movq	%rdi, 40(%rsp)
+    47c1: 48 8b 40 10                  	movq	16(%rax), %rax
+    47c5: 48 89 44 24 38               	movq	%rax, 56(%rsp)
+    47ca: e8 61 d9 ff ff               	callq	0x2130 <kolt_clr_task_fault_code@plt>
+    47cf: 48 8b 7c 24 28               	movq	40(%rsp), %rdi
+    47d4: 89 44 24 34                  	movl	%eax, 52(%rsp)
+    47d8: e8 e3 d9 ff ff               	callq	0x21c0 <kolt_clr_task_release@plt>
+    47dd: 8b 4c 24 34                  	movl	52(%rsp), %ecx
+    47e1: 48 8b 44 24 38               	movq	56(%rsp), %rax
+    47e6: c7 40 48 02 00 00 00         	movl	$2, 72(%rax)
+    47ed: 89 48 4c                     	movl	%ecx, 76(%rax)
+    47f0: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+    47f7: c7 40 10 4f 97 21 c5         	movl	$3307312975, 16(%rax)   # imm = 0xC521974F
+    47fe: eb 4b                        	jmp	0x484b <readValue.coro.cleanup+0x15b>
+    4800: 48 8b 44 24 60               	movq	96(%rsp), %rax
+    4805: 48 8b 78 18                  	movq	24(%rax), %rdi
+    4809: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+    480e: 48 8b 40 10                  	movq	16(%rax), %rax
+    4812: 48 89 44 24 20               	movq	%rax, 32(%rsp)
+    4817: e8 04 da ff ff               	callq	0x2220 <kolt_clr_task_cancel_code@plt>
+    481c: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+    4821: 89 44 24 1c                  	movl	%eax, 28(%rsp)
+    4825: e8 96 d9 ff ff               	callq	0x21c0 <kolt_clr_task_release@plt>
+    482a: 8b 4c 24 1c                  	movl	28(%rsp), %ecx
+    482e: 48 8b 44 24 20               	movq	32(%rsp), %rax
+    4833: c7 40 48 03 00 00 00         	movl	$3, 72(%rax)
+    483a: 89 48 4c                     	movl	%ecx, 76(%rax)
+    483d: c7 40 50 01 00 00 00         	movl	$1, 80(%rax)
+    4844: c7 40 10 4e 97 21 c5         	movl	$3307312974, 16(%rax)   # imm = 0xC521974E
+    484b: eb 00                        	jmp	0x484d <readValue.coro.cleanup+0x15d>
+    484d: 48 8b 44 24 60               	movq	96(%rsp), %rax
+    4852: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+    4859: b0 ff                        	movb	$-1, %al
+    485b: 88 44 24 0f                  	movb	%al, 15(%rsp)
+    485f: eb 08                        	jmp	0x4869 <readValue.coro.cleanup+0x179>
+    4861: b0 01                        	movb	$1, %al
+    4863: 88 44 24 0f                  	movb	%al, 15(%rsp)
+    4867: eb 00                        	jmp	0x4869 <readValue.coro.cleanup+0x179>
+    4869: 8a 44 24 0f                  	movb	15(%rsp), %al
+    486d: 88 44 24 0e                  	movb	%al, 14(%rsp)
+    4871: 8a 44 24 0e                  	movb	14(%rsp), %al
+    4875: 84 c0                        	testb	%al, %al
+    4877: 74 0c                        	je	0x4885 <readValue.coro.cleanup+0x195>
+    4879: eb 00                        	jmp	0x487b <readValue.coro.cleanup+0x18b>
+    487b: 8a 44 24 0e                  	movb	14(%rsp), %al
+    487f: 2c 01                        	subb	$1, %al
+    4881: 74 02                        	je	0x4885 <readValue.coro.cleanup+0x195>
+    4883: eb 0b                        	jmp	0x4890 <readValue.coro.cleanup+0x1a0>
+    4885: eb 09                        	jmp	0x4890 <readValue.coro.cleanup+0x1a0>
+    4887: 31 c0                        	xorl	%eax, %eax
+    4889: 89 c7                        	movl	%eax, %edi
+    488b: e8 c0 d7 ff ff               	callq	0x2050 <free@plt>
+    4890: eb 00                        	jmp	0x4892 <readValue.coro.cleanup+0x1a2>
+    4892: 48 83 c4 68                  	addq	$104, %rsp
+    4896: c3                           	retq
+    4897: 48 8b 44 24 60               	movq	96(%rsp), %rax
+    489c: 48 83 38 00                  	cmpq	$0, (%rax)
+    48a0: 74 bf                        	je	0x4861 <readValue.coro.cleanup+0x171>
+    48a2: e9 57 fe ff ff               	jmp	0x46fe <readValue.coro.cleanup+0xe>
+    48a7: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+
+00000000000048b0 <caller.coro.resume>:
+    48b0: 48 83 ec 18                  	subq	$24, %rsp
+    48b4: 48 89 7c 24 08               	movq	%rdi, 8(%rsp)
+    48b9: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+    48be: eb 6f                        	jmp	0x492f <caller.coro.resume+0x7f>
+    48c0: eb 00                        	jmp	0x48c2 <caller.coro.resume+0x12>
+    48c2: eb 00                        	jmp	0x48c4 <caller.coro.resume+0x14>
+    48c4: b0 01                        	movb	$1, %al
+    48c6: 84 c0                        	testb	%al, %al
+    48c8: 75 0a                        	jne	0x48d4 <caller.coro.resume+0x24>
+    48ca: eb 00                        	jmp	0x48cc <caller.coro.resume+0x1c>
+    48cc: 31 c0                        	xorl	%eax, %eax
+    48ce: 84 c0                        	testb	%al, %al
+    48d0: 75 41                        	jne	0x4913 <caller.coro.resume+0x63>
+    48d2: eb 54                        	jmp	0x4928 <caller.coro.resume+0x78>
+    48d4: 48 8b 44 24 08               	movq	8(%rsp), %rax
+    48d9: 48 8b 40 10                  	movq	16(%rax), %rax
+    48dd: 8b 48 10                     	movl	16(%rax), %ecx
+    48e0: 89 48 10                     	movl	%ecx, 16(%rax)
+    48e3: 48 8b 44 24 08               	movq	8(%rsp), %rax
+    48e8: 48 8b 40 10                  	movq	16(%rax), %rax
+    48ec: c7 40 14 01 00 00 00         	movl	$1, 20(%rax)
+    48f3: 48 8b 44 24 08               	movq	8(%rsp), %rax
+    48f8: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+    48ff: eb 00                        	jmp	0x4901 <caller.coro.resume+0x51>
+    4901: eb 00                        	jmp	0x4903 <caller.coro.resume+0x53>
+    4903: 31 c0                        	xorl	%eax, %eax
+    4905: 84 c0                        	testb	%al, %al
+    4907: 75 0a                        	jne	0x4913 <caller.coro.resume+0x63>
+    4909: eb 00                        	jmp	0x490b <caller.coro.resume+0x5b>
+    490b: 31 c0                        	xorl	%eax, %eax
+    490d: 84 c0                        	testb	%al, %al
+    490f: 75 02                        	jne	0x4913 <caller.coro.resume+0x63>
+    4911: eb 15                        	jmp	0x4928 <caller.coro.resume+0x78>
+    4913: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    4918: 48 83 f8 00                  	cmpq	$0, %rax
+    491c: 74 0a                        	je	0x4928 <caller.coro.resume+0x78>
+    491e: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+    4923: e8 28 d7 ff ff               	callq	0x2050 <free@plt>
+    4928: eb 00                        	jmp	0x492a <caller.coro.resume+0x7a>
+    492a: 48 83 c4 18                  	addq	$24, %rsp
+    492e: c3                           	retq
+    492f: eb 8f                        	jmp	0x48c0 <caller.coro.resume+0x10>
+    4931: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+    493b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+0000000000004940 <caller.coro.destroy>:
+    4940: 48 83 ec 18                  	subq	$24, %rsp
+    4944: 48 89 7c 24 08               	movq	%rdi, 8(%rsp)
+    4949: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+    494e: e9 87 00 00 00               	jmp	0x49da <caller.coro.destroy+0x9a>
+    4953: eb 00                        	jmp	0x4955 <caller.coro.destroy+0x15>
+    4955: eb 00                        	jmp	0x4957 <caller.coro.destroy+0x17>
+    4957: 31 c0                        	xorl	%eax, %eax
+    4959: 84 c0                        	testb	%al, %al
+    495b: 75 0a                        	jne	0x4967 <caller.coro.destroy+0x27>
+    495d: eb 00                        	jmp	0x495f <caller.coro.destroy+0x1f>
+    495f: b0 01                        	movb	$1, %al
+    4961: 84 c0                        	testb	%al, %al
+    4963: 75 59                        	jne	0x49be <caller.coro.destroy+0x7e>
+    4965: eb 6c                        	jmp	0x49d3 <caller.coro.destroy+0x93>
+    4967: 48 8b 44 24 08               	movq	8(%rsp), %rax
+    496c: 48 8b 40 10                  	movq	16(%rax), %rax
+    4970: 8b 48 10                     	movl	16(%rax), %ecx
+    4973: 89 48 10                     	movl	%ecx, 16(%rax)
+    4976: 48 8b 44 24 08               	movq	8(%rsp), %rax
+    497b: 48 8b 40 10                  	movq	16(%rax), %rax
+    497f: c7 40 14 01 00 00 00         	movl	$1, 20(%rax)
+    4986: 48 8b 44 24 08               	movq	8(%rsp), %rax
+    498b: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+    4992: b0 ff                        	movb	$-1, %al
+    4994: 88 44 24 07                  	movb	%al, 7(%rsp)
+    4998: eb 08                        	jmp	0x49a2 <caller.coro.destroy+0x62>
+    499a: b0 01                        	movb	$1, %al
+    499c: 88 44 24 07                  	movb	%al, 7(%rsp)
+    49a0: eb 00                        	jmp	0x49a2 <caller.coro.destroy+0x62>
+    49a2: 8a 44 24 07                  	movb	7(%rsp), %al
+    49a6: 88 44 24 06                  	movb	%al, 6(%rsp)
+    49aa: 8a 44 24 06                  	movb	6(%rsp), %al
+    49ae: 84 c0                        	testb	%al, %al
+    49b0: 74 0c                        	je	0x49be <caller.coro.destroy+0x7e>
+    49b2: eb 00                        	jmp	0x49b4 <caller.coro.destroy+0x74>
+    49b4: 8a 44 24 06                  	movb	6(%rsp), %al
+    49b8: 2c 01                        	subb	$1, %al
+    49ba: 74 02                        	je	0x49be <caller.coro.destroy+0x7e>
+    49bc: eb 15                        	jmp	0x49d3 <caller.coro.destroy+0x93>
+    49be: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    49c3: 48 83 f8 00                  	cmpq	$0, %rax
+    49c7: 74 0a                        	je	0x49d3 <caller.coro.destroy+0x93>
+    49c9: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+    49ce: e8 7d d6 ff ff               	callq	0x2050 <free@plt>
+    49d3: eb 00                        	jmp	0x49d5 <caller.coro.destroy+0x95>
+    49d5: 48 83 c4 18                  	addq	$24, %rsp
+    49d9: c3                           	retq
+    49da: 48 8b 44 24 08               	movq	8(%rsp), %rax
+    49df: 48 83 38 00                  	cmpq	$0, (%rax)
+    49e3: 74 b5                        	je	0x499a <caller.coro.destroy+0x5a>
+    49e5: e9 69 ff ff ff               	jmp	0x4953 <caller.coro.destroy+0x13>
+    49ea: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+
+00000000000049f0 <caller.coro.cleanup>:
+    49f0: 48 83 ec 18                  	subq	$24, %rsp
+    49f4: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+    49f9: eb 7d                        	jmp	0x4a78 <caller.coro.cleanup+0x88>
+    49fb: eb 00                        	jmp	0x49fd <caller.coro.cleanup+0xd>
+    49fd: eb 00                        	jmp	0x49ff <caller.coro.cleanup+0xf>
+    49ff: 31 c0                        	xorl	%eax, %eax
+    4a01: 84 c0                        	testb	%al, %al
+    4a03: 75 0a                        	jne	0x4a0f <caller.coro.cleanup+0x1f>
+    4a05: eb 00                        	jmp	0x4a07 <caller.coro.cleanup+0x17>
+    4a07: b0 01                        	movb	$1, %al
+    4a09: 84 c0                        	testb	%al, %al
+    4a0b: 75 59                        	jne	0x4a66 <caller.coro.cleanup+0x76>
+    4a0d: eb 62                        	jmp	0x4a71 <caller.coro.cleanup+0x81>
+    4a0f: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    4a14: 48 8b 40 10                  	movq	16(%rax), %rax
+    4a18: 8b 48 10                     	movl	16(%rax), %ecx
+    4a1b: 89 48 10                     	movl	%ecx, 16(%rax)
+    4a1e: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    4a23: 48 8b 40 10                  	movq	16(%rax), %rax
+    4a27: c7 40 14 01 00 00 00         	movl	$1, 20(%rax)
+    4a2e: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    4a33: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+    4a3a: b0 ff                        	movb	$-1, %al
+    4a3c: 88 44 24 0f                  	movb	%al, 15(%rsp)
+    4a40: eb 08                        	jmp	0x4a4a <caller.coro.cleanup+0x5a>
+    4a42: b0 01                        	movb	$1, %al
+    4a44: 88 44 24 0f                  	movb	%al, 15(%rsp)
+    4a48: eb 00                        	jmp	0x4a4a <caller.coro.cleanup+0x5a>
+    4a4a: 8a 44 24 0f                  	movb	15(%rsp), %al
+    4a4e: 88 44 24 0e                  	movb	%al, 14(%rsp)
+    4a52: 8a 44 24 0e                  	movb	14(%rsp), %al
+    4a56: 84 c0                        	testb	%al, %al
+    4a58: 74 0c                        	je	0x4a66 <caller.coro.cleanup+0x76>
+    4a5a: eb 00                        	jmp	0x4a5c <caller.coro.cleanup+0x6c>
+    4a5c: 8a 44 24 0e                  	movb	14(%rsp), %al
+    4a60: 2c 01                        	subb	$1, %al
+    4a62: 74 02                        	je	0x4a66 <caller.coro.cleanup+0x76>
+    4a64: eb 0b                        	jmp	0x4a71 <caller.coro.cleanup+0x81>
+    4a66: eb 09                        	jmp	0x4a71 <caller.coro.cleanup+0x81>
+    4a68: 31 c0                        	xorl	%eax, %eax
+    4a6a: 89 c7                        	movl	%eax, %edi
+    4a6c: e8 df d5 ff ff               	callq	0x2050 <free@plt>
+    4a71: eb 00                        	jmp	0x4a73 <caller.coro.cleanup+0x83>
+    4a73: 48 83 c4 18                  	addq	$24, %rsp
+    4a77: c3                           	retq
+    4a78: 48 8b 44 24 10               	movq	16(%rsp), %rax
+    4a7d: 48 83 38 00                  	cmpq	$0, (%rax)
+    4a81: 74 bf                        	je	0x4a42 <caller.coro.cleanup+0x52>
+    4a83: e9 73 ff ff ff               	jmp	0x49fb <caller.coro.cleanup+0xb>
+
+Disassembly of section .fini:
+
+0000000000004a88 <_fini>:
+    4a88: f3 0f 1e fa                  	endbr64
+    4a8c: 48 83 ec 08                  	subq	$8, %rsp
+    4a90: 48 83 c4 08                  	addq	$8, %rsp
+    4a94: c3                           	retq
+--- stderr ---

@@ -1,0 +1,38 @@
+# run run-registered-seed30-unified-fault-invalidoperation.log
+recorded_utc_start=2026-12-28T03:20:04Z
+recorded_utc_end=2026-12-28T03:20:04Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/host-out/UnifiedFaultHost', 'registered', '30']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/host-out:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/generated-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step58 unified containment TARGET on the SAME single build as the other fault seed: seed=30 -> fixture throws System.InvalidOperationException controlled-unified-fault-step58-invalidoperation -> the one generated adapter common handler catch (System.Exception) converts it (managed side only, before returning through the C ABI, no fixture type-name matching) to outcome=1 payload dummy 0 -> stub stage12/kernel stage13 propagate code 1 without success continuation -> exactly one UnifiedFaultGenerated.MixedFaultException after native return; would-be 91 not delivered; no unwinding through C ABI
+exit=0
+--- stdout ---
+HANDLE_ACQUIRED count=1 handle=0x7AD25BC513A0 pid=1408981 thread=1 osTid=1408981 role=rooted_delegate
+CALLBACK_REGISTERED cbPtr=0x7AD1DCE42778 nonzero=True pid=1408981 osTid=1408981
+CHECK_PASS registered callback pointer nonzero
+BRIDGE_BEGIN_CALL callId=1 pid=1408981 osTid=1408981 beginCalls=1
+LOADER_ENTER generatedManagedCaller=UnifiedFaultGenerated.ManagedCaller.managedCaller callId=1 mode=registered seed=30 pid=1408981 thread=1 osTid=1408981 role=loader_only
+LINK1_MANAGED_CALLER_ENTER callId=1 seed=30 pid=1408981 thread=1 osTid=1408981 path=ordinary_pinvoke_cdecl_no_suppress_callconv
+NATIVE_TRACE callId=1 stage=1 stageName=kernel-enter value=30 pid=1408981 osTid=1408981 traceSeq=1
+NATIVE_TRACE callId=1 stage=10 stageName=transition-enter value=30 pid=1408981 osTid=1408981 traceSeq=2
+CALLBACK_ADAPTER_ENTER invocation=1 arg=30 pid=1408981 thread=1 osTid=1408981
+FIXTURE_ADJUST_ENTER invocation=1 arg=30 thread=1 osTid=1408981
+FIXTURE_ADJUST_THROW invocation=1 arg=30 exceptionType=System.InvalidOperationException exceptionMessage=controlled-unified-fault-step58-invalidoperation thread=1 osTid=1408981
+CALLBACK_ADAPTER_CATCH invocation=1 arg=30 exceptionType=System.InvalidOperationException exceptionMessage=controlled-unified-fault-step58-invalidoperation outcome=1 payload=0 pid=1408981 thread=1 osTid=1408981
+NATIVE_TRACE callId=1 stage=12 stageName=transition-fault-detected value=0 pid=1408981 osTid=1408981 traceSeq=3
+NATIVE_TRACE callId=1 stage=13 stageName=kernel-fault-return value=0 pid=1408981 osTid=1408981 traceSeq=4
+LINK5_MANAGED_CALLER_ERROR_RETURN callId=1 seed=30 outcome=1 code=1 payload=0 pid=1408981 thread=1 osTid=1408981 nativeReturned=true
+CALLER_FAILURE_OBSERVED count=1 callId=1 mode=registered seed=30 exceptionType=UnifiedFaultGenerated.MixedFaultException outcome=1 code=1 payload=0 exceptionMessage=mixed-native-callback-fault pid=1408981 osTid=1408981 afterNativeReturn=true
+LOADER_FAULT_RETURN callId=1 mode=registered seed=30 outcome=1 abiCode=1 payload=0 successResultWouldBe=91 notDelivered=true pid=1408981 osTid=1408981 role=loader_only
+CHECK_PASS MixedFaultException observed only for registered fault seed
+CHECK_PASS fault outcome=1 expected=1
+CHECK_PASS faultObservations=1 expected=1
+CHECK_PASS traceCalls=4 expected=4 mode=registered seed=30
+CHECK_PASS generatedAdapterInvocations=1 expected=1
+CHECK_PASS fixtureAdjustInvocations=1 expected=1
+CHECK_PASS fixtureTripleInvocations=0 expected=0
+CALLBACK_CLEARED count=1 ptr=0x0 pid=1408981 osTid=1408981
+HANDLE_RELEASED releaseCount=1 pid=1408981 osTid=1408981 beforeExit=true
+BRIDGE_END_CALL callId=1 expectedCallId=1 pid=1408981 osTid=1408981 endCalls=1 traceCalls=4
+RESULT=FAULT_CONTAINED mode=registered callId=1 seed=30 outcome=1 payload=0 result=0 successResultWouldBe=91 expectedMid=91 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 missingObservations=0 faultObservations=1 traceCalls=4 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1408981 osTid=1408981
+--- stderr ---

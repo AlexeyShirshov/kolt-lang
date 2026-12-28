@@ -1,0 +1,37 @@
+# run nm-lib-mixedsync.log
+recorded_utc_start=2026-12-27T23:29:42Z
+recorded_utc_end=2026-12-27T23:29:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-D', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/libcallbacksync.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 w __cxa_finalize@GLIBC_2.2.5
+                 w __gmon_start__
+                 U __stack_chk_fail@GLIBC_2.4
+                 U __tls_get_addr@GLIBC_2.3
+                 U clock_gettime@GLIBC_2.17
+0000000000001410 T kernel
+00000000008040c8 B kolt_cb_attempts
+0000000000001350 T kolt_cb_get_attempt
+0000000000001360 T kolt_cb_get_seq
+00000000008042c8 B kolt_cb_seqs
+0000000000001270 T kolt_cb_slot
+00000000000012d0 T kolt_cb_trace_count
+00000000000012e0 T kolt_cb_trace_stage
+0000000000001310 T kolt_cb_trace_value
+00000000008040c0 B kolt_mixed_adjust_cb
+0000000000001370 T kolt_mixed_adjust_transition
+00000000000011c0 T kolt_mixed_begin_call
+0000000000001240 T kolt_mixed_bridge_begin_calls
+0000000000001260 T kolt_mixed_bridge_call_id
+0000000000001250 T kolt_mixed_bridge_end_calls
+0000000000001230 T kolt_mixed_bridge_trace_calls
+00000000000011e0 T kolt_mixed_end_call
+0000000000001340 T kolt_mixed_set_adjust_callback
+00000000000011f0 T kolt_mixed_trace
+0000000000001170 T stamp
+--- stderr ---
+exit=0

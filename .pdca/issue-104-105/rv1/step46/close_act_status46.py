@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Step 46 sole writer ACT closure: pin literal retrospective, fill ACT record
++ Lessons learned + Git state + closure progress row in ONE status update.
+No candidate edits, no next-step opening, no external refresh."""
+import datetime, hashlib, os, subprocess
+WT = "/home/alex/sources/kolt-lang-worktrees/issue-104-105"
+STATUS = WT + "/.pdca/status/issue-104-105.md"
+STEP = WT + "/.pdca/issue-104-105/rv1/step46"
+SES = os.environ.get("OPENCODE_SESSION_ID", "")
+NOW = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+HEAD = "3d3bd3a5c9374cef69a9064e598bd59b0e039f22"
+RETRO = "54812195eddfc225a0dfb4a441895b022551b6d5f2e9268cf24ae3c5ddde4ca3"
+ACC = "6119ed69139929decfb5a6fe4c1d981c87ddb0673b8fd5f3bb2decfdf7eefc65"
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+assert SES.startswith("ses_"), SES
+assert sha(STEP + "/retrospective-step46.md") == RETRO
+assert sha(STEP + "/check-report-step46-accepted.md") == ACC
+pre = sha(STATUS)
+assert pre == "f02e9336346b3b098c654f24a25971dda92f6c7e4557814298bd3fce77b5a91c", pre
+head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=WT, capture_output=True, text=True).stdout.strip()
+assert head == HEAD, head
+t = open(STATUS, encoding="utf-8").read()
+i = t.index("\n### Step 46\n"); j = t.index("\n#### Changed files", i); k = t.index("\n## Campaign outcome", i)
+seg = t[i:j]
+old_act = "\n#### ACT record\n\nACT открыт принятым вердиктом этой записью, record остаётся OPEN до ретроспективы; коммит — только после retrospective closure, внешнего refresh в этом диспетче нет, шаг 47 не открыт.\n"
+assert seg.count(old_act) == 1, seg.count(old_act)
+seg = seg.replace(old_act, "\n#### ACT record\n\n`record: completed` · outcome: `accepted`\n\nOutcome (шаг 46): ACCEPTED по независимому CHECK на первом CHECK (ses_d45f562ecffe1oOSDYqubm52xC при n=1/3; corrective rounds не было). Принят только исполняемый срез 105-S3: scoped lend / lend mutable над одним стабильным unmanaged-буфером; 105-LEND-1 met (shared-вызов вернул 360, снимок по исходному адресу не изменился в обоих запусках; запись с активным shared-токеном −12 shared-token, mutable-заимствование 0 borrow-active — наблюдаемые отказы, не отсутствие конфликта; трасса + generated IL), 105-LEND-2 met (при активном mutable-токене отклонены shared и второй mutable acquire; ядро вернуло только число обработанных элементов 8, память владельца по тому же адресу изменилась на +7 — запись на месте отличима от копии/возврата; mutableCaller(+100) → +107 у владельца, следующий shared прочитал 1216), 105-LEND-3 met (после закрытия токена чтение/запись −11/−12 not-active-token пока буфер ещё выделен, снимки неизменны — отказ без доступа к освобождённой памяти; затем владелец записал/прочитал sentinel по тому же адресу и освободил буфер; observation §5–7 отделяет runtime-наблюдения от статических гарантий), backward-compatible met (diffs vs HEAD/task-start exit 0 только .pdca/, baseline 32 passed не full gate). Два запуска LendHost exit 0 по 24/24, opt -passes=verify exit 0, verify46 exit 0 59/59; подтверждённых дефектов кандидата нет; высокая уверенность ограничена однопоточным Linux x64 LLVM14/.NET10 сценарием. Не подтверждаются и не засчитываются: статическое владение/borrow-checker, конкурентный ABA, containment на отказных путях, полная eligibility, cleanup под forced GC, production-синтаксис владения, movable CLR storage / GC #34, crossover и полная 105-S2; managed-ссылки через ABI не передаются (rooted-handle ветка вакуумна), stable unmanaged без pinning. #105 в целом и кампания остаются открыты; шаг 47 этим диспетчем не выбран и не открыт. Ретроспектива припинована дословно (step46/retrospective-step46.md, sha256 " + RETRO + ").\n", 1)
+old_less = "pending: retrospective not yet conducted"
+assert seg.count(old_less) == 1
+seg = seg.replace(old_less, "Ретроспектива: step46/retrospective-step46.md (дословный оригинал ses_d45f562ecffe1oOSDYqubm52xC — сессия CHECK в retrospective mode; пакет: retrospective-step46-ready.md sha256 af2471f1a6d2239a05cdef78016e14db213e5a2171396741413455460d68db4d). Что сработало: две трассы отдельных процессов связали адрес буфера, токен, результат операции и снимки памяти владельца — запись на месте отличима от возврата значения, запрет доступа — от отсутствия конфликта; просроченный токен проверяли до освобождения буфера (отказ наблюдаем без обращения к освобождённой памяти). Что не сработало: пропущенный using в первой сборке generated C#; read-check внутри RMW раньше write-check маскировал отказ записи просроченным токеном; верификатор ошибался в подсчёте вызовов и разборе причин/metadata — всё до заморозки, сохранено в logs/first-failed/ и logs/diag-verify46.log. Уроки: (1) тест-дизайн — несовместимые пары заимствований перечислять в обоих направлениях, запись сверять по адресу/значениям владельца, не по возвращаемому результату; (2) семантика отказов — для составных операций заранее задавать первый видимый отказ и проверять код, причину и неизменность памяти; (3) инструменты — рано собирать минимальный сгенерированный артефакт и проверять разбор metadata/трасс на сохранённых примерах, отличая дефект генерации от ошибки верификатора. Категории: тест-дизайн, семантика отказов, инструменты. Пределы: один стабильный unmanaged-буфер и один поток; не обосновывает статическое владение, конкурентный доступ/ABA, обработку исключений на границе ABI или освобождение при forced GC; новых проверок не проводилось. Сигнал: ретроспектива шага 46 завершена.", 1)
+t = t[:i] + seg + t[j:]
+i2 = t.index("\n### Step 46\n"); k2 = t.index("\n## Campaign outcome", i2)
+seg2 = t[i2:k2]
+a = seg2.index("status path: .pdca/status/issue-104-105.md — modified this dispatch (Step 46 opening;")
+b = seg2.index("не выполнялись.", a) + len("не выполнялись.")
+new_git = (f"status path: .pdca/status/issue-104-105.md — modified this dispatch (Step 46 opening, freeze, ACT accepted+closure; "
+           f"attested pairs dcba6395…/2a61af33…, cmp exit 0), tracked в HEAD {HEAD} как принятый шаг 45; ACT CLOSED accepted этой записью (completed+Lessons+closure одновременно); согласованный локальный автокоммит принятого шага 46 выполняется сразу после этой closure-записи узким манифестом (хеш — в отчёте исполнителя, послекоммитная правка этого файла не внесена); внешнего refresh в этом диспетче нет; коммита до независимого CHECK нет (политика: только принятый шаг), push/PR/merge/fetch/remote/tracking/GitHub-изменения запрещены и не выполнялись.")
+seg2 = seg2[:a] + new_git + seg2[b:]
+anchor_cf = "- .pdca/issue-104-105/rv1/step46/ → кандидат шага 46:"
+assert seg2.count(anchor_cf) == 1
+seg2 = seg2.replace(anchor_cf, f"- .pdca/issue-104-105/rv1/step46/{{retrospective-step46.md, retrospective-step46-ready.md, check-report-step46-accepted.md, check-independence-actual-runs-step46.md, make_ready46.py, build_retro_packet46.py, open_act_status46.py, close_act_status46.py, commit_local46.py}} → припиненные CHECK accepted, independence, ретроспектива шага 46, ACT-open/closure и локальный автокоммит (bookkeeping only)\n" + anchor_cf, 1)
+t = t[:i2] + seg2 + t[k2:]
+row = f"{NOW} | ACT | r1 | n=1 | retrospective pinned verbatim (ses_d45f562ecffe1oOSDYqubm52xC; сигнал: ретроспектива шага 46 завершена); Step 46 ACT CLOSED accepted lend scope only (105-LEND-1..3 met at n=1/3 on first CHECK, no corrective rounds, no confirmed candidate defects — one executable 105-S3 slice: shared access reads the source buffer in scope without writing with observed shared-token write refusal -12 and mutable-acquire-during-shared refusal 0; exclusive mutable access changes the same buffer in place (kernel returns count only, owner sees +7/+107 at same address, next shared reads 1216); stale-token read/write after scope closure rejected -11/-12 before owner release with buffer still allocated, then owner reuse sentinel and free last; backward-compatible met, two LendHost runs exit 0 24/24, opt verify exit 0, verify46 59/59; static ownership, concurrent ABA, failure-path containment, full eligibility, forced-GC cleanup, production ownership syntax and movable-CLR/#34 GC claims remain uncredited/open, no managed references cross the ABI, #105 remains open; frozen candidate unchanged); record completed with ACT record + Lessons learned + this closure event in one update; frozen candidate unchanged; outgoing counters N=46/r=1/n=1/3 kept, no next step opened/chosen in this dispatch; local autocommit of accepted Step 46 authorized and executed immediately after this write with narrow explicit manifest incl. status + plan/boundary refs + observation/do-report/sources (compiler, samples incl. probes, guard, host, inspector)/canonical kernel.o+generated sources/scripts/logs incl. run logs and first-failed constructions, pending packet + ready receipt, CHECK accepted report, independence+retrospective pinned+ready (transient executables, shared libraries, dotnet build caches/obj/bin/out trees, build *-out executables/caches, *.opt.bc, __pycache__/core/secrets excluded except canonical kernel.o, reproducible sources/scripts/text evidence persist; status in commit = this snapshot; earlier accepted artifacts hash-checked only, not re-added; no candidate edits, no post-commit edit, no external refresh this dispatch, no push/PR/fetch/provisioning/tests) | step46/retrospective-step46.md (sha256 {RETRO}); step46/check-report-step46-accepted.md (sha256 {ACC})\n"
+assert t.endswith("\n")
+t = t + row
+open(STATUS, "w", encoding="utf-8").write(t)
+print(f"ACT closed step46 ses={SES} utc={NOW} pre_sha={pre} post_sha={sha(STATUS)} size={os.path.getsize(STATUS)} retro={RETRO}")

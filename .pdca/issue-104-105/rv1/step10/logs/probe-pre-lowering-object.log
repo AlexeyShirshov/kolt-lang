@@ -1,0 +1,30 @@
+# Step 10 probe: llc on PRE-lowering IR (outside candidate)
+started_utc=2026-12-27T11:57:01Z
+ended_utc=2026-12-27T11:57:02Z
+pre_ir=.pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll sha256=9981efbd43798b5a5d0e2ff35f37c20dde65b3de3b289cc117e6356c803ea18e expected=9981efbd43798b5a5d0e2ff35f37c20dde65b3de3b289cc117e6356c803ea18e match=True
+llc_exit=-11
+nm_exit=not-run
+probe_object_exists=False
+DISTINGUISHES_FROM_CANDIDATE=True
+--- command records ---
+
+[llc emit from PRE-lowering IR (probe)] argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', '-relocation-model=pic', '-O0', '.pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll', '-o', '.pdca/issue-104-105/rv1/step10/probes/pre-lowering.o'] -> exit -11
+stdout:
+(empty)
+stderr:
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: /home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc -mtriple=x86_64-pc-linux-gnu -filetype=obj -relocation-model=pic -O0 .pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll -o .pdca/issue-104-105/rv1/step10/probes/pre-lowering.o
+1.	Running pass 'Function Pass Manager' on module '.pdca/issue-104-105/rv1/step9/ir/pre-lowering.ll'.
+2.	Running pass 'X86 DAG->DAG Instruction Selection' on function '@suspend_read'
+ #0 0x000072ef3c03fd01 llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/home/alex/.local/llvm-14/usr/lib/llvm-14/lib/libLLVM-14.so.1+0xe3fd01)
+ #1 0x000072ef3c03da3e llvm::sys::RunSignalHandlers() (/home/alex/.local/llvm-14/usr/lib/llvm-14/lib/libLLVM-14.so.1+0xe3da3e)
+ #2 0x000072ef3c040236 (/home/alex/.local/llvm-14/usr/lib/llvm-14/lib/libLLVM-14.so.1+0xe40236)
+ #3 0x000072ef3aa424e0 (/lib/x86_64-linux-gnu/libc.so.6+0x424e0)
+ #4 0x000072ef3bf7f97c llvm::FoldingSetBase::GetOrInsertNode(llvm::FoldingSetBase::Node*, llvm::FoldingSetBase::FoldingSetInfo const&) (/home/alex/.local/llvm-14/usr/lib/llvm-14/lib/libLLVM-14.so.1+0xd7f97c)
+ #5 0x000072ef3c81136d llvm::SelectionDAG::AddModifiedNodeToCSEMaps(llvm::SDNode*) (/home/alex/.local/llvm-14/usr/lib/llvm-14/lib/libLLVM-14.so.1+0x161136d)
+ #6 0x000072ef3c8423b3 llvm::SelectionDAG::ReplaceAllUsesOfValueWith(llvm::SDValue, llvm::SDValue) (/home/alex/.local/llvm-14/usr/lib/llvm-14/lib/libLLVM-14.so.1+0x16423b3)
+ #7 0x000072ef3c767abf (/home/alex/.local/llvm-14/usr/lib/llvm-14/lib/libLLVM-14.so.1+0x1567abf)
+ #8 0x000072ef3c769d8c (/home/alex/.local/llvm-14/usr/lib/llvm-14/lib/libLLVM-14.so.1+0x1569d8c)
+ #9 0x000072ef3c73f319 (/home/alex/.local/llvm-14/usr/lib/llvm-14/lib/libLLVM-14.so.1+0x153f319)
+#10 0x00007fffdece19c8 
