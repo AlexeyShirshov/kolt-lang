@@ -1,0 +1,121 @@
+# run run-gc-own-teardown-seed0.log
+recorded_utc_start=2026-12-28T03:58:30Z
+recorded_utc_end=2026-12-28T03:58:30Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step60/build/host-cancel-out/CancelHost', 'gc-own-teardown', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step60/build/libownawait.so', '0']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+gc-own-teardown (teardown wins under forced GC) run seed0 seed=0 mode=gc-own-teardown expected result=none_closed trampolineResult=-2147483648 claim=0 ownershipState=2 ownTeardownRet=1 gcCompleted=1 gcGen2Delta>=1 (after HOST_ACK_RETURN acked=1 + 3 pending loop dispatches and teardown attempt entry, the same Task completes; the actual CLR continuation enters and holds before the trampoline (OWN_CALLBACK_ATTEMPT_ENTER) while the teardown close wins OPEN->TEARDOWN_CLOSED; loop-owner A then runs ONE forced blocking compacting gen2 GC inside this overlap (HOST_GCTEARDOWN_* snapshots: ownershipState=2, continuationEnter=1, continuationAfter=0, teardownReturned=0, liveRoots=1/rootAllocated=True, claim=0, frames not done) and CollectionCount(2) must actually rise before any destroy/release; only then A destroys/releases exactly once (per-resource last uses are the GC retention snapshots; after token release only pointer-value bridge queries remain and the CLOSED control record persists separately from the freed token/frames) and releases the continuation, whose trampoline entry is refused stage12 before any closed-state access: no resume/second outcome/repeat destroy, the actual callback delivery observing gcCompleted=1 at OWN_CALLBACK_GC_OBSERVED; checked independently by own_predicate60.py receipts)
+exit=0
+--- stdout ---
+SUPERVISOR_START mode=gc-own-teardown seed=0 mainThread=1 mainManagedId=1 mainOsTid=1479366 lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step60/build/libownawait.so
+THREAD_A_ENTER name=loop-owner-A thread=4 osTid=1479374 managedId=4
+CHECK_PASS threadA name=loop-owner-A expected=loop-owner-A
+HOST_START mode=gc-own-teardown lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step60/build/libownawait.so seed=0 thread=4 osTid=1479374
+HOST_LIB_LOADED exports_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0 thread=4 osTid=1479374
+BRIDGE_CALLBACKS_REGISTERED
+HOST_CALLBACKS_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+BRIDGE_SET_A_TID a_tid=1479374 caller_osTid=1479374
+HOST_A_TID_REGISTERED a_tid=1479374 thread=4 osTid=1479374
+CHECK_PASS threadA identity callingOsTid=1479374 aOsTid=1479374 expected equal (generated call runs on loop-owner thread A)
+HOST_CALLING_GENERATED caller seed=0 thread=4 osTid=1479374
+TOKEN_CREATE token=0x7202800059b0 calls=1
+BRIDGE_ENTER op=read_async calls=1 read_set=1
+CALLBACK_ENTER invocations_before=0 thread=4 osTid=1479374
+CALLBACK_AFTER_READER invocations=1 handle=1 taskId=1 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=1479374
+BRIDGE_EXIT op=read_async handle=1 calls=1
+BRIDGE_ENTER op=is_completed handle=1 calls=1
+TASK_QUERY_COMPLETED handle=1 taskId=1 completed=False status=WaitingForActivation queries=1 thread=4 osTid=1479374
+BRIDGE_EXIT op=is_completed handle=1 completed=0 calls=1
+BRIDGE_ENTER op=register_continuation handle=1 token=0x7202800059b0 calls=1 register_set=1
+CONTINUATION_REGISTERED handle=1 taskId=1 token=0x7202800059b0 registrations=1 antecedentCompleted=False continuationEnterSoFar=0 thread=4 osTid=1479374
+BRIDGE_EXIT op=register_continuation handle=1 ret=1 calls=1
+CORO_PROBE_BEFORE token=0x7202800059b0 childframe=0x62a986615380 tid=1479374 seq=1 a_tid=1479374 match_a=1
+HOST_AFTER_YIELD_RETURN parent=0x720280000f80 thread=4 osTid=1479374
+HOST_YIELD_OBSERVED handle=1 taskId=1 parent=0x720280000f80 token=0x7202800059b0 child=0x62a986615380 tokenParent=0x720280000f80 parentDone=0 taskState=Pending outcome=0 acked=0 tokenResult=0 tokenDone=0 claim=0 registrations=1 invocations=1 thread=4 osTid=1479374
+CHECK_PASS pending yield handles parent/token/child=0x720280000f80/0x7202800059b0/0x62a986615380 expected all nonzero
+CHECK_PASS pending yield parentDone=0 childDone=0 expected=0/0 (genuinely suspended)
+CHECK_PASS pending tokenParent=0x720280000f80 equals parent=0x720280000f80
+CHECK_PASS pending taskState/outcome/acked_at_yield=Pending/0/0 expected=Pending/0/0 (outcome held until gate)
+CHECK_PASS pending before completion tokenDone=0 claim=0 result=0 expected=0/0/0 (no resume yet)
+CHECK_PASS pending registrations=1 bridgeRegister=1 expected=1/1
+CHECK_PASS after continuationEnter_before_completion=0 expected=0
+CORO_PROBE_BEFORE_OBSERVED handle=1 token=0x7202800059b0 child=0x62a986615380 beforeTid=1479374 beforeSeq=1 aTidField=1479374 expectedA=1479374 thread=4 osTid=1479374
+CHECK_PASS probe_before seq=1 tid=1479374 aTidField=1479374 expected=1/1479374/1479374 (TID recorded inside the generated coroutine on thread A immediately before suspension, same token/child frame)
+CHECK_PASS probe_before frame tokenChild=0x62a986615380 equals child=0x62a986615380
+HOST_YIELD_ACK handle=1 token=0x7202800059b0 thread=4 osTid=1479374
+RESUME_TRACE stage=11 token=0x7202800059b0 child=0x62a986615380 parent=0x720280000f80 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=1479374
+RESUME_TRACE stage=5 token=0x7202800059b0 child=0x62a986615380 parent=0x720280000f80 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=1479374
+HOST_ACK_RETURN handle=1 token=0x7202800059b0 ack_result=-2147483647 outcome=0 acked=1 claim=0 thread=4 osTid=1479374
+CHECK_PASS ack_return ackResult=-2147483647 acked=1 outcome=0 claim=0 expected=-2147483647/1/0/0 (yield acknowledgement proven BEFORE any gate; claim deferred until outcome)
+LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=37888 checksum=2394995 handle=1 taskState=Pending taskStatus=WaitingForActivation thread=4 osTid=1479374
+LOOP_PROGRESS iter=1 handle=1 taskState=Pending taskStatus=WaitingForActivation tokenDone=0 claim=0 bridgeRelease=0 continuationEnter=0 dispatched=1 thread=4 osTid=1479374
+CHECK_PASS loop dispatch iter=1 taskState=Pending tokenDone=0 claim=0 expected=Pending/0/0 (unrelated work executed on loop owner while still pending, outcome held)
+LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=37718 lines=130 handle=1 taskState=Pending taskStatus=WaitingForActivation thread=4 osTid=1479374
+LOOP_PROGRESS iter=2 handle=1 taskState=Pending taskStatus=WaitingForActivation tokenDone=0 claim=0 bridgeRelease=0 continuationEnter=0 dispatched=2 thread=4 osTid=1479374
+CHECK_PASS loop dispatch iter=2 taskState=Pending tokenDone=0 claim=0 expected=Pending/0/0 (unrelated work executed on loop owner while still pending, outcome held)
+LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34576 handle=1 taskState=Pending taskStatus=WaitingForActivation thread=4 osTid=1479374
+LOOP_PROGRESS iter=3 handle=1 taskState=Pending taskStatus=WaitingForActivation tokenDone=0 claim=0 bridgeRelease=0 continuationEnter=0 dispatched=3 thread=4 osTid=1479374
+CHECK_PASS loop dispatch iter=3 taskState=Pending tokenDone=0 claim=0 expected=Pending/0/0 (unrelated work executed on loop owner while still pending, outcome held)
+CHECK_PASS loop dispatch count=3 expected=3 (all queued unrelated work processed before gate)
+HOST_OWN_BEGIN handle=1 taskId=1 token=0x7202800059b0 child=0x62a986615380 parent=0x720280000f80 taskObjectId=1 taskStatusBefore=WaitingForActivation invocationId=1 acked=1 outcome=0 claim=0 resumeCount=0 bridgeReleaseBefore=0 bridgeResultBefore=0 bridgeTokenCreate=1 bridgeTokenReleaseBefore=0 continuationEnter=0 liveRoots=1 ownershipState=0 intendedWinner=teardown thread=4 osTid=1479374
+CHECK_PASS own begin pre-state status/acked/outcome/claim/resumeCount/bridgeRelease/bridgeResult/continuationEnter/taskObjectId/liveRoots/ownershipState=WaitingForActivation/1/0/0/0/0/0/0/1/1/0 expected=WaitingForActivation/1/0/0/0/0/0/0/>0/1/0 (genuinely yielded pending operation, ownership OPEN, nothing claimed/released/resumed before the overlapping attempts)
+OWN_TEARDOWN_ATTEMPT_ENTER handle=1 taskId=1 token=0x7202800059b0 mode=gc-own-teardown intendedWinner=teardown thread=5 osTid=1479375 loopOwnerOsTid=1479374
+HOST_OWN_TEARDOWN_ENTERED_OBSERVED handle=1 taskId=1 token=0x7202800059b0 enteredSignaled=True teardownOsTid=1479375 loopOwnerOsTid=1479374 taskStatus=WaitingForActivation continuationEnter=0 ownershipState=0 thread=4 osTid=1479374
+CHECK_PASS own teardown attempt entered signaled/tdOsTid/loopOsTid=True/1479375/1479374 expected=True/distinct/distinct (teardown attempt is active on its own OS thread before the completion gate, distinct from loop owner A)
+HOST_OWN_COMPLETING_GATE handle=1 taskId=1 token=0x7202800059b0 taskObjectId=1 taskStatusBefore=WaitingForActivation intendedWinner=teardown continuationEnter=0 ownershipState=0 thread=4 osTid=1479374
+HOST_OWN_GATE_COMPLETED handle=1 taskId=1 token=0x7202800059b0 completeRet=1 taskStatus=RanToCompletion sameTaskObject=True continuationEnter=0 thread=4 osTid=1479374
+CHECK_PASS own completion ret/status/sameObject=1/RanToCompletion/True expected=1/RanToCompletion/True (the SAME Task terminally completes after the confirmed yield and after the teardown attempt entered; this TrySetResult invokes the earlier registered continuation into the ownership protocol)
+CLR_CONTINUATION_ENTER handle=1 taskId=1 token=0x7202800059b0 antecedentStatus=RanToCompletion thread=6 osTid=1479376
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=1479374 continuationOsTid=1479376 thread=6
+CLR_CONTINUATION_IDENTITY handle=1 taskId=1 token=0x7202800059b0 antecedentTaskObjectId=1 sameAsLateSnapshot=False sameAsGcSnapshot=False antecedentStatus=RanToCompletion thread=6 osTid=1479376
+OWN_CALLBACK_ATTEMPT_ENTER handle=1 taskId=1 token=0x7202800059b0 antecedentStatus=RanToCompletion beforeTrampoline=True thread=6 osTid=1479376
+OWN_TEARDOWN_CLOSE_CALLING handle=1 taskId=1 token=0x7202800059b0 callbackEnteredSignaled=True thread=5 osTid=1479375
+OWNERSHIP_TEARDOWN_WON seq=1 token=0x7202800059b0 osTid=1479375 state_before=OPEN state_after=TEARDOWN_CLOSED ret=1
+OWN_TEARDOWN_CLOSE_RETURNED handle=1 taskId=1 token=0x7202800059b0 closeRet=1 ownershipState=2 callbackEnteredSignaled=True thread=5 osTid=1479375
+HOST_OWN_TEARDOWN_WON_OBSERVED handle=1 taskId=1 token=0x7202800059b0 wonSignaled=True closeRet=1 ownershipState=2 continuationEnter=1 thread=4 osTid=1479374
+CHECK_PASS own teardown-won signaled/closeRet/ownershipState/continuationEnter=True/1/2/1 expected=True/1/2/1 (teardown closed the resume right in the bridge gate while the actual continuation attempt was already entered (enter count 1) and held before the trampoline)
+HOST_GCTEARDOWN_OBSERVED handle=1 taskId=1 token=0x7202800059b0 child=0x62a986615380 parent=0x720280000f80 taskObjectId=1 teardownWonSignaled=True closeRet=1 teardownReturned=0 teardownAlive=True ownershipState=2 taskStatus=RanToCompletion sameTaskObject=True continuationEnter=1 continuationAfter=0 liveRoots=1 rootAllocated=True releaseCount=0 claim=0 resumeCount=0 tokenDone=0 childDone=0 parentDone=0 tokenChildSame=True bridgeRelease=0 bridgeResult=0 teardownOsTid=1479375 continuationOsTid=1479376 loopOwnerOsTid=1479374 thread=4 osTid=1479374
+CHECK_PASS gc-teardown observed won/closeRet/teardownReturned/teardownAlive/ownershipState/continuationEnter/continuationAfter/taskStatus/sameObject/liveRoots/rootAllocated/releaseCount/childDone/parentDone/tokenChildSame/tokenDone/claim/resumeCount/bridgeRelease/bridgeResult=True/1/0/True/2/1/0/RanToCompletion/True/1/True/0/0/0/True/0/0/0/0/0 expected=True/1/0/True/2/1/0/RanToCompletion/True/1/True/0/0/0/True/0/0/0/0/0 (both attempts are inside ONE operation protocol with genuinely overlapping intervals on distinct OS threads: teardown already closed ownership OPEN->CLOSED and has not returned, the actual callback attempt is entered and held before the trampoline and has not been delivered, and the same Task/token/root/frame are still valid — this distinguishes the interval from GC before the callback entered (continuationEnter=0, no close win yet), GC after teardown completed (teardownReturned=1/joined, destroys done) or teardown completed then callback, and two sequential attempts)
+HOST_GCTEARDOWN_GARBAGE_ALLOCATED handle=1 token=0x7202800059b0 garbageBytes=8388608 ownershipState=2 continuationAfter=0 teardownReturned=0 gen0BeforeCollect=1 gen1BeforeCollect=0 gen2BeforeCollect=0 totalMemoryBeforeCollect=659576 thread=4 osTid=1479374
+HOST_GCTEARDOWN_FORCING handle=1 token=0x7202800059b0 generation=2 mode=Forced blocking=True compacting=True ownershipState=2 continuationEnter=1 continuationAfter=0 teardownReturned=0 gen2BeforeCollect=0 totalMemoryBeforeCollect=659576 thread=4 osTid=1479374
+HOST_GCTEARDOWN_COLLECT_RETURNED handle=1 taskId=1 token=0x7202800059b0 child=0x62a986615380 parent=0x720280000f80 taskObjectId=1 ownershipState=2 teardownReturned=0 teardownAlive=True taskStatusAfterGc=RanToCompletion sameTaskObject=True liveRoots=1 releaseCount=0 rootAllocated=True childDone=0 parentDone=0 tokenChildSame=True tokenDone=0 claim=0 resumeCount=0 continuationEnter=1 continuationAfter=0 bridgeRelease=0 bridgeResult=0 gen0BeforeCollect=1 gen1BeforeCollect=0 gen2BeforeCollect=0 gen0After=2 gen1After=1 gen2After=1 gen0Delta=1 gen1Delta=1 gen2Delta=1 totalMemoryBeforeCollect=659576 totalMemoryAfter=209184 gcCompleted=1 thread=4 osTid=1479374
+CHECK_PASS gc-teardown completed collection gen2Delta=1 (beforeCollect=0 after=1) expected>=1 (a generation-2 collection actually occurred and finished INSIDE the callback/teardown overlap interval, after the teardown close win and before the callback delivery; GC.CollectionCount reports collections of that generation since process start and the blocking Forced Collect returns when finished — a source call alone, a collection before the callback entered/closed, or one after teardown completed/destroys would not move this count between the two overlap snapshots with ownershipState=2 and neither attempt returned)
+CHECK_PASS gc-teardown after-collect retention ownershipState/teardownReturned/teardownAlive/continuationEnter/continuationAfter/taskStatus/sameObject/liveRoots/rootAllocated/releaseCount/childDone/parentDone/tokenChildSame/tokenDone/claim/resumeCount/bridgeRelease/bridgeResult=2/0/True/1/0/RanToCompletion/True/1/True/0/0/0/True/0/0/0/0/0 expected=2/0/True/1/0/RanToCompletion/True/1/True/0/0/0/True/0/0/0/0/0 (the completed collection happened while teardown held ownership CLOSED and had not returned and the callback still waited before the trampoline; the same Task/token/rooted handle/frame remain valid, claim was never granted, and no destroy/result has run yet)
+HOST_GCTEARDOWN_CONFIRMED handle=1 token=0x7202800059b0 gcCompleted=1 gen2Delta=1 ownershipState=2 continuationAfter=0 teardownReturned=0 thread=4 osTid=1479374
+HOST_OWN_DESTROY_CHILD handle=1 taskId=1 token=0x7202800059b0 child=0x62a986615380 parent=0x720280000f80 destroyCountAfter=1 continuationEnter=1 thread=4 osTid=1479374
+HOST_OWN_DESTROY_PARENT handle=1 taskId=1 token=0x7202800059b0 child=0x62a986615380 parent=0x720280000f80 destroyCountAfter=2 continuationEnter=1 thread=4 osTid=1479374
+CHECK_PASS own destroys count/thread=2/4/4 expected=2/same (child+parent destroyed exactly once each, loop-affine on owner A, after the teardown gate win)
+TOKEN_RELEASE token=0x7202800059b0 ret=1 calls=1
+HOST_OWN_TOKEN_RELEASE handle=1 taskId=1 token=0x7202800059b0 first=1 bridgeTokenRelease=1 retiredClaimAtTeardown=0 thread=4 osTid=1479374
+HOST_OWN_HANDLE_RELEASE handle=1 token=0x7202800059b0 first=1 liveRoots=0 releaseCount=1 thread=4 osTid=1479374
+CHECK_PASS own token/handle release firsts/retiredClaim/liveRoots/releaseCount=1/1/0/0/1 expected=1/1/0/0/1 (token and handle released exactly once by the teardown winner on A; from here only pointer-value bridge queries are used)
+HOST_OWN_TEARDOWN_COMPLETE handle=1 token=0x7202800059b0 child=0x62a986615380 parent=0x720280000f80 taskObjectId=1 retiredClaim=0 ownershipState=2 destroys=2 continuationEnter=1 thread=4 osTid=1479374
+OWN_CALLBACK_ATTEMPT_RELEASED handle=1 taskId=1 token=0x7202800059b0 teardownCompleteSignaled=True thread=6 osTid=1479376
+OWN_CALLBACK_GC_OBSERVED handle=1 taskId=1 token=0x7202800059b0 teardownCompleteSignaled=True gcCompleted=1 gcGen2Delta=1 beforeTrampoline=True thread=6 osTid=1479376
+OWNERSHIP_RESUME_REFUSED_CLOSED seq=2 token=0x7202800059b0 osTid=1479376 state=TEARDOWN_CLOSED result=refused_closed
+RESUME_TRACE stage=12 token=0x7202800059b0 retired=0 entry=resume_token ownership=teardown_closed osTid=1479376
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=1 taskId=1 token=0x7202800059b0 trampoline_result=-2147483648 thread=6 osTid=1479376
+CLR_CONTINUATION_RETIRED handle=1 token=0x7202800059b0 trampoline_result=-2147483648
+OWN_TEARDOWN_ATTEMPT_RETURN handle=1 taskId=-1 token=0x7202800059b0 closeRet=1 teardownCompleteSignaled=True ownershipState=2 thread=5 osTid=1479375
+HOST_OWN_OUTCOME_WAIT signaled=True continuationEnter=1 continuationAfter=1 trampolineResult=-2147483648 thread=4 osTid=1479374
+HOST_OUTCOME_WAIT signaled=True continuationEnter=1 continuationAfter=1 thread=4 osTid=1479374
+CHECK_PASS pending gate ret=1 expected=1
+CHECK_PASS pending outcome wait signaled=True expected=True (continuation ran the trampoline)
+TOKEN_RELEASE token=0x7202800059b0 ret=0 calls=1 note=no_op_or_already_released
+HOST_OWN_OBSERVED handle=1 token=0x7202800059b0 child=0x62a986615380 parent=0x720280000f80 taskObjectId=1 teardownRet=1 teardownJoined=True teardownOsTid=1479375 continuationOsTid=1479376 loopOsTid=1479374 retiredClaimAtTeardown=0 retiredClaimAfterRefusal=0 ownershipStateAtTeardown=2 ownershipStateAfterRefusal=2 continuationEnter=1 continuationAfter=1 trampolineResult=-2147483648 antecedentStatus=RanToCompletion sameTaskObject=True destroys=2 tokenReleaseSecond=0 handleReleaseSecond=0 bridgeTokenRelease=1 releaseCount=1 liveRoots=0 thread=4 osTid=1479374
+CHECK_PASS own-teardown refusal signaled/joined/closeRet=True/True/1 expected=True/True/1 (teardown attempt joined after winning the ownership gate; the held actual continuation then ran the trampoline and was refused)
+CHECK_PASS own-teardown continuation enter/after/trampoline=1/1/-2147483648 expected=1/1/-2147483648 (the same actual CLR continuation entered exactly once and received the ownership refusal, not a resume result)
+CHECK_PASS own-teardown identity antecedentSameObject/status=True/RanToCompletion expected=True/RanToCompletion (continuation antecedent is the identical Task object completed into the race)
+CHECK_PASS own-teardown retiredClaim before/after=0/0 ownershipState before/after=2/2 expected=0/0/2/2 (claim never granted; TEARDOWN_CLOSED control record persists by pointer value after the token allocation is freed, claim snapshot unchanged)
+CHECK_PASS own-teardown bridge counts read/isCompleted/result/register/isFaulted/faultCode/isCanceled/cancelCode/release=1/1/0/1/0/0/0/0/0 expected=1/1/0/1/0/0/0/0/0 (generated resume segment never ran: no result/fault/cancel extraction and no generated handle release)
+CHECK_PASS own-teardown extracts result/fault/cancel/bridgeReleaseCallbacks=0/0/0/0 expected=0/0/0/0 (no second terminal outcome from the refused continuation)
+CHECK_PASS own-teardown exactly-once destroys/tokenReleaseSecond/handleReleaseSecond/bridgeTokenRelease/releaseCount/liveRoots=2/0/0/1/1/0 expected=2/0/0/1/1/0 (teardown destroyed/released exactly once on A; the refused callback repeated neither)
+CHECK_PASS own-teardown thread osTids continuation/teardown/loop=1479376/1479375/1479374 aAliveAtContinuation=1 expected pairwise distinct/1 (callback and teardown attempts overlapped on distinct OS threads, neither is loop owner A)
+CHECK_PASS gc-teardown joined after GC-inside-overlap teardown-wins refusal gcCompleted/gcGen2Delta/teardownReturned/continuationAfter=1/1/1/1 expected=1/>=1/1/1 (the forced collection completed inside the overlap after teardown closed the resume right and before destroys; both attempts then ended and were observed before exit — teardown returned and joined, the callback trampoline refused — with no resume, no repeated destroy and no second outcome)
+HOST_GCTEARDOWN_OUTCOME handle=1 token=0x7202800059b0 gcCompleted=1 gcGen2Delta=1 gcGen2BeforeCollect=0 gcGen2AfterCollect=1 teardownJoined=True closeRet=1 ownershipState=2 continuationEnter=1 continuationAfter=1 trampolineResult=-2147483648 destroys=2 releaseCount=1 liveRoots=0 thread=4 osTid=1479374
+RESULT=OK mode=gc-own-teardown result=none_closed seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=0 bridgeRegister=1 bridgeIsFaulted=0 bridgeFaultCode=0 bridgeIsCanceled=0 bridgeCancelCode=0 bridgeTokenCreate=1 bridgeTokenRelease=1 continuationEnter=1 continuationAfter=1 trampolineResult=-2147483648 claim=0 resume_count=0 origin=0 destroys=2 tokenRelease=1/0 handleRelease=1/0 retiredClaim=0 ownershipState=2 ownTeardownRet=1 ownTeardownJoined=True gcCompleted=1 gcGen2Delta=1 gcGen2BeforeCollect=0 gcGen2AfterCollect=1 loopDispatched=3 allocRoots=1 releaseCount=1 taskObjectId=1 antecedentStatus=RanToCompletion sameTaskObject=True aAliveAtContinuationEnter=1 continuationOsTid=1479376 teardownOsTid=1479375 aTid=1479374
+SUPERVISOR_JOINED joined=True aThreadAliveAfterJoin=False aOsTid=1479374 innerExit=0
+--- stderr ---

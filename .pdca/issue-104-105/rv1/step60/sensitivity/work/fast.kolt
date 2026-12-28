@@ -1,0 +1,11 @@
+fun readValue(seed: Int): Int {
+    return seed + 35
+}
+
+fun caller(seed: Int): Int {
+    return readValue(seed)
+}
+
+fun obtainTask(): OpaqueTask {
+    return 0
+}

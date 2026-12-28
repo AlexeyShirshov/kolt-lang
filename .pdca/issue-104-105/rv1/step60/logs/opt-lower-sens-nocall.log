@@ -1,0 +1,10 @@
+# run opt-lower-sens-nocall.log
+recorded_utc_start=2026-12-28T03:58:34Z
+recorded_utc_end=2026-12-28T03:58:35Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '--enable-new-pm=0', '-coro-early', '-coro-split', '-coro-elide', '-coro-cleanup', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step60/sensitivity/work/fast.ll', '-S', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step60/sensitivity/work/fast-lowered.ll']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+--- stderr ---

@@ -1,0 +1,10 @@
+# run compile-u-await-non-task.log
+recorded_utc_start=2026-12-28T03:58:35Z
+recorded_utc_end=2026-12-28T03:58:35Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step60/compiler/kolt_own_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step60/samples/u-await-non-task.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step60/build/u-await-non-task.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step60/build/metadata-descriptor.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported construct: member access after 'seed' (e.g. await) is outside the subset (in u-await-non-task.kolt)

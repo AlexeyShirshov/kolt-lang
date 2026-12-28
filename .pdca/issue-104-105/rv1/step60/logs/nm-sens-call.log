@@ -1,0 +1,45 @@
+# run nm-sens-call.log
+recorded_utc_start=2026-12-28T03:58:34Z
+recorded_utc_end=2026-12-28T03:58:34Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step60/sensitivity/work/fast.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+0000000000000420 T caller
+0000000000000370 T caller.coro
+0000000000000ae0 t caller.coro.cleanup
+0000000000000a30 t caller.coro.destroy
+00000000000009a0 t caller.coro.resume
+                 U free
+                 U kolt_clr_coro_probe_after
+                 U kolt_clr_coro_probe_before
+                 U kolt_clr_reader_read_async
+                 U kolt_clr_resume_trace
+                 U kolt_clr_task_cancel_code
+                 U kolt_clr_task_fault_code
+                 U kolt_clr_task_is_canceled
+                 U kolt_clr_task_is_completed
+                 U kolt_clr_task_is_faulted
+                 U kolt_clr_task_register_continuation
+                 U kolt_clr_task_release
+                 U kolt_clr_task_result_i32
+                 U kolt_clr_token_create
+                 U kolt_clr_token_is_retired
+                 U kolt_clr_token_ownership_refused_trace
+                 U kolt_clr_token_ownership_release_resume
+                 U kolt_clr_token_ownership_try_resume
+                 U kolt_clr_token_retired_trace
+0000000000000020 T kolt_coro_destroy
+0000000000000000 T kolt_coro_done
+0000000000000010 T kolt_coro_is_done
+0000000000000180 T kolt_resume_token
+0000000000000210 T kolt_token_ack_yield
+0000000000000030 t kolt_token_try_claim_resume
+                 U malloc
+0000000000000440 T obtainTask
+0000000000000260 T readValue.coro
+00000000000007e0 t readValue.coro.cleanup
+0000000000000610 t readValue.coro.destroy
+0000000000000460 t readValue.coro.resume
+--- stderr ---
