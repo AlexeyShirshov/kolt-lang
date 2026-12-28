@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Step 49 sole writer ACT opening: pin accepted CHECK verdict + independence,
+align Step 49 phase DO->ACT, record stays OPEN pending retrospective."""
+import datetime, hashlib, os, subprocess
+WT = "/home/alex/sources/kolt-lang-worktrees/issue-104-105"
+STATUS = WT + "/.pdca/status/issue-104-105.md"
+STEP = WT + "/.pdca/issue-104-105/rv1/step49"
+SES = os.environ.get("OPENCODE_SESSION_ID", "")
+NOW = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+HEAD = "a872a144efc970e46057519eae1281200d7161d7"
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+assert SES.startswith("ses_"), SES
+ACC = sha(STEP + "/check-report-step49-accepted.md"); IND = sha(STEP + "/check-independence-actual-runs-step49.md"); PKT = sha(STEP + "/retrospective-step49-ready.md")
+assert PKT == "aba716862591995af3c70c8ebec7aa6a416995a64d2a654801fd9cac51ae83dd", PKT
+pre = sha(STATUS)
+assert pre == "aebd642475477d3a49635c414ed17e55063c51c74c395c17a5b03f658d970e37", pre
+head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=WT, capture_output=True, text=True).stdout.strip()
+top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=WT, capture_output=True, text=True).stdout.strip()
+br = subprocess.run(["git", "branch", "--show-current"], cwd=WT, capture_output=True, text=True).stdout.strip()
+assert head == HEAD and top == WT and br == "experiment/104-105-native-async", (head, top, br)
+assert open(STEP + "/retrospective-step49-ready.md", encoding="utf-8").read().splitlines()[-1] == "<!-- end CHECK handoff -->"
+t = open(STATUS, encoding="utf-8").read()
+i = t.index("\n### Step 49\n"); j = t.index("\n#### Changed files", i)
+seg = t[i:j]
+old_phase = "- phase: `DO` · record: `open` · outcome: `pending`"
+assert seg.count(old_phase) == 1, seg.count(old_phase)
+seg = seg.replace(old_phase, "- phase: `ACT` · record: `open` · outcome: `accepted`", 1)
+anchor_act = "\n#### ACT record\n"
+assert seg.count(anchor_act) == 1
+accepted_text = ("\nCHECK финальный выполнен на первом CHECK (ses_d45cc204bffe4CEKiEnSKj4UhJ; припинен accepted verdict: .pdca/issue-104-105/rv1/step49/check-report-step49-accepted.md, sha256 " + ACC + "): вердикт `accepted` при N=49/r=1/n=1/3 — принято обнаружение отсутствующей регистрации callback при исполнении до вызова с ровно одним различимым missing-callback отказом; #105 и кампания остаются открыты; 105-MISSING-CALLBACK-1 met (компиляция Kolt-образца exit 0, метаданные подтверждают явный маршрут к InteropProbe.SyncProbe.Adjust(int):int 00010808, IL показывает Native_kernel из generated caller; в обоих запусках без регистрации LINK1→1→10→14 — generated граница исполнилась, хост не прервал вызов до native-входа), 105-MISSING-CALLBACK-2 met (дизассемблирование: ветвь нулевого указателя возвращается до косвенного вызова, ядро возвращает код до арифметики; каждый missing-прогон 14→15→LINK5 и после штатного возврата через ABI ровно один MixedMissingCallbackException -2147483648; вызовов адаптера/fixture нет, exit 0, stderr пуст; контроли дали 49 и отдельный MixedFaultException -2147483647), 105-MISSING-CALLBACK-3 met (missing: handle не создавался и не освобождался 0/0; registered-контроли: регистрация снята и handle освобождён ровно один раз после LINK5 до выхода, exit 0; рецепт/журналы фиксируют команды, exit codes, .NET 10.0.401, LLVM 14.0.0, GCC 11.4.0, target x86_64-pc-linux-gnu), backward-compatible met (относительно HEAD изменён только status, накопленный tracked diff от стартовой базы ограничен .pdca/, verify49 163/163 exit 0, стартовые 32 passed не новый прогон и не full gate); подтверждённых дефектов нет (версии отказа хоста/линковки опровергнуты исполненной native-трассой); высокая уверенность для одного синхронного образца и проверенных входов на зафиксированной среде; бесколлизионность sentinel на всём Int, другие исключения, конкурентные гонки и forced GC не установлены; маршрут CHECK→ACT; локальный автокоммит после retrospective closure, без публикации. Независимость actual-run (отдельно, literal primary attestation из host DB): step49/check-independence-actual-runs-step49.md (sha256 " + IND + "; DO ses_d45d14ce5ffe5EmYDFZdm1z5Gd opencode-go/muse-ember-1.1#max 69 записей 0 ошибок, CHECK ses_d45cc204bffe4CEKiEnSKj4UhJ openai/gpt-6.2-sol#high 11 записей 0 ошибок — разные модели на фактических прогонах).\n")
+seg = seg.replace(anchor_act, accepted_text + anchor_act, 1)
+old_act = "\n#### ACT record\n\npending\n"
+assert seg.count(old_act) == 1, seg.count(old_act)
+seg = seg.replace(old_act, "\n#### ACT record\n\nACT открыт принятым вердиктом этой записью, record остаётся OPEN до ретроспективы; коммит — только после retrospective closure, внешнего refresh в этом диспетче нет, шаг 50 не открыт.\n", 1)
+t = t[:i] + seg + t[j:]
+row = f"{NOW} | ACT | r1 | n=1 | ACT opened for Step 49 (accepted missing-callback scope recorded: 105-MISSING-CALLBACK-1..3 met at n=1/3 on first CHECK — eligible Kolt sample (byte-identical Step 40) compiles under unchanged eligibility rule 105-S4 with explicit ADAPTER_ROUTE to exact Adjust(int):int blob 00010808, but in missing mode (fresh process, host creates no delegate/GCHandle and calls no setter, stub global null, generated caller invoked unconditionally) the generated stub detects the absent registration BEFORE any call (stage14 transition-missing-callback-detected; IR missing.cb has no call to %cb), the kernel stage15 returns ABI -2147483648 before consuming arithmetic (no stages 11/12/13/2/3), and after normal ABI return the generated caller throws exactly one MissingGenerated.MixedMissingCallbackException (LINK5 nativeReturned=true), with CALLBACK_NOT_REGISTERED/LINK1/stages/LINK5/MISSING_CALLBACK_OBSERVED tied to the same call (callId=1, single pid/osTid/seed) in both missing runs (seeds 7/0, would-be 49/7 not delivered, adapter/fixture invocations 0, exit 0, stderr empty); the outcome is distinguishable from success (registered seed7->49 preserved) and from a called-callback exception (registered seed13 fault control preserved: THROW->CATCH abiError=-2147483647->stages12/13->exactly one MixedFaultException); missing mode never creates a handle (handleAcquired=0/handleReleased=0, HANDLE_NOT_ACQUIRED beforeExit=true), registered modes free the rooted handle exactly once after LINK5 before RESULT; backward-compatible met (HEAD/task-start diffs exit 0 confined to .pdca/, verify49 163/163 exit 0, starting 32 passed not a new run/full gate); no confirmed defects (host-refusal/linking-error hypotheses refuted by executed native trace), high confidence limited to the one synchronous sample on the frozen x86-64/LLVM14/.NET 10.0.401 build; ordinary-caller acquire-denied, whole-Int sentinel non-collision, other-exception containment, concurrent ABA and forced-GC cleanup remain uncredited/open, #105 remains open); frozen candidate unchanged; record stays OPEN pending retrospective; Step 49 phase field aligned DO->ACT at the actual transition; retrospective packet ready (only act.md Retrospective section verbatim + exact Step 49 scope inputs; no check contract/overlay; end marker last line verified); candidate/counters/history preserved, frozen candidate unchanged, no product change, Step 50 NOT opened/chosen, campaign not marked done, no commit yet (later autocommit after retrospective closure must include observation/do-report/eligibility-rule/sources (compiler, samples incl. probes, fixture, bridge, host, inspector)/scripts/logs incl. inspect logs, pending packet + ready receipt, CHECK accepted report, independence pinned (retrospective verdict pinned at closure), plan/checkpoint refs, not status alone; temporary executables/shared libraries/dotnet build caches/obj/bin/out trees/build artifacts handling per prior step practice to be decided at closure manifest), no external checkpoint refresh this dispatch | step49/retrospective-step49-ready.md (sha256 {PKT}); step49/check-report-step49-accepted.md (sha256 {ACC}); step49/check-independence-actual-runs-step49.md (sha256 {IND}); .pdca/status/issue-104-105.md (§Step 49)\n"
+assert t.endswith("\n")
+t = t + row
+open(STATUS, "w", encoding="utf-8").write(t)
+print(f"ACT opened step49 ses={SES} utc={NOW} pre_sha={pre} post_sha={sha(STATUS)} size={os.path.getsize(STATUS)} pkt={PKT} acc={ACC} ind={IND}")

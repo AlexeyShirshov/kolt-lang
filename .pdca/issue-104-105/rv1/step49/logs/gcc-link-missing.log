@@ -1,0 +1,9 @@
+# run gcc-link-missing.log
+recorded_utc_start=2026-12-28T01:08:53Z
+recorded_utc_end=2026-12-28T01:08:53Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/usr/bin/gcc', '-O2', '-std=c11', '-Wall', '-Wextra', '-Werror', '-shared', '-fPIC', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/bridge/bridge.c', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/build/missing.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/build/libmissing.so']
+exit=0
+--- stdout ---
+
+--- stderr ---

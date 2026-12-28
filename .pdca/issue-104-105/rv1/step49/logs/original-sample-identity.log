@@ -1,0 +1,4 @@
+# original sample identity recorded_utc=2026-12-28T01:08:48Z
+step49/samples/mixedsync.kolt sha256=cff9a13d99b04bab3d82db5ff9335cb85da7e33d928af590d439b8d02b0b38fb
+step40/samples/mixedsync.kolt sha256=cff9a13d99b04bab3d82db5ff9335cb85da7e33d928af590d439b8d02b0b38fb
+byte_identical=True

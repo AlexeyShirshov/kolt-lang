@@ -1,0 +1,13 @@
+# tool identity recorded_utc=2026-12-28T01:08:48Z
+opt=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt exists=True sha256=2d30c96b490b9fa1f309c4b800c3f22ec88501a8b23e51132d30652963d85546
+llc=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc exists=True sha256=925d11efc76c76b921f4c1cb6abacb51d6535dc7536203b1a48360ae37db6150
+llvm-config=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config exists=True sha256=545130e5c9ca0b24c23ad75f44d9ed547eba0bb8d44c90cc7fc60d47184bbf4c
+llvm-nm=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm exists=True sha256=7fa17b45f0ca7cf3599cc5fbb133a3ced8f41af0f67ace03664c4a65b8a445b3
+llvm-objdump=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump exists=True sha256=6bc80ae7c0532e8c53320090e2ddb7422c9cffbaa73d2b022a026dc67939883b
+gcc=/usr/bin/gcc exists=True sha256=8523dc4c746ae72c8c27e437c272fd7d7065cca9274a16d06d2d09895d5501dc
+dotnet=/home/alex/.dotnet/dotnet exists=True sha256=bb015c1dbaec79f69addde16893609baf880ccdc5931db354d40096769010e3e
+LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+note: pinned user-local LLVM 14; extracted tools need LD_LIBRARY_PATH above; own binaries carry rpath where applicable
+code-graph-mcp CLI on PATH: None
+note: codegraph consulted first via MCP semantic search for reverse-P/Invoke C# concepts; new isolated prototype C# is not in the production index, so prototype symbol facts are established semantically by the Step49Inspector (System.Reflection.Metadata + reflection IL tokens), not by text search alone
+note: Context7 /dotnet/runtime consulted before code for Marshal.GetFunctionPointerForDelegate, GCHandle.Alloc/Free rooting and GC.KeepAlive semantics (no new APIs beyond accepted Steps 40/47/48)

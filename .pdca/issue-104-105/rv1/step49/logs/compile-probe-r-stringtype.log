@@ -1,0 +1,10 @@
+# run compile-probe-r-stringtype.log
+recorded_utc_start=2026-12-28T01:08:53Z
+recorded_utc_end=2026-12-28T01:08:53Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/compiler/kolt_missing_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/samples/r-stringtype.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/build/probe-r-stringtype.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/build/metadata-descriptor.json', '--capability-report', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/build/probe-r-stringtype-capability.json', '--managed-out', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/build/probe-managed-r-stringtype']
+exit=1
+--- stdout ---
+
+--- stderr ---
+unsupported: ELIGIBILITY_REJECT operation=String reason=non-Int-type-not-native-eligible function=kernel parameter=seed
