@@ -1,0 +1,9 @@
+# run env-python-version.log
+recorded_utc_start=2026-12-28T02:27:49Z
+recorded_utc_end=2026-12-28T02:27:49Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '--version']
+exit=0
+--- stdout ---
+Python 3.10.12
+--- stderr ---

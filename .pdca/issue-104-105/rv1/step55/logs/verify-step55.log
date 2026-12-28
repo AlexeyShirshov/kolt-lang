@@ -1,0 +1,143 @@
+# verify step55 recorded checks=141
+PASS pin-step39-compiler sha256=a1477e108e33c9d0… expected=a1477e108e33c9d0…
+PASS pin-step39-bridge sha256=b3cd3118effbd703… expected=b3cd3118effbd703…
+PASS pin-step39-observation sha256=e6356ebc40ab2c14… expected=e6356ebc40ab2c14…
+PASS pin-step39-host sha256=00eb8e60710873eb… expected=00eb8e60710873eb…
+PASS pin-step39-fixture-pending sha256=534d95e8d75fb880… expected=534d95e8d75fb880…
+PASS pin-step39-fixture-cancel sha256=c8514fb588efe880… expected=c8514fb588efe880…
+PASS pin-step39-fixture-completed sha256=7220b2e27c4fb1db… expected=7220b2e27c4fb1db…
+PASS pin-step39-sample sha256=40a925bad3864488… expected=40a925bad3864488…
+PASS pin-step52-observation sha256=2e858fa22f17edad… expected=2e858fa22f17edad…
+PASS pin-step53-observation sha256=495d4356c5c3ce85… expected=495d4356c5c3ce85…
+PASS pin-step54-observation sha256=1cbdb2b0d112f510… expected=1cbdb2b0d112f510…
+PASS pin-step55-observation sha256=5a40eea03cbc9b39… expected=5a40eea03cbc9b39…
+PASS pin-step55-compiler sha256=4ba95a387d036d56… expected=4ba95a387d036d56…
+PASS pin-step55-host sha256=fce6d23cd07a1dff… expected=fce6d23cd07a1dff…
+PASS pin-step55-bridge sha256=b3cd3118effbd703… expected=b3cd3118effbd703…
+PASS step55-bridge-identical-step39
+PASS pin-step55-runner sha256=4b27db3bdd81cc92… expected=4b27db3bdd81cc92…
+PASS pin-step55-compat-collector sha256=559af26afe8b4ca3… expected=559af26afe8b4ca3…
+PASS pin-step55-transform sha256=a43ae9617c91147f… expected=a43ae9617c91147f…
+PASS pin-step55-sample sha256=40a925bad3864488… expected=40a925bad3864488…
+PASS pin-step55-pre-ir sha256=eb81dae35c034d53… expected=eb81dae35c034d53…
+PASS pin-step55-lib sha256=c424b4a9cd1a99d3… expected=c424b4a9cd1a99d3…
+PASS compiler-no-deferred-sentinel-return
+PASS compiler-no-retired-sentinel-return
+PASS compiler-resume-sig
+PASS compiler-ack-sig
+PASS compiler-claim-sig
+PASS compiler-entry-init-outcome2-x2
+PASS compiler-deferred-store-outcome1
+PASS compiler-finish-store-result-outcome0
+PASS host-no-sentinel-names
+PASS host-delegate-out
+PASS host-classify-by-outcome
+PASS host-outcome-consts
+PASS build/migrationawait.ll-@kolt_token_try_claim_resume-present
+PASS build/migrationawait.ll-@kolt_token_try_claim_resume-no-sentinel-literals
+PASS build/migrationawait.ll-@kolt_resume_token-present
+PASS build/migrationawait.ll-@kolt_resume_token-no-sentinel-literals
+PASS build/migrationawait.ll-@kolt_token_ack_yield-present
+PASS build/migrationawait.ll-@kolt_token_ack_yield-no-sentinel-literals
+PASS build/migrationawait.ll-resume-entry-init
+PASS build/migrationawait.ll-ack-entry-init
+PASS build/migrationawait.ll-resume-resolves-first
+PASS build/migrationawait.ll-ack-resolves-first
+PASS build/migrationawait-lowered.ll-@kolt_token_try_claim_resume-present
+PASS build/migrationawait-lowered.ll-@kolt_token_try_claim_resume-no-sentinel-literals
+PASS build/migrationawait-lowered.ll-@kolt_resume_token-present
+PASS build/migrationawait-lowered.ll-@kolt_resume_token-no-sentinel-literals
+PASS build/migrationawait-lowered.ll-@kolt_token_ack_yield-present
+PASS build/migrationawait-lowered.ll-@kolt_token_ack_yield-no-sentinel-literals
+PASS build/migrationawait-lowered.ll-resume-entry-init
+PASS build/migrationawait-lowered.ll-ack-entry-init
+PASS build/migrationawait-lowered.ll-resume-resolves-first
+PASS build/migrationawait-lowered.ll-ack-resolves-first
+PASS nm-kolt_resume_token
+PASS nm-kolt_token_ack_yield
+PASS nm-caller
+PASS metadata-all-resolved-equal
+PASS probe-tampered-exit1
+PASS probe-nodescriptor-exit1
+PASS compat-compat-step55.log
+PASS compat-task-start-compat-step55.log
+PASS after-seed7-result-ok
+PASS after-seed7-result-payload 42
+PASS after-seed7-seed-gate
+PASS after-seed7-cont-outcome0-payload
+PASS after-seed7-ack-outcome1-dummy
+PASS after-seed7-claim-resume-once
+PASS after-seed7-destroys-release-once
+PASS after-seed7-retired-outcome2-dummy
+PASS after-seed7-ack-line-fields
+PASS after-seed7-extract-equals-gate 35
+PASS after-seed7-trampoline-payload-outcome
+PASS after-seed7-stage2-result 42
+PASS after-seed7-stage5-deferred
+PASS after-seed7-stage6-claimed
+PASS after-seed7-stage13-retired-x2 2
+PASS after-seed7-retired-counters-unchanged HOST_RETIRED_PROBE token=0x8 resume_result=0 resume_outcome=2 ack_result=2 ack_payload=0 retired_claim_before=1 retired_claim_after=1 destroys_before_after=2/2
+PASS after-seed7-ordering-ack-cont-extract 5013/7058/8773
+PASS after-seed7-continuation-extract-once
+PASS after-seed7-lib-loaded-once
+PASS after-seed7-no-check-fail
+PASS outcome-minus2147483647-result-ok
+PASS outcome-minus2147483647-result-payload -2147483647
+PASS outcome-minus2147483647-seed-gate
+PASS outcome-minus2147483647-cont-outcome0-payload
+PASS outcome-minus2147483647-ack-outcome1-dummy
+PASS outcome-minus2147483647-claim-resume-once
+PASS outcome-minus2147483647-destroys-release-once
+PASS outcome-minus2147483647-retired-outcome2-dummy
+PASS outcome-minus2147483647-ack-line-fields
+PASS outcome-minus2147483647-extract-equals-gate -7
+PASS outcome-minus2147483647-trampoline-payload-outcome
+PASS outcome-minus2147483647-stage2-result -2147483647
+PASS outcome-minus2147483647-stage5-deferred
+PASS outcome-minus2147483647-stage6-claimed
+PASS outcome-minus2147483647-stage13-retired-x2 2
+PASS outcome-minus2147483647-retired-counters-unchanged HOST_RETIRED_PROBE token=0x8 resume_result=0 resume_outcome=2 ack_result=2 ack_payload=0 retired_claim_before=1 retired_claim_after=1 destroys_before_after=2/2
+PASS outcome-minus2147483647-ordering-ack-cont-extract 5090/7154/8869
+PASS outcome-minus2147483647-continuation-extract-once
+PASS outcome-minus2147483647-lib-loaded-once
+PASS outcome-minus2147483647-no-check-fail
+PASS outcome-minus2147483648-result-ok
+PASS outcome-minus2147483648-result-payload -2147483648
+PASS outcome-minus2147483648-seed-gate
+PASS outcome-minus2147483648-cont-outcome0-payload
+PASS outcome-minus2147483648-ack-outcome1-dummy
+PASS outcome-minus2147483648-claim-resume-once
+PASS outcome-minus2147483648-destroys-release-once
+PASS outcome-minus2147483648-retired-outcome2-dummy
+PASS outcome-minus2147483648-ack-line-fields
+PASS outcome-minus2147483648-extract-equals-gate 0
+PASS outcome-minus2147483648-trampoline-payload-outcome
+PASS outcome-minus2147483648-stage2-result -2147483648
+PASS outcome-minus2147483648-stage5-deferred
+PASS outcome-minus2147483648-stage6-claimed
+PASS outcome-minus2147483648-stage13-retired-x2 2
+PASS outcome-minus2147483648-retired-counters-unchanged HOST_RETIRED_PROBE token=0x8 resume_result=0 resume_outcome=2 ack_result=2 ack_payload=0 retired_claim_before=1 retired_claim_after=1 destroys_before_after=2/2
+PASS outcome-minus2147483648-ordering-ack-cont-extract 5087/7150/8865
+PASS outcome-minus2147483648-continuation-extract-once
+PASS outcome-minus2147483648-lib-loaded-once
+PASS outcome-minus2147483648-no-check-fail
+PASS after-reprobe-outcome0-once
+PASS fast-result-ok
+PASS fast-no-register-claim0
+PASS fast-retired-outcome2
+PASS fault-result-ok
+PASS fault-payload-kind
+PASS fault-cont-outcome0
+PASS fault-ack-deferred
+PASS fault-no-result-extract
+PASS fault-retired-outcome2
+PASS cancel-result-ok
+PASS cancel-payload-kind
+PASS cancel-cont-outcome0
+PASS cancel-ack-deferred
+PASS cancel-no-result-extract
+PASS cancel-retired-outcome2
+PASS obtain-ok
+PASS firstfailed-build-host-cancel.log
+PASS firstfailed-runner-run-outcome-minus2147483647.log
+RESULT PASS 141/141

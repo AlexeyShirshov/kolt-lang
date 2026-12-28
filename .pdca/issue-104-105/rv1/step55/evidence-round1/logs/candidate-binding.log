@@ -1,0 +1,5 @@
+# candidate binding recorded_utc=2026-12-28T02:34:53Z
+lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/build/libasyncoutcome.so
+lib_sha256=c424b4a9cd1a99d328cdca66c4d774d2fc261032e4f7d18a30a9ed4b0a96199a expected=c424b4a9cd1a99d328cdca66c4d774d2fc261032e4f7d18a30a9ed4b0a96199a match=True
+compiler=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/compiler/kolt_async_outcome.py sha256=4ba95a387d036d56cc1777fc1a8b836078348775c061bf7ecf9eed4128d6ecbf expected=4ba95a387d036d56cc1777fc1a8b836078348775c061bf7ecf9eed4128d6ecbf match=True
+note: evidence-only harness runs against this unchanged library; candidate sources/library not rebuilt or modified
