@@ -1,0 +1,69 @@
+PASS pin plan-step47-boundary.md unchanged
+PASS pin check-receipt-step1-ready.md unchanged
+PASS pin scout-issue-104.md unchanged
+PASS pin scout-issue-105.md unchanged
+PASS pin step40/observation-step40.md unchanged
+PASS pin step40/samples/mixedsync.kolt unchanged
+PASS pin step40/compiler/kolt_mixed_native2.py unchanged
+PASS pin step46/observation-step46.md unchanged
+PASS pin step46/samples/lendbuf.kolt unchanged
+PASS IR defines kernel + generated stub + setter
+PASS stub: fault-sentinel compare + distinct missing-callback return
+PASS stub order: callback call -> sentinel cmp -> ok(trace11) / fault(trace12, ret sentinel)
+PASS stub fault block: trace12 only, no trace11
+PASS kernel: transition call -> sentinel cmp -> branch fault1/ok1
+PASS kernel order: fault(trace13,ret sentinel) BEFORE ok(trace2) BEFORE consuming mul BEFORE trace3
+PASS kernel trace1 (enter) present
+PASS capability: kernel adapterCalls=1 with both ABI sentinels named
+PASS capability: managedCaller -> kernel via FaultGenerated
+PASS metadata descriptor binds exact Adjust(int):int 00010808
+PASS generated: kernel DllImport x1, libfaultsync refs x2, CallConvCdecl x2 (kernel+bridge)
+PASS generated adapter: narrow catch(InvalidOperationException) -> ABI sentinel return
+PASS generated caller: sentinel check after P/Invoke -> LINK5 error -> throw MixedFaultException(code)
+PASS generated MixedFaultException carries ABI Code
+PASS Kolt sample: native kernel via Adjust -> mid*2+5, managed caller forwards
+PASS fixture body: controlled throw for seed 13
+PASS host: GCHandle.Alloc/Free x1 each, callback clear x1, GetFunctionPointerForDelegate x1
+FAIL host: no fixture-exception catch, no kernel P/Invoke; catches only generated MixedFaultException
+PASS no SuppressGCTransition in generated C#
+PASS no SuppressGCTransition in sample
+PASS no SuppressGCTransition in host
+PASS no SuppressGCTransition in fixture
+PASS no SuppressGCTransition in bridge
+PASS bridge stage names 11/12/13
+PASS metadata generated: Native_kernel PInvokeImpl RVA0 int->int
+PASS metadata generated: managedCaller/ContainedAdjust managed IL; fault types present
+PASS IL generated: kernel EntryPoint + CallConvCdecl, no suppress callconv
+PASS IL generated: managedCaller calls Native_kernel P/Invoke
+PASS IL generated: ContainedAdjust invokes Body delegate (Func<int,int>.Invoke)
+PASS IL generated: both generated methods dumped (throw newobj is source+execution proven; inspector scans call/callvirt only)
+PASS metadata host: Main present
+PASS IL host: GetFunctionPointerForDelegate + GCHandle.Alloc/Free + generated managedCaller
+PASS IL host: no kernel P/Invoke (generated caller owns it)
+PASS kernel.o undefined == bridge trace only: ['kolt_mixed_trace']
+PASS libfaultsync.so exports kernel
+PASS libfaultsync.so exports kolt_mixed_adjust_transition
+PASS libfaultsync.so exports kolt_mixed_set_adjust_callback
+PASS libfaultsync.so exports kolt_mixed_trace
+PASS probe u-await: exit1 unsupported, no IR/generated outputs
+PASS probe u-unannotated: exit1 unsupported, no IR/generated outputs
+PASS probe u-managed-adjust: exit1 unsupported, no IR/generated outputs
+PASS probe u-adjust-in-return: exit1 unsupported, no IR/generated outputs
+PASS probe u-managed-local: exit1 unsupported, no IR/generated outputs
+PASS probe tampered-descriptor: exit1 unsupported, no IR/generated outputs
+PASS probe no-descriptor: exit1 unsupported, no IR/generated outputs
+PASS unsupported-summary: 7/7 probes ok (ok=True count=7)
+PASS run-usage-noargs.log: expected-negative exit2
+PASS run-usage-badseed.log: expected-negative exit2
+PASS all 12 env logs exit=0
+PASS first-failed runner1 preserved (traceback + logs)
+PASS run-success-seed7.log: Step40 success path preserved (seed=7 mid=22 result=49, no fault events, handle exactly-once)
+PASS run-success-seed1000.log: Step40 success path preserved (seed=1000 mid=3001 result=6007, no fault events, handle exactly-once)
+PASS fault13: single linked sequence handle->native->adapter->fixture-throw->catch->stage12->stage13->LINK5error->caller-failure->release->RESULT
+PASS fault13: no success-branch events (no fixture/adapter return, no stages 11/2/3, no LINK5/LOADER success return)
+PASS fault13: throw/catch same invocation+arg+type+message; ABI sentinel through stages 12/13 and LINK5
+PASS fault13: exactly one throw, one catch, one caller failure observation (MixedFaultException code=sentinel)
+PASS fault13: RESULT=FAULT_CONTAINED counts, single pid/tid, stderr empty, handle read valid through last use + released once before exit
+PASS compat vs HEAD: tracked=1 all .pdca/, untracked_outside=[]
+PASS compat cumulative vs task-start a35bd10c: delta confined to .pdca/
+RESULT=FAIL checks=67 fails=1

@@ -1,0 +1,19 @@
+{
+  "kernel": {
+    "adapter": "InteropProbe.SyncProbe.Adjust(int):int via generated @kolt_mixed_adjust_transition; callback exception ABI sentinel -2147483647 (missing callback keeps distinct -2147483648)",
+    "adapterCalls": 1,
+    "callees": [],
+    "reason": "native Int arithmetic plus explicit SyncProbe.Adjust adapter call(s)",
+    "region": "synchronous-native"
+  },
+  "managedCaller": {
+    "adapter": null,
+    "adapterCalls": 0,
+    "callsNative": [
+      "kernel"
+    ],
+    "generatedManaged": "FaultGenerated.ManagedCaller.managedCaller",
+    "reason": "managed caller generated from this @managed function; invokes the native kernel through ordinary P/Invoke",
+    "region": "managed-caller"
+  }
+}

@@ -1,0 +1,17 @@
+# step47 mixed/fault summary recorded_utc=2026-12-28T00:39:35Z
+success-seed7 exit=0 ok=True result_line=RESULT=OK mode=faultsync callId=1 seed=7 result=49 expected=49 faultSeed=False adapterInvocations=1 fixtureInvocations=1 callerFailureObservations=0 traceCalls=5 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1120182 osTid=1120182
+success-seed1000 exit=0 ok=True result_line=RESULT=OK mode=faultsync callId=1 seed=1000 result=6007 expected=6007 faultSeed=False adapterInvocations=1 fixtureInvocations=1 callerFailureObservations=0 traceCalls=5 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1120190 osTid=1120190
+fault-seed13 exit=0 ok=True result_line=RESULT=FAULT_CONTAINED mode=faultsync callId=1 seed=13 result=-2147483647 expected=85 faultSeed=True adapterInvocations=1 fixtureInvocations=1 callerFailureObservations=1 traceCalls=4 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1120198 osTid=1120198
+usage-no-args exit=2 ok=True result_line=exit=2 expected=2
+usage-bad-seed exit=2 ok=True result_line=exit=2 expected=2
+libfaultsync_sha256=88ea55182c2535803b041a76ae961ea7bdd43b9052858f891ec71e99fed46fbc
+bridge_sha256=008c91b2e1e7fe0f07f95cfe37a42fdfcc0c33e96d5723db2c3ce60b1dfbf79d
+compiler_sha256=2bd33590c4fa7c1bc647f8d8380c3c8a250784beb667240973ebf5d6011165ba
+sample_sha256=cff9a13d99b04bab3d82db5ff9335cb85da7e33d928af590d439b8d02b0b38fb
+host_sha256=a7683b422133736b94decb0a3f5743b4b6906255294bed9aebc05dcf46a13542
+host_dll_sha256=46bd9059136e4b32ec3b389492b40c1295f3a0e748931868d1bd7b3786f06fac
+generated_cs_sha256=896ff2ecde99128b7f740759013cb4a66ed6866a3b18d23d7b3addec4f0035e9
+generated_csproj_sha256=35437915e68668f5e241451108fa7e9bb140b6e070ad986c76938d80a09a17e7
+generated_dll_sha256=2d20bce136174c2ec4e0c6f24766e307cfdbac4f7d64a27913d9544643778ecc
+fixture_sha256=659e28c08b3c744872ee39fcb5e3626caee1ac4e430b30f41be795c63717848d
+faultsync_ll_sha256=ab761c705761f9f6215ad93646465bb8cc020fc7d49084150be41eeb9382a8cb

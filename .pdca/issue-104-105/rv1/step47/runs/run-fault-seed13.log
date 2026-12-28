@@ -1,0 +1,37 @@
+# run run-fault-seed13.log
+recorded_utc_start=2026-12-28T00:39:35Z
+recorded_utc_end=2026-12-28T00:39:35Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/host-out/FaultHost', '13']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/host-out:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/generated-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step47 designed fault path: seed=13 -> native kernel-enter/transition-enter -> generated adapter ENTER -> fixture ENTER+THROW InvalidOperationException controlled-fault-step47 -> generated adapter CATCH returns ABI sentinel -2147483647 (no unwinding through C ABI) -> native stub stage12/kernel stage13 fault return without success arithmetic -> generated caller LINK5 error + exactly one MixedFaultException -> host observes once -> callback cleared + rooted handle freed exactly once before exit; host exit 0 denotes scenario checks pass, not that the call succeeded
+exit=0
+--- stdout ---
+HANDLE_ACQUIRED count=1 handle=0x74315DFF13A0 pid=1120198 thread=1 osTid=1120198 role=rooted_delegate
+CALLBACK_REGISTERED cbPtr=0x7430DF422778 nonzero=True pid=1120198 osTid=1120198
+CHECK_PASS registered callback pointer nonzero
+BRIDGE_BEGIN_CALL callId=1 pid=1120198 osTid=1120198 beginCalls=1
+LOADER_ENTER generatedManagedCaller=FaultGenerated.ManagedCaller.managedCaller callId=1 seed=13 pid=1120198 thread=1 osTid=1120198 role=loader_only
+LINK1_MANAGED_CALLER_ENTER callId=1 seed=13 pid=1120198 thread=1 osTid=1120198 path=ordinary_pinvoke_cdecl_no_suppress_callconv
+NATIVE_TRACE callId=1 stage=1 stageName=kernel-enter value=13 pid=1120198 osTid=1120198 traceSeq=1
+NATIVE_TRACE callId=1 stage=10 stageName=transition-enter value=13 pid=1120198 osTid=1120198 traceSeq=2
+CALLBACK_ADAPTER_ENTER invocation=1 arg=13 pid=1120198 thread=1 osTid=1120198
+FIXTURE_ADJUST_ENTER invocation=1 arg=13 thread=1 osTid=1120198
+FIXTURE_ADJUST_THROW invocation=1 arg=13 exceptionType=System.InvalidOperationException exceptionMessage=controlled-fault-step47 thread=1 osTid=1120198
+CALLBACK_ADAPTER_CATCH invocation=1 arg=13 exceptionType=System.InvalidOperationException exceptionMessage=controlled-fault-step47 abiError=-2147483647 pid=1120198 thread=1 osTid=1120198
+NATIVE_TRACE callId=1 stage=12 stageName=transition-fault-detected value=-2147483647 pid=1120198 osTid=1120198 traceSeq=3
+NATIVE_TRACE callId=1 stage=13 stageName=kernel-fault-return value=-2147483647 pid=1120198 osTid=1120198 traceSeq=4
+LINK5_MANAGED_CALLER_ERROR_RETURN callId=1 seed=13 abiCode=-2147483647 pid=1120198 thread=1 osTid=1120198 nativeReturned=true
+CALLER_FAILURE_OBSERVED count=1 callId=1 seed=13 exceptionType=FaultGenerated.MixedFaultException code=-2147483647 exceptionMessage=mixed-native-callback-fault pid=1120198 osTid=1120198 afterNativeReturn=true
+LOADER_FAULT_RETURN callId=1 seed=13 abiCode=-2147483647 successResultWouldBe=85 notDelivered=true pid=1120198 osTid=1120198 role=loader_only
+CHECK_PASS MixedFaultException observed only for fault seed
+CHECK_PASS fault code=-2147483647 expected=-2147483647
+CHECK_PASS callerFailureObservations=1 expected=1
+CHECK_PASS traceCalls=4 expected=4 seed=13
+CHECK_PASS generatedAdapterInvocations=1 expected=1
+CHECK_PASS fixtureInvocations=1 expected=1
+CALLBACK_CLEARED count=1 ptr=0x0 pid=1120198 osTid=1120198
+HANDLE_RELEASED releaseCount=1 pid=1120198 osTid=1120198 beforeExit=true
+BRIDGE_END_CALL callId=1 expectedCallId=1 pid=1120198 osTid=1120198 endCalls=1 traceCalls=4
+RESULT=FAULT_CONTAINED mode=faultsync callId=1 seed=13 result=-2147483647 expected=85 faultSeed=True adapterInvocations=1 fixtureInvocations=1 callerFailureObservations=1 traceCalls=4 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1120198 osTid=1120198
+--- stderr ---

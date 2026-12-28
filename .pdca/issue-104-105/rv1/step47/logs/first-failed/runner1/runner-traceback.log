@@ -1,0 +1,13 @@
+# runner1 first failure (preserved verbatim from runner stdout, exit 1)
+# All steps before the traceback exit 0 except 7 expected-negative probes exit 1:
+# env-*, build-fixture, build-inspector, metadata-inspector-fixture,
+# compile-probe-* x7 exit 1, compile-faultsync exit 0, opt-verify exit 0,
+# llc/nm/objdump/gcc-link/nm-lib/objdump-lib exit 0, build-generated exit 0.
+Traceback (most recent call last):
+  File "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/run_step47.py", line 297, in <module>
+    shutil.copyfile(LIB, BUILD + "/host-out/libfaultsync.so")
+  File "/usr/lib/python3.10/shutil.py", line 256, in copyfile
+    with open(dst, 'wb') as fdst:
+FileNotFoundError: [Errno 2] No such file or directory: '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/host-out/libfaultsync.so'
+# Cause: host-out directory is created only by the later host build; runner copied the library before building the host.
+# Fix: runner creates BUILD/host-out before copyfile (and generated-out already created). Product/generated sources unchanged by this failure.
