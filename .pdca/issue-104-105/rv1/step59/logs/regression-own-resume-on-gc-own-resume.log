@@ -1,0 +1,10 @@
+# run regression-own-resume-on-gc-own-resume.log
+recorded_utc_start=2026-12-28T03:41:08Z
+recorded_utc_end=2026-12-28T03:41:08Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/own_predicate59.py', 'own-resume', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/logs/run-gc-own-resume-seed7.log']
+race predicate mode=own-resume trace=run-gc-own-resume-seed7.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=own-resume trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/logs/run-gc-own-resume-seed7.log reasons=['RESULT mode=gc-own-resume expected=own-resume']
+--- stderr ---

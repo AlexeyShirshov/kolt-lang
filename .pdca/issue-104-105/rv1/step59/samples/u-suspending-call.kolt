@@ -1,0 +1,13 @@
+import InteropProbe.Reader
+
+fun readValue(seed: Int): Int {
+    val task = Reader.ReadAsync()
+    val value = task.await()
+    return seed + value
+}
+
+fun caller(seed: Int): Int {
+    val task = Reader.ReadAsync()
+    val value = task.await()
+    return readValue(seed) + value
+}

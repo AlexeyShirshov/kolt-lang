@@ -1,0 +1,11 @@
+# run predicate-n1-seed0.log (evidence-only round 1, frozen predicate on preserved n=1 trace)
+recorded_utc_start=2026-12-28T03:45:29Z
+recorded_utc_end=2026-12-28T03:45:29Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/own_predicate59.py', 'gc-own-resume', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/n1-snapshots/logs/run-gc-own-resume-seed0.log']
+predicate_sha256=4d5a2085ed5df73616a6ccaab1a29efdcc74a32347db1dfe451d65e9c3ec5e26
+trace_sha256=721852b8831077f8a5f93f0ca0ee779281a5325b77eb7947d5f4ff75b2d04b68
+exit=1
+--- stdout ---
+FAIL mode=gc-own-resume trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/n1-snapshots/logs/run-gc-own-resume-seed0.log reasons=['TASK_RELEASE_CALLBACK_DEFERRED count=0 expected=1', 'TASK_RELEASE_CALLBACK_DEFERRED does not prove the generated release request was recorded while the rooted handle stayed live (liveRoots=1 releaseCount=0)', 'immediate TASK_RELEASE_CALLBACK present in gc-own trace (rooted handle freed before both attempts ended — the n=1 defect)', 'HOST_GCOVERLAP_HANDLE_RELEASE count=0 expected=1', 'HOST_GCOVERLAP_HANDLE_RELEASE does not prove the single actual rooted-handle release after trampoline return (continuationAfter=1) and teardown join, bound to the same handle/task/token', "gc-overlap order violated indices=[9275, 9632, 9867, 11308, 11563, 11822, 13615, 13775, 14342, -1, 14997, 15246, 15485, 15945, -1, 20268] markers=['OWN_RESUME_INSIDE_ENTER', 'OWN_TEARDOWN_CLOSE_RETURNED', 'HOST_GCOVERLAP_OBSERVED', 'HOST_GCOVERLAP_GARBAGE_ALLOCATED', 'HOST_GCOVERLAP_FORCING', 'HOST_GCOVERLAP_COLLECT_RETURNED', 'HOST_GCOVERLAP_CONFIRMED', 'OWN_RESUME_INSIDE_RELEASED', 'TASK_RESULT_EXTRACT ', 'TASK_RELEASE_CALLBACK_DEFERRED', 'RESUME_TRACE stage=3', 'OWNERSHIP_RESUME_RELEASED', 'OWNERSHIP_TEARDOWN_WAIT_RETURNED', 'HOST_OWN_TEARDOWN_JOINED', 'HOST_GCOVERLAP_HANDLE_RELEASE', 'HOST_DESTROY_CHILD ']", 'deferred-release order violated (actual handle release must follow both attempt boundaries: trampoline return and teardown wait/join, and precede frame destroys)']
+--- stderr ---

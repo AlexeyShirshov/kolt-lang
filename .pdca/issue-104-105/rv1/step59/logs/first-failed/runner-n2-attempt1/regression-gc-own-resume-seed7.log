@@ -1,0 +1,10 @@
+# run regression-gc-own-resume-seed7.log
+recorded_utc_start=2026-12-28T03:40:32Z
+recorded_utc_end=2026-12-28T03:40:32Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/own_predicate59.py', 'gc-own-resume', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/logs/run-gc-own-resume-seed7.log']
+race predicate mode=gc-own-resume trace=run-gc-own-resume-seed7.log expected_exit=0
+exit=1
+--- stdout ---
+FAIL mode=gc-own-resume trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/logs/run-gc-own-resume-seed7.log reasons=['TASK_RELEASE_CALLBACK_DEFERRED does not prove the generated release request was recorded while the rooted handle stayed live (liveRoots=1 releaseCount=0)']
+--- stderr ---

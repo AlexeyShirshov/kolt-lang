@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Step 59 sole writer ACT opening: pin accepted verdict + actual-run
+independence attestation, align Step 59 phase DO->ACT, record stays OPEN
+pending retrospective. No external checkpoint refresh in this dispatch;
+no next-step opening; no commit."""
+import datetime, hashlib, os, subprocess
+WT="/home/alex/sources/kolt-lang-worktrees/issue-104-105"
+STATUS=WT+"/.pdca/status/issue-104-105.md"
+STEP=WT+"/.pdca/issue-104-105/rv1/step59"
+SES=os.environ.get("OPENCODE_SESSION_ID","")
+NOW=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+HEAD="3213a1e1f9ebca838cc5398a1ec4518bf9353486"
+def sha(p):
+    return hashlib.sha256(open(p,"rb").read()).hexdigest()
+assert SES.startswith("ses_"), SES
+ACC=sha(STEP+"/check-report-step59-accepted.md"); IND=sha(STEP+"/check-independence-actual-runs-step59.md"); RETRO=sha(STEP+"/retrospective-step59-ready.md")
+pre=sha(STATUS)
+assert pre=="7b64a60db9bf52111d455adf4f873c185f85ab39bd88c1d3d7da1301c8ac2d01", pre
+head=subprocess.run(["git","rev-parse","HEAD"],cwd=WT,capture_output=True,text=True).stdout.strip()
+top=subprocess.run(["git","rev-parse","--show-toplevel"],cwd=WT,capture_output=True,text=True).stdout.strip()
+br=subprocess.run(["git","branch","--show-current"],cwd=WT,capture_output=True,text=True).stdout.strip()
+assert head==HEAD and top==WT and br=="experiment/104-105-native-async", (head,top,br)
+assert open(STEP+"/retrospective-step59-ready.md",encoding="utf-8").read().splitlines()[-1]=="<!-- end CHECK handoff -->"
+t=open(STATUS,encoding="utf-8").read()
+i=t.index("\n### Step 59\n"); j=t.index("\n#### Changed files", i)
+seg=t[i:j]
+old_phase="- phase: `DO` · record: `open` · outcome: `pending`"
+assert seg.count(old_phase)==1, seg.count(old_phase)
+seg=seg.replace(old_phase,"- phase: `ACT` · record: `open` · outcome: `accepted`",1)
+tail_anchor="recheck CHECK pending;"
+assert seg.count(tail_anchor)==1, seg.count(tail_anchor)
+accepted_text=("recheck CHECK pending; evidence-only round 1 выполнен на неизменном кандидате (тот же замороженный предикат отклоняет обе сохранённые n=1 трассы exit 1 именно за раннее освобождение, readout подтверждает порядок :103<:108<:109<:114; положительные квитанции n=2 переиспользованы без перезапуска приложения; bindings равны). Финальный recheck CHECK выполнен ses_d4546c03bffeGv8B8bQcI2nn0R; припинен accepted verdict: .pdca/issue-104-105/rv1/step59/check-report-step59-accepted.md (sha256 "+ACC+"): вердикт `accepted` при N=59/r=1/n=2/3 на исправленном замороженном кандидате включая evidence round 1 (receipt шага `check-receipt-step59-evidence-round1-recheck-ready.md` sha256 dcb37d4c…) — приняты все критерии 105-GC-OVERLAP-1..3 и строка pdca-coder §Code evidence requirements только для этого шага (OVERLAP-1 met: Gen2 0→1 внутри overlap до разблокировки callback в обоих прогонах; OVERLAP-2 met: один claim/один прямой resume той же frame, результаты 42/35, teardown дождался RESUME_DONE без второго исхода; OVERLAP-3 met: rooted handle освобождён ровно один раз после возврата из trampoline и join teardown, frame/token после join, retired-доступ отклонён; Code-evidence met: тот же предикат exit 1 на n=1 и exit 0 на n=2, отказ связан с фактическим ранним освобождением liveRoots=0 до trampoline return/teardown join); замечание 105-GC-OVERLAP-3/root-release-before-both-attempts-end refuted для n=2, исправление №1 подтверждено, evidence round закрыл единственный пробел без изменения кандидата/счётчиков; verify 327/327 на кандидате n=2; совместимость PASS; вывод ограничен callback-wins сценарием, #105 остаётся открытым; маршрут CHECK→ACT с зафиксированной приёмкой шага и закрытием дефекта, затем предусмотренный PLAN локальный автокоммит без push/PR/публикации. Независимость actual-run (отдельно, literal primary attestation из host DB read-only): step59/check-independence-actual-runs-step59.md (sha256 "+IND+"; Executor ses_d454d272cffe5ZBglPmRfVZfKQ pdca-executor opencode-go/muse-ember-1.1#max 177 записей 0 ошибок, CHECK ses_d4546c03bffeGv8B8bQcI2nn0R pdca-check openai/gpt-6.2-sol#high 21 запись (initial + corrective/evidence rechecks) 0 ошибок; разные модели на фактических прогонах, incl. corrective attempt и evidence round).")
+seg=seg.replace(tail_anchor,accepted_text,1)
+old_act="\n#### ACT record\n\npending\n"
+assert seg.count(old_act)==1, seg.count(old_act)
+seg=seg.replace(old_act,"\n#### ACT record\n\nACT открыт принятым вердиктом этой записью, record остаётся OPEN до ретроспективы; ready retrospective packet: .pdca/issue-104-105/rv1/step59/retrospective-step59-ready.md (sha256 "+RETRO+"); коммит — только после retrospective closure, внешнего refresh и открытия следующего шага в этом диспетче нет.\n",1)
+t=t[:i]+seg+t[j:]
+row=f"{NOW} | ACT | r1 | n=2 | ACT opened for Step 59 (accepted GC-overlap scope recorded at n=2/3 incl. evidence round: 105-GC-OVERLAP-1..3 + pdca-coder Code-evidence row met on the corrected frozen candidate bound to attested evidence-round pair 7b64a60d… — both gc-own-resume runs exit 0: forced gen2 GC completed 0->1 strictly inside the callback/teardown overlap (callback held inside frame RESUME_HELD, teardown waiting, retention snapshots identical) before callback release; exactly one claim/direct resume of the same frame delivering seed+35 (42/35), teardown waited for RESUME_DONE with no second outcome; rooted handle released exactly once only after trampoline return AND teardown join via deferred callback (TASK_RELEASE_CALLBACK_DEFERRED liveRoots=1) then HOST_GCOVERLAP_HANDLE_RELEASE, frame/token cleanup after join, retired-token accesses refused; defect 105-GC-OVERLAP-3/root-release-before-both-attempts-end REFUTED for n=2 / CLOSED, fix 1 confirmed (n=1 baseline in n1-snapshots/: immediate release at :103 before trampoline return :108 and teardown join :114; corrected traces invert that order); same frozen predicate rejects both saved n=1 traces exit 1 precisely for the early release (immediate-release reason + order readout :103<:108<:109<:114) and accepts both n=2 traces exit 0 — evidence round closed the sole binding gap without candidate/counter change; verify59 327/327 PASS on the n=2 candidate, compat confined to .pdca/; conclusion limited to the callback-wins scenario — second ordering under GC, ABA, other cross-thread combinations, migration, static ownership and #105 whole not checked/open); route CHECK->ACT: record acceptance + defect closure, then PLAN-prescribed local autocommit after retrospective closure; actual-run independence pinned separately (DO ses_d454d272cffe5ZBglPmRfVZfKQ muse-ember-1.1#max 177 records vs CHECK ses_d4546c03bffeGv8B8bQcI2nn0R gpt-6.2-sol#high 21 records incl. corrective/evidence rechecks, live host DB read-only, 0 errors); frozen candidate unchanged; record stays OPEN pending retrospective; Step 59 phase field aligned DO->ACT at the actual transition; retrospective-ready packet prepared (only act.md Retrospective section verbatim + exact Step 59 scope inputs incl. all three pinned CHECK verdicts (r1, n=2 recheck, final accepted), fix/evidence-round history, preserved n=1 snapshots/negative baseline and corrected/round-1 evidence bindings; no check contract/overlay; end marker last line verified); candidate/counters/history preserved, no product change, Step 60 NOT opened/chosen, campaign not marked done, no commit yet (later autocommit after retrospective closure must include observation/do-report n=1+n=2/corrected sources (compiler/bridge/samples/fixtures/hosts/inspector)/scaffold+adapt+fix+snapshot+open/corrective+freeze+copy scripts, canonical build artifacts (migrationawait ll/lowered/o, libownawait.so, capability, descriptors), logs incl. first-failed (n=1 verifier, n=2 runner/verifier) + evidence-round1 logs, n1-snapshots, pending packets (n=1+n=2) + ready receipts (n=1, corrective recheck, evidence-round1 recheck) + their builders, all three CHECK reports pinned, independence pinned, retrospective verdict pinned at closure, retrospective-ready packet and its builder, plan/checkpoint refs, not status alone), no external checkpoint refresh this dispatch | step59/retrospective-step59-ready.md (sha256 {RETRO}); step59/check-report-step59-accepted.md (sha256 {ACC}); step59/check-independence-actual-runs-step59.md (sha256 {IND}); .pdca/status/issue-104-105.md (§Step 59)\n"
+assert t.endswith("\n")
+t=t+row
+open(STATUS,"w",encoding="utf-8").write(t)
+print(f"ACT opened step59 ses={SES} utc={NOW} pre_sha={pre} post_sha={sha(STATUS)} size={os.path.getsize(STATUS)} retro={RETRO} acc={ACC} ind={IND}")
