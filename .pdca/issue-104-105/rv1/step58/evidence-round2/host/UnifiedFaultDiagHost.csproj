@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>UnifiedFaultDiagHost</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../diag/DiagProbe.csproj" />
+    <!-- Evidence-only binding to the FROZEN candidate generated assembly:
+         the already-built candidate DLL is referenced directly (no rebuild
+         of candidate sources, candidate artifacts unchanged). -->
+    <Reference Include="UnifiedFaultGenerated">
+      <HintPath>/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/generated-out/UnifiedFaultGenerated.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

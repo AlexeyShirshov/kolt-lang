@@ -1,0 +1,24 @@
+# run run-diag-seed41-badmessage.log
+recorded_utc_start=2026-12-28T03:16:41Z
+recorded_utc_end=2026-12-28T03:16:41Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/evidence-round1/build/host-out/UnifiedFaultDiagHost', '41']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/host-out:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/generated-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step58 evidence-round1 SINGLE diagnostic run on unchanged candidate adapter/library: seed=41 -> DiagProbe.BadMessageAdjust throws BadMessageException whose overridden Message getter throws System.InvalidOperationException (second-exception-from-Message-getter-step58-diag) when read; outcome NOT prejudged (normal fault return vs conversion interrupted/crash distinguished by this trace and factual exit only)
+exit=-6
+--- stdout ---
+HANDLE_ACQUIRED count=1 handle=0x7B75398F13A0 pid=1402714 thread=1 osTid=1402714 role=rooted_delegate_diag
+CALLBACK_REGISTERED cbPtr=0x7B74BAE12748 nonzero=True pid=1402714 osTid=1402714
+BRIDGE_BEGIN_CALL callId=1 pid=1402714 osTid=1402714 beginCalls=1
+LOADER_ENTER generatedManagedCaller=UnifiedFaultGenerated.ManagedCaller.managedCaller callId=1 mode=registered-diag seed=41 pid=1402714 thread=1 osTid=1402714 role=loader_only
+LINK1_MANAGED_CALLER_ENTER callId=1 seed=41 pid=1402714 thread=1 osTid=1402714 path=ordinary_pinvoke_cdecl_no_suppress_callconv
+NATIVE_TRACE callId=1 stage=1 stageName=kernel-enter value=41 pid=1402714 osTid=1402714 traceSeq=1
+NATIVE_TRACE callId=1 stage=10 stageName=transition-enter value=41 pid=1402714 osTid=1402714 traceSeq=2
+CALLBACK_ADAPTER_ENTER invocation=1 arg=41 pid=1402714 thread=1 osTid=1402714
+DIAG_FIXTURE_ENTER invocation=1 arg=41 thread=1 osTid=1402714
+DIAG_FIXTURE_THROW invocation=1 arg=41 exceptionType=DiagProbe.BadMessageException note=Message-getter-throws-on-read thread=1 osTid=1402714
+DIAG_MESSAGE_GETTER_ATTEMPT secondThrowType=System.InvalidOperationException secondThrowMessage=second-exception-from-Message-getter-step58-diag
+--- stderr ---
+Unhandled exception. System.InvalidOperationException: second-exception-from-Message-getter-step58-diag
+   at DiagProbe.BadMessageException.get_Message() in /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/evidence-round1/diag/DiagProbe.cs:line 29
+   at UnifiedFaultGenerated.CallbackAdapter.ContainedAdjust(Int32 value, Int32& payload) in /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/generated/ManagedCaller.cs:line 89

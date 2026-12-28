@@ -1,0 +1,213 @@
+# verify step58 (independent, persisted artifacts only)
+PASS pin plan-step58-boundary.md 
+PASS pin check-receipt-step1-ready.md 
+PASS pin scout-issue-104.md 
+PASS pin scout-issue-105.md 
+PASS pin step57/observation-step57.md 
+PASS pin step57/compiler/kolt_otherfault_native.py 
+PASS pin step57/fixture/SyncProbe.cs 
+PASS pin step57/host/Program.cs 
+PASS pin step57/bridge/bridge.c 
+PASS pin step57/samples/otherfaultsync.kolt 
+PASS pin step56/observation-step56.md 
+PASS pin step52/observation-step52.md 
+PASS pin step52/compiler/kolt_outcome_native.py 
+PASS pin step47/observation-step47.md 
+PASS pin step47/compiler/kolt_fault_native.py 
+PASS bridge byte-identical to step57 (same stages/logic) 
+PASS sample byte-identical to step57 otherfaultsync (identity kernel) 
+PASS sample shape: one whole-val Adjust, return mid, managed forward 
+PASS compiler RULE_ID unchanged 
+PASS compiler outcome success const 
+PASS compiler outcome fault const (separate channel) 
+PASS compiler outcome missing const 
+PASS compiler eligibility pass 
+PASS compiler step58 shape check 
+PASS compiler generated missing exception 
+PASS compiler generated fault exception 
+PASS compiler generated AbiOutcome 
+PASS compiler has ONE common handler catch (Exception ex) 
+PASS compiler has NO narrow fixture-type catch (neither exercised type named in a catch) 
+PASS compiler n=2 fix: Message diagnostic read is PROTECTED (try/catch fallback, no unprotected ex.Message on conversion path) 
+PASS compiler documents unified rule (common handler, no type-name matching, before C-ABI return) 
+PASS compiler capability carries containmentRule + exercised types + scope (no single containedException) 
+PASS compiler has NO former payload-sentinel outcome constants 
+PASS compiler orders eligibility before metadata binding 
+PASS compiler orders shape check before emission 
+PASS fixture Adjust exists (*3+1 unchecked, two fault seeds 29/30) 
+PASS fixture really throws FormatException on seed 29 (ordinary BCL) 
+PASS fixture really throws InvalidOperationException on seed 30 (ordinary BCL) 
+PASS fixture contains no catch (body never contains its own escapes) 
+PASS fixture Triple exists (*10+9, unbound) 
+PASS fixture metadata Adjust blob 
+PASS descriptor exact Adjust binding 
+PASS capability ruleId 105-S4 
+PASS capability outcomeAbi separate codes 0/1/2 
+PASS capability containmentRule is the common System.Exception handler (no type-name matching) 
+PASS capability containmentRule states protected Message read (throwing getter cannot interrupt conversion) 
+PASS capability exercised types on THIS build are exactly [FormatException, InvalidOperationException] 
+PASS capability containmentScope limits to supported callback body ordinary catchable exceptions 
+PASS kernel decision native-eligible 
+PASS kernel one ADAPTER_ROUTE to stub 
+PASS managedCaller generated name UnifiedFaultGenerated 
+PASS IR step58 kernel decision comment 
+PASS IR ModuleID step58.unifiedfault 
+PASS IR kernel void with separate code/payload out params 
+PASS IR transition returns code, payload via out-slot 
+PASS IR callback global is code-returning out-param function pointer 
+PASS IR stub null-checks callback before any call 
+PASS IR missing.cb traces stage14, writes dummy payload, returns code 2 
+PASS IR missing.cb does NOT call the callback pointer 
+PASS IR call.cb calls callback with out-slot and branches on CODE == 0 
+PASS IR stub branches on outcome code, never on payload value 
+PASS IR contains NO former sentinel values anywhere 
+PASS IR kernel compares CODE with 2 (missing) then 0 (success), in that order 
+PASS IR kernel.missing stores code 2 + dummy payload, traces stage15, returns void (no arithmetic) 
+PASS IR kernel.fault stores propagated code, traces stage13, returns void 
+PASS IR kernel.ok traces stage2, stores code 0 + computed payload 
+PASS IR miss/fault blocks precede ok block in kernel 
+PASS opt verify exit0 
+PASS llc exit0 
+PASS nm kernel T 
+PASS nm transition+setter T 
+PASS nm undefined only bridge trace undef=['kolt_mixed_trace']
+PASS generated PInvoke kernel libunifiedfault void+outs 
+PASS generated AbiOutcome codes 0/1/2 
+PASS generated delegate carries payload via out parameter 
+PASS generated adapter ContainedAdjust has catch (Exception ex) common handler 
+PASS generated adapter names NEITHER fixture exception type anywhere (no type-name matching possible) 
+PASS generated adapter scope comment (ONE common System.Exception handler, before C ABI, names no fixture type) 
+PASS generated adapter PROTECTS Message read (n=2 fix: try/catch fallback <message-getter-threw>, no unprotected {ex.Message}) 
+PASS generated adapter returns Success/Fault codes, never Missing 
+PASS generated adapter writes payload only from Body result; fault writes dummy 0 
+PASS generated caller branches ONLY on outcomeCode (missing, fault, success) 
+PASS generated caller never compares payload with outcome codes/sentinels 
+PASS generated source contains NO former sentinel literals 
+PASS generated caller checks missing before fault 
+PASS generated metadata types/methods 
+PASS generated IL EntryPoint+Native+CallConvCdecl 
+PASS generated IL no suppress-GC callconv 
+PASS generated IL ContainedAdjust present 
+PASS host registers Adjust only (never Triple as Body) 
+PASS host fault-seed predicate covers BOTH fixture seeds (29 Format, 30 InvalidOperation) 
+PASS host source has no kernel PInvoke entrypoints 
+PASS host loads libunifiedfault.so only 
+PASS host missing mode logs CALLBACK_NOT_REGISTERED 
+PASS host catches generated missing+fault exceptions (loader only) 
+PASS host does NOT contain the exception (no catch of either fixture type in host) 
+PASS host IL calls generated managedCaller 
+PASS host IL rooting calls 
+PASS host IL has no kernel PInvoke 
+PASS host IL observes both generated exception types 
+PASS bridge stage14/15 names 
+PASS success seed7 (preserved path) exit0 + stderr empty 
+PASS success seed7 (preserved path) core order (one call, both boundaries in sequence) 
+PASS success seed7 (preserved path) LINKED payload at every receiver (fixture=adapter=stage11=stage3=LINK5=loader=22) 
+PASS success seed7 (preserved path) no refusal/fault/missing events 
+PASS success seed7 (preserved path) single pid/osTid + same invocation linkage pids={'1408956'}
+PASS success seed7 (preserved path) RESULT OK outcome0 payload-delivered fields 
+PASS success seed7 (preserved path) handle exactly once around call 
+PASS extreme seed arithmetic: wrap32(-2147483648*3+1) == -2147483647 
+PASS extreme payload -2147483647 (preserved separate-channel success) exit0 + stderr empty 
+PASS extreme payload -2147483647 (preserved separate-channel success) core order (one call, both boundaries in sequence) 
+PASS extreme payload -2147483647 (preserved separate-channel success) LINKED payload at every receiver (fixture=adapter=stage11=stage3=LINK5=loader=-2147483647) 
+PASS extreme payload -2147483647 (preserved separate-channel success) no refusal/fault/missing events 
+PASS extreme payload -2147483647 (preserved separate-channel success) single pid/osTid + same invocation linkage pids={'1408965'}
+PASS extreme payload -2147483647 (preserved separate-channel success) RESULT OK outcome0 payload-delivered fields 
+PASS extreme payload -2147483647 (preserved separate-channel success) handle exactly once around call 
+PASS targetA seed29 FormatException exit0 + stderr empty (no process crash) 
+PASS targetA seed29 FormatException order: native enters callback -> throw -> adapter catch -> stages12/13 -> LINK5 error -> caller 
+PASS targetA seed29 FormatException thrown type is System.FormatException (same invocation/arg as catch) 
+PASS targetA seed29 FormatException stdout contains NO other fixture type/message (InvalidOperationException absent from this run) 
+PASS targetA seed29 FormatException adapter converts to fault outcome=1 BEFORE C-ABI return (dummy payload 0) 
+PASS targetA seed29 FormatException native handles refusal: stages12/13 dummy, no success stages, would-be 88 not delivered 
+PASS targetA seed29 FormatException caller receives exactly one error outcome AFTER native return 
+PASS targetA seed29 FormatException no missing/success events (not missing path, not substituted status) 
+PASS targetA seed29 FormatException single pid/osTid links throw->catch->native->caller (same call) pids={'1408973'} tids={'1408973'}
+PASS targetA seed29 FormatException RESULT FAULT_CONTAINED fields (outcome1, dummy0, handle once) 
+PASS targetA seed29 FormatException handle: acquired before LINK1, cleared+released exactly once after LINK5 before RESULT/exit 
+PASS targetA seed29 FormatException no CHECK_FAIL/Unhandled in stdout 
+PASS targetB seed30 InvalidOperationException exit0 + stderr empty (no process crash) 
+PASS targetB seed30 InvalidOperationException order: native enters callback -> throw -> adapter catch -> stages12/13 -> LINK5 error -> caller 
+PASS targetB seed30 InvalidOperationException thrown type is System.InvalidOperationException (same invocation/arg as catch) 
+PASS targetB seed30 InvalidOperationException stdout contains NO other fixture type/message (FormatException absent from this run) 
+PASS targetB seed30 InvalidOperationException adapter converts to fault outcome=1 BEFORE C-ABI return (dummy payload 0) 
+PASS targetB seed30 InvalidOperationException native handles refusal: stages12/13 dummy, no success stages, would-be 91 not delivered 
+PASS targetB seed30 InvalidOperationException caller receives exactly one error outcome AFTER native return 
+PASS targetB seed30 InvalidOperationException no missing/success events (not missing path, not substituted status) 
+PASS targetB seed30 InvalidOperationException single pid/osTid links throw->catch->native->caller (same call) pids={'1408981'} tids={'1408981'}
+PASS targetB seed30 InvalidOperationException RESULT FAULT_CONTAINED fields (outcome1, dummy0, handle once) 
+PASS targetB seed30 InvalidOperationException handle: acquired before LINK1, cleared+released exactly once after LINK5 before RESULT/exit 
+PASS targetB seed30 InvalidOperationException no CHECK_FAIL/Unhandled in stdout 
+PASS same-build: summary lib sha == current build/libunifiedfault.so sha 
+PASS same-build: summary compiler sha == current compiler sha 
+PASS same-build: summary generated_cs sha == current generated sha 
+PASS same-build: summary fixture sha == current fixture sha 
+PASS same-build: summary ll sha == current unifiedfault.ll sha 
+PASS same-build: summary host_exe sha == current host binary sha 
+PASS same-build: summary declares single compile + both seeds + common handler 
+PASS same-build: both target tags ok=True exit0 in ONE runner summary 
+PASS same-build: single compile log exit0 (one compiler invocation for the build) 
+PASS same-build: both target runs invoke the SAME host exe path (only seed differs) 
+PASS same-build: both target run logs share the same LD_LIBRARY_PATH env line 
+PASS missing control exit0 + stderr empty 
+PASS missing control order (stub stage14 before any call) 
+PASS missing control no callback body executed 
+PASS missing control outcome=2 (distinct channel value from fault outcome=1), would-be 22 not delivered 
+PASS missing control no handle acquired/released; HANDLE_NOT_ACQUIRED once 
+PASS missing control RESULT fields (outcome2, adapter/fixture 0, handle 0/0) 
+PASS DISCRIMINATION: Format fault=1 AND InvalidOperation fault=1 (same common handler) vs missing=2 vs success payload -2147483647=0 
+PASS n=2 snapshot: manifest hashes match all preserved n=1 snapshot files files=12
+PASS n=2 snapshot: negative seed-41 diagnostic trace preserved verbatim (sha256 0082adf0…) 
+PASS n=2 snapshot: n=1 compiler preserved (pin bf76af19…) and differs from corrected compiler (fix applied) 
+PASS round2 diag exit0 + stderr empty (conversion completed, no crash) 
+PASS round2 diag order: native->adapter->throw->getter-attempt->catch->stages12/13->LINK5->caller->cleanup 
+PASS round2 diag: throwing Message getter contained by protected read (fallback marker, fault outcome=1, dummy payload 0) 
+PASS round2 diag: native refusal by code, no success stages, would-be 124 not delivered as success 
+PASS round2 diag: exactly one caller refusal after normal native return 
+PASS round2 diag RESULT fields (outcome1, would-be124, observed=fault, handle 1/1, cleared 1) 
+PASS round2 diag: handle acquired before LINK1, cleared+released exactly once after LINK5 before RESULT; no Unhandled/CHECK_FAIL 
+PASS round2 diag: single pid/osTid links throw->getter->catch->native->caller (same call) pids={'1409587'} tids={'1409587'}
+PASS round2 diag bindings: candidate unchanged during diag run + generated-dll copy matches corrected candidate dll 
+PASS probe rejected-triple exit1 
+PASS probe rejected-triple markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Triple reason=no-applicable-adapter function=kernel boundDeclaration=InteropProbe.SyncProbe.Adjust(int):int
+PASS probe rejected-triple no outputs 
+PASS probe r-stringtype exit1 
+PASS probe r-stringtype markers err=unsupported: ELIGIBILITY_REJECT operation=String reason=non-Int-type-not-native-eligible function=kernel parameter=seed
+PASS probe r-stringtype no outputs 
+PASS probe r-unannotated exit1 
+PASS probe r-unannotated markers err=unsupported: ELIGIBILITY_REJECT operation=function-region reason=missing-or-unknown-region-marking function=kernel region=None
+PASS probe r-unannotated no outputs 
+PASS probe r-managed-adjust exit1 
+PASS probe r-managed-adjust markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Adjust reason=managed-region-adapter-call-forbidden function=managedCaller
+PASS probe r-managed-adjust no outputs 
+PASS probe r-adjust-nested exit1 
+PASS probe r-adjust-nested markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Adjust reason=adapter-route-shape-not-whole-val function=kernel
+PASS probe r-adjust-nested no outputs 
+PASS probe r-unknown-call exit1 
+PASS probe r-unknown-call markers err=unsupported: unsupported call: 'mysteryFn' is not a function defined in this program
+PASS probe r-unknown-call no outputs 
+PASS probe r-await exit1 
+PASS probe r-await markers err=unsupported: unsupported construct: the 'suspend' modifier is outside the synchronous subset
+PASS probe r-await no outputs 
+PASS probe tampered-descriptor exit1 
+PASS probe tampered-descriptor markers err=unsupported: unsupported: metadata descriptor mismatch for signatureBlobHex: expected '00010808', found '00010809'; the call binds only to the exact verified de
+PASS probe tampered-descriptor no outputs 
+PASS probe no-descriptor exit1 
+PASS probe no-descriptor markers err=unsupported: unsupported: SyncProbe.Adjust() call requires a verified CLR metadata descriptor (--metadata) for the exact declaration InteropProbe.SyncProbe.Adju
+PASS probe no-descriptor no outputs 
+PASS usage run-usage-noargs exit2 
+PASS usage run-usage-noseed exit2 
+PASS usage run-usage-badmode exit2 
+PASS usage run-usage-badseed exit2 
+PASS first-pass honesty (runner first run clean; first-pass absent or preserved-valid) preserved
+PASS env env-git-toplevel exit0 
+PASS env env-opt-version exit0 
+PASS env env-dotnet-version exit0 
+PASS env env-gcc-version exit0 
+PASS env env-llc-version exit0 
+PASS compat vs HEAD PASS 
+PASS task-start compat PASS 
+PASS git diff HEAD confined to .pdca/ n=1
+PASS cumulative diff confined to .pdca/ n=7366
+RESULT PASS 211/211

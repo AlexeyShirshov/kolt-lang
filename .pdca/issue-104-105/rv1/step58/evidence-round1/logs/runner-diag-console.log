@@ -1,0 +1,16 @@
+env-git-toplevel.log: exit=0
+env-git-branch.log: exit=0
+env-git-head.log: exit=0
+env-git-status.log: exit=0
+env-python-version.log: exit=0
+env-dotnet-version.log: exit=0
+env-dotnet-info.log: exit=0
+env-uname.log: exit=0
+build-diag-fixture.log: exit=0
+build-diag-host.log: exit=0
+diag host generated-dll copy matches candidate dll: True
+il-inspector-diaghost.log: exit=0
+run-diag-seed41-badmessage.log: exit=-6
+candidate bindings unchanged: True
+failures=[]
+diag_run_exit=-6

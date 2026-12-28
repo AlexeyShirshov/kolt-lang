@@ -1,0 +1,10 @@
+# run compile-probe-r-adjust-nested.log
+recorded_utc_start=2026-12-28T03:20:00Z
+recorded_utc_end=2026-12-28T03:20:00Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/compiler/kolt_unifiedfault_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/samples/r-adjust-nested.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/probe-r-adjust-nested.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/metadata-descriptor.json', '--capability-report', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/probe-r-adjust-nested-capability.json', '--managed-out', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/probe-managed-r-adjust-nested']
+exit=1
+--- stdout ---
+
+--- stderr ---
+unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Adjust reason=adapter-route-shape-not-whole-val function=kernel
