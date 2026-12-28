@@ -1,0 +1,10 @@
+# run compile-probe-r-managed-adjust.log
+recorded_utc_start=2026-12-28T03:00:00Z
+recorded_utc_end=2026-12-28T03:00:00Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/compiler/kolt_otherfault_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/samples/r-managed-adjust.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/probe-r-managed-adjust.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/metadata-descriptor.json', '--capability-report', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/probe-r-managed-adjust-capability.json', '--managed-out', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/probe-managed-r-managed-adjust']
+exit=1
+--- stdout ---
+
+--- stderr ---
+unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Adjust reason=managed-region-adapter-call-forbidden function=managedCaller

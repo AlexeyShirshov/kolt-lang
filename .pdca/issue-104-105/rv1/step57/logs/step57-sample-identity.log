@@ -1,0 +1,6 @@
+# step57 sample identity recorded_utc=2026-12-28T02:59:57Z
+samples/otherfaultsync.kolt sha256=8acf1741302d5d9438e9c0230d58942cb4634ee97dea977fecc42e697dea7d21
+step52/samples/outcomesync.kolt sha256=8acf1741302d5d9438e9c0230d58942cb4634ee97dea977fecc42e697dea7d21
+step57 sample byte-identical to step52 outcomesync sample: True
+note: identity kernel 'return mid' (Steps 52 sample), adapter statement/regions/forwarding unchanged; Step 57 changes only the fixture exception type/seed and the generated adapter catch type/scope
+contains_identity_return=True

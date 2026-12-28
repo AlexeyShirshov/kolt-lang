@@ -1,0 +1,37 @@
+# run run-registered-seed-2147483648-extreme.log
+recorded_utc_start=2026-12-28T03:00:03Z
+recorded_utc_end=2026-12-28T03:00:03Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/host-out/OtherFaultHost', 'registered', '-2147483648']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/host-out:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/generated-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step57 extreme payload -2147483647 at BOTH boundaries: seed=-2147483648 -> fixture Adjust wraps (seed*3+1 mod 2^32) to payload=-2147483647 -> CALLBACK_ADAPTER_RETURN outcome=0 payload=-2147483647 -> stub stage11 value=-2147483647 -> kernel stage2/3 -> LINK5 outcome=0 payload=-2147483647 -> LOADER_RETURN payload=-2147483647; the former fault sentinel value passes as ordinary successful data, proving no payload-value comparison
+exit=0
+--- stdout ---
+HANDLE_ACQUIRED count=1 handle=0x77D9056513A0 pid=1373712 thread=1 osTid=1373712 role=rooted_delegate
+CALLBACK_REGISTERED cbPtr=0x77D886822778 nonzero=True pid=1373712 osTid=1373712
+CHECK_PASS registered callback pointer nonzero
+BRIDGE_BEGIN_CALL callId=1 pid=1373712 osTid=1373712 beginCalls=1
+LOADER_ENTER generatedManagedCaller=OtherFaultGenerated.ManagedCaller.managedCaller callId=1 mode=registered seed=-2147483648 pid=1373712 thread=1 osTid=1373712 role=loader_only
+LINK1_MANAGED_CALLER_ENTER callId=1 seed=-2147483648 pid=1373712 thread=1 osTid=1373712 path=ordinary_pinvoke_cdecl_no_suppress_callconv
+NATIVE_TRACE callId=1 stage=1 stageName=kernel-enter value=-2147483648 pid=1373712 osTid=1373712 traceSeq=1
+NATIVE_TRACE callId=1 stage=10 stageName=transition-enter value=-2147483648 pid=1373712 osTid=1373712 traceSeq=2
+CALLBACK_ADAPTER_ENTER invocation=1 arg=-2147483648 pid=1373712 thread=1 osTid=1373712
+FIXTURE_ADJUST_ENTER invocation=1 arg=-2147483648 thread=1 osTid=1373712
+FIXTURE_ADJUST_RETURN invocation=1 arg=-2147483648 result=-2147483647 thread=1 osTid=1373712
+CALLBACK_ADAPTER_RETURN invocation=1 arg=-2147483648 outcome=0 payload=-2147483647 result=-2147483647 pid=1373712 thread=1 osTid=1373712
+NATIVE_TRACE callId=1 stage=11 stageName=transition-return-ok value=-2147483647 pid=1373712 osTid=1373712 traceSeq=3
+NATIVE_TRACE callId=1 stage=2 stageName=kernel-continuation-after-adjust value=-2147483647 pid=1373712 osTid=1373712 traceSeq=4
+NATIVE_TRACE callId=1 stage=3 stageName=kernel-result value=-2147483647 pid=1373712 osTid=1373712 traceSeq=5
+LINK5_MANAGED_CALLER_RETURN callId=1 seed=-2147483648 outcome=0 payload=-2147483647 result=-2147483647 pid=1373712 thread=1 osTid=1373712
+LOADER_RETURN callId=1 mode=registered seed=-2147483648 outcome=0 payload=-2147483647 result=-2147483647 expected=-2147483647 pid=1373712 thread=1 osTid=1373712 role=loader_only
+CHECK_PASS success path taken only for registered non-fault seed
+CHECK_PASS link5 result=-2147483647 expected=-2147483647 seed=-2147483648
+CHECK_PASS traceCalls=5 expected=5 mode=registered seed=-2147483648
+CHECK_PASS generatedAdapterInvocations=1 expected=1
+CHECK_PASS fixtureAdjustInvocations=1 expected=1
+CHECK_PASS fixtureTripleInvocations=0 expected=0
+CALLBACK_CLEARED count=1 ptr=0x0 pid=1373712 osTid=1373712
+HANDLE_RELEASED releaseCount=1 pid=1373712 osTid=1373712 beforeExit=true
+BRIDGE_END_CALL callId=1 expectedCallId=1 pid=1373712 osTid=1373712 endCalls=1 traceCalls=5
+RESULT=OK mode=registered callId=1 seed=-2147483648 outcome=0 payload=-2147483647 result=-2147483647 successResultWouldBe=-2147483647 expectedMid=-2147483647 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 missingObservations=0 faultObservations=0 traceCalls=5 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1373712 osTid=1373712
+--- stderr ---

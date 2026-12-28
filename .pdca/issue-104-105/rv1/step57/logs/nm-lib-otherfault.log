@@ -1,0 +1,29 @@
+# run nm-lib-otherfault.log
+recorded_utc_start=2026-12-28T03:00:00Z
+recorded_utc_end=2026-12-28T03:00:00Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-D', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step57/build/libotherfault.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 w __cxa_finalize@GLIBC_2.2.5
+                 w __gmon_start__
+                 U __printf_chk@GLIBC_2.3.4
+                 U fflush@GLIBC_2.2.5
+                 U getpid@GLIBC_2.2.5
+00000000000014a0 T kernel
+0000000000004078 B kolt_mixed_adjust_cb
+00000000000013f0 T kolt_mixed_adjust_transition
+0000000000001160 T kolt_mixed_begin_call
+00000000000013b0 T kolt_mixed_bridge_begin_calls
+00000000000013d0 T kolt_mixed_bridge_call_id
+00000000000013c0 T kolt_mixed_bridge_end_calls
+00000000000013a0 T kolt_mixed_bridge_trace_calls
+00000000000011d0 T kolt_mixed_end_call
+00000000000013e0 T kolt_mixed_set_adjust_callback
+0000000000001250 T kolt_mixed_trace
+                 U stdout@GLIBC_2.2.5
+                 U syscall@GLIBC_2.2.5
+--- stderr ---
