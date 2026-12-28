@@ -1,0 +1,12 @@
+# run run-fastcompleted-001.log
+recorded_utc_start=2026-12-28T04:25:15Z
+recorded_utc_end=2026-12-28T04:25:15Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/build/host-completed-out/MigrationCompletedHost', 'fastcompleted', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/build/libfaultawait.so', '7']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+completed fast-path control: same canonical lib, completed fixture, no registration/claim/fault query
+exit=127
+--- stdout ---
+
+--- stderr ---
+FileNotFoundError: [Errno 2] No such file or directory: '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/build/host-completed-out/MigrationCompletedHost'

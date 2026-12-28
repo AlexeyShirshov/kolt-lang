@@ -1,0 +1,28 @@
+{
+  "functions": {
+    "caller": {
+      "callees": [
+        "readValue"
+      ],
+      "canSuspend": false,
+      "directAwait": false,
+      "reason": "none: no await and no suspension-capable callee",
+      "returnType": "Int"
+    },
+    "obtainTask": {
+      "callees": [],
+      "canSuspend": false,
+      "directAwait": false,
+      "reason": "none: no await and no suspension-capable callee",
+      "returnType": "OpaqueTask"
+    },
+    "readValue": {
+      "callees": [],
+      "canSuspend": false,
+      "directAwait": false,
+      "reason": "none: no await and no suspension-capable callee",
+      "returnType": "Int"
+    }
+  },
+  "source": "fast.kolt"
+}

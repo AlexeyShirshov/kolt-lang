@@ -1,0 +1,18 @@
+# run build-host-completed.log
+recorded_utc_start=2026-12-28T04:25:08Z
+recorded_utc_end=2026-12-28T04:25:11Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.dotnet/dotnet', 'build', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/host-completed/MigrationCompletedHost.csproj', '-c', 'Release', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/build/host-completed-out', '-v', 'q', '--nologo']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=1
+--- stdout ---
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/host/Program.cs(776,31): error CS0117: 'Reader' does not contain a definition for 'FaultPendingBadMessage' [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/host-completed/MigrationCompletedHost.csproj]
+
+Build FAILED.
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/host/Program.cs(776,31): error CS0117: 'Reader' does not contain a definition for 'FaultPendingBadMessage' [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/host-completed/MigrationCompletedHost.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:01.86
+--- stderr ---
