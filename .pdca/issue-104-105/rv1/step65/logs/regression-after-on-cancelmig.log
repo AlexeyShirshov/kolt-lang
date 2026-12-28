@@ -1,0 +1,10 @@
+# run regression-after-on-cancelmig.log
+recorded_utc_start=2026-12-28T05:07:42Z
+recorded_utc_end=2026-12-28T05:07:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step65/cancelmig_predicate65.py', 'after', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step65/logs/run-cancelmig-001.log']
+predicate mode=after trace=run-cancelmig-001.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=after trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step65/logs/run-cancelmig-001.log reasons=['RESULT mode=cancelmig expected=after', 'result extraction not exactly once with 35', 'RESULT result=-987654322 expected seed+35=42', 'success RESULT fault fields/extraction counts inconsistent', 'success trace shows cancel outcome leakage', "after order violated indices=[3476, 4041, -1, -1, 6661, 6877, 7125] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'HOST_COMPLETING_GATE ', 'HOST_GATE_COMPLETED ', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ']"]
+--- stderr ---
