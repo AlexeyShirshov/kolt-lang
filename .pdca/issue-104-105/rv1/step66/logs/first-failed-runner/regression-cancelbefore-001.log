@@ -1,0 +1,10 @@
+# run regression-cancelbefore-001.log
+recorded_utc_start=2026-12-28T05:21:36Z
+recorded_utc_end=2026-12-28T05:21:36Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/earlycancel_predicate66.py', 'cancelbefore', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/logs/run-cancelbefore-001.log']
+predicate mode=cancelbefore trace=run-cancelbefore-001.log expected_exit=0
+exit=1
+--- stdout ---
+FAIL mode=cancelbefore trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/logs/run-cancelbefore-001.log reasons=["cancel order violated indices=[2150, 3482, 4814, 3858, 4074, 4322, 4696, 5368, 6171, 6239, 6488, 6736, 7142] markers=['HOST_YIELD_OBSERVED', 'HOST_CANCEL_REQUESTING_BEFORE_ACK ', 'HOST_CANCEL_GATE_DONE_BEFORE_ACK', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=4 ', 'CLR_CONTINUATION_DEFERRED', 'HOST_DEFERRED_OBSERVED_BEFORE_ACK', 'HOST_YIELD_ACK ', 'RESUME_TRACE stage=11 ', 'RESUME_TRACE stage=6 ', 'CORO_PROBE_AFTER token=', 'TASK_CANCEL_EXTRACT ']"]
+--- stderr ---
