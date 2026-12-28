@@ -1,0 +1,81 @@
+def check_fault_run(out):
+    problems = []
+    lines = (out or "").splitlines()
+    seq = [
+        ("HANDLE_ACQUIRED ", "handle-acquired"),
+        ("CALLBACK_REGISTERED ", "callback-registered"),
+        ("BRIDGE_BEGIN_CALL ", "bridge-begin"),
+        ("LOADER_ENTER ", "loader-enter"),
+        ("LINK1_MANAGED_CALLER_ENTER ", "link1"),
+        ("NATIVE_TRACE callId=1 stage=1 ", "kernel-enter"),
+        ("NATIVE_TRACE callId=1 stage=10 ", "transition-enter"),
+        ("CALLBACK_ADAPTER_ENTER ", "adapter-enter"),
+        ("FIXTURE_ADJUST_ENTER ", "fixture-enter"),
+        ("FIXTURE_ADJUST_THROW ", "fixture-throw"),
+        ("CALLBACK_ADAPTER_CATCH ", "adapter-catch"),
+        ("NATIVE_TRACE callId=1 stage=12 ", "stub-fault-detected"),
+        ("NATIVE_TRACE callId=1 stage=13 ", "kernel-fault-return"),
+        ("LINK5_MANAGED_CALLER_ERROR_RETURN ", "link5-error-return"),
+        ("CALLER_FAILURE_OBSERVED ", "caller-failure"),
+        ("LOADER_FAULT_RETURN ", "loader-fault-return"),
+        ("CALLBACK_CLEARED ", "callback-cleared"),
+        ("HANDLE_RELEASED ", "handle-released"),
+        ("BRIDGE_END_CALL ", "bridge-end"),
+        ("RESULT=", "result"),
+    ]
+    check_sequence(lines, seq, problems, "fault13")
+    check_absent(lines, ["FIXTURE_ADJUST_RETURN ", "CALLBACK_ADAPTER_RETURN ",
+                         "NATIVE_TRACE callId=1 stage=11 ", "NATIVE_TRACE callId=1 stage=2 ",
+                         "NATIVE_TRACE callId=1 stage=3 ", "NATIVE_TRACE callId=1 stage=14 ",
+                         "NATIVE_TRACE callId=1 stage=15 ",
+                         "LINK5_MANAGED_CALLER_RETURN ", "LINK5_MANAGED_CALLER_MISSING_RETURN ",
+                         "LOADER_RETURN ", "MISSING_CALLBACK_OBSERVED ", "CALLBACK_NOT_REGISTERED "],
+                 problems, "fault13")
+    if "CHECK_FAIL" in (out or "") or "Unhandled exception" in (out or ""):
+        problems.append("fault13: CHECK_FAIL/Unhandled marker present")
+
+    def val(prefix, key):
+        hits = [ln for ln in lines if ln.startswith(prefix)]
+        return fld(hits[0], key) if hits else None
+
+    checks = [
+        (val("NATIVE_TRACE callId=1 stage=1 ", "value"), "13", "kernel-enter value"),
+        (val("NATIVE_TRACE callId=1 stage=10 ", "value"), "13", "transition-enter value"),
+        (val("CALLBACK_ADAPTER_ENTER ", "invocation"), "1", "adapter invocation"),
+        (val("FIXTURE_ADJUST_THROW ", "invocation"), "1", "throw invocation"),
+        (val("FIXTURE_ADJUST_THROW ", "exceptionMessage"), "controlled-fault-step52", "throw message"),
+        (val("CALLBACK_ADAPTER_CATCH ", "invocation"), "1", "catch invocation"),
+        (val("CALLBACK_ADAPTER_CATCH ", "exceptionMessage"), "controlled-fault-step52", "catch message"),
+        (val("CALLBACK_ADAPTER_CATCH ", "outcome"), "1", "catch outcome fault (separate channel)"),
+        (val("CALLBACK_ADAPTER_CATCH ", "payload"), "0", "catch dummy payload"),
+        (val("NATIVE_TRACE callId=1 stage=12 ", "value"), "0", "stub fault dummy payload"),
+        (val("NATIVE_TRACE callId=1 stage=13 ", "value"), "0", "kernel fault dummy payload"),
+        (val("LINK5_MANAGED_CALLER_ERROR_RETURN ", "outcome"), "1", "link5 outcome fault"),
+        (val("LINK5_MANAGED_CALLER_ERROR_RETURN ", "payload"), "0", "link5 dummy payload"),
+        (val("LINK5_MANAGED_CALLER_ERROR_RETURN ", "nativeReturned"), "true", "nativeReturned"),
+        (val("CALLER_FAILURE_OBSERVED ", "count"), "1", "caller failure count"),
+        (val("CALLER_FAILURE_OBSERVED ", "exceptionType"), "OutcomeGenerated.MixedFaultException", "caller exception type"),
+        (val("CALLER_FAILURE_OBSERVED ", "outcome"), "1", "caller outcome"),
+        (val("CALLER_FAILURE_OBSERVED ", "code"), "1", "caller code"),
+        (val("LOADER_FAULT_RETURN ", "outcome"), "1", "loader outcome"),
+        (val("LOADER_FAULT_RETURN ", "successResultWouldBe"), "40", "would-be success result"),
+        (val("LOADER_FAULT_RETURN ", "notDelivered"), "true", "notDelivered"),
+    ]
+    for got, want, lab in checks:
+        if got != want:
+            problems.append(f"fault13: {lab}={got} expected={want}")
+    result_line = next((ln for ln in lines if ln.startswith("RESULT=")), "")
+    if not result_line.startswith("RESULT=FAULT_CONTAINED "):
+        problems.append(f"fault13: RESULT not FAULT_CONTAINED: {result_line[:200]}")
+    for key, want in [("outcome", "1"), ("payload", "0"), ("result", "0"), ("successResultWouldBe", "40"),
+                      ("adapterInvocations", "1"), ("fixtureAdjustInvocations", "1"),
+                      ("fixtureTripleInvocations", "0"), ("missingObservations", "0"),
+                      ("faultObservations", "1"), ("traceCalls", "4"),
+                      ("handleAcquired", "1"), ("handleReleased", "1"),
+                      ("callbackCleared", "1"), ("failures", "0")]:
+        if fld(result_line, key) != want:
+            problems.append(f"fault13: RESULT {key}={fld(result_line, key)} expected={want}")
+    check_single_thread(lines, [p for p, _l in seq], problems, "fault13")
+    check_registered_handle_history(lines, problems, "fault13")
+    return problems
+

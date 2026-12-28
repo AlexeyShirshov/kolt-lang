@@ -1,0 +1,35 @@
+# run metadata-inspector-generated.log
+recorded_utc_start=2026-12-28T01:46:34Z
+recorded_utc_end=2026-12-28T01:46:34Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/inspector-out/Step52Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/generated-out/OutcomeGenerated.dll', 'metadata']
+exit=0
+--- stdout ---
+IsAssembly=True
+AssemblyName=OutcomeGenerated
+AssemblyVersion=1.0.0.0
+TypeDef row=1 Type=.<Module> Attributes=NotPublic
+TypeDef row=2 Type=OutcomeGenerated.AbiOutcome Attributes=Public, Abstract, Sealed, BeforeFieldInit
+TypeDef row=3 Type=OutcomeGenerated.MixedFaultException Attributes=Public, Sealed, BeforeFieldInit
+MethodDef row=1 Type=OutcomeGenerated.MixedFaultException Method=get_Code Attributes=Public, HideBySig, SpecialName ImplAttributes=IL RVA=8272 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=200008
+MethodDef row=2 Type=OutcomeGenerated.MixedFaultException Method=get_Payload Attributes=Public, HideBySig, SpecialName ImplAttributes=IL RVA=8280 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=200008
+MethodDef row=3 Type=OutcomeGenerated.MixedFaultException Method=.ctor Attributes=Public, HideBySig, SpecialName, RTSpecialName ImplAttributes=IL RVA=8288 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=2002010808
+TypeDef row=4 Type=OutcomeGenerated.MixedMissingCallbackException Attributes=Public, Sealed, BeforeFieldInit
+MethodDef row=4 Type=OutcomeGenerated.MixedMissingCallbackException Method=get_Code Attributes=Public, HideBySig, SpecialName ImplAttributes=IL RVA=8315 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=200008
+MethodDef row=5 Type=OutcomeGenerated.MixedMissingCallbackException Method=get_Payload Attributes=Public, HideBySig, SpecialName ImplAttributes=IL RVA=8323 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=200008
+MethodDef row=6 Type=OutcomeGenerated.MixedMissingCallbackException Method=.ctor Attributes=Public, HideBySig, SpecialName, RTSpecialName ImplAttributes=IL RVA=8331 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=2002010808
+TypeDef row=5 Type=OutcomeGenerated.AdjustCallback Attributes=Public, Sealed
+MethodDef row=7 Type=OutcomeGenerated.AdjustCallback Method=.ctor Attributes=Public, HideBySig, SpecialName, RTSpecialName ImplAttributes=CodeTypeMask RVA=0 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=2002011C18
+MethodDef row=8 Type=OutcomeGenerated.AdjustCallback Method=Invoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=200208081008
+MethodDef row=9 Type=OutcomeGenerated.AdjustCallback Method=BeginInvoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=4 GenericParameterCount=0 SignatureBlobHex=2004124D08100812511C
+MethodDef row=10 Type=OutcomeGenerated.AdjustCallback Method=EndInvoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=2002081008124D
+TypeDef row=6 Type=OutcomeGenerated.CallbackAdapter Attributes=Public, Abstract, Sealed, BeforeFieldInit
+MethodDef row=11 Type=OutcomeGenerated.CallbackAdapter Method=gettid Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=12 Type=OutcomeGenerated.CallbackAdapter Method=get_InvocationCount Attributes=Public, Static, HideBySig, SpecialName ImplAttributes=IL RVA=8358 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=13 Type=OutcomeGenerated.CallbackAdapter Method=ContainedAdjust Attributes=Public, Static, HideBySig ImplAttributes=IL RVA=8372 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=000208081008
+TypeDef row=7 Type=OutcomeGenerated.ManagedCaller Attributes=Public, Abstract, Sealed, BeforeFieldInit
+MethodDef row=14 Type=OutcomeGenerated.ManagedCaller Method=Native_kernel Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=3 GenericParameterCount=0 SignatureBlobHex=0003010810081008
+MethodDef row=15 Type=OutcomeGenerated.ManagedCaller Method=BridgeCallId Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=16 Type=OutcomeGenerated.ManagedCaller Method=gettid Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=17 Type=OutcomeGenerated.ManagedCaller Method=managedCaller Attributes=Public, Static, HideBySig ImplAttributes=IL RVA=9080 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010808
+--- stderr ---

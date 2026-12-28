@@ -1,0 +1,5 @@
+# step52 sample identity recorded_utc=2026-12-28T01:46:29Z
+step52/samples/outcomesync.kolt sha256=8acf1741302d5d9438e9c0230d58942cb4634ee97dea977fecc42e697dea7d21
+step49/samples/mixedsync.kolt sha256=cff9a13d99b04bab3d82db5ff9335cb85da7e33d928af590d439b8d02b0b38fb
+note: Step 52 sample differs from Step 40/49 sample only in the kernel return: 'return mid' (identity) instead of 'return mid*2+5', so the former sentinel payload values reach the final boundary untransformed; the adapter statement, regions and managed forwarding are identical
+contains_identity_return=True
