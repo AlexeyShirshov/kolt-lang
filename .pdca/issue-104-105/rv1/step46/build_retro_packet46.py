@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Assemble Step 46 retrospective-ready packet: complete act.md
+§Retrospective verbatim + exact Step 46 scope inputs only.
+No check.md contract/overlay. Holds on candidate pin mismatch."""
+import hashlib, re, sys
+WT = "/home/alex/sources/kolt-lang-worktrees/issue-104-105"
+STEP = WT + "/.pdca/issue-104-105/rv1/step46"
+ACTMD = "/home/alex/.agents/skills/pdca/references/act.md"
+OUT = STEP + "/retrospective-step46-ready.md"
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+def extract(path, heading):
+    lines = open(path, encoding="utf-8").read().splitlines()
+    lvl = len(heading) - len(heading.lstrip("#")); start = None
+    for i, ln in enumerate(lines):
+        if ln.rstrip() == heading:
+            start = i; break
+    assert start is not None, heading
+    out = [lines[start]]
+    for ln in lines[start + 1:]:
+        if ln.startswith("#") and len(ln) - len(ln.lstrip("#")) <= lvl:
+            break
+        out.append(ln)
+    while out and out[-1] == "":
+        out.pop()
+    return "\n".join(out) + "\n"
+def S(rel):
+    return sha(STEP + "/" + rel)
+def main():
+    assert S("observation-step46.md") == "6da8acbb2974c324a808aa0d56ae7b10bdc7130c1036ba9e0af10cbcc7134576", S("observation-step46.md")
+    assert S("do-report-step46.md") == "bf8ff4d8317a826669353dfc9569747fabb64b44b3bd1ff8f2380cb90d9360dc", S("do-report-step46.md")
+    assert S("check-packet-step46-pending-attestation.md") == "9f8fce8f89e37b0c01cb4671874b7ced69615ef150974bfb469cedcdd35850b7", S("check-packet-step46-pending-attestation.md")
+    assert S("check-receipt-step46-ready.md") == "38e2f28f512a4e3366946f17d6187cb09329cca51e1881c7e42b8f5c849b464c", S("check-receipt-step46-ready.md")
+    packet = open(STEP + "/check-packet-step46-pending-attestation.md", encoding="utf-8").read()
+    pins = re.findall(r"^- (\S+) ([0-9a-f]{64})(?=\s|$)", packet, re.M)
+    assert len(pins) >= 12, len(pins)
+    for rel, expected in pins:
+        assert S(rel) == expected, (rel, S(rel), expected)
+    retro = extract(ACTMD, "## Retrospective (mandatory, ACT)")
+    gov1 = sha(WT + "/.pdca/issue-104-105/rv1/check-receipt-step1-ready.md")
+    gov2 = sha(WT + "/.pdca/issue-104-105/rv1/scout-issue-104.md")
+    gov3 = sha(WT + "/.pdca/issue-104-105/rv1/scout-issue-105.md")
+    acc = S("check-report-step46-accepted.md"); ind = S("check-independence-actual-runs-step46.md")
+    scope = f"""## Scope inputs (exact refs; reports as returned/pinned)
+
+- Original task (verbatim, sole source in status §Original task): «pdca 104 105 автономно автокомит от релизной ветки 2». Governing verbatim blocks TASK / CAMPAIGN RULES / REPORT BACK and pinned #104/#105 bodies: `.pdca/issue-104-105/rv1/check-receipt-step1-ready.md` (sha256 {gov1}), `.pdca/issue-104-105/rv1/scout-issue-104.md` (sha256 {gov2}), `.pdca/issue-104-105/rv1/scout-issue-105.md` (sha256 {gov3}).
+- Cycle scope: campaign `issue-104-105` (pdca-incremental), Step 46 only (one executable 105-S3 lend slice, opened by separate PLAN decision after accepted Step 45 batch-crossover measurement); cycle N=46, plan revision r=1, attempt n=1/3 (accepted on first CHECK at n=1, no corrective rounds); overlay pdca-dotnet inheriting pdca-coder; criteria 105-LEND-1..3 from frozen boundary PLAN `.pdca/issue-104-105/rv1/plan-step46-boundary.md` sha256=a7edc569b1622f7bda983755261225102d6baf18ba8e008e83f562434b02bbbf (complete verbatim in check-receipt/check-packet files of this step).
+- PLAN report (as returned, pinned): boundary PLAN above (planner ses_d495c549affeIGzUPdT19y8OjG per status progress; ACT advance N=45→46 recorded by outgoing Step 45 writer ses_d460e5d8cffelGdlR1wV4Tp6fq before opening; Step 45 closed N=45/r=1/n=1/3 accepted only the batch-crossover measurement with negative result preserved — crossover NOT established in either mode (distinguishable positive Delta only at control batch0, +6.197 ns/batch without forced GC and +8.010 with forced GC; all non-zero sizes inconclusive; no interpolation; Step 45 not re-opened to force a distinguishable sign); Step 40 confirmed the mixed chain but not buffer borrowing; #105 whole NOT accepted, campaign NOT done; historical STOP/campaign retrospective preserved; Steps 1-45 history/counters preserved).
+- DO result (pinned, frozen candidate): `observation-step46.md` sha256={S("observation-step46.md")}, `do-report-step46.md` sha256={S("do-report-step46.md")}. One 105-S3 slice in the isolated mixed Kolt prototype: sample `samples/lendbuf.kolt` sha256={S("samples/lendbuf.kolt")} (@lend(shared|mutable) on @managed callers; @native sharedRead/mutableAdd via readU32/writeU32 intrinsics), experimental compiler `compiler/kolt_lend.py` sha256={S("compiler/kolt_lend.py")} emitting LLVM IR `build/lendbuf.ll` sha256={S("build/lendbuf.ll")} (guard check before every access; deny blocks ret -11 read / -12 write without dereferencing; writeU32 checks write permission before evaluating its RMW value) and generated managed `build/generated/LendGenerated.cs` sha256={S("build/generated/LendGenerated.cs")} (lend scopes: acquire → try → finally release; acquire denial token 0 → return -21 without access; ordinary DllImport Cdecl + CallConvCdecl only). Guard support `guard/lendguard.c` sha256={S("guard/lendguard.c")} (token table for one stable unmanaged buffer; shared acquire denied while mutable active, mutable acquire denied while any borrow active; check_write admits only active mutable token of same buffer). Handwritten loader/owner host `host/Program.cs` sha256={S("host/Program.cs")} (Marshal.AllocHGlobal stable unmanaged 8xU32 pattern [10,20,30,40,50,60,70,80]; snapshots by owner reads at the same address; reuse sentinel then free; no post-free access). Executed metadata (inspector logs): five Native_* ordinary PInvokeImpl rva=0, suppress-typeref-count=0 in generated and host assemblies, wrappers managed; kernel.o undefined symbols exactly the five guard functions. Two fresh-process runs (runs/run1.log sha256={S("runs/run1.log")}, runs/run2.log sha256={S("runs/run2.log")}) with identical trajectories, host CHECK 24/24 PASS, RUN_OK exit 0 each: sharedCaller token1 sum=360 snapshot unchanged; probe-held shared token2 write denied (DENY_WRITE reason=shared-token, -12, snapshot unchanged — access-boundary evidence, not mere absence of conflict), read allowed 360, acquireMutable during shared denied 0 (borrow-active); probe-held mutable token3 acquireShared denied 0 (mutable-active) and second acquireMutable denied 0 (borrow-active), probeWrite(+7) returns 8 (iteration count only, no buffer returned) and owner snapshot at same address = init+7 [17,…,87]; mutableCaller(+100) token4 → init+107 [117,…,187]; sharedCaller token5 re-reads 1216. After closes, stale write/read on tokens 2/3 → -12/-11 (not-active-token) with snapshots unchanged while the buffer is still allocated (no freed-memory access needed); then OWNER_REUSE sentinel 0xDEADBEEF and OWNER_FREED last, no access after free. Per run: opens/closes tokens 1..5 shared,shared,mutable,mutable,shared at one buffer address; DENY_WRITE 3, DENY_READ 1, DENY_ACQUIRE 3. Proven runtime restrictions separated from unproven static guarantees (observation §5): no borrow checker/static ownership (integer token; code outside generated intrinsics is not stopped by the guard), no concurrent ABA claim (single-threaded scenario), acquire-denied -21 path in normal callers and second concurrent shared acquire not exercised/claimed, no managed references cross the ABI (i64 address + i32 token/len only; rooted-handle clause vacuous), stable unmanaged memory needs no pinning (none claimed), no movable-CLR/#34 GC claim. Compiler probes 4/4 exit 1 unsupported with no outputs (u-await, u-unannotated, u-managed-local, u-arg-mismatch); host usage exit 2. verify46 59/59 PASS exit 0 (logs/verify-step46.log sha256={S("logs/verify-step46.log")}); compat per-step + cumulative vs a35bd10c PASS confined to .pdca/. Pre-freeze DO failures preserved with no evidence data touched: runner1 generated build missing `using System.Runtime.CompilerServices` (logs/first-failed/runner1/), runner2 stale-write reported -11 before compiler write-check-first fix (logs/first-failed/runner2/), verify1 verifier accounting bugs diagnosed by diag_verify46.py (logs/first-failed/verify1.log, logs/diag-verify46.log), runner3 superseded successful run before symmetric exclusivity probe (logs/first-failed/runner3-pre-symmetric-probe/). Context7 (/dotnet/runtime Marshal.AllocHGlobal/FreeHGlobal lifetime, ordinary DllImport/CallConvCdecl) consulted before unmanaged-memory/PInvoke API use; codegraph semantic C# search consulted (new isolated code not in index; semantics by compiler+inspector+IL+execution); pinned LLVM14 absolute paths + LD_LIBRARY_PATH caveat, dotnet SDK 10.0.401, gcc 11.4.0, target x86_64-pc-linux-gnu, WSL2 Ryzen 7 5800HS nproc=8. Steps 26-45 artifacts and #104/#105 originals hash-checked unchanged; production untouched.
+- CHECK (as returned, pinned verbatim): accepted `check-report-step46-accepted.md` sha256={acc} (ses_d45f562ecffe1oOSDYqubm52xC; verdict `accepted` at N=46/r=1/n=1/3 on freeze pair 2a61af33…a9af6c12a: 105-LEND-1 met (both runs shared sum 360, snapshot at original address unchanged; write via active shared token -12 shared-token, mutable borrow 0 borrow-active — observed refusals, not mere absence of conflict; run logs + generated IL), 105-LEND-2 met (under active mutable token both shared and second mutable acquire rejected; kernel returned only count 8 while owner memory at same address changed +7; after mutableCaller(+100) owner saw +107 and next shared read 1216), 105-LEND-3 met (after token closure read/write -11/-12 not-active-token while buffer still allocated, snapshots unchanged; then owner wrote/read sentinel at same address and freed; observation §5-7 separates runtime observations from static guarantees and fixes reproduction), backward-compatible met (HEAD/task-start comparisons exit 0, delta only under .pdca/); two separate LendHost runs exit 0 with 24/24 host checks each, opt -passes=verify exit 0, verify46 exit 0 59/59; no confirmed candidate defects; high confidence limited to the checked single-threaded Linux x64 LLVM14/.NET10 scenario; route CHECK->ACT).
+- Independence (separate pinned record): `check-independence-actual-runs-step46.md` sha256={ind} (literal primary attestation over live host DB read-only: Executor ses_d45fb3529ffeSalawUMRsYliVU pdca-executor opencode-go/muse-ember-1.1#max 68 records 0 errors; CHECK ses_d45f562ecffe1oOSDYqubm52xC pdca-check openai/gpt-6.2-sol#high 14 records 0 errors; no alternate model/variant or failover — DO/CHECK independence satisfied on actuals).
+- Counters/defect history: N=46/r=1/n=1/3 (opened n=1 by fresh sole writer ses_d45fb3529ffeSalawUMRsYliVU against attested boundary pair dcba6395…c746882; freeze pair 2a61af33… attested). No CHECK defect keys (accepted on first CHECK at n=1, no corrective rounds, no candidate defects confirmed); no evidence rounds. Pre-freeze DO dev failures recorded (runner1 missing using, runner2 write-check order, verify1 verifier accounting, runner3 superseded run) with logs preserved; not candidate defects. Campaign defect history preserved in status; Steps 1-45 closed history preserved.
+- Evidence pointers: status `.pdca/status/issue-104-105.md` (Step 46 record; current attested freeze pair sha256 2a61af33ff0cf226cbb2548e8737e60606045228b2b8a0f742b6bc3a9af6c12a, cmp exit 0, 2203790/2203790); packets/receipts `check-packet-step46-pending-attestation.md` sha256={S("check-packet-step46-pending-attestation.md")}, `check-receipt-step46-ready.md` sha256={S("check-receipt-step46-ready.md")}; logs `verify-step46.log` sha256={S("logs/verify-step46.log")}, `compat-step46.log`, `task-start-compat-step46.log`, inspector-generated.log, inspector-host.log, il-inspect-generated.log, il-inspect-host.log, generated-source.log, nm-kernel-undefined.log, nm-liblendbuf-symbols.log, ldd-liblendbuf.log, probe-u-*.log, `diag-verify46.log`, `external-checkpoint-copy-freeze-step46.log` sha256={S("logs/external-checkpoint-copy-freeze-step46.log")}; run logs `runs/run1.log` sha256={S("runs/run1.log")}, `runs/run2.log` sha256={S("runs/run2.log")}, `runs/run-usage.log`; preserved failures `logs/first-failed/`.
+- Acceptance scope/limits: accepted Step 46 covers ONLY the executable 105-S3 lend slice as measured (shared access reads the source buffer in scope without writing, with observed write/acquire refusals; exclusive mutable access changes the same buffer in place, owner-visible after borrow completion; stale-token access after scope closure rejected before owner release, proven without accessing freed memory; proven runtime restrictions only). It establishes NO static ownership guarantee, NO full eligibility acceptance, NO failure-path exception containment, NO concurrent ABA, NO cleanup under forced GC, NO production ownership syntax, NO movable-CLR-storage or #34 GC-safety/necessity claim. It does NOT mark the campaign done (whole-goal CHECK and remaining #105 requirements remain) and does not by itself select/open Step 47 (planner boundary decision after ACT closure). No step-46 commit exists yet (local autocommit only after this retrospective closes ACT, on experiment/104-105-native-async; push/PR require fresh user show+approve). No external checkpoint refresh in the ACT-opening dispatch.
+
+## Dispatch
+
+mode: retrospective — return the analysis (what worked / what did not / lessons / categories / evidence / limits) and the completion signal; no verdict, no criteria matrix, no product change.
+"""
+    text = "# Retrospective packet (ready) — Step 46, N=46/r=1/n=1/3\n" + retro.rstrip() + "\n" + scope + "\n<!-- end CHECK handoff -->\n"
+    assert text.splitlines()[-1] == "<!-- end CHECK handoff -->"
+    assert retro.rstrip() in text
+    assert "## Contract: pdca/references/check.md" not in text
+    open(OUT, "w", encoding="utf-8").write(text)
+    disk = open(OUT, encoding="utf-8").read()
+    assert disk == text and disk.splitlines()[-1] == "<!-- end CHECK handoff -->"
+    print(f"wrote {OUT} bytes={len(disk.encode())} sha256={sha(OUT)} last_line_ok=True retro_section_chars={len(retro)} pins_verified={len(pins)} acc={acc} ind={ind}")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

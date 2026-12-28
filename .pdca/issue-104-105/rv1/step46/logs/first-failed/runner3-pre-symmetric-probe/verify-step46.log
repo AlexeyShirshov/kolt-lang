@@ -1,0 +1,61 @@
+PASS frozen PLAN step46 hash
+PASS scout-issue-104.md unchanged
+PASS scout-issue-105.md unchanged
+PASS capability function list ['acquireShared', 'acquireMutable', 'releaseLend', 'sharedRead', 'mutableAdd', 'sharedCaller', 'mutableCaller', 'probeRead', 'probeWrite', 'probeAcquireShared', 'probeAcquireMutable', 'probeRelease']
+PASS IR defines @acquireShared
+PASS IR defines @acquireMutable
+PASS IR defines @releaseLend
+PASS IR defines @sharedRead
+PASS IR defines @mutableAdd
+PASS IR acquire/release kernels call guard
+PASS sharedRead IR: check_read + deny -11 + load present
+PASS mutableAdd IR: check_read+check_write + deny -12 + store present
+PASS kernels contain guard calls (not straight-line unchecked access)
+PASS guard call sites IR={'lend_acquire_shared': 1, 'lend_acquire_mutable': 1, 'lend_release': 1, 'lend_check_read': 2, 'lend_check_write': 1} capability={'lend_acquire_shared': 1, 'lend_acquire_mutable': 1, 'lend_release': 1, 'lend_check_read': 2, 'lend_check_write': 1}
+PASS generated externs DllImport=5 CallConvCdecl=5
+PASS generated EntryPoints == @native functions
+PASS generated lend scope: acquire + try/finally release + acquire-deny return
+PASS Kolt sample: lend annotations + guarded read/write intrinsics
+PASS no SuppressGCTransition in generated C#
+PASS no SuppressGCTransition in sample
+PASS no SuppressGCTransition in host
+PASS inspector-generated.log: suppress-typeref-count=0
+PASS inspector-host.log: suppress-typeref-count=0
+PASS inspector-generated: Native_acquireShared ordinary PInvokeImpl rva=0 (metadata UnmanagedCallConv + reflected DllImport)
+PASS inspector-generated: Native_acquireMutable ordinary PInvokeImpl rva=0 (metadata UnmanagedCallConv + reflected DllImport)
+PASS inspector-generated: Native_releaseLend ordinary PInvokeImpl rva=0 (metadata UnmanagedCallConv + reflected DllImport)
+PASS inspector-generated: Native_sharedRead ordinary PInvokeImpl rva=0 (metadata UnmanagedCallConv + reflected DllImport)
+PASS inspector-generated: Native_mutableAdd ordinary PInvokeImpl rva=0 (metadata UnmanagedCallConv + reflected DllImport)
+PASS inspector-generated: sharedCaller managed wrapper not PInvoke
+PASS inspector-generated: mutableCaller managed wrapper not PInvoke
+PASS inspector-generated: probeRead managed wrapper not PInvoke
+PASS inspector-generated: probeWrite managed wrapper not PInvoke
+PASS inspector-generated: probeAcquireShared managed wrapper not PInvoke
+PASS inspector-generated: probeAcquireMutable managed wrapper not PInvoke
+PASS inspector-generated: probeRelease managed wrapper not PInvoke
+PASS IL generated mentions Native_acquireShared x4
+PASS IL generated mentions Native_acquireMutable x4
+PASS IL generated mentions Native_releaseLend x5
+PASS IL generated mentions Native_sharedRead x4
+PASS IL generated mentions Native_mutableAdd x4
+PASS kernel.o undefined symbols == guard only: ['lend_acquire_mutable', 'lend_acquire_shared', 'lend_check_read', 'lend_check_write', 'lend_release']
+PASS liblendbuf.so exports acquireShared
+PASS liblendbuf.so exports sharedRead
+PASS liblendbuf.so exports mutableAdd
+PASS liblendbuf.so exports lend_check_write
+PASS probe u-await: exit1 unsupported, no outputs (leftovers=[])
+PASS probe u-unannotated: exit1 unsupported, no outputs (leftovers=[])
+PASS probe u-managed-local: exit1 unsupported, no outputs (leftovers=[])
+PASS probe u-arg-mismatch: exit1 unsupported, no outputs (leftovers=[])
+PASS usage negative exit=2
+PASS run1: exit0 RUN_OK + snapshot trajectory (addrs=['0x596fb432be50'])
+PASS run1: RESULT sequence + tokens [2,3] + 23 host CHECK PASS (results=[('shared_sum', '360'), ('token_shared', '2'), ('probe_write_shared_token', '-12'), ('probe_read_shared_token', '360'), ('release_shared', '1'), ('probe_write_stale_shared', '-12'), ('probe_read_stale_shared', '-11'), ('token_mutable', '3'), ('acquire_shared_during_mutable', '0'), ('acquire_mutable_during_mutable', '0'), ('probe_write_mutable_token', '8'), ('release_mutable', '1'), ('probe_write_stale_mutable', '-12'), ('mutable_caller', '8'), ('shared_sum_after_mutable', '1216')])
+PASS run1: guard OPEN/CLOSE tokens 1..5 shared,shared,mutable,mutable,shared + deny sets
+PASS run1: lifecycle order (shared-deny inside scope, stale after close, reuse before free)
+PASS run2: exit0 RUN_OK + snapshot trajectory (addrs=['0x60d186d89f70'])
+PASS run2: RESULT sequence + tokens [2,3] + 23 host CHECK PASS (results=[('shared_sum', '360'), ('token_shared', '2'), ('probe_write_shared_token', '-12'), ('probe_read_shared_token', '360'), ('release_shared', '1'), ('probe_write_stale_shared', '-12'), ('probe_read_stale_shared', '-11'), ('token_mutable', '3'), ('acquire_shared_during_mutable', '0'), ('acquire_mutable_during_mutable', '0'), ('probe_write_mutable_token', '8'), ('release_mutable', '1'), ('probe_write_stale_mutable', '-12'), ('mutable_caller', '8'), ('shared_sum_after_mutable', '1216')])
+PASS run2: guard OPEN/CLOSE tokens 1..5 shared,shared,mutable,mutable,shared + deny sets
+PASS run2: lifecycle order (shared-deny inside scope, stale after close, reuse before free)
+PASS compat vs HEAD: tracked=1 all .pdca/, untracked_outside=[]
+PASS compat cumulative vs task-start a35bd10c: delta confined to .pdca/
+RESULT=PASS checks=59 fails=0

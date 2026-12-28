@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>LendGenerated</AssemblyName>
+    <RootNamespace>LendGen</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="LendGenerated.cs" />
+  </ItemGroup>
+</Project>

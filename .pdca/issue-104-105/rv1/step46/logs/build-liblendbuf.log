@@ -1,0 +1,7 @@
+argv=['gcc', '-shared', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/kernel.o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/lendguard.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/liblendbuf.so']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:24:37Z
+env_overrides={}
+---
+---
+exit=0 utc_end=2026-12-28T00:24:37Z
