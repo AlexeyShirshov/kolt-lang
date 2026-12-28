@@ -4,7 +4,7 @@
 
 Kolt is not a Kotlin compatibility product. This section tracks the specification of its own type system and source semantics, separately from the inherited [Kotlin/CLR semantics](../legacy/kotlin-clr-semantics.md).
 
-The normative ownership syntax and rules are not yet complete. Do not infer them from the old frontend or treat course pseudocode as a final language specification.
+The [draft language specification](../../language/index.md) records proposed source rules and links to their rationale. Use the draft for language design and the [language and SDK reference](../../reference/index.md) for supported behavior.
 
 - [Design principles](../../kolt/design-principles.md) and [vision](../../kolt/vision.md).
 - [Ownership course](../../guide/ownership/index.md) — explanatory design model, not normative syntax.

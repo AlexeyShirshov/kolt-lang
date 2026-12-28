@@ -1,5 +1,7 @@
 # DotKt — Kotlin → .NET (CLR) compiler
 
+> This archived README describes [DotKt at the fork point](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/README.md). Its paths, package names, and commands refer to that upstream checkout. For the inherited compiler in Kolt, see [DotKt and Kotlin/CLR documentation](README.md).
+
 A compiler that runs **Kotlin on .NET**. It reuses the official Kotlin frontend
 (`kotlin-compiler-embeddable` 2.4.21 — Configuration / FIR / Fir2Ir, so resolution and type
 checking are the real thing) and replaces only the backend, lowering **Kotlin IR → CIL** that
@@ -10,15 +12,15 @@ DotKt ships the Kotlin standard library compiled for the CLR (`DotKt.Stdlib`); y
 
 ## New here? (user documentation)
 
-- **[Getting started](docs/user/getting-started.md)** — install the NuGet packages, `dotnet new
+- **[Getting started](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/docs/user/getting-started.md)** — install the NuGet packages, `dotnet new
   dotkt-cli`, hello world, `dotnet build`/`run`.
-- **[Using .NET from Kotlin](docs/user/using-dotnet-from-kotlin.md)** — `import System.X`
+- **[Using .NET from Kotlin](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/docs/user/using-dotnet-from-kotlin.md)** — `import System.X`
   façade-free interop: statics, events, delegates, `out`/`ref`, operators, enums.
-- **[Kotlin on the CLR — what's different](docs/user/kotlin-on-clr-differences.md)** — the
+- **[Kotlin on the CLR — what's different](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/docs/user/kotlin-on-clr-differences.md)** — the
   readable tour of deliberate deviations from Kotlin/JVM (`True`/`4` printing,
   `CharSequence`=`string`, `suspend`=`Task<T>`, …).
-- **[Supported features](docs/user/supported-features.md)** — the scannable ✅/🚧/❌ matrix.
-  Full doc index: [`docs/README.md`](docs/README.md).
+- **[Supported features](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/docs/user/supported-features.md)** — the scannable ✅/🚧/❌ matrix.
+  Full doc index: [`docs/README.md`](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/docs/README.md).
 
 ## Backend
 
@@ -29,7 +31,7 @@ Kotlin IR → BirEmitter → BIR → bir2cir → CIR → ilemit → CIL
 ```
 
 BIR and CIR use JSON by default. The SDK also supports
-[MessagePack for both](docs/user/getting-started.md#4-build-and-run).
+[MessagePack for both](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/docs/user/getting-started.md#4-build-and-run).
 
 Each stage owns one concern: **kotc** preserves Kotlin semantics in BIR without choosing CLR representations;
 **bir2cir** owns the Kotlin↔CLR relation (it reads the stdlib reference dll's
@@ -92,10 +94,10 @@ round-trip, wide-delegate, and packaged-SDK scenarios. Test entry points live be
   `docs/dotkt-semantics.md` §6/§10)
 
 Kotlin coroutines run on .NET: `suspend` functions can call across assemblies, Kotlin can
-use `.await()` on [.NET awaitables](docs/coroutine-abi.md#awaiting-net-awaitables-from-kotlin),
+use `.await()` on [.NET awaitables](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/docs/coroutine-abi.md#awaiting-net-awaitables-from-kotlin),
 and C# can await Kotlin `suspend` functions through their
 Task-based bridges. For `launch`, `async`, Flow, and channels, use the separate
-[`dotktx.coroutines` library](docs/user/supported-features.md#external-kotlinx-libraries).
+[`dotktx.coroutines` library](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/docs/user/supported-features.md#external-kotlinx-libraries).
 
 Remaining bugs and planned work are tracked in [GitHub Issues](https://github.com/tmyt/dotkt/issues).
 
@@ -131,7 +133,7 @@ Building the CLR stdlib (three artifacts — see `CLAUDE.md` for details):
 ### Build a project with MSBuild / `.ktproj`
 
 A DotKt project builds with `dotnet build` / `dotnet run`. Configure the
-[DotKt NuGet source](docs/user/getting-started.md#2-install) before restoring the SDK:
+[DotKt NuGet source](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/docs/user/getting-started.md#2-install) before restoring the SDK:
 
 ```xml
 <Project Sdk="DotKt.Sdk/0.9.37">
@@ -147,8 +149,8 @@ a project-local metadata KLIB, so `import System.X` resolves without an import-s
 generation step. See `docs/user/getting-started.md`.
 
 Starting with 0.9.20, the SDK supports
-[Kotlin source-line symbols and opt-in reference assemblies](docs/user/getting-started.md#4-build-and-run).
-See also [Windows native resource settings](docs/application-manifest.md).
+[Kotlin source-line symbols and opt-in reference assemblies](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/docs/user/getting-started.md#4-build-and-run).
+See also [Windows native resource settings](https://github.com/tmyt/dotkt/blob/8789727b89241c08a08bbf16b073495f686dcb1c/docs/application-manifest.md).
 
 ## Layout
 
