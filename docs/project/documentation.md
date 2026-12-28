@@ -13,13 +13,17 @@ Open the local address printed by DocFX. Do not commit generated docs/_site file
 ## Structure
 
 - getting-started: installation and first program.
+- language: draft Kolt language specification, proposals, and design decisions.
 - guide: tutorials, including ownership.
 - reference: current language and SDK behavior.
 - engine: readable compiler overview.
 - project: contribution instructions.
 - ru: Russian-language articles.
-- specs: repository-only catalog of detailed compiler contracts. Compiler contracts, language design and legacy Kotlin/CLR contracts have separate repository-only sections. DocFX uses an explicit public-content allowlist and excludes project/internal. Schema files live together in specs/compiler/ir; update their consumers when moving them.
+- kolt: project vision, design principles, architecture decisions, and development notes.
+- user: detailed guides for the inherited Kotlin/CLR compiler and SDK.
+- specs: repository-only catalog with separate sections for shared compiler contracts, Kolt design, and inherited Kotlin/CLR contracts. The legacy section also links to the original DotKt documentation. Schema files live in `specs/compiler/ir`; update their consumers when moving them.
 
+The public site uses an explicit content allowlist and excludes `project/internal`.
 Keep the navigation in toc.yml and both course editions synchronized.
 
 ## Writing tutorials

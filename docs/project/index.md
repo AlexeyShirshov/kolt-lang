@@ -7,4 +7,4 @@
 - [Release process](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/kolt/release-process.md).
 - [Documentation build and writing conventions](documentation.md).
 
-Kolt is built on [DotKt](https://github.com/tmyt/dotkt).
+Kolt is built on [DotKt](https://github.com/tmyt/dotkt). See [DotKt and Kotlin/CLR documentation](https://github.com/AlexeyShirshov/kolt-lang/blob/main/docs/specs/legacy/README.md) for the original documentation and references for the inherited compiler.

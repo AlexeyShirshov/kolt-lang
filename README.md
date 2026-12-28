@@ -22,6 +22,8 @@ The first release, [0.1.0](https://github.com/AlexeyShirshov/kolt-lang/releases/
 - [Guide](docs/guide/index.md) — start with the [ownership and linear types course](docs/guide/ownership/index.md) ([по-русски](docs/ru/guide/ownership/index.md)).
 - [Language and SDK reference](docs/reference/index.md) — supported features, .NET interop and SDK options.
 - [Compiler internals](docs/engine/index.md) — architecture, intermediate representations and metadata.
+- [Kolt design](docs/specs/language/README.md) — design principles, draft language rules, and decisions.
+- [DotKt and Kotlin/CLR documentation](docs/specs/legacy/README.md) — original DotKt docs and references for the inherited compiler.
 - [Project and contributing](docs/project/index.md) — goals, roadmap, build and development workflow.
 
 [Documentation home](docs/README.md)
@@ -36,4 +38,4 @@ See the [build guide](docs/kolt/baseline-build.md) and [contributor instructions
 
 ## License
 
-Kolt is built on [DotKt](https://github.com/tmyt/dotkt) ([original README](README.dotkt.md)), forked from [upstream baseline 8789727](https://github.com/tmyt/dotkt/commit/8789727b89241c08a08bbf16b073495f686dcb1c). [Apache-2.0 license](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md).
+Kolt is built on [DotKt](https://github.com/tmyt/dotkt) ([original README](docs/specs/legacy/dotkt-readme.md)), forked from [upstream baseline 8789727](https://github.com/tmyt/dotkt/commit/8789727b89241c08a08bbf16b073495f686dcb1c). [Apache-2.0 license](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md).

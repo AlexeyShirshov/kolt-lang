@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 MOVED = {
+    "README.dotkt.md": "docs/specs/legacy/dotkt-readme.md",
     "docs/agent-workflow.md": "docs/project/internal/agent-workflow.md",
     "docs/application-manifest.md": "docs/reference/application-manifest.md",
     "docs/architecture.md": "docs/specs/compiler/architecture.md",
@@ -48,7 +49,7 @@ def main():
     for old in MOVED:
         command.extend(["-e", old])
     command.extend(["--", ".", ":(exclude)scripts/check-doc-layout.py",
-                    ":(exclude)CHANGELOG.md", ":(exclude)README.dotkt.md"])
+                    ":(exclude)CHANGELOG.md", ":(exclude)docs/specs/legacy/dotkt-readme.md"])
     result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
     if result.returncode == 0:
         errors.append("References to relocated documentation:\n" + result.stdout)
