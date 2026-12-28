@@ -1,0 +1,14 @@
+# run build-fixture.log
+recorded_utc_start=2026-12-28T00:54:59Z
+recorded_utc_end=2026-12-28T00:55:00Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.dotnet/dotnet', 'build', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/fixture/InteropProbe.csproj', '-c', 'Release', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/fixture-out', '--nologo', '-v', 'q']
+exit=0
+--- stdout ---
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.06
+--- stderr ---

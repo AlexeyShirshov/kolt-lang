@@ -1,0 +1,11 @@
+import InteropProbe.SyncProbe
+
+@native
+fun kernel(seed: Int): Int {
+    return mysteryFn(seed)
+}
+
+@managed
+fun managedCaller(seed: Int): Int {
+    return kernel(seed)
+}

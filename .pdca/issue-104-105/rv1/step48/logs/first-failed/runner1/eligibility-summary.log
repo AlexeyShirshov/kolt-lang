@@ -1,0 +1,20 @@
+# step48 eligibility execution summary recorded_utc=2026-12-28T00:54:43Z
+original-seed7 exit=0 ok=True result_line=RESULT=OK mode=original callId=1 seed=7 result=49 expected=49 adapterArg=7 expectedMid=22 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 traceCalls=5 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1147191 osTid=1147191
+original-seed0 exit=0 ok=True result_line=RESULT=OK mode=original callId=1 seed=0 result=7 expected=7 adapterArg=0 expectedMid=1 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 traceCalls=5 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1147206 osTid=1147206
+variant-seed5 exit=1 ok=False result_line=RESULT=FAIL mode=variant callId=1 seed=5 result=82 expected=82 adapterArg=7 expectedMid=22 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 traceCalls=7 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=1 pid=1147383 osTid=1147383
+variant-seed10 exit=1 ok=False result_line=RESULT=FAIL mode=variant callId=1 seed=10 result=142 expected=142 adapterArg=12 expectedMid=37 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 traceCalls=7 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=1 pid=1147391 osTid=1147391
+usage-no-args exit=2 ok=True result_line=exit=2 expected=2
+usage-no-seed exit=2 ok=True result_line=exit=2 expected=2
+usage-bad-mode exit=2 ok=True result_line=exit=2 expected=2
+usage-bad-seed exit=2 ok=True result_line=exit=2 expected=2
+libeligibility_sha256=14bb2d617d596af5276624db41bafc8acd7e2573dcf9a00f0b31a1bdf5346f7a
+bridge_sha256=3ee9d3cd40829cf779f54ab7ebeae55d4e497d594d9c2d2aed5e96c6d6cd14f9
+compiler_sha256=a9b6121732c28c79f575b5f699a97f959f4a93d185a53d312dc68d7f60f6bed6
+original_sample_sha256=cff9a13d99b04bab3d82db5ff9335cb85da7e33d928af590d439b8d02b0b38fb
+original_ll_sha256=1e90c10f174cd84bf75122d17c4c1fa3757fdfe92538824403e35027a425eea9
+original_capability_sha256=cd43140c17e6273edc2e4fc4ed33494c3bb9721f4bba6b50b9fc1100923d4467
+variant_sample_sha256=e47f5deb91e83171f593280e71f62b2726ed6adbbe044b780abebcc071423e32
+variant_ll_sha256=12544dfee3e8517f10eafe976be224257d4a85dabcd3dd58f7249085c3c94f2a
+variant_capability_sha256=ff6c3e042aab09a2072ff4c6b6d99b8ad7131291df63c68aa89e0589f6a030f9
+host_sha256=267e6aefdc26a8b5e4e65911d427381e20c40bfd34aeb57997b14382a1fb5f29
+note: original mode = Step 40 sample byte-identical; variant mode differs in native names, adapter argument expression, helper call and arithmetic, so identical ADAPTER_ROUTE decisions there distinguish rule 105-S4 from one-file/template recognition
