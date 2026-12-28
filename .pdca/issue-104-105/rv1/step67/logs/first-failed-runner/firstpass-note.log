@@ -1,0 +1,6 @@
+# step67 runner first pass (preserved verbatim)
+exit=1
+failure: NameError: name 'STEP66' is not defined (run_step67.py line 261, step66-pin list)
+cause: adapt_runner67.py STEP66 variable insertion missed (step65 path contains no step66 substring)
+fix: adapt_runner67.py adds STEP66 after the STEP65 line; runner restored from accepted step66 copy and re-adapted
+candidate fixture/host/compiler/bridge files unchanged by this failure (no build/run logs produced)

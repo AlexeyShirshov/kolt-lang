@@ -1,0 +1,21 @@
+# metadata blob compare recorded_utc=2026-12-28T05:38:50Z
+completed_fixture_blob=('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08')
+pending_fixture_blob=('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08')
+fault_fixture_blob=('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08')
+cancel_fixture_blob=('00001512410108', 1, 16, 'Task`1', 'System.Threading.Tasks', '08')
+cancelinline_fixture_blob=('00001512410108', 1, 16, 'Task`1', 'System.Threading.Tasks', '08')
+step24_fixture_blob=('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08')
+note: identity is the RESOLVED TypeRef (kind/name/namespace/generic-arg); the raw coded index byte is assembly-local.
+resolved_completed=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_pending=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_fault=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_cancel=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_cancelinline=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_step24=(1, 'Task`1', 'System.Threading.Tasks', '08')
+all_resolved_equal=True
+completed_dll_sha256=094af5d801fb93bd34de4f6b2be1237ebbe92dd91baf11f93dc404677f56a730
+pending_dll_sha256=0b8768a0859ffb4d5c317846d3426b52ab9fbdcd5e71467b8d21d66f3e1bd998
+fault_dll_sha256=928f1c1af7add69ea0e7683046bd9aad257be31d85d87a11b7ac9ea2bc7c23f0
+cancel_dll_sha256=ca271540ae3c851bd402ca2dcc1c8ea98c126de8bd72220d8b449340777d8842
+cancelinline_dll_sha256=16e39af80c1e7687a17d3929bc9ad59890bcd6eba8ef5f7488a0906051675029
+step24_dll_sha256=6dbcaf7a2b0357824750612957ec27c61b319bd36a9570e163cdeae485e5c7c4

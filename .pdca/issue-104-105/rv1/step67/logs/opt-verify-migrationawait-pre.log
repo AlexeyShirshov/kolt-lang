@@ -1,0 +1,10 @@
+# run opt-verify-migrationawait-pre.log
+recorded_utc_start=2026-12-28T05:39:00Z
+recorded_utc_end=2026-12-28T05:39:00Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-disable-output', '-passes=verify', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step67/build/migrationawait.ll']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+--- stderr ---
