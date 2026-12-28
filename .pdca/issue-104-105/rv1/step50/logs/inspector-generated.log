@@ -1,0 +1,35 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step50/build/inspector-out/inspector.dll', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step50/build/generated-out/LendGenerated.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T01:22:28Z
+env_overrides={}
+---
+assembly=LendGenerated.dll
+typerefs-containing-Suppress:
+suppress-typeref-count=0
+type=LendGen.LendGenerated method=Native_acquireShared rva=0 attrs=[System.Runtime.InteropServices.UnmanagedCallConvAttribute] implattrs=0x2091 pinvokeImplBit2000=True
+type=LendGen.LendGenerated method=Native_acquireMutable rva=0 attrs=[System.Runtime.InteropServices.UnmanagedCallConvAttribute] implattrs=0x2091 pinvokeImplBit2000=True
+type=LendGen.LendGenerated method=Native_releaseLend rva=0 attrs=[System.Runtime.InteropServices.UnmanagedCallConvAttribute] implattrs=0x2091 pinvokeImplBit2000=True
+type=LendGen.LendGenerated method=Native_sharedRead rva=0 attrs=[System.Runtime.InteropServices.UnmanagedCallConvAttribute] implattrs=0x2091 pinvokeImplBit2000=True
+type=LendGen.LendGenerated method=Native_mutableAdd rva=0 attrs=[System.Runtime.InteropServices.UnmanagedCallConvAttribute] implattrs=0x2091 pinvokeImplBit2000=True
+type=LendGen.LendGenerated method=sharedCaller rva=8272 attrs=[] implattrs=0x96 pinvokeImplBit2000=False
+type=LendGen.LendGenerated method=mutableCaller rva=8812 attrs=[] implattrs=0x96 pinvokeImplBit2000=False
+type=LendGen.LendGenerated method=probeRead rva=9392 attrs=[] implattrs=0x96 pinvokeImplBit2000=False
+type=LendGen.LendGenerated method=probeWrite rva=9402 attrs=[] implattrs=0x96 pinvokeImplBit2000=False
+type=LendGen.LendGenerated method=probeAcquireShared rva=9413 attrs=[] implattrs=0x96 pinvokeImplBit2000=False
+type=LendGen.LendGenerated method=probeAcquireMutable rva=9422 attrs=[] implattrs=0x96 pinvokeImplBit2000=False
+type=LendGen.LendGenerated method=probeRelease rva=9431 attrs=[] implattrs=0x96 pinvokeImplBit2000=False
+reflection-type=LendGen.LendGenerated
+refl type=LendGen.LendGenerated method=Native_acquireShared attrs=0x2091 pinvokeImplBit2000=True implflags=0x80 customattrs=[System.Runtime.InteropServices.DllImportAttribute,System.Runtime.InteropServices.PreserveSigAttribute,System.Runtime.InteropServices.UnmanagedCallConvAttribute]
+refl type=LendGen.LendGenerated method=Native_acquireMutable attrs=0x2091 pinvokeImplBit2000=True implflags=0x80 customattrs=[System.Runtime.InteropServices.DllImportAttribute,System.Runtime.InteropServices.PreserveSigAttribute,System.Runtime.InteropServices.UnmanagedCallConvAttribute]
+refl type=LendGen.LendGenerated method=Native_releaseLend attrs=0x2091 pinvokeImplBit2000=True implflags=0x80 customattrs=[System.Runtime.InteropServices.DllImportAttribute,System.Runtime.InteropServices.PreserveSigAttribute,System.Runtime.InteropServices.UnmanagedCallConvAttribute]
+refl type=LendGen.LendGenerated method=Native_sharedRead attrs=0x2091 pinvokeImplBit2000=True implflags=0x80 customattrs=[System.Runtime.InteropServices.DllImportAttribute,System.Runtime.InteropServices.PreserveSigAttribute,System.Runtime.InteropServices.UnmanagedCallConvAttribute]
+refl type=LendGen.LendGenerated method=Native_mutableAdd attrs=0x2091 pinvokeImplBit2000=True implflags=0x80 customattrs=[System.Runtime.InteropServices.DllImportAttribute,System.Runtime.InteropServices.PreserveSigAttribute,System.Runtime.InteropServices.UnmanagedCallConvAttribute]
+refl type=LendGen.LendGenerated method=sharedCaller attrs=0x96 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl type=LendGen.LendGenerated method=mutableCaller attrs=0x96 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl type=LendGen.LendGenerated method=probeRead attrs=0x96 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl type=LendGen.LendGenerated method=probeWrite attrs=0x96 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl type=LendGen.LendGenerated method=probeAcquireShared attrs=0x96 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl type=LendGen.LendGenerated method=probeAcquireMutable attrs=0x96 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl type=LendGen.LendGenerated method=probeRelease attrs=0x96 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+---
+exit=0 utc_end=2026-12-28T01:22:28Z

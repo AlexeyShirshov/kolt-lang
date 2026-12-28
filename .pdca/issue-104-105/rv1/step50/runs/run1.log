@@ -1,0 +1,58 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step50/build/host-out/DeniedHost.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T01:22:31Z
+env_overrides={'DOTNET_TieredCompilation': '0', 'LD_LIBRARY_PATH': '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step50/build/host-out'}
+---
+RUN pid=1198289 tid=1
+OWNER_ALLOC addr=0x5E9D50211F80
+SNAPSHOT init addr=0x5E9D50211F80 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK init_pattern PASS
+LEND_OPEN mode=shared buf=0x5e9d50211f80 token=1 len=8
+SHARED_SCOPE_HELD addr=0x5E9D50211F80 token=1
+RESULT token_shared_held=1
+CHECK shared_token_held>0 PASS
+SNAPSHOT shared_held_before_denied addr=0x5E9D50211F80 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK shared_held_before_denied==init PASS
+LINK_ENTER caller=mutableCaller buf=0x5E9D50211F80 len=8 delta=100
+LEND_DENY_ACQUIRE mode=mutable buf=0x5e9d50211f80 len=8 reason=borrow-active
+LINK_ACQUIRE caller=mutableCaller buf=0x5E9D50211F80 token=0
+LINK_REFUSAL caller=mutableCaller buf=0x5E9D50211F80 token=0 code=-21 kernelLaunched=false tokenReleased=false
+RESULT mutable_caller_denied=-21
+CHECK mutable_caller_denied==-21 PASS
+SNAPSHOT after_denied_attempt addr=0x5E9D50211F80 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK after_denied_attempt==init PASS
+RESULT shared_read_after_denied=360
+CHECK shared_read_after_denied==360 PASS
+SNAPSHOT after_shared_read_after_denied addr=0x5E9D50211F80 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK after_shared_read_after_denied==init PASS
+LEND_CLOSE mode=shared buf=0x5e9d50211f80 token=1
+SHARED_SCOPE_CLOSED addr=0x5E9D50211F80 token=1 released=1
+RESULT release_shared=1
+CHECK release_shared==1 PASS
+LINK_ENTER caller=mutableCaller buf=0x5E9D50211F80 len=8 delta=100
+LEND_OPEN mode=mutable buf=0x5e9d50211f80 token=2 len=8
+LINK_ACQUIRE caller=mutableCaller buf=0x5E9D50211F80 token=2
+LINK_KERNEL_ENTER caller=mutableCaller target=mutableAdd buf=0x5E9D50211F80 token=2 delta=100
+KERNEL_ENTER mutableAdd buf=0x5e9d50211f80 token=2 delta=100
+LINK_KERNEL_RETURN caller=mutableCaller target=mutableAdd buf=0x5E9D50211F80 token=2 result=8
+LEND_CLOSE mode=mutable buf=0x5e9d50211f80 token=2
+LINK_RELEASE caller=mutableCaller buf=0x5E9D50211F80 token=2 released=1
+RESULT mutable_caller_after_close=8
+CHECK mutable_caller_after_close==8 PASS
+SNAPSHOT mutable_caller_after addr=0x5E9D50211F80 values=[110,120,130,140,150,160,170,180] sum=1160
+CHECK mutable_caller_after==init+100 PASS
+LINK_ENTER caller=sharedCaller buf=0x5E9D50211F80 len=8
+LEND_OPEN mode=shared buf=0x5e9d50211f80 token=3 len=8
+LINK_ACQUIRE caller=sharedCaller buf=0x5E9D50211F80 token=3
+LINK_KERNEL_ENTER caller=sharedCaller target=sharedRead buf=0x5E9D50211F80 token=3
+LINK_KERNEL_RETURN caller=sharedCaller target=sharedRead buf=0x5E9D50211F80 token=3 result=1160
+LEND_CLOSE mode=shared buf=0x5e9d50211f80 token=3
+LINK_RELEASE caller=sharedCaller buf=0x5E9D50211F80 token=3 released=1
+RESULT shared_sum_after_mutable=1160
+CHECK shared_sum_after_mutable==1160 PASS
+OWNER_REUSE addr=0x5E9D50211F80 elem0=0xDEADBEEF
+CHECK owner_reuse_elem0_sentinel PASS
+OWNER_FREED addr=0x5E9D50211F80
+RUN_OK
+---
+exit=0 utc_end=2026-12-28T01:22:31Z
