@@ -1,0 +1,97 @@
+PASS frozen PLAN step51 hash
+PASS check-receipt-step1-ready.md unchanged (immutable original)
+PASS scout-issue-104.md unchanged (immutable original)
+PASS scout-issue-105.md unchanged (immutable original)
+PASS step46 observation unchanged
+PASS step49 observation unchanged
+PASS step50 observation unchanged
+PASS step46 sample pin
+PASS step51 sample byte-identical to accepted step46 sample
+PASS step51 guard lendguard.c byte-identical to accepted step46 guard
+PASS step46 compiler pin unchanged
+PASS step50 compiler pin unchanged (predecessor)
+PASS IR target x86_64-pc-linux-gnu
+PASS sharedRead IR emits KERNEL_ENTER trace at entry
+PASS shared kernel trace precedes guard read-check in sharedRead
+PASS mutableAdd IR emits KERNEL_ENTER trace at entry
+PASS exactly one kernel-trace call site per kernel (IR+capability)
+PASS guard call sites IR={'lend_acquire_shared': 1, 'lend_acquire_mutable': 1, 'lend_release': 1, 'lend_check_read': 2, 'lend_check_write': 1} capability={'lend_acquire_shared': 1, 'lend_acquire_mutable': 1, 'lend_release': 1, 'lend_check_read': 2, 'lend_check_write': 1}
+PASS capability deny codes read=-11 write=-12 acquire=-21
+PASS capability sharedCaller @lend(shared)->sharedRead
+PASS capability mutableCaller @lend(mutable)->mutableAdd
+PASS generated: 5 ordinary DllImport/Cdecl externs
+PASS no SuppressGCTransition in generated/host
+PASS sharedCaller source order ENTER<acquire<REFUSAL<return-21<KERNEL_ENTER<kernel<release (idx=[98, 180, 398, 522, 688, 804, 1096])
+PASS sharedCaller releases only in finally (refusal branch returns before try)
+PASS no kernel-enter before refusal return in sharedCaller
+PASS host never calls probeAcquireShared (refusal is via ordinary caller, not a direct guard probe; comments excluded)
+PASS host never calls mutableCaller (scenario is the reverse ordinary sharedCaller)
+PASS host calls ordinary sharedCaller exactly twice (denied + after close)
+PASS host acquires/releases mutable token exactly once and liveness-probes it once with zero-delta write
+PASS inspector generated: 5 Native_* PInvokeImpl rva=0 (['acquireMutable', 'acquireShared', 'mutableAdd', 'releaseLend', 'sharedRead'])
+PASS inspector generated: suppress=0, UnmanagedCallConv+DllImport metadata present
+PASS inspector host: suppress=0, host has Main and no Native_* P/Invoke of its own
+PASS IL generated mentions acquireShared/sharedRead/release + refusal/kernel traces
+PASS IL generated release present in both lend callers
+PASS IL sharedCaller: refusal trace < ldc.i4.s -21 < kernel-enter trace (idx=[4024, 4899, 5302])
+PASS kernel.o undefined = 5 guard + 2 traces (['lend_acquire_mutable', 'lend_acquire_shared', 'lend_check_read', 'lend_check_write', 'lend_release', 'lend_trace_kernel_mutable', 'lend_trace_kernel_shared'])
+PASS liblendbuf exports sharedRead/mutableAdd/guard/traces
+PASS probe u-await exit1 unsupported no outputs
+PASS probe u-unannotated exit1 unsupported no outputs
+PASS probe u-managed-local exit1 unsupported no outputs
+PASS probe u-arg-mismatch exit1 unsupported no outputs
+PASS usage negative exit 2
+PASS env-opt-version.log exit0 contains '14.0.0'
+PASS env-llc-version.log exit0 contains '14.0.0'
+PASS env-dotnet-version.log exit0 contains '10.'
+PASS env-gcc-version.log exit0 contains '11.4.0'
+PASS compat per-step + task-start RESULT=PASS
+PASS compiler/opt-verify/llc exit 0
+PASS run1: exit0 RUN_OK no FAIL
+PASS run1: host CHECK 11/11 PASS (11)
+PASS run1: single buffer address across host+guard events (['64A3517782F0'])
+PASS run1: init+held snapshots == init
+PASS run1: buffer unchanged after denied attempt
+PASS run1: buffer unchanged after zero-delta mutable probe
+PASS run1: buffer still init after successful shared read
+PASS run1: core order held<enter<deny<acquire<refusal<-21<mutableAlive<close<shared360<free (idx=[5, 10, 11, 12, 13, 14, 19, 23, 24, 35, 37, 41, 42])
+PASS run1: denied LINK_ACQUIRE token=0
+PASS run1: guard deny shared mutable-active len=8 (LEND_DENY_ACQUIRE mode=shared buf=0x64a3517782f0 len=8 reason=mutable-active)
+PASS run1: no KERNEL_ENTER sharedRead while mutable held
+PASS run1: no LINK_KERNEL_ENTER sharedCaller while mutable held
+PASS run1: no shared token opened while mutable held
+PASS run1: exactly one sharedRead launch total (after mutable close)
+PASS run1: sole KERNEL_ENTER sharedRead after mutable close token=2
+PASS run1: sole KERNEL_ENTER mutableAdd is the zero-delta liveness probe on held token1 between refusal and close
+PASS run1: opens mutable1/shared2 ([('mutable', '1'), ('shared', '2')])
+PASS run1: closes mutable1/shared2 exactly once ([('mutable', '1'), ('shared', '2')])
+PASS run1: no close before the lawful mutable release (first LEND_CLOSE is token1 after liveness probe)
+PASS run1: no release of unissued token0; sharedCaller release token2 exactly once
+PASS run1: exactly one guard deny (the acquire) and no read/write/release denies
+PASS run1: sharedCaller entered twice, refusal branch executed once
+PASS run2: exit0 RUN_OK no FAIL
+PASS run2: host CHECK 11/11 PASS (11)
+PASS run2: single buffer address across host+guard events (['6393C380E2F0'])
+PASS run2: init+held snapshots == init
+PASS run2: buffer unchanged after denied attempt
+PASS run2: buffer unchanged after zero-delta mutable probe
+PASS run2: buffer still init after successful shared read
+PASS run2: core order held<enter<deny<acquire<refusal<-21<mutableAlive<close<shared360<free (idx=[5, 10, 11, 12, 13, 14, 19, 23, 24, 35, 37, 41, 42])
+PASS run2: denied LINK_ACQUIRE token=0
+PASS run2: guard deny shared mutable-active len=8 (LEND_DENY_ACQUIRE mode=shared buf=0x6393c380e2f0 len=8 reason=mutable-active)
+PASS run2: no KERNEL_ENTER sharedRead while mutable held
+PASS run2: no LINK_KERNEL_ENTER sharedCaller while mutable held
+PASS run2: no shared token opened while mutable held
+PASS run2: exactly one sharedRead launch total (after mutable close)
+PASS run2: sole KERNEL_ENTER sharedRead after mutable close token=2
+PASS run2: sole KERNEL_ENTER mutableAdd is the zero-delta liveness probe on held token1 between refusal and close
+PASS run2: opens mutable1/shared2 ([('mutable', '1'), ('shared', '2')])
+PASS run2: closes mutable1/shared2 exactly once ([('mutable', '1'), ('shared', '2')])
+PASS run2: no close before the lawful mutable release (first LEND_CLOSE is token1 after liveness probe)
+PASS run2: no release of unissued token0; sharedCaller release token2 exactly once
+PASS run2: exactly one guard deny (the acquire) and no read/write/release denies
+PASS run2: sharedCaller entered twice, refusal branch executed once
+PASS run1/run2 normalized trajectories identical
+PASS compat vs HEAD: tracked=1 all .pdca/, untracked_outside=[]
+PASS compat cumulative vs task-start a35bd10c: delta confined to .pdca/
+RESULT=PASS checks=95 fails=0

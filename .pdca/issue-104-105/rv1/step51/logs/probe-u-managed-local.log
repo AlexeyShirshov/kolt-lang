@@ -1,0 +1,8 @@
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step51/compiler/kolt_reverse.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step51/samples/u-managed-local.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step51/build/probe-u-managed-local']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T01:33:01Z
+env_overrides={}
+---
+unsupported[managed-body]: bad: @managed body must be exactly one return of a native call
+---
+exit=1 utc_end=2026-12-28T01:33:01Z

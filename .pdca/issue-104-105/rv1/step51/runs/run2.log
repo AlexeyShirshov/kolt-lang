@@ -1,0 +1,50 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step51/build/host-out/ReverseDeniedHost.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T01:33:10Z
+env_overrides={'DOTNET_TieredCompilation': '0', 'LD_LIBRARY_PATH': '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step51/build/host-out'}
+---
+RUN pid=1218251 tid=1
+OWNER_ALLOC addr=0x6393C380E2F0
+SNAPSHOT init addr=0x6393C380E2F0 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK init_pattern PASS
+LEND_OPEN mode=mutable buf=0x6393c380e2f0 token=1 len=8
+MUTABLE_SCOPE_HELD addr=0x6393C380E2F0 token=1
+RESULT token_mutable_held=1
+CHECK mutable_token_held>0 PASS
+SNAPSHOT mutable_held_before_denied addr=0x6393C380E2F0 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK mutable_held_before_denied==init PASS
+LINK_ENTER caller=sharedCaller buf=0x6393C380E2F0 len=8
+LEND_DENY_ACQUIRE mode=shared buf=0x6393c380e2f0 len=8 reason=mutable-active
+LINK_ACQUIRE caller=sharedCaller buf=0x6393C380E2F0 token=0
+LINK_REFUSAL caller=sharedCaller buf=0x6393C380E2F0 token=0 code=-21 kernelLaunched=false tokenReleased=false
+RESULT shared_caller_denied=-21
+CHECK shared_caller_denied==-21 PASS
+SNAPSHOT after_denied_attempt addr=0x6393C380E2F0 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK after_denied_attempt==init PASS
+KERNEL_ENTER mutableAdd buf=0x6393c380e2f0 token=1 delta=0
+RESULT mutable_write0_after_denied=8
+CHECK mutable_write0_after_denied==8 PASS
+SNAPSHOT after_mutable_write0_after_denied addr=0x6393C380E2F0 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK after_mutable_write0_after_denied==init PASS
+LEND_CLOSE mode=mutable buf=0x6393c380e2f0 token=1
+MUTABLE_SCOPE_CLOSED addr=0x6393C380E2F0 token=1 released=1
+RESULT release_mutable=1
+CHECK release_mutable==1 PASS
+LINK_ENTER caller=sharedCaller buf=0x6393C380E2F0 len=8
+LEND_OPEN mode=shared buf=0x6393c380e2f0 token=2 len=8
+LINK_ACQUIRE caller=sharedCaller buf=0x6393C380E2F0 token=2
+LINK_KERNEL_ENTER caller=sharedCaller target=sharedRead buf=0x6393C380E2F0 token=2
+KERNEL_ENTER sharedRead buf=0x6393c380e2f0 token=2
+LINK_KERNEL_RETURN caller=sharedCaller target=sharedRead buf=0x6393C380E2F0 token=2 result=360
+LEND_CLOSE mode=shared buf=0x6393c380e2f0 token=2
+LINK_RELEASE caller=sharedCaller buf=0x6393C380E2F0 token=2 released=1
+RESULT shared_caller_after_close=360
+CHECK shared_caller_after_close==360 PASS
+SNAPSHOT shared_caller_after addr=0x6393C380E2F0 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK shared_caller_after==init PASS
+OWNER_REUSE addr=0x6393C380E2F0 elem0=0xDEADBEEF
+CHECK owner_reuse_elem0_sentinel PASS
+OWNER_FREED addr=0x6393C380E2F0
+RUN_OK
+---
+exit=0 utc_end=2026-12-28T01:33:10Z
