@@ -1,0 +1,11 @@
+# run link-migrationawait.log
+recorded_utc_start=2026-12-28T02:47:01Z
+recorded_utc_end=2026-12-28T02:47:02Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/usr/bin/gcc', '-O2', '-std=c11', '-Wall', '-Wextra', '-Werror', '-shared', '-fPIC', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step56/bridge/bridge.c', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step56/build/migrationawait.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step56/build/libasyncoutcome.so']
+exit=0
+--- stdout ---
+
+--- stderr ---
+/usr/bin/ld: /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step56/build/migrationawait.o: warning: relocation in read-only section `.rodata'
+/usr/bin/ld: warning: creating DT_TEXTREL in a shared object

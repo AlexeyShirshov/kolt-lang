@@ -1,0 +1,12 @@
+# metadata blob compare recorded_utc=2026-12-28T02:46:56Z
+pending_fixture_blob=('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08')
+inline_fixture_blob=('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08')
+completed_fixture_blob=('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08')
+note: identity is the RESOLVED TypeRef (kind/name/namespace/generic-arg); the raw coded index byte is assembly-local.
+resolved_pending=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_inline=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_completed=(1, 'Task`1', 'System.Threading.Tasks', '08')
+all_resolved_equal=True
+pending_dll_sha256=ff1a21a6c43c6be1f95c45d62441e7a5848473f5dba67be003684207b3e57d6d
+inline_dll_sha256=aed3f5b5803d79b894d5ba5a6819112b5003124f3be71f8b44608126b7519b12
+completed_dll_sha256=ed03a6bb66bf03445573c473792f8931d8acaba8c5b584c98b0dd4bf820bd30d
