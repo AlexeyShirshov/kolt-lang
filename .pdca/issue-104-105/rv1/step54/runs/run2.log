@@ -1,0 +1,193 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step54/build/host-out/LendGuardHost.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T02:12:09Z
+env_overrides={'DOTNET_TieredCompilation': '0', 'LD_LIBRARY_PATH': '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step54/build/host-out'}
+---
+RUN pid=1287572 tid=1
+OWNER_ALLOC addr=0x630A978FC200
+OTHER_ALLOC addr=0x630A978FC120
+OTHER_SNAPSHOT init addr=0x630A978FC120 values=[99,98,97,96,95,94,93,92] sum=764
+CHECK other_init_pattern_distinct_addr PASS
+SNAPSHOT init addr=0x630A978FC200 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK init_pattern PASS
+LEND_OPEN mode=mutable buf=0x630a978fc200 token=1 len=8
+MUTABLE_SCOPE_HELD addr=0x630A978FC200 token=1
+RESULT token_mutable_held=1
+CHECK mutable_token_held>0 PASS
+SNAPSHOT mutable_held_before_denied addr=0x630A978FC200 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK mutable_held_before_denied==init PASS
+LINK_ENTER caller=sharedCaller buf=0x630A978FC200 len=8
+LEND_DENY_ACQUIRE mode=shared buf=0x630a978fc200 len=8 reason=mutable-active
+LINK_ACQUIRE caller=sharedCaller buf=0x630A978FC200 token=0
+LINK_REFUSAL caller=sharedCaller buf=0x630A978FC200 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false
+RESULT shared_caller_denied outcome=1 payload=0
+CHECK shared_denied_outcome1_payload0 PASS
+SNAPSHOT after_denied_attempt addr=0x630A978FC200 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK after_denied_attempt==init PASS
+KERNEL_ENTER mutableAdd buf=0x630a978fc200 token=1 delta=0
+RESULT mutable_write0_after_denied=10
+CHECK mutable_write0_after_denied==10 PASS
+SNAPSHOT after_mutable_write0_after_denied addr=0x630A978FC200 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK after_mutable_write0_after_denied==init PASS
+LEND_CLOSE mode=mutable buf=0x630a978fc200 token=1
+MUTABLE_SCOPE_CLOSED addr=0x630A978FC200 token=1 released=1
+RESULT release_mutable=1
+CHECK release_mutable==1 PASS
+LINK_ENTER caller=sharedCaller buf=0x630A978FC200 len=8
+LEND_OPEN mode=shared buf=0x630a978fc200 token=2 len=8
+LINK_ACQUIRE caller=sharedCaller buf=0x630A978FC200 token=2
+LINK_KERNEL_ENTER caller=sharedCaller target=sharedRead buf=0x630A978FC200 token=2
+KERNEL_ENTER sharedRead buf=0x630a978fc200 token=2
+LINK_KERNEL_RETURN caller=sharedCaller target=sharedRead buf=0x630A978FC200 token=2 result=360 kernelOutcome=0
+LEND_CLOSE mode=shared buf=0x630a978fc200 token=2
+LINK_RELEASE caller=sharedCaller buf=0x630A978FC200 token=2 released=1
+RESULT shared_caller_after_close outcome=0 payload=360
+CHECK shared_caller_after_close_outcome0_payload360 PASS
+SNAPSHOT shared_caller_after addr=0x630A978FC200 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK shared_caller_after==init PASS
+SNAPSHOT refill_m21_before addr=0x630A978FC200 values=[-21,0,0,0,0,0,0,0] sum=-21
+CHECK refill_m21_before==B PASS
+LINK_ENTER caller=sharedCaller buf=0x630A978FC200 len=8
+LEND_OPEN mode=shared buf=0x630a978fc200 token=3 len=8
+LINK_ACQUIRE caller=sharedCaller buf=0x630A978FC200 token=3
+LINK_KERNEL_ENTER caller=sharedCaller target=sharedRead buf=0x630A978FC200 token=3
+KERNEL_ENTER sharedRead buf=0x630a978fc200 token=3
+LINK_KERNEL_RETURN caller=sharedCaller target=sharedRead buf=0x630A978FC200 token=3 result=-21 kernelOutcome=0
+LEND_CLOSE mode=shared buf=0x630a978fc200 token=3
+LINK_RELEASE caller=sharedCaller buf=0x630A978FC200 token=3 released=1
+RESULT shared_success_m21 outcome=0 payload=-21
+CHECK shared_success_m21_outcome0_payload-21 PASS
+SNAPSHOT shared_m21_after addr=0x630A978FC200 values=[-21,0,0,0,0,0,0,0] sum=-21
+CHECK shared_m21_after==B PASS
+LEND_OPEN mode=shared buf=0x630a978fc200 token=4 len=8
+SHARED_SCOPE_HELD addr=0x630A978FC200 token=4
+RESULT token_shared_held=4
+CHECK shared_token_held>0 PASS
+SNAPSHOT shared_held_before_denied addr=0x630A978FC200 values=[-21,0,0,0,0,0,0,0] sum=-21
+CHECK shared_held_before_denied==B PASS
+LINK_ENTER caller=mutableCaller buf=0x630A978FC200 len=8 delta=100
+LEND_DENY_ACQUIRE mode=mutable buf=0x630a978fc200 len=8 reason=borrow-active
+LINK_ACQUIRE caller=mutableCaller buf=0x630A978FC200 token=0
+LINK_REFUSAL caller=mutableCaller buf=0x630A978FC200 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false
+RESULT mutable_caller_denied outcome=1 payload=0
+CHECK mutable_denied_outcome1_payload0 PASS
+SNAPSHOT after_mutable_denied addr=0x630A978FC200 values=[-21,0,0,0,0,0,0,0] sum=-21
+CHECK after_mutable_denied==B PASS
+KERNEL_ENTER sharedRead buf=0x630a978fc200 token=4
+RESULT shared_read_after_denied=-21
+CHECK shared_read_after_denied==-21 PASS
+SNAPSHOT after_shared_read_after_denied addr=0x630A978FC200 values=[-21,0,0,0,0,0,0,0] sum=-21
+CHECK after_shared_read_after_denied==B PASS
+LEND_CLOSE mode=shared buf=0x630a978fc200 token=4
+SHARED_SCOPE_CLOSED addr=0x630A978FC200 token=4 released=1
+RESULT release_shared=1
+CHECK release_shared==1 PASS
+SNAPSHOT refill_mutable_before addr=0x630A978FC200 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK refill_mutable_before==A PASS
+LINK_ENTER caller=mutableCaller buf=0x630A978FC200 len=8 delta=-31
+LEND_OPEN mode=mutable buf=0x630a978fc200 token=5 len=8
+LINK_ACQUIRE caller=mutableCaller buf=0x630A978FC200 token=5
+LINK_KERNEL_ENTER caller=mutableCaller target=mutableAdd buf=0x630A978FC200 token=5 delta=-31
+KERNEL_ENTER mutableAdd buf=0x630a978fc200 token=5 delta=-31
+LINK_KERNEL_RETURN caller=mutableCaller target=mutableAdd buf=0x630A978FC200 token=5 result=-21 kernelOutcome=0
+LEND_CLOSE mode=mutable buf=0x630a978fc200 token=5
+LINK_RELEASE caller=mutableCaller buf=0x630A978FC200 token=5 released=1
+RESULT mutable_success_m21 outcome=0 payload=-21
+CHECK mutable_success_m21_outcome0_payload-21 PASS
+SNAPSHOT mutable_m21_after addr=0x630A978FC200 values=[-21,-11,-1,9,19,29,39,49] sum=112
+CHECK mutable_m21_after==A-31 PASS
+SNAPSHOT refill_mutable_ordinary_before addr=0x630A978FC200 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK refill_mutable_ordinary_before==A PASS
+LINK_ENTER caller=mutableCaller buf=0x630A978FC200 len=8 delta=5
+LEND_OPEN mode=mutable buf=0x630a978fc200 token=6 len=8
+LINK_ACQUIRE caller=mutableCaller buf=0x630A978FC200 token=6
+LINK_KERNEL_ENTER caller=mutableCaller target=mutableAdd buf=0x630A978FC200 token=6 delta=5
+KERNEL_ENTER mutableAdd buf=0x630a978fc200 token=6 delta=5
+LINK_KERNEL_RETURN caller=mutableCaller target=mutableAdd buf=0x630A978FC200 token=6 result=15 kernelOutcome=0
+LEND_CLOSE mode=mutable buf=0x630a978fc200 token=6
+LINK_RELEASE caller=mutableCaller buf=0x630A978FC200 token=6 released=1
+RESULT mutable_caller_after_close outcome=0 payload=15
+CHECK mutable_after_close_outcome0_payload15 PASS
+SNAPSHOT mutable_caller_after addr=0x630A978FC200 values=[15,25,35,45,55,65,75,85] sum=400
+CHECK mutable_caller_after==A+5 PASS
+SNAPSHOT refill_m11_before addr=0x630A978FC200 values=[-11,0,0,0,0,0,0,0] sum=-11
+CHECK refill_m11_before==C11 PASS
+LINK_ENTER caller=sharedCaller buf=0x630A978FC200 len=8
+LEND_OPEN mode=shared buf=0x630a978fc200 token=7 len=8
+LINK_ACQUIRE caller=sharedCaller buf=0x630A978FC200 token=7
+LINK_KERNEL_ENTER caller=sharedCaller target=sharedRead buf=0x630A978FC200 token=7
+KERNEL_ENTER sharedRead buf=0x630a978fc200 token=7
+LINK_KERNEL_RETURN caller=sharedCaller target=sharedRead buf=0x630A978FC200 token=7 result=-11 kernelOutcome=0
+LEND_CLOSE mode=shared buf=0x630a978fc200 token=7
+LINK_RELEASE caller=sharedCaller buf=0x630A978FC200 token=7 released=1
+RESULT shared_success_m11 outcome=0 payload=-11
+CHECK shared_success_m11_outcome0_payload-11_as_data PASS
+SNAPSHOT shared_m11_after addr=0x630A978FC200 values=[-11,0,0,0,0,0,0,0] sum=-11
+CHECK shared_m11_after==C11 PASS
+SNAPSHOT refill_m12_before addr=0x630A978FC200 values=[-17,0,0,0,0,0,0,0] sum=-17
+CHECK refill_m12_before==M12src PASS
+LINK_ENTER caller=mutableCaller buf=0x630A978FC200 len=8 delta=5
+LEND_OPEN mode=mutable buf=0x630a978fc200 token=8 len=8
+LINK_ACQUIRE caller=mutableCaller buf=0x630A978FC200 token=8
+LINK_KERNEL_ENTER caller=mutableCaller target=mutableAdd buf=0x630A978FC200 token=8 delta=5
+KERNEL_ENTER mutableAdd buf=0x630a978fc200 token=8 delta=5
+LINK_KERNEL_RETURN caller=mutableCaller target=mutableAdd buf=0x630A978FC200 token=8 result=-12 kernelOutcome=0
+LEND_CLOSE mode=mutable buf=0x630a978fc200 token=8
+LINK_RELEASE caller=mutableCaller buf=0x630A978FC200 token=8 released=1
+RESULT mutable_success_m12 outcome=0 payload=-12
+CHECK mutable_success_m12_outcome0_payload-12_as_data PASS
+SNAPSHOT mutable_m12_after addr=0x630A978FC200 values=[-12,5,5,5,5,5,5,5] sum=23
+CHECK mutable_m12_after==M12src+5 PASS
+SNAPSHOT refill_guard_before addr=0x630A978FC200 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK refill_guard_before==A PASS
+LINK_ENTER caller=readGuardCaller buf=0x630A978FC200 len=8 otherBuf=108897143603488
+LEND_OPEN mode=shared buf=0x630a978fc200 token=9 len=8
+LINK_ACQUIRE caller=readGuardCaller buf=0x630A978FC200 token=9
+LINK_KERNEL_ENTER caller=readGuardCaller target=readWrongBuf buf=0x630A978FC200 token=9 otherBuf=108897143603488
+KERNEL_ENTER readWrongBuf buf=0x630a978fc200 otherBuf=0x630a978fc120 token=9
+LEND_DENY_READ buf=0x630a978fc120 token=9 reason=buf-mismatch
+LINK_KERNEL_RETURN caller=readGuardCaller target=readWrongBuf buf=0x630A978FC200 token=9 result=-11 kernelOutcome=2
+LINK_GUARD_DENIED caller=readGuardCaller target=readWrongBuf buf=0x630A978FC200 token=9 result=-11 kernelOutcome=2 outcome=2 payload=0
+LEND_CLOSE mode=shared buf=0x630a978fc200 token=9
+LINK_RELEASE caller=readGuardCaller buf=0x630A978FC200 token=9 released=1
+RESULT read_guard_denied outcome=2 payload=0
+CHECK read_guard_denied_outcome2_payload0_dummy PASS
+SNAPSHOT after_read_guard_denied addr=0x630A978FC200 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK after_read_guard_denied==A_main_unchanged PASS
+OTHER_SNAPSHOT after_read_guard_denied addr=0x630A978FC120 values=[99,98,97,96,95,94,93,92] sum=764
+CHECK other_after_read_guard_denied==Other_unchanged_no_read_performed PASS
+LINK_ENTER caller=writeGuardCaller buf=0x630A978FC200 len=8 delta=7
+LEND_OPEN mode=shared buf=0x630a978fc200 token=10 len=8
+LINK_ACQUIRE caller=writeGuardCaller buf=0x630A978FC200 token=10
+LINK_KERNEL_ENTER caller=writeGuardCaller target=sharedWriteAttempt buf=0x630A978FC200 token=10 delta=7
+KERNEL_ENTER sharedWriteAttempt buf=0x630a978fc200 token=10 delta=7
+LEND_DENY_WRITE buf=0x630a978fc200 token=10 reason=shared-token
+LINK_KERNEL_RETURN caller=writeGuardCaller target=sharedWriteAttempt buf=0x630A978FC200 token=10 result=-12 kernelOutcome=3
+LINK_GUARD_DENIED caller=writeGuardCaller target=sharedWriteAttempt buf=0x630A978FC200 token=10 result=-12 kernelOutcome=3 outcome=3 payload=0
+LEND_CLOSE mode=shared buf=0x630a978fc200 token=10
+LINK_RELEASE caller=writeGuardCaller buf=0x630A978FC200 token=10 released=1
+RESULT write_guard_denied outcome=3 payload=0
+CHECK write_guard_denied_outcome3_payload0_dummy PASS
+SNAPSHOT after_write_guard_denied addr=0x630A978FC200 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK after_write_guard_denied==A_no_write_performed PASS
+LINK_ENTER caller=sharedCaller buf=0x630A978FC200 len=8
+LEND_OPEN mode=shared buf=0x630a978fc200 token=11 len=8
+LINK_ACQUIRE caller=sharedCaller buf=0x630A978FC200 token=11
+LINK_KERNEL_ENTER caller=sharedCaller target=sharedRead buf=0x630A978FC200 token=11
+KERNEL_ENTER sharedRead buf=0x630a978fc200 token=11
+LINK_KERNEL_RETURN caller=sharedCaller target=sharedRead buf=0x630A978FC200 token=11 result=360 kernelOutcome=0
+LEND_CLOSE mode=shared buf=0x630a978fc200 token=11
+LINK_RELEASE caller=sharedCaller buf=0x630A978FC200 token=11 released=1
+RESULT shared_caller_after_guard_denials outcome=0 payload=360
+CHECK shared_after_guard_denials_outcome0_payload360 PASS
+SNAPSHOT shared_after_guard_denials addr=0x630A978FC200 values=[10,20,30,40,50,60,70,80] sum=360
+CHECK shared_after_guard_denials==A PASS
+OTHER_SNAPSHOT final_before_free addr=0x630A978FC120 values=[99,98,97,96,95,94,93,92] sum=764
+CHECK other_final_before_free==Other PASS
+OWNER_REUSE addr=0x630A978FC200 elem0=0xDEADBEEF
+CHECK owner_reuse_elem0_sentinel PASS
+OWNER_FREED addr=0x630A978FC200
+OTHER_FREED addr=0x630A978FC120
+RUN_OK
+---
+exit=0 utc_end=2026-12-28T02:12:09Z

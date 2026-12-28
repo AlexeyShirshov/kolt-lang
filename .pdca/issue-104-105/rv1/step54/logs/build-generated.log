@@ -1,0 +1,16 @@
+argv=['dotnet', 'build', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step54/build/generated/LendGenerated.csproj', '-c', 'Release', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step54/build/generated-out']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T02:12:00Z
+env_overrides={}
+---
+  Determining projects to restore...
+  Restored /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step54/build/generated/LendGenerated.csproj (in 66 ms).
+  LendGenerated -> /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step54/build/generated-out/LendGenerated.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.75
+---
+exit=0 utc_end=2026-12-28T02:12:03Z

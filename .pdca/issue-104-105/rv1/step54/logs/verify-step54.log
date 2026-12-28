@@ -1,0 +1,185 @@
+PASS frozen PLAN step54 hash
+PASS check-receipt-step1-ready.md unchanged (immutable original)
+PASS scout-issue-104.md unchanged (immutable original)
+PASS scout-issue-105.md unchanged (immutable original)
+PASS step46 observation unchanged
+PASS step49 observation unchanged
+PASS step50 observation unchanged
+PASS step51 observation unchanged
+PASS step52 observation unchanged
+PASS step53 observation unchanged (predecessor)
+PASS step46 sample pin
+PASS step53 sample pin unchanged (predecessor)
+PASS step54 sample pin (successor: +sharedWriteAttempt/readWrongBuf kernels and write/readGuard ordinary callers)
+PASS step54 guard lendguard.c byte-identical to accepted step46+step53 guard
+PASS step46 compiler pin unchanged
+PASS step51 compiler pin unchanged
+PASS step53 compiler pin unchanged (predecessor)
+PASS IR target x86_64-pc-linux-gnu
+PASS no -21 payload sentinel anywhere in generated IR
+PASS IR sharedRead signature carries separate i32* %kernel_outcome channel (i64 %buf, i32 %len, i32 %token, i32* %kernel_outcome)
+PASS IR mutableAdd signature carries separate i32* %kernel_outcome channel (i64 %buf, i32 %len, i32 %token, i32 %delta, i32* %kernel_outcome)
+PASS IR sharedWriteAttempt signature carries separate i32* %kernel_outcome channel (i64 %buf, i32 %len, i32 %token, i32 %delta, i32* %kernel_outcome)
+PASS IR readWrongBuf signature carries separate i32* %kernel_outcome channel (i64 %buf, i64 %otherBuf, i32 %len, i32 %token, i32* %kernel_outcome)
+PASS IR sharedRead: KERNEL_ENTER trace precedes first guard check
+PASS IR sharedRead: kernelOutcome=0 stored at entry before guard checks (success default)
+PASS IR mutableAdd: KERNEL_ENTER trace precedes first guard check
+PASS IR mutableAdd: kernelOutcome=0 stored at entry before guard checks (success default)
+PASS IR sharedWriteAttempt: KERNEL_ENTER trace precedes first guard check
+PASS IR sharedWriteAttempt: kernelOutcome=0 stored at entry before guard checks (success default)
+PASS IR readWrongBuf: KERNEL_ENTER trace precedes first guard check
+PASS IR readWrongBuf: kernelOutcome=0 stored at entry before guard checks (success default)
+PASS exactly one kernel-trace call site per kernel (IR+capability)
+PASS IR sharedRead deny block stores kernelOutcome=2 then returns kernel-internal -11
+PASS IR mutableAdd deny blocks store kernelOutcome=3/-12 (write) and 2/-11 (read)
+PASS IR sharedWriteAttempt deny block: store kernelOutcome=3 immediately before ret -12
+PASS IR readWrongBuf deny block: store kernelOutcome=2 immediately before ret -11
+PASS IR readWrongBuf: lend_check_read precedes buffer pointer computation (no read on denial)
+PASS IR sharedWriteAttempt: lend_check_write precedes buffer pointer computation (no write on denial)
+PASS guard call sites IR={'lend_acquire_shared': 1, 'lend_acquire_mutable': 1, 'lend_release': 1, 'lend_check_read': 5, 'lend_check_write': 2} capability={'lend_acquire_shared': 1, 'lend_acquire_mutable': 1, 'lend_release': 1, 'lend_check_read': 5, 'lend_check_write': 2} (read=5: sharedRead+mutable loop+mutable return+sharedWriteAttempt value+readWrongBuf; write=2: mutable+sharedWriteAttempt)
+PASS capability kernel-internal deny codes read=-11 write=-12 only
+PASS capability lend outcome codes 0/1/2/3 on separate caller channel
+PASS capability kernel outcome codes 0/2/3 on separate kernel channel
+PASS capability sharedCaller @lend(shared)->sharedRead
+PASS capability mutableCaller @lend(mutable)->mutableAdd
+PASS capability writeGuardCaller @lend(shared)->sharedWriteAttempt
+PASS capability readGuardCaller @lend(shared)->readWrongBuf
+PASS generated: 7 ordinary DllImport/Cdecl externs
+PASS no SuppressGCTransition in generated/host
+PASS no -21 payload sentinel literal anywhere in generated C#
+PASS no payload comparison in generated callers (decision never depends on numeric Int, -11/-12 included)
+PASS generated Native_* lend kernels carry separate out int kernelOutcome channel
+PASS probe forwarders pass and ignore kernelOutcome (probes are not ordinary lend callers)
+PASS ordinary caller signature with separate out outcome channel: public static int sharedCaller(long buf, int len, out int outcome)
+PASS ordinary caller signature with separate out outcome channel: public static int mutableCaller(long buf, int len, int delta, out int outcome)
+PASS ordinary caller signature with separate out outcome channel: public static int writeGuardCaller(long buf, int len, int delta, out int outcome)
+PASS ordinary caller signature with separate out outcome channel: public static int readGuardCaller(long buf, long otherBuf, int len, out int outcome)
+PASS sharedCaller source order ENTER<acquire<outcome1<REFUSAL<KERNEL_ENTER<kernel<KERNEL_RETURN<kernelOutcome-branch<outcome=kernelOutcome<GUARD_DENIED<outcome0<return-result<release
+PASS sharedCaller: acquire-denied dummy return before kernel entry; guard-denied dummy return only on kernelOutcome branch; release only in finally
+PASS sharedCaller assigns outcome exactly once per refusal kind (1 acquire / kernelOutcome guard / 0 success)
+PASS mutableCaller source order ENTER<acquire<outcome1<REFUSAL<KERNEL_ENTER<kernel<KERNEL_RETURN<kernelOutcome-branch<outcome=kernelOutcome<GUARD_DENIED<outcome0<return-result<release
+PASS mutableCaller: acquire-denied dummy return before kernel entry; guard-denied dummy return only on kernelOutcome branch; release only in finally
+PASS mutableCaller assigns outcome exactly once per refusal kind (1 acquire / kernelOutcome guard / 0 success)
+PASS writeGuardCaller source order ENTER<acquire<outcome1<REFUSAL<KERNEL_ENTER<kernel<KERNEL_RETURN<kernelOutcome-branch<outcome=kernelOutcome<GUARD_DENIED<outcome0<return-result<release
+PASS writeGuardCaller: acquire-denied dummy return before kernel entry; guard-denied dummy return only on kernelOutcome branch; release only in finally
+PASS writeGuardCaller assigns outcome exactly once per refusal kind (1 acquire / kernelOutcome guard / 0 success)
+PASS readGuardCaller source order ENTER<acquire<outcome1<REFUSAL<KERNEL_ENTER<kernel<KERNEL_RETURN<kernelOutcome-branch<outcome=kernelOutcome<GUARD_DENIED<outcome0<return-result<release
+PASS readGuardCaller: acquire-denied dummy return before kernel entry; guard-denied dummy return only on kernelOutcome branch; release only in finally
+PASS readGuardCaller assigns outcome exactly once per refusal kind (1 acquire / kernelOutcome guard / 0 success)
+PASS host calls ordinary sharedCaller exactly 5x (denied + 360 + -21 + -11 success + post-guard 360)
+PASS host calls ordinary mutableCaller exactly 4x (denied + -21 + 15 + -12 success)
+PASS host calls each guard ordinary caller exactly once (read-denied and write-denied after successful acquire)
+PASS host holds each conflicting borrow via probe exactly once and releases each exactly once
+PASS inspector generated: 7 Native_* PInvokeImpl rva=0 (['acquireMutable', 'acquireShared', 'mutableAdd', 'readWrongBuf', 'releaseLend', 'sharedRead', 'sharedWriteAttempt'])
+PASS inspector generated: suppress=0, UnmanagedCallConv+DllImport metadata present
+PASS inspector host: suppress=0, host has Main and no Native_* P/Invoke of its own
+PASS IL generated mentions acquire/kernels/release + refusal/kernel/guard-denied traces
+PASS IL generated release present in all four lend callers
+PASS IL sharedCaller segment has no -21 sentinel load
+PASS IL sharedCaller: refusal<kernel-enter<guard-denied traces present and out outcome parameter present (idx=[4219, 5504, 9329])
+PASS IL mutableCaller: refusal<kernel-enter<guard-denied traces present and out outcome parameter present (idx=[4603, 5889, 10113])
+PASS IL writeGuardCaller: refusal<kernel-enter<guard-denied traces present and out outcome parameter present (idx=[4611, 5900, 10155])
+PASS IL readGuardCaller: refusal<kernel-enter<guard-denied traces present and out outcome parameter present (idx=[4614, 5902, 10139])
+PASS kernel.o undefined = 5 guard + 4 traces (['lend_acquire_mutable', 'lend_acquire_shared', 'lend_check_read', 'lend_check_write', 'lend_release', 'lend_trace_kernel_mutable', 'lend_trace_kernel_read_wrong', 'lend_trace_kernel_shared', 'lend_trace_kernel_shared_write'])
+PASS liblendbuf exports all 4 kernels/guard/traces
+PASS probe u-await exit1 unsupported no outputs
+PASS probe u-unannotated exit1 unsupported no outputs
+PASS probe u-managed-local exit1 unsupported no outputs
+PASS probe u-arg-mismatch exit1 unsupported no outputs
+PASS usage negative exit 2
+PASS env-opt-version.log exit0 contains '14.0.0'
+PASS env-llc-version.log exit0 contains '14.0.0'
+PASS env-dotnet-version.log exit0 contains '10.'
+PASS env-gcc-version.log exit0 contains '11.4.0'
+PASS compat per-step + task-start RESULT=PASS
+PASS compiler/opt-verify/llc exit 0
+PASS run1: exit0 RUN_OK no FAIL
+PASS run1: host CHECK 43/43 PASS (43)
+PASS run1: exactly two buffer addresses (main 5C51756B1200 / other 5C51756B1120, distinct)
+PASS run1: all main SNAPSHOT lines at main address
+PASS run1: all OTHER_SNAPSHOT lines at other address
+PASS run1: init+held snapshots == A
+PASS run1: buffer unchanged through shared denial, liveness write0 and shared 360 read (shared never writes)
+PASS run1: shared -21 pattern intact before/after successful shared read
+PASS run1: buffer unchanged through mutable denial and shared liveness read
+PASS run1: mutable -21 success updated original buffer in place (A-31 at same address)
+PASS run1: ordinary mutable success updated buffer in place (A+5)
+PASS run1: successful -11 pattern intact through shared read (success -11 is data)
+PASS run1: mutable -12 success updated buffer in place (element 0 -12 is data)
+PASS run1: main buffer unchanged through both guard refusals and post-denial shared 360
+PASS run1: other buffer unchanged throughout (denied read not performed, no other access writes it)
+PASS run1: core order preserved-step53 + (-11/-12 successes) + (read-denied) + (write-denied) + post-denial 360 < frees (idx=[8, 13, 14, 16, 17, 22, 27, 38, 52, 57, 62, 63, 65, 66, 71, 76, 89, 103, 117, 131, 137, 142, 144, 147, 153, 158, 160, 163, 175, 183, 184, 185])
+PASS run1: shared refusal event carries outcome=1 dummy payload, kernelLaunched=false (LINK_REFUSAL caller=sharedCaller buf=0x5C51756B1200 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false)
+PASS run1: mutable refusal event carries outcome=1 dummy payload, kernelLaunched=false (LINK_REFUSAL caller=mutableCaller buf=0x5C51756B1200 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false)
+PASS run1: no KERNEL_ENTER sharedRead while mutable held (acquire-denied before kernel entry)
+PASS run1: no LINK_KERNEL_ENTER sharedCaller while mutable held
+PASS run1: no shared token issued while mutable held (acquire refusal issues no new borrow)
+PASS run1: no KERNEL_ENTER mutableAdd while shared held (acquire-denied before kernel entry)
+PASS run1: no LINK_KERNEL_ENTER mutableCaller while shared held
+PASS run1: no mutable token issued while shared held
+PASS run1: read-guard call order acquire-open9<kernel-enter<kernel<guard-read-deny<kernel-return<guard-denied-outcome<release-once (idx=[138, 140, 141, 142, 143, 144] rel=146)
+PASS run1: read-guard denial is buf-mismatch on OTHER buffer with acquired token 9 (LEND_DENY_READ buf=0x5c51756b1120 token=9 reason=buf-mismatch)
+PASS run1: read-guard caller receives kernelOutcome=2/result=-11 -> outcome=2 dummy (LINK_KERNEL_RETURN caller=readGuardCaller target=readWrongBuf buf=0x5C51756B1200 token=9 result=-11 kernelOutcome=2 | LINK_GUARD_DENIED caller=readGuardCaller target=readWrongBuf buf=0x5C51756B1200 token=9 result=-11 kernelOutcome=2 outcome=2 payload=0)
+PASS run1: read-guard interval has no write/acquire denial (refusal is the read guard itself, after successful acquire)
+PASS run1: write-guard call order acquire-open10<kernel-enter<kernel<guard-write-deny<kernel-return<guard-denied-outcome<release-once (idx=[154, 156, 157, 158, 159, 160] rel=162)
+PASS run1: write-guard denial is shared-token on MAIN buffer with acquired token 10 (LEND_DENY_WRITE buf=0x5c51756b1200 token=10 reason=shared-token)
+PASS run1: write-guard caller receives kernelOutcome=3/result=-12 -> outcome=3 dummy (LINK_KERNEL_RETURN caller=writeGuardCaller target=sharedWriteAttempt buf=0x5C51756B1200 token=10 result=-12 kernelOutcome=3 | LINK_GUARD_DENIED caller=writeGuardCaller target=sharedWriteAttempt buf=0x5C51756B1200 token=10 result=-12 kernelOutcome=3 outcome=3 payload=0)
+PASS run1: write-guard interval has no read/acquire denial (write checked before value evaluation, refusal is the write guard itself)
+PASS run1: -11 pair distinguished by channel only (shared success kernelOutcome=0/outcome=0 vs read-denied kernelOutcome=2/outcome=2)
+PASS run1: -12 pair distinguished by channel only (mutable success kernelOutcome=0/outcome=0 vs write-denied kernelOutcome=3/outcome=3)
+PASS run1: sharedRead entered 5x (360/-21/-11/post successes + liveness probeRead; ordinary sharedCaller kernel exactly 4 successes)
+PASS run1: mutableAdd entered 4x (liveness write0 + -21/15/-12 successes; ordinary mutableCaller kernel exactly 3 successes)
+PASS run1: each guard-attempt kernel entered exactly once (after its successful acquire)
+PASS run1: opens mutable1/shared2/shared3/shared4/mutable5/mutable6/shared7/mutable8/shared9/shared10/shared11 ([('mutable', '1'), ('shared', '2'), ('shared', '3'), ('shared', '4'), ('mutable', '5'), ('mutable', '6'), ('shared', '7'), ('mutable', '8'), ('shared', '9'), ('shared', '10'), ('shared', '11')])
+PASS run1: closes exactly once each in same order ([('mutable', '1'), ('shared', '2'), ('shared', '3'), ('shared', '4'), ('mutable', '5'), ('mutable', '6'), ('shared', '7'), ('mutable', '8'), ('shared', '9'), ('shared', '10'), ('shared', '11')])
+PASS run1: no close before lawful releases (refusals release no other party's borrow)
+PASS run1: no release of unissued token0; every successful ordinary caller (incl. both guard-denied calls) releases its acquired token exactly once in finally
+PASS run1: exactly four guard denies (2 acquire + 1 read buf-mismatch + 1 write shared-token), no release denial
+PASS run1: ordinary callers entered 5/4/1/1 times; acquire-refusal branch once each on shared/mutable, guard-denied branch once each on read/write guard callers
+PASS run2: exit0 RUN_OK no FAIL
+PASS run2: host CHECK 43/43 PASS (43)
+PASS run2: exactly two buffer addresses (main 630A978FC200 / other 630A978FC120, distinct)
+PASS run2: all main SNAPSHOT lines at main address
+PASS run2: all OTHER_SNAPSHOT lines at other address
+PASS run2: init+held snapshots == A
+PASS run2: buffer unchanged through shared denial, liveness write0 and shared 360 read (shared never writes)
+PASS run2: shared -21 pattern intact before/after successful shared read
+PASS run2: buffer unchanged through mutable denial and shared liveness read
+PASS run2: mutable -21 success updated original buffer in place (A-31 at same address)
+PASS run2: ordinary mutable success updated buffer in place (A+5)
+PASS run2: successful -11 pattern intact through shared read (success -11 is data)
+PASS run2: mutable -12 success updated buffer in place (element 0 -12 is data)
+PASS run2: main buffer unchanged through both guard refusals and post-denial shared 360
+PASS run2: other buffer unchanged throughout (denied read not performed, no other access writes it)
+PASS run2: core order preserved-step53 + (-11/-12 successes) + (read-denied) + (write-denied) + post-denial 360 < frees (idx=[8, 13, 14, 16, 17, 22, 27, 38, 52, 57, 62, 63, 65, 66, 71, 76, 89, 103, 117, 131, 137, 142, 144, 147, 153, 158, 160, 163, 175, 183, 184, 185])
+PASS run2: shared refusal event carries outcome=1 dummy payload, kernelLaunched=false (LINK_REFUSAL caller=sharedCaller buf=0x630A978FC200 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false)
+PASS run2: mutable refusal event carries outcome=1 dummy payload, kernelLaunched=false (LINK_REFUSAL caller=mutableCaller buf=0x630A978FC200 token=0 outcome=1 payload=0 kernelLaunched=false tokenReleased=false)
+PASS run2: no KERNEL_ENTER sharedRead while mutable held (acquire-denied before kernel entry)
+PASS run2: no LINK_KERNEL_ENTER sharedCaller while mutable held
+PASS run2: no shared token issued while mutable held (acquire refusal issues no new borrow)
+PASS run2: no KERNEL_ENTER mutableAdd while shared held (acquire-denied before kernel entry)
+PASS run2: no LINK_KERNEL_ENTER mutableCaller while shared held
+PASS run2: no mutable token issued while shared held
+PASS run2: read-guard call order acquire-open9<kernel-enter<kernel<guard-read-deny<kernel-return<guard-denied-outcome<release-once (idx=[138, 140, 141, 142, 143, 144] rel=146)
+PASS run2: read-guard denial is buf-mismatch on OTHER buffer with acquired token 9 (LEND_DENY_READ buf=0x630a978fc120 token=9 reason=buf-mismatch)
+PASS run2: read-guard caller receives kernelOutcome=2/result=-11 -> outcome=2 dummy (LINK_KERNEL_RETURN caller=readGuardCaller target=readWrongBuf buf=0x630A978FC200 token=9 result=-11 kernelOutcome=2 | LINK_GUARD_DENIED caller=readGuardCaller target=readWrongBuf buf=0x630A978FC200 token=9 result=-11 kernelOutcome=2 outcome=2 payload=0)
+PASS run2: read-guard interval has no write/acquire denial (refusal is the read guard itself, after successful acquire)
+PASS run2: write-guard call order acquire-open10<kernel-enter<kernel<guard-write-deny<kernel-return<guard-denied-outcome<release-once (idx=[154, 156, 157, 158, 159, 160] rel=162)
+PASS run2: write-guard denial is shared-token on MAIN buffer with acquired token 10 (LEND_DENY_WRITE buf=0x630a978fc200 token=10 reason=shared-token)
+PASS run2: write-guard caller receives kernelOutcome=3/result=-12 -> outcome=3 dummy (LINK_KERNEL_RETURN caller=writeGuardCaller target=sharedWriteAttempt buf=0x630A978FC200 token=10 result=-12 kernelOutcome=3 | LINK_GUARD_DENIED caller=writeGuardCaller target=sharedWriteAttempt buf=0x630A978FC200 token=10 result=-12 kernelOutcome=3 outcome=3 payload=0)
+PASS run2: write-guard interval has no read/acquire denial (write checked before value evaluation, refusal is the write guard itself)
+PASS run2: -11 pair distinguished by channel only (shared success kernelOutcome=0/outcome=0 vs read-denied kernelOutcome=2/outcome=2)
+PASS run2: -12 pair distinguished by channel only (mutable success kernelOutcome=0/outcome=0 vs write-denied kernelOutcome=3/outcome=3)
+PASS run2: sharedRead entered 5x (360/-21/-11/post successes + liveness probeRead; ordinary sharedCaller kernel exactly 4 successes)
+PASS run2: mutableAdd entered 4x (liveness write0 + -21/15/-12 successes; ordinary mutableCaller kernel exactly 3 successes)
+PASS run2: each guard-attempt kernel entered exactly once (after its successful acquire)
+PASS run2: opens mutable1/shared2/shared3/shared4/mutable5/mutable6/shared7/mutable8/shared9/shared10/shared11 ([('mutable', '1'), ('shared', '2'), ('shared', '3'), ('shared', '4'), ('mutable', '5'), ('mutable', '6'), ('shared', '7'), ('mutable', '8'), ('shared', '9'), ('shared', '10'), ('shared', '11')])
+PASS run2: closes exactly once each in same order ([('mutable', '1'), ('shared', '2'), ('shared', '3'), ('shared', '4'), ('mutable', '5'), ('mutable', '6'), ('shared', '7'), ('mutable', '8'), ('shared', '9'), ('shared', '10'), ('shared', '11')])
+PASS run2: no close before lawful releases (refusals release no other party's borrow)
+PASS run2: no release of unissued token0; every successful ordinary caller (incl. both guard-denied calls) releases its acquired token exactly once in finally
+PASS run2: exactly four guard denies (2 acquire + 1 read buf-mismatch + 1 write shared-token), no release denial
+PASS run2: ordinary callers entered 5/4/1/1 times; acquire-refusal branch once each on shared/mutable, guard-denied branch once each on read/write guard callers
+PASS run1/run2 normalized trajectories identical (hex and decimal addresses normalized)
+PASS compat vs HEAD: tracked=1 all .pdca/, untracked_outside=[]
+PASS compat cumulative vs task-start a35bd10c: delta confined to .pdca/
+RESULT=PASS checks=183 fails=0
