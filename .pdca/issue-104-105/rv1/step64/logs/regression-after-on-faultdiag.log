@@ -1,0 +1,10 @@
+# run regression-after-on-faultdiag.log
+recorded_utc_start=2026-12-28T04:53:58Z
+recorded_utc_end=2026-12-28T04:53:58Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/faultmig_predicate64.py', 'after', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/logs/run-faultdiag-001.log']
+predicate mode=after trace=run-faultdiag-001.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=after trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/logs/run-faultdiag-001.log reasons=['RESULT mode=faultdiag expected=after', 'fault extraction occurred on the success regression path', 'result extraction not exactly once with 35', 'RESULT result=-987654321 expected seed+35=42', 'success RESULT fault fields/extraction counts inconsistent', "after order violated indices=[3474, 3951, -1, -1, 6142, 6357, 6561] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'HOST_COMPLETING_GATE ', 'HOST_GATE_COMPLETED ', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ']"]
+--- stderr ---

@@ -1,0 +1,10 @@
+# run regression-fault-on-faultmig.log
+recorded_utc_start=2026-12-28T04:53:58Z
+recorded_utc_end=2026-12-28T04:53:58Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/faultmig_predicate64.py', 'fault', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/logs/run-faultmig-001.log']
+predicate mode=fault trace=run-faultmig-001.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=fault trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step64/logs/run-faultmig-001.log reasons=['RESULT mode=faultmig expected=fault']
+--- stderr ---
