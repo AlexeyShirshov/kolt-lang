@@ -1,0 +1,37 @@
+PASS frozen PLAN step45 hash
+PASS scout-issue-104.md unchanged
+PASS scout-issue-105.md unchanged
+PASS timing kernel.ll non-comment body == accepted step41 kernel.ll
+PASS stamped kernel.ll non-comment body == accepted step42 kernel.ll
+PASS timing kernel @batch body has no call instructions
+PASS timing kernel.o no undefined symbols: ''
+PASS classify kernel.o undefined symbols are only stamp (no allocator)
+PASS timing inspector: NativeBatch PInvokeImpl rva=0
+PASS timing inspector: no Suppress attribute / typeref anywhere in timing host
+PASS timing reflection: NativeBatch ordinary DllImport, no SuppressGCTransition
+PASS timing reflection: IlKernel managed NoInlining (0x8), not PInvoke
+PASS classify inspector: NativeBatch ordinary PInvoke, suppress-typeref-count=0
+PASS timing IL: IlKernel calls=3 NativeBatch calls=3 (one per loop, no inlining)
+PASS calibration pair median 21.0ns n=200000
+PASS control alloc/gen recompute rows=1464 alloc_nz=0 gen_nz={0: 0, 1: 0, 2: 0}
+PASS control batch0 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=6.197ns iv=[6.052597499999999, 6.300091500000001] sign=1)
+PASS control batch16 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=0.163ns iv=[-0.2677730000000018, 0.6147029999999987] sign=0)
+PASS control batch256 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=1.168ns iv=[-6.605493749999994, 9.74033750000001] sign=0)
+PASS control batch4096 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=6.962ns iv=[-218.4248750000006, 207.9324999999999] sign=0)
+PASS control batch16384 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=29.451ns iv=[-375.07150000000183, 385.78749999999854] sign=0)
+PASS control batch65536 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=128.544ns iv=[-1245.898000000001, 1281.7600000000093] sign=0)
+PASS forced alloc/gen recompute rows=1464 alloc_nz=0 gen_nz={0: 1450, 1: 1450, 2: 1450}
+PASS forced batch0 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=8.010ns iv=[7.697510000000001, 8.33937125] sign=1)
+PASS forced batch16 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=-0.343ns iv=[-2.756111000000004, 1.5692570000000003] sign=0)
+PASS forced batch256 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=0.757ns iv=[-24.98589999999996, 18.286293750000084] sign=0)
+PASS forced batch4096 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=-132.707ns iv=[-443.73712499999965, 217.5139999999992] sign=0)
+PASS forced batch16384 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=-513.258ns iv=[-1923.621500000001, 688.5724999999948] sign=0)
+PASS forced batch65536 recomputed medians/quartiles/Delta/denominators/checkpoints (Delta=-4680.120ns iv=[-10809.590000000011, 455.4119999999821] sign=0)
+PASS timing verify == python model {'x': 1939088510, 'a0': 1891977881, 'amid': 767460489, 'alast': 1939088510, 'fnv': 17200345779834422467}
+PASS classify per-cell pairs/confirmed/batch-class counts recomputed over 60 runs (uncertain total=0)
+PASS classify determinism + verify==python model (analyze side)
+PASS stampcost stamped/unstamped medians recomputed per size/impl
+PASS compat vs HEAD: tracked=1 all .pdca/, untracked_outside=[]
+PASS compat cumulative vs task-start a35bd10c: delta confined to .pdca/
+SUMMARY timing_control_signs={0: 1, 16: 0, 256: 0, 4096: 0, 16384: 0, 65536: 0} timing_forced_signs={0: 1, 16: 0, 256: 0, 4096: 0, 16384: 0, 65536: 0}
+RESULT=PASS checks=35 fails=0

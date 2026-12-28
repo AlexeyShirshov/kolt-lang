@@ -1,0 +1,8 @@
+argv=['git', 'rev-parse', 'HEAD']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:03:07Z
+env_overrides={'LD_LIBRARY_PATH': '/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu'}
+---
+b0e56ada0a60f536feee31d1c1eaeedc534a9bf2
+---
+exit=0 utc_end=2026-12-28T00:03:07Z

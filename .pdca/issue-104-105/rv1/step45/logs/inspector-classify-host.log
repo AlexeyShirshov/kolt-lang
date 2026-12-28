@@ -1,0 +1,47 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/build/inspector-out/inspector.dll', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/build/classify-out/classify.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:03:22Z
+env_overrides={}
+---
+assembly=classify.dll
+typerefs-containing-Suppress:
+suppress-typeref-count=0
+type=Clock method=Anchor rva=8272 attrs=[System.Diagnostics.Tracing.EventAttribute] implattrs=0x86 pinvokeImplBit2000=False
+type=Clock method=.ctor rva=8282 attrs=[] implattrs=0x1886 pinvokeImplBit2000=False
+type=Clock method=.cctor rva=8290 attrs=[] implattrs=0x1891 pinvokeImplBit2000=False
+type=Program method=stamp rva=0 attrs=[] implattrs=0x2091 pinvokeImplBit2000=True
+type=Program method=NativeBatch rva=0 attrs=[] implattrs=0x2091 pinvokeImplBit2000=True
+type=Program method=ManagedKernel rva=8304 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Reset rva=8412 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=BufferHash rva=8452 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Main rva=8500 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Decode rva=8668 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Run rva=8824 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=Verify rva=10148 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=Program method=StampCost rva=10704 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=<>c__DisplayClass6_0 method=.ctor rva=11258 attrs=[] implattrs=0x1886 pinvokeImplBit2000=False
+type=<>c__DisplayClass6_0 method=<Decode>b__0 rva=11268 attrs=[] implattrs=0x83 pinvokeImplBit2000=False
+type=<>c__DisplayClass6_0 method=<Decode>b__1 rva=11396 attrs=[] implattrs=0x83 pinvokeImplBit2000=False
+type=<>c__DisplayClass7_0 method=.ctor rva=11528 attrs=[] implattrs=0x1886 pinvokeImplBit2000=False
+type=<>c__DisplayClass7_0 method=<Run>g__Anchor|0 rva=11536 attrs=[] implattrs=0x83 pinvokeImplBit2000=False
+type=<>c__DisplayClass7_0 method=<Run>g__Calibrate|1 rva=11648 attrs=[] implattrs=0x83 pinvokeImplBit2000=False
+type=<>c__DisplayClass7_0 method=<Run>b__2 rva=11788 attrs=[] implattrs=0x83 pinvokeImplBit2000=False
+reflection-type=Program
+refl method=stamp attrs=0x2091 pinvokeImplBit2000=True implflags=0x80 customattrs=[System.Runtime.InteropServices.DllImportAttribute,System.Runtime.InteropServices.PreserveSigAttribute]
+refl method=NativeBatch attrs=0x2091 pinvokeImplBit2000=True implflags=0x80 customattrs=[System.Runtime.InteropServices.DllImportAttribute,System.Runtime.InteropServices.PreserveSigAttribute]
+refl method=ManagedKernel attrs=0x91 pinvokeImplBit2000=False implflags=0x8 customattrs=[]
+refl method=Reset attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=BufferHash attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=Main attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=Decode attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=Run attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=Verify attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=StampCost attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=GetType attrs=0x86 pinvokeImplBit2000=False implflags=0x0 customattrs=[System.Runtime.CompilerServices.NullableContextAttribute,System.Runtime.CompilerServices.IntrinsicAttribute]
+refl method=MemberwiseClone attrs=0x85 pinvokeImplBit2000=False implflags=0x0 customattrs=[System.Runtime.CompilerServices.NullableContextAttribute,System.Runtime.CompilerServices.IntrinsicAttribute]
+refl method=Finalize attrs=0x1C4 pinvokeImplBit2000=False implflags=0x0 customattrs=[System.Runtime.Versioning.NonVersionableAttribute]
+refl method=ToString attrs=0x1C6 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=Equals attrs=0x1C6 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl method=GetHashCode attrs=0x1C6 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+---
+exit=0 utc_end=2026-12-28T00:03:22Z

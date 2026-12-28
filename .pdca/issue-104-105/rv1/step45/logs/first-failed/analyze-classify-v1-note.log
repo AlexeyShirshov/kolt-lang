@@ -1,0 +1,13 @@
+analyze45_classify.py first run (before any analysis output):
+Traceback (most recent call last):
+  File ".../step45/analyze45_classify.py", line 330, in <module>
+    main()
+  File ".../step45/analyze45_classify.py", line 215, in main
+    run_rows.append(summarize(d))
+  File ".../step45/analyze45_classify.py", line 68, in summarize
+    assert log.rstrip().endswith("exit=0"), d
+AssertionError: /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/runsB/r1-0-control-managed
+Cause: analyzer bug only — run.log footer written by run_classify45.py ends
+with "exit=0 utc_end=..." (timing runner format), not bare "exit=0" (step42
+format). Raw traced data untouched; fixed condition to accept the footer,
+rerun exit 0 (problems=[]). No rerun of any measurement.

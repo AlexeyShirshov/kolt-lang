@@ -1,0 +1,26 @@
+argv=['dotnet', 'build', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj', '-c', 'Release', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/build/timing-out']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:02:33Z
+env_overrides={}
+---
+  Determining projects to restore...
+  Restored /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj (in 264 ms).
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/Program.cs(31,46): error CS0103: The name 'WriteEvent' does not exist in the current context [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/Program.cs(123,33): error CS1061: 'Clock' does not contain a definition for 'IsEnabled' and no accessible extension method 'IsEnabled' accepting a first argument of type 'Clock' could be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/Program.cs(173,48): warning CS0420: 'Program.ForcedCalls': a reference to a volatile field will not be treated as volatile [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/Program.cs(186,48): warning CS0420: 'Program.ForcedCalls': a reference to a volatile field will not be treated as volatile [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/Program.cs(196,70): warning CS0420: 'Program.ForcedCalls': a reference to a volatile field will not be treated as volatile [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj]
+
+Build FAILED.
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/Program.cs(173,48): warning CS0420: 'Program.ForcedCalls': a reference to a volatile field will not be treated as volatile [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/Program.cs(186,48): warning CS0420: 'Program.ForcedCalls': a reference to a volatile field will not be treated as volatile [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/Program.cs(196,70): warning CS0420: 'Program.ForcedCalls': a reference to a volatile field will not be treated as volatile [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/Program.cs(31,46): error CS0103: The name 'WriteEvent' does not exist in the current context [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/Program.cs(123,33): error CS1061: 'Clock' does not contain a definition for 'IsEnabled' and no accessible extension method 'IsEnabled' accepting a first argument of type 'Clock' could be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/timing/timing.csproj]
+    3 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:03.39
+---
+exit=1 utc_end=2026-12-28T00:02:36Z

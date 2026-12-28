@@ -1,0 +1,9 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/build/timing-out/timing.dll', 'verify']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:03:12Z
+env_overrides={'DOTNET_TieredCompilation': '0', 'LD_LIBRARY_PATH': '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/build'}
+---
+verify-il,x=1939088510,a0=1891977881,amid=767460489,alast=1939088510,fnv=17200345779834422467
+verify-pinvoke,x=1939088510,a0=1891977881,amid=767460489,alast=1939088510,fnv=17200345779834422467
+---
+exit=0 utc_end=2026-12-28T00:03:12Z

@@ -1,0 +1,8 @@
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--version']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:03:08Z
+env_overrides={'LD_LIBRARY_PATH': '/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu'}
+---
+14.0.0
+---
+exit=0 utc_end=2026-12-28T00:03:08Z
