@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.Tracing;
 using System.IO;
 using System.Runtime;
 using System.Runtime.CompilerServices;
@@ -56,6 +57,38 @@ using System.Threading;
 // conclusion in REPORT.md, not re-executed here).
 // Budget: TryStartNoGCRegion(1048576, disallowFullBlockingGC:true)
 // for both region variants in every cell (see README.md freeze).
+
+// Share phase names, event IDs and outcome codes with the B11 PhaseProbe.
+// The matrix adds worker (-1 = coordinator) and warmup (cycle numbers restart).
+// Markers delimit intervals only; they do not correlate Triggered with Start.
+[EventSource(Name = "Kolt.Issue111.Phase")]
+sealed class MatrixPhaseLog : EventSource
+{
+    [Event(3, Level = EventLevel.Informational)]
+    public void LiveBegin(int cycle, int worker, int warmup) => WriteEvent(3, cycle, worker, warmup);
+    [Event(4, Level = EventLevel.Informational)]
+    public void LiveEnd(int cycle, int worker, int warmup) => WriteEvent(4, cycle, worker, warmup);
+    [Event(5, Level = EventLevel.Informational)]
+    public void EntryBegin(int cycle, int worker, int warmup) => WriteEvent(5, cycle, worker, warmup);
+    [Event(6, Level = EventLevel.Informational)]
+    public void EntryEnd(int cycle, int worker, int warmup, int outcomeCode) => WriteEvent(6, cycle, worker, warmup, outcomeCode);
+    [Event(7, Level = EventLevel.Informational)]
+    public void WindowBegin(int cycle, int worker, int warmup) => WriteEvent(7, cycle, worker, warmup);
+    [Event(8, Level = EventLevel.Informational)]
+    public void WindowEnd(int cycle, int worker, int warmup) => WriteEvent(8, cycle, worker, warmup);
+    [Event(9, Level = EventLevel.Informational)]
+    public void ExitBegin(int cycle, int worker, int warmup) => WriteEvent(9, cycle, worker, warmup);
+    [Event(10, Level = EventLevel.Informational)]
+    public void ExitEnd(int cycle, int worker, int warmup, int outcomeCode) => WriteEvent(10, cycle, worker, warmup, outcomeCode);
+    [Event(11, Level = EventLevel.Informational)]
+    public void PostBegin(int cycle, int worker, int warmup) => WriteEvent(11, cycle, worker, warmup);
+    [Event(12, Level = EventLevel.Informational)]
+    public void PostEnd(int cycle, int worker, int warmup) => WriteEvent(12, cycle, worker, warmup);
+    [Event(15, Level = EventLevel.Informational)]
+    public void WorkBegin(int cycle, int worker, int warmup) => WriteEvent(15, cycle, worker, warmup);
+    [Event(16, Level = EventLevel.Informational)]
+    public void WorkEnd(int cycle, int worker, int warmup) => WriteEvent(16, cycle, worker, warmup);
+}
 
 static class Program
 {
@@ -129,6 +162,7 @@ static class Program
     static string variant;
     static int arrayLen, workers, cycles, warmupCycles;
     static bool forcedRegime;
+    static MatrixPhaseLog phaseLog;
     static Shared shared;
     static List<StepInfo> steps;
     static WorkerData[] workerData;
@@ -157,6 +191,9 @@ static class Program
             Console.WriteLine($"GATE_REFUSED variant={variant} version={Environment.Version} is_server_gc={GCSettings.IsServerGC} max_generation={GC.MaxGeneration} cycles_executed=0");
             return 10;
         }
+
+        if (Environment.GetEnvironmentVariable("KOLT_ISSUE111_PHASE_MARKERS") == "1")
+            phaseLog = new MatrixPhaseLog();
 
         steps = BuildSteps();
         int nSteps = steps.Count;
@@ -225,39 +262,47 @@ static class Program
 
             bool entrySched = variant == "perwindow" || (variant == "amortized" && step.GroupFirst);
             bool exitSched = variant == "perwindow" || (variant == "amortized" && step.GroupLast);
-            string entryOutcome;
+            string entryOutcome = null;
             bool entryOk = false;
             long entry0 = StopwatchT();
-            if (variant == "stock")
+            phaseLog?.EntryBegin(step.Cycle, -1, step.Warmup ? 1 : 0);
+            try
             {
-                entryOutcome = "skipped-stock";
-            }
-            else if (!entrySched)
-            {
-                entryOutcome = "not-scheduled";
-            }
-            else
-            {
-                try
+                if (variant == "stock")
                 {
-                    entryOk = GC.TryStartNoGCRegion(RegionBudgetBytes, disallowFullBlockingGC: true);
-                    entryOutcome = entryOk ? "started" : "returned-false";
-                    if (entryOk)
+                    entryOutcome = "skipped-stock";
+                }
+                else if (!entrySched)
+                {
+                    entryOutcome = "not-scheduled";
+                }
+                else
+                {
+                    try
                     {
-                        attemptSeq++;
-                        currentAttempt = attemptSeq;
-                        regionActive = true;
-                        attemptWindowsWw = 0;
-                        attemptWindowCollection = false;
-                        attemptStartCycle = step.Cycle;
-                        attemptStartWarmup = step.Warmup;
+                        entryOk = GC.TryStartNoGCRegion(RegionBudgetBytes, disallowFullBlockingGC: true);
+                        entryOutcome = entryOk ? "started" : "returned-false";
+                        if (entryOk)
+                        {
+                            attemptSeq++;
+                            currentAttempt = attemptSeq;
+                            regionActive = true;
+                            attemptWindowsWw = 0;
+                            attemptWindowCollection = false;
+                            attemptStartCycle = step.Cycle;
+                            attemptStartWarmup = step.Warmup;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        entryOk = false;
+                        entryOutcome = "threw-" + ex.GetType().Name;
                     }
                 }
-                catch (Exception ex)
-                {
-                    entryOk = false;
-                    entryOutcome = "threw-" + ex.GetType().Name;
-                }
+            }
+            finally
+            {
+                phaseLog?.EntryEnd(step.Cycle, -1, step.Warmup ? 1 : 0, PhaseOutcome(entryOutcome));
             }
             long entry1 = StopwatchT();
             var cAfterEntry = Counts();
@@ -292,32 +337,40 @@ static class Program
 
             long exit0 = StopwatchT();
             long aexit = AllocNow();
-            string exitOutcome;
-            if (variant == "stock")
+            string exitOutcome = null;
+            phaseLog?.ExitBegin(step.Cycle, -1, step.Warmup ? 1 : 0);
+            try
             {
-                exitOutcome = "skipped-stock";
-            }
-            else if (!exitSched)
-            {
-                exitOutcome = "not-scheduled";
-            }
-            else if (!regionActive)
-            {
-                exitOutcome = "not-called-not-started";
-            }
-            else
-            {
-                try
+                if (variant == "stock")
                 {
-                    GC.EndNoGCRegion();
-                    exitOutcome = "ended";
-                    regionActive = false;
+                    exitOutcome = "skipped-stock";
                 }
-                catch (Exception ex)
+                else if (!exitSched)
                 {
-                    exitOutcome = "threw-" + ex.GetType().Name;
-                    regionActive = false;
+                    exitOutcome = "not-scheduled";
                 }
+                else if (!regionActive)
+                {
+                    exitOutcome = "not-called-not-started";
+                }
+                else
+                {
+                    try
+                    {
+                        GC.EndNoGCRegion();
+                        exitOutcome = "ended";
+                        regionActive = false;
+                    }
+                    catch (Exception ex)
+                    {
+                        exitOutcome = "threw-" + ex.GetType().Name;
+                        regionActive = false;
+                    }
+                }
+            }
+            finally
+            {
+                phaseLog?.ExitEnd(step.Cycle, -1, step.Warmup ? 1 : 0, PhaseOutcome(exitOutcome));
             }
             long exit1 = StopwatchT();
             var cAfterExit = Counts();
@@ -360,14 +413,22 @@ static class Program
             string postOutcome;
             if (step.PostSched)
             {
+                phaseLog?.PostBegin(step.Cycle, -1, step.Warmup ? 1 : 0);
                 try
                 {
-                    GC.Collect(2, GCCollectionMode.Forced, blocking: true);
-                    postOutcome = "called-boundary";
+                    try
+                    {
+                        GC.Collect(2, GCCollectionMode.Forced, blocking: true);
+                        postOutcome = "called-boundary";
+                    }
+                    catch (Exception ex)
+                    {
+                        postOutcome = "threw-" + ex.GetType().Name;
+                    }
                 }
-                catch (Exception ex)
+                finally
                 {
-                    postOutcome = "threw-" + ex.GetType().Name;
+                    phaseLog?.PostEnd(step.Cycle, -1, step.Warmup ? 1 : 0);
                 }
             }
             else
@@ -496,16 +557,24 @@ static class Program
                 int scalar;
                 OwnerMarks marks;
                 string err = null;
+                phaseLog?.WorkBegin(step.Cycle, id, step.Warmup ? 1 : 0);
                 try
                 {
-                    bool doLive = step.Live && id == 0;
-                    scalar = RunOwner(doLive, out marks);
+                    try
+                    {
+                        bool doLive = step.Live && id == 0;
+                        scalar = RunOwner(doLive, step, id, out marks);
+                    }
+                    catch (Exception ex)
+                    {
+                        err = ex.GetType().Name;
+                        scalar = -999;
+                        marks = new OwnerMarks { LiveStart = -1, LiveEnd = -1, AllocStart = p0Start, AllocEnd = p0Start, SortStart = p0Start, SortEnd = p0Start, ReadEnd = p0Start };
+                    }
                 }
-                catch (Exception ex)
+                finally
                 {
-                    err = ex.GetType().Name;
-                    scalar = -999;
-                    marks = new OwnerMarks { LiveStart = -1, LiveEnd = -1, AllocStart = p0Start, AllocEnd = p0Start, SortStart = p0Start, SortEnd = p0Start, ReadEnd = p0Start };
+                    phaseLog?.WorkEnd(step.Cycle, id, step.Warmup ? 1 : 0);
                 }
                 long p0End = StopwatchT();
                 wd.P0Start[si] = p0Start;
@@ -541,16 +610,24 @@ static class Program
                 long win0 = StopwatchT();
                 int scalarB;
                 long wa0 = win0, wa1 = win0;
+                phaseLog?.WindowBegin(step.Cycle, id, step.Warmup ? 1 : 0);
                 try
                 {
-                    wa0 = StopwatchT();
-                    scalarB = RunWindow(out wa1);
+                    try
+                    {
+                        wa0 = StopwatchT();
+                        scalarB = RunWindow(out wa1);
+                    }
+                    catch (Exception ex)
+                    {
+                        err = (err == null ? "" : err + "+") + ex.GetType().Name;
+                        scalarB = -999;
+                        wa1 = StopwatchT();
+                    }
                 }
-                catch (Exception ex)
+                finally
                 {
-                    err = (err == null ? "" : err + "+") + ex.GetType().Name;
-                    scalarB = -999;
-                    wa1 = StopwatchT();
+                    phaseLog?.WindowEnd(step.Cycle, id, step.Warmup ? 1 : 0);
                 }
                 long win1 = StopwatchT();
                 wd.Win0[si] = win0;
@@ -583,6 +660,14 @@ static class Program
         }
     }
 
+    static int PhaseOutcome(string outcome) => outcome switch
+    {
+        "skipped-stock" or "not-scheduled" => 0,
+        "started" or "ended" => 1,
+        "returned-false" or "not-called-not-started" => 2,
+        _ => 3,
+    };
+
     static long StopwatchT() => Stopwatch.GetTimestamp();
     static long AllocNow() => GC.GetTotalAllocatedBytes(false);
     static (int, int, int) Counts() => (GC.CollectionCount(0), GC.CollectionCount(1), GC.CollectionCount(2));
@@ -593,7 +678,7 @@ static class Program
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    static int RunOwner(bool doLive, out OwnerMarks marks)
+    static int RunOwner(bool doLive, StepInfo step, int id, out OwnerMarks marks)
     {
         marks = new OwnerMarks { LiveStart = -1, LiveEnd = -1 };
         marks.AllocStart = StopwatchT();
@@ -608,7 +693,15 @@ static class Program
         if (doLive)
         {
             marks.LiveStart = StopwatchT();
-            GC.Collect(2, GCCollectionMode.Forced, blocking: true);
+            phaseLog?.LiveBegin(step.Cycle, id, step.Warmup ? 1 : 0);
+            try
+            {
+                GC.Collect(2, GCCollectionMode.Forced, blocking: true);
+            }
+            finally
+            {
+                phaseLog?.LiveEnd(step.Cycle, id, step.Warmup ? 1 : 0);
+            }
             int s2 = owned[0] + owned[owned.Length - 1];
             marks.LiveEnd = StopwatchT();
             if (s2 != s) return -2;
