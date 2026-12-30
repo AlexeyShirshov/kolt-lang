@@ -94,18 +94,28 @@ static class Program
     const int SweepIters = 500;
     const int LongStressOps = 10000;
 
-    static void Main(string[] args)
+    static int Main(string[] args)
     {
         string? coldMode = null;
+        string? coldBatchMode = null;
+        string? coldSizeArg = null;
         foreach (var arg in args)
         {
             if (arg.StartsWith("--cold-mode="))
                 coldMode = arg.Substring("--cold-mode=".Length);
+            else if (arg.StartsWith("--cold-batch="))
+                coldBatchMode = arg.Substring("--cold-batch=".Length);
+            else if (arg.StartsWith("--size="))
+                coldSizeArg = arg.Substring("--size=".Length);
+        }
+        if (coldBatchMode is not null)
+        {
+            return RunColdBatch(coldBatchMode, coldSizeArg);
         }
         if (coldMode is not null)
         {
             RunColdMode(coldMode);
-            return;
+            return 0;
         }
 
         Console.WriteLine($"#132 pool control: length={Length} iterations={Iterations}");
@@ -134,6 +144,7 @@ static class Program
         Console.WriteLine("outstanding_counter_semantics: counts rentals not yet returned; does not track live borrows; caller must honor ownership.");
 
         Console.WriteLine("ALL CHECKS PASSED");
+        return 0;
     }
 
     static void RunOrdinary()
@@ -772,6 +783,160 @@ static class Program
         _ordinaryEscape = null;
         Console.WriteLine($"ordinary_escape_survives={readable}");
         if (!readable) throw new Exception("ordinary escape not readable");
+    }
+
+    // Step 3 (WG-i/A4 cold only): --cold-batch=<mode> --size=<n>
+    // Fresh-process cold batch: prepare 8 descending arrays OUTSIDE timing
+    // (input preparation, no sorts yet), spot-check descending, then timed:
+    // sort arr0 (first_ns), sort arr1..7 (batch_ns from t0). Verify ascending,
+    // return rents after timing (cleanup untimed). Print ONE COLDREC line.
+    // Program-side valid=true iff sorts_completed==8 (verified sorts);
+    // eligibility (every rented Length==requested, esp. standard) is judged
+    // aggregator-side from the rented lengths. Exit 0 iff sorts_completed==8.
+    // First-use JIT for Array.Sort occurs inside the first-sort timing
+    // (no prior sort in this process); rent/fill JIT is in preparation,
+    // outside timing. Keep --cold-mode unchanged (see RunColdMode below).
+    static int RunColdBatch(string mode, string? sizeArg)
+    {
+        const int batchCount = 8;
+        int size = 0;
+        bool sizeOk = int.TryParse(sizeArg, out size) && size > 0;
+        string normMode = mode;
+        bool isOrdinary = mode == "ordinary";
+        bool isStandard = mode == "standard";
+        bool isExact = mode == "exact" || mode == "exact-pool";
+        if (isExact) normMode = "exact-pool";
+        bool modeOk = isOrdinary || isStandard || isExact;
+
+        var rented = new int[batchCount];
+        var arrs = new int[batchCount][];
+        var epochs = new long[batchCount];
+        ExactSizePool? exactPool = null;
+        ArrayPool<int>? stdPool = null;
+        int sortsCompleted = 0;
+        long firstNs = 0;
+        long batchNs = 0;
+        string reason = "ok";
+
+        if (!modeOk || !sizeOk)
+        {
+            reason = !modeOk ? "bad-mode" : "bad-size";
+            Console.WriteLine($"COLDREC mode={mode} size={(sizeOk ? size.ToString() : (sizeArg ?? ""))} rented= first_sort_ns=0 batch_ns=0 sorts_completed=0 valid=false reason={reason}");
+            return 1;
+        }
+
+        // Preparation outside timing: obtain + descending-fill 8 arrays. No sort yet.
+        if (isStandard)
+        {
+            stdPool = ArrayPool<int>.Shared;
+            for (int i = 0; i < batchCount; i++)
+            {
+                var a = stdPool.Rent(size);
+                arrs[i] = a;
+                rented[i] = a.Length;
+                FillDescending(a, size);
+            }
+        }
+        else if (isExact)
+        {
+            exactPool = new ExactSizePool(size);
+            for (int i = 0; i < batchCount; i++)
+            {
+                var a = exactPool.Rent(out var epoch);
+                arrs[i] = a;
+                epochs[i] = epoch;
+                rented[i] = a.Length;
+                FillDescending(a);
+            }
+        }
+        else // ordinary
+        {
+            for (int i = 0; i < batchCount; i++)
+            {
+                var a = new int[size];
+                arrs[i] = a;
+                rented[i] = a.Length;
+                FillDescending(a);
+            }
+        }
+
+        // Spot-check descending (none sorted yet), outside timing.
+        bool descendingOk = true;
+        for (int i = 0; i < batchCount; i++)
+        {
+            var a = arrs[i];
+            if (a.Length < size || a[0] != size - 1 || a[size - 1] != 0)
+            {
+                descendingOk = false;
+                break;
+            }
+        }
+
+        if (!descendingOk)
+        {
+            reason = "not-descending";
+        }
+        else
+        {
+            try
+            {
+                long t0 = Stopwatch.GetTimestamp();
+                if (isStandard) Array.Sort(arrs[0], 0, size); else Array.Sort(arrs[0]);
+                long t1 = Stopwatch.GetTimestamp();
+                firstNs = (t1 - t0) * 1_000_000_000L / Stopwatch.Frequency;
+                for (int i = 1; i < batchCount; i++)
+                {
+                    if (isStandard) Array.Sort(arrs[i], 0, size); else Array.Sort(arrs[i]);
+                }
+                long t2 = Stopwatch.GetTimestamp();
+                batchNs = (t2 - t0) * 1_000_000_000L / Stopwatch.Frequency;
+                sortsCompleted = batchCount;
+            }
+            catch (Exception ex)
+            {
+                reason = "sort-exception:" + ex.GetType().Name;
+            }
+
+            // Verify ascending (untimed, after t2 captured). sorts_completed
+            // counts only verified sorts, so a verification failure yields <8.
+            if (reason == "ok")
+            {
+                int verified = 0;
+                for (int i = 0; i < batchCount; i++)
+                {
+                    var a = arrs[i];
+                    bool ascending = true;
+                    for (int j = 1; j < size; j++)
+                    {
+                        if (a[j - 1] > a[j]) { ascending = false; break; }
+                    }
+                    if (ascending && a[0] == 0 && a[size - 1] == size - 1)
+                        verified++;
+                }
+                sortsCompleted = verified;
+                if (verified != batchCount)
+                    reason = "not-sorted";
+            }
+            else
+            {
+                sortsCompleted = 0;
+            }
+        }
+
+        // Cleanup untimed: return rents after timing.
+        if (isStandard && stdPool is not null)
+        {
+            for (int i = 0; i < batchCount; i++) stdPool.Return(arrs[i], clearArray: false);
+        }
+        else if (isExact && exactPool is not null)
+        {
+            for (int i = 0; i < batchCount; i++) exactPool.ReturnLease(arrs[i], epochs[i]);
+        }
+
+        bool valid = sortsCompleted == batchCount;
+        if (!valid && reason == "ok") reason = "incomplete";
+        Console.WriteLine($"COLDREC mode={normMode} size={size} rented={string.Join(",", rented)} first_sort_ns={firstNs} batch_ns={batchNs} sorts_completed={sortsCompleted} valid={(valid ? "true" : "false")} reason={reason}");
+        return valid ? 0 : 1;
     }
 
     static void RunColdMode(string mode)

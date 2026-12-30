@@ -207,6 +207,110 @@ process (and first-touch/runtime initialization). It is a first-operation
 measurement, not a steady-state or warm measurement, and not a controlled
 cold-cache measurement. Use for relative/indicative comparison only.
 
+Cross-reference: the Step 3 cold-start benchmark below (200 valid
+fresh-process records per cell) supersedes this 3-sample exploratory
+evidence for WG-i/A4 cold purposes; the 3-sample values above are kept
+separate and are not mixed into the Step 3 aggregates.
+
+## Cold-start benchmark (Step 3)
+
+STEP3-REPORT deliverable (WG-i/A4 cold only; no speedup threshold).
+Evidence: `.pdca/issue-132/step-3/rv1/attempts/n1/cold/{records.jsonl,summary.json,summary.md,runner.log}`
+(per-process records retained); runner
+`.pdca/issue-132/step-3/rv1/attempts/n1/run_cold.py`; independently
+reverified by `verify_summary.py` (`verify.log`, exit 0).
+
+### Definitions and timing boundaries
+
+- Cells: modes `ordinary` (stock `new int[n]`), `standard`
+  (`ArrayPool<int>.Shared`), `exact-pool` (`ExactSizePool.Rent(out epoch)`)
+  x sizes 4096 and 8192 (6 cells). Target 200 valid fresh-process records
+  per cell, max 220 launches per cell (1320 total).
+- Each record is one fresh process launched sequentially (no parallel
+  launches) as `dotnet exec <Probe.dll> --cold-batch=<mode> --size=<n>`
+  (not `dotnet run`), round-robin over cells. No prior sort and no
+  deliberate pool warmup in that process before timing.
+- Outside timing (excluded): process launch; argument parsing; obtaining
+  the 8 arrays (ordinary: `new int[size]` x8; standard:
+  `ArrayPool.Shared.Rent(size)` x8 recording each rented `Length`;
+  exact-pool: `Rent(out epoch)` x8); descending fill to
+  `size-1 .. 0` over the requested elements; spot-check descending
+  (`a[0] == size-1 && a[size-1] == 0`, none sorted yet); exact-pool
+  construction. Rent/fill first-use JIT is therefore in preparation,
+  outside the timed window.
+- Timed ops only: `t0 = Stopwatch.GetTimestamp()`; sort array 0
+  (`Array.Sort(a)`; standard: `Array.Sort(a, 0, size)`); `t1`;
+  `first_sort_ns = (t1-t0)*1e9/Frequency`. Then sort arrays 1..7;
+  `t2`; `batch_ns = (t2-t0)*1e9/Frequency` (first sort included in the
+  batch). First-use JIT for `Array.Sort` is inside the first-sort
+  window (no prior sort in the process).
+- After `t2` (untimed): verify all 8 ascending (first `size` elements,
+  `a[0]==0 && a[size-1]==size-1`); return rents (`ArrayPool.Return` /
+  `ReturnLease` cleanup); print one `COLDREC` line. Program-side
+  `valid=true` iff `sorts_completed==8` (verified sorts); exit 0 iff
+  `sorts_completed==8`.
+- Eligibility/validity (aggregator): a record is valid iff exit 0,
+  `sorts_completed==8`, and every one of the 8 rented lengths equals the
+  requested size — for `standard` this is the required rule that EVERY
+  rent in the batch has observed rented `Length == requested`. Rejected
+  records would be retained with reasons (`exit!=0` / `no-line` /
+  `ineligible` / `incomplete`); none occurred (see table).
+- Aggregates per cell: nearest-rank first-sort p50/p99 over valid
+  records (sorted ascending, rank = ceil(p/100 * N), N=200);
+  cold-start batch throughput = total completed sorts / summed batch
+  elapsed seconds = `(valid*8) / (sum(batch_ns)/1e9)` sorts/s (nanoseconds-to-seconds conversion in the denominator); median
+  `batch_ns` descriptive only. Later sorts in the batch may warm
+  (tiered compilation etc.), so this is labelled cold-start batch
+  throughput, not steady-state throughput.
+
+### Results (n=200 valid per cell)
+
+| cell | valid | rejected | launches | first-sort p50 ns | first-sort p99 ns | cold-start batch throughput sorts/s | median batch_ns | sum batch_ns |
+|---|---|---|---|---|---|---|---|---|
+| ordinary/4096 | 200 | 0 | 200 | 237361 | 412604 | 15081.0 | 509753.0 | 106093573 |
+| ordinary/8192 | 200 | 0 | 200 | 278008 | 390672 | 9360.8 | 832877.5 | 170925130 |
+| standard/4096 | 200 | 0 | 200 | 298908 | 460225 | 13384.1 | 579887.5 | 119545066 |
+| standard/8192 | 200 | 0 | 200 | 339345 | 520459 | 8555.9 | 902580.5 | 187004740 |
+| exact-pool/4096 | 200 | 0 | 200 | 244114 | 372418 | 15373.0 | 494700.0 | 104078621 |
+| exact-pool/8192 | 200 | 0 | 200 | 278559 | 440406 | 9468.4 | 819582.0 | 168982279 |
+
+All 1200 launches were valid (1200/1200 records, 0 rejected in every
+cell; every observed rented length equalled the requested size,
+including all 400 `standard` records x 8 rents). No speedup threshold
+is applied; the table is descriptive.
+
+### Environment and commands
+
+- Host runtime 10.0.12 workstation GC; SDK build 10.0.401
+  (`dotnet --version`); Ubuntu (WSL2), x86_64. HEAD
+  c1021e62d4c870bcb9c36eaf7b0fc9cc98d4e207, branch
+  issue/132-reusable-clr-noescape at run time (see `env.txt`).
+- Build once: `dotnet build Probe.csproj -c Release` (exit 0,
+  `build.log`), DLL
+  `bin/Release/net10.0/Probe.dll` with `Probe.runtimeconfig.json`.
+- Run: `python3 -u .pdca/issue-132/step-3/rv1/attempts/n1/run_cold.py`
+  (sequential `dotnet exec` launches, resumable append to
+  `cold/records.jsonl`). A first invocation exited 2 before any launch
+  (runner root-path bug, `cold/runner.log` head), was fixed, and rerun;
+  no records stem from the failed invocation.
+
+### Limits
+
+- First-use JIT for `Array.Sort` is inside the first-sort window;
+  first-sort latency is not a JIT-free or steady-state figure.
+- Later sorts in a batch may warm; batch throughput is cold-start
+  batch throughput over the initial 8 sorts (first included), not
+  steady-state throughput.
+- p99 at n=200 is the nearest-rank 198th of 200: descriptive only,
+  tail-sensitive, no inferential interval claimed.
+- GC pause and retention were not re-measured in this Step 3
+  cold-batch program (see Limitations / Comparative benchmark above
+  for the separate warm measurements; not carried into this table).
+- The exploratory 3-sample 4096 first-sort values in *Cold-condition
+  evidence (fresh process)* above are labelled separate evidence and
+  are not mixed into these n=200 aggregates.
+- Single host, sequential launches; no controlled cold-cache claim.
+
 ## Limitations
 
 - Pool control is user-space; cannot detect external retention. Retaining a

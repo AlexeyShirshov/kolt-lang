@@ -89,6 +89,37 @@ and `report.md`.
 - No production integration or release commitment. Stage 2 (dedicated GC
   region) remains the target hypothesis and is a separate step.
 
+## Cold-start batch (Step 3, `--cold-batch`)
+
+Fresh-process cold benchmark (WG-i/A4): each process prepares 8
+descending arrays outside timing (`ordinary` = `new`, `standard` =
+`ArrayPool.Shared.Rent(n)` x8 recording lengths, `exact-pool` =
+`ExactSizePool.Rent(out epoch)` x8), spot-checks descending, then times
+sort of array 0 (`first_sort_ns`) and the initial 8-sort batch
+(`batch_ns`, first included; no prior sort / pool warmup). `--cold-mode`
+(single-sort exploratory mode) is unchanged.
+
+```sh
+cd docs/kolt/experiments/issue-132-pool-control
+dotnet build Probe.csproj -c Release
+dotnet exec bin/Release/net10.0/Probe.dll --cold-batch=ordinary --size=4096
+# COLDREC mode=ordinary size=4096 rented=4096,... first_sort_ns=<int> batch_ns=<int> sorts_completed=8 valid=true reason=ok
+```
+
+Full 6-cell sweep (modes ordinary/standard/exact-pool x sizes
+4096/8192; 200 valid fresh-process records per cell, max 220
+launches/cell; sequential, resumable) via the evidence runner:
+
+```sh
+python3 -u .pdca/issue-132/step-3/rv1/attempts/n1/run_cold.py
+# appends cold/records.jsonl, writes cold/summary.{json,md}; logs to cold/runner.log
+```
+
+`standard` is eligible only when EVERY rent has rented length ==
+requested; see `report.md` §Cold-start benchmark (Step 3) for timing
+boundaries, aggregates (nearest-rank p50/p99, cold-start batch
+throughput), environment, and limits.
+
 ## Ownership contract
 
 See [ownership-contract.md](ownership-contract.md) for the ownership/noescape
