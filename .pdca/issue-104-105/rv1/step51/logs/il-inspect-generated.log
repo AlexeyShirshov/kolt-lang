@@ -1,0 +1,609 @@
+argv=['/home/alex/.dotnet/tools/ilspycmd', '-il', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step51/build/generated-out/LendGenerated.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T01:33:09Z
+env_overrides={'DOTNET_ROLL_FORWARD': 'LatestMajor'}
+---
+// IL code: LendGenerated
+.class private auto ansi '<Module>'
+{
+} // end of class <Module>
+
+.class public auto ansi abstract sealed beforefieldinit LendGen.LendGenerated
+	extends [System.Runtime]System.Object
+{
+	// Methods
+	.method private hidebysig static pinvokeimpl("liblendbuf.so" as "acquireShared" cdecl) 
+		int32 Native_acquireShared (
+			int64 buf,
+			int32 len
+		) cil managed preservesig 
+	{
+		.custom instance void [System.Runtime.InteropServices]System.Runtime.InteropServices.UnmanagedCallConvAttribute::.ctor() = (
+			01 00 01 00 53 1d 50 09 43 61 6c 6c 43 6f 6e 76
+			73 01 00 00 00 80 81 53 79 73 74 65 6d 2e 52 75
+			6e 74 69 6d 65 2e 43 6f 6d 70 69 6c 65 72 53 65
+			72 76 69 63 65 73 2e 43 61 6c 6c 43 6f 6e 76 43
+			64 65 63 6c 2c 20 53 79 73 74 65 6d 2e 52 75 6e
+			74 69 6d 65 2c 20 56 65 72 73 69 6f 6e 3d 31 30
+			2e 30 2e 30 2e 30 2c 20 43 75 6c 74 75 72 65 3d
+			6e 65 75 74 72 61 6c 2c 20 50 75 62 6c 69 63 4b
+			65 79 54 6f 6b 65 6e 3d 62 30 33 66 35 66 37 66
+			31 31 64 35 30 61 33 61
+		)
+	} // end of method LendGenerated::Native_acquireShared
+
+	.method private hidebysig static pinvokeimpl("liblendbuf.so" as "acquireMutable" cdecl) 
+		int32 Native_acquireMutable (
+			int64 buf,
+			int32 len
+		) cil managed preservesig 
+	{
+		.custom instance void [System.Runtime.InteropServices]System.Runtime.InteropServices.UnmanagedCallConvAttribute::.ctor() = (
+			01 00 01 00 53 1d 50 09 43 61 6c 6c 43 6f 6e 76
+			73 01 00 00 00 80 81 53 79 73 74 65 6d 2e 52 75
+			6e 74 69 6d 65 2e 43 6f 6d 70 69 6c 65 72 53 65
+			72 76 69 63 65 73 2e 43 61 6c 6c 43 6f 6e 76 43
+			64 65 63 6c 2c 20 53 79 73 74 65 6d 2e 52 75 6e
+			74 69 6d 65 2c 20 56 65 72 73 69 6f 6e 3d 31 30
+			2e 30 2e 30 2e 30 2c 20 43 75 6c 74 75 72 65 3d
+			6e 65 75 74 72 61 6c 2c 20 50 75 62 6c 69 63 4b
+			65 79 54 6f 6b 65 6e 3d 62 30 33 66 35 66 37 66
+			31 31 64 35 30 61 33 61
+		)
+	} // end of method LendGenerated::Native_acquireMutable
+
+	.method private hidebysig static pinvokeimpl("liblendbuf.so" as "releaseLend" cdecl) 
+		int32 Native_releaseLend (
+			int32 token
+		) cil managed preservesig 
+	{
+		.custom instance void [System.Runtime.InteropServices]System.Runtime.InteropServices.UnmanagedCallConvAttribute::.ctor() = (
+			01 00 01 00 53 1d 50 09 43 61 6c 6c 43 6f 6e 76
+			73 01 00 00 00 80 81 53 79 73 74 65 6d 2e 52 75
+			6e 74 69 6d 65 2e 43 6f 6d 70 69 6c 65 72 53 65
+			72 76 69 63 65 73 2e 43 61 6c 6c 43 6f 6e 76 43
+			64 65 63 6c 2c 20 53 79 73 74 65 6d 2e 52 75 6e
+			74 69 6d 65 2c 20 56 65 72 73 69 6f 6e 3d 31 30
+			2e 30 2e 30 2e 30 2c 20 43 75 6c 74 75 72 65 3d
+			6e 65 75 74 72 61 6c 2c 20 50 75 62 6c 69 63 4b
+			65 79 54 6f 6b 65 6e 3d 62 30 33 66 35 66 37 66
+			31 31 64 35 30 61 33 61
+		)
+	} // end of method LendGenerated::Native_releaseLend
+
+	.method private hidebysig static pinvokeimpl("liblendbuf.so" as "sharedRead" cdecl) 
+		int32 Native_sharedRead (
+			int64 buf,
+			int32 len,
+			int32 token
+		) cil managed preservesig 
+	{
+		.custom instance void [System.Runtime.InteropServices]System.Runtime.InteropServices.UnmanagedCallConvAttribute::.ctor() = (
+			01 00 01 00 53 1d 50 09 43 61 6c 6c 43 6f 6e 76
+			73 01 00 00 00 80 81 53 79 73 74 65 6d 2e 52 75
+			6e 74 69 6d 65 2e 43 6f 6d 70 69 6c 65 72 53 65
+			72 76 69 63 65 73 2e 43 61 6c 6c 43 6f 6e 76 43
+			64 65 63 6c 2c 20 53 79 73 74 65 6d 2e 52 75 6e
+			74 69 6d 65 2c 20 56 65 72 73 69 6f 6e 3d 31 30
+			2e 30 2e 30 2e 30 2c 20 43 75 6c 74 75 72 65 3d
+			6e 65 75 74 72 61 6c 2c 20 50 75 62 6c 69 63 4b
+			65 79 54 6f 6b 65 6e 3d 62 30 33 66 35 66 37 66
+			31 31 64 35 30 61 33 61
+		)
+	} // end of method LendGenerated::Native_sharedRead
+
+	.method private hidebysig static pinvokeimpl("liblendbuf.so" as "mutableAdd" cdecl) 
+		int32 Native_mutableAdd (
+			int64 buf,
+			int32 len,
+			int32 token,
+			int32 delta
+		) cil managed preservesig 
+	{
+		.custom instance void [System.Runtime.InteropServices]System.Runtime.InteropServices.UnmanagedCallConvAttribute::.ctor() = (
+			01 00 01 00 53 1d 50 09 43 61 6c 6c 43 6f 6e 76
+			73 01 00 00 00 80 81 53 79 73 74 65 6d 2e 52 75
+			6e 74 69 6d 65 2e 43 6f 6d 70 69 6c 65 72 53 65
+			72 76 69 63 65 73 2e 43 61 6c 6c 43 6f 6e 76 43
+			64 65 63 6c 2c 20 53 79 73 74 65 6d 2e 52 75 6e
+			74 69 6d 65 2c 20 56 65 72 73 69 6f 6e 3d 31 30
+			2e 30 2e 30 2e 30 2c 20 43 75 6c 74 75 72 65 3d
+			6e 65 75 74 72 61 6c 2c 20 50 75 62 6c 69 63 4b
+			65 79 54 6f 6b 65 6e 3d 62 30 33 66 35 66 37 66
+			31 31 64 35 30 61 33 61
+		)
+	} // end of method LendGenerated::Native_mutableAdd
+
+	.method public hidebysig static 
+		int32 sharedCaller (
+			int64 buf,
+			int32 len
+		) cil managed 
+	{
+		// Method begins at RVA 0x2050
+		// Header size: 12
+		// Code size: 509 (0x1fd)
+		.maxstack 4
+		.locals init (
+			[0] int32,
+			[1] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[2] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[3] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[4] int32,
+			[5] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[6] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[7] int32,
+			[8] int32,
+			[9] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+		)
+
+		IL_0000: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+		IL_0005: ldloca.s 1
+		IL_0007: ldc.i4.s 42
+		IL_0009: ldc.i4.2
+		IL_000a: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_000f: ldloca.s 1
+		IL_0011: ldstr "LINK_ENTER caller=sharedCaller buf=0x"
+		IL_0016: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_001b: ldloca.s 1
+		IL_001d: ldarg.0
+		IL_001e: ldstr "X"
+		IL_0023: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+		IL_0028: ldloca.s 1
+		IL_002a: ldstr " len="
+		IL_002f: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0034: ldloca.s 1
+		IL_0036: ldarg.1
+		IL_0037: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+		IL_003c: ldloca.s 1
+		IL_003e: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_0043: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+		IL_0048: ldarg.0
+		IL_0049: ldarg.1
+		IL_004a: call int32 LendGen.LendGenerated::Native_acquireShared(int64, int32)
+		IL_004f: stloc.0
+		IL_0050: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+		IL_0055: ldloca.s 2
+		IL_0057: ldc.i4.s 46
+		IL_0059: ldc.i4.2
+		IL_005a: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_005f: ldloca.s 2
+		IL_0061: ldstr "LINK_ACQUIRE caller=sharedCaller buf=0x"
+		IL_0066: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_006b: ldloca.s 2
+		IL_006d: ldarg.0
+		IL_006e: ldstr "X"
+		IL_0073: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+		IL_0078: ldloca.s 2
+		IL_007a: ldstr " token="
+		IL_007f: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0084: ldloca.s 2
+		IL_0086: ldloc.0
+		IL_0087: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+		IL_008c: ldloca.s 2
+		IL_008e: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_0093: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+		IL_0098: ldloc.0
+		IL_0099: brtrue.s IL_00de
+
+		IL_009b: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+		IL_00a0: ldloca.s 3
+		IL_00a2: ldc.i4.s 97
+		IL_00a4: ldc.i4.1
+		IL_00a5: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_00aa: ldloca.s 3
+		IL_00ac: ldstr "LINK_REFUSAL caller=sharedCaller buf=0x"
+		IL_00b1: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_00b6: ldloca.s 3
+		IL_00b8: ldarg.0
+		IL_00b9: ldstr "X"
+		IL_00be: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+		IL_00c3: ldloca.s 3
+		IL_00c5: ldstr " token=0 code=-21 kernelLaunched=false tokenReleased=false"
+		IL_00ca: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_00cf: ldloca.s 3
+		IL_00d1: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_00d6: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+		IL_00db: ldc.i4.s -21
+		IL_00dd: ret
+
+		IL_00de: nop
+		.try
+		{
+			IL_00df: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+			IL_00e4: ldc.i4.s 69
+			IL_00e6: ldc.i4.2
+			IL_00e7: newobj instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+			IL_00ec: stloc.s 5
+			IL_00ee: ldloca.s 5
+			IL_00f0: ldstr "LINK_KERNEL_ENTER caller=sharedCaller target=sharedRead buf=0x"
+			IL_00f5: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_00fa: ldloca.s 5
+			IL_00fc: ldarg.0
+			IL_00fd: ldstr "X"
+			IL_0102: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+			IL_0107: ldloca.s 5
+			IL_0109: ldstr " token="
+			IL_010e: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_0113: ldloca.s 5
+			IL_0115: ldloc.0
+			IL_0116: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+			IL_011b: ldloca.s 5
+			IL_011d: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+			IL_0122: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+			IL_0127: ldarg.0
+			IL_0128: ldarg.1
+			IL_0129: ldloc.0
+			IL_012a: call int32 LendGen.LendGenerated::Native_sharedRead(int64, int32, int32)
+			IL_012f: stloc.s 4
+			IL_0131: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+			IL_0136: ldc.i4.s 78
+			IL_0138: ldc.i4.3
+			IL_0139: newobj instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+			IL_013e: stloc.s 6
+			IL_0140: ldloca.s 6
+			IL_0142: ldstr "LINK_KERNEL_RETURN caller=sharedCaller target=sharedRead buf=0x"
+			IL_0147: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_014c: ldloca.s 6
+			IL_014e: ldarg.0
+			IL_014f: ldstr "X"
+			IL_0154: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+			IL_0159: ldloca.s 6
+			IL_015b: ldstr " token="
+			IL_0160: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_0165: ldloca.s 6
+			IL_0167: ldloc.0
+			IL_0168: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+			IL_016d: ldloca.s 6
+			IL_016f: ldstr " result="
+			IL_0174: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_0179: ldloca.s 6
+			IL_017b: ldloc.s 4
+			IL_017d: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+			IL_0182: ldloca.s 6
+			IL_0184: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+			IL_0189: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+			IL_018e: ldloc.s 4
+			IL_0190: stloc.s 7
+			IL_0192: leave.s IL_01fa
+		} // end .try
+		finally
+		{
+			IL_0194: ldloc.0
+			IL_0195: call int32 LendGen.LendGenerated::Native_releaseLend(int32)
+			IL_019a: stloc.s 8
+			IL_019c: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+			IL_01a1: ldloca.s 9
+			IL_01a3: ldc.i4.s 56
+			IL_01a5: ldc.i4.3
+			IL_01a6: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+			IL_01ab: ldloca.s 9
+			IL_01ad: ldstr "LINK_RELEASE caller=sharedCaller buf=0x"
+			IL_01b2: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_01b7: ldloca.s 9
+			IL_01b9: ldarg.0
+			IL_01ba: ldstr "X"
+			IL_01bf: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+			IL_01c4: ldloca.s 9
+			IL_01c6: ldstr " token="
+			IL_01cb: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_01d0: ldloca.s 9
+			IL_01d2: ldloc.0
+			IL_01d3: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+			IL_01d8: ldloca.s 9
+			IL_01da: ldstr " released="
+			IL_01df: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_01e4: ldloca.s 9
+			IL_01e6: ldloc.s 8
+			IL_01e8: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+			IL_01ed: ldloca.s 9
+			IL_01ef: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+			IL_01f4: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+			IL_01f9: endfinally
+		} // end handler
+
+		IL_01fa: ldloc.s 7
+		IL_01fc: ret
+	} // end of method LendGenerated::sharedCaller
+
+	.method public hidebysig static 
+		int32 mutableCaller (
+			int64 buf,
+			int32 len,
+			int32 delta
+		) cil managed 
+	{
+		// Method begins at RVA 0x226c
+		// Header size: 12
+		// Code size: 550 (0x226)
+		.maxstack 4
+		.locals init (
+			[0] int32,
+			[1] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[2] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[3] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[4] int32,
+			[5] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[6] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[7] int32,
+			[8] int32,
+			[9] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+		)
+
+		IL_0000: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+		IL_0005: ldloca.s 1
+		IL_0007: ldc.i4.s 50
+		IL_0009: ldc.i4.3
+		IL_000a: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_000f: ldloca.s 1
+		IL_0011: ldstr "LINK_ENTER caller=mutableCaller buf=0x"
+		IL_0016: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_001b: ldloca.s 1
+		IL_001d: ldarg.0
+		IL_001e: ldstr "X"
+		IL_0023: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+		IL_0028: ldloca.s 1
+		IL_002a: ldstr " len="
+		IL_002f: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0034: ldloca.s 1
+		IL_0036: ldarg.1
+		IL_0037: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+		IL_003c: ldloca.s 1
+		IL_003e: ldstr " delta="
+		IL_0043: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0048: ldloca.s 1
+		IL_004a: ldarg.2
+		IL_004b: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+		IL_0050: ldloca.s 1
+		IL_0052: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_0057: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+		IL_005c: ldarg.0
+		IL_005d: ldarg.1
+		IL_005e: call int32 LendGen.LendGenerated::Native_acquireMutable(int64, int32)
+		IL_0063: stloc.0
+		IL_0064: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+		IL_0069: ldloca.s 2
+		IL_006b: ldc.i4.s 47
+		IL_006d: ldc.i4.2
+		IL_006e: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_0073: ldloca.s 2
+		IL_0075: ldstr "LINK_ACQUIRE caller=mutableCaller buf=0x"
+		IL_007a: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_007f: ldloca.s 2
+		IL_0081: ldarg.0
+		IL_0082: ldstr "X"
+		IL_0087: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+		IL_008c: ldloca.s 2
+		IL_008e: ldstr " token="
+		IL_0093: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0098: ldloca.s 2
+		IL_009a: ldloc.0
+		IL_009b: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+		IL_00a0: ldloca.s 2
+		IL_00a2: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_00a7: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+		IL_00ac: ldloc.0
+		IL_00ad: brtrue.s IL_00f2
+
+		IL_00af: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+		IL_00b4: ldloca.s 3
+		IL_00b6: ldc.i4.s 98
+		IL_00b8: ldc.i4.1
+		IL_00b9: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_00be: ldloca.s 3
+		IL_00c0: ldstr "LINK_REFUSAL caller=mutableCaller buf=0x"
+		IL_00c5: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_00ca: ldloca.s 3
+		IL_00cc: ldarg.0
+		IL_00cd: ldstr "X"
+		IL_00d2: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+		IL_00d7: ldloca.s 3
+		IL_00d9: ldstr " token=0 code=-21 kernelLaunched=false tokenReleased=false"
+		IL_00de: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_00e3: ldloca.s 3
+		IL_00e5: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_00ea: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+		IL_00ef: ldc.i4.s -21
+		IL_00f1: ret
+
+		IL_00f2: nop
+		.try
+		{
+			IL_00f3: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+			IL_00f8: ldc.i4.s 77
+			IL_00fa: ldc.i4.3
+			IL_00fb: newobj instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+			IL_0100: stloc.s 5
+			IL_0102: ldloca.s 5
+			IL_0104: ldstr "LINK_KERNEL_ENTER caller=mutableCaller target=mutableAdd buf=0x"
+			IL_0109: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_010e: ldloca.s 5
+			IL_0110: ldarg.0
+			IL_0111: ldstr "X"
+			IL_0116: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+			IL_011b: ldloca.s 5
+			IL_011d: ldstr " token="
+			IL_0122: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_0127: ldloca.s 5
+			IL_0129: ldloc.0
+			IL_012a: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+			IL_012f: ldloca.s 5
+			IL_0131: ldstr " delta="
+			IL_0136: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_013b: ldloca.s 5
+			IL_013d: ldarg.2
+			IL_013e: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+			IL_0143: ldloca.s 5
+			IL_0145: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+			IL_014a: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+			IL_014f: ldarg.0
+			IL_0150: ldarg.1
+			IL_0151: ldloc.0
+			IL_0152: ldarg.2
+			IL_0153: call int32 LendGen.LendGenerated::Native_mutableAdd(int64, int32, int32, int32)
+			IL_0158: stloc.s 4
+			IL_015a: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+			IL_015f: ldc.i4.s 79
+			IL_0161: ldc.i4.3
+			IL_0162: newobj instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+			IL_0167: stloc.s 6
+			IL_0169: ldloca.s 6
+			IL_016b: ldstr "LINK_KERNEL_RETURN caller=mutableCaller target=mutableAdd buf=0x"
+			IL_0170: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_0175: ldloca.s 6
+			IL_0177: ldarg.0
+			IL_0178: ldstr "X"
+			IL_017d: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+			IL_0182: ldloca.s 6
+			IL_0184: ldstr " token="
+			IL_0189: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_018e: ldloca.s 6
+			IL_0190: ldloc.0
+			IL_0191: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+			IL_0196: ldloca.s 6
+			IL_0198: ldstr " result="
+			IL_019d: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_01a2: ldloca.s 6
+			IL_01a4: ldloc.s 4
+			IL_01a6: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+			IL_01ab: ldloca.s 6
+			IL_01ad: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+			IL_01b2: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+			IL_01b7: ldloc.s 4
+			IL_01b9: stloc.s 7
+			IL_01bb: leave.s IL_0223
+		} // end .try
+		finally
+		{
+			IL_01bd: ldloc.0
+			IL_01be: call int32 LendGen.LendGenerated::Native_releaseLend(int32)
+			IL_01c3: stloc.s 8
+			IL_01c5: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+			IL_01ca: ldloca.s 9
+			IL_01cc: ldc.i4.s 57
+			IL_01ce: ldc.i4.3
+			IL_01cf: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+			IL_01d4: ldloca.s 9
+			IL_01d6: ldstr "LINK_RELEASE caller=mutableCaller buf=0x"
+			IL_01db: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_01e0: ldloca.s 9
+			IL_01e2: ldarg.0
+			IL_01e3: ldstr "X"
+			IL_01e8: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0, string)
+			IL_01ed: ldloca.s 9
+			IL_01ef: ldstr " token="
+			IL_01f4: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_01f9: ldloca.s 9
+			IL_01fb: ldloc.0
+			IL_01fc: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+			IL_0201: ldloca.s 9
+			IL_0203: ldstr " released="
+			IL_0208: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+			IL_020d: ldloca.s 9
+			IL_020f: ldloc.s 8
+			IL_0211: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+			IL_0216: ldloca.s 9
+			IL_0218: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+			IL_021d: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+			IL_0222: endfinally
+		} // end handler
+
+		IL_0223: ldloc.s 7
+		IL_0225: ret
+	} // end of method LendGenerated::mutableCaller
+
+	.method public hidebysig static 
+		int32 probeRead (
+			int64 buf,
+			int32 len,
+			int32 token
+		) cil managed 
+	{
+		// Method begins at RVA 0x24b0
+		// Header size: 1
+		// Code size: 9 (0x9)
+		.maxstack 8
+
+		IL_0000: ldarg.0
+		IL_0001: ldarg.1
+		IL_0002: ldarg.2
+		IL_0003: call int32 LendGen.LendGenerated::Native_sharedRead(int64, int32, int32)
+		IL_0008: ret
+	} // end of method LendGenerated::probeRead
+
+	.method public hidebysig static 
+		int32 probeWrite (
+			int64 buf,
+			int32 len,
+			int32 token,
+			int32 delta
+		) cil managed 
+	{
+		// Method begins at RVA 0x24ba
+		// Header size: 1
+		// Code size: 10 (0xa)
+		.maxstack 8
+
+		IL_0000: ldarg.0
+		IL_0001: ldarg.1
+		IL_0002: ldarg.2
+		IL_0003: ldarg.3
+		IL_0004: call int32 LendGen.LendGenerated::Native_mutableAdd(int64, int32, int32, int32)
+		IL_0009: ret
+	} // end of method LendGenerated::probeWrite
+
+	.method public hidebysig static 
+		int32 probeAcquireShared (
+			int64 buf,
+			int32 len
+		) cil managed 
+	{
+		// Method begins at RVA 0x24c5
+		// Header size: 1
+		// Code size: 8 (0x8)
+		.maxstack 8
+
+		IL_0000: ldarg.0
+		IL_0001: ldarg.1
+		IL_0002: call int32 LendGen.LendGenerated::Native_acquireShared(int64, int32)
+		IL_0007: ret
+	} // end of method LendGenerated::probeAcquireShared
+
+	.method public hidebysig static 
+		int32 probeAcquireMutable (
+			int64 buf,
+			int32 len
+		) cil managed 
+	{
+		// Method begins at RVA 0x24ce
+		// Header size: 1
+		// Code size: 8 (0x8)
+		.maxstack 8
+
+		IL_0000: ldarg.0
+		IL_0001: ldarg.1
+		IL_0002: call int32 LendGen.LendGenerated::Native_acquireMutable(int64, int32)
+		IL_0007: ret
+	} // end of method LendGenerated::probeAcquireMutable
+
+	.method public hidebysig static 
+		int32 probeRelease (
+			int32 token
+		) cil managed 
+	{
+		// Method begins at RVA 0x24d7
+		// Header size: 1
+		// Code size: 7 (0x7)
+		.maxstack 8
+
+		IL_0000: ldarg.0
+		IL_0001: call int32 LendGen.LendGenerated::Native_releaseLend(int32)
+		IL_0006: ret
+	} // end of method LendGenerated::probeRelease
+
+} // end of class LendGen.LendGenerated
+
+You are not using the latest version of the tool, please update.
+Latest version is '11.3.0.10298' (yours is '9.1.0.7988')
+---
+exit=0 utc_end=2026-12-28T01:33:09Z

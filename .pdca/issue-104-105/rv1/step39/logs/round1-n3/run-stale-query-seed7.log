@@ -1,0 +1,544 @@
+# run run-stale-query-seed7.log
+recorded_utc_start=2026-12-27T22:12:04Z
+recorded_utc_end=2026-12-27T22:12:04Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step39/build/round1-probe-out/ProbeHost', 'stalereuse', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step39/build/librepeat.so', '7', '9', 'stale-query']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+evidence round1-n3 targeted process on fix-2 library sha256=b2311c2dcd8ac3ff3adb0d1f989776403dbdb7af6eb4dc01b8be8d3a3e6c7987: saved cycle-1 handle (gen1) presented at live cycle 9 (gen9, same slot naturally) via probe kind=stale-query; post-fix2 expectation refusal (query -1 no disclosure) with no state change + normal cycle-9 completion
+exit=0
+--- stdout ---
+SUPERVISOR_START mode=stalereuse seed=7 mainThread=1 mainManagedId=1 mainOsTid=818977 lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step39/build/librepeat.so
+THREAD_A_ENTER name=loop-owner-A thread=4 osTid=818999 managedId=4
+CHECK_PASS threadA name=loop-owner-A expected=loop-owner-A
+HOST_START mode=stalereuse lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step39/build/librepeat.so seed=7 thread=4 osTid=818999
+HOST_LIB_LOADED exports_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0 thread=4 osTid=818999
+BRIDGE_CALLBACKS_REGISTERED
+HOST_CALLBACKS_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+BRIDGE_SET_A_TID a_tid=818999 caller_osTid=818999
+HOST_A_TID_REGISTERED a_tid=818999 thread=4 osTid=818999
+CHECK_PASS threadA identity callingOsTid=818999 aOsTid=818999 expected equal (generated call runs on loop-owner thread A)
+SEQ_BEGIN cycles=9 seedBase=7 pid=818977 mainOsTid=818999 aOsTid=818999 poolSlots=8 liveBefore=0 retiredBefore=0 ownershipActiveBefore=0 ownershipRetainedBefore=0 generationSeqBefore=0
+CHECK_PASS sequential pool slots=8 expected=8 (bounded static token pool, independent of cycle count)
+SEQ_CYCLE_BEGIN cycle=1/9 seed=7 expected=42 prevToken=0x0 prevGeneration=-1 prevHandle=-1 liveBefore=0 thread=4 osTid=818999
+TOKEN_CREATE token=0x7cacf2934480 handle=0x8 generation=1 slot=0 calls=1 live=1 retired=0 ownership_active=1 ownership_retained=1
+BRIDGE_ENTER op=read_async calls=1 read_set=1
+CALLBACK_ENTER invocations_before=0 thread=4 osTid=818999
+CALLBACK_AFTER_READER invocations=1 handle=1 taskId=1 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=818999
+BRIDGE_EXIT op=read_async handle=1 calls=1
+BRIDGE_ENTER op=is_completed handle=1 calls=1
+TASK_QUERY_COMPLETED handle=1 taskId=1 completed=False status=WaitingForActivation queries=1 thread=4 osTid=818999
+BRIDGE_EXIT op=is_completed handle=1 completed=0 calls=1
+BRIDGE_ENTER op=register_continuation handle=1 token=0x7cacf2934480 presented_handle=0x8 calls=1 register_set=1
+CONTINUATION_REGISTERED handle=1 taskId=1 token=0x8 registrations=1 antecedentCompleted=False continuationEnterSoFar=0 thread=4 osTid=818999
+BRIDGE_EXIT op=register_continuation handle=1 ret=1 calls=1
+CORO_PROBE_BEFORE token=0x7cacf2934480 childframe=0x7ca660001050 tid=818999 seq=1 a_tid=818999 match_a=1
+SEQ_YIELD cycle=1 handle=1 taskId=1 token=0x8 generation=1 child=0x7ca660001050 parent=0x5e560c6bbe40 taskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=818999
+CHECK_PASS sequential yield identity cycle=1 parent/token/child/gen=0x5e560c6bbe40/0x8/0x7ca660001050/1 prevGen=-1 expected nonzero with the next sequential generation and a distinct token pointer from the predecessor
+CHECK_PASS sequential pending cycle=1 status=WaitingForActivation outcome/acked/done/claim=0/0/0/0 liveRoots=1 liveTokens=1 ownershipActive=1 expected=WaitingForActivation/0/0/0/0/1/1/1 (genuinely suspended, exactly one active operation)
+CHECK_PASS sequential registration cycle=1 beforeTid=818999 beforeSeq=1 registrations=1 invocations=1 taskId=1 expected=818999/1/1/1/1 with the table task the fixture's latest real Task object (one real pending Task per cycle)
+RESUME_TRACE stage=11 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+RESUME_TRACE stage=5 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+CHECK_PASS sequential ack cycle=1 ackResult=-2147483647 acked=1 outcome=0 claim=0 expected=-2147483647/1/0/0 (yield acknowledged before the gate, claim deferred until outcome)
+LOOP_DISPATCH_EXECUTED item=1 label=payload-checksum length=26 weighted=34653 handle=1 taskState=Pending taskStatus=WaitingForActivation cycle=1 thread=4 osTid=818999
+CHECK_PASS sequential loop dispatch cycle=1 taskState=Pending claim=0 continuationEnter=0 expected=Pending/0/0 (loop-affine work on A while this cycle is still pending)
+CHECK_PASS sequential gate cycle=1 ret=1 expected=1 (the same cycle Task completed exactly once after the ack)
+CLR_CONTINUATION_ENTER handle=1 taskId=1 token=0x8 antecedentStatus=RanToCompletion thread=5 osTid=819000
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=818999 continuationOsTid=819000 thread=5
+CLR_CONTINUATION_IDENTITY handle=1 taskId=1 token=0x8 antecedentTaskObjectId=1 sameAsLateSnapshot=False sameAsGcSnapshot=False antecedentStatus=RanToCompletion thread=5 osTid=819000
+OWNERSHIP_RESUME_ACQUIRED seq=1 token=0x7cacf2934480 osTid=819000 state_before=OPEN state_after=RESUME_HELD
+RESUME_TRACE stage=1 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=6 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=1 child_done=0 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+CORO_PROBE_AFTER token=0x7cacf2934480 childframe=0x7ca660001050 tid=819000 seq=1 a_tid=818999 a_alive=1 distinct=1 procPath=/proc/818977/task/818999
+BRIDGE_ENTER op=is_canceled handle=1 calls=1
+TASK_CANCEL_QUERY handle=1 taskId=1 status=RanToCompletion isCanceled=0 taskIsCanceled=False thread=5 osTid=819000
+BRIDGE_EXIT op=is_canceled handle=1 canceled=0 calls=1
+BRIDGE_ENTER op=is_faulted handle=1 calls=1
+TASK_FAULT_QUERY handle=1 taskId=1 status=RanToCompletion isFaulted=0 thread=5 osTid=819000
+BRIDGE_EXIT op=is_faulted handle=1 faulted=0 calls=1
+BRIDGE_ENTER op=result_i32 handle=1 calls=1
+TASK_RESULT_ENTER handle=1 taskId=1 completed_before_extract=True status=RanToCompletion thread=5 osTid=819000
+TASK_RESULT_EXTRACT handle=1 taskId=1 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=1 thread=5 osTid=819000
+BRIDGE_EXIT op=result_i32 handle=1 value=35 calls=1
+BRIDGE_ENTER op=release handle=1 calls=1
+TASK_RELEASE_CALLBACK handle=1 ret=1 bridge_release_callbacks=1 liveRoots=0 releaseCount=1 thread=5 osTid=819000
+BRIDGE_EXIT op=release handle=1 ret=1 calls=1
+RESUME_TRACE stage=2 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=42 done=0 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=3 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=42 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+OWNERSHIP_RESUME_RELEASED seq=2 token=0x7cacf2934480 osTid=819000 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=1 taskId=1 token=0x8 trampoline_result=42 thread=5 osTid=819000
+SEQ_RESUMED cycle=1 handle=1 taskId=1 token=0x8 generation=1 tokenResult=42 claim=1 resume_count=1 origin=1 done=1 continuationResult=42 continuationOsTid=819000 afterTid=819000 afterSeq=1 loopOsTid=818999 thread=4 osTid=818999
+CHECK_PASS sequential resume cycle=1 signaled=True continuationEnter/After=1/1 continuationResult/tokenResult=42/42 expected=42 claim/resume/origin=1/1/1 expected=1/1/1 with exactly one direct CLR continuation resume of the same frame on a pool thread (afterSeq=1, afterTid=819000)
+CHECK_PASS sequential bridge deltas cycle=1 read/isCompleted/register/isCanceled/isFaulted/result/release=1/1/1/1/1/1/1 expected=1/1/1/1/1/1/1, faultCode/cancelCode deltas 0, token create delta 1 and token release delta 0 pre-cleanup (release counted in cleanup below; one pending operation through the generated path)
+TOKEN_RELEASE token=0x8 generation=1 ret=1 calls=1 claim=1 result=42 live=0 retired=1 ownership_active=0 ownership_retained=1
+TOKEN_RELEASE token=0x8 generation=1 ret=0 calls=1 note=not_live_no_deref live=0 retired=1 ownership_active=0 ownership_retained=1
+RESUME_TRACE stage=13 token=0x8 stale_generation=1 slot=0 presented_generation=1 osTid=818999
+RESUME_TRACE stage=13 token=0x8 stale_generation=1 slot=0 presented_generation=1 osTid=818999
+SEQ_CLEANUP cycle=1 handle=1 token=0x8 generation=1 destroys=2 tokenRelease=1/0 retiredClaim=1 retiredResume=-2147483648 retiredAck=-2147483648 handleSecondRelease=0 liveTokensAfter=0 ownershipActiveAfter=0 retiredAfter=1 ownershipRetainedAfter=1 liveRoots=0 thread=4 osTid=818999
+CHECK_PASS sequential cleanup cycle=1 destroys/tokenRelease/retiredClaim/retiredResume/retiredAck/handleSecond=2/1/0/1/-2147483648/-2147483648/0 expected=2/1/0/1/-2147483648/-2147483648/0 with liveTokens/ownershipActive/liveRoots 0/0/0 at the cycle boundary (frames, rooted handle and token released exactly once after last use, before the next cycle; completed work leaves no active record)
+SEQ_CYCLE_OK cycle=1 completed=1 seed=7 expected=42 result=42 handle=1 taskId=1 token=0x8 generation=1 child=0x7ca660001050 parent=0x5e560c6bbe40 claim=1 resume_count=1 origin=1 continuationOsTid=819000 loopOsTid=818999 liveAfter=0 ownershipActiveAfter=0 retiredAfter=1 ownershipRetainedAfter=1 allocRoots=1 releaseCount=1 bridgeTokenCreate=1 bridgeTokenRelease=1 invocations=1
+SEQ_CYCLE_BEGIN cycle=2/9 seed=8 expected=43 prevToken=0x8 prevGeneration=1 prevHandle=1 liveBefore=0 thread=4 osTid=818999
+TOKEN_CREATE token=0x7cacf29344d8 handle=0x11 generation=2 slot=1 calls=2 live=1 retired=1 ownership_active=1 ownership_retained=2
+BRIDGE_ENTER op=read_async calls=2 read_set=1
+CALLBACK_ENTER invocations_before=1 thread=4 osTid=818999
+CALLBACK_AFTER_READER invocations=2 handle=2 taskId=2 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=818999
+BRIDGE_EXIT op=read_async handle=2 calls=2
+BRIDGE_ENTER op=is_completed handle=2 calls=2
+TASK_QUERY_COMPLETED handle=2 taskId=2 completed=False status=WaitingForActivation queries=2 thread=4 osTid=818999
+BRIDGE_EXIT op=is_completed handle=2 completed=0 calls=2
+BRIDGE_ENTER op=register_continuation handle=2 token=0x7cacf29344d8 presented_handle=0x11 calls=2 register_set=1
+CONTINUATION_REGISTERED handle=2 taskId=2 token=0x11 registrations=2 antecedentCompleted=False continuationEnterSoFar=1 thread=4 osTid=818999
+BRIDGE_EXIT op=register_continuation handle=2 ret=1 calls=2
+CORO_PROBE_BEFORE token=0x7cacf29344d8 childframe=0x7ca660001050 tid=818999 seq=1 a_tid=818999 match_a=1
+SEQ_YIELD cycle=2 handle=2 taskId=2 token=0x11 generation=2 child=0x7ca660001050 parent=0x5e560c6bbe40 taskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=818999
+CHECK_PASS sequential yield identity cycle=2 parent/token/child/gen=0x5e560c6bbe40/0x11/0x7ca660001050/2 prevGen=1 expected nonzero with the next sequential generation and a distinct token pointer from the predecessor
+CHECK_PASS sequential pending cycle=2 status=WaitingForActivation outcome/acked/done/claim=0/0/0/0 liveRoots=1 liveTokens=1 ownershipActive=1 expected=WaitingForActivation/0/0/0/0/1/1/1 (genuinely suspended, exactly one active operation)
+CHECK_PASS sequential registration cycle=2 beforeTid=818999 beforeSeq=1 registrations=2 invocations=2 taskId=2 expected=818999/1/2/2/2 with the table task the fixture's latest real Task object (one real pending Task per cycle)
+RESUME_TRACE stage=11 token=0x7cacf29344d8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+RESUME_TRACE stage=5 token=0x7cacf29344d8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+CHECK_PASS sequential ack cycle=2 ackResult=-2147483647 acked=1 outcome=0 claim=0 expected=-2147483647/1/0/0 (yield acknowledged before the gate, claim deferred until outcome)
+LOOP_DISPATCH_EXECUTED item=1 label=payload-checksum length=26 weighted=34653 handle=2 taskState=Pending taskStatus=WaitingForActivation cycle=2 thread=4 osTid=818999
+CHECK_PASS sequential loop dispatch cycle=2 taskState=Pending claim=0 continuationEnter=1 expected=Pending/0/1 (loop-affine work on A while this cycle is still pending)
+CHECK_PASS sequential gate cycle=2 ret=1 expected=1 (the same cycle Task completed exactly once after the ack)
+CLR_CONTINUATION_ENTER handle=2 taskId=2 token=0x11 antecedentStatus=RanToCompletion thread=5 osTid=819000
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=818999 continuationOsTid=819000 thread=5
+CLR_CONTINUATION_IDENTITY handle=2 taskId=2 token=0x11 antecedentTaskObjectId=2 sameAsLateSnapshot=False sameAsGcSnapshot=False antecedentStatus=RanToCompletion thread=5 osTid=819000
+OWNERSHIP_RESUME_ACQUIRED seq=3 token=0x7cacf29344d8 osTid=819000 state_before=OPEN state_after=RESUME_HELD
+RESUME_TRACE stage=1 token=0x7cacf29344d8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=6 token=0x7cacf29344d8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=1 child_done=0 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+CORO_PROBE_AFTER token=0x7cacf29344d8 childframe=0x7ca660001050 tid=819000 seq=1 a_tid=818999 a_alive=1 distinct=1 procPath=/proc/818977/task/818999
+BRIDGE_ENTER op=is_canceled handle=2 calls=2
+TASK_CANCEL_QUERY handle=2 taskId=2 status=RanToCompletion isCanceled=0 taskIsCanceled=False thread=5 osTid=819000
+BRIDGE_EXIT op=is_canceled handle=2 canceled=0 calls=2
+BRIDGE_ENTER op=is_faulted handle=2 calls=2
+TASK_FAULT_QUERY handle=2 taskId=2 status=RanToCompletion isFaulted=0 thread=5 osTid=819000
+BRIDGE_EXIT op=is_faulted handle=2 faulted=0 calls=2
+BRIDGE_ENTER op=result_i32 handle=2 calls=2
+TASK_RESULT_ENTER handle=2 taskId=2 completed_before_extract=True status=RanToCompletion thread=5 osTid=819000
+TASK_RESULT_EXTRACT handle=2 taskId=2 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=2 thread=5 osTid=819000
+BRIDGE_EXIT op=result_i32 handle=2 value=35 calls=2
+BRIDGE_ENTER op=release handle=2 calls=2
+TASK_RELEASE_CALLBACK handle=2 ret=1 bridge_release_callbacks=2 liveRoots=0 releaseCount=2 thread=5 osTid=819000
+BRIDGE_EXIT op=release handle=2 ret=1 calls=2
+RESUME_TRACE stage=2 token=0x7cacf29344d8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=43 done=0 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=3 token=0x7cacf29344d8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=43 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+OWNERSHIP_RESUME_RELEASED seq=4 token=0x7cacf29344d8 osTid=819000 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=2 taskId=2 token=0x11 trampoline_result=43 thread=5 osTid=819000
+SEQ_RESUMED cycle=2 handle=2 taskId=2 token=0x11 generation=2 tokenResult=43 claim=1 resume_count=1 origin=1 done=1 continuationResult=43 continuationOsTid=819000 afterTid=819000 afterSeq=1 loopOsTid=818999 thread=4 osTid=818999
+CHECK_PASS sequential resume cycle=2 signaled=True continuationEnter/After=2/2 continuationResult/tokenResult=43/43 expected=43 claim/resume/origin=1/1/1 expected=1/1/1 with exactly one direct CLR continuation resume of the same frame on a pool thread (afterSeq=1, afterTid=819000)
+CHECK_PASS sequential bridge deltas cycle=2 read/isCompleted/register/isCanceled/isFaulted/result/release=1/1/1/1/1/1/1 expected=1/1/1/1/1/1/1, faultCode/cancelCode deltas 0, token create delta 1 and token release delta 0 pre-cleanup (release counted in cleanup below; one pending operation through the generated path)
+TOKEN_RELEASE token=0x11 generation=2 ret=1 calls=2 claim=1 result=43 live=0 retired=2 ownership_active=0 ownership_retained=2
+TOKEN_RELEASE token=0x11 generation=2 ret=0 calls=2 note=not_live_no_deref live=0 retired=2 ownership_active=0 ownership_retained=2
+RESUME_TRACE stage=13 token=0x11 stale_generation=1 slot=1 presented_generation=2 osTid=818999
+RESUME_TRACE stage=13 token=0x11 stale_generation=1 slot=1 presented_generation=2 osTid=818999
+SEQ_CLEANUP cycle=2 handle=2 token=0x11 generation=2 destroys=2 tokenRelease=1/0 retiredClaim=1 retiredResume=-2147483648 retiredAck=-2147483648 handleSecondRelease=0 liveTokensAfter=0 ownershipActiveAfter=0 retiredAfter=2 ownershipRetainedAfter=2 liveRoots=0 thread=4 osTid=818999
+CHECK_PASS sequential cleanup cycle=2 destroys/tokenRelease/retiredClaim/retiredResume/retiredAck/handleSecond=2/1/0/1/-2147483648/-2147483648/0 expected=2/1/0/1/-2147483648/-2147483648/0 with liveTokens/ownershipActive/liveRoots 0/0/0 at the cycle boundary (frames, rooted handle and token released exactly once after last use, before the next cycle; completed work leaves no active record)
+SEQ_CYCLE_OK cycle=2 completed=2 seed=8 expected=43 result=43 handle=2 taskId=2 token=0x11 generation=2 child=0x7ca660001050 parent=0x5e560c6bbe40 claim=1 resume_count=1 origin=1 continuationOsTid=819000 loopOsTid=818999 liveAfter=0 ownershipActiveAfter=0 retiredAfter=2 ownershipRetainedAfter=2 allocRoots=2 releaseCount=2 bridgeTokenCreate=2 bridgeTokenRelease=2 invocations=2
+SEQ_CYCLE_BEGIN cycle=3/9 seed=9 expected=44 prevToken=0x11 prevGeneration=2 prevHandle=2 liveBefore=0 thread=4 osTid=818999
+TOKEN_CREATE token=0x7cacf2934530 handle=0x1a generation=3 slot=2 calls=3 live=1 retired=2 ownership_active=1 ownership_retained=3
+BRIDGE_ENTER op=read_async calls=3 read_set=1
+CALLBACK_ENTER invocations_before=2 thread=4 osTid=818999
+CALLBACK_AFTER_READER invocations=3 handle=3 taskId=3 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=818999
+BRIDGE_EXIT op=read_async handle=3 calls=3
+BRIDGE_ENTER op=is_completed handle=3 calls=3
+TASK_QUERY_COMPLETED handle=3 taskId=3 completed=False status=WaitingForActivation queries=3 thread=4 osTid=818999
+BRIDGE_EXIT op=is_completed handle=3 completed=0 calls=3
+BRIDGE_ENTER op=register_continuation handle=3 token=0x7cacf2934530 presented_handle=0x1a calls=3 register_set=1
+CONTINUATION_REGISTERED handle=3 taskId=3 token=0x1a registrations=3 antecedentCompleted=False continuationEnterSoFar=2 thread=4 osTid=818999
+BRIDGE_EXIT op=register_continuation handle=3 ret=1 calls=3
+CORO_PROBE_BEFORE token=0x7cacf2934530 childframe=0x7ca660001050 tid=818999 seq=1 a_tid=818999 match_a=1
+SEQ_YIELD cycle=3 handle=3 taskId=3 token=0x1a generation=3 child=0x7ca660001050 parent=0x5e560c6bbe40 taskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=818999
+CHECK_PASS sequential yield identity cycle=3 parent/token/child/gen=0x5e560c6bbe40/0x1a/0x7ca660001050/3 prevGen=2 expected nonzero with the next sequential generation and a distinct token pointer from the predecessor
+CHECK_PASS sequential pending cycle=3 status=WaitingForActivation outcome/acked/done/claim=0/0/0/0 liveRoots=1 liveTokens=1 ownershipActive=1 expected=WaitingForActivation/0/0/0/0/1/1/1 (genuinely suspended, exactly one active operation)
+CHECK_PASS sequential registration cycle=3 beforeTid=818999 beforeSeq=1 registrations=3 invocations=3 taskId=3 expected=818999/1/3/3/3 with the table task the fixture's latest real Task object (one real pending Task per cycle)
+RESUME_TRACE stage=11 token=0x7cacf2934530 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+RESUME_TRACE stage=5 token=0x7cacf2934530 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+CHECK_PASS sequential ack cycle=3 ackResult=-2147483647 acked=1 outcome=0 claim=0 expected=-2147483647/1/0/0 (yield acknowledged before the gate, claim deferred until outcome)
+LOOP_DISPATCH_EXECUTED item=1 label=payload-checksum length=26 weighted=34653 handle=3 taskState=Pending taskStatus=WaitingForActivation cycle=3 thread=4 osTid=818999
+CHECK_PASS sequential loop dispatch cycle=3 taskState=Pending claim=0 continuationEnter=2 expected=Pending/0/2 (loop-affine work on A while this cycle is still pending)
+CHECK_PASS sequential gate cycle=3 ret=1 expected=1 (the same cycle Task completed exactly once after the ack)
+CLR_CONTINUATION_ENTER handle=3 taskId=3 token=0x1a antecedentStatus=RanToCompletion thread=5 osTid=819000
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=818999 continuationOsTid=819000 thread=5
+CLR_CONTINUATION_IDENTITY handle=3 taskId=3 token=0x1a antecedentTaskObjectId=3 sameAsLateSnapshot=False sameAsGcSnapshot=False antecedentStatus=RanToCompletion thread=5 osTid=819000
+OWNERSHIP_RESUME_ACQUIRED seq=5 token=0x7cacf2934530 osTid=819000 state_before=OPEN state_after=RESUME_HELD
+RESUME_TRACE stage=1 token=0x7cacf2934530 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=6 token=0x7cacf2934530 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=1 child_done=0 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+CORO_PROBE_AFTER token=0x7cacf2934530 childframe=0x7ca660001050 tid=819000 seq=1 a_tid=818999 a_alive=1 distinct=1 procPath=/proc/818977/task/818999
+BRIDGE_ENTER op=is_canceled handle=3 calls=3
+TASK_CANCEL_QUERY handle=3 taskId=3 status=RanToCompletion isCanceled=0 taskIsCanceled=False thread=5 osTid=819000
+BRIDGE_EXIT op=is_canceled handle=3 canceled=0 calls=3
+BRIDGE_ENTER op=is_faulted handle=3 calls=3
+TASK_FAULT_QUERY handle=3 taskId=3 status=RanToCompletion isFaulted=0 thread=5 osTid=819000
+BRIDGE_EXIT op=is_faulted handle=3 faulted=0 calls=3
+BRIDGE_ENTER op=result_i32 handle=3 calls=3
+TASK_RESULT_ENTER handle=3 taskId=3 completed_before_extract=True status=RanToCompletion thread=5 osTid=819000
+TASK_RESULT_EXTRACT handle=3 taskId=3 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=3 thread=5 osTid=819000
+BRIDGE_EXIT op=result_i32 handle=3 value=35 calls=3
+BRIDGE_ENTER op=release handle=3 calls=3
+TASK_RELEASE_CALLBACK handle=3 ret=1 bridge_release_callbacks=3 liveRoots=0 releaseCount=3 thread=5 osTid=819000
+BRIDGE_EXIT op=release handle=3 ret=1 calls=3
+RESUME_TRACE stage=2 token=0x7cacf2934530 child=0x7ca660001050 parent=0x5e560c6bbe40 result=44 done=0 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=3 token=0x7cacf2934530 child=0x7ca660001050 parent=0x5e560c6bbe40 result=44 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+OWNERSHIP_RESUME_RELEASED seq=6 token=0x7cacf2934530 osTid=819000 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=3 taskId=3 token=0x1a trampoline_result=44 thread=5 osTid=819000
+SEQ_RESUMED cycle=3 handle=3 taskId=3 token=0x1a generation=3 tokenResult=44 claim=1 resume_count=1 origin=1 done=1 continuationResult=44 continuationOsTid=819000 afterTid=819000 afterSeq=1 loopOsTid=818999 thread=4 osTid=818999
+CHECK_PASS sequential resume cycle=3 signaled=True continuationEnter/After=3/3 continuationResult/tokenResult=44/44 expected=44 claim/resume/origin=1/1/1 expected=1/1/1 with exactly one direct CLR continuation resume of the same frame on a pool thread (afterSeq=1, afterTid=819000)
+CHECK_PASS sequential bridge deltas cycle=3 read/isCompleted/register/isCanceled/isFaulted/result/release=1/1/1/1/1/1/1 expected=1/1/1/1/1/1/1, faultCode/cancelCode deltas 0, token create delta 1 and token release delta 0 pre-cleanup (release counted in cleanup below; one pending operation through the generated path)
+TOKEN_RELEASE token=0x1a generation=3 ret=1 calls=3 claim=1 result=44 live=0 retired=3 ownership_active=0 ownership_retained=3
+TOKEN_RELEASE token=0x1a generation=3 ret=0 calls=3 note=not_live_no_deref live=0 retired=3 ownership_active=0 ownership_retained=3
+RESUME_TRACE stage=13 token=0x1a stale_generation=1 slot=2 presented_generation=3 osTid=818999
+RESUME_TRACE stage=13 token=0x1a stale_generation=1 slot=2 presented_generation=3 osTid=818999
+SEQ_CLEANUP cycle=3 handle=3 token=0x1a generation=3 destroys=2 tokenRelease=1/0 retiredClaim=1 retiredResume=-2147483648 retiredAck=-2147483648 handleSecondRelease=0 liveTokensAfter=0 ownershipActiveAfter=0 retiredAfter=3 ownershipRetainedAfter=3 liveRoots=0 thread=4 osTid=818999
+CHECK_PASS sequential cleanup cycle=3 destroys/tokenRelease/retiredClaim/retiredResume/retiredAck/handleSecond=2/1/0/1/-2147483648/-2147483648/0 expected=2/1/0/1/-2147483648/-2147483648/0 with liveTokens/ownershipActive/liveRoots 0/0/0 at the cycle boundary (frames, rooted handle and token released exactly once after last use, before the next cycle; completed work leaves no active record)
+SEQ_CYCLE_OK cycle=3 completed=3 seed=9 expected=44 result=44 handle=3 taskId=3 token=0x1a generation=3 child=0x7ca660001050 parent=0x5e560c6bbe40 claim=1 resume_count=1 origin=1 continuationOsTid=819000 loopOsTid=818999 liveAfter=0 ownershipActiveAfter=0 retiredAfter=3 ownershipRetainedAfter=3 allocRoots=3 releaseCount=3 bridgeTokenCreate=3 bridgeTokenRelease=3 invocations=3
+SEQ_CYCLE_BEGIN cycle=4/9 seed=10 expected=45 prevToken=0x1a prevGeneration=3 prevHandle=3 liveBefore=0 thread=4 osTid=818999
+TOKEN_CREATE token=0x7cacf2934588 handle=0x23 generation=4 slot=3 calls=4 live=1 retired=3 ownership_active=1 ownership_retained=4
+BRIDGE_ENTER op=read_async calls=4 read_set=1
+CALLBACK_ENTER invocations_before=3 thread=4 osTid=818999
+CALLBACK_AFTER_READER invocations=4 handle=4 taskId=4 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=818999
+BRIDGE_EXIT op=read_async handle=4 calls=4
+BRIDGE_ENTER op=is_completed handle=4 calls=4
+TASK_QUERY_COMPLETED handle=4 taskId=4 completed=False status=WaitingForActivation queries=4 thread=4 osTid=818999
+BRIDGE_EXIT op=is_completed handle=4 completed=0 calls=4
+BRIDGE_ENTER op=register_continuation handle=4 token=0x7cacf2934588 presented_handle=0x23 calls=4 register_set=1
+CONTINUATION_REGISTERED handle=4 taskId=4 token=0x23 registrations=4 antecedentCompleted=False continuationEnterSoFar=3 thread=4 osTid=818999
+BRIDGE_EXIT op=register_continuation handle=4 ret=1 calls=4
+CORO_PROBE_BEFORE token=0x7cacf2934588 childframe=0x7ca660001050 tid=818999 seq=1 a_tid=818999 match_a=1
+SEQ_YIELD cycle=4 handle=4 taskId=4 token=0x23 generation=4 child=0x7ca660001050 parent=0x5e560c6bbe40 taskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=818999
+CHECK_PASS sequential yield identity cycle=4 parent/token/child/gen=0x5e560c6bbe40/0x23/0x7ca660001050/4 prevGen=3 expected nonzero with the next sequential generation and a distinct token pointer from the predecessor
+CHECK_PASS sequential pending cycle=4 status=WaitingForActivation outcome/acked/done/claim=0/0/0/0 liveRoots=1 liveTokens=1 ownershipActive=1 expected=WaitingForActivation/0/0/0/0/1/1/1 (genuinely suspended, exactly one active operation)
+CHECK_PASS sequential registration cycle=4 beforeTid=818999 beforeSeq=1 registrations=4 invocations=4 taskId=4 expected=818999/1/4/4/4 with the table task the fixture's latest real Task object (one real pending Task per cycle)
+RESUME_TRACE stage=11 token=0x7cacf2934588 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+RESUME_TRACE stage=5 token=0x7cacf2934588 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+CHECK_PASS sequential ack cycle=4 ackResult=-2147483647 acked=1 outcome=0 claim=0 expected=-2147483647/1/0/0 (yield acknowledged before the gate, claim deferred until outcome)
+LOOP_DISPATCH_EXECUTED item=1 label=payload-checksum length=26 weighted=34653 handle=4 taskState=Pending taskStatus=WaitingForActivation cycle=4 thread=4 osTid=818999
+CHECK_PASS sequential loop dispatch cycle=4 taskState=Pending claim=0 continuationEnter=3 expected=Pending/0/3 (loop-affine work on A while this cycle is still pending)
+CHECK_PASS sequential gate cycle=4 ret=1 expected=1 (the same cycle Task completed exactly once after the ack)
+CLR_CONTINUATION_ENTER handle=4 taskId=4 token=0x23 antecedentStatus=RanToCompletion thread=5 osTid=819000
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=818999 continuationOsTid=819000 thread=5
+CLR_CONTINUATION_IDENTITY handle=4 taskId=4 token=0x23 antecedentTaskObjectId=4 sameAsLateSnapshot=False sameAsGcSnapshot=False antecedentStatus=RanToCompletion thread=5 osTid=819000
+OWNERSHIP_RESUME_ACQUIRED seq=7 token=0x7cacf2934588 osTid=819000 state_before=OPEN state_after=RESUME_HELD
+RESUME_TRACE stage=1 token=0x7cacf2934588 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=6 token=0x7cacf2934588 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=1 child_done=0 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+CORO_PROBE_AFTER token=0x7cacf2934588 childframe=0x7ca660001050 tid=819000 seq=1 a_tid=818999 a_alive=1 distinct=1 procPath=/proc/818977/task/818999
+BRIDGE_ENTER op=is_canceled handle=4 calls=4
+TASK_CANCEL_QUERY handle=4 taskId=4 status=RanToCompletion isCanceled=0 taskIsCanceled=False thread=5 osTid=819000
+BRIDGE_EXIT op=is_canceled handle=4 canceled=0 calls=4
+BRIDGE_ENTER op=is_faulted handle=4 calls=4
+TASK_FAULT_QUERY handle=4 taskId=4 status=RanToCompletion isFaulted=0 thread=5 osTid=819000
+BRIDGE_EXIT op=is_faulted handle=4 faulted=0 calls=4
+BRIDGE_ENTER op=result_i32 handle=4 calls=4
+TASK_RESULT_ENTER handle=4 taskId=4 completed_before_extract=True status=RanToCompletion thread=5 osTid=819000
+TASK_RESULT_EXTRACT handle=4 taskId=4 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=4 thread=5 osTid=819000
+BRIDGE_EXIT op=result_i32 handle=4 value=35 calls=4
+BRIDGE_ENTER op=release handle=4 calls=4
+TASK_RELEASE_CALLBACK handle=4 ret=1 bridge_release_callbacks=4 liveRoots=0 releaseCount=4 thread=5 osTid=819000
+BRIDGE_EXIT op=release handle=4 ret=1 calls=4
+RESUME_TRACE stage=2 token=0x7cacf2934588 child=0x7ca660001050 parent=0x5e560c6bbe40 result=45 done=0 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=3 token=0x7cacf2934588 child=0x7ca660001050 parent=0x5e560c6bbe40 result=45 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+OWNERSHIP_RESUME_RELEASED seq=8 token=0x7cacf2934588 osTid=819000 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=4 taskId=4 token=0x23 trampoline_result=45 thread=5 osTid=819000
+SEQ_RESUMED cycle=4 handle=4 taskId=4 token=0x23 generation=4 tokenResult=45 claim=1 resume_count=1 origin=1 done=1 continuationResult=45 continuationOsTid=819000 afterTid=819000 afterSeq=1 loopOsTid=818999 thread=4 osTid=818999
+CHECK_PASS sequential resume cycle=4 signaled=True continuationEnter/After=4/4 continuationResult/tokenResult=45/45 expected=45 claim/resume/origin=1/1/1 expected=1/1/1 with exactly one direct CLR continuation resume of the same frame on a pool thread (afterSeq=1, afterTid=819000)
+CHECK_PASS sequential bridge deltas cycle=4 read/isCompleted/register/isCanceled/isFaulted/result/release=1/1/1/1/1/1/1 expected=1/1/1/1/1/1/1, faultCode/cancelCode deltas 0, token create delta 1 and token release delta 0 pre-cleanup (release counted in cleanup below; one pending operation through the generated path)
+TOKEN_RELEASE token=0x23 generation=4 ret=1 calls=4 claim=1 result=45 live=0 retired=4 ownership_active=0 ownership_retained=4
+TOKEN_RELEASE token=0x23 generation=4 ret=0 calls=4 note=not_live_no_deref live=0 retired=4 ownership_active=0 ownership_retained=4
+RESUME_TRACE stage=13 token=0x23 stale_generation=1 slot=3 presented_generation=4 osTid=818999
+RESUME_TRACE stage=13 token=0x23 stale_generation=1 slot=3 presented_generation=4 osTid=818999
+SEQ_CLEANUP cycle=4 handle=4 token=0x23 generation=4 destroys=2 tokenRelease=1/0 retiredClaim=1 retiredResume=-2147483648 retiredAck=-2147483648 handleSecondRelease=0 liveTokensAfter=0 ownershipActiveAfter=0 retiredAfter=4 ownershipRetainedAfter=4 liveRoots=0 thread=4 osTid=818999
+CHECK_PASS sequential cleanup cycle=4 destroys/tokenRelease/retiredClaim/retiredResume/retiredAck/handleSecond=2/1/0/1/-2147483648/-2147483648/0 expected=2/1/0/1/-2147483648/-2147483648/0 with liveTokens/ownershipActive/liveRoots 0/0/0 at the cycle boundary (frames, rooted handle and token released exactly once after last use, before the next cycle; completed work leaves no active record)
+SEQ_CYCLE_OK cycle=4 completed=4 seed=10 expected=45 result=45 handle=4 taskId=4 token=0x23 generation=4 child=0x7ca660001050 parent=0x5e560c6bbe40 claim=1 resume_count=1 origin=1 continuationOsTid=819000 loopOsTid=818999 liveAfter=0 ownershipActiveAfter=0 retiredAfter=4 ownershipRetainedAfter=4 allocRoots=4 releaseCount=4 bridgeTokenCreate=4 bridgeTokenRelease=4 invocations=4
+SEQ_CYCLE_BEGIN cycle=5/9 seed=11 expected=46 prevToken=0x23 prevGeneration=4 prevHandle=4 liveBefore=0 thread=4 osTid=818999
+TOKEN_CREATE token=0x7cacf29345e0 handle=0x2c generation=5 slot=4 calls=5 live=1 retired=4 ownership_active=1 ownership_retained=5
+BRIDGE_ENTER op=read_async calls=5 read_set=1
+CALLBACK_ENTER invocations_before=4 thread=4 osTid=818999
+CALLBACK_AFTER_READER invocations=5 handle=5 taskId=5 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=818999
+BRIDGE_EXIT op=read_async handle=5 calls=5
+BRIDGE_ENTER op=is_completed handle=5 calls=5
+TASK_QUERY_COMPLETED handle=5 taskId=5 completed=False status=WaitingForActivation queries=5 thread=4 osTid=818999
+BRIDGE_EXIT op=is_completed handle=5 completed=0 calls=5
+BRIDGE_ENTER op=register_continuation handle=5 token=0x7cacf29345e0 presented_handle=0x2c calls=5 register_set=1
+CONTINUATION_REGISTERED handle=5 taskId=5 token=0x2c registrations=5 antecedentCompleted=False continuationEnterSoFar=4 thread=4 osTid=818999
+BRIDGE_EXIT op=register_continuation handle=5 ret=1 calls=5
+CORO_PROBE_BEFORE token=0x7cacf29345e0 childframe=0x7ca660001050 tid=818999 seq=1 a_tid=818999 match_a=1
+SEQ_YIELD cycle=5 handle=5 taskId=5 token=0x2c generation=5 child=0x7ca660001050 parent=0x5e560c6bbe40 taskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=818999
+CHECK_PASS sequential yield identity cycle=5 parent/token/child/gen=0x5e560c6bbe40/0x2c/0x7ca660001050/5 prevGen=4 expected nonzero with the next sequential generation and a distinct token pointer from the predecessor
+CHECK_PASS sequential pending cycle=5 status=WaitingForActivation outcome/acked/done/claim=0/0/0/0 liveRoots=1 liveTokens=1 ownershipActive=1 expected=WaitingForActivation/0/0/0/0/1/1/1 (genuinely suspended, exactly one active operation)
+CHECK_PASS sequential registration cycle=5 beforeTid=818999 beforeSeq=1 registrations=5 invocations=5 taskId=5 expected=818999/1/5/5/5 with the table task the fixture's latest real Task object (one real pending Task per cycle)
+RESUME_TRACE stage=11 token=0x7cacf29345e0 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+RESUME_TRACE stage=5 token=0x7cacf29345e0 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+CHECK_PASS sequential ack cycle=5 ackResult=-2147483647 acked=1 outcome=0 claim=0 expected=-2147483647/1/0/0 (yield acknowledged before the gate, claim deferred until outcome)
+LOOP_DISPATCH_EXECUTED item=1 label=payload-checksum length=26 weighted=34653 handle=5 taskState=Pending taskStatus=WaitingForActivation cycle=5 thread=4 osTid=818999
+CHECK_PASS sequential loop dispatch cycle=5 taskState=Pending claim=0 continuationEnter=4 expected=Pending/0/4 (loop-affine work on A while this cycle is still pending)
+CHECK_PASS sequential gate cycle=5 ret=1 expected=1 (the same cycle Task completed exactly once after the ack)
+CLR_CONTINUATION_ENTER handle=5 taskId=5 token=0x2c antecedentStatus=RanToCompletion thread=5 osTid=819000
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=818999 continuationOsTid=819000 thread=5
+CLR_CONTINUATION_IDENTITY handle=5 taskId=5 token=0x2c antecedentTaskObjectId=5 sameAsLateSnapshot=False sameAsGcSnapshot=False antecedentStatus=RanToCompletion thread=5 osTid=819000
+OWNERSHIP_RESUME_ACQUIRED seq=9 token=0x7cacf29345e0 osTid=819000 state_before=OPEN state_after=RESUME_HELD
+RESUME_TRACE stage=1 token=0x7cacf29345e0 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=6 token=0x7cacf29345e0 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=1 child_done=0 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+CORO_PROBE_AFTER token=0x7cacf29345e0 childframe=0x7ca660001050 tid=819000 seq=1 a_tid=818999 a_alive=1 distinct=1 procPath=/proc/818977/task/818999
+BRIDGE_ENTER op=is_canceled handle=5 calls=5
+TASK_CANCEL_QUERY handle=5 taskId=5 status=RanToCompletion isCanceled=0 taskIsCanceled=False thread=5 osTid=819000
+BRIDGE_EXIT op=is_canceled handle=5 canceled=0 calls=5
+BRIDGE_ENTER op=is_faulted handle=5 calls=5
+TASK_FAULT_QUERY handle=5 taskId=5 status=RanToCompletion isFaulted=0 thread=5 osTid=819000
+BRIDGE_EXIT op=is_faulted handle=5 faulted=0 calls=5
+BRIDGE_ENTER op=result_i32 handle=5 calls=5
+TASK_RESULT_ENTER handle=5 taskId=5 completed_before_extract=True status=RanToCompletion thread=5 osTid=819000
+TASK_RESULT_EXTRACT handle=5 taskId=5 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=5 thread=5 osTid=819000
+BRIDGE_EXIT op=result_i32 handle=5 value=35 calls=5
+BRIDGE_ENTER op=release handle=5 calls=5
+TASK_RELEASE_CALLBACK handle=5 ret=1 bridge_release_callbacks=5 liveRoots=0 releaseCount=5 thread=5 osTid=819000
+BRIDGE_EXIT op=release handle=5 ret=1 calls=5
+RESUME_TRACE stage=2 token=0x7cacf29345e0 child=0x7ca660001050 parent=0x5e560c6bbe40 result=46 done=0 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=3 token=0x7cacf29345e0 child=0x7ca660001050 parent=0x5e560c6bbe40 result=46 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+OWNERSHIP_RESUME_RELEASED seq=10 token=0x7cacf29345e0 osTid=819000 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=5 taskId=5 token=0x2c trampoline_result=46 thread=5 osTid=819000
+SEQ_RESUMED cycle=5 handle=5 taskId=5 token=0x2c generation=5 tokenResult=46 claim=1 resume_count=1 origin=1 done=1 continuationResult=46 continuationOsTid=819000 afterTid=819000 afterSeq=1 loopOsTid=818999 thread=4 osTid=818999
+CHECK_PASS sequential resume cycle=5 signaled=True continuationEnter/After=5/5 continuationResult/tokenResult=46/46 expected=46 claim/resume/origin=1/1/1 expected=1/1/1 with exactly one direct CLR continuation resume of the same frame on a pool thread (afterSeq=1, afterTid=819000)
+CHECK_PASS sequential bridge deltas cycle=5 read/isCompleted/register/isCanceled/isFaulted/result/release=1/1/1/1/1/1/1 expected=1/1/1/1/1/1/1, faultCode/cancelCode deltas 0, token create delta 1 and token release delta 0 pre-cleanup (release counted in cleanup below; one pending operation through the generated path)
+TOKEN_RELEASE token=0x2c generation=5 ret=1 calls=5 claim=1 result=46 live=0 retired=5 ownership_active=0 ownership_retained=5
+TOKEN_RELEASE token=0x2c generation=5 ret=0 calls=5 note=not_live_no_deref live=0 retired=5 ownership_active=0 ownership_retained=5
+RESUME_TRACE stage=13 token=0x2c stale_generation=1 slot=4 presented_generation=5 osTid=818999
+RESUME_TRACE stage=13 token=0x2c stale_generation=1 slot=4 presented_generation=5 osTid=818999
+SEQ_CLEANUP cycle=5 handle=5 token=0x2c generation=5 destroys=2 tokenRelease=1/0 retiredClaim=1 retiredResume=-2147483648 retiredAck=-2147483648 handleSecondRelease=0 liveTokensAfter=0 ownershipActiveAfter=0 retiredAfter=5 ownershipRetainedAfter=5 liveRoots=0 thread=4 osTid=818999
+CHECK_PASS sequential cleanup cycle=5 destroys/tokenRelease/retiredClaim/retiredResume/retiredAck/handleSecond=2/1/0/1/-2147483648/-2147483648/0 expected=2/1/0/1/-2147483648/-2147483648/0 with liveTokens/ownershipActive/liveRoots 0/0/0 at the cycle boundary (frames, rooted handle and token released exactly once after last use, before the next cycle; completed work leaves no active record)
+SEQ_CYCLE_OK cycle=5 completed=5 seed=11 expected=46 result=46 handle=5 taskId=5 token=0x2c generation=5 child=0x7ca660001050 parent=0x5e560c6bbe40 claim=1 resume_count=1 origin=1 continuationOsTid=819000 loopOsTid=818999 liveAfter=0 ownershipActiveAfter=0 retiredAfter=5 ownershipRetainedAfter=5 allocRoots=5 releaseCount=5 bridgeTokenCreate=5 bridgeTokenRelease=5 invocations=5
+SEQ_CYCLE_BEGIN cycle=6/9 seed=12 expected=47 prevToken=0x2c prevGeneration=5 prevHandle=5 liveBefore=0 thread=4 osTid=818999
+TOKEN_CREATE token=0x7cacf2934638 handle=0x35 generation=6 slot=5 calls=6 live=1 retired=5 ownership_active=1 ownership_retained=6
+BRIDGE_ENTER op=read_async calls=6 read_set=1
+CALLBACK_ENTER invocations_before=5 thread=4 osTid=818999
+CALLBACK_AFTER_READER invocations=6 handle=6 taskId=6 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=818999
+BRIDGE_EXIT op=read_async handle=6 calls=6
+BRIDGE_ENTER op=is_completed handle=6 calls=6
+TASK_QUERY_COMPLETED handle=6 taskId=6 completed=False status=WaitingForActivation queries=6 thread=4 osTid=818999
+BRIDGE_EXIT op=is_completed handle=6 completed=0 calls=6
+BRIDGE_ENTER op=register_continuation handle=6 token=0x7cacf2934638 presented_handle=0x35 calls=6 register_set=1
+CONTINUATION_REGISTERED handle=6 taskId=6 token=0x35 registrations=6 antecedentCompleted=False continuationEnterSoFar=5 thread=4 osTid=818999
+BRIDGE_EXIT op=register_continuation handle=6 ret=1 calls=6
+CORO_PROBE_BEFORE token=0x7cacf2934638 childframe=0x7ca660001050 tid=818999 seq=1 a_tid=818999 match_a=1
+SEQ_YIELD cycle=6 handle=6 taskId=6 token=0x35 generation=6 child=0x7ca660001050 parent=0x5e560c6bbe40 taskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=818999
+CHECK_PASS sequential yield identity cycle=6 parent/token/child/gen=0x5e560c6bbe40/0x35/0x7ca660001050/6 prevGen=5 expected nonzero with the next sequential generation and a distinct token pointer from the predecessor
+CHECK_PASS sequential pending cycle=6 status=WaitingForActivation outcome/acked/done/claim=0/0/0/0 liveRoots=1 liveTokens=1 ownershipActive=1 expected=WaitingForActivation/0/0/0/0/1/1/1 (genuinely suspended, exactly one active operation)
+CHECK_PASS sequential registration cycle=6 beforeTid=818999 beforeSeq=1 registrations=6 invocations=6 taskId=6 expected=818999/1/6/6/6 with the table task the fixture's latest real Task object (one real pending Task per cycle)
+RESUME_TRACE stage=11 token=0x7cacf2934638 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+RESUME_TRACE stage=5 token=0x7cacf2934638 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+CHECK_PASS sequential ack cycle=6 ackResult=-2147483647 acked=1 outcome=0 claim=0 expected=-2147483647/1/0/0 (yield acknowledged before the gate, claim deferred until outcome)
+LOOP_DISPATCH_EXECUTED item=1 label=payload-checksum length=26 weighted=34653 handle=6 taskState=Pending taskStatus=WaitingForActivation cycle=6 thread=4 osTid=818999
+CHECK_PASS sequential loop dispatch cycle=6 taskState=Pending claim=0 continuationEnter=5 expected=Pending/0/5 (loop-affine work on A while this cycle is still pending)
+CHECK_PASS sequential gate cycle=6 ret=1 expected=1 (the same cycle Task completed exactly once after the ack)
+CLR_CONTINUATION_ENTER handle=6 taskId=6 token=0x35 antecedentStatus=RanToCompletion thread=5 osTid=819000
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=818999 continuationOsTid=819000 thread=5
+CLR_CONTINUATION_IDENTITY handle=6 taskId=6 token=0x35 antecedentTaskObjectId=6 sameAsLateSnapshot=False sameAsGcSnapshot=False antecedentStatus=RanToCompletion thread=5 osTid=819000
+OWNERSHIP_RESUME_ACQUIRED seq=11 token=0x7cacf2934638 osTid=819000 state_before=OPEN state_after=RESUME_HELD
+RESUME_TRACE stage=1 token=0x7cacf2934638 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=6 token=0x7cacf2934638 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=1 child_done=0 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+CORO_PROBE_AFTER token=0x7cacf2934638 childframe=0x7ca660001050 tid=819000 seq=1 a_tid=818999 a_alive=1 distinct=1 procPath=/proc/818977/task/818999
+BRIDGE_ENTER op=is_canceled handle=6 calls=6
+TASK_CANCEL_QUERY handle=6 taskId=6 status=RanToCompletion isCanceled=0 taskIsCanceled=False thread=5 osTid=819000
+BRIDGE_EXIT op=is_canceled handle=6 canceled=0 calls=6
+BRIDGE_ENTER op=is_faulted handle=6 calls=6
+TASK_FAULT_QUERY handle=6 taskId=6 status=RanToCompletion isFaulted=0 thread=5 osTid=819000
+BRIDGE_EXIT op=is_faulted handle=6 faulted=0 calls=6
+BRIDGE_ENTER op=result_i32 handle=6 calls=6
+TASK_RESULT_ENTER handle=6 taskId=6 completed_before_extract=True status=RanToCompletion thread=5 osTid=819000
+TASK_RESULT_EXTRACT handle=6 taskId=6 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=6 thread=5 osTid=819000
+BRIDGE_EXIT op=result_i32 handle=6 value=35 calls=6
+BRIDGE_ENTER op=release handle=6 calls=6
+TASK_RELEASE_CALLBACK handle=6 ret=1 bridge_release_callbacks=6 liveRoots=0 releaseCount=6 thread=5 osTid=819000
+BRIDGE_EXIT op=release handle=6 ret=1 calls=6
+RESUME_TRACE stage=2 token=0x7cacf2934638 child=0x7ca660001050 parent=0x5e560c6bbe40 result=47 done=0 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=3 token=0x7cacf2934638 child=0x7ca660001050 parent=0x5e560c6bbe40 result=47 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+OWNERSHIP_RESUME_RELEASED seq=12 token=0x7cacf2934638 osTid=819000 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=6 taskId=6 token=0x35 trampoline_result=47 thread=5 osTid=819000
+SEQ_RESUMED cycle=6 handle=6 taskId=6 token=0x35 generation=6 tokenResult=47 claim=1 resume_count=1 origin=1 done=1 continuationResult=47 continuationOsTid=819000 afterTid=819000 afterSeq=1 loopOsTid=818999 thread=4 osTid=818999
+CHECK_PASS sequential resume cycle=6 signaled=True continuationEnter/After=6/6 continuationResult/tokenResult=47/47 expected=47 claim/resume/origin=1/1/1 expected=1/1/1 with exactly one direct CLR continuation resume of the same frame on a pool thread (afterSeq=1, afterTid=819000)
+CHECK_PASS sequential bridge deltas cycle=6 read/isCompleted/register/isCanceled/isFaulted/result/release=1/1/1/1/1/1/1 expected=1/1/1/1/1/1/1, faultCode/cancelCode deltas 0, token create delta 1 and token release delta 0 pre-cleanup (release counted in cleanup below; one pending operation through the generated path)
+TOKEN_RELEASE token=0x35 generation=6 ret=1 calls=6 claim=1 result=47 live=0 retired=6 ownership_active=0 ownership_retained=6
+TOKEN_RELEASE token=0x35 generation=6 ret=0 calls=6 note=not_live_no_deref live=0 retired=6 ownership_active=0 ownership_retained=6
+RESUME_TRACE stage=13 token=0x35 stale_generation=1 slot=5 presented_generation=6 osTid=818999
+RESUME_TRACE stage=13 token=0x35 stale_generation=1 slot=5 presented_generation=6 osTid=818999
+SEQ_CLEANUP cycle=6 handle=6 token=0x35 generation=6 destroys=2 tokenRelease=1/0 retiredClaim=1 retiredResume=-2147483648 retiredAck=-2147483648 handleSecondRelease=0 liveTokensAfter=0 ownershipActiveAfter=0 retiredAfter=6 ownershipRetainedAfter=6 liveRoots=0 thread=4 osTid=818999
+CHECK_PASS sequential cleanup cycle=6 destroys/tokenRelease/retiredClaim/retiredResume/retiredAck/handleSecond=2/1/0/1/-2147483648/-2147483648/0 expected=2/1/0/1/-2147483648/-2147483648/0 with liveTokens/ownershipActive/liveRoots 0/0/0 at the cycle boundary (frames, rooted handle and token released exactly once after last use, before the next cycle; completed work leaves no active record)
+SEQ_CYCLE_OK cycle=6 completed=6 seed=12 expected=47 result=47 handle=6 taskId=6 token=0x35 generation=6 child=0x7ca660001050 parent=0x5e560c6bbe40 claim=1 resume_count=1 origin=1 continuationOsTid=819000 loopOsTid=818999 liveAfter=0 ownershipActiveAfter=0 retiredAfter=6 ownershipRetainedAfter=6 allocRoots=6 releaseCount=6 bridgeTokenCreate=6 bridgeTokenRelease=6 invocations=6
+SEQ_CYCLE_BEGIN cycle=7/9 seed=13 expected=48 prevToken=0x35 prevGeneration=6 prevHandle=6 liveBefore=0 thread=4 osTid=818999
+TOKEN_CREATE token=0x7cacf2934690 handle=0x3e generation=7 slot=6 calls=7 live=1 retired=6 ownership_active=1 ownership_retained=7
+BRIDGE_ENTER op=read_async calls=7 read_set=1
+CALLBACK_ENTER invocations_before=6 thread=4 osTid=818999
+CALLBACK_AFTER_READER invocations=7 handle=7 taskId=7 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=818999
+BRIDGE_EXIT op=read_async handle=7 calls=7
+BRIDGE_ENTER op=is_completed handle=7 calls=7
+TASK_QUERY_COMPLETED handle=7 taskId=7 completed=False status=WaitingForActivation queries=7 thread=4 osTid=818999
+BRIDGE_EXIT op=is_completed handle=7 completed=0 calls=7
+BRIDGE_ENTER op=register_continuation handle=7 token=0x7cacf2934690 presented_handle=0x3e calls=7 register_set=1
+CONTINUATION_REGISTERED handle=7 taskId=7 token=0x3e registrations=7 antecedentCompleted=False continuationEnterSoFar=6 thread=4 osTid=818999
+BRIDGE_EXIT op=register_continuation handle=7 ret=1 calls=7
+CORO_PROBE_BEFORE token=0x7cacf2934690 childframe=0x7ca660001050 tid=818999 seq=1 a_tid=818999 match_a=1
+SEQ_YIELD cycle=7 handle=7 taskId=7 token=0x3e generation=7 child=0x7ca660001050 parent=0x5e560c6bbe40 taskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=818999
+CHECK_PASS sequential yield identity cycle=7 parent/token/child/gen=0x5e560c6bbe40/0x3e/0x7ca660001050/7 prevGen=6 expected nonzero with the next sequential generation and a distinct token pointer from the predecessor
+CHECK_PASS sequential pending cycle=7 status=WaitingForActivation outcome/acked/done/claim=0/0/0/0 liveRoots=1 liveTokens=1 ownershipActive=1 expected=WaitingForActivation/0/0/0/0/1/1/1 (genuinely suspended, exactly one active operation)
+CHECK_PASS sequential registration cycle=7 beforeTid=818999 beforeSeq=1 registrations=7 invocations=7 taskId=7 expected=818999/1/7/7/7 with the table task the fixture's latest real Task object (one real pending Task per cycle)
+RESUME_TRACE stage=11 token=0x7cacf2934690 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+RESUME_TRACE stage=5 token=0x7cacf2934690 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+CHECK_PASS sequential ack cycle=7 ackResult=-2147483647 acked=1 outcome=0 claim=0 expected=-2147483647/1/0/0 (yield acknowledged before the gate, claim deferred until outcome)
+LOOP_DISPATCH_EXECUTED item=1 label=payload-checksum length=26 weighted=34653 handle=7 taskState=Pending taskStatus=WaitingForActivation cycle=7 thread=4 osTid=818999
+CHECK_PASS sequential loop dispatch cycle=7 taskState=Pending claim=0 continuationEnter=6 expected=Pending/0/6 (loop-affine work on A while this cycle is still pending)
+CHECK_PASS sequential gate cycle=7 ret=1 expected=1 (the same cycle Task completed exactly once after the ack)
+CLR_CONTINUATION_ENTER handle=7 taskId=7 token=0x3e antecedentStatus=RanToCompletion thread=5 osTid=819000
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=818999 continuationOsTid=819000 thread=5
+CLR_CONTINUATION_IDENTITY handle=7 taskId=7 token=0x3e antecedentTaskObjectId=7 sameAsLateSnapshot=False sameAsGcSnapshot=False antecedentStatus=RanToCompletion thread=5 osTid=819000
+OWNERSHIP_RESUME_ACQUIRED seq=13 token=0x7cacf2934690 osTid=819000 state_before=OPEN state_after=RESUME_HELD
+RESUME_TRACE stage=1 token=0x7cacf2934690 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=6 token=0x7cacf2934690 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=1 child_done=0 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+CORO_PROBE_AFTER token=0x7cacf2934690 childframe=0x7ca660001050 tid=819000 seq=1 a_tid=818999 a_alive=1 distinct=1 procPath=/proc/818977/task/818999
+BRIDGE_ENTER op=is_canceled handle=7 calls=7
+TASK_CANCEL_QUERY handle=7 taskId=7 status=RanToCompletion isCanceled=0 taskIsCanceled=False thread=5 osTid=819000
+BRIDGE_EXIT op=is_canceled handle=7 canceled=0 calls=7
+BRIDGE_ENTER op=is_faulted handle=7 calls=7
+TASK_FAULT_QUERY handle=7 taskId=7 status=RanToCompletion isFaulted=0 thread=5 osTid=819000
+BRIDGE_EXIT op=is_faulted handle=7 faulted=0 calls=7
+BRIDGE_ENTER op=result_i32 handle=7 calls=7
+TASK_RESULT_ENTER handle=7 taskId=7 completed_before_extract=True status=RanToCompletion thread=5 osTid=819000
+TASK_RESULT_EXTRACT handle=7 taskId=7 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=7 thread=5 osTid=819000
+BRIDGE_EXIT op=result_i32 handle=7 value=35 calls=7
+BRIDGE_ENTER op=release handle=7 calls=7
+TASK_RELEASE_CALLBACK handle=7 ret=1 bridge_release_callbacks=7 liveRoots=0 releaseCount=7 thread=5 osTid=819000
+BRIDGE_EXIT op=release handle=7 ret=1 calls=7
+RESUME_TRACE stage=2 token=0x7cacf2934690 child=0x7ca660001050 parent=0x5e560c6bbe40 result=48 done=0 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=3 token=0x7cacf2934690 child=0x7ca660001050 parent=0x5e560c6bbe40 result=48 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+OWNERSHIP_RESUME_RELEASED seq=14 token=0x7cacf2934690 osTid=819000 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=7 taskId=7 token=0x3e trampoline_result=48 thread=5 osTid=819000
+SEQ_RESUMED cycle=7 handle=7 taskId=7 token=0x3e generation=7 tokenResult=48 claim=1 resume_count=1 origin=1 done=1 continuationResult=48 continuationOsTid=819000 afterTid=819000 afterSeq=1 loopOsTid=818999 thread=4 osTid=818999
+CHECK_PASS sequential resume cycle=7 signaled=True continuationEnter/After=7/7 continuationResult/tokenResult=48/48 expected=48 claim/resume/origin=1/1/1 expected=1/1/1 with exactly one direct CLR continuation resume of the same frame on a pool thread (afterSeq=1, afterTid=819000)
+CHECK_PASS sequential bridge deltas cycle=7 read/isCompleted/register/isCanceled/isFaulted/result/release=1/1/1/1/1/1/1 expected=1/1/1/1/1/1/1, faultCode/cancelCode deltas 0, token create delta 1 and token release delta 0 pre-cleanup (release counted in cleanup below; one pending operation through the generated path)
+TOKEN_RELEASE token=0x3e generation=7 ret=1 calls=7 claim=1 result=48 live=0 retired=7 ownership_active=0 ownership_retained=7
+TOKEN_RELEASE token=0x3e generation=7 ret=0 calls=7 note=not_live_no_deref live=0 retired=7 ownership_active=0 ownership_retained=7
+RESUME_TRACE stage=13 token=0x3e stale_generation=1 slot=6 presented_generation=7 osTid=818999
+RESUME_TRACE stage=13 token=0x3e stale_generation=1 slot=6 presented_generation=7 osTid=818999
+SEQ_CLEANUP cycle=7 handle=7 token=0x3e generation=7 destroys=2 tokenRelease=1/0 retiredClaim=1 retiredResume=-2147483648 retiredAck=-2147483648 handleSecondRelease=0 liveTokensAfter=0 ownershipActiveAfter=0 retiredAfter=7 ownershipRetainedAfter=7 liveRoots=0 thread=4 osTid=818999
+CHECK_PASS sequential cleanup cycle=7 destroys/tokenRelease/retiredClaim/retiredResume/retiredAck/handleSecond=2/1/0/1/-2147483648/-2147483648/0 expected=2/1/0/1/-2147483648/-2147483648/0 with liveTokens/ownershipActive/liveRoots 0/0/0 at the cycle boundary (frames, rooted handle and token released exactly once after last use, before the next cycle; completed work leaves no active record)
+SEQ_CYCLE_OK cycle=7 completed=7 seed=13 expected=48 result=48 handle=7 taskId=7 token=0x3e generation=7 child=0x7ca660001050 parent=0x5e560c6bbe40 claim=1 resume_count=1 origin=1 continuationOsTid=819000 loopOsTid=818999 liveAfter=0 ownershipActiveAfter=0 retiredAfter=7 ownershipRetainedAfter=7 allocRoots=7 releaseCount=7 bridgeTokenCreate=7 bridgeTokenRelease=7 invocations=7
+SEQ_CYCLE_BEGIN cycle=8/9 seed=14 expected=49 prevToken=0x3e prevGeneration=7 prevHandle=7 liveBefore=0 thread=4 osTid=818999
+TOKEN_CREATE token=0x7cacf29346e8 handle=0x47 generation=8 slot=7 calls=8 live=1 retired=7 ownership_active=1 ownership_retained=8
+BRIDGE_ENTER op=read_async calls=8 read_set=1
+CALLBACK_ENTER invocations_before=7 thread=4 osTid=818999
+CALLBACK_AFTER_READER invocations=8 handle=8 taskId=8 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=818999
+BRIDGE_EXIT op=read_async handle=8 calls=8
+BRIDGE_ENTER op=is_completed handle=8 calls=8
+TASK_QUERY_COMPLETED handle=8 taskId=8 completed=False status=WaitingForActivation queries=8 thread=4 osTid=818999
+BRIDGE_EXIT op=is_completed handle=8 completed=0 calls=8
+BRIDGE_ENTER op=register_continuation handle=8 token=0x7cacf29346e8 presented_handle=0x47 calls=8 register_set=1
+CONTINUATION_REGISTERED handle=8 taskId=8 token=0x47 registrations=8 antecedentCompleted=False continuationEnterSoFar=7 thread=4 osTid=818999
+BRIDGE_EXIT op=register_continuation handle=8 ret=1 calls=8
+CORO_PROBE_BEFORE token=0x7cacf29346e8 childframe=0x7ca660001050 tid=818999 seq=1 a_tid=818999 match_a=1
+SEQ_YIELD cycle=8 handle=8 taskId=8 token=0x47 generation=8 child=0x7ca660001050 parent=0x5e560c6bbe40 taskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=818999
+CHECK_PASS sequential yield identity cycle=8 parent/token/child/gen=0x5e560c6bbe40/0x47/0x7ca660001050/8 prevGen=7 expected nonzero with the next sequential generation and a distinct token pointer from the predecessor
+CHECK_PASS sequential pending cycle=8 status=WaitingForActivation outcome/acked/done/claim=0/0/0/0 liveRoots=1 liveTokens=1 ownershipActive=1 expected=WaitingForActivation/0/0/0/0/1/1/1 (genuinely suspended, exactly one active operation)
+CHECK_PASS sequential registration cycle=8 beforeTid=818999 beforeSeq=1 registrations=8 invocations=8 taskId=8 expected=818999/1/8/8/8 with the table task the fixture's latest real Task object (one real pending Task per cycle)
+RESUME_TRACE stage=11 token=0x7cacf29346e8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+RESUME_TRACE stage=5 token=0x7cacf29346e8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+CHECK_PASS sequential ack cycle=8 ackResult=-2147483647 acked=1 outcome=0 claim=0 expected=-2147483647/1/0/0 (yield acknowledged before the gate, claim deferred until outcome)
+LOOP_DISPATCH_EXECUTED item=1 label=payload-checksum length=26 weighted=34653 handle=8 taskState=Pending taskStatus=WaitingForActivation cycle=8 thread=4 osTid=818999
+CHECK_PASS sequential loop dispatch cycle=8 taskState=Pending claim=0 continuationEnter=7 expected=Pending/0/7 (loop-affine work on A while this cycle is still pending)
+CHECK_PASS sequential gate cycle=8 ret=1 expected=1 (the same cycle Task completed exactly once after the ack)
+CLR_CONTINUATION_ENTER handle=8 taskId=8 token=0x47 antecedentStatus=RanToCompletion thread=5 osTid=819000
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=818999 continuationOsTid=819000 thread=5
+CLR_CONTINUATION_IDENTITY handle=8 taskId=8 token=0x47 antecedentTaskObjectId=8 sameAsLateSnapshot=False sameAsGcSnapshot=False antecedentStatus=RanToCompletion thread=5 osTid=819000
+OWNERSHIP_RESUME_ACQUIRED seq=15 token=0x7cacf29346e8 osTid=819000 state_before=OPEN state_after=RESUME_HELD
+RESUME_TRACE stage=1 token=0x7cacf29346e8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=6 token=0x7cacf29346e8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=1 child_done=0 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+CORO_PROBE_AFTER token=0x7cacf29346e8 childframe=0x7ca660001050 tid=819000 seq=1 a_tid=818999 a_alive=1 distinct=1 procPath=/proc/818977/task/818999
+BRIDGE_ENTER op=is_canceled handle=8 calls=8
+TASK_CANCEL_QUERY handle=8 taskId=8 status=RanToCompletion isCanceled=0 taskIsCanceled=False thread=5 osTid=819000
+BRIDGE_EXIT op=is_canceled handle=8 canceled=0 calls=8
+BRIDGE_ENTER op=is_faulted handle=8 calls=8
+TASK_FAULT_QUERY handle=8 taskId=8 status=RanToCompletion isFaulted=0 thread=5 osTid=819000
+BRIDGE_EXIT op=is_faulted handle=8 faulted=0 calls=8
+BRIDGE_ENTER op=result_i32 handle=8 calls=8
+TASK_RESULT_ENTER handle=8 taskId=8 completed_before_extract=True status=RanToCompletion thread=5 osTid=819000
+TASK_RESULT_EXTRACT handle=8 taskId=8 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=8 thread=5 osTid=819000
+BRIDGE_EXIT op=result_i32 handle=8 value=35 calls=8
+BRIDGE_ENTER op=release handle=8 calls=8
+TASK_RELEASE_CALLBACK handle=8 ret=1 bridge_release_callbacks=8 liveRoots=0 releaseCount=8 thread=5 osTid=819000
+BRIDGE_EXIT op=release handle=8 ret=1 calls=8
+RESUME_TRACE stage=2 token=0x7cacf29346e8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=49 done=0 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=3 token=0x7cacf29346e8 child=0x7ca660001050 parent=0x5e560c6bbe40 result=49 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+OWNERSHIP_RESUME_RELEASED seq=16 token=0x7cacf29346e8 osTid=819000 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=8 taskId=8 token=0x47 trampoline_result=49 thread=5 osTid=819000
+SEQ_RESUMED cycle=8 handle=8 taskId=8 token=0x47 generation=8 tokenResult=49 claim=1 resume_count=1 origin=1 done=1 continuationResult=49 continuationOsTid=819000 afterTid=819000 afterSeq=1 loopOsTid=818999 thread=4 osTid=818999
+CHECK_PASS sequential resume cycle=8 signaled=True continuationEnter/After=8/8 continuationResult/tokenResult=49/49 expected=49 claim/resume/origin=1/1/1 expected=1/1/1 with exactly one direct CLR continuation resume of the same frame on a pool thread (afterSeq=1, afterTid=819000)
+CHECK_PASS sequential bridge deltas cycle=8 read/isCompleted/register/isCanceled/isFaulted/result/release=1/1/1/1/1/1/1 expected=1/1/1/1/1/1/1, faultCode/cancelCode deltas 0, token create delta 1 and token release delta 0 pre-cleanup (release counted in cleanup below; one pending operation through the generated path)
+TOKEN_RELEASE token=0x47 generation=8 ret=1 calls=8 claim=1 result=49 live=0 retired=8 ownership_active=0 ownership_retained=8
+TOKEN_RELEASE token=0x47 generation=8 ret=0 calls=8 note=not_live_no_deref live=0 retired=8 ownership_active=0 ownership_retained=8
+RESUME_TRACE stage=13 token=0x47 stale_generation=1 slot=7 presented_generation=8 osTid=818999
+RESUME_TRACE stage=13 token=0x47 stale_generation=1 slot=7 presented_generation=8 osTid=818999
+SEQ_CLEANUP cycle=8 handle=8 token=0x47 generation=8 destroys=2 tokenRelease=1/0 retiredClaim=1 retiredResume=-2147483648 retiredAck=-2147483648 handleSecondRelease=0 liveTokensAfter=0 ownershipActiveAfter=0 retiredAfter=8 ownershipRetainedAfter=8 liveRoots=0 thread=4 osTid=818999
+CHECK_PASS sequential cleanup cycle=8 destroys/tokenRelease/retiredClaim/retiredResume/retiredAck/handleSecond=2/1/0/1/-2147483648/-2147483648/0 expected=2/1/0/1/-2147483648/-2147483648/0 with liveTokens/ownershipActive/liveRoots 0/0/0 at the cycle boundary (frames, rooted handle and token released exactly once after last use, before the next cycle; completed work leaves no active record)
+SEQ_CYCLE_OK cycle=8 completed=8 seed=14 expected=49 result=49 handle=8 taskId=8 token=0x47 generation=8 child=0x7ca660001050 parent=0x5e560c6bbe40 claim=1 resume_count=1 origin=1 continuationOsTid=819000 loopOsTid=818999 liveAfter=0 ownershipActiveAfter=0 retiredAfter=8 ownershipRetainedAfter=8 allocRoots=8 releaseCount=8 bridgeTokenCreate=8 bridgeTokenRelease=8 invocations=8
+SEQ_CYCLE_BEGIN cycle=9/9 seed=15 expected=50 prevToken=0x47 prevGeneration=8 prevHandle=8 liveBefore=0 thread=4 osTid=818999
+TOKEN_CREATE token=0x7cacf2934480 handle=0x48 generation=9 slot=0 calls=9 live=1 retired=7 ownership_active=1 ownership_retained=8
+BRIDGE_ENTER op=read_async calls=9 read_set=1
+CALLBACK_ENTER invocations_before=8 thread=4 osTid=818999
+CALLBACK_AFTER_READER invocations=9 handle=9 taskId=9 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=818999
+BRIDGE_EXIT op=read_async handle=9 calls=9
+BRIDGE_ENTER op=is_completed handle=9 calls=9
+TASK_QUERY_COMPLETED handle=9 taskId=9 completed=False status=WaitingForActivation queries=9 thread=4 osTid=818999
+BRIDGE_EXIT op=is_completed handle=9 completed=0 calls=9
+BRIDGE_ENTER op=register_continuation handle=9 token=0x7cacf2934480 presented_handle=0x48 calls=9 register_set=1
+CONTINUATION_REGISTERED handle=9 taskId=9 token=0x48 registrations=9 antecedentCompleted=False continuationEnterSoFar=8 thread=4 osTid=818999
+BRIDGE_EXIT op=register_continuation handle=9 ret=1 calls=9
+CORO_PROBE_BEFORE token=0x7cacf2934480 childframe=0x7ca660001050 tid=818999 seq=1 a_tid=818999 match_a=1
+SEQ_YIELD cycle=9 handle=9 taskId=9 token=0x48 generation=9 child=0x7ca660001050 parent=0x5e560c6bbe40 taskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=818999
+CHECK_PASS sequential yield identity cycle=9 parent/token/child/gen=0x5e560c6bbe40/0x48/0x7ca660001050/9 prevGen=8 expected nonzero with the next sequential generation and a distinct token pointer from the predecessor
+CHECK_PASS sequential pending cycle=9 status=WaitingForActivation outcome/acked/done/claim=0/0/0/0 liveRoots=1 liveTokens=1 ownershipActive=1 expected=WaitingForActivation/0/0/0/0/1/1/1 (genuinely suspended, exactly one active operation)
+CHECK_PASS sequential registration cycle=9 beforeTid=818999 beforeSeq=1 registrations=9 invocations=9 taskId=9 expected=818999/1/9/9/9 with the table task the fixture's latest real Task object (one real pending Task per cycle)
+STALE_BEFORE cycle=9 probe=stale-query savedToken=0x8 savedGeneration=1 savedGenObserved=-1 genMatchesSaved=False savedIsRetired=-1 savedRetiredClaim=-1 savedOwnershipState=-1 curToken=0x48 curGeneration=9 samePointerAsSaved=False curClaim=0 curOutcome=0 curAcked=0 curTaskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=818999
+STALE_QUERY_PROBE cycle=9 savedToken=0x8 savedGeneration=1 observedGeneration=-1 generationMatchesSaved=False isRetired=-1 retiredClaim=-1 ownershipState=-1 curClaim=0 curOutcome=0 curAcked=0 curTaskStatus=WaitingForActivation liveTokensAfter=1 ownershipActiveAfter=1 note=query_only_no_state_changing_entry_presented
+RESUME_TRACE stage=11 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+RESUME_TRACE stage=5 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=818999
+CHECK_PASS sequential ack cycle=9 ackResult=-2147483647 acked=1 outcome=0 claim=0 expected=-2147483647/1/0/0 (yield acknowledged before the gate, claim deferred until outcome)
+LOOP_DISPATCH_EXECUTED item=1 label=payload-checksum length=26 weighted=34653 handle=9 taskState=Pending taskStatus=WaitingForActivation cycle=9 thread=4 osTid=818999
+CHECK_PASS sequential loop dispatch cycle=9 taskState=Pending claim=0 continuationEnter=8 expected=Pending/0/8 (loop-affine work on A while this cycle is still pending)
+CHECK_PASS sequential gate cycle=9 ret=1 expected=1 (the same cycle Task completed exactly once after the ack)
+CLR_CONTINUATION_ENTER handle=9 taskId=9 token=0x48 antecedentStatus=RanToCompletion thread=5 osTid=819000
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=818999 continuationOsTid=819000 thread=5
+CLR_CONTINUATION_IDENTITY handle=9 taskId=9 token=0x48 antecedentTaskObjectId=9 sameAsLateSnapshot=False sameAsGcSnapshot=False antecedentStatus=RanToCompletion thread=5 osTid=819000
+OWNERSHIP_RESUME_ACQUIRED seq=17 token=0x7cacf2934480 osTid=819000 state_before=OPEN state_after=RESUME_HELD
+RESUME_TRACE stage=1 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=0 child_done=0 outcome=0 acked=1 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=6 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=0 done=0 claim=1 child_done=0 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+CORO_PROBE_AFTER token=0x7cacf2934480 childframe=0x7ca660001050 tid=819000 seq=1 a_tid=818999 a_alive=1 distinct=1 procPath=/proc/818977/task/818999
+BRIDGE_ENTER op=is_canceled handle=9 calls=9
+TASK_CANCEL_QUERY handle=9 taskId=9 status=RanToCompletion isCanceled=0 taskIsCanceled=False thread=5 osTid=819000
+BRIDGE_EXIT op=is_canceled handle=9 canceled=0 calls=9
+BRIDGE_ENTER op=is_faulted handle=9 calls=9
+TASK_FAULT_QUERY handle=9 taskId=9 status=RanToCompletion isFaulted=0 thread=5 osTid=819000
+BRIDGE_EXIT op=is_faulted handle=9 faulted=0 calls=9
+BRIDGE_ENTER op=result_i32 handle=9 calls=9
+TASK_RESULT_ENTER handle=9 taskId=9 completed_before_extract=True status=RanToCompletion thread=5 osTid=819000
+TASK_RESULT_EXTRACT handle=9 taskId=9 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=9 thread=5 osTid=819000
+BRIDGE_EXIT op=result_i32 handle=9 value=35 calls=9
+BRIDGE_ENTER op=release handle=9 calls=9
+TASK_RELEASE_CALLBACK handle=9 ret=1 bridge_release_callbacks=9 liveRoots=0 releaseCount=9 thread=5 osTid=819000
+BRIDGE_EXIT op=release handle=9 ret=1 calls=9
+RESUME_TRACE stage=2 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=50 done=0 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+RESUME_TRACE stage=3 token=0x7cacf2934480 child=0x7ca660001050 parent=0x5e560c6bbe40 result=50 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=1 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=819000
+OWNERSHIP_RESUME_RELEASED seq=18 token=0x7cacf2934480 osTid=819000 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=9 taskId=9 token=0x48 trampoline_result=50 thread=5 osTid=819000
+SEQ_RESUMED cycle=9 handle=9 taskId=9 token=0x48 generation=9 tokenResult=50 claim=1 resume_count=1 origin=1 done=1 continuationResult=50 continuationOsTid=819000 afterTid=819000 afterSeq=1 loopOsTid=818999 thread=4 osTid=818999
+CHECK_PASS sequential resume cycle=9 signaled=True continuationEnter/After=9/9 continuationResult/tokenResult=50/50 expected=50 claim/resume/origin=1/1/1 expected=1/1/1 with exactly one direct CLR continuation resume of the same frame on a pool thread (afterSeq=1, afterTid=819000)
+CHECK_PASS sequential bridge deltas cycle=9 read/isCompleted/register/isCanceled/isFaulted/result/release=1/1/1/1/1/1/1 expected=1/1/1/1/1/1/1, faultCode/cancelCode deltas 0, token create delta 1 and token release delta 0 pre-cleanup (release counted in cleanup below; one pending operation through the generated path)
+TOKEN_RELEASE token=0x48 generation=9 ret=1 calls=9 claim=1 result=50 live=0 retired=8 ownership_active=0 ownership_retained=8
+TOKEN_RELEASE token=0x48 generation=9 ret=0 calls=9 note=not_live_no_deref live=0 retired=8 ownership_active=0 ownership_retained=8
+RESUME_TRACE stage=13 token=0x48 stale_generation=1 slot=0 presented_generation=9 osTid=818999
+RESUME_TRACE stage=13 token=0x48 stale_generation=1 slot=0 presented_generation=9 osTid=818999
+SEQ_CLEANUP cycle=9 handle=9 token=0x48 generation=9 destroys=2 tokenRelease=1/0 retiredClaim=1 retiredResume=-2147483648 retiredAck=-2147483648 handleSecondRelease=0 liveTokensAfter=0 ownershipActiveAfter=0 retiredAfter=8 ownershipRetainedAfter=8 liveRoots=0 thread=4 osTid=818999
+CHECK_PASS sequential cleanup cycle=9 destroys/tokenRelease/retiredClaim/retiredResume/retiredAck/handleSecond=2/1/0/1/-2147483648/-2147483648/0 expected=2/1/0/1/-2147483648/-2147483648/0 with liveTokens/ownershipActive/liveRoots 0/0/0 at the cycle boundary (frames, rooted handle and token released exactly once after last use, before the next cycle; completed work leaves no active record)
+SEQ_CYCLE_OK cycle=9 completed=9 seed=15 expected=50 result=50 handle=9 taskId=9 token=0x48 generation=9 child=0x7ca660001050 parent=0x5e560c6bbe40 claim=1 resume_count=1 origin=1 continuationOsTid=819000 loopOsTid=818999 liveAfter=0 ownershipActiveAfter=0 retiredAfter=8 ownershipRetainedAfter=8 allocRoots=9 releaseCount=9 bridgeTokenCreate=9 bridgeTokenRelease=9 invocations=9
+SEQ_SUMMARY cyclesRequested=9 completed=9 pid=818977 liveTokens=0 ownershipActive=0 retiredRing=8 ownershipRetained=8 generationSeq=9 poolSlots=8 invocations=9 bridgeTokenCreate=9 bridgeTokenRelease=9 liveRoots=0 allocRoots=9 releaseCount=9 thread=4 osTid=818999
+CHECK_PASS sequential summary completed=9/9 liveTokens=0 ownershipActive=0 retiredRing=8 ownershipRetained=8 generationSeq=9 expected=9/0/0/bounded<=8/<=8/9 (series finished in this one process with bounded retained service records and no active work records)
+RESULT=OK mode=sequential cycles=9 seedBase=7 pid=818977 invocations=9 bridgeTokenCreate=9 bridgeTokenRelease=9 generations=9 liveRoots=0 liveTokens=0 retiredRing=8 ownershipActive=0 ownershipRetained=8 poolSlots=8 allocRoots=9 releaseCount=9
+SUPERVISOR_JOINED joined=True aThreadAliveAfterJoin=False aOsTid=818999 innerExit=0
+--- stderr ---

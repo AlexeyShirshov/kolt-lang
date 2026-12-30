@@ -1,0 +1,111 @@
+# run run-migration-002.log
+recorded_utc_start=2026-12-27T18:55:38Z
+recorded_utc_end=2026-12-27T18:55:38Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/build/host-pending-out/MigrationPendingHost', 'migration', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/build/libmigrationawait.so', '7']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+canonical migration run 2 of 3 seed=7 expected_result=42
+exit=0
+--- stdout ---
+SUPERVISOR_START mode=migration seed=7 mainThread=1 mainManagedId=1 mainOsTid=384035 lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/build/libmigrationawait.so
+THREAD_A_ENTER name=loop-owner-A thread=4 osTid=384047 managedId=4
+CHECK_PASS threadA name=loop-owner-A expected=loop-owner-A
+HOST_START mode=migration lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/build/libmigrationawait.so seed=7 thread=4 osTid=384047
+HOST_LIB_LOADED exports_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0 thread=4 osTid=384047
+BRIDGE_CALLBACKS_REGISTERED
+HOST_CALLBACKS_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+BRIDGE_SET_A_TID a_tid=384047 caller_osTid=384047
+HOST_A_TID_REGISTERED a_tid=384047 thread=4 osTid=384047
+CHECK_PASS threadA identity callingOsTid=384047 aOsTid=384047 expected equal (generated call runs on loop-owner thread A)
+HOST_CALLING_GENERATED caller seed=7 thread=4 osTid=384047
+TOKEN_CREATE token=0x73be0c001420 calls=1
+BRIDGE_ENTER op=read_async calls=1 read_set=1
+CALLBACK_ENTER invocations_before=0 thread=4 osTid=384047
+CALLBACK_AFTER_READER invocations=1 handle=1 taskId=1 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=384047
+BRIDGE_EXIT op=read_async handle=1 calls=1
+BRIDGE_ENTER op=is_completed handle=1 calls=1
+TASK_QUERY_COMPLETED handle=1 taskId=1 completed=False status=WaitingForActivation queries=1 thread=4 osTid=384047
+BRIDGE_EXIT op=is_completed handle=1 completed=0 calls=1
+BRIDGE_ENTER op=register_continuation handle=1 token=0x73be0c001420 calls=1 register_set=1
+CONTINUATION_REGISTERED handle=1 taskId=1 token=0x73be0c001420 registrations=1 antecedentCompleted=False thread=4 osTid=384047
+BRIDGE_EXIT op=register_continuation handle=1 ret=1 calls=1
+CORO_PROBE_BEFORE token=0x73be0c001420 childframe=0x5ffce63c6d60 tid=384047 seq=1 a_tid=384047 match_a=1
+HOST_AFTER_YIELD_RETURN parent=0x73be0c000f80 thread=4 osTid=384047
+HOST_YIELD_OBSERVED handle=1 taskId=1 parent=0x73be0c000f80 token=0x73be0c001420 child=0x5ffce63c6d60 tokenParent=0x73be0c000f80 parentDone=0 taskState=Pending tokenResult=0 tokenDone=0 claim=0 registrations=1 invocations=1 thread=4 osTid=384047
+CHECK_PASS pending yield handles parent/token/child=0x73be0c000f80/0x73be0c001420/0x5ffce63c6d60 expected all nonzero
+CHECK_PASS pending yield parentDone=0 childDone=0 expected=0/0 (genuinely suspended)
+CHECK_PASS pending tokenParent=0x73be0c000f80 equals parent=0x73be0c000f80
+CHECK_PASS pending taskState_at_yield=Pending expected=Pending
+CHECK_PASS pending before completion tokenDone=0 claim=0 result=0 expected=0/0/0 (outcome held)
+CHECK_PASS pending registrations=1 bridgeRegister=1 expected=1/1
+CHECK_PASS pending continuationEnter_before_completion=0 expected=0
+CORO_PROBE_BEFORE_OBSERVED handle=1 token=0x73be0c001420 child=0x5ffce63c6d60 beforeTid=384047 beforeSeq=1 aTidField=384047 expectedA=384047 thread=4 osTid=384047
+CHECK_PASS migration probe_before seq=1 tid=384047 aTidField=384047 expected=1/384047/384047 (TID recorded inside the generated coroutine on thread A immediately before suspension, same token/child frame)
+CHECK_PASS migration probe_before frame tokenChild=0x5ffce63c6d60 equals child=0x5ffce63c6d60
+HOST_YIELD_ACK handle=1 token=0x73be0c001420 yieldConfirmed=True thread=4 osTid=384047
+LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=27008 checksum=1196926 handle=1 taskState=Pending thread=4 osTid=384047
+LOOP_PROGRESS iter=1 handle=1 taskState=Pending tokenDone=0 claim=0 continuationEnter=0 dispatched=1 thread=4 osTid=384047
+CHECK_PASS loop dispatch iter=1 taskState=Pending tokenDone=0 claim=0 expected=Pending/0/0 (unrelated work executed on loop owner while still pending, outcome held)
+LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=26935 lines=57 handle=1 taskState=Pending thread=4 osTid=384047
+LOOP_PROGRESS iter=2 handle=1 taskState=Pending tokenDone=0 claim=0 continuationEnter=0 dispatched=2 thread=4 osTid=384047
+CHECK_PASS loop dispatch iter=2 taskState=Pending tokenDone=0 claim=0 expected=Pending/0/0 (unrelated work executed on loop owner while still pending, outcome held)
+LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34632 handle=1 taskState=Pending thread=4 osTid=384047
+LOOP_PROGRESS iter=3 handle=1 taskState=Pending tokenDone=0 claim=0 continuationEnter=0 dispatched=3 thread=4 osTid=384047
+CHECK_PASS loop dispatch iter=3 taskState=Pending tokenDone=0 claim=0 expected=Pending/0/0 (unrelated work executed on loop owner while still pending, outcome held)
+CHECK_PASS loop dispatch count=3 expected=3 (all queued unrelated work processed before gate)
+HOST_COMPLETING_GATE handle=1 token=0x73be0c001420 thread=4 osTid=384047
+HOST_GATE_COMPLETED completeRet=1 taskState=Completed thread=4 osTid=384047
+CLR_CONTINUATION_ENTER handle=1 taskId=1 token=0x73be0c001420 antecedentStatus=RanToCompletion thread=5 osTid=384055
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=384047 continuationOsTid=384055 thread=5
+RESUME_TRACE stage=1 token=0x73be0c001420 child=0x5ffce63c6d60 parent=0x73be0c000f80 result=0 done=0 claim=0 child_done=0 osTid=384055
+CORO_PROBE_AFTER token=0x73be0c001420 childframe=0x5ffce63c6d60 tid=384055 seq=1 a_tid=384047 a_alive=1 distinct=1 procPath=/proc/384035/task/384047
+BRIDGE_ENTER op=result_i32 handle=1 calls=1
+TASK_RESULT_ENTER handle=1 taskId=1 completed_before_extract=True status=RanToCompletion thread=5 osTid=384055
+TASK_RESULT_EXTRACT handle=1 taskId=1 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=1 thread=5 osTid=384055
+BRIDGE_EXIT op=result_i32 handle=1 value=35 calls=1
+BRIDGE_ENTER op=release handle=1 calls=1
+TASK_RELEASE_CALLBACK handle=1 ret=1 bridge_release_callbacks=1 liveRoots=0 releaseCount=1 thread=5 osTid=384055
+BRIDGE_EXIT op=release handle=1 ret=1 calls=1
+RESUME_TRACE stage=2 token=0x73be0c001420 child=0x5ffce63c6d60 parent=0x73be0c000f80 result=42 done=0 claim=1 child_done=1 osTid=384055
+RESUME_TRACE stage=3 token=0x73be0c001420 child=0x5ffce63c6d60 parent=0x73be0c000f80 result=42 done=1 claim=1 child_done=1 osTid=384055
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=1 taskId=1 token=0x73be0c001420 trampoline_result=42 thread=5 osTid=384055
+HOST_OUTCOME_WAIT signaled=True continuationEnter=1 continuationAfter=1 thread=4 osTid=384047
+CHECK_PASS pending gate completeRet=1 expected=1
+CHECK_PASS pending outcome wait signaled=True expected=True (continuation ran trampoline)
+HOST_RESUME_OBSERVED handle=1 token=0x73be0c001420 tokenResult=42 tokenDone=1 claim=1 childDoneField=1 parentDone=1 childDone=1 continuationResult=42 continuationThread=5 continuationOsTid=384055 loopThread=4 loopOsTid=384047
+CHECK_PASS pending tokenResult=42 expected=seed+35=42
+CHECK_PASS pending done flags tokenDone=1 parentDone=1 childDone=1 childDoneField=1 expected=1/1/1/1
+CHECK_PASS pending trampoline claim=1 expected=1 (exactly one resume)
+CHECK_PASS pending continuation enter/after/result=1/1/42 expected=1/1/42
+CORO_PROBE_AFTER_OBSERVED handle=1 token=0x73be0c001420 child=0x5ffce63c6d60 beforeTid=384047 afterTid=384055 aTid=384047 beforeSeq=1 afterSeq=1 aAliveAtAfter=1 aAliveAtContinuationEnter=1 continuationOsTid=384055 tokenChildNow=0x5ffce63c6d60 thread=4 osTid=384047
+CHECK_PASS migration probe_after seq=1 beforeSeq=1 afterTid=384055 beforeTid=384047 aTid=384047 expected=1/1/distinct/distinct (TID recorded inside the SAME generated coroutine frame immediately after entering its continuation, on a different OS thread B)
+CHECK_PASS migration probe_after tid=384055 equals continuation osTid=384055 (resume segment ran on the continuation thread B)
+CHECK_PASS migration A alive at resume probe aAliveAtAfter=1 aAliveAtContinuationEnter=1 expected=1/1 (thread A still alive while B resumed the same frame)
+CHECK_PASS migration same-frame tokenChild=0x5ffce63c6d60 equals pre-suspension child=0x5ffce63c6d60 and probe aTid=384047 equals A=384047
+RESUME_TRACE stage=1 token=0x73be0c001420 child=0x5ffce63c6d60 parent=0x73be0c000f80 result=42 done=1 claim=1 child_done=1 osTid=384047
+RESUME_TRACE stage=9 token=0x73be0c001420 child=0x5ffce63c6d60 parent=0x73be0c000f80 result=42 done=1 claim=1 child_done=1 osTid=384047
+RESUME_TRACE stage=3 token=0x73be0c001420 child=0x5ffce63c6d60 parent=0x73be0c000f80 result=42 done=1 claim=1 child_done=1 osTid=384047
+HOST_TRAMPOLINE_REPROBE token=0x73be0c001420 second_result=42 claim_after=1 parentDone=1 childDone=1 thread=4 osTid=384047
+CHECK_PASS pending trampoline reprobe result=42 claim=1 expected=42/1 (claim guard refuses second resume, no re-entry)
+HOST_AFTER_RESUME_COUNTS bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 queries=1 extracts=1 liveRoots=0 thread=4 osTid=384047
+CHECK_PASS pending bridges read/isCompleted/result/release/register=1/1/1/1/1 expected=1/1/1/1/1 (single query, no polling)
+CHECK_PASS pending extracts=1 completedBefore=True extracted=35 expected=1/True/35
+HOST_DESTROY_CHILD child=0x5ffce63c6d60 destroy_count=1 thread=4 osTid=384047
+HOST_DESTROY_CHILD_REFUSED child=0x5ffce63c6d60 second=guarded destroy_count=1
+HOST_DESTROY_PARENT parent=0x73be0c000f80 destroy_count=2 thread=4 osTid=384047
+HOST_DESTROY_PARENT_REFUSED parent=0x73be0c000f80 second=guarded destroy_count=2
+CHECK_PASS pending destroy count=2 expected=2 (child+parent, each once, repeats refused)
+CHECK_PASS pending loop thread preserved thread=4/4 osTid=384047/384047 (loop-affine cleanup on owner)
+TOKEN_RELEASE token=0x73be0c001420 ret=1 calls=1
+TOKEN_RELEASE token=0x73be0c001420 ret=0 calls=1 note=no_op_or_already_released
+HOST_TOKEN_RELEASE token=0x73be0c001420 first=1 second=0 bridgeTokenRelease=1 thread=4 osTid=384047
+CHECK_PASS pending token release first/second/bridge=1/0/1 expected=1/0/1
+HOST_RELEASE_PROBE handle=1 second_ret=0 liveRoots=0 releaseCount=1 state_after_release=Missing bridgeTokenCreate=1
+CHECK_PASS pending handle second_release ret=0 releaseCount=1 state=Missing expected=0/1/Missing (generated release was the one release)
+CHECK_PASS pending invocations=1 bridgeRead=1 expected=1/1
+RESULT=OK mode=migration result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 destroys=2 tokenRelease=1/0 loopDispatched=3 allocRoots=1 releaseCount=1 aTid=384047 beforeTid=384047 afterTid=384055 probeBeforeSeq=1 probeAfterSeq=1 aAliveAtAfter=1 aAliveAtContinuationEnter=1
+SUPERVISOR_JOINED joined=True aThreadAliveAfterJoin=False aOsTid=384047 innerExit=0
+--- stderr ---

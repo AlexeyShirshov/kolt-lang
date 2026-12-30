@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# BIR/CIR schema validator — the #37 freeze ENFORCER (spec docs/bir-cir-spec.md §5/§7,
-# normative schema docs/bir-cir.schema.json). Walks emitted BIR/CIR JSON documents and
+# BIR/CIR schema validator — the #37 freeze ENFORCER (spec docs/specs/compiler/ir/bir-cir-spec.md §5/§7,
+# normative schema docs/specs/compiler/ir/bir-cir.schema.json). Walks emitted BIR/CIR JSON documents and
 # structurally enforces the frozen contract so any future drift reddens the gate:
 #
 #   1. TYPES ARE NODES (§1): every document type slot is a structured {t:...} node
@@ -24,7 +24,7 @@ import json, re, sys, glob, os
 from pathlib import Path
 from typealias_schema import validate_source_declarations
 
-with (Path(__file__).resolve().parents[1] / "docs/bir-cir.schema.json").open() as source:
+with (Path(__file__).resolve().parents[1] / "docs/specs/compiler/ir/bir-cir.schema.json").open() as source:
     _definitions = json.load(source)["$defs"]
 _scalar_shapes = [_definitions[entry["$ref"].rsplit("/", 1)[1]]
                   for entry in _definitions["cirScalarValue"]["oneOf"]]

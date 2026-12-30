@@ -2,7 +2,7 @@
 // The #370 scalar member reference: ONE fully resolved external-member identity, authored by bir2cir and
 // consumed by ilemit.
 //
-// NORMATIVE: docs/bir-cir.schema.json $defs/memberRef.
+// NORMATIVE: docs/specs/compiler/ir/bir-cir.schema.json $defs/memberRef.
 //
 // WHY A SINGLE SCALAR. bir2cir resolves a Kotlin operation to exactly one declaration in the target
 // compile-reference universe. Splitting that answer across a parameter vector, an owner name and a set of

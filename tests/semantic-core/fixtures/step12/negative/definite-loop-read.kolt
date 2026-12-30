@@ -1,0 +1,9 @@
+fun readAfterLoop(): Int {
+    var total: Int
+    var i = 0
+    while (i < 3) {
+        total = i
+        i = i + 1
+    }
+    return total
+}

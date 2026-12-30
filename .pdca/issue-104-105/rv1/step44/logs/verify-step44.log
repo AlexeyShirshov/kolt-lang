@@ -1,0 +1,36 @@
+PASS frozen PLAN step44 hash
+PASS scout-issue-104.md unchanged
+PASS scout-issue-105.md unchanged
+PASS kernel.ll non-comment body identical to accepted step41 kernel.ll
+PASS kernel @batch body has no call instructions
+PASS kernel.o has no undefined symbols (allocator calls absent): ''
+PASS empty.o exports T empty_batch
+PASS NativeBatch declaration has no SuppressGCTransition in preceding 300 chars
+PASS NativeBatchSuppress diagnostic preceded by [SuppressGCTransition]
+PASS both paths actually called in host
+PASS inspector: NativeBatch PInvokeImpl rva=0
+PASS inspector: NativeBatch metadata attrs empty (no Suppress attribute)
+PASS reflection: NativeBatch DllImport without SuppressGCTransition
+PASS reflection: only diagnostic NativeBatchSuppress carries SuppressGCTransition
+PASS reflection: ManagedEmpty non-PInvoke, MethodImplFlags NoInlining (0x8)
+PASS batch0 recomputed medians/quartiles match analysis (n=122 per path)
+PASS batch0 kernel/headline recompute 8.181ns
+PASS batch0 pinvoke crossings 24400000 == 122*200000
+PASS batch0 denominators 61 reps x 2 runs x 5 paths
+PASS batch16 recomputed medians/quartiles match analysis (n=122 per path)
+PASS batch16 kernel/headline recompute 0.733ns
+PASS batch16 pinvoke crossings 6100000 == 122*50000
+PASS batch16 denominators 61 reps x 2 runs x 5 paths
+PASS batch256 recomputed medians/quartiles match analysis (n=122 per path)
+PASS batch256 kernel/headline recompute 1.664ns
+PASS batch256 pinvoke crossings 976000 == 122*8000
+PASS batch256 denominators 61 reps x 2 runs x 5 paths
+PASS checkpoint trajectories identical pinv/supp/nativebatch mismatches=0
+PASS empty controls return x unchanged (all rows seed)
+PASS managed intervals rows=1098 alloc_nonzero=0 gc_delta_rows={0: 0, 1: 0, 2: 0}
+PASS verify paths == python model {'x': 4177429935, 'a0': 3543515429, 'amid': 3291641864, 'alast': 3920390585, 'fnv': 534348486588360227}
+PASS managed v2 pair median 20.0ns n=200000
+PASS native v2 pair median 29.0ns n=200000
+PASS flawed v1 managed calibration preserved (median 4655.0 ticks, print-in-loop, excluded)
+SUMMARY headline_b0=8.181ns interval=[6.250430000000001, 10.937685] resolved=True
+RESULT=PASS checks=34 fails=0

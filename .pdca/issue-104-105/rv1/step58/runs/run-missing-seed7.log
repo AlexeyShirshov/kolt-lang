@@ -1,0 +1,31 @@
+# run run-missing-seed7.log
+recorded_utc_start=2026-12-28T03:20:04Z
+recorded_utc_end=2026-12-28T03:20:05Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/host-out/UnifiedFaultHost', 'missing', '7']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/host-out:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/generated-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step58 missing-callback control on same outcome protocol: NO delegate/GCHandle/setter in host (fresh process, stub global null); generated caller still invoked -> LINK1/stage1/stage10 -> generated stub detects null BEFORE any call (stage14) and returns outcome=2 payload dummy 0 -> kernel stage15 stores code 2 -> generated caller LINK5 missing (outcome=2) + exactly one UnifiedFaultGenerated.MixedMissingCallbackException -> host observes once; no adapter/fixture body execution, no handle acquired or released; would-be success 22 not delivered; outcome 2 (missing) is distinct from outcome 1 (unified-fault) on the same separate channel
+exit=0
+--- stdout ---
+BRIDGE_BEGIN_CALL callId=1 pid=1408989 osTid=1408989 beginCalls=1
+CALLBACK_NOT_REGISTERED callId=1 mode=missing seed=7 registration=absent setterCalled=false handleAcquired=0 bodyAssigned=false pid=1408989 thread=1 osTid=1408989 role=loader_only
+LOADER_ENTER generatedManagedCaller=UnifiedFaultGenerated.ManagedCaller.managedCaller callId=1 mode=missing seed=7 pid=1408989 thread=1 osTid=1408989 role=loader_only
+LINK1_MANAGED_CALLER_ENTER callId=1 seed=7 pid=1408989 thread=1 osTid=1408989 path=ordinary_pinvoke_cdecl_no_suppress_callconv
+NATIVE_TRACE callId=1 stage=1 stageName=kernel-enter value=7 pid=1408989 osTid=1408989 traceSeq=1
+NATIVE_TRACE callId=1 stage=10 stageName=transition-enter value=7 pid=1408989 osTid=1408989 traceSeq=2
+NATIVE_TRACE callId=1 stage=14 stageName=transition-missing-callback-detected value=7 pid=1408989 osTid=1408989 traceSeq=3
+NATIVE_TRACE callId=1 stage=15 stageName=kernel-missing-callback-return value=0 pid=1408989 osTid=1408989 traceSeq=4
+LINK5_MANAGED_CALLER_MISSING_RETURN callId=1 seed=7 outcome=2 code=2 payload=0 pid=1408989 thread=1 osTid=1408989 nativeReturned=true
+MISSING_CALLBACK_OBSERVED count=1 callId=1 mode=missing seed=7 exceptionType=UnifiedFaultGenerated.MixedMissingCallbackException outcome=2 code=2 payload=0 exceptionMessage=mixed-native-missing-callback pid=1408989 osTid=1408989 afterNativeReturn=true
+LOADER_MISSING_RETURN callId=1 mode=missing seed=7 outcome=2 abiCode=2 payload=0 successResultWouldBe=22 notDelivered=true pid=1408989 osTid=1408989 role=loader_only
+CHECK_PASS MixedMissingCallbackException observed only in missing mode
+CHECK_PASS missing outcome=2 expected=2
+CHECK_PASS missingObservations=1 expected=1
+CHECK_PASS traceCalls=4 expected=4 mode=missing seed=7
+CHECK_PASS generatedAdapterInvocations=0 expected=0
+CHECK_PASS fixtureAdjustInvocations=0 expected=0
+CHECK_PASS fixtureTripleInvocations=0 expected=0
+HANDLE_NOT_ACQUIRED count=0 handleAcquired=0 handleReleased=0 pid=1408989 osTid=1408989 beforeExit=true
+BRIDGE_END_CALL callId=1 expectedCallId=1 pid=1408989 osTid=1408989 endCalls=1 traceCalls=4
+RESULT=MISSING_CALLBACK_REFUSED mode=missing callId=1 seed=7 outcome=2 payload=0 result=0 successResultWouldBe=22 expectedMid=22 adapterInvocations=0 fixtureAdjustInvocations=0 fixtureTripleInvocations=0 missingObservations=1 faultObservations=0 traceCalls=4 handleAcquired=0 handleReleased=0 callbackCleared=0 failures=0 pid=1408989 osTid=1408989
+--- stderr ---

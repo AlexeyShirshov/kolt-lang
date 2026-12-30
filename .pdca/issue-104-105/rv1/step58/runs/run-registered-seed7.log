@@ -1,0 +1,37 @@
+# run run-registered-seed7.log
+recorded_utc_start=2026-12-28T03:20:04Z
+recorded_utc_end=2026-12-28T03:20:04Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/host-out/UnifiedFaultHost', 'registered', '7']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/host-out:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/generated-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step58 registered ordinary success control: one synchronous call seed=7 -> fixture Adjust=22 (outcome 0, payload 22) -> identity kernel returns 22 -> generated caller outcome 0 payload 22; rooted callback handle acquired before and released once after
+exit=0
+--- stdout ---
+HANDLE_ACQUIRED count=1 handle=0x7A24C2EB13A0 pid=1408956 thread=1 osTid=1408956 role=rooted_delegate
+CALLBACK_REGISTERED cbPtr=0x7A2444442778 nonzero=True pid=1408956 osTid=1408956
+CHECK_PASS registered callback pointer nonzero
+BRIDGE_BEGIN_CALL callId=1 pid=1408956 osTid=1408956 beginCalls=1
+LOADER_ENTER generatedManagedCaller=UnifiedFaultGenerated.ManagedCaller.managedCaller callId=1 mode=registered seed=7 pid=1408956 thread=1 osTid=1408956 role=loader_only
+LINK1_MANAGED_CALLER_ENTER callId=1 seed=7 pid=1408956 thread=1 osTid=1408956 path=ordinary_pinvoke_cdecl_no_suppress_callconv
+NATIVE_TRACE callId=1 stage=1 stageName=kernel-enter value=7 pid=1408956 osTid=1408956 traceSeq=1
+NATIVE_TRACE callId=1 stage=10 stageName=transition-enter value=7 pid=1408956 osTid=1408956 traceSeq=2
+CALLBACK_ADAPTER_ENTER invocation=1 arg=7 pid=1408956 thread=1 osTid=1408956
+FIXTURE_ADJUST_ENTER invocation=1 arg=7 thread=1 osTid=1408956
+FIXTURE_ADJUST_RETURN invocation=1 arg=7 result=22 thread=1 osTid=1408956
+CALLBACK_ADAPTER_RETURN invocation=1 arg=7 outcome=0 payload=22 result=22 pid=1408956 thread=1 osTid=1408956
+NATIVE_TRACE callId=1 stage=11 stageName=transition-return-ok value=22 pid=1408956 osTid=1408956 traceSeq=3
+NATIVE_TRACE callId=1 stage=2 stageName=kernel-continuation-after-adjust value=22 pid=1408956 osTid=1408956 traceSeq=4
+NATIVE_TRACE callId=1 stage=3 stageName=kernel-result value=22 pid=1408956 osTid=1408956 traceSeq=5
+LINK5_MANAGED_CALLER_RETURN callId=1 seed=7 outcome=0 payload=22 result=22 pid=1408956 thread=1 osTid=1408956
+LOADER_RETURN callId=1 mode=registered seed=7 outcome=0 payload=22 result=22 expected=22 pid=1408956 thread=1 osTid=1408956 role=loader_only
+CHECK_PASS success path taken only for registered non-fault seed
+CHECK_PASS link5 result=22 expected=22 seed=7
+CHECK_PASS traceCalls=5 expected=5 mode=registered seed=7
+CHECK_PASS generatedAdapterInvocations=1 expected=1
+CHECK_PASS fixtureAdjustInvocations=1 expected=1
+CHECK_PASS fixtureTripleInvocations=0 expected=0
+CALLBACK_CLEARED count=1 ptr=0x0 pid=1408956 osTid=1408956
+HANDLE_RELEASED releaseCount=1 pid=1408956 osTid=1408956 beforeExit=true
+BRIDGE_END_CALL callId=1 expectedCallId=1 pid=1408956 osTid=1408956 endCalls=1 traceCalls=5
+RESULT=OK mode=registered callId=1 seed=7 outcome=0 payload=22 result=22 successResultWouldBe=22 expectedMid=22 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 missingObservations=0 faultObservations=0 traceCalls=5 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1408956 osTid=1408956
+--- stderr ---

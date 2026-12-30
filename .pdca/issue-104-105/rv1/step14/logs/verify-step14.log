@@ -1,0 +1,111 @@
+# Step 14 independent verification (re-parses persisted logs in place)
+started_utc=2026-12-27T12:59:47Z
+ended_utc=2026-12-27T12:59:47Z
+host_src=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step14/src/host.cpp sha256=93677b7f3633014040788e9df9e4dce3f09f3a6a80177b817440b63c6b918a6b
+obj=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o sha256=c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9
+checks:
+  PASS obj_sha256_accepted c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9
+  PASS gen_sha256_accepted 8f0a96934b0c2b5696ad5205c7527e1026d47b50e9d1ace629dcb54cea95eca3
+  PASS post_ir_sha256_accepted 7f7fbbc179b8e4b2ed1fcbfe2965893dc917f89f340c77a5aa1992d4853c50df
+  PASS step13_host_sha256_accepted_unchanged 7c0433e1dcea4624db1e98f5c5c6f5cb9b37880a395ac45f2d63cdcc6ee0aab7
+  PASS step5_host_sha256_accepted_unchanged d354f915a0082ad2bbdd7eca887f8db9e3adf6d9577f6acc6528433adcbb3169
+  PASS plan_sha256_frozen 10c4dd5c1ba7a7ecea0bb704139625493e45c6b6139f721714b6adb787afc506
+  PASS post_ir_reject_branch_anchors 
+  PASS post_ir_resume_validate_failure_branch 
+  PASS src_suspend_read_call_once 1
+  PASS src_resume_false_once_destroy_true_thrice_documented false=1 true=3 (on_read unified + terminal reject + unexpected-done else)
+  PASS src_uv_fs_read_once_in_adapter_submit 
+  PASS src_injection_single_before_libuv 
+  PASS src_cancel_flag_single_parse_and_threadpool_setenv 
+  PASS src_uv_cancel_once_after_yield_no_cleanup_at_acceptance 
+  PASS src_no_fabricated_callback_invocation 
+  PASS src_defines_adapter_submit_read 
+  PASS src_defines_adapter_cleanup_request_once 
+  PASS src_defines_adapter_publish_submit_rejected 
+  PASS src_defines_adapter_outcome_tag 
+  PASS src_defines_adapter_outcome_count 
+  PASS src_defines_adapter_copied_first_byte 
+  PASS src_defines_adapter_store_result_valid 
+  PASS run001_log_result_pass 
+  PASS run001_can_exit1_result_identity 
+  PASS run001_can_submit_accepted_real_libuv 
+  PASS run001_can_blocker_before_submit 
+  PASS run001_can_return_before_callback 
+  PASS run001_can_cancel_accepted_after_yield 
+  PASS run001_can_acceptance_not_completion_cleanup_reuse_after_callback 
+  PASS run001_can_real_callback_ecanceled 
+  PASS run001_can_event_chain_once_strict [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28]
+  PASS run001_can_cleanup_once_then_publish_binds_code 
+  PASS run001_can_generated_validate_failure_after_resume 
+  PASS run001_can_loop_owner_threads 3818312
+  PASS run001_can_same_frame_handle 0x57b491590a60
+  PASS run001_can_no_success_bytes_loop_clean 
+  PASS run001_suc_exit0_result_ok 
+  PASS run001_suc_event_chain_once_strict [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  PASS run001_suc_libuv_and_counts_no_cancel 
+  PASS run001_rej_exit1_result_identity 
+  PASS run001_rej_event_chain_once_strict [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  PASS run001_rej_counts_no_callback_no_resume_no_cancel 
+  PASS run001_asy_exit1_result_identity_no_cancel 
+  PASS run001_asy_real_callback_eisdir_one_resume 
+  PASS run001_exe_symbols_in_log 
+  PASS run001_exe_hash_matches_log 
+  PASS run001_fixture_file 
+  PASS run001_inputdir_is_directory 
+  PASS run002_log_result_pass 
+  PASS run002_can_exit1_result_identity 
+  PASS run002_can_submit_accepted_real_libuv 
+  PASS run002_can_blocker_before_submit 
+  PASS run002_can_return_before_callback 
+  PASS run002_can_cancel_accepted_after_yield 
+  PASS run002_can_acceptance_not_completion_cleanup_reuse_after_callback 
+  PASS run002_can_real_callback_ecanceled 
+  PASS run002_can_event_chain_once_strict [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28]
+  PASS run002_can_cleanup_once_then_publish_binds_code 
+  PASS run002_can_generated_validate_failure_after_resume 
+  PASS run002_can_loop_owner_threads 3818357
+  PASS run002_can_same_frame_handle 0x62bbf08f8a60
+  PASS run002_can_no_success_bytes_loop_clean 
+  PASS run002_suc_exit0_result_ok 
+  PASS run002_suc_event_chain_once_strict [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  PASS run002_suc_libuv_and_counts_no_cancel 
+  PASS run002_rej_exit1_result_identity 
+  PASS run002_rej_event_chain_once_strict [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  PASS run002_rej_counts_no_callback_no_resume_no_cancel 
+  PASS run002_asy_exit1_result_identity_no_cancel 
+  PASS run002_asy_real_callback_eisdir_one_resume 
+  PASS run002_exe_symbols_in_log 
+  PASS run002_exe_hash_matches_log 
+  PASS run002_fixture_file 
+  PASS run002_inputdir_is_directory 
+  PASS run003_log_result_pass 
+  PASS run003_can_exit1_result_identity 
+  PASS run003_can_submit_accepted_real_libuv 
+  PASS run003_can_blocker_before_submit 
+  PASS run003_can_return_before_callback 
+  PASS run003_can_cancel_accepted_after_yield 
+  PASS run003_can_acceptance_not_completion_cleanup_reuse_after_callback 
+  PASS run003_can_real_callback_ecanceled 
+  PASS run003_can_event_chain_once_strict [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28]
+  PASS run003_can_cleanup_once_then_publish_binds_code 
+  PASS run003_can_generated_validate_failure_after_resume 
+  PASS run003_can_loop_owner_threads 3818442
+  PASS run003_can_same_frame_handle 0x596ef571ca60
+  PASS run003_can_no_success_bytes_loop_clean 
+  PASS run003_suc_exit0_result_ok 
+  PASS run003_suc_event_chain_once_strict [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  PASS run003_suc_libuv_and_counts_no_cancel 
+  PASS run003_rej_exit1_result_identity 
+  PASS run003_rej_event_chain_once_strict [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  PASS run003_rej_counts_no_callback_no_resume_no_cancel 
+  PASS run003_asy_exit1_result_identity_no_cancel 
+  PASS run003_asy_real_callback_eisdir_one_resume 
+  PASS run003_exe_symbols_in_log 
+  PASS run003_exe_hash_matches_log 
+  PASS run003_fixture_file 
+  PASS run003_inputdir_is_directory 
+  PASS probe_asan_pass_four_modes_no_sanitizer_output 
+  PASS compat-step14.log_pass 
+  PASS task-start-compat-step14.log_pass 
+checks_passed=103/103
+RESULT=PASS

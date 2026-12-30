@@ -1,0 +1,31 @@
+# run run-diag-seed41-badmessage.log
+recorded_utc_start=2026-12-28T03:20:19Z
+recorded_utc_end=2026-12-28T03:20:19Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/evidence-round2/build/host-out/UnifiedFaultDiagHost', '41']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/host-out:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step58/build/generated-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step58 corrective round2 SINGLE diagnostic rerun of the SAME seed-41 scenario on the CORRECTED candidate adapter/library (protected Message read): seed=41 -> DiagProbe.BadMessageAdjust throws BadMessageException whose overridden Message getter throws System.InvalidOperationException (second-exception-from-Message-getter-step58-diag) when read; n=1 negative baseline preserved in evidence-round1/ and n1-snapshots/; outcome recorded factually by this trace and exit only)
+exit=0
+--- stdout ---
+HANDLE_ACQUIRED count=1 handle=0x749AE94413A0 pid=1409587 thread=1 osTid=1409587 role=rooted_delegate_diag
+CALLBACK_REGISTERED cbPtr=0x749A6A612748 nonzero=True pid=1409587 osTid=1409587
+BRIDGE_BEGIN_CALL callId=1 pid=1409587 osTid=1409587 beginCalls=1
+LOADER_ENTER generatedManagedCaller=UnifiedFaultGenerated.ManagedCaller.managedCaller callId=1 mode=registered-diag seed=41 pid=1409587 thread=1 osTid=1409587 role=loader_only
+LINK1_MANAGED_CALLER_ENTER callId=1 seed=41 pid=1409587 thread=1 osTid=1409587 path=ordinary_pinvoke_cdecl_no_suppress_callconv
+NATIVE_TRACE callId=1 stage=1 stageName=kernel-enter value=41 pid=1409587 osTid=1409587 traceSeq=1
+NATIVE_TRACE callId=1 stage=10 stageName=transition-enter value=41 pid=1409587 osTid=1409587 traceSeq=2
+CALLBACK_ADAPTER_ENTER invocation=1 arg=41 pid=1409587 thread=1 osTid=1409587
+DIAG_FIXTURE_ENTER invocation=1 arg=41 thread=1 osTid=1409587
+DIAG_FIXTURE_THROW invocation=1 arg=41 exceptionType=DiagProbe.BadMessageException note=Message-getter-throws-on-read thread=1 osTid=1409587
+DIAG_MESSAGE_GETTER_ATTEMPT secondThrowType=System.InvalidOperationException secondThrowMessage=second-exception-from-Message-getter-step58-diag
+CALLBACK_ADAPTER_CATCH invocation=1 arg=41 exceptionType=DiagProbe.BadMessageException exceptionMessage=<message-getter-threw> outcome=1 payload=0 pid=1409587 thread=1 osTid=1409587
+NATIVE_TRACE callId=1 stage=12 stageName=transition-fault-detected value=0 pid=1409587 osTid=1409587 traceSeq=3
+NATIVE_TRACE callId=1 stage=13 stageName=kernel-fault-return value=0 pid=1409587 osTid=1409587 traceSeq=4
+LINK5_MANAGED_CALLER_ERROR_RETURN callId=1 seed=41 outcome=1 code=1 payload=0 pid=1409587 thread=1 osTid=1409587 nativeReturned=true
+DIAG_CALLER_FAULT_OBSERVED count=1 callId=1 seed=41 exceptionType=UnifiedFaultGenerated.MixedFaultException outcome=1 payload=0 pid=1409587 osTid=1409587 afterNativeReturn=true
+DIAG_TRACE_CALLS callId=1 seed=41 traceCalls=4 pid=1409587 osTid=1409587
+CALLBACK_CLEARED count=1 ptr=0x0 pid=1409587 osTid=1409587
+HANDLE_RELEASED releaseCount=1 pid=1409587 osTid=1409587 beforeExit=true
+BRIDGE_END_CALL callId=1 expectedCallId=1 pid=1409587 osTid=1409587 endCalls=1 traceCalls=4
+RESULT=DIAG_COMPLETED seed=41 outcome=1 payload=0 result=0 successResultWouldBe=124 observed=fault adapterInvocations=1 diagFixtureInvocations=1 handleAcquired=1 handleReleased=1 callbackCleared=1 pid=1409587 osTid=1409587
+--- stderr ---

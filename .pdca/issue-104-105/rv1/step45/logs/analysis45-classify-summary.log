@@ -1,0 +1,110 @@
+STEP45 CLASSIFY ANALYSIS (DO evidence; verdict belongs to CHECK)
+runs=60 determinism=True x_buffer_per_n={0: [(1, 3397208491572660224)], 16: [(2748056043, 11990632648383198328)], 16384: [(2340289672, 10407323354329713946)], 256: [(3453141119, 14701813068718370856)], 4096: [(2340289672, 10407323354329713946)], 65536: [(1027417070, 436670175305032521)]}
+verify_matches_python_model=True
+cell 0-control-managed: runs=2 pairs=2 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 2000000, 'overlap': 0, 'uncertain': 0} widths(ev=1427,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=2000000 p50=51.0ns q1=50.0 q3=51.0 min=40 max=648313
+cell 0-control-native: runs=2 pairs=2 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 2000000, 'overlap': 0, 'uncertain': 0} widths(ev=1458,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=2000000 p50=51.0ns q1=50.0 q3=51.0 min=40 max=301650
+cell 0-forced-managed: runs=3 pairs=130 empty=0 confirmed=124 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 2999917, 'overlap': 83, 'uncertain': 0} widths(ev=1458,clk=40) gen=[[40, 40, 40], [41, 41, 41], [43, 43, 43]] forced=[41, 42, 44] alloc=[0, 0, 0]
+  no_overlap: n=2999917 p50=51.0ns q1=50.0 q3=51.0 min=40 max=112930
+  overlap: n=83 p50=549560.0ns q1=497000.5 q3=602006.5 min=401832 max=2393086
+cell 0-forced-native: runs=3 pairs=136 empty=0 confirmed=129 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 2999871, 'overlap': 129, 'uncertain': 0} widths(ev=1428,clk=40) gen=[[41, 41, 41], [47, 47, 47], [41, 41, 41]] forced=[42, 48, 43] alloc=[0, 0, 0]
+  no_overlap: n=2999871 p50=51.0ns q1=50.0 q3=51.0 min=40 max=704845
+  overlap: n=129 p50=555955.0ns q1=510664.0 q3=610570.0 min=399898 max=33447271
+cell 16-control-managed: runs=2 pairs=2 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 2000000, 'overlap': 0, 'uncertain': 0} widths(ev=1468,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=2000000 p50=61.0ns q1=61.0 q3=61.0 min=50 max=2003460
+cell 16-control-native: runs=2 pairs=2 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 2000000, 'overlap': 0, 'uncertain': 0} widths(ev=1408,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=2000000 p50=61.0ns q1=61.0 q3=61.0 min=50 max=1066514
+cell 16-forced-managed: runs=3 pairs=156 empty=0 confirmed=150 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 2999893, 'overlap': 107, 'uncertain': 0} widths(ev=1416,clk=40) gen=[[48, 48, 48], [51, 51, 51], [51, 51, 51]] forced=[49, 52, 52] alloc=[0, 0, 0]
+  no_overlap: n=2999893 p50=61.0ns q1=61.0 q3=61.0 min=50 max=257566
+  overlap: n=107 p50=541012.0ns q1=502691.0 q3=594869.0 min=410714 max=2330774
+cell 16-forced-native: runs=3 pairs=160 empty=0 confirmed=154 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 2999846, 'overlap': 154, 'uncertain': 0} widths(ev=1455,clk=40) gen=[[49, 49, 49], [58, 58, 58], [47, 47, 47]] forced=[50, 59, 48] alloc=[0, 0, 0]
+  no_overlap: n=2999846 p50=61.0ns q1=61.0 q3=71.0 min=50 max=263757
+  overlap: n=154 p50=545538.0ns q1=503837.2 q3=617550.5 min=412951 max=12748580
+cell 256-control-managed: runs=2 pairs=2 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 1000000, 'overlap': 0, 'uncertain': 0} widths(ev=1438,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=1000000 p50=396.0ns q1=386.0 q3=498.0 min=376 max=1303517
+cell 256-control-native: runs=2 pairs=2 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 1000000, 'overlap': 0, 'uncertain': 0} widths(ev=1417,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=1000000 p50=386.0ns q1=386.0 q3=387.0 min=376 max=305571
+cell 256-forced-managed: runs=3 pairs=343 empty=0 confirmed=337 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 1499691, 'overlap': 309, 'uncertain': 0} widths(ev=1447,clk=40) gen=[[108, 108, 108], [107, 107, 107], [122, 122, 122]] forced=[109, 108, 123] alloc=[0, 0, 0]
+  no_overlap: n=1499691 p50=386.0ns q1=386.0 q3=396.0 min=375 max=322402
+  overlap: n=309 p50=537647.0ns q1=492020.0 q3=587738.0 min=405771 max=2153085
+cell 256-forced-native: runs=3 pairs=328 empty=0 confirmed=322 with_progress=1 probes=2 batches_with_stamp=1 classes={'no_overlap': 1499678, 'overlap': 322, 'uncertain': 0} widths(ev=1427,clk=40) gen=[[106, 106, 106], [108, 108, 108], [108, 108, 108]] forced=[107, 109, 109] alloc=[0, 0, 0]
+  no_overlap: n=1499678 p50=386.0ns q1=386.0 q3=396.0 min=375 max=258430
+  overlap: n=322 p50=518891.0ns q1=480447.8 q3=571100.5 min=398138 max=9077149
+cell 4096-control-managed: runs=2 pairs=0 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 120000, 'overlap': 0, 'uncertain': 0} widths(ev=1427,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=120000 p50=5499.0ns q1=5440.0 q3=5540.0 min=5418 max=107181
+cell 4096-control-native: runs=2 pairs=0 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 120000, 'overlap': 0, 'uncertain': 0} widths(ev=1407,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=120000 p50=5430.0ns q1=5419.0 q3=5460.0 min=5407 max=70565
+cell 4096-forced-managed: runs=3 pairs=521 empty=0 confirmed=518 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 179489, 'overlap': 511, 'uncertain': 0} widths(ev=1468,clk=40) gen=[[174, 174, 174], [171, 171, 171], [173, 173, 173]] forced=[175, 172, 174] alloc=[0, 0, 0]
+  no_overlap: n=179489 p50=5533.0ns q1=5466.0 q3=5593.0 min=5414 max=762834
+  overlap: n=511 p50=537569.0ns q1=496277.0 q3=586483.5 min=403567 max=36516229
+cell 4096-forced-native: runs=3 pairs=512 empty=0 confirmed=509 with_progress=161 probes=708 batches_with_stamp=161 classes={'no_overlap': 179491, 'overlap': 509, 'uncertain': 0} widths(ev=1428,clk=40) gen=[[176, 176, 176], [164, 164, 164], [169, 169, 169]] forced=[177, 165, 170] alloc=[0, 0, 0]
+  no_overlap: n=179491 p50=5517.0ns q1=5446.0 q3=5592.0 min=5405 max=255204
+  overlap: n=509 p50=545958.0ns q1=502058.0 q3=598748.0 min=405756 max=3123691
+cell 16384-control-managed: runs=2 pairs=0 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 30000, 'overlap': 0, 'uncertain': 0} widths(ev=1457,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=30000 p50=21587.0ns q1=21577.0 q3=21800.0 min=21560 max=667537
+cell 16384-control-native: runs=2 pairs=0 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 30000, 'overlap': 0, 'uncertain': 0} widths(ev=1417,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=30000 p50=21668.0ns q1=21540.0 q3=21800.0 min=21509 max=94273
+cell 16384-forced-managed: runs=3 pairs=498 empty=0 confirmed=495 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 44505, 'overlap': 495, 'uncertain': 0} widths(ev=1438,clk=40) gen=[[165, 165, 165], [165, 165, 165], [165, 165, 165]] forced=[166, 166, 166] alloc=[0, 0, 0]
+  no_overlap: n=44505 p50=21799.0ns q1=21595.0 q3=22134.0 min=21554 max=134798
+  overlap: n=495 p50=556459.0ns q1=512585.0 q3=613328.5 min=426941 max=3015156
+cell 16384-forced-native: runs=3 pairs=493 empty=0 confirmed=490 with_progress=400 probes=11346 batches_with_stamp=400 classes={'no_overlap': 44510, 'overlap': 490, 'uncertain': 0} widths(ev=1437,clk=41) gen=[[164, 164, 164], [162, 162, 162], [164, 164, 164]] forced=[165, 163, 165] alloc=[0, 0, 0]
+  no_overlap: n=44510 p50=21723.0ns q1=21581.0 q3=22077.8 min=21472 max=104756
+  overlap: n=490 p50=537702.0ns q1=502579.8 q3=582012.0 min=401790 max=3454531
+cell 65536-control-managed: runs=2 pairs=0 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 8000, 'overlap': 0, 'uncertain': 0} widths(ev=1407,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=8000 p50=86190.0ns q1=86174.0 q3=86515.0 min=86140 max=146325
+cell 65536-control-native: runs=2 pairs=0 empty=0 confirmed=0 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 8000, 'overlap': 0, 'uncertain': 0} widths(ev=1438,clk=40) gen=[[0, 0, 0], [0, 0, 0]] forced=[0, 0] alloc=[0, 0]
+  no_overlap: n=8000 p50=86519.0ns q1=86000.0 q3=87085.0 min=85970 max=824998
+cell 65536-forced-managed: runs=3 pairs=524 empty=0 confirmed=520 with_progress=0 probes=0 batches_with_stamp=0 classes={'no_overlap': 11480, 'overlap': 520, 'uncertain': 0} widths(ev=1752,clk=40) gen=[[176, 176, 176], [178, 178, 178], [166, 166, 166]] forced=[177, 179, 168] alloc=[0, 0, 0]
+  no_overlap: n=11480 p50=87016.5ns q1=86191.0 q3=94389.5 min=86150 max=235315
+  overlap: n=520 p50=598923.5ns q1=561281.0 q3=646947.2 min=480070 max=4808698
+cell 65536-forced-native: runs=3 pairs=515 empty=0 confirmed=512 with_progress=486 probes=60783 batches_with_stamp=486 classes={'no_overlap': 11489, 'overlap': 511, 'uncertain': 0} widths(ev=1428,clk=40) gen=[[171, 171, 171], [171, 171, 171], [170, 170, 170]] forced=[172, 172, 171] alloc=[0, 0, 0]
+  no_overlap: n=11489 p50=86537.0ns q1=86003.0 q3=93785.0 min=85961 max=225496
+  overlap: n=511 p50=560375.0ns q1=515650.5 q3=611816.5 min=414737 max=3079600
+deltaB 0-control-no_overlap: delta=0.0 interval=[-1.0, 1.0] sign=0 n_mgd=2000000 n_nat=2000000
+deltaB 0-control-overlap: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 0-control-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 0-forced-no_overlap: delta=0.0 interval=[-1.0, 1.0] sign=0 n_mgd=2999917 n_nat=2999871
+deltaB 0-forced-overlap: delta=6395.0 interval=[-91342.5, 113569.5] sign=0 n_mgd=83 n_nat=129
+deltaB 0-forced-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 16-control-no_overlap: delta=0.0 interval=[0.0, 0.0] sign=0 n_mgd=2000000 n_nat=2000000
+deltaB 16-control-overlap: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 16-control-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 16-forced-no_overlap: delta=0.0 interval=[0.0, 10.0] sign=0 n_mgd=2999893 n_nat=2999846
+deltaB 16-forced-overlap: delta=4526.0 interval=[-91031.75, 114859.5] sign=0 n_mgd=107 n_nat=154
+deltaB 16-forced-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 256-control-no_overlap: delta=-10.0 interval=[-112.0, 1.0] sign=0 n_mgd=1000000 n_nat=1000000
+deltaB 256-control-overlap: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 256-control-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 256-forced-no_overlap: delta=0.0 interval=[-10.0, 10.0] sign=0 n_mgd=1499691 n_nat=1499678
+deltaB 256-forced-overlap: delta=-18756.0 interval=[-107290.25, 79080.5] sign=0 n_mgd=309 n_nat=322
+deltaB 256-forced-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 4096-control-no_overlap: delta=-69.0 interval=[-121.0, 20.0] sign=0 n_mgd=120000 n_nat=120000
+deltaB 4096-control-overlap: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 4096-control-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 4096-forced-no_overlap: delta=-16.0 interval=[-147.0, 126.0] sign=0 n_mgd=179489 n_nat=179491
+deltaB 4096-forced-overlap: delta=8389.0 interval=[-84425.5, 102471.0] sign=0 n_mgd=511 n_nat=509
+deltaB 4096-forced-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 16384-control-no_overlap: delta=81.0 interval=[-260.0, 223.0] sign=0 n_mgd=30000 n_nat=30000
+deltaB 16384-control-overlap: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 16384-control-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 16384-forced-no_overlap: delta=-76.0 interval=[-553.0, 482.75] sign=0 n_mgd=44505 n_nat=44510
+deltaB 16384-forced-overlap: delta=-18757.0 interval=[-110748.75, 69427.0] sign=0 n_mgd=495 n_nat=490
+deltaB 16384-forced-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 65536-control-no_overlap: delta=329.0 interval=[-515.0, 911.0] sign=0 n_mgd=8000 n_nat=8000
+deltaB 65536-control-overlap: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 65536-control-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+deltaB 65536-forced-no_overlap: delta=-479.5 interval=[-8386.5, 7594.0] sign=0 n_mgd=11480 n_nat=11489
+deltaB 65536-forced-overlap: delta=-38548.5 interval=[-131296.75, 50535.5] sign=0 n_mgd=520 n_nat=511
+deltaB 65536-forced-uncertain: delta=None interval=None sign=None n_mgd=0 n_nat=0
+stampcost n=16 managed: stamped_p50=38.190ns/batch unstamped_p50=20.617 delta=17.573ns/batch (1.098316ns/iter) ratio=1.85237
+stampcost n=16 native: stamped_p50=38.345ns/batch unstamped_p50=20.625 delta=17.721ns/batch (1.10754ns/iter) ratio=1.85919
+stampcost n=256 managed: stamped_p50=369.526ns/batch unstamped_p50=328.741 delta=40.784ns/batch (0.159314ns/iter) ratio=1.124062
+stampcost n=256 native: stamped_p50=368.706ns/batch unstamped_p50=328.998 delta=39.708ns/batch (0.155109ns/iter) ratio=1.120694
+stampcost n=4096 managed: stamped_p50=5593.779ns/batch unstamped_p50=5324.795 delta=268.984ns/batch (0.06567ns/iter) ratio=1.050515
+stampcost n=4096 native: stamped_p50=5555.627ns/batch unstamped_p50=5266.932 delta=288.695ns/batch (0.070482ns/iter) ratio=1.054813
+stampcost n=16384 managed: stamped_p50=22570.992ns/batch unstamped_p50=21432.459 delta=1138.533ns/batch (0.069491ns/iter) ratio=1.053122
+stampcost n=16384 native: stamped_p50=22093.320ns/batch unstamped_p50=21205.336 delta=887.984ns/batch (0.054198ns/iter) ratio=1.041875
+stampcost n=65536 managed: stamped_p50=87752.833ns/batch unstamped_p50=83450.933 delta=4301.9ns/batch (0.065642ns/iter) ratio=1.05155
+stampcost n=65536 native: stamped_p50=87203.400ns/batch unstamped_p50=83335.000 delta=3868.4ns/batch (0.059027ns/iter) ratio=1.04642
+problems=[]

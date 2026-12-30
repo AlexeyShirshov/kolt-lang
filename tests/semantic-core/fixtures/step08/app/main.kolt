@@ -1,0 +1,12 @@
+package app
+
+import TargetLib.MathOps.Add
+import math.sumSquares
+
+fun main(): Unit {
+    println(sumSquares(10))
+}
+
+fun combined(n: Int): Int {
+    return sumSquares(n) + Add(20, 22)
+}

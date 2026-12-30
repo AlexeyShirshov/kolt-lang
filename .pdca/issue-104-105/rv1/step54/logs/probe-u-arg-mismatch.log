@@ -1,0 +1,8 @@
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step54/compiler/kolt_lend_guard.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step54/samples/u-arg-mismatch.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step54/build/probe-u-arg-mismatch']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T02:12:00Z
+env_overrides={}
+---
+unsupported[arg-mismatch]: bad: @managed call must forward own params in order, got ['buf', 'len', 'len'] want ['len', 'buf']
+---
+exit=1 utc_end=2026-12-28T02:12:00Z

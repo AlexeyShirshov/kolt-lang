@@ -132,7 +132,7 @@ private fun selectedFieldAccessor(callee: IrSimpleFunction): IrSimpleFunction =
  *  `defaultArg` placeholder. bir2cir reads the selected reference DLL and produces the complete physical CIR argument
  *  vector; ilemit never reconstructs default semantics.
  *
- *  EVALUATION (docs/bir-cir-spec.md §2.7): a fill can give one of this call's values a SECOND reader — a same-module
+ *  EVALUATION (docs/specs/compiler/ir/bir-cir-spec.md §2.7): a fill can give one of this call's values a SECOND reader — a same-module
  *  default splices it, a cross-module `@KotlinDefault`
  *  carrier binds it. Where that is possible this pass builds the call's EVALUATION PLAN: every value the call supplies
  *  becomes an ordered BINDING (receivers, then the supplied arguments, then the filled defaults in declaration order —
@@ -759,7 +759,7 @@ internal fun BirEmitter.regularArgs(call: org.jetbrains.kotlin.ir.expressions.Ir
  *  Loading an object can run its type initializer, and koltc does not choose whether a semantic companion has a CLR
  *  instance. It therefore keeps the receiver evaluation until bir2cir selects the representation and deliberately
  *  preserves or removes it. This is observable evaluation
- *  (docs/kolt-semantics.md §7a), and Kotlin evaluates the receiver BEFORE every argument, so it needs a binding to
+ *  (docs/specs/legacy/kotlin-clr-semantics.md §7a), and Kotlin evaluates the receiver BEFORE every argument, so it needs a binding to
  *  hold that position: without one, `O.f(side())` lets `side()` run first, and if `O`'s initializer throws it must
  *  not have run at all.
  *

@@ -1,0 +1,174 @@
+PASS pin step38 compiler/kolt_cost_native.py
+PASS pin step38 observation-step38.md
+PASS pin step38 bridge/bridge.c
+PASS pin step38 host/Program.cs
+PASS pin step38 fixture-completed/Reader.cs
+PASS pin step38 fixture-pending/Reader.cs
+PASS pin step38 fixture-cancel/Reader.cs
+PASS pin step38 samples/migrationawait.kolt
+PASS pin step38 build/migrationawait.ll
+PASS compiler corrective n2 sha pinned (generation-aware entries)
+PASS canonical host byte-identical to step38 host
+PASS sample byte-identical
+PASS pre-IR vs step38 diff confined to generation-aware entry prologues (added=20 removed=4)
+PASS fixture-completed reader byte-identical to step38
+PASS fixture-pending reader byte-identical to step38
+PASS fixture-cancel reader byte-identical to step38
+PASS lowered IR vs step38 diff confined to generation-aware entry prologues (added=29 removed=7)
+PASS bridge corrective fix2 n3 sha pinned
+PASS lib corrective fix2 n3 sha pinned
+PASS bridge: no 128 registry max
+PASS bridge: no singleton released-token guard
+PASS bridge: no per-operation calloc token
+PASS bridge: pool/ring bounds 8
+PASS bridge: token layout 88 asserted
+PASS bridge: generation field at +84
+PASS bridge: non-live release no-deref note
+PASS bridge: round-robin pool hand-out
+PASS bridge: retired FIFO eviction
+PASS bridge: pool exhaustion explicit
+PASS bridge export kolt_clr_bridge_live_token_count
+PASS bridge export kolt_clr_bridge_retired_token_count
+PASS bridge export kolt_clr_bridge_ownership_active_count
+PASS bridge export kolt_clr_bridge_ownership_retained_count
+PASS bridge export kolt_clr_bridge_token_pool_slots
+PASS bridge export kolt_clr_bridge_token_generation_seq
+PASS bridge export kolt_clr_token_generation
+PASS bridge: ownership retired check precedes OPEN acquire (step36 order)
+PASS bridge: ownership acquire path retained
+PASS bridge: generation-aware resolve + stage13 refusal
+PASS bridge: handle decode/encode present
+PASS bridge: ownership stale-generation refusals
+PASS bridge: register forwards handle, stale trace exported
+PASS bridge fix2: generation query refuses stale generation (-1, no record disclosure)
+PASS bridge fix2: is_retired handle mismatch refuses -1
+PASS bridge fix2: stale refusal traces print no record generation
+PASS bridge: release live/gen-check precedes dereference
+PASS env exit0 env-git-toplevel.log
+PASS env exit0 env-git-branch.log
+PASS env exit0 env-git-head.log
+PASS env exit0 env-python-version.log
+PASS env exit0 env-dotnet-version.log
+PASS env exit0 env-opt-version.log
+PASS env exit0 env-llc-version.log
+PASS env exit0 env-gcc-version.log
+PASS tool identity opt
+PASS tool identity llc
+PASS tool identity llvm-config
+PASS tool identity gcc
+PASS tool identity dotnet
+PASS pinned LLVM14 absolute opt path
+PASS git toplevel recorded
+PASS branch recorded
+PASS metadata resolved identity equal across fixtures/step24
+PASS metadata identity Task`1/I4
+PASS descriptor probes exit1 no output
+PASS canonical run-fastcompleted-001.log RESULT
+PASS canonical run-fastcompleted-001.log clean stderr/no fail
+PASS canonical run-after-seed7.log RESULT
+PASS canonical run-after-seed7.log clean stderr/no fail
+PASS canonical run-obtain-001.log RESULT
+PASS canonical run-obtain-001.log clean stderr/no fail
+PASS run-sequential-200-seed7.log exit0 RESULT cycles=200
+PASS run-sequential-200-seed7.log no CHECK_FAIL/stderr
+PASS run-sequential-200-seed7.log one bridge load
+PASS run-sequential-200-seed7.log supervisor joined innerExit0
+PASS run-sequential-200-seed7.log single pid BEGIN/SUMMARY/RESULT
+PASS run-sequential-200-seed7.log SEQ_BEGIN bounds
+PASS run-sequential-200-seed7.log SEQ_CYCLE_OK count 200==200
+PASS run-sequential-200-seed7.log SEQ_PREV_PROBE count 199==199
+PASS run-sequential-200-seed7.log SEQ_CLEANUP count 200==200
+PASS run-sequential-200-seed7.log per-cycle seed/result/generation/taskId/claim/cleanup linkage
+PASS run-sequential-200-seed7.log token handles: generation<<3|slot, generations 1..N, slots cycle 0..7
+PASS run-sequential-200-seed7.log predecessor probes refused with next operation untouched
+PASS run-sequential-200-seed7.log per-cycle cleanup exactly-once to zero active
+PASS run-sequential-200-seed7.log SEQ_SUMMARY bounded retained, zero active
+PASS run-sequential-200-seed7.log TOKEN_CREATE lines == cycles
+PASS run-sequential-200-seed7.log TOKEN_RELEASE ret1 present
+PASS run-sequential-200-seed7.log not-live release no-deref count 399 (second release per cycle + predecessor probes)
+PASS run-sequential-200-seed7.log no ownership exhaustion (no_control_record=0)
+PASS run-sequential-200-seed7.log stage13 resolve refusals == 798 (predecessor resume+ack and cleanup retired resume+ack)
+PASS run-sequential-200-seed7.log TOKEN_CREATE lines with handle == cycles
+PASS run-sequential-200-seed7.log one extract/register per cycle
+PASS run-sequential-200-seed7.log yield/resume observed per cycle
+PASS run-sequential-140-seed1000.log exit0 RESULT cycles=140
+PASS run-sequential-140-seed1000.log no CHECK_FAIL/stderr
+PASS run-sequential-140-seed1000.log one bridge load
+PASS run-sequential-140-seed1000.log supervisor joined innerExit0
+PASS run-sequential-140-seed1000.log single pid BEGIN/SUMMARY/RESULT
+PASS run-sequential-140-seed1000.log SEQ_BEGIN bounds
+PASS run-sequential-140-seed1000.log SEQ_CYCLE_OK count 140==140
+PASS run-sequential-140-seed1000.log SEQ_PREV_PROBE count 139==139
+PASS run-sequential-140-seed1000.log SEQ_CLEANUP count 140==140
+PASS run-sequential-140-seed1000.log per-cycle seed/result/generation/taskId/claim/cleanup linkage
+PASS run-sequential-140-seed1000.log token handles: generation<<3|slot, generations 1..N, slots cycle 0..7
+PASS run-sequential-140-seed1000.log predecessor probes refused with next operation untouched
+PASS run-sequential-140-seed1000.log per-cycle cleanup exactly-once to zero active
+PASS run-sequential-140-seed1000.log SEQ_SUMMARY bounded retained, zero active
+PASS run-sequential-140-seed1000.log TOKEN_CREATE lines == cycles
+PASS run-sequential-140-seed1000.log TOKEN_RELEASE ret1 present
+PASS run-sequential-140-seed1000.log not-live release no-deref count 279 (second release per cycle + predecessor probes)
+PASS run-sequential-140-seed1000.log no ownership exhaustion (no_control_record=0)
+PASS run-sequential-140-seed1000.log stage13 resolve refusals == 558 (predecessor resume+ack and cleanup retired resume+ack)
+PASS run-sequential-140-seed1000.log TOKEN_CREATE lines with handle == cycles
+PASS run-sequential-140-seed1000.log one extract/register per cycle
+PASS run-sequential-140-seed1000.log yield/resume observed per cycle
+PASS lib export kolt_clr_bridge_live_token_count
+PASS lib export kolt_clr_bridge_retired_token_count
+PASS lib export kolt_clr_bridge_ownership_active_count
+PASS lib export kolt_clr_token_generation
+PASS lib export caller
+PASS lib export kolt_resume_token
+PASS lib export kolt_token_ack_yield
+PASS lib export kolt_clr_token_resolve_handle
+PASS lib export kolt_clr_token_stale_trace
+PASS objdump has token_create
+PASS objdump token_create has no calloc call
+PASS compat vs HEAD PASS
+PASS task-start compat PASS
+PASS first-failed sequential build preserved exit1
+PASS first-failed-seq bridge-delta expectation preserved (200)
+PASS first-failed nocall-on-coro-lib preserved
+PASS observation contains 105-REPEAT-1
+PASS observation contains 105-REPEAT-2
+PASS observation contains 105-REPEAT-3
+PASS observation contains фиксированный пул из 8 слотов
+PASS observation contains note=not_live_no_deref
+PASS observation contains 200
+PASS observation contains retiredRing=8
+PASS observation contains generationSeq
+PASS observation contains не ABA
+PASS observation contains logs/run-sequential-200-seed7.log
+PASS observation contains logs/run-sequential-140-seed1000.log
+PASS observation contains 12ddfa9a4eaf5d3ba577aa967007d4a39f44518757be8c3b62b5f0d33db6
+PASS observation contains e6e04e0b76bbfd8834c4e5b5fc0a594fdfee0c381b763d080cc56110a21e
+PASS observation contains stage=13
+PASS observation contains generation-aware
+PASS observation contains 7c117c0663f675d7eedd4192d8cf3d1cc052500d46be255e14ba459cd35f
+PASS observation contains 105-repeat3-stale-token-alias-on-natural-reuse
+PASS observation contains b2311c2dcd8ac3ff3adb0d1f989776403dbdb7af6eb4dc01b8be8d3a3e6c
+PASS observation contains 6a4abefda133bc22f8cc4e5eb373c5b07af925a39ed7c660be81028ea9c1
+PASS observation contains savedGenObserved=9
+PASS observation explicit no-speed/time claim boundary
+PASS round1-n2 summary RESULT PASS
+PASS n1 round1 summary preserved unchanged (regression baseline)
+PASS round1-n2 lib pin (preserved snapshot)
+PASS round1-n2 stale-query seed=7 refusal/no-mutation + normal cycle9 completion
+PASS round1-n2 stale-query seed=1000 refusal/no-mutation + normal cycle9 completion
+PASS round1-n2 stale-resume seed=7 refusal/no-mutation + normal cycle9 completion
+PASS round1-n2 stale-ack seed=7 refusal/no-mutation + normal cycle9 completion
+PASS round1-n2 stale-release seed=7 refusal/no-mutation + normal cycle9 completion
+PASS round1-n2 stale-close seed=7 refusal/no-mutation + normal cycle9 completion
+PASS round1-n2 resume probe: no premature pending-result extraction
+PASS round1-n2 release/close probes do not terminate cycle 9
+PASS round1-n3 summary RESULT PASS
+PASS n2 round1 summary preserved unchanged (read-disclosure regression baseline)
+PASS round1-n3 stale-query seed=7 stale refusal/no-disclosure + normal cycle9 completion
+PASS round1-n3 stale-query seed=1000 stale refusal/no-disclosure + normal cycle9 completion
+PASS round1-n3 stale-resume seed=7 stale refusal/no-disclosure + normal cycle9 completion
+PASS round1-n3 stale-ack seed=7 stale refusal/no-disclosure + normal cycle9 completion
+PASS round1-n3 stale-release seed=7 stale refusal/no-disclosure + normal cycle9 completion
+PASS round1-n3 stale-close seed=7 stale refusal/no-disclosure + normal cycle9 completion
+PASS n2 read-disclosure baseline preserved (savedGenObserved=9 in round1-n2 query log)
+PASS round1-n3 summary: no record-generation disclosure in stale refusals
+verify 173/173

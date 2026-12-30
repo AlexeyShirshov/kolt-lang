@@ -1,0 +1,10 @@
+# step40 n=2 binding/region probes recorded_utc=2026-12-27T22:30:43Z
+u-await exit=1 ok=True output_exists_after=False managed_exists_after=False
+u-unknown-managed exit=1 ok=True output_exists_after=False managed_exists_after=False
+u-no-import exit=1 ok=True output_exists_after=False managed_exists_after=False
+u-unannotated exit=1 ok=True output_exists_after=False managed_exists_after=False
+u-managed-adjust exit=1 ok=True output_exists_after=False managed_exists_after=False
+u-managed-nontail exit=1 ok=True output_exists_after=False managed_exists_after=False
+tampered-descriptor exit=1 ok=True output_exists_after=False managed_exists_after=False
+no-descriptor exit=1 ok=True output_exists_after=False managed_exists_after=False
+note: tampered/no descriptor and out-of-region sources are expected-negative: required refusal is exit1+diagnostic+no IR and no generated managed source

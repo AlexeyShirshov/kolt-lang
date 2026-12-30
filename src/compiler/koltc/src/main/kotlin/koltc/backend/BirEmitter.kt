@@ -489,7 +489,7 @@ internal fun hasExplicitClrNameAnnotation(fn: org.jetbrains.kotlin.ir.declaratio
 	// koltc emits ONE BIR independent of the ref/rt split. The ref/rt divergence (BCL substitution, the
 	// kotlin.Comparable-bound + `in`-variance drops, the metadata strip) is entirely bir2cir's + ilemit's, keyed off the
 	// `--build-stdlib=metadata|runtime` flag downstream. The stdlib REFERENCE build and the RUNTIME build produce
-	// BIT-IDENTICAL BIR from a single koltc frontend run. docs/architecture.md.
+	// BIT-IDENTICAL BIR from a single koltc frontend run. docs/specs/compiler/architecture.md.
 
 	internal fun unsupported(node: IrElement?, what: String, detail: String): koltc.bir.BirUnsupportedExpression {
 		hadError = true

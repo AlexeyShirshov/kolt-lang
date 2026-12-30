@@ -1,0 +1,30 @@
+# run objdump-sens-nocall.log
+recorded_utc_start=2026-12-27T18:55:39Z
+recorded_utc_end=2026-12-27T18:55:39Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/sensitivity/work/fast.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/sensitivity/work/fast.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <readValue>:
+       0: 89 f8                        	movl	%edi, %eax
+       2: 83 c0 23                     	addl	$35, %eax
+       5: c3                           	retq
+       6: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+
+0000000000000010 <caller>:
+      10: 50                           	pushq	%rax
+      11: e8 00 00 00 00               	callq	0x16 <caller+0x6>
+      16: 59                           	popq	%rcx
+      17: c3                           	retq
+      18: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+0000000000000020 <obtainTask>:
+      20: 31 c0                        	xorl	%eax, %eax
+      22: c3                           	retq
+--- stderr ---

@@ -1465,7 +1465,7 @@ internal fun BirEmitter.hasOrdinaryPropertySlot(p: IrProperty): Boolean {
 	return ordinary(p)
 }
 
-/** The direct `clrEvent(...)` delegate-initializer call (§4.2/§5 of design-clr-event-model.md), or
+/** The direct `clrEvent(...)` delegate-initializer call (§4.2/§5 of docs/specs/compiler/interop/events.md), or
  *  null. A DELEGATED property whose delegate expression is a call to `kotlin.clr.clrEvent` — the marker "synthesize the
  *  field-like .NET event impl here" (a backing delegate field + add_/remove_/raise_ accessors). Distinguished from the
  *  ELIDE case (isClrEventProperty, a CONCRETE fake-override inherited from a .NET base) by BEING delegated with this
@@ -2176,7 +2176,7 @@ internal fun BirEmitter.sourceClassDefinition(klass: IrClass, captures: List<Pai
 	// User custom and frontend-generated delegated accessors become explicit accessor declarations.
 	// A property optimizes to a plain field; but one implementing a Kotlin interface property must emit an accessor
 	// METHOD to bind the interface slot (property-accessor analog of the method-side overridesIface fix; e.g.
-	// ComparableRange.start over ClosedRange.start). See design-clr-property-model.md. This is ALSO the sole producer
+	// ComparableRange.start over ClosedRange.start). See docs/specs/compiler/interop/properties.md. This is ALSO the sole producer
 	// of accessors that OVERRIDE a .NET base-CLASS virtual property (`override val Message` over System.Exception):
 	// sourceAccessor emits the source property identity/role plus the `overrides` marker; bir2cir derives the
 	// `clrOverride` field from that marker (koltc emits no clrOverride — A2 / #73 M4.3).
@@ -2468,7 +2468,7 @@ internal fun BirEmitter.sourceConstructor(klass: IrClass, ctor: IrConstructor, c
 	val delegationIdentity = delegating?.takeIf { baseArgs != null || thisArgs != null }?.symbol?.owner?.let { declarationIdForPhysicalAllocation(it) }
 	// #6 non-null parameter PRECONDITIONS at entry. They land AFTER the base/`this` ctor delegation (baseArgs/thisArgs
 	// ride a separate field), so a null user param dereferenced by a base-ctor arg NREs before this friendly NPE — an
-	// accepted ordering deviation from JVM's before-super() insertion (docs/kolt-semantics.md).
+	// accepted ordering deviation from JVM's before-super() insertion (docs/specs/legacy/kotlin-clr-semantics.md).
 	val ctorBody = preconditionChecks(ctor) + sourceScopeStatements(stmts, body?.let { sourceLocalScopes.scope(it) })
 	activeSemanticOwner = savedSemanticOwner
 	activeSemanticOwnerDeclaration = savedSemanticDeclaration
@@ -2835,7 +2835,7 @@ internal fun BirEmitter.emittedParamCount(fn: org.jetbrains.kotlin.ir.declaratio
 	(if ((extensionReceiverParam(fn) != null)) 1 else 0) +
 		fn.parameters.count { isValueParameter(it) }
 
-/** THE 2-TIER default-argument test (docs/kolt-semantics.md): can the parameter's OWN CLR type carry its default as
+/** THE 2-TIER default-argument test (docs/specs/legacy/kotlin-clr-semantics.md): can the parameter's OWN CLR type carry its default as
  *  a `[DefaultParameterValue]` constant? TRUE (Tier 1) — a primitive/char/bool const on its primitive param, a String
  *  const on a `String` param, or a null const on any nullable/reference param → native `[Optional]`+`[DefaultParameterValue]`.
  *  FALSE (Tier 2) — a String const on a NON-String reference param (`CharSequence`: a string constant cannot sit on an

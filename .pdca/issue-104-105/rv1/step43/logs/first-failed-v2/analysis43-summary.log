@@ -1,0 +1,14 @@
+count_per_run=100000 runs=10
+cell control: runs=5 calls=500000 with_entry=500000 forcedCalls=[0, 0, 0, 0, 0] gen_deltas=[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]] alloc=[128, 128, 128, 128, 128] suspend_pairs=5 windows_with_inner=5 confirmed_in_pause=0 edge=0 anomalies=0 event_width_max=1416 clock_width_max=40
+  delay_all={'n': 500000, 'min': 20, 'p50': 30, 'p99': 40, 'max': 49656, 'mean': 27.532}
+  delay_confirmed_in_pause=None
+  delay_edge=None
+  delay_outside={'n': 500000, 'min': 20, 'p50': 30, 'p99': 40, 'max': 49656, 'mean': 27.532}
+cell forced: runs=5 calls=500000 with_entry=500000 forcedCalls=[6, 5, 6, 6, 6] gen_deltas=[[5, 5, 5], [4, 4, 4], [5, 5, 5], [5, 5, 5], [5, 5, 5]] alloc=[128, 128, 128, 128, 128] suspend_pairs=30 windows_with_inner=30 confirmed_in_pause=0 edge=0 anomalies=0 event_width_max=1436 clock_width_max=40
+  delay_all={'n': 500000, 'min': 20, 'p50': 30, 'p99': 41, 'max': 3750672, 'mean': 69.848}
+  delay_confirmed_in_pause=None
+  delay_edge=None
+  delay_outside={'n': 500000, 'min': 20, 'p50': 30, 'p99': 41, 'max': 3750672, 'mean': 69.848}
+stampcost empty: {'n_reps': 15, 'ns_per_op': {'n': 15, 'min': 0.25202, 'p50': 0.272364, 'p99': 0.655019, 'max': 0.655019, 'mean': 0.382}}
+stampcost stamp: {'n_reps': 15, 'ns_per_op': {'n': 15, 'min': 24.308805, 'p50': 25.613628, 'p99': 28.063176, 'max': 28.063176, 'mean': 25.783}}
+stampcost stopwatch: {'n_reps': 15, 'ns_per_op': {'n': 15, 'min': 24.064213, 'p50': 25.463158, 'p99': 27.439895, 'max': 27.439895, 'mean': 25.457}}

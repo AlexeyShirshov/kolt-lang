@@ -1,0 +1,27 @@
+fun nestedValue(a: Boolean, b: Boolean): Int {
+    val value: Int
+    if (a) {
+        if (b) {
+            value = 10
+        } else {
+            value = 20
+        }
+    } else {
+        if (b) {
+            value = 30
+        } else {
+            value = 40
+        }
+    }
+    return value
+}
+
+fun returningBranch(flag: Boolean): Int {
+    val value: Int
+    if (flag) {
+        return 1
+    } else {
+        value = 9
+    }
+    return value
+}

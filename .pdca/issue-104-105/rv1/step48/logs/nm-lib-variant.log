@@ -1,0 +1,30 @@
+# run nm-lib-variant.log
+recorded_utc_start=2026-12-28T00:55:06Z
+recorded_utc_end=2026-12-28T00:55:06Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-D', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/libeligibility.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 w __cxa_finalize@GLIBC_2.2.5
+                 w __gmon_start__
+                 U __printf_chk@GLIBC_2.3.4
+                 U fflush@GLIBC_2.2.5
+                 U getpid@GLIBC_2.2.5
+0000000000004080 B kolt_mixed_adjust_cb
+00000000000013e0 T kolt_mixed_adjust_transition
+0000000000001170 T kolt_mixed_begin_call
+00000000000013a0 T kolt_mixed_bridge_begin_calls
+00000000000013c0 T kolt_mixed_bridge_call_id
+00000000000013b0 T kolt_mixed_bridge_end_calls
+0000000000001390 T kolt_mixed_bridge_trace_calls
+00000000000011e0 T kolt_mixed_end_call
+00000000000013d0 T kolt_mixed_set_adjust_callback
+0000000000001260 T kolt_mixed_trace
+0000000000001440 T scaleHelper
+                 U stdout@GLIBC_2.2.5
+                 U syscall@GLIBC_2.2.5
+0000000000001470 T variantKernel
+--- stderr ---

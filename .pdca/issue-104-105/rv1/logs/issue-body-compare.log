@@ -1,0 +1,13 @@
+## issue 104
+gh:   number=104 state=OPEN body_chars=5515 sha256=182ede9ee9432b2bf9b7290b53b9975aa242489b67532122ae71cb2f142c7487
+rest: number=104 state=open title='Prototype native async for Kolt by emitting LLVM coroutine IR directly from C++ and resuming via libuv'
+rest: updated_at=2026-12-27T06:31:26Z created_at=2026-12-17T14:25:11Z comments=0
+rest body_chars=5515 sha256=182ede9ee9432b2bf9b7290b53b9975aa242489b67532122ae71cb2f142c7487
+body_byte_equal=True first_diff_offset=-1
+
+## issue 105
+gh:   number=105 state=OPEN body_chars=6981 sha256=9890006409fe5cf68b1be33c904597a004beec4c97fff3da2dc5bf57246c9c54
+rest: number=105 state=open title='Experiment: await a CLR Task<T> from a native coroutine compiled from Kolt source'
+rest: updated_at=2026-12-27T06:31:30Z created_at=2026-12-17T14:43:02Z comments=0
+rest body_chars=6981 sha256=9890006409fe5cf68b1be33c904597a004beec4c97fff3da2dc5bf57246c9c54
+body_byte_equal=True first_diff_offset=-1

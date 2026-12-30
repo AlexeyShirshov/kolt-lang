@@ -1,0 +1,7 @@
+PRIMARY ACTUAL-RUN INDEPENDENCE ATTESTATION — step 55 accepted on recheck (N=55/r=1/n=1/3, incl. evidence round), live host DB re-read this session (`~/.local/share/opencode/opencode.db`, session_message type='assistant', read-only):
+
+- Executor ses_d45898d3effe9Bap7it3sXWw2z ("Separate async outcome from payload", dir /home/alex/sources/kolt-lang-worktrees/issue-104-105): 125 assistant records, ALL agent=pdca-executor providerID=opencode-go modelID=muse-ember-1.1 variant=max; 0 errors.
+- CHECK ses_d458401ccffeaOyNce8STRQeGC ("Verify async outcome separation"): 24 assistant records (initial + evidence recheck), ALL agent=pdca-check providerID=openai modelID=gpt-6.2-sol variant=high; 0 errors.
+- No alternate model/variant or failover records in either session.
+
+Conclusion: DO and CHECK producers for the accepted step-55 candidate (incl. evidence round) used different models on actual runs — independence satisfied on actuals. Scope preserved: accepted = async outcome/payload separation on the two-channel ABI (extremes -2147483647/-2147483648 delivered as successful async payload through a real pending await; deferred and retired-refusal separate outcomes; before/inline handoff orderings preserved on the new ABI with one claim/resume and exactly-once cleanup); extreme values in before/inline orderings, migration in new scenarios, concurrent ABA, forced GC, other exceptions and #105 overall remain open (later steps).

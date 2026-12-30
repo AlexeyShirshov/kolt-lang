@@ -118,6 +118,10 @@ need_stdlib_rt
 
 if "$prepare_only"; then exit 0; fi
 
+info "build Kolt-authored frontend with stage-0 toolchain"
+KOLT_BUILD_CONFIGURATION=Release KOLT_SEMANTIC_OUT="$ROOT/build/package-semantic-core" \
+	bash "$ROOT/src/compiler/semantic-core/build.sh"
+
 info "assemble Kolt.Toolchain/tools"
 TC="$ROOT/packaging/Kolt.Toolchain/tools"; rm -rf "$TC"; mkdir -p "$TC"
 cp -r "$ROOT/src/compiler/koltc/build/install/koltc" "$TC/koltc"
@@ -126,6 +130,11 @@ cp -r "$ROOT/build/ilemit-bin"    "$TC/ilemit"
 cp -r "$ROOT/build/bir2cir-bin"   "$TC/bir2cir"
 cp -r "$ROOT/build/dll2klib-bin"  "$TC/dll2klib"
 cp -r "$ROOT/build/msbuild-bin"   "$TC/msbuild"
+mkdir -p "$TC/semantic"
+for artifact in Kolt.Semantic.dll Kolt.Semantic.runtimeconfig.json Kolt.Frontend.dll \
+	Microsoft.CodeAnalysis.dll Antlr4.Runtime.Standard.dll Kolt.Stdlib.dll; do
+	cp "$ROOT/build/package-semantic-core/$artifact" "$TC/semantic/"
+done
 # The compile-time stdlib REFERENCE assembly rides with the compiler (Kolt.Toolchain.props points
 # $(KoltStdlibRefAsm) here; Sdk.props turns it into a non-copy <Reference>).
 mkdir -p "$TC/stdlib"

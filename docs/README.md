@@ -1,66 +1,24 @@
-# Documentation
+# Kolt documentation
 
-## Kolt project direction
+Use this index to find the public guides, Kolt design documents, and documentation for the inherited DotKt compiler.
 
-The following documents define Kolt's project goals and proposed design, not features already implemented by the inherited compiler:
+## Public documentation
 
-- [Vision](kolt/vision.md)
-- [Design principles](kolt/design-principles.md)
-- [Roadmap](kolt/roadmap.md)
-- [Architecture decision records](kolt/adr/README.md)
+- [Home and reading path](index.md)
+- [Getting started](getting-started/01-installation.md)
+- [Draft language specification](language/index.md) — [по-русски](language/ru/index.md)
+- [Guide](guide/index.md) — [Ownership and linear types for beginners](guide/ownership/index.md)
+- [Reference](reference/index.md)
+- [Compiler engine](engine/index.md)
+- [Project and contributing](project/index.md)
+- [Русская документация](ru/index.md) — [Курс по системе владения](ru/guide/ownership/index.md)
 
-The remaining sections describe the inherited Kolt implementation and its current contracts. See the [original Kolt README](../README.kolt.md) for upstream context.
+## Design and compiler contracts
 
-The documentation tree contains current user guidance, normative contracts, and active design records. Completed plans, point-in-time reviews, and superseded audits live in Git history instead of the working tree.
+The [technical specification catalog](specs/README.md) groups these repository-only documents by scope:
 
-## Start here
+- [Kolt design](specs/language/README.md) — design principles, draft language rules, and decisions.
+- [Compiler contracts](specs/compiler/README.md) — compiler architecture, shared backend, intermediate representations, and schemas.
+- [DotKt and Kotlin/CLR documentation](specs/legacy/README.md) — the DotKt archive, Kotlin/CLR contracts, and guides for the inherited compiler.
 
-| Document | Audience |
-|---|---|
-| [user/getting-started.md](user/getting-started.md) | Install the SDK, create a project, build, and run it |
-| [user/using-dotnet-from-kotlin.md](user/using-dotnet-from-kotlin.md) | Call .NET APIs, events, delegates, and by-reference parameters |
-| [user/kotlin-on-clr-differences.md](user/kotlin-on-clr-differences.md) | Understand the most visible differences from Kotlin/JVM |
-| [user/supported-features.md](user/supported-features.md) | Scan supported and not-yet-supported features |
-
-## Canonical references
-
-| Document | Role |
-|---|---|
-| [architecture.md](architecture.md) | Compiler layers, artifact split, and binding invariants |
-| [kolt-semantics.md](kolt-semantics.md) | Complete Kotlin-to-CLR behavior and deliberate deviations |
-| [bir-cir-spec.md](bir-cir-spec.md) | Normative BIR/CIR serialization contract |
-| [bir-cir.schema.json](bir-cir.schema.json) | Machine-readable BIR/CIR schema |
-| [design-compiler-modes.md](design-compiler-modes.md) | Metadata, runtime, and application build modes |
-| [coroutine-abi.md](coroutine-abi.md) | Public `suspend` to `Task<T>` ABI |
-| [bir2cir-phase-contracts.md](bir2cir-phase-contracts.md) | Admission and normalization of materialized executable graphs |
-| [application-manifest.md](application-manifest.md) | Windows application manifest configuration and incremental behavior |
-
-## Current design records
-
-These documents describe current implementation decisions or approved work that has not yet been superseded:
-
-- [design-charsequence-clr-string.md](design-charsequence-clr-string.md)
-- [design-clr-collection-binding.md](design-clr-collection-binding.md)
-- [design-clr-event-model.md](design-clr-event-model.md)
-- [design-clr-property-model.md](design-clr-property-model.md)
-- [design-coroutine-cold-core-task-bridge.md](design-coroutine-cold-core-task-bridge.md)
-- [design-dll2klib.md](design-dll2klib.md)
-- [design-function-value-representation.md](design-function-value-representation.md)
-- [design-kotlin-metadata-attributes.md](design-kotlin-metadata-attributes.md)
-- [design-primitive-dual-representation.md](design-primitive-dual-representation.md)
-- [design-ktproj-mpp.md](design-ktproj-mpp.md)
-- [design-nunit-test-harness.md](design-nunit-test-harness.md)
-- [design-stdlib-compilation.md](design-stdlib-compilation.md)
-- [design-target-reference-emission.md](design-target-reference-emission.md)
-
-## Maintainer guide
-
-- [agent-workflow.md](agent-workflow.md) — task, review, validation, merge, cleanup, and release runbook
-- [kotlin-frontend-bump-playbook.md](kotlin-frontend-bump-playbook.md)
-
-## Maintenance policy
-
-- GitHub Issues is the only source of truth for bugs and remaining tasks.
-- Update canonical references when behavior or architecture changes.
-- Delete completed work plans, reviews, generated snapshots, and superseded designs; Git preserves their history.
-- Do not create a new archive directory.
+[Build and preview the documentation](project/documentation.md).

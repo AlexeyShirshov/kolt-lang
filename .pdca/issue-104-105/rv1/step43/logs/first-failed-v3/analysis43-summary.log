@@ -1,0 +1,16 @@
+runs=10
+cell control: runs=5 totalCalls=28083636 stored=1057471 forcedCalls=[0, 0, 0, 0, 0] gen_deltas=[[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]] suspend_pairs=5 confirmed_in_pause=0 windows_with_attempt=0 edge=0 anomalies=0 event_width_max=1488 clock_width_max=40
+  delay_confirmed_in_pause=None
+  delay_edge=None
+  delay_outside_stored={'n': 1057471, 'min': 222, 'p50': 2673, 'p99': 393944, 'max': 15713763, 'mean': 25336.752}
+  delay_baseline_sample={'n': 27116, 'min': 222, 'p50': 328, 'p99': 1810, 'max': 1997, 'mean': 450.786}
+  delay_stored={'n': 1057471, 'min': 222, 'p50': 2673, 'p99': 393944, 'max': 15713763, 'mean': 25336.752}
+cell forced: runs=5 totalCalls=14291876 stored=566057 forcedCalls=[232, 231, 222, 222, 225] gen_deltas=[[232, 232, 232], [231, 231, 231], [222, 222, 222], [222, 222, 222], [225, 225, 225]] suspend_pairs=1135 confirmed_in_pause=1 windows_with_attempt=1 edge=1 anomalies=0 event_width_max=1439 clock_width_max=40
+  delay_confirmed_in_pause={'n': 1, 'min': 1415487, 'p50': 1415487, 'p99': 1415487, 'max': 1415487, 'mean': 1415487.0}
+  delay_edge={'n': 1, 'min': 7525325, 'p50': 7525325, 'p99': 7525325, 'max': 7525325, 'mean': 7525325.0}
+  delay_outside_stored={'n': 566055, 'min': 231, 'p50': 2700, 'p99': 1877517, 'max': 58941652, 'mean': 57503.389}
+  delay_baseline_sample={'n': 13722, 'min': 231, 'p50': 325, 'p99': 1801, 'max': 1999, 'mean': 449.205}
+  delay_stored={'n': 566057, 'min': 231, 'p50': 2700, 'p99': 1877539, 'max': 58941652, 'mean': 57518.981}
+stampcost empty: {'n_reps': 15, 'ns_per_op': {'n': 15, 'min': 0.252302, 'p50': 0.260326, 'p99': 0.620174, 'max': 0.620174, 'mean': 0.354}}
+stampcost stamp: {'n_reps': 15, 'ns_per_op': {'n': 15, 'min': 24.525181, 'p50': 25.175715, 'p99': 26.169113, 'max': 26.169113, 'mean': 25.217}}
+stampcost stopwatch: {'n_reps': 15, 'ns_per_op': {'n': 15, 'min': 24.153526, 'p50': 24.912319, 'p99': 27.300746, 'max': 27.300746, 'mean': 25.048}}

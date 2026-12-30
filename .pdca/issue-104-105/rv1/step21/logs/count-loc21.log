@@ -1,0 +1,109 @@
+# Step 21 handwritten LOC count (104-LOC-1)
+git_toplevel='/home/alex/sources/kolt-lang-worktrees/issue-104-105' exit=0
+git_head=7980b0696388473d53adccffede357255027e049 exit=0 branch='experiment/104-105-native-async' exit=0
+PASS root
+PASS head_branch
+PASS pin .pdca/issue-104-105/rv1/plan-step21-boundary.md sha256=37932025858f803ea59fe223e7e3494f59f6c5d54a5d9c1a6f6a099ae604aa59 bytes=5601
+PASS pin .pdca/issue-104-105/rv1/step17/src/gen17.cpp sha256=8bed5904340bef484de97b1c2f73983e4f3ffb65c4980459519d8ed620528638 bytes=15387
+PASS pin .pdca/issue-104-105/rv1/step17/src/host.cpp sha256=bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf0917234752d0a5a321c1d6029d bytes=39840
+PASS pin .pdca/issue-104-105/rv1/step17/ir/pre-lowering.ll sha256=a4e9a3356f67c4c04b27bccf9cd7f7f8f4e899e504fb61a447d688a7df28973a bytes=10751
+PASS pin .pdca/issue-104-105/rv1/step17/ir/post-lowering.ll sha256=8603e0bdc0a576c1168200c962bb143ed88bbb540f448e230bea9b59a2093551 bytes=46648
+PASS pin .pdca/issue-104-105/rv1/step17/build/run-001/o0.ll sha256=7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88 bytes=46589
+PASS pin .pdca/issue-104-105/rv1/step17/build/run-001/o0.o sha256=f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0 bytes=7200
+PASS headline_ir_generator_second_method_agrees code=267 comment_only=47 blank=32 physical=346
+PASS headline_ir_generator_sum
+PASS headline_runtime_glue_second_method_agrees code=858 comment_only=37 blank=48 physical=943
+PASS headline_runtime_glue_sum
+PASS gen_partition_covers_file
+PASS gen_partition_sums_to_headline
+PASS host_partition_covers_file
+PASS host_partition_sums_to_headline
+PASS excluded_sum .pdca/issue-104-105/rv1/step20/src/host20.cpp
+PASS excluded_sum .pdca/issue-104-105/rv1/step20/src/alloctrace.c
+PASS excluded_sum .pdca/issue-104-105/rv1/step20/probes/worker_probe.cpp
+PASS excluded_sum .pdca/issue-104-105/rv1/step18/src/host.cpp
+PASS excluded_sum .pdca/issue-104-105/rv1/step19/src/host.cpp
+PASS excluded_sum .pdca/issue-104-105/rv1/step15/src/host.cpp
+PASS excluded_sum .pdca/issue-104-105/rv1/step9/src/gen.cpp
+PASS excluded_sum .pdca/issue-104-105/rv1/step11/src/host.cpp
+PASS dedup_scan_ir_generator_canonical_present copies=1
+PASS dedup_scan_runtime_glue_canonical_present copies=1
+PASS o0_copies_byte_identical checked=12
+
+## Headline totals (counted once each; whole pinned accepted files)
+ir_generator: path=.pdca/issue-104-105/rv1/step17/src/gen17.cpp sha256=8bed5904340bef484de97b1c2f73983e4f3ffb65c4980459519d8ed620528638 bytes=15387 physical=346 blank=32 comment_only=47 CODE=267
+runtime_glue: path=.pdca/issue-104-105/rv1/step17/src/host.cpp sha256=bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf0917234752d0a5a321c1d6029d bytes=39840 physical=943 blank=48 comment_only=37 CODE=858
+
+## Partitions (shown separately; each partition sums to its headline code count)
+[ir_generator]
+  header_includes_main_setup_types lines=[1, 76] physical=76 code=33 comment_only=37 blank=6
+  coroutine_intrinsics_and_adapter_declarations lines=[77, 119] physical=43 code=38 comment_only=1 blank=4
+  makeTarget_lambda_shared_with_large_conditional lines=[120, 250] physical=131 code=111 comment_only=4 blank=16
+  instantiate_small_and_large_targets lines=[251, 255] physical=5 code=3 comment_only=1 blank=1
+  makeDirect_caller_factory lines=[256, 268] physical=13 code=10 comment_only=3 blank=0
+  makeIndirect_caller_factory lines=[269, 280] physical=12 code=12 comment_only=0 blank=0
+  direct_and_indirect_invocations lines=[281, 284] physical=4 code=3 comment_only=0 blank=1
+  adapter_coro_done_and_resume_or_destroy_helpers lines=[285, 308] physical=24 code=21 comment_only=1 blank=2
+  verify_print_lowering_tail lines=[309, 346] physical=38 code=36 comment_only=0 blank=2
+[runtime_glue]
+  header_includes_target_decls_resolve_target lines=[1, 59] physical=59 code=26 comment_only=28 blank=5
+  wrap_malloc_free_measurement_accounting lines=[60, 117] physical=58 code=50 comment_only=0 blank=8
+  Op_state_struct lines=[118, 207] physical=90 code=77 comment_only=3 blank=10
+  ev_cleanup_close_submitclose_helpers lines=[208, 278] physical=71 code=65 comment_only=0 blank=6
+  start_iteration_definition lines=[279, 440] physical=162 code=157 comment_only=3 blank=2
+  on_read_definition lines=[441, 626] physical=186 code=183 comment_only=2 blank=1
+  on_open_definition lines=[627, 654] physical=28 code=25 comment_only=1 blank=2
+  adapter_submit_read_definition lines=[655, 681] physical=27 code=26 comment_only=0 blank=1
+  adapter_cleanup_and_publish_helpers lines=[682, 700] physical=19 code=17 comment_only=0 blank=2
+  adapter_outcome_live_store_helpers lines=[701, 770] physical=70 code=64 comment_only=0 blank=6
+  adapter_store_result_valid_definition lines=[771, 781] physical=11 code=10 comment_only=0 blank=1
+  main_definition lines=[782, 943] physical=162 code=158 comment_only=0 blank=4
+
+auxiliary={"ir_generator_stream_lines": {"errs_or_outs": 11, "note": "code lines writing errs()/outs() stage markers; inside headline generator count"}, "runtime_glue_tracing_call_lines": {"ev_op": 32, "ev_op_or_std_printf": 113, "note": "code lines containing ev(op) sequencing calls or std::printf; overlaps ranges; shown separately, not subtracted", "std_printf": 81}}
+
+## Excluded C/C++ (same rule; NOT in headline)
+  .pdca/issue-104-105/rv1/step20/src/host20.cpp sha256=3512ecf517f620ad58182fc5e4588993863bd67a019dab4153fc199471f86ea7 physical=444 comment_only=29 blank=27 code=388 -- step20 measurement successor host (alloc marks host for same O0/direct/small cell)
+  .pdca/issue-104-105/rv1/step20/src/alloctrace.c sha256=56683e64567fc107dabaee63a579168322c056e6c30ee9b85672466c062cb94a physical=354 comment_only=28 blank=18 code=308 -- step20 LD_PRELOAD allocation interposer probe
+  .pdca/issue-104-105/rv1/step20/probes/worker_probe.cpp sha256=47e27844e20a03f6e6712cacac23d4be9b6589b76076cd452b9bbb24d7cb8f8a physical=41 comment_only=7 blank=2 code=32 -- step20 worker positive-control probe
+  .pdca/issue-104-105/rv1/step18/src/host.cpp sha256=8f073ba8d2a9c8ece0835e5fea8df834dfa4116b7fbd12fce92e9c7f5c7d9eb9 physical=466 comment_only=43 blank=37 code=386 -- step18 hook timing host (no libuv, no uv_fs_read)
+  .pdca/issue-104-105/rv1/step19/src/host.cpp sha256=42baf0e9111a139104765d1704e33ae53f7aa54e547070e1e63d0c4fccef2721 physical=570 comment_only=56 blank=43 code=471 -- step19 hook stack host (no libuv)
+  .pdca/issue-104-105/rv1/step15/src/host.cpp sha256=d5017dd8f4f1a5e402248206b3662495abe420b2f4cbb0673ae0b61d39dc35f4 physical=1895 comment_only=501 blank=75 code=1319 -- step15 native-hook predecessor host (hook modes + real modes in one file)
+  .pdca/issue-104-105/rv1/step9/src/gen.cpp sha256=8f0a96934b0c2b5696ad5205c7527e1026d47b50e9d1ace629dcb54cea95eca3 physical=275 comment_only=37 blank=27 code=211 -- step9 predecessor generator (minimal single-target)
+  .pdca/issue-104-105/rv1/step11/src/host.cpp sha256=fcd6a591d59e9c5b2b4fe91e29cd3a2ef648c0796c98212226f7452a3d711d59 physical=662 comment_only=78 blank=53 code=531 -- step11 predecessor real-read host (first generated-coroutine run)
+
+## Excluded python helpers (scale only: physical/nonblank/non-#-only; NOT in headline)
+  .pdca/issue-104-105/rv1/step17/run_matrix.py sha256=f8fa6cdcd01fd80130f2dfae2e5ed6fcf894557236be037f332206f08bcfc36b bytes=29700 physical=426 nonblank=421 nonblank_non_hash_only=411
+  .pdca/issue-104-105/rv1/step17/run_gen.py sha256=bbf4ec5437628c98b0b3aad605bb9b48e44004ac7e4790f96779da0f3d771af6 bytes=5600 physical=93 nonblank=89 nonblank_non_hash_only=87
+  .pdca/issue-104-105/rv1/step17/verify_step17.py sha256=bb65aedc219c3bce82669fd4491518e10c0d8da388610529277431af69f5dc4b bytes=5184 physical=83 nonblank=83 nonblank_non_hash_only=76
+  .pdca/issue-104-105/rv1/step17/probe_wrongseed.py sha256=1cb41735e15b5c471a436d062820b1939df169d17156ab10bd134573292dd9bc bytes=2670 physical=43 nonblank=43 nonblank_non_hash_only=42
+
+## Emitted IR / machine output (excluded from LOC; generated, shown for scale)
+  {'path': '.pdca/issue-104-105/rv1/step17/ir/pre-lowering.ll', 'sha256': 'a4e9a3356f67c4c04b27bccf9cd7f7f8f4e899e504fb61a447d688a7df28973a', 'bytes': 10751, 'physical_lines': 295, 'nonblank_lines': 239, 'comment_only_semicolon_lines': 15}
+  {'path': '.pdca/issue-104-105/rv1/step17/ir/post-lowering.ll', 'sha256': '8603e0bdc0a576c1168200c962bb143ed88bbb540f448e230bea9b59a2093551', 'bytes': 46648, 'physical_lines': 939, 'nonblank_lines': 782, 'comment_only_semicolon_lines': 23}
+  {'path': '.pdca/issue-104-105/rv1/step17/build/run-001/o0.ll', 'sha256': '7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88', 'bytes': 46589, 'physical_lines': 932, 'nonblank_lines': 776, 'comment_only_semicolon_lines': 22}
+  {'path': '.pdca/issue-104-105/rv1/step17/build/run-001/o2.ll', 'sha256': '6a9f22d5bf7aaebba456e279ec154029124105936c8f05331404897a44d7494b', 'bytes': 16070, 'physical_lines': 280, 'nonblank_lines': 248, 'comment_only_semicolon_lines': 13}
+  {'path': '.pdca/issue-104-105/rv1/step17/build/run-001/o0.o', 'sha256': 'f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0', 'bytes': 7200}
+  {'path': '.pdca/issue-104-105/rv1/step17/build/run-001/o2.o', 'sha256': '63145f9361d6d7e90052e724b8ce8d878ffb824fde2c33943249c063a877c925', 'bytes': 3960}
+  {'path': '.pdca/issue-104-105/rv1/step17/build/run-001/host-o0', 'sha256': '90cb61b412b75f32267e063c773b9ae5ab63818a830b9604d98a0a937d5a803f', 'bytes': 49320}
+
+## Dedup scan (identical size+sha256 copies under rv1/)
+  ir_generator canonical=.pdca/issue-104-105/rv1/step17/src/gen17.cpp identical_copies=['.pdca/issue-104-105/rv1/step17/src/gen17.cpp']
+  runtime_glue canonical=.pdca/issue-104-105/rv1/step17/src/host.cpp identical_copies=['.pdca/issue-104-105/rv1/step17/src/host.cpp']
+
+## O0 ll/o byte identity (step17+step20 runs vs step17 canonical; copies add 0 to LOC)
+  {'path': '.pdca/issue-104-105/rv1/step17/build/run-001/o0.ll', 'sha256': '7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88', 'identical_to_step17_canonical': True}
+  {'path': '.pdca/issue-104-105/rv1/step17/build/run-001/o0.o', 'sha256': 'f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0', 'identical_to_step17_canonical': True}
+  {'path': '.pdca/issue-104-105/rv1/step17/build/run-002/o0.ll', 'sha256': '7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88', 'identical_to_step17_canonical': True}
+  {'path': '.pdca/issue-104-105/rv1/step17/build/run-002/o0.o', 'sha256': 'f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0', 'identical_to_step17_canonical': True}
+  {'path': '.pdca/issue-104-105/rv1/step17/build/run-003/o0.ll', 'sha256': '7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88', 'identical_to_step17_canonical': True}
+  {'path': '.pdca/issue-104-105/rv1/step17/build/run-003/o0.o', 'sha256': 'f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0', 'identical_to_step17_canonical': True}
+  {'path': '.pdca/issue-104-105/rv1/step20/build/run-001/o0.ll', 'sha256': '7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88', 'identical_to_step17_canonical': True}
+  {'path': '.pdca/issue-104-105/rv1/step20/build/run-001/o0.o', 'sha256': 'f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0', 'identical_to_step17_canonical': True}
+  {'path': '.pdca/issue-104-105/rv1/step20/build/run-002/o0.ll', 'sha256': '7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88', 'identical_to_step17_canonical': True}
+  {'path': '.pdca/issue-104-105/rv1/step20/build/run-002/o0.o', 'sha256': 'f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0', 'identical_to_step17_canonical': True}
+  {'path': '.pdca/issue-104-105/rv1/step20/build/run-003/o0.ll', 'sha256': '7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88', 'identical_to_step17_canonical': True}
+  {'path': '.pdca/issue-104-105/rv1/step20/build/run-003/o0.o', 'sha256': 'f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0', 'identical_to_step17_canonical': True}
+
+checks 28/28
+RESULT=PASS
+note: no product build/test executed by this counter; pinned sources hash-checked in place.

@@ -1,0 +1,5 @@
+import TargetLib.MathOps.Noop
+
+fun touch(value: Int): Unit {
+    return Noop(value)
+}

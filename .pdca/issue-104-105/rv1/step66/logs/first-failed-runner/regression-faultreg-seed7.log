@@ -1,0 +1,10 @@
+# run regression-faultreg-seed7.log
+recorded_utc_start=2026-12-28T05:21:36Z
+recorded_utc_end=2026-12-28T05:21:36Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/earlycancel_predicate66.py', 'fault', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/logs/run-faultreg-seed7.log']
+predicate mode=fault trace=run-faultreg-seed7.log expected_exit=0
+exit=1
+--- stdout ---
+FAIL mode=fault trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/logs/run-faultreg-seed7.log reasons=["fault order violated indices=[3468, 4033, 4325, 5896, 7312, 6014, 6229, 6477, 6725, 7570] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'LOOP_DISPATCH_EXECUTED item=1', 'HOST_FAULTING_GATE ', 'HOST_FAULT_GATE_DONE', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ', 'CORO_PROBE_AFTER token=', 'TASK_FAULT_EXTRACT ']"]
+--- stderr ---

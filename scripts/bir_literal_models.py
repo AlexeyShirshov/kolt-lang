@@ -5,9 +5,9 @@ import json
 def outputs(root, definitions):
     shapes = [shape for shape in definitions.values() if isinstance(shape, dict)
               and shape.get("x-kolt-model", {}).get("domain") == "birFloatingLiteral"]
-    cs = ["// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
+    cs = ["// Generated from docs/specs/compiler/ir/bir-cir.schema.json; run scripts/generate-ir-model.py.",
           "#nullable enable", "using System;", "using System.Text.Json.Nodes;", "namespace Kolt.Bir;", ""]
-    kt = ["// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.", "package koltc.bir", ""]
+    kt = ["// Generated from docs/specs/compiler/ir/bir-cir.schema.json; run scripts/generate-ir-model.py.", "package koltc.bir", ""]
     for shape in shapes:
         if set(shape["properties"]) != {"encoding", "bits"} or set(shape["required"]) != {"encoding", "bits"}:
             raise ValueError("Floating literal models must account for every schema field")
@@ -32,7 +32,7 @@ def outputs(root, definitions):
         width = shape["properties"]["bits"]["x-kolt-csharp-type"]
         cs.append(f"            {tag} => new {name}(bits.GetValue<{width}>()),")
     cs.extend(["            _ => throw new FormatException(),", "        };", "    }", "}", ""])
-    mp = ["// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
+    mp = ["// Generated from docs/specs/compiler/ir/bir-cir.schema.json; run scripts/generate-ir-model.py.",
           "#nullable enable", "using MessagePack;", "namespace Kolt.Bir;", "",
           "public static class BirLiteralMessagePack", "{",
           "    public static BirLiteral Read(ref MessagePackReader reader) => reader.NextMessagePackType switch", "    {",

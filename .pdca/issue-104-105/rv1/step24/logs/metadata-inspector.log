@@ -1,0 +1,23 @@
+# run metadata-inspector.log
+recorded_utc_start=2026-12-27T16:35:53Z
+recorded_utc_end=2026-12-27T16:35:53Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/inspector/out/Step24Inspector.dll', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/fixture/out/InteropProbe.dll']
+exit=0
+--- stdout ---
+IsAssembly=True
+AssemblyName=InteropProbe
+AssemblyVersion=1.0.0.0
+Type=InteropProbe.Reader
+TypeAttributes=Public, Abstract, Sealed, BeforeFieldInit
+TypeVisibilityMask=1
+Method=ReadAsync
+MethodAttributes=Public, Static, HideBySig
+MethodAccessMask=6
+MethodIsStatic=True
+MethodGenericParameterCount=0
+ImplAttributes=IL
+SignatureBlobHex=00001512390108
+FoundType=True
+FoundMethod=True
+--- stderr ---

@@ -1,0 +1,9 @@
+@native
+fun kernel(seed: String): Int {
+    return 1
+}
+
+@managed
+fun managedCaller(seed: Int): Int {
+    return kernel(seed)
+}

@@ -1,0 +1,16 @@
+# run il-inspector-generated.log
+recorded_utc_start=2026-12-27T23:29:44Z
+recorded_utc_end=2026-12-27T23:29:44Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/inspector-out/Step43Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/generated-out/MixedGenerated.dll', 'il']
+exit=0
+--- stdout ---
+IlAssembly=MixedGenerated Location=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/generated-out/MixedGenerated.dll
+IlType=MixedGenerated.ManagedCaller
+IlMethodAttr=MixedGenerated.ManagedCaller.Native_kernel Attr=System.Runtime.InteropServices.DllImportAttribute CtorArgs=["libcallbacksync.so"] NamedArgs=[EntryPoint=kernel;CharSet=1;ExactSpelling=False;SetLastError=False;PreserveSig=True;CallingConvention=2;BestFitMapping=False;ThrowOnUnmappableChar=False]
+IlMethodAttr=MixedGenerated.ManagedCaller.Native_kernel Attr=System.Runtime.InteropServices.UnmanagedCallConvAttribute CtorArgs=[] NamedArgs=[CallConvs=[System.Runtime.CompilerServices.CallConvCdecl]]
+IlMethod=MixedGenerated.ManagedCaller.Native_kernel IL=null
+IlMethod=MixedGenerated.ManagedCaller.managedCaller ILLen=7 ILHex=0228010000062A
+IlCall from=MixedGenerated.ManagedCaller.managedCaller at IL_0001 op=call token=0x06000001 target=MixedGenerated.ManagedCaller.Native_kernel
+--- stderr ---
+exit=0

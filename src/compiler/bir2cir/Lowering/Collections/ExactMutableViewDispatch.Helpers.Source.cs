@@ -79,14 +79,24 @@ static partial class ExactMutableViewDispatch
         };
         // As in the original late owner, capture ALL supplied values before
         // any native getter/mutation. The cached guard is inside this prefix.
+        // Operands past receiver/view are captured at the closed native
+        // parameter types (the signature that selected the mutation): the
+        // direct arm consumes the typed slots unboxed, and the fallback
+        // helper call boxes from them on that cold path only, instead of
+        // boxing every operand at capture time. Evaluation position and
+        // order are unchanged (still this prefix, before the guard).
         var statements = new List<IBirStatement>();
         var captured = arguments.ToArray();
         for (var index = 0; index < arguments.Length; index++)
         {
             if (index == 1) continue; // immutable compiler-owned closed classRef.
             var name = CallEvalLowering.FreshBindingId();
-            statements.Add(new BirVariable { Name = name, Type = HelperSlot(call.Sig.Value[index]),
-                Init = E(arguments[index]) });
+            var captureType = index >= 2 && signature[index - 2] is { } nativeParameter
+                && !IsGenericInstantiation(nativeParameter)
+                ? BirGraphValue.CopyType(nativeParameter)
+                : HelperSlot(call.Sig.Value[index]);
+            statements.Add(new BirVariable { Name = name, Type = captureType,
+                Init = E(index >= 2 ? TypedSlotInit(arguments[index], captureType) : arguments[index]) });
             captured[index] = new BirLocal { Name = name };
         }
         IBirExpression[] NativeArguments() => captured.Skip(2).Select(CloneRead).ToArray();

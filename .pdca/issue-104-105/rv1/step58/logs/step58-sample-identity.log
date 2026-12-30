@@ -1,0 +1,6 @@
+# step58 sample identity recorded_utc=2026-12-28T03:19:57Z
+samples/unifiedfaultsync.kolt sha256=8acf1741302d5d9438e9c0230d58942cb4634ee97dea977fecc42e697dea7d21
+step57/samples/otherfaultsync.kolt sha256=8acf1741302d5d9438e9c0230d58942cb4634ee97dea977fecc42e697dea7d21
+step58 sample byte-identical to step57 otherfaultsync sample: True
+note: identity kernel 'return mid', adapter statement/regions/forwarding unchanged; Step 58 changes the fixture to throw both exercised types on one build and the generated adapter to one common catch (System.Exception) handler naming no fixture type
+contains_identity_return=True

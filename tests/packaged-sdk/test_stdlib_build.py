@@ -82,6 +82,15 @@ if stage == "dll2klib":
     output.write_text("complete projection\n")
 '''
 
+SEMANTIC_BUILD = r'''#!/usr/bin/env bash
+set -eu
+mkdir -p "$KOLT_SEMANTIC_OUT"
+for artifact in Kolt.Semantic.dll Kolt.Semantic.runtimeconfig.json Kolt.Frontend.dll \
+    Microsoft.CodeAnalysis.dll Antlr4.Runtime.Standard.dll Kolt.Stdlib.dll; do
+    printf 'fixture frontend artifact\n' > "$KOLT_SEMANTIC_OUT/$artifact"
+done
+'''
+
 
 class StdlibBuildTests(unittest.TestCase):
     def setUp(self):
@@ -101,6 +110,7 @@ class StdlibBuildTests(unittest.TestCase):
             (self.root / "src/stdlib" / name).mkdir(parents=True, exist_ok=True)
         self.write("src/stdlib/src/Empty.kt", "// fixture source\n")
         self.write("src/compiler/koltc/build/install/koltc/bin/koltc", COMPILER, executable=True)
+        self.write("src/compiler/semantic-core/build.sh", SEMANTIC_BUILD)
         self.write("bin/dotnet", COMPILER, executable=True)
         self.write("gradlew", "#!/usr/bin/env bash\nexit 0\n", executable=True)
         for tool in ("bir2cir", "ilemit", "dll2klib"):

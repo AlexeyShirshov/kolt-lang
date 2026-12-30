@@ -1,0 +1,10 @@
+- name: "Руководство"
+  href: index.md
+- name: "Владение и линейные типы"
+  href: ownership/
+- name: "Ошибки и Result"
+  href: errors.md
+- name: "Nullable-типы и владение"
+  href: nullability.md
+- name: "Асинхронные вызовы и задачи .NET"
+  href: async.md

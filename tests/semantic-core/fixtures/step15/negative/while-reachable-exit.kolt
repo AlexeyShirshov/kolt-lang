@@ -1,0 +1,5 @@
+fun maybeHit(flag: Boolean): Int {
+    while (flag) {
+        return 7
+    }
+}

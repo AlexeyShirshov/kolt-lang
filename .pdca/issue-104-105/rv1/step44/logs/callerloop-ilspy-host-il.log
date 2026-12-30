@@ -1,0 +1,1240 @@
+argv=['ilspycmd', '-il', '-t', 'Program', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step44/build/host-out/host.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-27T23:50:18Z
+env_overrides={'DOTNET_ROLL_FORWARD': 'LatestMajor'}
+---
+// IL code: host
+.class private auto ansi '<Module>'
+{
+} // end of class <Module>
+
+.class private auto ansi abstract sealed beforefieldinit Program
+	extends [System.Runtime]System.Object
+{
+	// Methods
+	.method private hidebysig static pinvokeimpl("syncbase44" as "batch" cdecl) 
+		uint32 NativeBatch (
+			uint32[] a,
+			uint32 x,
+			int32 n
+		) cil managed preservesig 
+	{
+	} // end of method Program::NativeBatch
+
+	.method private hidebysig static pinvokeimpl("syncbase44" as "batch" cdecl) 
+		uint32 NativeBatchSuppress (
+			uint32[] a,
+			uint32 x,
+			int32 n
+		) cil managed preservesig 
+	{
+		.custom instance void [System.Runtime]System.Runtime.InteropServices.SuppressGCTransitionAttribute::.ctor() = (
+			01 00 00 00
+		)
+	} // end of method Program::NativeBatchSuppress
+
+	.method private hidebysig static 
+		uint32 ManagedEmpty (
+			uint32[] a,
+			uint32 x,
+			int32 n
+		) cil managed noinlining 
+	{
+		// Method begins at RVA 0x2050
+		// Header size: 1
+		// Code size: 2 (0x2)
+		.maxstack 8
+
+		IL_0000: ldarg.1
+		IL_0001: ret
+	} // end of method Program::ManagedEmpty
+
+	.method private hidebysig static 
+		void Fill (
+			uint32[] a
+		) cil managed 
+	{
+		// Method begins at RVA 0x2054
+		// Header size: 12
+		// Code size: 35 (0x23)
+		.maxstack 4
+		.locals init (
+			[0] uint32
+		)
+
+		IL_0000: ldc.i4.0
+		IL_0001: stloc.0
+		IL_0002: br.s IL_001a
+		// loop start (head: IL_001a)
+			IL_0004: ldarg.0
+			IL_0005: ldloc.0
+			IL_0006: ldloc.0
+			IL_0007: ldc.i4.1
+			IL_0008: add
+			IL_0009: ldc.i4 -1640531535
+			IL_000e: mul
+			IL_000f: ldc.i4 -1640531527
+			IL_0014: xor
+			IL_0015: stelem.i4
+			IL_0016: ldloc.0
+			IL_0017: ldc.i4.1
+			IL_0018: add
+			IL_0019: stloc.0
+
+			IL_001a: ldloc.0
+			IL_001b: ldc.i4 4096
+			IL_0020: blt.un.s IL_0004
+		// end loop
+
+		IL_0022: ret
+	} // end of method Program::Fill
+
+	.method private hidebysig static 
+		uint64 Fnv (
+			uint32[] a
+		) cil managed 
+	{
+		// Method begins at RVA 0x2084
+		// Header size: 12
+		// Code size: 47 (0x2f)
+		.maxstack 3
+		.locals init (
+			[0] uint64,
+			[1] int32
+		)
+
+		IL_0000: ldc.i8 1469598103934665603
+		IL_0009: stloc.0
+		IL_000a: ldc.i4.0
+		IL_000b: stloc.1
+		IL_000c: br.s IL_0025
+		// loop start (head: IL_0025)
+			IL_000e: ldloc.0
+			IL_000f: ldarg.0
+			IL_0010: ldloc.1
+			IL_0011: ldelem.u4
+			IL_0012: conv.u8
+			IL_0013: xor
+			IL_0014: stloc.0
+			IL_0015: ldloc.0
+			IL_0016: ldc.i8 1099511628211
+			IL_001f: mul
+			IL_0020: stloc.0
+			IL_0021: ldloc.1
+			IL_0022: ldc.i4.1
+			IL_0023: add
+			IL_0024: stloc.1
+
+			IL_0025: ldloc.1
+			IL_0026: ldc.i4 4096
+			IL_002b: blt.s IL_000e
+		// end loop
+
+		IL_002d: ldloc.0
+		IL_002e: ret
+	} // end of method Program::Fnv
+
+	.method private hidebysig static 
+		int32 Calibration () cil managed 
+	{
+		// Method begins at RVA 0x20c0
+		// Header size: 12
+		// Code size: 179 (0xb3)
+		.maxstack 3
+		.locals init (
+			[0] int64,
+			[1] int64,
+			[2] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[3] int32,
+			[4] int64,
+			[5] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+		)
+
+		IL_0000: ldloca.s 2
+		IL_0002: ldc.i4.s 40
+		IL_0004: ldc.i4.2
+		IL_0005: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_000a: ldloca.s 2
+		IL_000c: ldstr "# Stopwatch.Frequency="
+		IL_0011: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0016: ldloca.s 2
+		IL_0018: ldsfld int64 [System.Runtime]System.Diagnostics.Stopwatch::Frequency
+		IL_001d: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+		IL_0022: ldloca.s 2
+		IL_0024: ldstr " IsHighResolution="
+		IL_0029: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_002e: ldloca.s 2
+		IL_0030: ldsfld bool [System.Runtime]System.Diagnostics.Stopwatch::IsHighResolution
+		IL_0035: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<bool>(!!0)
+		IL_003a: ldloca.s 2
+		IL_003c: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_0041: call void [System.Console]System.Console::WriteLine(string)
+		IL_0046: ldstr "pair_ticks"
+		IL_004b: call void [System.Console]System.Console::WriteLine(string)
+		IL_0050: call int64 [System.Runtime]System.Diagnostics.Stopwatch::GetTimestamp()
+		IL_0055: stloc.0
+		IL_0056: ldc.i4.0
+		IL_0057: conv.i8
+		IL_0058: stloc.1
+		IL_0059: ldc.i4.0
+		IL_005a: stloc.3
+		IL_005b: br.s IL_0080
+		// loop start (head: IL_0080)
+			IL_005d: call int64 [System.Runtime]System.Diagnostics.Stopwatch::GetTimestamp()
+			IL_0062: dup
+			IL_0063: ldloc.0
+			IL_0064: sub
+			IL_0065: stloc.s 4
+			IL_0067: ldloc.1
+			IL_0068: ldloc.s 4
+			IL_006a: add
+			IL_006b: stloc.1
+			IL_006c: ldloc.3
+			IL_006d: ldc.i4 1000
+			IL_0072: blt.s IL_007b
+
+			IL_0074: ldloc.s 4
+			IL_0076: call void [System.Console]System.Console::WriteLine(int64)
+
+			IL_007b: stloc.0
+			IL_007c: ldloc.3
+			IL_007d: ldc.i4.1
+			IL_007e: add
+			IL_007f: stloc.3
+
+			IL_0080: ldloc.3
+			IL_0081: ldc.i4 201000
+			IL_0086: blt.s IL_005d
+		// end loop
+
+		IL_0088: ldloca.s 5
+		IL_008a: ldc.i4.6
+		IL_008b: ldc.i4.1
+		IL_008c: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_0091: ldloca.s 5
+		IL_0093: ldstr "# acc_"
+		IL_0098: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_009d: ldloca.s 5
+		IL_009f: ldloc.1
+		IL_00a0: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+		IL_00a5: ldloca.s 5
+		IL_00a7: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_00ac: call void [System.Console]System.Console::WriteLine(string)
+		IL_00b1: ldc.i4.0
+		IL_00b2: ret
+	} // end of method Program::Calibration
+
+	.method private hidebysig static 
+		int32 Main (
+			string[] args
+		) cil managed 
+	{
+		// Method begins at RVA 0x2180
+		// Header size: 12
+		// Code size: 2441 (0x989)
+		.maxstack 4
+		.entrypoint
+		.locals init (
+			[0] string,
+			[1] uint32[],
+			[2] uint32[],
+			[3] uint32[],
+			[4] uint32,
+			[5] uint32,
+			[6] uint32,
+			[7] int32[],
+			[8] int32[],
+			[9] int32[],
+			[10] uint32,
+			[11] int32[],
+			[12] int32,
+			[13] int32,
+			[14] int32,
+			[15] int32,
+			[16] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[17] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[18] int32,
+			[19] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[20] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[21] int32,
+			[22] int32,
+			[23] int32,
+			[24] int32,
+			[25] int32,
+			[26] int32,
+			[27] int32,
+			[28] int32,
+			[29] int32,
+			[30] int64,
+			[31] int32,
+			[32] int32,
+			[33] int32,
+			[34] int64,
+			[35] int64,
+			[36] int64,
+			[37] int32,
+			[38] int32,
+			[39] int32,
+			[40] int32,
+			[41] int32,
+			[42] int32,
+			[43] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[44] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler,
+			[45] valuetype [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+		)
+
+		IL_0000: ldarg.0
+		IL_0001: ldlen
+		IL_0002: brtrue.s IL_000b
+
+		IL_0004: ldstr "timing"
+		IL_0009: br.s IL_000e
+
+		IL_000b: ldarg.0
+		IL_000c: ldc.i4.0
+		IL_000d: ldelem.ref
+
+		IL_000e: stloc.0
+		IL_000f: ldloc.0
+		IL_0010: ldstr "calibration"
+		IL_0015: call bool [System.Runtime]System.String::op_Equality(string, string)
+		IL_001a: brfalse.s IL_0022
+
+		IL_001c: call int32 Program::Calibration()
+		IL_0021: ret
+
+		IL_0022: ldc.i4 4096
+		IL_0027: newarr [System.Runtime]System.UInt32
+		IL_002c: stloc.1
+		IL_002d: ldc.i4 4096
+		IL_0032: newarr [System.Runtime]System.UInt32
+		IL_0037: stloc.2
+		IL_0038: ldc.i4 4096
+		IL_003d: newarr [System.Runtime]System.UInt32
+		IL_0042: stloc.3
+		IL_0043: ldc.i4 305419896
+		IL_0048: stloc.s 4
+		IL_004a: ldc.i4 305419896
+		IL_004f: stloc.s 5
+		IL_0051: ldc.i4 305419896
+		IL_0056: stloc.s 6
+		IL_0058: ldloc.1
+		IL_0059: call void Program::Fill(uint32[])
+		IL_005e: ldloc.2
+		IL_005f: call void Program::Fill(uint32[])
+		IL_0064: ldloc.3
+		IL_0065: call void Program::Fill(uint32[])
+		IL_006a: ldloc.0
+		IL_006b: ldstr "verify"
+		IL_0070: call bool [System.Runtime]System.String::op_Equality(string, string)
+		IL_0075: brfalse IL_029c
+
+		IL_007a: ldc.i4.3
+		IL_007b: newarr [System.Runtime]System.Int32
+		IL_0080: dup
+		IL_0081: ldc.i4.1
+		IL_0082: ldc.i4.s 16
+		IL_0084: stelem.i4
+		IL_0085: dup
+		IL_0086: ldc.i4.2
+		IL_0087: ldc.i4 256
+		IL_008c: stelem.i4
+		IL_008d: ldloc.1
+		IL_008e: call void Program::Fill(uint32[])
+		IL_0093: ldc.i4 305419896
+		IL_0098: stloc.s 4
+		IL_009a: ldloc.2
+		IL_009b: call void Program::Fill(uint32[])
+		IL_00a0: ldc.i4 305419896
+		IL_00a5: stloc.s 5
+		IL_00a7: stloc.s 11
+		IL_00a9: ldc.i4.0
+		IL_00aa: stloc.s 12
+		IL_00ac: br.s IL_00f5
+		// loop start (head: IL_00f5)
+			IL_00ae: ldloc.s 11
+			IL_00b0: ldloc.s 12
+			IL_00b2: ldelem.i4
+			IL_00b3: stloc.s 13
+			IL_00b5: ldc.i4.0
+			IL_00b6: stloc.s 14
+			IL_00b8: br.s IL_00cc
+			// loop start (head: IL_00cc)
+				IL_00ba: ldloc.1
+				IL_00bb: ldloc.s 4
+				IL_00bd: ldloc.s 13
+				IL_00bf: call uint32 Program::NativeBatch(uint32[], uint32, int32)
+				IL_00c4: stloc.s 4
+				IL_00c6: ldloc.s 14
+				IL_00c8: ldc.i4.1
+				IL_00c9: add
+				IL_00ca: stloc.s 14
+
+				IL_00cc: ldloc.s 14
+				IL_00ce: ldc.i4.s 17
+				IL_00d0: blt.s IL_00ba
+			// end loop
+
+			IL_00d2: ldc.i4.0
+			IL_00d3: stloc.s 15
+			IL_00d5: br.s IL_00e9
+			// loop start (head: IL_00e9)
+				IL_00d7: ldloc.2
+				IL_00d8: ldloc.s 5
+				IL_00da: ldloc.s 13
+				IL_00dc: call uint32 Program::NativeBatchSuppress(uint32[], uint32, int32)
+				IL_00e1: stloc.s 5
+				IL_00e3: ldloc.s 15
+				IL_00e5: ldc.i4.1
+				IL_00e6: add
+				IL_00e7: stloc.s 15
+
+				IL_00e9: ldloc.s 15
+				IL_00eb: ldc.i4.s 17
+				IL_00ed: blt.s IL_00d7
+			// end loop
+
+			IL_00ef: ldloc.s 12
+			IL_00f1: ldc.i4.1
+			IL_00f2: add
+			IL_00f3: stloc.s 12
+
+			IL_00f5: ldloc.s 12
+			IL_00f7: ldloc.s 11
+			IL_00f9: ldlen
+			IL_00fa: conv.i4
+			IL_00fb: blt.s IL_00ae
+		// end loop
+
+		IL_00fd: ldloca.s 16
+		IL_00ff: ldc.i4.s 39
+		IL_0101: ldc.i4.5
+		IL_0102: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_0107: ldloca.s 16
+		IL_0109: ldstr "verify-pinvoke,x="
+		IL_010e: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0113: ldloca.s 16
+		IL_0115: ldloc.s 4
+		IL_0117: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+		IL_011c: ldloca.s 16
+		IL_011e: ldstr ",a0="
+		IL_0123: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0128: ldloca.s 16
+		IL_012a: ldloc.1
+		IL_012b: ldc.i4.0
+		IL_012c: ldelem.u4
+		IL_012d: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+		IL_0132: ldloca.s 16
+		IL_0134: ldstr ",amid="
+		IL_0139: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_013e: ldloca.s 16
+		IL_0140: ldloc.1
+		IL_0141: ldc.i4 2048
+		IL_0146: ldelem.u4
+		IL_0147: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+		IL_014c: ldloca.s 16
+		IL_014e: ldstr ",alast="
+		IL_0153: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0158: ldloca.s 16
+		IL_015a: ldloc.1
+		IL_015b: ldc.i4 4095
+		IL_0160: ldelem.u4
+		IL_0161: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+		IL_0166: ldloca.s 16
+		IL_0168: ldstr ",fnv="
+		IL_016d: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0172: ldloca.s 16
+		IL_0174: ldloc.1
+		IL_0175: call uint64 Program::Fnv(uint32[])
+		IL_017a: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint64>(!!0)
+		IL_017f: ldloca.s 16
+		IL_0181: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_0186: call void [System.Console]System.Console::WriteLine(string)
+		IL_018b: ldloca.s 17
+		IL_018d: ldc.i4.s 41
+		IL_018f: ldc.i4.5
+		IL_0190: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_0195: ldloca.s 17
+		IL_0197: ldstr "verify-pinvokeys,x="
+		IL_019c: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_01a1: ldloca.s 17
+		IL_01a3: ldloc.s 5
+		IL_01a5: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+		IL_01aa: ldloca.s 17
+		IL_01ac: ldstr ",a0="
+		IL_01b1: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_01b6: ldloca.s 17
+		IL_01b8: ldloc.2
+		IL_01b9: ldc.i4.0
+		IL_01ba: ldelem.u4
+		IL_01bb: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+		IL_01c0: ldloca.s 17
+		IL_01c2: ldstr ",amid="
+		IL_01c7: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_01cc: ldloca.s 17
+		IL_01ce: ldloc.2
+		IL_01cf: ldc.i4 2048
+		IL_01d4: ldelem.u4
+		IL_01d5: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+		IL_01da: ldloca.s 17
+		IL_01dc: ldstr ",alast="
+		IL_01e1: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_01e6: ldloca.s 17
+		IL_01e8: ldloc.2
+		IL_01e9: ldc.i4 4095
+		IL_01ee: ldelem.u4
+		IL_01ef: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+		IL_01f4: ldloca.s 17
+		IL_01f6: ldstr ",fnv="
+		IL_01fb: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0200: ldloca.s 17
+		IL_0202: ldloc.2
+		IL_0203: call uint64 Program::Fnv(uint32[])
+		IL_0208: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint64>(!!0)
+		IL_020d: ldloca.s 17
+		IL_020f: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_0214: call void [System.Console]System.Console::WriteLine(string)
+		IL_0219: ldc.i4 305419896
+		IL_021e: stloc.s 10
+		IL_0220: ldc.i4.0
+		IL_0221: stloc.s 18
+		IL_0223: br.s IL_023a
+		// loop start (head: IL_023a)
+			IL_0225: ldloc.3
+			IL_0226: ldloc.s 10
+			IL_0228: ldc.i4 256
+			IL_022d: call uint32 Program::ManagedEmpty(uint32[], uint32, int32)
+			IL_0232: stloc.s 10
+			IL_0234: ldloc.s 18
+			IL_0236: ldc.i4.1
+			IL_0237: add
+			IL_0238: stloc.s 18
+
+			IL_023a: ldloc.s 18
+			IL_023c: ldc.i4 1000
+			IL_0241: blt.s IL_0225
+		// end loop
+
+		IL_0243: ldloca.s 19
+		IL_0245: ldc.i4.s 22
+		IL_0247: ldc.i4.1
+		IL_0248: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_024d: ldloca.s 19
+		IL_024f: ldstr "verify-managedempty,x="
+		IL_0254: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0259: ldloca.s 19
+		IL_025b: ldloc.s 10
+		IL_025d: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+		IL_0262: ldloca.s 19
+		IL_0264: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_0269: call void [System.Console]System.Console::WriteLine(string)
+		IL_026e: ldloc.s 4
+		IL_0270: ldloc.s 5
+		IL_0272: bne.un.s IL_0295
+
+		IL_0274: ldloc.1
+		IL_0275: ldc.i4.0
+		IL_0276: ldelem.u4
+		IL_0277: ldloc.2
+		IL_0278: ldc.i4.0
+		IL_0279: ldelem.u4
+		IL_027a: bne.un.s IL_0295
+
+		IL_027c: ldloc.1
+		IL_027d: call uint64 Program::Fnv(uint32[])
+		IL_0282: ldloc.2
+		IL_0283: call uint64 Program::Fnv(uint32[])
+		IL_0288: bne.un.s IL_0295
+
+		IL_028a: ldloc.s 10
+		IL_028c: ldc.i4 305419896
+		IL_0291: ceq
+		IL_0293: br.s IL_0296
+
+		IL_0295: ldc.i4.0
+
+		IL_0296: brtrue.s IL_029a
+
+		IL_0298: ldc.i4.3
+		IL_0299: ret
+
+		IL_029a: ldc.i4.0
+		IL_029b: ret
+
+		IL_029c: ldloc.0
+		IL_029d: ldstr "timing"
+		IL_02a2: call bool [System.Runtime]System.String::op_Inequality(string, string)
+		IL_02a7: brfalse.s IL_02ba
+
+		IL_02a9: call class [System.Runtime]System.IO.TextWriter [System.Console]System.Console::get_Error()
+		IL_02ae: ldstr "usage: timing|verify|calibration"
+		IL_02b3: callvirt instance void [System.Runtime]System.IO.TextWriter::WriteLine(string)
+		IL_02b8: ldc.i4.2
+		IL_02b9: ret
+
+		IL_02ba: ldc.i4.3
+		IL_02bb: newarr [System.Runtime]System.Int32
+		IL_02c0: dup
+		IL_02c1: ldc.i4.1
+		IL_02c2: ldc.i4.s 16
+		IL_02c4: stelem.i4
+		IL_02c5: dup
+		IL_02c6: ldc.i4.2
+		IL_02c7: ldc.i4 256
+		IL_02cc: stelem.i4
+		IL_02cd: stloc.s 7
+		IL_02cf: ldc.i4.3
+		IL_02d0: newarr [System.Runtime]System.Int32
+		IL_02d5: dup
+		IL_02d6: ldtoken field valuetype '<PrivateImplementationDetails>'/'__StaticArrayInitTypeSize=12' '<PrivateImplementationDetails>'::E343C12FA6CC806F1BB393AD57AFFEC30F11C7DC5643363BF509C5033C08A944
+		IL_02db: call void [System.Runtime]System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray(class [System.Runtime]System.Array, valuetype [System.Runtime]System.RuntimeFieldHandle)
+		IL_02e0: stloc.s 8
+		IL_02e2: ldc.i4.3
+		IL_02e3: newarr [System.Runtime]System.Int32
+		IL_02e8: dup
+		IL_02e9: ldtoken field valuetype '<PrivateImplementationDetails>'/'__StaticArrayInitTypeSize=12' '<PrivateImplementationDetails>'::'815AAE6372676A3141D3C3D9EDEA310239204A1EBA8190042E21CC4F14627DB3'
+		IL_02ee: call void [System.Runtime]System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray(class [System.Runtime]System.Array, valuetype [System.Runtime]System.RuntimeFieldHandle)
+		IL_02f3: stloc.s 9
+		IL_02f5: ldloca.s 20
+		IL_02f7: ldc.i4.s 40
+		IL_02f9: ldc.i4.2
+		IL_02fa: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+		IL_02ff: ldloca.s 20
+		IL_0301: ldstr "# Stopwatch.Frequency="
+		IL_0306: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_030b: ldloca.s 20
+		IL_030d: ldsfld int64 [System.Runtime]System.Diagnostics.Stopwatch::Frequency
+		IL_0312: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+		IL_0317: ldloca.s 20
+		IL_0319: ldstr " IsHighResolution="
+		IL_031e: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+		IL_0323: ldloca.s 20
+		IL_0325: ldsfld bool [System.Runtime]System.Diagnostics.Stopwatch::IsHighResolution
+		IL_032a: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<bool>(!!0)
+		IL_032f: ldloca.s 20
+		IL_0331: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+		IL_0336: call void [System.Console]System.Console::WriteLine(string)
+		IL_033b: ldstr "path,batch,rep,t0,t1,iters,x,a0,amid,alast,alloc0,alloc1,gc0before,gc0after,gc1before,gc1after,gc2before,gc2after"
+		IL_0340: call void [System.Console]System.Console::WriteLine(string)
+		IL_0345: ldc.i4.0
+		IL_0346: stloc.s 21
+		IL_0348: br IL_097c
+		// loop start (head: IL_097c)
+			IL_034d: ldloc.s 7
+			IL_034f: ldloc.s 21
+			IL_0351: ldelem.i4
+			IL_0352: stloc.s 22
+			IL_0354: ldloc.s 8
+			IL_0356: ldloc.s 21
+			IL_0358: ldelem.i4
+			IL_0359: stloc.s 23
+			IL_035b: ldc.i4.0
+			IL_035c: stloc.s 24
+			IL_035e: br.s IL_0372
+			// loop start (head: IL_0372)
+				IL_0360: ldloc.1
+				IL_0361: ldloc.s 4
+				IL_0363: ldloc.s 22
+				IL_0365: call uint32 Program::NativeBatch(uint32[], uint32, int32)
+				IL_036a: stloc.s 4
+				IL_036c: ldloc.s 24
+				IL_036e: ldc.i4.1
+				IL_036f: add
+				IL_0370: stloc.s 24
+
+				IL_0372: ldloc.s 24
+				IL_0374: ldloc.s 9
+				IL_0376: ldloc.s 21
+				IL_0378: ldelem.i4
+				IL_0379: blt.s IL_0360
+			// end loop
+
+			IL_037b: ldc.i4.0
+			IL_037c: stloc.s 25
+			IL_037e: br.s IL_0392
+			// loop start (head: IL_0392)
+				IL_0380: ldloc.2
+				IL_0381: ldloc.s 5
+				IL_0383: ldloc.s 22
+				IL_0385: call uint32 Program::NativeBatchSuppress(uint32[], uint32, int32)
+				IL_038a: stloc.s 5
+				IL_038c: ldloc.s 25
+				IL_038e: ldc.i4.1
+				IL_038f: add
+				IL_0390: stloc.s 25
+
+				IL_0392: ldloc.s 25
+				IL_0394: ldloc.s 9
+				IL_0396: ldloc.s 21
+				IL_0398: ldelem.i4
+				IL_0399: blt.s IL_0380
+			// end loop
+
+			IL_039b: ldc.i4.0
+			IL_039c: stloc.s 26
+			IL_039e: br.s IL_03b2
+			// loop start (head: IL_03b2)
+				IL_03a0: ldloc.3
+				IL_03a1: ldloc.s 6
+				IL_03a3: ldloc.s 22
+				IL_03a5: call uint32 Program::ManagedEmpty(uint32[], uint32, int32)
+				IL_03aa: stloc.s 6
+				IL_03ac: ldloc.s 26
+				IL_03ae: ldc.i4.1
+				IL_03af: add
+				IL_03b0: stloc.s 26
+
+				IL_03b2: ldloc.s 26
+				IL_03b4: ldloc.s 9
+				IL_03b6: ldloc.s 21
+				IL_03b8: ldelem.i4
+				IL_03b9: blt.s IL_03a0
+			// end loop
+
+			IL_03bb: ldloc.1
+			IL_03bc: call void Program::Fill(uint32[])
+			IL_03c1: ldloc.2
+			IL_03c2: call void Program::Fill(uint32[])
+			IL_03c7: ldloc.3
+			IL_03c8: call void Program::Fill(uint32[])
+			IL_03cd: ldc.i4 305419896
+			IL_03d2: stloc.s 4
+			IL_03d4: ldc.i4 305419896
+			IL_03d9: stloc.s 5
+			IL_03db: ldc.i4 305419896
+			IL_03e0: stloc.s 6
+			IL_03e2: ldc.i4.0
+			IL_03e3: stloc.s 27
+			IL_03e5: br IL_096d
+			// loop start (head: IL_096d)
+				IL_03ea: ldc.i4.0
+				IL_03eb: stloc.s 28
+				IL_03ed: br IL_095f
+				// loop start (head: IL_095f)
+					IL_03f2: ldloc.s 28
+					IL_03f4: ldloc.s 27
+					IL_03f6: add
+					IL_03f7: ldc.i4.3
+					IL_03f8: rem
+					IL_03f9: stloc.s 29
+					IL_03fb: call int64 [System.Runtime]System.GC::GetAllocatedBytesForCurrentThread()
+					IL_0400: stloc.s 30
+					IL_0402: ldc.i4.0
+					IL_0403: call int32 [System.Runtime]System.GC::CollectionCount(int32)
+					IL_0408: stloc.s 31
+					IL_040a: ldc.i4.1
+					IL_040b: call int32 [System.Runtime]System.GC::CollectionCount(int32)
+					IL_0410: stloc.s 32
+					IL_0412: ldc.i4.2
+					IL_0413: call int32 [System.Runtime]System.GC::CollectionCount(int32)
+					IL_0418: stloc.s 33
+					IL_041a: call int64 [System.Runtime]System.Diagnostics.Stopwatch::GetTimestamp()
+					IL_041f: stloc.s 34
+					IL_0421: ldloc.s 29
+					IL_0423: brtrue.s IL_0444
+
+					IL_0425: ldc.i4.0
+					IL_0426: stloc.s 40
+					IL_0428: br.s IL_043c
+					// loop start (head: IL_043c)
+						IL_042a: ldloc.1
+						IL_042b: ldloc.s 4
+						IL_042d: ldloc.s 22
+						IL_042f: call uint32 Program::NativeBatch(uint32[], uint32, int32)
+						IL_0434: stloc.s 4
+						IL_0436: ldloc.s 40
+						IL_0438: ldc.i4.1
+						IL_0439: add
+						IL_043a: stloc.s 40
+
+						IL_043c: ldloc.s 40
+						IL_043e: ldloc.s 23
+						IL_0440: blt.s IL_042a
+					// end loop
+
+					IL_0442: br.s IL_0485
+
+					IL_0444: ldloc.s 29
+					IL_0446: ldc.i4.1
+					IL_0447: bne.un.s IL_0468
+
+					IL_0449: ldc.i4.0
+					IL_044a: stloc.s 41
+					IL_044c: br.s IL_0460
+					// loop start (head: IL_0460)
+						IL_044e: ldloc.2
+						IL_044f: ldloc.s 5
+						IL_0451: ldloc.s 22
+						IL_0453: call uint32 Program::NativeBatchSuppress(uint32[], uint32, int32)
+						IL_0458: stloc.s 5
+						IL_045a: ldloc.s 41
+						IL_045c: ldc.i4.1
+						IL_045d: add
+						IL_045e: stloc.s 41
+
+						IL_0460: ldloc.s 41
+						IL_0462: ldloc.s 23
+						IL_0464: blt.s IL_044e
+					// end loop
+
+					IL_0466: br.s IL_0485
+
+					IL_0468: ldc.i4.0
+					IL_0469: stloc.s 42
+					IL_046b: br.s IL_047f
+					// loop start (head: IL_047f)
+						IL_046d: ldloc.3
+						IL_046e: ldloc.s 6
+						IL_0470: ldloc.s 22
+						IL_0472: call uint32 Program::ManagedEmpty(uint32[], uint32, int32)
+						IL_0477: stloc.s 6
+						IL_0479: ldloc.s 42
+						IL_047b: ldc.i4.1
+						IL_047c: add
+						IL_047d: stloc.s 42
+
+						IL_047f: ldloc.s 42
+						IL_0481: ldloc.s 23
+						IL_0483: blt.s IL_046d
+					// end loop
+
+					IL_0485: call int64 [System.Runtime]System.Diagnostics.Stopwatch::GetTimestamp()
+					IL_048a: stloc.s 35
+					IL_048c: call int64 [System.Runtime]System.GC::GetAllocatedBytesForCurrentThread()
+					IL_0491: stloc.s 36
+					IL_0493: ldc.i4.0
+					IL_0494: call int32 [System.Runtime]System.GC::CollectionCount(int32)
+					IL_0499: stloc.s 37
+					IL_049b: ldc.i4.1
+					IL_049c: call int32 [System.Runtime]System.GC::CollectionCount(int32)
+					IL_04a1: stloc.s 38
+					IL_04a3: ldc.i4.2
+					IL_04a4: call int32 [System.Runtime]System.GC::CollectionCount(int32)
+					IL_04a9: stloc.s 39
+					IL_04ab: ldloc.s 29
+					IL_04ad: brtrue IL_063e
+
+					IL_04b2: ldloca.s 43
+					IL_04b4: ldc.i4.s 24
+					IL_04b6: ldc.i4.s 17
+					IL_04b8: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+					IL_04bd: ldloca.s 43
+					IL_04bf: ldstr "pinvoke,"
+					IL_04c4: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_04c9: ldloca.s 43
+					IL_04cb: ldloc.s 22
+					IL_04cd: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_04d2: ldloca.s 43
+					IL_04d4: ldstr ","
+					IL_04d9: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_04de: ldloca.s 43
+					IL_04e0: ldloc.s 27
+					IL_04e2: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_04e7: ldloca.s 43
+					IL_04e9: ldstr ","
+					IL_04ee: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_04f3: ldloca.s 43
+					IL_04f5: ldloc.s 34
+					IL_04f7: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_04fc: ldloca.s 43
+					IL_04fe: ldstr ","
+					IL_0503: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0508: ldloca.s 43
+					IL_050a: ldloc.s 35
+					IL_050c: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_0511: ldloca.s 43
+					IL_0513: ldstr ","
+					IL_0518: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_051d: ldloca.s 43
+					IL_051f: ldloc.s 23
+					IL_0521: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_0526: ldloca.s 43
+					IL_0528: ldstr ","
+					IL_052d: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0532: ldloca.s 43
+					IL_0534: ldloc.s 4
+					IL_0536: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_053b: ldloca.s 43
+					IL_053d: ldstr ","
+					IL_0542: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0547: ldloca.s 43
+					IL_0549: ldloc.1
+					IL_054a: ldc.i4.0
+					IL_054b: ldelem.u4
+					IL_054c: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_0551: ldloca.s 43
+					IL_0553: ldstr ","
+					IL_0558: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_055d: ldloca.s 43
+					IL_055f: ldloc.1
+					IL_0560: ldc.i4 2048
+					IL_0565: ldelem.u4
+					IL_0566: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_056b: ldloca.s 43
+					IL_056d: ldstr ","
+					IL_0572: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0577: ldloca.s 43
+					IL_0579: ldloc.1
+					IL_057a: ldc.i4 4095
+					IL_057f: ldelem.u4
+					IL_0580: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_0585: ldloca.s 43
+					IL_0587: ldstr ","
+					IL_058c: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0591: ldloca.s 43
+					IL_0593: ldloc.s 30
+					IL_0595: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_059a: ldloca.s 43
+					IL_059c: ldstr ","
+					IL_05a1: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_05a6: ldloca.s 43
+					IL_05a8: ldloc.s 36
+					IL_05aa: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_05af: ldloca.s 43
+					IL_05b1: ldstr ","
+					IL_05b6: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_05bb: ldloca.s 43
+					IL_05bd: ldloc.s 31
+					IL_05bf: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_05c4: ldloca.s 43
+					IL_05c6: ldstr ","
+					IL_05cb: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_05d0: ldloca.s 43
+					IL_05d2: ldloc.s 37
+					IL_05d4: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_05d9: ldloca.s 43
+					IL_05db: ldstr ","
+					IL_05e0: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_05e5: ldloca.s 43
+					IL_05e7: ldloc.s 32
+					IL_05e9: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_05ee: ldloca.s 43
+					IL_05f0: ldstr ","
+					IL_05f5: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_05fa: ldloca.s 43
+					IL_05fc: ldloc.s 38
+					IL_05fe: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_0603: ldloca.s 43
+					IL_0605: ldstr ","
+					IL_060a: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_060f: ldloca.s 43
+					IL_0611: ldloc.s 33
+					IL_0613: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_0618: ldloca.s 43
+					IL_061a: ldstr ","
+					IL_061f: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0624: ldloca.s 43
+					IL_0626: ldloc.s 39
+					IL_0628: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_062d: ldloca.s 43
+					IL_062f: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+					IL_0634: call void [System.Console]System.Console::WriteLine(string)
+					IL_0639: br IL_0959
+
+					IL_063e: ldloc.s 29
+					IL_0640: ldc.i4.1
+					IL_0641: bne.un IL_07d2
+
+					IL_0646: ldloca.s 44
+					IL_0648: ldc.i4.s 25
+					IL_064a: ldc.i4.s 17
+					IL_064c: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+					IL_0651: ldloca.s 44
+					IL_0653: ldstr "pinvsupp,"
+					IL_0658: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_065d: ldloca.s 44
+					IL_065f: ldloc.s 22
+					IL_0661: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_0666: ldloca.s 44
+					IL_0668: ldstr ","
+					IL_066d: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0672: ldloca.s 44
+					IL_0674: ldloc.s 27
+					IL_0676: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_067b: ldloca.s 44
+					IL_067d: ldstr ","
+					IL_0682: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0687: ldloca.s 44
+					IL_0689: ldloc.s 34
+					IL_068b: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_0690: ldloca.s 44
+					IL_0692: ldstr ","
+					IL_0697: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_069c: ldloca.s 44
+					IL_069e: ldloc.s 35
+					IL_06a0: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_06a5: ldloca.s 44
+					IL_06a7: ldstr ","
+					IL_06ac: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_06b1: ldloca.s 44
+					IL_06b3: ldloc.s 23
+					IL_06b5: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_06ba: ldloca.s 44
+					IL_06bc: ldstr ","
+					IL_06c1: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_06c6: ldloca.s 44
+					IL_06c8: ldloc.s 5
+					IL_06ca: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_06cf: ldloca.s 44
+					IL_06d1: ldstr ","
+					IL_06d6: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_06db: ldloca.s 44
+					IL_06dd: ldloc.2
+					IL_06de: ldc.i4.0
+					IL_06df: ldelem.u4
+					IL_06e0: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_06e5: ldloca.s 44
+					IL_06e7: ldstr ","
+					IL_06ec: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_06f1: ldloca.s 44
+					IL_06f3: ldloc.2
+					IL_06f4: ldc.i4 2048
+					IL_06f9: ldelem.u4
+					IL_06fa: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_06ff: ldloca.s 44
+					IL_0701: ldstr ","
+					IL_0706: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_070b: ldloca.s 44
+					IL_070d: ldloc.2
+					IL_070e: ldc.i4 4095
+					IL_0713: ldelem.u4
+					IL_0714: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_0719: ldloca.s 44
+					IL_071b: ldstr ","
+					IL_0720: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0725: ldloca.s 44
+					IL_0727: ldloc.s 30
+					IL_0729: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_072e: ldloca.s 44
+					IL_0730: ldstr ","
+					IL_0735: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_073a: ldloca.s 44
+					IL_073c: ldloc.s 36
+					IL_073e: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_0743: ldloca.s 44
+					IL_0745: ldstr ","
+					IL_074a: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_074f: ldloca.s 44
+					IL_0751: ldloc.s 31
+					IL_0753: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_0758: ldloca.s 44
+					IL_075a: ldstr ","
+					IL_075f: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0764: ldloca.s 44
+					IL_0766: ldloc.s 37
+					IL_0768: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_076d: ldloca.s 44
+					IL_076f: ldstr ","
+					IL_0774: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0779: ldloca.s 44
+					IL_077b: ldloc.s 32
+					IL_077d: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_0782: ldloca.s 44
+					IL_0784: ldstr ","
+					IL_0789: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_078e: ldloca.s 44
+					IL_0790: ldloc.s 38
+					IL_0792: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_0797: ldloca.s 44
+					IL_0799: ldstr ","
+					IL_079e: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_07a3: ldloca.s 44
+					IL_07a5: ldloc.s 33
+					IL_07a7: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_07ac: ldloca.s 44
+					IL_07ae: ldstr ","
+					IL_07b3: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_07b8: ldloca.s 44
+					IL_07ba: ldloc.s 39
+					IL_07bc: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_07c1: ldloca.s 44
+					IL_07c3: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+					IL_07c8: call void [System.Console]System.Console::WriteLine(string)
+					IL_07cd: br IL_0959
+
+					IL_07d2: ldloca.s 45
+					IL_07d4: ldc.i4.s 23
+					IL_07d6: ldc.i4.s 17
+					IL_07d8: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor(int32, int32)
+					IL_07dd: ldloca.s 45
+					IL_07df: ldstr "mempty,"
+					IL_07e4: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_07e9: ldloca.s 45
+					IL_07eb: ldloc.s 22
+					IL_07ed: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_07f2: ldloca.s 45
+					IL_07f4: ldstr ","
+					IL_07f9: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_07fe: ldloca.s 45
+					IL_0800: ldloc.s 27
+					IL_0802: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_0807: ldloca.s 45
+					IL_0809: ldstr ","
+					IL_080e: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0813: ldloca.s 45
+					IL_0815: ldloc.s 34
+					IL_0817: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_081c: ldloca.s 45
+					IL_081e: ldstr ","
+					IL_0823: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0828: ldloca.s 45
+					IL_082a: ldloc.s 35
+					IL_082c: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_0831: ldloca.s 45
+					IL_0833: ldstr ","
+					IL_0838: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_083d: ldloca.s 45
+					IL_083f: ldloc.s 23
+					IL_0841: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_0846: ldloca.s 45
+					IL_0848: ldstr ","
+					IL_084d: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0852: ldloca.s 45
+					IL_0854: ldloc.s 6
+					IL_0856: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_085b: ldloca.s 45
+					IL_085d: ldstr ","
+					IL_0862: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0867: ldloca.s 45
+					IL_0869: ldloc.3
+					IL_086a: ldc.i4.0
+					IL_086b: ldelem.u4
+					IL_086c: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_0871: ldloca.s 45
+					IL_0873: ldstr ","
+					IL_0878: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_087d: ldloca.s 45
+					IL_087f: ldloc.3
+					IL_0880: ldc.i4 2048
+					IL_0885: ldelem.u4
+					IL_0886: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_088b: ldloca.s 45
+					IL_088d: ldstr ","
+					IL_0892: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0897: ldloca.s 45
+					IL_0899: ldloc.3
+					IL_089a: ldc.i4 4095
+					IL_089f: ldelem.u4
+					IL_08a0: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<uint32>(!!0)
+					IL_08a5: ldloca.s 45
+					IL_08a7: ldstr ","
+					IL_08ac: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_08b1: ldloca.s 45
+					IL_08b3: ldloc.s 30
+					IL_08b5: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_08ba: ldloca.s 45
+					IL_08bc: ldstr ","
+					IL_08c1: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_08c6: ldloca.s 45
+					IL_08c8: ldloc.s 36
+					IL_08ca: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int64>(!!0)
+					IL_08cf: ldloca.s 45
+					IL_08d1: ldstr ","
+					IL_08d6: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_08db: ldloca.s 45
+					IL_08dd: ldloc.s 31
+					IL_08df: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_08e4: ldloca.s 45
+					IL_08e6: ldstr ","
+					IL_08eb: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_08f0: ldloca.s 45
+					IL_08f2: ldloc.s 37
+					IL_08f4: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_08f9: ldloca.s 45
+					IL_08fb: ldstr ","
+					IL_0900: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0905: ldloca.s 45
+					IL_0907: ldloc.s 32
+					IL_0909: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_090e: ldloca.s 45
+					IL_0910: ldstr ","
+					IL_0915: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_091a: ldloca.s 45
+					IL_091c: ldloc.s 38
+					IL_091e: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_0923: ldloca.s 45
+					IL_0925: ldstr ","
+					IL_092a: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_092f: ldloca.s 45
+					IL_0931: ldloc.s 33
+					IL_0933: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_0938: ldloca.s 45
+					IL_093a: ldstr ","
+					IL_093f: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral(string)
+					IL_0944: ldloca.s 45
+					IL_0946: ldloc.s 39
+					IL_0948: call instance void [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted<int32>(!!0)
+					IL_094d: ldloca.s 45
+					IL_094f: call instance string [System.Runtime]System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear()
+					IL_0954: call void [System.Console]System.Console::WriteLine(string)
+
+					IL_0959: ldloc.s 28
+					IL_095b: ldc.i4.1
+					IL_095c: add
+					IL_095d: stloc.s 28
+
+					IL_095f: ldloc.s 28
+					IL_0961: ldc.i4.3
+					IL_0962: blt IL_03f2
+				// end loop
+
+				IL_0967: ldloc.s 27
+				IL_0969: ldc.i4.1
+				IL_096a: add
+				IL_096b: stloc.s 27
+
+				IL_096d: ldloc.s 27
+				IL_096f: ldc.i4.s 61
+				IL_0971: blt IL_03ea
+			// end loop
+
+			IL_0976: ldloc.s 21
+			IL_0978: ldc.i4.1
+			IL_0979: add
+			IL_097a: stloc.s 21
+
+			IL_097c: ldloc.s 21
+			IL_097e: ldloc.s 7
+			IL_0980: ldlen
+			IL_0981: conv.i4
+			IL_0982: blt IL_034d
+		// end loop
+
+		IL_0987: ldc.i4.0
+		IL_0988: ret
+	} // end of method Program::Main
+
+} // end of class Program
+
+.class private auto ansi sealed '<PrivateImplementationDetails>'
+	extends [System.Runtime]System.Object
+{
+	.custom instance void [System.Runtime]System.Runtime.CompilerServices.CompilerGeneratedAttribute::.ctor() = (
+		01 00 00 00
+	)
+	// Nested Types
+	.class nested assembly explicit ansi sealed '__StaticArrayInitTypeSize=12'
+		extends [System.Runtime]System.ValueType
+	{
+		.pack 1
+		.size 12
+
+	} // end of class __StaticArrayInitTypeSize=12
+
+
+	// Fields
+	.field assembly static initonly valuetype '<PrivateImplementationDetails>'/'__StaticArrayInitTypeSize=12' '815AAE6372676A3141D3C3D9EDEA310239204A1EBA8190042E21CC4F14627DB3' at I_00003998
+	.data cil I_00003998 = bytearray (
+		20 4e 00 00 10 27 00 00 d0 07 00 00
+	)
+	.field assembly static initonly valuetype '<PrivateImplementationDetails>'/'__StaticArrayInitTypeSize=12' E343C12FA6CC806F1BB393AD57AFFEC30F11C7DC5643363BF509C5033C08A944 at I_000039A8
+	.data cil I_000039A8 = bytearray (
+		40 0d 03 00 50 c3 00 00 40 1f 00 00
+	)
+
+} // end of class <PrivateImplementationDetails>
+
+You are not using the latest version of the tool, please update.
+Latest version is '11.3.0.10298' (yours is '9.1.0.7988')
+---
+exit=0 utc_end=2026-12-27T23:50:21Z

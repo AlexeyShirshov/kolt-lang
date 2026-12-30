@@ -1,0 +1,16 @@
+- name: "Course"
+  href: index.md
+- name: "1. Why ownership if I already have a GC?"
+  href: 01-why-ownership.md
+- name: "2. Owners, copies and moves"
+  href: 02-move-and-copy.md
+- name: "3. Linear and affine types"
+  href: 03-linear-and-affine.md
+- name: "4. Borrowing and lifetimes"
+  href: 04-borrowing.md
+- name: "5. How the compiler checks paths"
+  href: 05-checking-paths.md
+- name: "6. Performance and allocation"
+  href: 06-performance.md
+- name: "7. Designing a resource-aware API"
+  href: 07-api-design.md

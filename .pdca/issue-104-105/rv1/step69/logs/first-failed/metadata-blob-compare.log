@@ -1,0 +1,5 @@
+# metadata blob compare recorded_utc=2026-12-28T06:13:29Z
+fixture_cancel_resolved=('00001512410108', 1, 16, 'Task`1', 'System.Threading.Tasks', '08')
+descriptor_blob=00001512390108 name=Task`1 ns=System.Threading.Tasks kind=1 arg=08
+fixture_cancel_matches_descriptor=False
+descriptor_copy_sha256=222b103a3fb15f3520b59f7fc212b66411e8710aeb2da17fa851272f29c51308 step39_source_sha256=222b103a3fb15f3520b59f7fc212b66411e8710aeb2da17fa851272f29c51308

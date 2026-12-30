@@ -53,8 +53,8 @@ no dual-name reading and no legacy-name reconstruction.
 
 ## Retained DotKt names (not Kolt public surface)
 
-- `README.dotkt.md` — the preserved upstream README, linked from `README.md`
-  as the inherited build instructions.
+- [Original DotKt README](../specs/legacy/dotkt-readme.md) — the upstream
+  README at the fork point, linked from the repository README.
 - `CHANGELOG.md` history and `docs/kolt/` provenance text (vision, ADR 0001,
   baseline audit) — these record the DotKt origin and stay accurate.
 - Upstream-aligned common sources under `src/stdlib/` (except the CLR

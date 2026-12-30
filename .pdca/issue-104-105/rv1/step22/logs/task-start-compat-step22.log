@@ -1,0 +1,13 @@
+# Step 22 cumulative task-start compatibility (backward-compatible)
+recorded_utc=2026-12-27T15:54:18Z
+mode=backward-compatible
+task_start=a35bd10c25993937e578e981adc92c2c908fc7a4
+head=ee8e4481942447b6c81e24b2d42489c70ef87876 match=True
+commits_a35_to_HEAD=21 (exit 0) expected=21 match=True
+diff_name_only_exit=0 tracked_changed_count=891
+non_pdca_tracked_changed=[]
+all_tracked_changes_under_.pdca=True
+existing_test_files_changed=[] (subset check: every tracked path a35..HEAD is under .pdca/, hence no src/test/production path changed)
+baseline_frontend_note=task-start make verify-frontend exit 0 32 passed recorded in Step 1 accepted baseline; not rerun in Step 22 (no existing test/product change)
+COMPAT_RESULT=PASS
+compat_log_sha256=a5637a0a62d0a92bb46b86e99dad67f416f8eb316b1f7aff11764730be00bb34

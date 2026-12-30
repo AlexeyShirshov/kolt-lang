@@ -1,0 +1,549 @@
+{
+ "auxiliary": {
+  "ir_generator_stream_lines": {
+   "errs_or_outs": 11,
+   "note": "code lines writing errs()/outs() stage markers; inside headline generator count"
+  },
+  "runtime_glue_tracing_call_lines": {
+   "ev_op": 32,
+   "ev_op_or_std_printf": 113,
+   "note": "code lines containing ev(op) sequencing calls or std::printf; overlaps ranges; shown separately, not subtracted",
+   "std_printf": 81
+  }
+ },
+ "byte_identity": [
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step17/build/run-001/o0.ll",
+   "sha256": "7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88"
+  },
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step17/build/run-001/o0.o",
+   "sha256": "f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0"
+  },
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step17/build/run-002/o0.ll",
+   "sha256": "7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88"
+  },
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step17/build/run-002/o0.o",
+   "sha256": "f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0"
+  },
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step17/build/run-003/o0.ll",
+   "sha256": "7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88"
+  },
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step17/build/run-003/o0.o",
+   "sha256": "f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0"
+  },
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step20/build/run-001/o0.ll",
+   "sha256": "7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88"
+  },
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step20/build/run-001/o0.o",
+   "sha256": "f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0"
+  },
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step20/build/run-002/o0.ll",
+   "sha256": "7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88"
+  },
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step20/build/run-002/o0.o",
+   "sha256": "f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0"
+  },
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step20/build/run-003/o0.ll",
+   "sha256": "7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88"
+  },
+  {
+   "identical_to_step17_canonical": true,
+   "path": ".pdca/issue-104-105/rv1/step20/build/run-003/o0.o",
+   "sha256": "f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0"
+  }
+ ],
+ "dedup": {
+  "ir_generator": {
+   "canonical": ".pdca/issue-104-105/rv1/step17/src/gen17.cpp",
+   "identical_copies_under_rv1": [
+    ".pdca/issue-104-105/rv1/step17/src/gen17.cpp"
+   ]
+  },
+  "runtime_glue": {
+   "canonical": ".pdca/issue-104-105/rv1/step17/src/host.cpp",
+   "identical_copies_under_rv1": [
+    ".pdca/issue-104-105/rv1/step17/src/host.cpp"
+   ]
+  }
+ },
+ "emitted": [
+  {
+   "bytes": 10751,
+   "comment_only_semicolon_lines": 15,
+   "nonblank_lines": 239,
+   "path": ".pdca/issue-104-105/rv1/step17/ir/pre-lowering.ll",
+   "physical_lines": 295,
+   "sha256": "a4e9a3356f67c4c04b27bccf9cd7f7f8f4e899e504fb61a447d688a7df28973a"
+  },
+  {
+   "bytes": 46648,
+   "comment_only_semicolon_lines": 23,
+   "nonblank_lines": 782,
+   "path": ".pdca/issue-104-105/rv1/step17/ir/post-lowering.ll",
+   "physical_lines": 939,
+   "sha256": "8603e0bdc0a576c1168200c962bb143ed88bbb540f448e230bea9b59a2093551"
+  },
+  {
+   "bytes": 46589,
+   "comment_only_semicolon_lines": 22,
+   "nonblank_lines": 776,
+   "path": ".pdca/issue-104-105/rv1/step17/build/run-001/o0.ll",
+   "physical_lines": 932,
+   "sha256": "7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88"
+  },
+  {
+   "bytes": 16070,
+   "comment_only_semicolon_lines": 13,
+   "nonblank_lines": 248,
+   "path": ".pdca/issue-104-105/rv1/step17/build/run-001/o2.ll",
+   "physical_lines": 280,
+   "sha256": "6a9f22d5bf7aaebba456e279ec154029124105936c8f05331404897a44d7494b"
+  },
+  {
+   "bytes": 7200,
+   "path": ".pdca/issue-104-105/rv1/step17/build/run-001/o0.o",
+   "sha256": "f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0"
+  },
+  {
+   "bytes": 3960,
+   "path": ".pdca/issue-104-105/rv1/step17/build/run-001/o2.o",
+   "sha256": "63145f9361d6d7e90052e724b8ce8d878ffb824fde2c33943249c063a877c925"
+  },
+  {
+   "bytes": 49320,
+   "path": ".pdca/issue-104-105/rv1/step17/build/run-001/host-o0",
+   "sha256": "90cb61b412b75f32267e063c773b9ae5ab63818a830b9604d98a0a937d5a803f"
+  }
+ ],
+ "excluded_c": [
+  {
+   "blank": 27,
+   "bytes": 19209,
+   "code": 388,
+   "comment_only": 29,
+   "path": ".pdca/issue-104-105/rv1/step20/src/host20.cpp",
+   "physical": 444,
+   "sha256": "3512ecf517f620ad58182fc5e4588993863bd67a019dab4153fc199471f86ea7",
+   "why": "step20 measurement successor host (alloc marks host for same O0/direct/small cell)"
+  },
+  {
+   "blank": 18,
+   "bytes": 14438,
+   "code": 308,
+   "comment_only": 28,
+   "path": ".pdca/issue-104-105/rv1/step20/src/alloctrace.c",
+   "physical": 354,
+   "sha256": "56683e64567fc107dabaee63a579168322c056e6c30ee9b85672466c062cb94a",
+   "why": "step20 LD_PRELOAD allocation interposer probe"
+  },
+  {
+   "blank": 2,
+   "bytes": 1553,
+   "code": 32,
+   "comment_only": 7,
+   "path": ".pdca/issue-104-105/rv1/step20/probes/worker_probe.cpp",
+   "physical": 41,
+   "sha256": "47e27844e20a03f6e6712cacac23d4be9b6589b76076cd452b9bbb24d7cb8f8a",
+   "why": "step20 worker positive-control probe"
+  },
+  {
+   "blank": 37,
+   "bytes": 19008,
+   "code": 386,
+   "comment_only": 43,
+   "path": ".pdca/issue-104-105/rv1/step18/src/host.cpp",
+   "physical": 466,
+   "sha256": "8f073ba8d2a9c8ece0835e5fea8df834dfa4116b7fbd12fce92e9c7f5c7d9eb9",
+   "why": "step18 hook timing host (no libuv, no uv_fs_read)"
+  },
+  {
+   "blank": 43,
+   "bytes": 25013,
+   "code": 471,
+   "comment_only": 56,
+   "path": ".pdca/issue-104-105/rv1/step19/src/host.cpp",
+   "physical": 570,
+   "sha256": "42baf0e9111a139104765d1704e33ae53f7aa54e547070e1e63d0c4fccef2721",
+   "why": "step19 hook stack host (no libuv)"
+  },
+  {
+   "blank": 75,
+   "bytes": 95668,
+   "code": 1319,
+   "comment_only": 501,
+   "path": ".pdca/issue-104-105/rv1/step15/src/host.cpp",
+   "physical": 1895,
+   "sha256": "d5017dd8f4f1a5e402248206b3662495abe420b2f4cbb0673ae0b61d39dc35f4",
+   "why": "step15 native-hook predecessor host (hook modes + real modes in one file)"
+  },
+  {
+   "blank": 27,
+   "bytes": 12582,
+   "code": 211,
+   "comment_only": 37,
+   "path": ".pdca/issue-104-105/rv1/step9/src/gen.cpp",
+   "physical": 275,
+   "sha256": "8f0a96934b0c2b5696ad5205c7527e1026d47b50e9d1ace629dcb54cea95eca3",
+   "why": "step9 predecessor generator (minimal single-target)"
+  },
+  {
+   "blank": 53,
+   "bytes": 27427,
+   "code": 531,
+   "comment_only": 78,
+   "path": ".pdca/issue-104-105/rv1/step11/src/host.cpp",
+   "physical": 662,
+   "sha256": "fcd6a591d59e9c5b2b4fe91e29cd3a2ef648c0796c98212226f7452a3d711d59",
+   "why": "step11 predecessor real-read host (first generated-coroutine run)"
+  }
+ ],
+ "excluded_py": [
+  {
+   "bytes": 29700,
+   "nonblank": 421,
+   "nonblank_non_hash_only": 411,
+   "path": ".pdca/issue-104-105/rv1/step17/run_matrix.py",
+   "physical": 426,
+   "sha256": "f8fa6cdcd01fd80130f2dfae2e5ed6fcf894557236be037f332206f08bcfc36b"
+  },
+  {
+   "bytes": 5600,
+   "nonblank": 89,
+   "nonblank_non_hash_only": 87,
+   "path": ".pdca/issue-104-105/rv1/step17/run_gen.py",
+   "physical": 93,
+   "sha256": "bbf4ec5437628c98b0b3aad605bb9b48e44004ac7e4790f96779da0f3d771af6"
+  },
+  {
+   "bytes": 5184,
+   "nonblank": 83,
+   "nonblank_non_hash_only": 76,
+   "path": ".pdca/issue-104-105/rv1/step17/verify_step17.py",
+   "physical": 83,
+   "sha256": "bb65aedc219c3bce82669fd4491518e10c0d8da388610529277431af69f5dc4b"
+  },
+  {
+   "bytes": 2670,
+   "nonblank": 43,
+   "nonblank_non_hash_only": 42,
+   "path": ".pdca/issue-104-105/rv1/step17/probe_wrongseed.py",
+   "physical": 43,
+   "sha256": "1cb41735e15b5c471a436d062820b1939df169d17156ab10bd134573292dd9bc"
+  }
+ ],
+ "headline": {
+  "ir_generator": {
+   "blank": 32,
+   "bytes": 15387,
+   "code": 267,
+   "comment_only": 47,
+   "path": ".pdca/issue-104-105/rv1/step17/src/gen17.cpp",
+   "physical": 346,
+   "sha256": "8bed5904340bef484de97b1c2f73983e4f3ffb65c4980459519d8ed620528638"
+  },
+  "runtime_glue": {
+   "blank": 48,
+   "bytes": 39840,
+   "code": 858,
+   "comment_only": 37,
+   "path": ".pdca/issue-104-105/rv1/step17/src/host.cpp",
+   "physical": 943,
+   "sha256": "bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf0917234752d0a5a321c1d6029d"
+  }
+ },
+ "partitions": {
+  "ir_generator": [
+   {
+    "blank": 6,
+    "code": 33,
+    "comment_only": 37,
+    "lines_1based": [
+     1,
+     76
+    ],
+    "physical": 76,
+    "range": "header_includes_main_setup_types"
+   },
+   {
+    "blank": 4,
+    "code": 38,
+    "comment_only": 1,
+    "lines_1based": [
+     77,
+     119
+    ],
+    "physical": 43,
+    "range": "coroutine_intrinsics_and_adapter_declarations"
+   },
+   {
+    "blank": 16,
+    "code": 111,
+    "comment_only": 4,
+    "lines_1based": [
+     120,
+     250
+    ],
+    "physical": 131,
+    "range": "makeTarget_lambda_shared_with_large_conditional"
+   },
+   {
+    "blank": 1,
+    "code": 3,
+    "comment_only": 1,
+    "lines_1based": [
+     251,
+     255
+    ],
+    "physical": 5,
+    "range": "instantiate_small_and_large_targets"
+   },
+   {
+    "blank": 0,
+    "code": 10,
+    "comment_only": 3,
+    "lines_1based": [
+     256,
+     268
+    ],
+    "physical": 13,
+    "range": "makeDirect_caller_factory"
+   },
+   {
+    "blank": 0,
+    "code": 12,
+    "comment_only": 0,
+    "lines_1based": [
+     269,
+     280
+    ],
+    "physical": 12,
+    "range": "makeIndirect_caller_factory"
+   },
+   {
+    "blank": 1,
+    "code": 3,
+    "comment_only": 0,
+    "lines_1based": [
+     281,
+     284
+    ],
+    "physical": 4,
+    "range": "direct_and_indirect_invocations"
+   },
+   {
+    "blank": 2,
+    "code": 21,
+    "comment_only": 1,
+    "lines_1based": [
+     285,
+     308
+    ],
+    "physical": 24,
+    "range": "adapter_coro_done_and_resume_or_destroy_helpers"
+   },
+   {
+    "blank": 2,
+    "code": 36,
+    "comment_only": 0,
+    "lines_1based": [
+     309,
+     346
+    ],
+    "physical": 38,
+    "range": "verify_print_lowering_tail"
+   }
+  ],
+  "runtime_glue": [
+   {
+    "blank": 5,
+    "code": 26,
+    "comment_only": 28,
+    "lines_1based": [
+     1,
+     59
+    ],
+    "physical": 59,
+    "range": "header_includes_target_decls_resolve_target"
+   },
+   {
+    "blank": 8,
+    "code": 50,
+    "comment_only": 0,
+    "lines_1based": [
+     60,
+     117
+    ],
+    "physical": 58,
+    "range": "wrap_malloc_free_measurement_accounting"
+   },
+   {
+    "blank": 10,
+    "code": 77,
+    "comment_only": 3,
+    "lines_1based": [
+     118,
+     207
+    ],
+    "physical": 90,
+    "range": "Op_state_struct"
+   },
+   {
+    "blank": 6,
+    "code": 65,
+    "comment_only": 0,
+    "lines_1based": [
+     208,
+     278
+    ],
+    "physical": 71,
+    "range": "ev_cleanup_close_submitclose_helpers"
+   },
+   {
+    "blank": 2,
+    "code": 157,
+    "comment_only": 3,
+    "lines_1based": [
+     279,
+     440
+    ],
+    "physical": 162,
+    "range": "start_iteration_definition"
+   },
+   {
+    "blank": 1,
+    "code": 183,
+    "comment_only": 2,
+    "lines_1based": [
+     441,
+     626
+    ],
+    "physical": 186,
+    "range": "on_read_definition"
+   },
+   {
+    "blank": 2,
+    "code": 25,
+    "comment_only": 1,
+    "lines_1based": [
+     627,
+     654
+    ],
+    "physical": 28,
+    "range": "on_open_definition"
+   },
+   {
+    "blank": 1,
+    "code": 26,
+    "comment_only": 0,
+    "lines_1based": [
+     655,
+     681
+    ],
+    "physical": 27,
+    "range": "adapter_submit_read_definition"
+   },
+   {
+    "blank": 2,
+    "code": 17,
+    "comment_only": 0,
+    "lines_1based": [
+     682,
+     700
+    ],
+    "physical": 19,
+    "range": "adapter_cleanup_and_publish_helpers"
+   },
+   {
+    "blank": 6,
+    "code": 64,
+    "comment_only": 0,
+    "lines_1based": [
+     701,
+     770
+    ],
+    "physical": 70,
+    "range": "adapter_outcome_live_store_helpers"
+   },
+   {
+    "blank": 1,
+    "code": 10,
+    "comment_only": 0,
+    "lines_1based": [
+     771,
+     781
+    ],
+    "physical": 11,
+    "range": "adapter_store_result_valid_definition"
+   },
+   {
+    "blank": 4,
+    "code": 158,
+    "comment_only": 0,
+    "lines_1based": [
+     782,
+     943
+    ],
+    "physical": 162,
+    "range": "main_definition"
+   }
+  ]
+ },
+ "pins": {
+  ".pdca/issue-104-105/rv1/plan-step21-boundary.md": {
+   "bytes": 5601,
+   "expected": "37932025858f803ea59fe223e7e3494f59f6c5d54a5d9c1a6f6a099ae604aa59",
+   "sha256": "37932025858f803ea59fe223e7e3494f59f6c5d54a5d9c1a6f6a099ae604aa59"
+  },
+  ".pdca/issue-104-105/rv1/step17/build/run-001/o0.ll": {
+   "bytes": 46589,
+   "expected": "7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88",
+   "sha256": "7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88"
+  },
+  ".pdca/issue-104-105/rv1/step17/build/run-001/o0.o": {
+   "bytes": 7200,
+   "expected": "f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0",
+   "sha256": "f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0"
+  },
+  ".pdca/issue-104-105/rv1/step17/ir/post-lowering.ll": {
+   "bytes": 46648,
+   "expected": "8603e0bdc0a576c1168200c962bb143ed88bbb540f448e230bea9b59a2093551",
+   "sha256": "8603e0bdc0a576c1168200c962bb143ed88bbb540f448e230bea9b59a2093551"
+  },
+  ".pdca/issue-104-105/rv1/step17/ir/pre-lowering.ll": {
+   "bytes": 10751,
+   "expected": "a4e9a3356f67c4c04b27bccf9cd7f7f8f4e899e504fb61a447d688a7df28973a",
+   "sha256": "a4e9a3356f67c4c04b27bccf9cd7f7f8f4e899e504fb61a447d688a7df28973a"
+  },
+  ".pdca/issue-104-105/rv1/step17/src/gen17.cpp": {
+   "bytes": 15387,
+   "expected": "8bed5904340bef484de97b1c2f73983e4f3ffb65c4980459519d8ed620528638",
+   "sha256": "8bed5904340bef484de97b1c2f73983e4f3ffb65c4980459519d8ed620528638"
+  },
+  ".pdca/issue-104-105/rv1/step17/src/host.cpp": {
+   "bytes": 39840,
+   "expected": "bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf0917234752d0a5a321c1d6029d",
+   "sha256": "bdc19f540a9a0a1e53ddbbc3ae54a26241c4cf0917234752d0a5a321c1d6029d"
+  }
+ }
+}

@@ -1,0 +1,26 @@
+# tool/source identity recorded_utc=2026-12-27T17:18:55Z
+LD_LIBRARY_PATH_for_llvm_tools=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+note: own (host) binaries use the system toolchain; extracted LLVM tools run with the LD_LIBRARY_PATH above (rpath caveat from plan-step25-boundary.md).
+opt=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt
+opt_exists=True size=293568 sha256=2d30c96b490b9fa1f309c4b800c3f22ec88501a8b23e51132d30652963d85546
+llc=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc
+llc_exists=True size=110968 sha256=925d11efc76c76b921f4c1cb6abacb51d6535dc7536203b1a48360ae37db6150
+llvm-config=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config
+llvm-config_exists=True size=451176 sha256=545130e5c9ca0b24c23ad75f44d9ed547eba0bb8d44c90cc7fc60d47184bbf4c
+llvm-nm=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm
+llvm-nm_exists=True size=130816 sha256=7fa17b45f0ca7cf3599cc5fbb133a3ced8f41af0f67ace03664c4a65b8a445b3
+llvm-objdump=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump
+llvm-objdump_exists=True size=763392 sha256=6bc80ae7c0532e8c53320090e2ddb7422c9cffbaa73d2b022a026dc67939883b
+gcc=/usr/bin/gcc
+gcc_exists=True size=928584 sha256=8523dc4c746ae72c8c27e437c272fd7d7065cca9274a16d06d2d09895d5501dc
+compiler=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/compiler/kolt_native.py
+compiler_exists=True size=12664 sha256=55ad73d427edc3184211add7496dc5012afb68e660cf7ca1a0c7f4bef74106da
+plan_sha256=39d95bfc3ae4c41e41c8c06f3e7fde9dfd5092358401f33028453b4074bcd352
+sample u-await-member.kolt sha256=c3c1f94eab2c84f5b171580a962b128e19ff65a1d8b23cb193a48bf6ff40530a size=64
+sample u-string.kolt sha256=446e532aa676ff1e9df11c4e155e88a288cae720dcb5db8febbda73fdb48137e size=58
+sample u-suspend.kolt sha256=b978552471be7ba8e44d17c4ff1f4c7f6ac835937a3da28966fa0266e4a3f6ad size=68
+sample u-task-return.kolt sha256=dd06477cae456ed72c2a83a7125e5eba31c194193c3fbca9dbe75d3b7709b75e size=48
+sample u-unknown-name.kolt sha256=c2d9db7ad3f9e9a56b361bf83a7f9794f178a83095fe5b37bde00968889388e9 size=66
+sample v1-compute.kolt sha256=c1d563afb23305e40ef1b4f0c2c57f48676a2f00913da3461cfd8ef2ff223626 size=76
+sample v2-compute.kolt sha256=5561b818ffb87ce740485d2361aed4a30c4d3ec23664279ffde0461a637d8a95 size=77
+sample v3-compute.kolt sha256=d8abd178a85a8618777884612de292ee2b07cf650b842ff6080e914f28030bdb size=94

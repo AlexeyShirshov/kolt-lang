@@ -1,0 +1,17 @@
+# Step 11 freeze external checkpoint copy
+started_utc=2026-12-27T12:14:50Z
+ended_utc=2026-12-27T12:14:50Z
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+size=381257
+sha256=77a41878aed60ca637295ce5d3da3d0c13a1601e56225a4ebb9e44f596de8c32
+destination=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+size=381257
+sha256=77a41878aed60ca637295ce5d3da3d0c13a1601e56225a4ebb9e44f596de8c32
+cp_argv=['cp', '--', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] cp_exit=0
+cmp_argv=['cmp', '--', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] cmp_exit=0
+hashes_identical=True
+sizes_identical=True
+head=58bca482b469d0e58052be8b274abf2d73dfb277
+branch=experiment/104-105-native-async
+note: status unchanged after this copy pending fresh primary attestation; ready CHECK receipt only after attestation.
+COPY_RESULT=PASS

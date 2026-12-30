@@ -1,0 +1,24 @@
+- name: "Kolt language extensions"
+  href: index.md
+- name: "Proposals"
+  href: proposals/index.md
+- name: "Design decisions"
+  href: decisions/index.md
+- name: "Draft specification"
+  href: standard/index.md
+- name: "1. Ownership transfer"
+  href: standard/ownership.md
+- name: "2. Borrowing and lifetimes"
+  href: standard/borrowing.md
+- name: "3. Linear types and obligations"
+  href: standard/linear.md
+- name: "4. Deferred execution"
+  href: standard/defer.md
+- name: "5. Result and error propagation"
+  href: standard/errors.md
+- name: "6. Nullable ownership"
+  href: standard/nullability.md
+- name: "7. Suspension inference"
+  href: standard/async.md
+- name: "8. CLR interoperability"
+  href: standard/interop.md

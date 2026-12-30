@@ -1,0 +1,10 @@
+# run regression-late-seed0.log
+recorded_utc_start=2026-12-27T20:29:25Z
+recorded_utc_end=2026-12-27T20:29:25Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step35/gc_predicate35.py', 'late', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step35/logs/run-late-seed0.log']
+race predicate mode=late trace=run-late-seed0.log expected_exit=0
+exit=0
+--- stdout ---
+PASS mode=late trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step35/logs/run-late-seed0.log
+--- stderr ---

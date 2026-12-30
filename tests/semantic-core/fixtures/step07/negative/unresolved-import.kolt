@@ -1,0 +1,7 @@
+package app
+
+import math.missing
+
+fun main(): Unit {
+    return
+}

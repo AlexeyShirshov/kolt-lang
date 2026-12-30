@@ -1,0 +1,22 @@
+# Step 9 existing-test compatibility comparison (backward-compatible)
+recorded_utc=2026-12-27T11:42:34Z
+mode=backward-compatible
+head=23aae832347dfe257dc92bf3c0d0e12037a05f44 (exit 0) expected_head=23aae832347dfe257dc92bf3c0d0e12037a05f44 match=True
+baseline=tree at HEAD 23aae832347dfe257dc92bf3c0d0e12037a05f44 (accepted Step 8); no existing test edited/deleted/skipped/weakened; accepted Steps 1-8 artifacts unaltered
+git_status_exit=0
+git_diff_name_only_exit=0
+git_diff_step2_exit=0 git_diff_step2_names=''
+git_diff_step3_exit=0 git_diff_step3_names=''
+git_diff_step4_exit=0 git_diff_step4_names=''
+git_diff_step5_exit=0 git_diff_step5_names=''
+git_diff_step6_exit=0 git_diff_step6_names=''
+git_diff_step7_exit=0 git_diff_step7_names=''
+git_diff_step8_exit=0 git_diff_step8_names=''
+touched_paths=[
+  ".pdca/status/issue-104-105.md"
+]
+diff_name_only_HEAD='.pdca/status/issue-104-105.md\n'
+allowed_surface_violations=[]
+existing_test_or_src_touches=[]
+existing_tests_run=not applicable: no existing test file changed; isolated generator exercised by step9 runner only (no JDK/full gate claimed)
+COMPAT_RESULT=PASS

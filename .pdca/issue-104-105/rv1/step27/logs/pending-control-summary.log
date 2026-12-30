@@ -1,0 +1,3 @@
+# pending control summary recorded_utc=2026-12-27T18:04:24Z
+exit=87 expected_exit=87 trap_line=True query_completed_false=True no_result_extraction=True no_generated_return=True
+note: exit 87 is the bridge _Exit code from the pending branch; the run returned promptly (no timeout), proving no blocking fallback.

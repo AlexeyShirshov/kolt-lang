@@ -1,0 +1,14 @@
+# run nm-faultsync.log
+recorded_utc_start=2026-12-28T00:39:29Z
+recorded_utc_end=2026-12-28T00:39:29Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/faultsync.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+0000000000000090 T kernel
+0000000000000000 B kolt_mixed_adjust_cb
+0000000000000010 T kolt_mixed_adjust_transition
+0000000000000000 T kolt_mixed_set_adjust_callback
+                 U kolt_mixed_trace
+--- stderr ---

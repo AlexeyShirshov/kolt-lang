@@ -1,0 +1,5 @@
+import TargetLib.MathOps.Overload
+
+fun runtimeOnly(): Int {
+    return Overload(true)
+}

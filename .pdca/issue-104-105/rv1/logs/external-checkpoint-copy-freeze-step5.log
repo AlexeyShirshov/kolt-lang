@@ -1,0 +1,25 @@
+step5 freeze checkpoint copy — evidence record
+source:      /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+destination: /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+mode: copy (overwrite; designated external path only)
+HEAD (verified pre-copy): 97d8bbfc6600cf5a7680fa0e2b5dfe0d4125f73f (git exit 0)
+branch: experiment/104-105-native-async (git exit 0)
+pre-copy UTC: 2026-12-27T10:13:08Z
+pre-copy source sha256:      c4d21ca99b0f4861343889bf034ae499ecf17316e948b3da3397be45eb51a45b
+pre-copy destination sha256: ed63c5ce41240a9938e8c6344977e18f8dddbae993b78c221938ec5cdadb7fec
+copy command: cp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+copy exit: 0
+copy stdout: '' stderr: ''
+post-copy UTC: 2026-12-27T10:13:08Z
+cmp command: cmp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+cmp exit: 0
+cmp stdout: '' stderr: ''
+post-copy sha256 source:      c4d21ca99b0f4861343889bf034ae499ecf17316e948b3da3397be45eb51a45b
+post-copy sha256 destination: c4d21ca99b0f4861343889bf034ae499ecf17316e948b3da3397be45eb51a45b
+sizes: source=131360 destination=131360
+mtimes UTC: source=2026-12-27T10:13:05Z destination=2026-12-27T10:13:08Z
+hashes equal post-copy: yes
+cmp exit 0 and hashes equal: yes
+authorization: standing primary designation for this exact external path (boundary attestation); each refresh needs fresh primary pair verification + attestation before reliance
+attestation: PENDING fresh primary independent comparison of this freeze pair; status kept byte-identical pending attestation (no status modification after copy)
+scope: freeze copy only — no other external writes, no commit/push/PR/publication

@@ -1,0 +1,10 @@
+# run compile-mixedsync.log
+recorded_utc_start=2026-12-27T23:29:42Z
+recorded_utc_end=2026-12-27T23:29:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/compiler/kolt_callback_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/samples/mixedsync.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/mixedsync.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/metadata-descriptor.json', '--capability-report', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/mixedsync-capability.json', '--managed-out', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/generated']
+exit=0
+--- stdout ---
+
+--- stderr ---
+exit=0

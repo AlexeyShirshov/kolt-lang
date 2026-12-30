@@ -32,7 +32,7 @@ class NullableValueCtor(val n: Int?, val label: String?) {
 }
 
 // A `kotlin.Unit` node AHEAD of a nullable reference in ONE declaration slot. `Unit` occupies no byte in the flattened
-// array (it is the type ECMA `void` projects to, and the reader answers both with one rule — docs/kolt-semantics.md
+// array (it is the type ECMA `void` projects to, and the reader answers both with one rule — docs/specs/legacy/kotlin-clr-semantics.md
 // § 9), so the writer must skip it too: give it a byte and the `String?` behind it reads Unit's and re-imports non-null,
 // which is a consumer compile error at the `null` in the calling test rather than a runtime difference.
 //

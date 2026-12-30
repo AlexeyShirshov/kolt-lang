@@ -1,0 +1,7 @@
+freq=1000000000 ns_per_tick=1 host_rows=248 control_rows=248
+checkpoint_mismatches=[] alloc_nonzero_rows=0 gc0_delta_rows=0 min_positive_ticks=288765
+model={'x': 2732787679, 'a0': 3243855681, 'amid': 1429692586, 'alast': 2732787679, 'fnv': 6618627841944099107} control_match=True host_match=True
+batch=0 calls/rep=200000 il_med=1.453 pinv_med=7.413 nat_med=1.470 nat_med_run1=1.471 nat_med_run2=1.470 transition_est=5.943ns/call interval_q1q3=[5.822,6.077] resolved il_minus_native_med=-0.017 (NOT transition) iqr il=0.009 pinv=0.183 nat=0.072
+batch=16 calls/rep= il_med=19.497 pinv_med=19.475 nat_med=19.518 nat_med_run1=19.522 nat_med_run2=19.515 transition_est=-0.044ns/call interval_q1q3=[-0.473,0.308] INCONCLUSIVE il_minus_native_med=-0.022 (NOT transition) iqr il=0.313 pinv=0.295 nat=0.485
+batch=256 calls/rep= il_med=312.832 pinv_med=312.677 nat_med=312.000 nat_med_run1=312.579 nat_med_run2=311.901 transition_est=0.677ns/call interval_q1q3=[-2.718,4.394] INCONCLUSIVE il_minus_native_med=0.832 (NOT transition) iqr il=2.612 pinv=3.685 nat=3.427
+batch=4096 calls/rep= il_med=5043.427 pinv_med=5023.093 nat_med=4997.467 nat_med_run1=4998.830 nat_med_run2=4995.483 transition_est=25.627ns/call interval_q1q3=[-56.249,116.472] INCONCLUSIVE il_minus_native_med=45.960 (NOT transition) iqr il=93.837 pinv=62.703 nat=110.017

@@ -1,0 +1,6 @@
+// Adapted from JetBrains/kotlin v2.4.21 (9180ce6a7a7d3627f88b424717583f28ddca052d)
+// compiler/testData/diagnostics/tests/FunctionReturnTypes.kt line 9 (unitIntReturn: Unit { return 1 }):
+// the literal is replaced by an Int parameter reference; the Unit/Int mismatch is retained.
+fun unitIntReturn(value: Int): Unit {
+    return value
+}

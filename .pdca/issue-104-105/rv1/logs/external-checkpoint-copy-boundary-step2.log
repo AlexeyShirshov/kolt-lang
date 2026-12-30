@@ -1,0 +1,17 @@
+outgoing-writer boundary copy (Step 1 closed → Step 2 authorized-not-opened) — evidence record
+
+source:      /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+destination: /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+mode: copy (overwrite stale pre-ACT snapshot; not move)
+HEAD (verified pre-copy): f9232616a2cf2a795f57e41c740aa4852e8f171a
+pre-copy source sha256:      8638d30c90027482fa511ad07de3f302ca28da7a86687072220b57480642170b
+pre-copy destination sha256: f28b0761e21ab31bb46fb6eacddcc082f997e6f3a8d50b1ad9533e888b60beb9 (stale pre-ACT snapshot)
+copy command: cp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+copy exit: 0
+UTC timestamp (observed immediately after copy in same shell call): 2026-12-27T09:12:50Z
+post-copy sha256 source:      8638d30c90027482fa511ad07de3f302ca28da7a86687072220b57480642170b
+post-copy sha256 destination: 8638d30c90027482fa511ad07de3f302ca28da7a86687072220b57480642170b
+hashes equal post-copy: yes (cmp exit 0; sizes both 30999 bytes)
+authorization: primary exact-copy grant for this location (standing designation for future boundary/frozen-candidate refreshes followed by primary attestation before reliance)
+attestation: PENDING fresh primary independent comparison of this pair; status kept byte-identical pending attestation (no status modification on this dispatch)
+scope: boundary copy only — Step 2 NOT opened, no implementation/tests/commit/publication, no other external writes

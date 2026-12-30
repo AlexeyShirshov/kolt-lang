@@ -1,0 +1,263 @@
+# Step 19 independent verifier (recomputed from artifacts/raw STACK lines + exe objdump, no stack reruns)
+recorded_utc=2026-12-27T15:04:30Z
+independent_static_entry_resume_destroy={"('o0', 'direct', 'large')": (88, 120, 120), "('o0', 'direct', 'small')": (88, 72, 72), "('o0', 'indirect', 'large')": (104, 120, 120), "('o0', 'indirect', 'small')": (104, 72, 72), "('o2', 'direct', 'large')": (72, 120, 8), "('o2', 'direct', 'small')": (72, 56, 8), "('o2', 'indirect', 'large')": (72, 120, 8), "('o2', 'indirect', 'small')": (72, 56, 8)}
+quantile_definition=linear interpolation on sorted samples at position q*(n-1); header medians compared with tolerance 0.11 for float formatting only
+  PASS pin_host.cpp_src 42baf0e9111a
+  PASS pin_plan-step19-boundary.md_rv1 b328a03ba9cc
+  PASS pin_post-lowering.ll_ir 8603e0bdc0a5
+  PASS pin_pre-lowering.ll_ir a4e9a3356f67
+  PASS pin_gen17.cpp_src 8bed5904340b
+  PASS pin_host.cpp_src bdc19f540a9a
+  PASS pin_host.cpp_src 8f073ba8d2a9
+  PASS pin_host.cpp_src d5017dd8f4f1
+  PASS runs_identical_o0_ll_canonical_step17 ['7bb0bb546f8340b1911b8f555fd921e21f4ce4887f0839a2984707cb207b8f88']
+  PASS runs_identical_o0_o_canonical_step17 ['f47d59bb065035a05240425e9047c9f0c6a2ea998dc1769d75f3e118fec5f2e0']
+  PASS runs_identical_host_o0 ['0cbc6526ef1dba954e2729a23c07ebcb41504b6db02148aa9dbaa004f09b7f41']
+  PASS runs_identical_o2_ll_canonical_step17 ['6a9f22d5bf7aaebba456e279ec154029124105936c8f05331404897a44d7494b']
+  PASS runs_identical_o2_o_canonical_step17 ['63145f9361d6d7e90052e724b8ce8d878ffb824fde2c33943249c063a877c925']
+  PASS runs_identical_host_o2 ['42723b97f60de901ff919718d540ff3625f376ac74dc477866d43ae997a25a22']
+  PASS o0_exe_objdump_exit0 
+  PASS o0_exe_no_below_rsp_call_entry_direct_small min=None
+  PASS o0_exe_no_below_rsp_call_entry_direct_large min=None
+  PASS o0_exe_no_below_rsp_call_entry_indirect min=8
+  PASS o0_exe_no_below_rsp_suspend_read_small min=8
+  PASS o0_exe_no_below_rsp_suspend_read_large min=8
+  PASS o0_exe_no_below_rsp_suspend_read_small.resume min=8
+  PASS o0_exe_no_below_rsp_suspend_read_large.resume min=4
+  PASS o0_exe_no_below_rsp_suspend_read_small.destroy min=6
+  PASS o0_exe_no_below_rsp_suspend_read_large.destroy min=2
+  PASS o0_exe_no_below_rsp_adapter_resume_or_destroy min=None
+  PASS o0_exe_no_below_rsp___wrap_malloc min=None
+  PASS o0_exe_sample_alloc0___wrap_malloc sample=0
+  PASS o0_exe_no_below_rsp___wrap_free min=None
+  PASS o0_exe_sample_alloc0___wrap_free sample=0
+  PASS o0_exe_no_below_rsp_adapter_submit_read min=None
+  PASS o0_exe_sample_alloc0_adapter_submit_read sample=0
+  PASS o0_exe_no_below_rsp_adapter_live_word min=None
+  PASS o0_exe_sample_alloc0_adapter_live_word sample=0
+  PASS o0_exe_no_below_rsp_adapter_live_checksum min=None
+  PASS o0_exe_sample_alloc0_adapter_live_checksum sample=0
+  PASS o0_exe_no_below_rsp_adapter_outcome_tag min=None
+  PASS o0_exe_sample_alloc0_adapter_outcome_tag sample=0
+  PASS o0_exe_no_below_rsp_adapter_store_result_valid min=None
+  PASS o0_exe_sample_alloc0_adapter_store_result_valid sample=0
+  PASS o0_exe_indirect_callq_star 0000000000003010 <call_entry_indirect>: |     3010: 48 83 ec 18                  	subq	$24, %rsp |     3014: 48 89 0c 24                  	movq	%rcx, (%rsp) |  
+  PASS o0_destroy_small_call_wrap_free 
+  PASS o0_destroy_large_call_wrap_free 
+  PASS o0_exe_nm_u_exit0_no_uv []
+  PASS o2_exe_objdump_exit0 
+  PASS o2_exe_no_below_rsp_call_entry_direct_small min=None
+  PASS o2_exe_no_below_rsp_call_entry_direct_large min=None
+  PASS o2_exe_no_below_rsp_call_entry_indirect min=None
+  PASS o2_exe_no_below_rsp_suspend_read_small min=None
+  PASS o2_exe_no_below_rsp_suspend_read_large min=None
+  PASS o2_exe_no_below_rsp_suspend_read_small.resume min=None
+  PASS o2_exe_no_below_rsp_suspend_read_large.resume min=11
+  PASS o2_exe_no_below_rsp_suspend_read_small.destroy min=None
+  PASS o2_exe_no_below_rsp_suspend_read_large.destroy min=None
+  PASS o2_exe_no_below_rsp_adapter_resume_or_destroy min=None
+  PASS o2_exe_no_below_rsp___wrap_malloc min=None
+  PASS o2_exe_sample_alloc0___wrap_malloc sample=0
+  PASS o2_exe_no_below_rsp___wrap_free min=None
+  PASS o2_exe_sample_alloc0___wrap_free sample=0
+  PASS o2_exe_no_below_rsp_adapter_submit_read min=None
+  PASS o2_exe_sample_alloc0_adapter_submit_read sample=0
+  PASS o2_exe_no_below_rsp_adapter_live_word min=None
+  PASS o2_exe_sample_alloc0_adapter_live_word sample=0
+  PASS o2_exe_no_below_rsp_adapter_live_checksum min=None
+  PASS o2_exe_sample_alloc0_adapter_live_checksum sample=0
+  PASS o2_exe_no_below_rsp_adapter_outcome_tag min=None
+  PASS o2_exe_sample_alloc0_adapter_outcome_tag sample=0
+  PASS o2_exe_no_below_rsp_adapter_store_result_valid min=None
+  PASS o2_exe_sample_alloc0_adapter_store_result_valid sample=0
+  PASS o2_exe_indirect_callq_star 0000000000002f40 <call_entry_indirect>: |     2f40: 50                           	pushq	%rax |     2f41: 48 89 f8                     	movq	%rdi, %rax |     2f4
+  PASS o2_destroy_small_tailjmp_wrap_free 
+  PASS o2_destroy_large_tailjmp_wrap_free 
+  PASS o2_exe_nm_u_exit0_no_uv []
+  PASS log001_pass437 
+  PASS log001_header_stats_24 24
+  PASS log001_o0_direct_small_stack_counts 2500/500/2000
+  PASS log001_o0_direct_small_all_ok_points 
+  PASS log001_o0_direct_small_depths_equal_independent_static static=88/72/72
+  PASS log001_o0_direct_small_baselines_equal_min_sp 
+  PASS log001_o0_direct_small_live_calls 
+  PASS log001_o0_direct_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log001_o0_direct_small_summary_denominator 
+  PASS log001_o0_direct_large_stack_counts 2500/500/2000
+  PASS log001_o0_direct_large_all_ok_points 
+  PASS log001_o0_direct_large_depths_equal_independent_static static=88/120/120
+  PASS log001_o0_direct_large_baselines_equal_min_sp 
+  PASS log001_o0_direct_large_live_calls 
+  PASS log001_o0_direct_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log001_o0_direct_large_summary_denominator 
+  PASS log001_o0_indirect_small_stack_counts 2500/500/2000
+  PASS log001_o0_indirect_small_all_ok_points 
+  PASS log001_o0_indirect_small_depths_equal_independent_static static=104/72/72
+  PASS log001_o0_indirect_small_baselines_equal_min_sp 
+  PASS log001_o0_indirect_small_live_calls 
+  PASS log001_o0_indirect_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log001_o0_indirect_small_summary_denominator 
+  PASS log001_o0_indirect_large_stack_counts 2500/500/2000
+  PASS log001_o0_indirect_large_all_ok_points 
+  PASS log001_o0_indirect_large_depths_equal_independent_static static=104/120/120
+  PASS log001_o0_indirect_large_baselines_equal_min_sp 
+  PASS log001_o0_indirect_large_live_calls 
+  PASS log001_o0_indirect_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log001_o0_indirect_large_summary_denominator 
+  PASS log001_o2_direct_small_stack_counts 2500/500/2000
+  PASS log001_o2_direct_small_all_ok_points 
+  PASS log001_o2_direct_small_depths_equal_independent_static static=72/56/8
+  PASS log001_o2_direct_small_baselines_equal_min_sp 
+  PASS log001_o2_direct_small_live_calls 
+  PASS log001_o2_direct_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log001_o2_direct_small_summary_denominator 
+  PASS log001_o2_direct_large_stack_counts 2500/500/2000
+  PASS log001_o2_direct_large_all_ok_points 
+  PASS log001_o2_direct_large_depths_equal_independent_static static=72/120/8
+  PASS log001_o2_direct_large_baselines_equal_min_sp 
+  PASS log001_o2_direct_large_live_calls 
+  PASS log001_o2_direct_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log001_o2_direct_large_summary_denominator 
+  PASS log001_o2_indirect_small_stack_counts 2500/500/2000
+  PASS log001_o2_indirect_small_all_ok_points 
+  PASS log001_o2_indirect_small_depths_equal_independent_static static=72/56/8
+  PASS log001_o2_indirect_small_baselines_equal_min_sp 
+  PASS log001_o2_indirect_small_live_calls 
+  PASS log001_o2_indirect_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log001_o2_indirect_small_summary_denominator 
+  PASS log001_o2_indirect_large_stack_counts 2500/500/2000
+  PASS log001_o2_indirect_large_all_ok_points 
+  PASS log001_o2_indirect_large_depths_equal_independent_static static=72/120/8
+  PASS log001_o2_indirect_large_baselines_equal_min_sp 
+  PASS log001_o2_indirect_large_live_calls 
+  PASS log001_o2_indirect_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log001_o2_indirect_large_summary_denominator 
+  PASS log001_header_stats_recomputed 
+  PASS log002_pass437 
+  PASS log002_header_stats_24 24
+  PASS log002_o0_direct_small_stack_counts 2500/500/2000
+  PASS log002_o0_direct_small_all_ok_points 
+  PASS log002_o0_direct_small_depths_equal_independent_static static=88/72/72
+  PASS log002_o0_direct_small_baselines_equal_min_sp 
+  PASS log002_o0_direct_small_live_calls 
+  PASS log002_o0_direct_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log002_o0_direct_small_summary_denominator 
+  PASS log002_o0_direct_large_stack_counts 2500/500/2000
+  PASS log002_o0_direct_large_all_ok_points 
+  PASS log002_o0_direct_large_depths_equal_independent_static static=88/120/120
+  PASS log002_o0_direct_large_baselines_equal_min_sp 
+  PASS log002_o0_direct_large_live_calls 
+  PASS log002_o0_direct_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log002_o0_direct_large_summary_denominator 
+  PASS log002_o0_indirect_small_stack_counts 2500/500/2000
+  PASS log002_o0_indirect_small_all_ok_points 
+  PASS log002_o0_indirect_small_depths_equal_independent_static static=104/72/72
+  PASS log002_o0_indirect_small_baselines_equal_min_sp 
+  PASS log002_o0_indirect_small_live_calls 
+  PASS log002_o0_indirect_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log002_o0_indirect_small_summary_denominator 
+  PASS log002_o0_indirect_large_stack_counts 2500/500/2000
+  PASS log002_o0_indirect_large_all_ok_points 
+  PASS log002_o0_indirect_large_depths_equal_independent_static static=104/120/120
+  PASS log002_o0_indirect_large_baselines_equal_min_sp 
+  PASS log002_o0_indirect_large_live_calls 
+  PASS log002_o0_indirect_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log002_o0_indirect_large_summary_denominator 
+  PASS log002_o2_direct_small_stack_counts 2500/500/2000
+  PASS log002_o2_direct_small_all_ok_points 
+  PASS log002_o2_direct_small_depths_equal_independent_static static=72/56/8
+  PASS log002_o2_direct_small_baselines_equal_min_sp 
+  PASS log002_o2_direct_small_live_calls 
+  PASS log002_o2_direct_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log002_o2_direct_small_summary_denominator 
+  PASS log002_o2_direct_large_stack_counts 2500/500/2000
+  PASS log002_o2_direct_large_all_ok_points 
+  PASS log002_o2_direct_large_depths_equal_independent_static static=72/120/8
+  PASS log002_o2_direct_large_baselines_equal_min_sp 
+  PASS log002_o2_direct_large_live_calls 
+  PASS log002_o2_direct_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log002_o2_direct_large_summary_denominator 
+  PASS log002_o2_indirect_small_stack_counts 2500/500/2000
+  PASS log002_o2_indirect_small_all_ok_points 
+  PASS log002_o2_indirect_small_depths_equal_independent_static static=72/56/8
+  PASS log002_o2_indirect_small_baselines_equal_min_sp 
+  PASS log002_o2_indirect_small_live_calls 
+  PASS log002_o2_indirect_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log002_o2_indirect_small_summary_denominator 
+  PASS log002_o2_indirect_large_stack_counts 2500/500/2000
+  PASS log002_o2_indirect_large_all_ok_points 
+  PASS log002_o2_indirect_large_depths_equal_independent_static static=72/120/8
+  PASS log002_o2_indirect_large_baselines_equal_min_sp 
+  PASS log002_o2_indirect_large_live_calls 
+  PASS log002_o2_indirect_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log002_o2_indirect_large_summary_denominator 
+  PASS log002_header_stats_recomputed 
+  PASS log003_pass437 
+  PASS log003_header_stats_24 24
+  PASS log003_o0_direct_small_stack_counts 2500/500/2000
+  PASS log003_o0_direct_small_all_ok_points 
+  PASS log003_o0_direct_small_depths_equal_independent_static static=88/72/72
+  PASS log003_o0_direct_small_baselines_equal_min_sp 
+  PASS log003_o0_direct_small_live_calls 
+  PASS log003_o0_direct_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log003_o0_direct_small_summary_denominator 
+  PASS log003_o0_direct_large_stack_counts 2500/500/2000
+  PASS log003_o0_direct_large_all_ok_points 
+  PASS log003_o0_direct_large_depths_equal_independent_static static=88/120/120
+  PASS log003_o0_direct_large_baselines_equal_min_sp 
+  PASS log003_o0_direct_large_live_calls 
+  PASS log003_o0_direct_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log003_o0_direct_large_summary_denominator 
+  PASS log003_o0_indirect_small_stack_counts 2500/500/2000
+  PASS log003_o0_indirect_small_all_ok_points 
+  PASS log003_o0_indirect_small_depths_equal_independent_static static=104/72/72
+  PASS log003_o0_indirect_small_baselines_equal_min_sp 
+  PASS log003_o0_indirect_small_live_calls 
+  PASS log003_o0_indirect_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log003_o0_indirect_small_summary_denominator 
+  PASS log003_o0_indirect_large_stack_counts 2500/500/2000
+  PASS log003_o0_indirect_large_all_ok_points 
+  PASS log003_o0_indirect_large_depths_equal_independent_static static=104/120/120
+  PASS log003_o0_indirect_large_baselines_equal_min_sp 
+  PASS log003_o0_indirect_large_live_calls 
+  PASS log003_o0_indirect_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log003_o0_indirect_large_summary_denominator 
+  PASS log003_o2_direct_small_stack_counts 2500/500/2000
+  PASS log003_o2_direct_small_all_ok_points 
+  PASS log003_o2_direct_small_depths_equal_independent_static static=72/56/8
+  PASS log003_o2_direct_small_baselines_equal_min_sp 
+  PASS log003_o2_direct_small_live_calls 
+  PASS log003_o2_direct_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log003_o2_direct_small_summary_denominator 
+  PASS log003_o2_direct_large_stack_counts 2500/500/2000
+  PASS log003_o2_direct_large_all_ok_points 
+  PASS log003_o2_direct_large_depths_equal_independent_static static=72/120/8
+  PASS log003_o2_direct_large_baselines_equal_min_sp 
+  PASS log003_o2_direct_large_live_calls 
+  PASS log003_o2_direct_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log003_o2_direct_large_summary_denominator 
+  PASS log003_o2_indirect_small_stack_counts 2500/500/2000
+  PASS log003_o2_indirect_small_all_ok_points 
+  PASS log003_o2_indirect_small_depths_equal_independent_static static=72/56/8
+  PASS log003_o2_indirect_small_baselines_equal_min_sp 
+  PASS log003_o2_indirect_small_live_calls 
+  PASS log003_o2_indirect_small_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '0'}
+  PASS log003_o2_indirect_small_summary_denominator 
+  PASS log003_o2_indirect_large_stack_counts 2500/500/2000
+  PASS log003_o2_indirect_large_all_ok_points 
+  PASS log003_o2_indirect_large_depths_equal_independent_static static=72/120/8
+  PASS log003_o2_indirect_large_baselines_equal_min_sp 
+  PASS log003_o2_indirect_large_live_calls 
+  PASS log003_o2_indirect_large_summary_points_totals {'POINT_COUNT_MALLOC_WRAP': '2500', 'POINT_COUNT_FREE_WRAP': '2500', 'POINT_COUNT_SUBMIT': '2500', 'POINT_COUNT_LIVE_WORD': '20000'}
+  PASS log003_o2_indirect_large_summary_denominator 
+  PASS log003_header_stats_recomputed 
+  PASS firstfailed_run001_preserved_433of437 tween_iterations_compile_startup_other_threads |  | RESULT=FAIL | 
+  PASS firstfailed_run002_preserved_433of437 tween_iterations_compile_startup_other_threads |  | RESULT=FAIL | 
+  PASS firstfailed_run003_preserved_433of437 tween_iterations_compile_startup_other_threads |  | RESULT=FAIL | 
+  PASS probe-wrongseed-step19.log_pass ck_publish_printf_between_iterations_compile_startup_other_threads |  | RESULT=PASS | 
+  PASS compat-step19.log_pass verify-frontend baseline exit 0 32/32 preserved from Step 1) | COMPAT_RESULT=PASS | 
+  PASS task-start-compat-step19.log_pass =PASS | note: existing tests not rerun (none changed; JDK/full gate not claimed). | 
+  PASS compat-step19-first-failed.log_preserved_fail 
+  PASS task-start-compat-step19-first-failed.log_preserved_fail 
+checks_passed=257/257
+RESULT=PASS

@@ -1,0 +1,38 @@
+# round1-n3 targeted evidence summary recorded_utc=2026-12-27T22:12:05Z
+librepeat_sha256=b2311c2dcd8ac3ff3adb0d1f989776403dbdb7af6eb4dc01b8be8d3a3e6c7987 unchanged_during_runs=True after=b2311c2dcd8ac3ff3adb0d1f989776403dbdb7af6eb4dc01b8be8d3a3e6c7987
+probehost_sha256=f1374a60eeaaaad92bfa7fd5571974ac429549b57fd4255143569eb3e8e83eea
+bridge_sha256=b3cd3118effbd703507ced2f7828c17d5791eda85320e0a30521a1e64f2da383
+compiler_sha256=a1477e108e33c9d0de6dd80aa26a8ccb8efc2de8bff705c1e77225d78c5ae504
+
+[stale-query seed=7] exit=0 seq_cycle_ok=9 problems=[]
+STALE_BEFORE STALE_BEFORE cycle=9 probe=stale-query savedToken=0x8 savedGeneration=1 savedGenObserved=-1 genMatchesSaved=False savedIsRetired=-1 savedRetiredClaim=-1 savedOwnershipState=-1 curToken=0x48 curGeneration=9 samePointerAsSaved=False curClaim=0 curOutcome=0 curAcked=0 curTaskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=818999
+PROBE STALE_QUERY_PROBE cycle=9 savedToken=0x8 savedGeneration=1 observedGeneration=-1 generationMatchesSaved=False isRetired=-1 retiredClaim=-1 ownershipState=-1 curClaim=0 curOutcome=0 curAcked=0 curTaskStatus=WaitingForActivation liveTokensAfter=1 ownershipActiveAfter=1 note=query_only_no_state_changing_entry_presented
+CYCLE9 SEQ_CYCLE_OK cycle=9 completed=9 seed=15 expected=50 result=50 handle=9 taskId=9 token=0x48 generation=9 child=0x7ca660001050 parent=0x5e560c6bbe40 claim=1 resume_count=1 origin=1 continuationOsTid=819000 loopOsTid=818999 liveAfter=0 ownershipActiveAfter=0 retiredAfter=8 ownershipRetainedAfter=8 allocRoots=9 releaseCount=9 bridgeTokenCreate=9 bridgeTokenRelease=9 invocations=9
+
+[stale-query seed=1000] exit=0 seq_cycle_ok=9 problems=[]
+STALE_BEFORE STALE_BEFORE cycle=9 probe=stale-query savedToken=0x8 savedGeneration=1 savedGenObserved=-1 genMatchesSaved=False savedIsRetired=-1 savedRetiredClaim=-1 savedOwnershipState=-1 curToken=0x48 curGeneration=9 samePointerAsSaved=False curClaim=0 curOutcome=0 curAcked=0 curTaskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=819025
+PROBE STALE_QUERY_PROBE cycle=9 savedToken=0x8 savedGeneration=1 observedGeneration=-1 generationMatchesSaved=False isRetired=-1 retiredClaim=-1 ownershipState=-1 curClaim=0 curOutcome=0 curAcked=0 curTaskStatus=WaitingForActivation liveTokensAfter=1 ownershipActiveAfter=1 note=query_only_no_state_changing_entry_presented
+CYCLE9 SEQ_CYCLE_OK cycle=9 completed=9 seed=1008 expected=1043 result=1043 handle=9 taskId=9 token=0x48 generation=9 child=0x7391e4001050 parent=0x5af85e0f7e40 claim=1 resume_count=1 origin=1 continuationOsTid=819026 loopOsTid=819025 liveAfter=0 ownershipActiveAfter=0 retiredAfter=8 ownershipRetainedAfter=8 allocRoots=9 releaseCount=9 bridgeTokenCreate=9 bridgeTokenRelease=9 invocations=9
+
+[stale-resume seed=7] exit=0 seq_cycle_ok=9 problems=[]
+STALE_BEFORE STALE_BEFORE cycle=9 probe=stale-resume savedToken=0x8 savedGeneration=1 savedGenObserved=-1 genMatchesSaved=False savedIsRetired=-1 savedRetiredClaim=-1 savedOwnershipState=-1 curToken=0x48 curGeneration=9 samePointerAsSaved=False curClaim=0 curOutcome=0 curAcked=0 curTaskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=819037
+PROBE STALE_RESUME_PROBE cycle=9 savedToken=0x8 savedGeneration=1 abiInput=resume_token(IntPtr_savedToken) result=-2147483648 afterClaim=0 afterOutcome=0 afterAcked=0 afterTaskStatus=WaitingForActivation liveTokensAfter=1 ownershipActiveAfter=1 parentDone=0 childDone=0 note=saved_pointer_value_ABI_identical_to_live_cycle9_token_pointer
+CYCLE9 SEQ_CYCLE_OK cycle=9 completed=9 seed=15 expected=50 result=50 handle=9 taskId=9 token=0x48 generation=9 child=0x714498001050 parent=0x5987d4607e40 claim=1 resume_count=1 origin=1 continuationOsTid=819038 loopOsTid=819037 liveAfter=0 ownershipActiveAfter=0 retiredAfter=8 ownershipRetainedAfter=8 allocRoots=9 releaseCount=9 bridgeTokenCreate=9 bridgeTokenRelease=9 invocations=9
+
+[stale-ack seed=7] exit=0 seq_cycle_ok=9 problems=[]
+STALE_BEFORE STALE_BEFORE cycle=9 probe=stale-ack savedToken=0x8 savedGeneration=1 savedGenObserved=-1 genMatchesSaved=False savedIsRetired=-1 savedRetiredClaim=-1 savedOwnershipState=-1 curToken=0x48 curGeneration=9 samePointerAsSaved=False curClaim=0 curOutcome=0 curAcked=0 curTaskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=819061
+PROBE STALE_ACK_PROBE cycle=9 savedToken=0x8 savedGeneration=1 abiInput=ack_yield(IntPtr_savedToken) result=-2147483648 afterClaim=0 afterOutcome=0 afterAcked=0 afterTaskStatus=WaitingForActivation liveTokensAfter=1 ownershipActiveAfter=1 parentDone=0 childDone=0 note=saved_pointer_value_ABI_identical_to_live_cycle9_token_pointer
+CYCLE9 SEQ_CYCLE_OK cycle=9 completed=9 seed=15 expected=50 result=50 handle=9 taskId=9 token=0x48 generation=9 child=0x714864001050 parent=0x5814d9d7de40 claim=1 resume_count=1 origin=1 continuationOsTid=819062 loopOsTid=819061 liveAfter=0 ownershipActiveAfter=0 retiredAfter=8 ownershipRetainedAfter=8 allocRoots=9 releaseCount=9 bridgeTokenCreate=9 bridgeTokenRelease=9 invocations=9
+
+[stale-release seed=7] exit=0 seq_cycle_ok=9 problems=[]
+STALE_BEFORE STALE_BEFORE cycle=9 probe=stale-release savedToken=0x8 savedGeneration=1 savedGenObserved=-1 genMatchesSaved=False savedIsRetired=-1 savedRetiredClaim=-1 savedOwnershipState=-1 curToken=0x48 curGeneration=9 samePointerAsSaved=False curClaim=0 curOutcome=0 curAcked=0 curTaskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=819073
+PROBE STALE_RELEASE_PROBE cycle=9 savedToken=0x8 savedGeneration=1 abiInput=token_release(IntPtr_savedToken) result=0 afterLiveTokens=1 afterOwnershipActive=1 retiredClaimNow=-1 generationObservedNow=-1 claimFieldNow=0 curTaskStatus=WaitingForActivation note=saved_pointer_value_ABI_identical_to_live_cycle9_token_pointer
+CYCLE9 SEQ_CYCLE_OK cycle=9 completed=9 seed=15 expected=50 result=50 handle=9 taskId=9 token=0x48 generation=9 child=0x7738dc001050 parent=0x642f463e7e10 claim=1 resume_count=1 origin=1 continuationOsTid=819074 loopOsTid=819073 liveAfter=0 ownershipActiveAfter=0 retiredAfter=8 ownershipRetainedAfter=8 allocRoots=9 releaseCount=9 bridgeTokenCreate=9 bridgeTokenRelease=9 invocations=9
+
+[stale-close seed=7] exit=0 seq_cycle_ok=9 problems=[]
+STALE_BEFORE STALE_BEFORE cycle=9 probe=stale-close savedToken=0x8 savedGeneration=1 savedGenObserved=-1 genMatchesSaved=False savedIsRetired=-1 savedRetiredClaim=-1 savedOwnershipState=-1 curToken=0x48 curGeneration=9 samePointerAsSaved=False curClaim=0 curOutcome=0 curAcked=0 curTaskStatus=WaitingForActivation liveTokens=1 ownershipActive=1 thread=4 osTid=819085
+PROBE STALE_CLOSE_PROBE cycle=9 savedToken=0x8 savedGeneration=1 abiInput=ownership_close_for_teardown(IntPtr_savedToken) result=-1 afterOwnershipState=0 afterClaim=0 afterOutcome=0 afterAcked=0 afterTaskStatus=WaitingForActivation liveTokensAfter=1 ownershipActiveAfter=1 note=saved_pointer_value_ABI_identical_to_live_cycle9_token_pointer
+CYCLE9 SEQ_CYCLE_OK cycle=9 completed=9 seed=15 expected=50 result=50 handle=9 taskId=9 token=0x48 generation=9 child=0x714e44001050 parent=0x5e1514967e40 claim=1 resume_count=1 origin=1 continuationOsTid=819086 loopOsTid=819085 liveAfter=0 ownershipActiveAfter=0 retiredAfter=8 ownershipRetainedAfter=8 allocRoots=9 releaseCount=9 bridgeTokenCreate=9 bridgeTokenRelease=9 invocations=9
+
+RESULT=PASS failures=[]
+note: n=2 read-disclosure regression preserved in logs/round1-n2/ (savedGenObserved=9); n=1 interference in logs/round1/; this runner records post-fix2 refusal facts; verdict belongs to CHECK.

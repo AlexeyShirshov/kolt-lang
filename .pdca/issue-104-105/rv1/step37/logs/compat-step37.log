@@ -1,0 +1,9 @@
+# compat step37 vs HEAD recorded_utc=2026-12-27T21:07:30Z
+git diff --name-only HEAD exit=0
+.pdca/status/issue-104-105.md
+--- stderr ---
+git status --porcelain exit=0
+ M .pdca/status/issue-104-105.md
+--- stderr ---
+tracked_diff_count=1 all_under_.pdca=True
+RESULT=PASS (backward-compatible: no production/test/build tracked change; only status/step37 evidence)

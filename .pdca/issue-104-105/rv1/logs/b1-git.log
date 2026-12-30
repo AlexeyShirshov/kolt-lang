@@ -1,0 +1,118 @@
+## toplevel
+$ git rev-parse --show-toplevel
+exit=0
+/home/alex/sources/kolt-lang-worktrees/issue-104-105
+
+## branch
+$ git branch --show-current
+exit=0
+experiment/104-105-native-async
+
+## HEAD
+$ git rev-parse HEAD
+exit=0
+a35bd10c25993937e578e981adc92c2c908fc7a4
+
+## HEAD-short-log
+$ git log --oneline -3
+exit=0
+a35bd10c2 Merge pull request #112 from AlexeyShirshov/issue/62-gc-artifacts
+00e636086 Publish reproducible CoreCLR GC experiment artifacts (#62)
+fee47e6fc Merge pull request #109 from AlexeyShirshov/experiment/34-noescape-gc
+
+## status-porcelain-b
+$ git status --porcelain=v1 -b
+exit=0
+## experiment/104-105-native-async...origin/release/0.2.0
+
+## upstream
+$ git rev-parse --abbrev-ref --symbolic-full-name @{upstream}
+exit=0
+origin/release/0.2.0
+
+## upstream-head
+$ git rev-parse @{upstream}
+exit=0
+a35bd10c25993937e578e981adc92c2c908fc7a4
+
+## delta-log fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4
+$ git log --oneline fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4
+exit=0
+a35bd10c2 Merge pull request #112 from AlexeyShirshov/issue/62-gc-artifacts
+00e636086 Publish reproducible CoreCLR GC experiment artifacts (#62)
+
+## delta-stat fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4
+$ git diff --stat fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4
+exit=0
+ .pdca/issue-62/rv1/gc/Probe.csproj            |   13 +
+ .pdca/issue-62/rv1/gc/Program.cs              |  122 ++
+ .pdca/issue-62/rv1/gc/README.md               |   34 +
+ .pdca/issue-62/rv1/gc/analyze.py              |  118 ++
+ .pdca/issue-62/rv1/gc/attempts/1/metrics.json | 2656 +++++++++++++++++++++++++
+ .pdca/issue-62/rv1/gc/global.json             |    1 +
+ .pdca/issue-62/rv1/gc/kernel.c                |   20 +
+ .pdca/issue-62/rv1/gc/report.md               |   43 +
+ .pdca/issue-62/rv1/gc/reproduction.sha256     |  434 ++++
+ .pdca/issue-62/rv1/gc/run.sh                  |   39 +
+ .pdca/issue-62/rv1/gc/traces.tar.xz           |  Bin 0 -> 56939448 bytes
+ 11 files changed, 3480 insertions(+)
+
+## delta-names fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4
+$ git diff --name-only fee47e6fc..a35bd10c25993937e578e981adc92c2c908fc7a4
+exit=0
+.pdca/issue-62/rv1/gc/Probe.csproj
+.pdca/issue-62/rv1/gc/Program.cs
+.pdca/issue-62/rv1/gc/README.md
+.pdca/issue-62/rv1/gc/analyze.py
+.pdca/issue-62/rv1/gc/attempts/1/metrics.json
+.pdca/issue-62/rv1/gc/global.json
+.pdca/issue-62/rv1/gc/kernel.c
+.pdca/issue-62/rv1/gc/report.md
+.pdca/issue-62/rv1/gc/reproduction.sha256
+.pdca/issue-62/rv1/gc/run.sh
+.pdca/issue-62/rv1/gc/traces.tar.xz
+
+## worktrees
+$ git worktree list --porcelain
+exit=0
+worktree /home/alex/sources/kolt-lang
+HEAD ee594faf60ff5a3e2ccef272999a06a9a6896727
+branch refs/heads/main
+
+worktree /home/alex/sources/kolt-lang-worktrees/issue-104-105
+HEAD a35bd10c25993937e578e981adc92c2c908fc7a4
+branch refs/heads/experiment/104-105-native-async
+
+worktree /home/alex/sources/kolt-lang-worktrees/issue-110
+HEAD a35bd10c25993937e578e981adc92c2c908fc7a4
+branch refs/heads/experiment/110-noescape-gc-safety
+
+worktree /home/alex/sources/kolt-lang-worktrees/issue-34
+HEAD 4f634204a3bf27e5000c8f34707d5a2d53833d97
+branch refs/heads/experiment/34-noescape-gc
+
+worktree /home/alex/sources/kolt-lang-worktrees/issue-62
+HEAD 00e636086d4d32166328fb823ec68f513de8b8fd
+branch refs/heads/issue/62-gc-artifacts
+
+worktree /home/alex/sources/kolt-lang-worktrees/release-0-2-0
+HEAD fee47e6fc8f648b196b9eeb92f348c09e3fddad4
+branch refs/heads/release/0.2.0
+
+worktree /home/alex/sources/kolt-lang/build/agent-worktrees/issue-46
+HEAD dcae5c0e8de7af09b73662eb29a91b9214f17ba6
+branch refs/heads/issue/46-performance-parity
+
+worktree /home/alex/sources/kolt-lang/build/agent-worktrees/issue-59
+HEAD 679d99c3f7cc1ab483906d6b240a1e1e8ced2cf8
+branch refs/heads/issue/59-dotnet-frontend-parser
+
+worktree /home/alex/sources/kolt-lang/build/agent-worktrees/release-0-1-0
+HEAD 77b46959dfbf0fc9f5b15b6b0817528b1ba8ef99
+branch refs/heads/release/0.1.0
+
+worktree /tmp/opencode/kolt-pr73
+HEAD 17bfa32cd65d6fa3b38abe01ef62ec86039f5097
+branch refs/heads/issue/72-specification-reorganization
+prunable gitdir file points to non-existent location
+

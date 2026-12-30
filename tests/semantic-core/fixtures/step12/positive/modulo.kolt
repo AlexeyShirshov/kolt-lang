@@ -1,0 +1,9 @@
+fun remainder(a: Int, b: Int): Int {
+    return a % b
+}
+
+fun remainderVariant(value: Int): Int {
+    var result = value % 7
+    result = result + 100 % 9
+    return result
+}

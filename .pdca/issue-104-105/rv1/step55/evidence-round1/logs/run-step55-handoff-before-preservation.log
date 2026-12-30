@@ -1,0 +1,122 @@
+# run run-step55-handoff-before-preservation.log
+recorded_utc_start=2026-12-28T02:34:57Z
+recorded_utc_end=2026-12-28T02:34:57Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/evidence-round1/build/host-before-out/HandoffBeforeHost', 'before', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/build/libasyncoutcome.so', '7']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step55-handoff-before-preservation: outcome publication (gate CompletePending(35)) BEFORE yield ack on unchanged Step 55 lib; continuation defers (stage=4, outcome=1 dummy) with resume held, then ack claims exactly once (origin=2) and resumes same frame with saved seed -> payload 42 outcome=0; exactly-once cleanup; retired probes outcome=2
+exit=0
+--- stdout ---
+SUPERVISOR_START mode=before seed=7 mainThread=1 mainManagedId=1 mainOsTid=1328164 lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/build/libasyncoutcome.so
+THREAD_A_ENTER name=loop-owner-A thread=4 osTid=1328172 managedId=4
+CHECK_PASS threadA name=loop-owner-A expected=loop-owner-A
+HOST_START mode=before lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/build/libasyncoutcome.so seed=7 thread=4 osTid=1328172
+HOST_LIB_LOADED exports_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0 thread=4 osTid=1328172
+BRIDGE_CALLBACKS_REGISTERED
+HOST_CALLBACKS_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+BRIDGE_SET_A_TID a_tid=1328172 caller_osTid=1328172
+HOST_A_TID_REGISTERED a_tid=1328172 thread=4 osTid=1328172
+CHECK_PASS threadA identity callingOsTid=1328172 aOsTid=1328172 expected equal (generated call runs on loop-owner thread A)
+HOST_CALLING_GENERATED caller seed=7 thread=4 osTid=1328172
+TOKEN_CREATE token=0x78a71916e480 handle=0x8 generation=1 slot=0 calls=1 live=1 retired=0 ownership_active=1 ownership_retained=1
+BRIDGE_ENTER op=read_async calls=1 read_set=1
+CALLBACK_ENTER invocations_before=0 thread=4 osTid=1328172
+CALLBACK_AFTER_READER invocations=1 handle=1 taskId=1 completed=False status=WaitingForActivation sameAsLast=True liveRoots=1 thread=4 osTid=1328172
+BRIDGE_EXIT op=read_async handle=1 calls=1
+BRIDGE_ENTER op=is_completed handle=1 calls=1
+TASK_QUERY_COMPLETED handle=1 taskId=1 completed=False status=WaitingForActivation queries=1 thread=4 osTid=1328172
+BRIDGE_EXIT op=is_completed handle=1 completed=0 calls=1
+BRIDGE_ENTER op=register_continuation handle=1 token=0x78a71916e480 presented_handle=0x8 calls=1 register_set=1
+CONTINUATION_REGISTERED handle=1 taskId=1 token=0x8 registrations=1 antecedentCompleted=False continuationEnterSoFar=0 thread=4 osTid=1328172
+BRIDGE_EXIT op=register_continuation handle=1 ret=1 calls=1
+CORO_PROBE_BEFORE token=0x78a71916e480 childframe=0x63d810d427b0 tid=1328172 seq=1 a_tid=1328172 match_a=1
+HOST_AFTER_YIELD_RETURN parent=0x78a088000f80 thread=4 osTid=1328172
+HOST_YIELD_OBSERVED handle=1 taskId=1 parent=0x78a088000f80 token=0x8 child=0x63d810d427b0 tokenParent=0x78a088000f80 parentDone=0 taskState=Pending outcome=0 acked=0 tokenResult=0 tokenDone=0 claim=0 registrations=1 invocations=1 thread=4 osTid=1328172
+CHECK_PASS pending yield handles parent/token/child=0x78a088000f80/0x8/0x63d810d427b0 expected all nonzero
+CHECK_PASS pending yield parentDone=0 childDone=0 expected=0/0 (genuinely suspended)
+CHECK_PASS pending tokenParent=0x78a088000f80 equals parent=0x78a088000f80
+CHECK_PASS pending taskState/outcome/acked_at_yield=Pending/0/0 expected=Pending/0/0 (outcome held)
+CHECK_PASS pending before completion tokenDone=0 claim=0 result=0 expected=0/0/0 (no resume yet)
+CHECK_PASS pending registrations=1 bridgeRegister=1 expected=1/1
+CORO_PROBE_BEFORE_OBSERVED handle=1 token=0x8 child=0x63d810d427b0 beforeTid=1328172 beforeSeq=1 aTidField=1328172 expectedA=1328172 thread=4 osTid=1328172
+CHECK_PASS probe_before seq=1 tid=1328172 aTidField=1328172 expected=1/1328172/1328172 (TID recorded inside the generated coroutine on thread A immediately before suspension, same token/child frame)
+CHECK_PASS probe_before frame tokenChild=0x63d810d427b0 equals child=0x63d810d427b0
+HOST_COMPLETING_GATE_BEFORE_ACK handle=1 token=0x8 thread=4 osTid=1328172
+HOST_GATE_COMPLETED_BEFORE_ACK completeRet=1 taskState=Completed outcome=0 acked=0 claim=0 continuationEnter=0 thread=4 osTid=1328172
+CLR_CONTINUATION_ENTER handle=1 taskId=1 token=0x8 antecedentStatus=RanToCompletion thread=5 osTid=1328173
+THREAD_A_ALIVE_AT_CONTINUATION_ENTER aThreadAlive=True aOsTid=1328172 continuationOsTid=1328173 thread=5
+OWNERSHIP_RESUME_ACQUIRED seq=1 token=0x78a71916e480 osTid=1328173 state_before=OPEN state_after=RESUME_HELD
+RESUME_TRACE stage=1 token=0x78a71916e480 child=0x63d810d427b0 parent=0x78a088000f80 result=0 done=0 claim=0 child_done=0 outcome=0 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=1328173
+RESUME_TRACE stage=4 token=0x78a71916e480 child=0x63d810d427b0 parent=0x78a088000f80 result=0 done=0 claim=0 child_done=0 outcome=1 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=1328173
+CLR_CONTINUATION_AFTER_TRAMPOLINE handle=1 taskId=1 token=0x8 trampoline_result=0 trampoline_outcome=1 thread=5 osTid=1328173
+CLR_CONTINUATION_DEFERRED handle=1 taskId=1 token=0x8 trampoline_result=0 trampoline_outcome=1 thread=5 osTid=1328173
+HOST_DEFERRED_OBSERVED handle=1 token=0x8 signaled=True outcome=1 acked=0 claim=0 continuationEnter=1 continuationAfter=1 continuationResult=0 continuationOutcome=1 thread=4 osTid=1328172
+CHECK_PASS before gate/deferred cret=1 deferredSignaled=True expected=1/True (continuation attempted claim before ack)
+CHECK_PASS before deferred state outcome=1 acked=0 claim=0 tokenDone=0 expected=1/0/0/0 (outcome published, resume held until ack)
+CHECK_PASS before continuation trampoline result=0 expected=1 (deferred, no resume)
+LOOP_PROGRESS_BEFORE_ACK handle=1 taskState=Completed outcome=1 acked=0 claim=0 tokenDone=0 thread=4 osTid=1328172
+CHECK_PASS before loop progress claim=0 tokenDone=0 expected=0/0 (loop progress does not deliver resume)
+HOST_YIELD_ACK handle=1 token=0x8 thread=4 osTid=1328172
+RESUME_TRACE stage=11 token=0x78a71916e480 child=0x63d810d427b0 parent=0x78a088000f80 result=0 done=0 claim=0 child_done=0 outcome=1 acked=0 origin=0 resume_count=0 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=1328172
+RESUME_TRACE stage=6 token=0x78a71916e480 child=0x63d810d427b0 parent=0x78a088000f80 result=0 done=0 claim=1 child_done=0 outcome=1 acked=1 origin=2 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=1328172
+CORO_PROBE_AFTER token=0x78a71916e480 childframe=0x63d810d427b0 tid=1328172 seq=1 a_tid=1328172 a_alive=1 distinct=0 procPath=/proc/1328164/task/1328172
+BRIDGE_ENTER op=is_canceled handle=1 calls=1
+TASK_IS_CANCELED_QUERY handle=1 ret=0 queries=1 thread=4 osTid=1328172
+BRIDGE_EXIT op=is_canceled handle=1 canceled=0 calls=1
+BRIDGE_ENTER op=is_faulted handle=1 calls=1
+TASK_IS_FAULTED_QUERY handle=1 ret=0 queries=1 thread=4 osTid=1328172
+BRIDGE_EXIT op=is_faulted handle=1 faulted=0 calls=1
+BRIDGE_ENTER op=result_i32 handle=1 calls=1
+TASK_RESULT_ENTER handle=1 taskId=1 completed_before_extract=True status=RanToCompletion thread=4 osTid=1328172
+TASK_RESULT_EXTRACT handle=1 taskId=1 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=1 thread=4 osTid=1328172
+BRIDGE_EXIT op=result_i32 handle=1 value=35 calls=1
+BRIDGE_ENTER op=release handle=1 calls=1
+TASK_RELEASE_CALLBACK handle=1 ret=1 bridge_release_callbacks=1 liveRoots=0 releaseCount=1 thread=4 osTid=1328172
+BRIDGE_EXIT op=release handle=1 ret=1 calls=1
+RESUME_TRACE stage=2 token=0x78a71916e480 child=0x63d810d427b0 parent=0x78a088000f80 result=42 done=0 claim=1 child_done=1 outcome=1 acked=1 origin=2 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=1328172
+RESUME_TRACE stage=3 token=0x78a71916e480 child=0x63d810d427b0 parent=0x78a088000f80 result=42 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=2 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=1328172
+OWNERSHIP_RESUME_RELEASED seq=2 token=0x78a71916e480 osTid=1328172 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+HOST_ACK_RETURN handle=1 token=0x8 ack_result=0 ack_outcome=0 ack_payload=42 outcome=1 acked=1 claim=1 origin=2 resume_count=1 thread=4 osTid=1328172
+CHECK_PASS before ack_return ackResult=0 expected=42 outcome=0 (ack path claimed and resumed the suspended frame on the two-channel ABI)
+HOST_RESUME_OBSERVED handle=1 token=0x8 tokenResult=42 tokenDone=1 claim=1 origin=2 resume_count=1 ack_result=0 outcome=1 acked=1 childDoneField=1 parentDone=1 childDone=1 continuationResult=0 continuationOutcome=1 continuationThread=5 continuationOsTid=1328173 loopThread=4 loopOsTid=1328172
+CHECK_PASS pending tokenResult=42 expected=seed+35=42
+CHECK_PASS pending done flags tokenDone=1 parentDone=1 childDone=1 childDoneField=1 expected=1/1/1/1
+CHECK_PASS pending trampoline claim=1 resume_count=1 expected=1/1 (exactly one resume)
+CHECK_PASS pending claim origin=2 expected=2 outcome=1 acked=1 expected=1/1 (single synchronized claim point arbitrated both flags)
+CHECK_PASS before continuation enter/after/result=1/1/0 ackResult=0 expected=1/1/deferred-dummy0/42 outcome0 ack (completion deferred, ack claimed)
+CORO_PROBE_AFTER_OBSERVED handle=1 token=0x8 child=0x63d810d427b0 beforeTid=1328172 afterTid=1328172 aTid=1328172 beforeSeq=1 afterSeq=1 aAliveAtAfter=1 aAliveAtContinuationEnter=1 continuationOsTid=1328173 tokenChildNow=0x63d810d427b0 thread=4 osTid=1328172
+CHECK_PASS probe_after seq=1 beforeSeq=1 expected=1/1 (resume segment entered exactly once)
+CHECK_PASS before probe_after tid=1328172 beforeTid=1328172 expected=TID of loop thread A (ack-path claim resumes on ack caller)
+CHECK_PASS probe A alive aAliveAtAfter=1 aAliveAtContinuationEnter=1 expected=1/1
+CHECK_PASS same-frame tokenChild=0x63d810d427b0 equals pre-suspension child=0x63d810d427b0 and probe aTid=1328172 equals A=1328172
+OWNERSHIP_RESUME_PASS_TO_CLAIM_GUARD seq=3 token=0x78a71916e480 osTid=1328172 state=RESUME_DONE
+RESUME_TRACE stage=1 token=0x78a71916e480 child=0x63d810d427b0 parent=0x78a088000f80 result=42 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=2 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=1328172
+RESUME_TRACE stage=9 token=0x78a71916e480 child=0x63d810d427b0 parent=0x78a088000f80 result=42 done=1 claim=1 child_done=1 outcome=1 acked=1 origin=2 resume_count=1 fault_kind=0 fault_code=0 outcome_kind=0 outcome_code=0 cancel_flag=0 osTid=1328172
+HOST_TRAMPOLINE_REPROBE token=0x8 second_result=42 second_outcome=0 claim_after=1 resume_count_after=1 parentDone=1 childDone=1 thread=4 osTid=1328172
+CHECK_PASS pending trampoline reprobe result=42 claim=1 resume_count=1 expected=42/1/1 (claim guard refuses second resume, no re-entry)
+HOST_AFTER_RESUME_COUNTS bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 queries=1 extracts=1 liveRoots=0 thread=4 osTid=1328172
+CHECK_PASS pending bridges read/isCompleted/result/release/register=1/1/1/1/1 expected=1/1/1/1/1 (single query, no polling)
+CHECK_PASS pending extracts=1 completedBefore=True extracted=35 expected=1/True/35
+HOST_DESTROY_CHILD child=0x63d810d427b0 destroy_count=1 thread=4 osTid=1328172
+HOST_DESTROY_CHILD_REFUSED child=0x63d810d427b0 second=guarded destroy_count=1
+HOST_DESTROY_PARENT parent=0x78a088000f80 destroy_count=2 thread=4 osTid=1328172
+HOST_DESTROY_PARENT_REFUSED parent=0x78a088000f80 second=guarded destroy_count=2
+CHECK_PASS pending destroy count=2 expected=2 (child+parent, each once, repeats refused)
+CHECK_PASS pending loop thread preserved thread=4/4 osTid=1328172/1328172 (loop-affine cleanup on owner)
+TOKEN_RELEASE token=0x8 generation=1 ret=1 calls=1 claim=1 result=42 live=0 retired=1 ownership_active=0 ownership_retained=1
+TOKEN_RELEASE token=0x8 generation=1 ret=0 calls=1 note=not_live_no_deref live=0 retired=1 ownership_active=0 ownership_retained=1
+HOST_TOKEN_RELEASE token=0x8 first=1 second=0 bridgeTokenRelease=1 thread=4 osTid=1328172
+CHECK_PASS pending token release first/second/bridge=1/0/1 expected=1/0/1
+RESUME_TRACE stage=13 token=0x8 stale_generation=1 slot=0 presented_generation=1 osTid=1328172
+RESUME_TRACE stage=13 token=0x8 stale_generation=1 slot=0 presented_generation=1 osTid=1328172
+HOST_RETIRED_PROBE token=0x8 resume_result=0 resume_outcome=2 ack_result=2 ack_payload=0 retired_claim_before=1 retired_claim_after=1 bridgeTokenRelease=1 thread=4 osTid=1328172
+CHECK_PASS retired probe resume/ack/claimBefore/claimAfter=0/2/1/1 expected=2/2/1/1 (retired token refused without dereference, claim state unchanged)
+HOST_RELEASE_PROBE handle=1 second_ret=0 liveRoots=0 releaseCount=1 state_after_release=Missing bridgeTokenCreate=1
+CHECK_PASS pending handle second_release ret=0 releaseCount=1 state=Missing expected=0/1/Missing (generated release was the one release)
+CHECK_PASS pending invocations=1 bridgeRead=1 expected=1/1
+RESULT=OK mode=before result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=2 resume_count=1 ack_result=0 ack_outcome=0 ack_payload=42 cont_outcome=1 cont_payload=0 destroys=2 tokenRelease=1/0 retiredResume=0 retiredResumeOutcome=2 retiredAck=2 retiredAckPayload=0 retiredClaim=1 loopDispatched=0 allocRoots=1 releaseCount=1 aTid=1328172 beforeTid=1328172 afterTid=1328172 probeBeforeSeq=1 probeAfterSeq=1 aAliveAtAfter=1 aAliveAtContinuationEnter=1
+SUPERVISOR_JOINED joined=True aThreadAliveAfterJoin=False aOsTid=1328172 innerExit=0
+--- stderr ---

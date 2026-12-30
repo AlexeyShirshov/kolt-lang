@@ -1,0 +1,10 @@
+# run compile-tampered-metadata.log
+recorded_utc_start=2026-12-27T20:47:18Z
+recorded_utc_end=2026-12-27T20:47:18Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/compiler/kolt_own_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/samples/migrationawait.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/build/migrationawait-tampered.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/build/metadata-descriptor-TAMPERED.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported: metadata descriptor mismatch for returnGenericArgElementType: expected '08', found '09'; the call binds only to the exact verified declaration (in migrationawait.kolt)

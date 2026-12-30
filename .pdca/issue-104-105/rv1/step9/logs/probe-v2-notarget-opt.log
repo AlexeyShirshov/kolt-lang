@@ -1,0 +1,15 @@
+# step9 opt-v2-notarget
+recorded_utc=2026-12-27T11:41:37Z
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-coro-early', '-coro-split', '-coro-elide', '-coro-cleanup', '-S', '.pdca/issue-104-105/rv1/step9/probes/run-v2/notarget.ll', '-o', '.pdca/issue-104-105/rv1/step9/probes/run-v2/notarget-opt.ll']
+LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+src=.pdca/issue-104-105/rv1/step9/probes/run-v2/notarget.ll sha256=7122c734d01fe64b6f7f6dc1209755bf3638ddc382da3ba4d4ecb828fac515ed
+out=.pdca/issue-104-105/rv1/step9/probes/run-v2/notarget-opt.ll sha256=458debb3cd462c68302bc40da9ded7024a775e41e30b080a0aec18e7dbfafebc size=3637
+contains_coro_suspend=3
+contains_resume_fn=False
+contains_destroy_fn=False
+presplit_present=True
+stdout:
+(empty)
+stderr:
+(empty)

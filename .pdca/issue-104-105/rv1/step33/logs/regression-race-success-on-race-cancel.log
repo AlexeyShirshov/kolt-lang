@@ -1,0 +1,10 @@
+# run regression-race-success-on-race-cancel.log
+recorded_utc_start=2026-12-27T19:58:42Z
+recorded_utc_end=2026-12-27T19:58:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step33/race_predicate33.py', 'race-success', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step33/logs/run-race-cancel-seed7.log']
+race predicate mode=race-success trace=run-race-cancel-seed7.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=race-success trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step33/logs/run-race-cancel-seed7.log reasons=['RESULT mode=race-cancel expected=race-success', 'result extraction not exactly once with 35', 'RESULT result=-987654322 expected seed+35=42', 'success RESULT fault fields/extraction counts inconsistent', 'success trace shows cancel outcome leakage', 'continuation antecedentStatus is not RanToCompletion', 'HOST_RACE_REQUESTING intendedWinner=cancel expected=success', 'loser TRY_RETURN seq=5 not after winner seq=10', 'winner TRY_RETURN tryOk=False expected=True', 'loser TRY_RETURN tryOk=True expected=False', 'RACE_ATTEMPT_RETURN success ret does not match intended winner', 'RACE_ATTEMPT_RETURN cancel ret does not match intended winner', 'RESULT raceSuccessRet/raceCancelRet do not match intended winner (exactly one win)', 'HOST_RACE_GATE_DONE does not prove exactly one winner/loser and terminal status', 'RACE_CANCEL_CALLBACK_ENTER count=0 expected=1 (cancel attempt active inside Cancel)', 'cancel callback was not released after the success transition', "race-success order violated indices=[3489, 4051, 5907, 8759, 8972, 9219, 9466, -1] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'HOST_RACE_REQUESTING ', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ', 'CORO_PROBE_AFTER token=', 'TASK_RESULT_EXTRACT ']", 'result extraction not after CORO_PROBE_AFTER in the resumed segment']
+--- stderr ---

@@ -1,0 +1,4 @@
+fun compute(a: Int): Int {
+    val t = a + missing
+    return t
+}

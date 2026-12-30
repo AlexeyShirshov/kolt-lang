@@ -17,6 +17,15 @@ fun numericRepresentationTakeByte(b: Byte): Int = b.toInt()
 fun numericRepresentationTakeShort(s: Short): Int = s.toInt()
 class NumericRepresentationByteHolder(val b: Byte, val s: Short)
 
+// Statically-primitive conversions lower to a physical conv, never through the
+// Number Any adapter (assert-primitive-number-conversions-cir.py guards the CIR);
+// the Number-typed control keeps the adapter dispatch.
+fun numericRepresentationIntToLong(i: Int): Long = i.toLong()
+fun numericRepresentationLongToByte(x: Long): Byte = x.toByte()
+fun numericRepresentationByteToLong(b: Byte): Long = b.toLong()
+fun numericRepresentationCharCodeToLong(c: Char): Long = c.code.toLong()
+fun numericRepresentationNumberToLong(n: Number): Long = n.toLong()
+
 class NumericRepresentationTests {
     @TestAttribute
     fun byteShortArgs() {
@@ -58,6 +67,12 @@ class NumericRepresentationTests {
         // Unary minus on Byte widens to Int.
         val mb: Byte = -128
         assertEquals(128, -mb)              // 128    (Byte.unaryMinus:Int, not -128)
+        // Statically-primitive conversions and the Number-typed adapter control.
+        assertEquals(300L, numericRepresentationIntToLong(300))
+        assertEquals(44.toByte(), numericRepresentationLongToByte(300L))
+        assertEquals(7L, numericRepresentationByteToLong(7))
+        assertEquals(97L, numericRepresentationCharCodeToLong('a'))
+        assertEquals(17L, numericRepresentationNumberToLong(17))
         // Explicit unsigned conversions exercise the #71 conv arms (U1/U2/U4/U8).
         val big = 300
         assertEquals(44, big.toUByte().toInt())          // 44     (300 & 0xFF, Conv_U1)

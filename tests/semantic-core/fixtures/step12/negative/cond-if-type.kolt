@@ -1,0 +1,6 @@
+fun badIf(value: Int): Int {
+    if (value) {
+        return 1
+    }
+    return 2
+}

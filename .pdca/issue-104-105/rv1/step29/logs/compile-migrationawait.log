@@ -1,0 +1,9 @@
+# run compile-migrationawait.log
+recorded_utc_start=2026-12-27T18:55:37Z
+recorded_utc_end=2026-12-27T18:55:37Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/compiler/kolt_migration_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/samples/migrationawait.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/build/migrationawait.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/build/metadata-descriptor.json', '--capability-report', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/build/migrationawait-capability.json']
+exit=0
+--- stdout ---
+
+--- stderr ---

@@ -1,0 +1,18 @@
+wg104-preserved-since-step23 round 1 (evidence-only) UTC=2026-12-28T06:01:09Z
+argv_scope: git ls-tree -r --name-only 65a4c180e8251d6e7321ae925b1e27329a9c28de -- .pdca/issue-104-105/rv1/
+ls-tree exit=0 stderr=''
+scope_paths_at_step23_commit=1001
+scope_definition: every path present at Step 23 closure commit 65a4c180e8251d6e7321ae925b1e27329a9c28de under .pdca/issue-104-105/rv1/ (accepted #104 result tree incl. step1 baseline/root originals and steps 2-23 artifacts). Living status .pdca/status/issue-104-105.md excluded (outside rv1/, legitimately advanced by later steps). No exhaustive file manifest exists in step23/final-report-104.md (its tables pin selected hashes); the closure-commit tree is therefore the manifest basis — limit stated in result.
+HEAD=42e6dfb823d7b10c56e3f0501f19f20b8ed96eaf rev-parse exit=0
+step23_commit_subject='issue-104-105 Step 23: accepted final #104 report and full gate (ACT closed)' exit=0
+compared=1001 divergences=0 missing=0
+git diff --name-status 65a4c180e8251d6e7321ae925b1e27329a9c28de..HEAD -- .pdca/issue-104-105/rv1/ exit=0 status_kinds={'A': 8611} (A = post-step23 additions steps24+; M/D would be divergences)
+key step23/final-report-104.md sha256=d3b0bb45c81aa765dcda3624b4e678dd882d629c9e9872dc152ad7d0272a72a8 size=66164
+key step23/check-report-step23-accepted.md sha256=8e9958e3e4998d45d331697f57437980cfeaae429dda1ad5a6c476909d2727e4 size=12101
+key plan-r1.md sha256=b948a92ad9550e2ea735d9462455a6135d965b3f25a0948f277d8f7a4f04b65c size=27018
+key scout-issue-104.md sha256=182ede9ee9432b2bf9b7290b53b9975aa242489b67532122ae71cb2f142c7487 size=5518
+key scout-issue-105.md sha256=9890006409fe5cf68b1be33c904597a004beec4c97fff3da2dc5bf57246c9c54 size=6993
+key check-receipt-step1-ready.md sha256=e2c97bee054cfe6967b29c55756d6c8589cb9fb60f4fb6648a026bca0464c198 size=43253
+key baseline-b1-b4-corrected-n3.md sha256=f1a702364a8327fc9516c4a189b4b4e2234b7bec52ca7d5bcb75d1656e1f85b3 size=8574
+final-report-104 sha256 pin mentions (64-hex tokens)=19 distinct — report tables pin selected artifacts, not an exhaustive 1001-path manifest
+RESULT wg104-preserved-since-step23 round1: PRESERVED compared=1001 divergences=0 scope=step23-commit-tree-under-rv1 (status excluded)

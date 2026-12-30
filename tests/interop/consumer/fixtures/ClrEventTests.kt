@@ -1,4 +1,4 @@
-// CLR event model battery (§7 of docs/design-clr-event-model.md, #187) — the MVVM conformance: a Kotlin class that
+// CLR event model battery (§7 of docs/specs/compiler/interop/events.md, #187) — the MVVM conformance: a Kotlin class that
 // IMPLEMENTS a .NET interface event (`class ViewModelBase : INotifyPropertyChanged { override val PropertyChanged by
 // clrEvent() }`), RAISES it from OUTSIDE (a property-delegate `setValue` on a DIFFERENT type calling
 // `vm.PropertyChanged.invoke(...)`, the deliberate CLR-native deviation §6), and CONSUMES it through the

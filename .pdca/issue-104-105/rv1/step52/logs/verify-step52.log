@@ -1,0 +1,176 @@
+# verify step52 (independent, persisted artifacts only)
+PASS pin plan-step52-boundary.md 
+PASS pin check-receipt-step1-ready.md 
+PASS pin scout-issue-104.md 
+PASS pin scout-issue-105.md 
+PASS pin step51/observation-step51.md 
+PASS pin step49/observation-step49.md 
+PASS pin step49/compiler/kolt_missing_native.py 
+PASS pin step49/samples/mixedsync.kolt 
+PASS pin step47/observation-step47.md 
+PASS pin step47/compiler/kolt_fault_native.py 
+PASS pin step48/observation-step48.md 
+PASS pin step48/compiler/kolt_eligibility_native.py 
+PASS pin step48/eligibility-rule-105-S4.md 
+PASS pin step40/observation-step40.md 
+PASS pin step40/compiler/kolt_mixed_native2.py 
+PASS pin step46/observation-step46.md 
+PASS pin step46/samples/lendbuf.kolt 
+PASS step52 sample is identity-kernel variant (return mid, one adapter val) 
+PASS compiler RULE_ID unchanged 
+PASS compiler outcome success const 
+PASS compiler outcome fault const 
+PASS compiler outcome missing const 
+PASS compiler eligibility pass 
+PASS compiler step52 shape check 
+PASS compiler generated missing exception 
+PASS compiler generated fault exception 
+PASS compiler generated AbiOutcome 
+PASS compiler has NO former payload-sentinel outcome constants 
+PASS compiler orders eligibility before metadata binding 
+PASS compiler orders shape check before emission 
+PASS fixture Adjust exists (*3+1 unchecked, fault seed 13) 
+PASS fixture Adjust really throws controlled fault 
+PASS fixture Triple exists (*10+9, unbound) 
+PASS fixture metadata Adjust blob 
+PASS descriptor exact Adjust binding 
+PASS capability ruleId 105-S4 
+PASS capability outcomeAbi separate codes 0/1/2 
+PASS kernel decision native-eligible 
+PASS kernel one ADAPTER_ROUTE to stub 
+PASS managedCaller generated name OutcomeGenerated 
+PASS IR step52 kernel decision comment 
+PASS IR kernel void with separate code/payload out params 
+PASS IR transition returns code, payload via out-slot 
+PASS IR callback global is code-returning out-param function pointer 
+PASS IR stub null-checks callback before any call 
+PASS IR missing.cb traces stage14, writes dummy payload, returns code 2 
+PASS IR missing.cb does NOT call the callback pointer 
+PASS IR call.cb calls callback with out-slot and branches on CODE == 0 
+PASS IR stub branches on outcome code, never on payload value 
+PASS IR contains NO former sentinel values anywhere (no payload compares possible) 
+PASS IR kernel compares CODE with 2 (missing) then 0 (success), in that order 
+PASS IR kernel.missing stores code 2 + dummy payload, traces stage15, returns void (no arithmetic) 
+PASS IR kernel.fault stores propagated code, traces stage13, returns void 
+PASS IR kernel.ok traces stage2, stores code 0 + computed payload 
+PASS IR miss/fault blocks precede ok block in kernel 
+PASS opt verify exit0 
+PASS llc exit0 
+PASS nm kernel T 
+PASS nm transition+setter T 
+PASS nm undefined only bridge trace undef=['kolt_mixed_trace']
+PASS generated PInvoke kernel liboutcome void+outs 
+PASS generated AbiOutcome codes 0/1/2 
+PASS generated delegate carries payload via out parameter 
+PASS generated adapter ContainedAdjust(value, out payload) catches InvalidOperationException 
+PASS generated adapter returns Success/Fault codes, never Missing 
+PASS generated adapter writes payload only from Body result; fault writes dummy 0 
+PASS generated caller branches ONLY on outcomeCode (missing, fault, success) 
+PASS generated caller never compares payload with outcome codes/sentinels 
+PASS generated source contains NO former sentinel literals 
+PASS generated caller checks missing before fault 
+PASS generated metadata types/methods 
+PASS generated IL EntryPoint+Native+CallConvCdecl 
+PASS generated IL no suppress-GC callconv 
+PASS generated IL ContainedAdjust present 
+PASS host registers Adjust only (never Triple as Body) 
+PASS host source has no kernel PInvoke entrypoints 
+PASS host missing mode logs CALLBACK_NOT_REGISTERED 
+PASS host catches generated missing+fault exceptions (loader only) 
+PASS host has no catch around fixture body type 
+PASS host IL calls generated managedCaller 
+PASS host IL rooting calls 
+PASS host IL has no kernel PInvoke 
+PASS host IL observes both generated exception types 
+PASS bridge stage14/15 names 
+PASS success seed7 exit0 + stderr empty 
+PASS success seed7 core order (one call, both boundaries in sequence) 
+PASS success seed7 LINKED payload at every receiver (fixture=adapter=stage11=stage3=LINK5=loader=22) 
+PASS success seed7 no refusal/fault/missing events 
+PASS success seed7 single pid/osTid + same invocation linkage pids={'1242197'}
+PASS success seed7 RESULT OK outcome0 payload-delivered fields 
+PASS success seed7 handle exactly once around call 
+PASS extreme seed arithmetic: wrap32(-2147483648*3+1) == -2147483647 
+PASS extreme payload -2147483647 exit0 + stderr empty 
+PASS extreme payload -2147483647 core order (one call, both boundaries in sequence) 
+PASS extreme payload -2147483647 LINKED payload at every receiver (fixture=adapter=stage11=stage3=LINK5=loader=-2147483647) 
+PASS extreme payload -2147483647 no refusal/fault/missing events 
+PASS extreme payload -2147483647 single pid/osTid + same invocation linkage pids={'1242205'}
+PASS extreme payload -2147483647 RESULT OK outcome0 payload-delivered fields 
+PASS extreme payload -2147483647 handle exactly once around call 
+PASS extreme seed arithmetic: wrap32(-715827883*3+1) == -2147483648 
+PASS extreme payload -2147483648 exit0 + stderr empty 
+PASS extreme payload -2147483648 core order (one call, both boundaries in sequence) 
+PASS extreme payload -2147483648 LINKED payload at every receiver (fixture=adapter=stage11=stage3=LINK5=loader=-2147483648) 
+PASS extreme payload -2147483648 no refusal/fault/missing events 
+PASS extreme payload -2147483648 single pid/osTid + same invocation linkage pids={'1242213'}
+PASS extreme payload -2147483648 RESULT OK outcome0 payload-delivered fields 
+PASS extreme payload -2147483648 handle exactly once around call 
+PASS fault exit0 + stderr empty 
+PASS fault order throw->catch->12->13->LINK5error->observed (no unwinding: native stages between catch and LINK5) 
+PASS fault outcome=1 on separate channel at every receiver, dummy payload 0 
+PASS fault no success/missing events; would-be 40 not delivered 
+PASS fault RESULT fields (outcome1, payload dummy 0, handle once) 
+PASS fault handle exactly once before exit 
+PASS missing seed7 exit0 + stderr empty 
+PASS missing seed7 executed-refusal order (LINK1/stage1/stage10 before stage14: not host guard, not link error) 
+PASS missing seed7 no callback body executed 
+PASS missing seed7 outcome=2 at LINK5/receiver, dummy payload 0, would-be 22 not delivered 
+PASS missing seed7 no success/fault stages 11/12/13/2/3 
+PASS missing seed7 no handle acquired/released/cleared; HANDLE_NOT_ACQUIRED once 
+PASS missing seed7 single pid across registration-check/native/refusal pids={'1242229'}
+PASS missing seed7 RESULT refused fields (outcome2, adapter/fixture 0, traceCalls 4, handle 0/0) 
+PASS missing seed7 no CHECK_FAIL/Unhandled 
+PASS missing seed-715827883 exit0 + stderr empty 
+PASS missing seed-715827883 executed-refusal order (LINK1/stage1/stage10 before stage14: not host guard, not link error) 
+PASS missing seed-715827883 no callback body executed 
+PASS missing seed-715827883 outcome=2 at LINK5/receiver, dummy payload 0, would-be -2147483648 not delivered 
+PASS missing seed-715827883 no success/fault stages 11/12/13/2/3 
+PASS missing seed-715827883 no handle acquired/released/cleared; HANDLE_NOT_ACQUIRED once 
+PASS missing seed-715827883 single pid across registration-check/native/refusal pids={'1242237'}
+PASS missing seed-715827883 RESULT refused fields (outcome2, adapter/fixture 0, traceCalls 4, handle 0/0) 
+PASS missing seed-715827883 no CHECK_FAIL/Unhandled 
+PASS DISCRIMINATION: payload -2147483648 DELIVERED with outcome 0 (registered) party vs NOT delivered with outcome 2 (missing) on same would-be value 
+PASS probe rejected-triple exit1 
+PASS probe rejected-triple markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Triple reason=no-applicable-adapter function=kernel boundDeclaration=InteropProbe.SyncProbe.Adjust(int):int
+PASS probe rejected-triple no outputs 
+PASS probe r-stringtype exit1 
+PASS probe r-stringtype markers err=unsupported: ELIGIBILITY_REJECT operation=String reason=non-Int-type-not-native-eligible function=kernel parameter=seed
+PASS probe r-stringtype no outputs 
+PASS probe r-unannotated exit1 
+PASS probe r-unannotated markers err=unsupported: ELIGIBILITY_REJECT operation=function-region reason=missing-or-unknown-region-marking function=kernel region=None
+PASS probe r-unannotated no outputs 
+PASS probe r-managed-adjust exit1 
+PASS probe r-managed-adjust markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Adjust reason=managed-region-adapter-call-forbidden function=managedCaller
+PASS probe r-managed-adjust no outputs 
+PASS probe r-adjust-nested exit1 
+PASS probe r-adjust-nested markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Adjust reason=adapter-route-shape-not-whole-val function=kernel
+PASS probe r-adjust-nested no outputs 
+PASS probe r-unknown-call exit1 
+PASS probe r-unknown-call markers err=unsupported: unsupported call: 'mysteryFn' is not a function defined in this program
+PASS probe r-unknown-call no outputs 
+PASS probe r-await exit1 
+PASS probe r-await markers err=unsupported: unsupported construct: the 'suspend' modifier is outside the synchronous subset
+PASS probe r-await no outputs 
+PASS probe tampered-descriptor exit1 
+PASS probe tampered-descriptor markers err=unsupported: unsupported: metadata descriptor mismatch for signatureBlobHex: expected '00010808', found '00010809'; the call binds only to the exact verified de
+PASS probe tampered-descriptor no outputs 
+PASS probe no-descriptor exit1 
+PASS probe no-descriptor markers err=unsupported: unsupported: SyncProbe.Adjust() call requires a verified CLR metadata descriptor (--metadata) for the exact declaration InteropProbe.SyncProbe.Adju
+PASS probe no-descriptor no outputs 
+PASS usage run-usage-noargs exit2 
+PASS usage run-usage-noseed exit2 
+PASS usage run-usage-badmode exit2 
+PASS usage run-usage-badseed exit2 
+PASS first-failed runner1 build-inspector preserved exit1 
+PASS first-failed runner2 opt-verify preserved exit1 
+PASS env env-git-toplevel exit0 
+PASS env env-opt-version exit0 
+PASS env env-dotnet-version exit0 
+PASS env env-gcc-version exit0 
+PASS env env-llc-version exit0 
+PASS compat vs HEAD PASS 
+PASS task-start compat PASS 
+PASS git diff HEAD confined to .pdca/ n=1
+PASS cumulative diff confined to .pdca/ n=6723
+RESULT PASS 174/174

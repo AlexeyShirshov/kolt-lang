@@ -1,0 +1,11 @@
+# run round1-bodyonly-v2-nm.log
+recorded_utc_start=2026-12-27T17:24:53Z
+recorded_utc_end=2026-12-27T17:24:53Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/round1/work/compute.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+action=step25-body-only-same-path round=1 variant=v2 work_input=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/round1/work/compute.kolt work_output=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/round1/work/compute.ll
+exit=0
+--- stdout ---
+0000000000000000 T compute
+--- stderr ---

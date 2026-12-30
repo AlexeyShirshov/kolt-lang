@@ -1,0 +1,214 @@
+# 5. canonical handoff runs: after x5 (seed7 x3, seed0, seed10),
+# before x3 (seed7 x2, seed0), inline x3 (seed7 x2, seed10)
+def _fld(line, key):
+    m = re.search(rf"\b{re.escape(key)}=([^\s]+)", line or "")
+    return m.group(1) if m else None
+
+
+def _result_field(out, key):
+    rl = next((ln for ln in out.splitlines() if ln.startswith("RESULT=")), "")
+    return _fld(rl, key)
+
+
+def _line_starting(out, prefix):
+    return next((ln for ln in out.splitlines() if ln.startswith(prefix)), "")
+
+
+def _common_pending_checks(tag, name, mode, seed, expected):
+    _, out = log_stdout(name)
+    check(f"run-{tag}-exit0", log_exit(name) == 0)
+    check(f"run-{tag}-no-fail", "CHECK_FAIL" not in out)
+    check(f"run-{tag}-result",
+          _result_field(out, "result") == str(expected)
+          and _result_field(out, "seed") == str(seed)
+          and _result_field(out, "mode") == mode
+          and _result_field(out, "claim") == "1"
+          and _result_field(out, "resume_count") == "1"
+          and _result_field(out, "retiredResume") == "-2147483648"
+          and _result_field(out, "retiredAck") == "-2147483648"
+          and _result_field(out, "retiredClaim") == "1",
+          _line_starting(out, "RESULT=")[:240])
+    check(f"run-{tag}-exactly-once",
+          out.count("CORO_PROBE_BEFORE ") == 1 and out.count("CORO_PROBE_AFTER ") == 1
+          and out.count("CLR_CONTINUATION_ENTER") == 1
+          and out.count("TASK_RESULT_EXTRACT ") == 1
+          and out.count("TASK_QUERY_COMPLETED") == 1
+          and out.count("RESUME_TRACE stage=6 ") == 1
+          and out.count("RESUME_TRACE stage=9 ") == 1
+          and out.count("RESUME_TRACE stage=10 ") == 2
+          and out.count("TASK_RELEASE_CALLBACK handle=1 ret=1") == 1
+          and "second=guarded" in out and "releaseCount=1" in out)
+    b = _line_starting(out, "CORO_PROBE_BEFORE ")
+    a = _line_starting(out, "CORO_PROBE_AFTER ")
+    a_enter = _line_starting(out, "THREAD_A_ENTER")
+    check(f"run-{tag}-probes-same-frame",
+          _fld(b, "token") == _fld(a, "token") and _fld(b, "token") not in (None, "0x0")
+          and _fld(b, "childframe") not in (None, "0x0")
+          and _fld(b, "childframe") == _fld(a, "childframe")
+          and _fld(b, "seq") == "1" and _fld(a, "seq") == "1"
+          and _fld(b, "tid") == _fld(a_enter, "osTid")
+          and _fld(a, "a_alive") == "1"
+          and _result_field(out, "probeBeforeSeq") == "1"
+          and _result_field(out, "probeAfterSeq") == "1"
+          and _result_field(out, "aAliveAtAfter") == "1"
+          and _result_field(out, "aAliveAtContinuationEnter") == "1")
+    check(f"run-{tag}-bridges-single-query",
+          _result_field(out, "bridgeRead") == "1"
+          and _result_field(out, "bridgeIsCompleted") == "1"
+          and _result_field(out, "bridgeResult") == "1"
+          and _result_field(out, "bridgeRelease") == "1"
+          and _result_field(out, "bridgeRegister") == "1"
+          and _result_field(out, "invocations") == "1")
+    check(f"run-{tag}-claim-after-ack",
+          0 <= out.find("HOST_YIELD_ACK ") < out.find("RESUME_TRACE stage=6 ")
+          and out.find("HOST_YIELD_ACK ") < out.find("CORO_PROBE_AFTER "))
+    check(f"run-{tag}-retired-tail",
+          out.find("HOST_TOKEN_RELEASE") < out.find("RESUME_TRACE stage=10 ")
+          and out.find("RESUME_TRACE stage=10 ") < out.find("HOST_RETIRED_PROBE")
+          and "retired_claim_before=1" in out and "retired_claim_after=1" in out
+          and out.count("CORO_PROBE_AFTER ") == 1)
+    return out
+
+
+def _loop_checks(tag, out):
+    lp = [ln for ln in out.splitlines() if ln.startswith("LOOP_PROGRESS") and not ln.startswith("LOOP_PROGRESS_BEFORE_ACK")]
+    check(f"run-{tag}-loop-progress-while-pending",
+          len(lp) == 3 and all("taskState=Pending" in ln and "tokenDone=0" in ln and "claim=0" in ln for ln in lp))
+    disp = [ln for ln in out.splitlines() if ln.startswith("LOOP_DISPATCH_EXECUTED")]
+    _lib = open(STEP + "/build/libhandoffawait.so", "rb").read()
+    _lib_text = _lib.decode("utf-8", errors="replace")
+    _payload = "kolt-step30-unrelated-work"
+    _weighted = sum((i + 1) * ord(c) for i, c in enumerate(_payload))
+    check(f"run-{tag}-loop-dispatch-executed",
+          len(disp) == 3
+          and [ln.split()[1] for ln in disp] == ["item=1", "item=2", "item=3"]
+          and all("taskState=Pending" in ln for ln in disp)
+          and f"label=lib-bytes length={len(_lib)} checksum={sum(_lib)}" in disp[0]
+          and f"label=lib-text chars=" in disp[1] and f"lines={_lib.count(bytes([10])) + 1}" in disp[1]
+          and f"label=payload-checksum length={len(_payload)} weighted={_weighted}" in disp[2],
+          f"disp={disp}")
+
+
+AFTER_ORDER = [
+    "SUPERVISOR_START mode=after", "THREAD_A_ENTER", "HOST_A_TID_REGISTERED",
+    "HOST_CALLING_GENERATED", "TASK_QUERY_COMPLETED handle=1 taskId=1 completed=False",
+    "BRIDGE_ENTER op=register_continuation", "CONTINUATION_REGISTERED",
+    "CORO_PROBE_BEFORE token=", "HOST_AFTER_YIELD_RETURN", "HOST_YIELD_OBSERVED",
+    "HOST_YIELD_ACK", "RESUME_TRACE stage=11 ", "RESUME_TRACE stage=5 ",
+    "HOST_ACK_RETURN", "LOOP_DISPATCH_EXECUTED item=1",
+    "HOST_COMPLETING_GATE", "HOST_GATE_COMPLETED", "CLR_CONTINUATION_ENTER",
+    "RESUME_TRACE stage=1 ", "RESUME_TRACE stage=6 ", "CORO_PROBE_AFTER token=",
+    "RESUME_TRACE stage=2 ", "RESUME_TRACE stage=3 ", "HOST_RESUME_OBSERVED",
+    "RESUME_TRACE stage=9 ", "HOST_TRAMPOLINE_REPROBE", "HOST_TOKEN_RELEASE",
+    "RESUME_TRACE stage=10 ", "HOST_RETIRED_PROBE", "RESULT=", "SUPERVISOR_JOINED"]
+BEFORE_ORDER = [
+    "SUPERVISOR_START mode=before", "THREAD_A_ENTER", "HOST_A_TID_REGISTERED",
+    "HOST_CALLING_GENERATED", "TASK_QUERY_COMPLETED handle=1 taskId=1 completed=False",
+    "BRIDGE_ENTER op=register_continuation", "CONTINUATION_REGISTERED",
+    "CORO_PROBE_BEFORE token=", "HOST_AFTER_YIELD_RETURN", "HOST_YIELD_OBSERVED",
+    "HOST_COMPLETING_GATE_BEFORE_ACK", "HOST_GATE_COMPLETED_BEFORE_ACK",
+    "CLR_CONTINUATION_ENTER", "RESUME_TRACE stage=1 ", "RESUME_TRACE stage=4 ",
+    "CLR_CONTINUATION_DEFERRED", "HOST_DEFERRED_OBSERVED", "LOOP_PROGRESS_BEFORE_ACK",
+    "HOST_YIELD_ACK", "RESUME_TRACE stage=11 ", "RESUME_TRACE stage=6 ",
+    "CORO_PROBE_AFTER token=", "RESUME_TRACE stage=2 ", "RESUME_TRACE stage=3 ",
+    "HOST_RESUME_OBSERVED", "RESUME_TRACE stage=9 ", "HOST_TRAMPOLINE_REPROBE",
+    "HOST_TOKEN_RELEASE", "RESUME_TRACE stage=10 ", "HOST_RETIRED_PROBE",
+    "RESULT=", "SUPERVISOR_JOINED"]
+INLINE_ORDER = [
+    "SUPERVISOR_START mode=inline", "THREAD_A_ENTER", "HOST_A_TID_REGISTERED",
+    "HOST_CALLING_GENERATED", "TASK_QUERY_COMPLETED handle=1 taskId=1 completed=False",
+    "BRIDGE_ENTER op=register_continuation", "REGISTER_INLINE_GATE_BEFORE",
+    "REGISTER_INLINE_GATE_DONE", "CLR_CONTINUATION_ENTER",
+    "RESUME_TRACE stage=1 ", "RESUME_TRACE stage=4 ", "CLR_CONTINUATION_DEFERRED",
+    "CONTINUATION_REGISTERED", "BRIDGE_EXIT op=register_continuation",
+    "CORO_PROBE_BEFORE token=", "HOST_AFTER_YIELD_RETURN", "HOST_YIELD_OBSERVED",
+    "HOST_DEFERRED_OBSERVED", "HOST_YIELD_ACK", "RESUME_TRACE stage=11 ",
+    "RESUME_TRACE stage=6 ", "CORO_PROBE_AFTER token=",
+    "RESUME_TRACE stage=2 ", "RESUME_TRACE stage=3 ", "HOST_RESUME_OBSERVED",
+    "RESUME_TRACE stage=9 ", "HOST_TRAMPOLINE_REPROBE", "HOST_TOKEN_RELEASE",
+    "RESUME_TRACE stage=10 ", "HOST_RETIRED_PROBE", "RESULT=", "SUPERVISOR_JOINED"]
+
+for label, name, seed, expected in [
+    ("after-001", "run-after-001.log", 7, 42),
+    ("after-002", "run-after-002.log", 7, 42),
+    ("after-003", "run-after-003.log", 7, 42),
+    ("after-seed0", "run-after-seed0.log", 0, 35),
+    ("after-seed10", "run-after-seed10.log", 10, 45),
+]:
+    out = _common_pending_checks(label, name, "after", seed, expected)
+    ok, detail = order_ok(out, AFTER_ORDER)
+    check(f"run-{label}-order", ok, detail)
+    check(f"run-{label}-origin1-deferred-ack",
+          _result_field(out, "origin") == "1"
+          and _result_field(out, "ack_result") == "-2147483647"
+          and out.count("RESUME_TRACE stage=5 ") == 1
+          and out.count("RESUME_TRACE stage=4 ") == 0)
+    _loop_checks(label, out)
+    _cont = _line_starting(out, "CLR_CONTINUATION_ENTER ")
+    _after = _line_starting(out, "CORO_PROBE_AFTER ")
+    _before = _line_starting(out, "CORO_PROBE_BEFORE ")
+    check(f"run-{label}-completion-claim-thread",
+          _fld(_after, "tid") == _fld(_cont, "osTid") and _fld(_after, "tid") != _fld(_before, "tid"))
+
+for label, name, seed, expected in [
+    ("before-001", "run-before-001.log", 7, 42),
+    ("before-002", "run-before-002.log", 7, 42),
+    ("before-seed0", "run-before-seed0.log", 0, 35),
+]:
+    out = _common_pending_checks(label, name, "before", seed, expected)
+    ok, detail = order_ok(out, BEFORE_ORDER)
+    check(f"run-{label}-order", ok, detail)
+    check(f"run-{label}-origin2-deferred-completion",
+          _result_field(out, "origin") == "2"
+          and _result_field(out, "ack_result") == str(expected)
+          and out.count("RESUME_TRACE stage=4 ") == 1
+          and out.count("RESUME_TRACE stage=5 ") == 0
+          and _fld(_line_starting(out, "HOST_DEFERRED_OBSERVED"), "continuationResult") == "-2147483647"
+          and _fld(_line_starting(out, "HOST_DEFERRED_OBSERVED"), "outcome") == "1"
+          and _fld(_line_starting(out, "HOST_DEFERRED_OBSERVED"), "acked") == "0"
+          and _fld(_line_starting(out, "HOST_DEFERRED_OBSERVED"), "claim") == "0")
+
+for label, name, seed, expected in [
+    ("inline-001", "run-inline-001.log", 7, 42),
+    ("inline-002", "run-inline-002.log", 7, 42),
+    ("inline-seed10", "run-inline-seed10.log", 10, 45),
+]:
+    out = _common_pending_checks(label, name, "inline", seed, expected)
+    ok, detail = order_ok(out, INLINE_ORDER)
+    check(f"run-{label}-order", ok, detail)
+    _gate = _line_starting(out, "REGISTER_INLINE_GATE_BEFORE")
+    _cont = _line_starting(out, "CLR_CONTINUATION_ENTER ")
+    check(f"run-{label}-inline-distinguished",
+          _result_field(out, "origin") == "2"
+          and out.count("RESUME_TRACE stage=4 ") == 1
+          and out.count("RESUME_TRACE stage=5 ") == 0
+          and _fld(_gate, "taskCompletedBeforeGate") == "False"
+          and _fld(_cont, "osTid") == _fld(_gate, "osTid")
+          and out.find("TASK_QUERY_COMPLETED handle=1 taskId=1 completed=False")
+              < out.find("BRIDGE_ENTER op=register_continuation")
+              < out.find("CLR_CONTINUATION_ENTER")
+              < out.find("BRIDGE_EXIT op=register_continuation")
+          and _fld(_line_starting(out, "HOST_YIELD_OBSERVED"), "taskState") == "Completed"
+          and _fld(_line_starting(out, "HOST_YIELD_OBSERVED"), "outcome") == "1"
+          and _fld(_line_starting(out, "HOST_YIELD_OBSERVED"), "acked") == "0",
+          "continuation entered inline on the registration thread during the unreturned registration call")
+
+# 5b. same-executable predicate receipts: pending traces accepted under
+# their mode; fastcompleted/obtain controls rejected (exit 1)
+for _tag, _expect in [("after-001", 0), ("after-seed0", 0), ("before-001", 0),
+                      ("before-seed0", 0), ("inline-001", 0), ("inline-seed10", 0),
+                      ("fastcompleted-001", 1), ("obtain-001", 1)]:
+    check(f"predicate-receipt-{_tag}-exit{_expect}",
+          log_exit(f"regression-{_tag}.log") == _expect)
+_reg_summary = read(os.path.join(LOGS, "regression-handoff-summary.log"))
+check("predicate-receipt-summary",
+      "case=after-001 mode=after trace=run-after-001.log exit=0 expected_exit=0" in _reg_summary
+      and "case=before-001 mode=before trace=run-before-001.log exit=0 expected_exit=0" in _reg_summary
+      and "case=inline-001 mode=inline trace=run-inline-001.log exit=0 expected_exit=0" in _reg_summary
+      and "case=fastcompleted-001 mode=after trace=run-fastcompleted-001.log exit=1 expected_exit=1" in _reg_summary
+      and "case=obtain-001 mode=after trace=run-obtain-001.log exit=1 expected_exit=1" in _reg_summary)
+_, _fc5b = log_stdout("run-fastcompleted-001.log")
+check("predicate-rejects-fastcompleted-result42",
+      "CORO_PROBE_BEFORE" not in _fc5b and "result=42" in _fc5b,
+      "completed fast path yields 42 with no probes/claim: predicate fails on structure, not result")
+

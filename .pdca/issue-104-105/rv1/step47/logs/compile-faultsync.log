@@ -1,0 +1,9 @@
+# run compile-faultsync.log
+recorded_utc_start=2026-12-28T00:39:29Z
+recorded_utc_end=2026-12-28T00:39:29Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/compiler/kolt_fault_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/samples/faultsync.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/faultsync.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/metadata-descriptor.json', '--capability-report', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/faultsync-capability.json', '--managed-out', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/generated']
+exit=0
+--- stdout ---
+
+--- stderr ---

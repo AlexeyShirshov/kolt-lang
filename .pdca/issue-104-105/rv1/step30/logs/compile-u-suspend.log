@@ -1,0 +1,10 @@
+# run compile-u-suspend.log
+recorded_utc_start=2026-12-27T19:12:25Z
+recorded_utc_end=2026-12-27T19:12:25Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/compiler/kolt_handoff_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/samples/u-suspend.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/build/u-suspend.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/build/metadata-descriptor.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported construct: the 'suspend' modifier is outside the subset; suspension capability is inferred from await, not written manually (in u-suspend.kolt)

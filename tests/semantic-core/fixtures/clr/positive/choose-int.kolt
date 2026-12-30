@@ -1,0 +1,5 @@
+import TargetLib.MathOps.Choose
+
+fun byNumber(): Int {
+    return Choose(7)
+}

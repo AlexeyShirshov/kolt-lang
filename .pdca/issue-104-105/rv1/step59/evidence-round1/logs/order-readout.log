@@ -1,0 +1,55 @@
+# root-release order readout (evidence-only round 1) recorded_utc=2026-12-28T03:45:29Z
+argv=['.pdca/issue-104-105/rv1/step59/evidence-round1/root_release_order_readout59.py']
+purpose: link the gc-own-resume predicate rejection on each preserved n=1 trace to the actual early-release order (root release BEFORE trampoline return and teardown wait/join), from the same traces; n=1 labelled baseline only, candidate n=2 unchanged.
+
+## seed=7 trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/n1-snapshots/logs/run-gc-own-resume-seed7.log
+trace_sha256=c2ecc00e9b7e76fee1b5ff39d3ad57d74ae4c317b0e96e67b690c24cb47b0a44
+event=immediate_release marker='TASK_RELEASE_CALLBACK ' file_line=103 stdout_index=14588
+  line: TASK_RELEASE_CALLBACK handle=1 ret=1 bridge_release_callbacks=1 liveRoots=0 releaseCount=1 thread=6 osTid=1434004
+event=deferred_marker marker='TASK_RELEASE_CALLBACK_DEFERRED' ABSENT
+event=actual_handle_release marker='HOST_GCOVERLAP_HANDLE_RELEASE' ABSENT
+event=ownership_released marker='OWNERSHIP_RESUME_RELEASED' file_line=107 stdout_index=15246
+  line: OWNERSHIP_RESUME_RELEASED seq=4 token=0x7424580059b0 osTid=1434004 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+event=trampoline_return marker='CLR_CONTINUATION_AFTER_TRAMPOLINE' file_line=108 stdout_index=15368
+  line: CLR_CONTINUATION_AFTER_TRAMPOLINE handle=1 taskId=1 token=0x7424580059b0 trampoline_result=42 thread=6 osTid=1434004
+event=teardown_wait_returned marker='OWNERSHIP_TEARDOWN_WAIT_RETURNED' file_line=109 stdout_index=15485
+  line: OWNERSHIP_TEARDOWN_WAIT_RETURNED seq=3 token=0x7424580059b0 osTid=1434003 state=RESUME_DONE waited=1
+event=teardown_joined marker='HOST_OWN_TEARDOWN_JOINED' file_line=114 stdout_index=15945
+  line: HOST_OWN_TEARDOWN_JOINED handle=1 taskId=1 token=0x7424580059b0 joined=True closeRet=2 teardownOsTid=1434003 continuationOsTid=1434004 loopOsTid=1434002 mode=gc-own-resume gcCompleted=1 gcGen2Delta=1 ownershipState=3 continuationEnter=1 continuationAfter=1 thread=4 osTid=1434002
+event=destroy_child marker='HOST_DESTROY_CHILD ' file_line=140 stdout_index=20268
+  line: HOST_DESTROY_CHILD child=0x5a91bf29a560 destroy_count=1 thread=4 osTid=1434002
+event=release_probe marker='HOST_RELEASE_PROBE' file_line=155 stdout_index=21717
+  line: HOST_RELEASE_PROBE handle=1 second_ret=0 liveRoots=0 releaseCount=1 state_after_release=Missing bridgeTokenCreate=1
+check seed=7 release_before_trampoline_return=True
+check seed=7 release_before_teardown_wait_return=True
+check seed=7 release_before_teardown_join=True
+check seed=7 deferred_marker_absent=True
+check seed=7 actual_handle_release_absent=True
+verdict seed=7 early_release_order_proven=True (the n=1 rooted handle was freed before the trampoline returned and before the teardown attempt waited/joined; the corrected n=2 deferred markers are absent in this n=1 trace)
+
+## seed=0 trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/n1-snapshots/logs/run-gc-own-resume-seed0.log
+trace_sha256=721852b8831077f8a5f93f0ca0ee779281a5325b77eb7947d5f4ff75b2d04b68
+event=immediate_release marker='TASK_RELEASE_CALLBACK ' file_line=103 stdout_index=14588
+  line: TASK_RELEASE_CALLBACK handle=1 ret=1 bridge_release_callbacks=1 liveRoots=0 releaseCount=1 thread=6 osTid=1434039
+event=deferred_marker marker='TASK_RELEASE_CALLBACK_DEFERRED' ABSENT
+event=actual_handle_release marker='HOST_GCOVERLAP_HANDLE_RELEASE' ABSENT
+event=ownership_released marker='OWNERSHIP_RESUME_RELEASED' file_line=107 stdout_index=15246
+  line: OWNERSHIP_RESUME_RELEASED seq=4 token=0x7bc5480059b0 osTid=1434039 state_before=RESUME_HELD state_after=RESUME_DONE ret=1
+event=trampoline_return marker='CLR_CONTINUATION_AFTER_TRAMPOLINE' file_line=108 stdout_index=15368
+  line: CLR_CONTINUATION_AFTER_TRAMPOLINE handle=1 taskId=1 token=0x7bc5480059b0 trampoline_result=35 thread=6 osTid=1434039
+event=teardown_wait_returned marker='OWNERSHIP_TEARDOWN_WAIT_RETURNED' file_line=109 stdout_index=15485
+  line: OWNERSHIP_TEARDOWN_WAIT_RETURNED seq=3 token=0x7bc5480059b0 osTid=1434038 state=RESUME_DONE waited=1
+event=teardown_joined marker='HOST_OWN_TEARDOWN_JOINED' file_line=114 stdout_index=15945
+  line: HOST_OWN_TEARDOWN_JOINED handle=1 taskId=1 token=0x7bc5480059b0 joined=True closeRet=2 teardownOsTid=1434038 continuationOsTid=1434039 loopOsTid=1434037 mode=gc-own-resume gcCompleted=1 gcGen2Delta=1 ownershipState=3 continuationEnter=1 continuationAfter=1 thread=4 osTid=1434037
+event=destroy_child marker='HOST_DESTROY_CHILD ' file_line=140 stdout_index=20268
+  line: HOST_DESTROY_CHILD child=0x6138b814b560 destroy_count=1 thread=4 osTid=1434037
+event=release_probe marker='HOST_RELEASE_PROBE' file_line=155 stdout_index=21717
+  line: HOST_RELEASE_PROBE handle=1 second_ret=0 liveRoots=0 releaseCount=1 state_after_release=Missing bridgeTokenCreate=1
+check seed=0 release_before_trampoline_return=True
+check seed=0 release_before_teardown_wait_return=True
+check seed=0 release_before_teardown_join=True
+check seed=0 deferred_marker_absent=True
+check seed=0 actual_handle_release_absent=True
+verdict seed=0 early_release_order_proven=True (the n=1 rooted handle was freed before the trampoline returned and before the teardown attempt waited/joined; the corrected n=2 deferred markers are absent in this n=1 trace)
+
+RESULT=PASS (both preserved n=1 traces show the actual early-release order; diagnostic only, predicate/candidate unchanged)

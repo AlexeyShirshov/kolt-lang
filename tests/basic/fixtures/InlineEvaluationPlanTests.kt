@@ -1,7 +1,7 @@
 // An INLINE call's arguments are call-site values: Kotlin evaluates each of them exactly once, at the call, in the
 // order the call site writes them — and every value the call SUPPLIES before any default the callee fills. The
 // callee's body is then free to read one of them N times, zero times, inside a loop or inside a closure without
-// changing any of that. This battery locks all of it (docs/bir-cir-spec.md §2.7, granularity trigger (d)).
+// changing any of that. This battery locks all of it (docs/specs/compiler/ir/bir-cir-spec.md §2.7, granularity trigger (d)).
 //
 // The engine under test: koltc emits a call-evaluation plan for a `callInline`, bir2cir's InlineSplice consumes the
 // bindings instead of minting a temp per parameter, and CallEvalLowering decides the physical form once. The

@@ -1,0 +1,5 @@
+// Adapted from JetBrains/kotlin v2.4.21 (9180ce6a7a7d3627f88b424717583f28ddca052d)
+// compiler/testData/diagnostics/tests/FunctionReturnTypes.kt line 35
+// (intEmpty(): Int { NO_RETURN_IN_FUNCTION_WITH_BLOCK_BODY }): parameterized empty block.
+fun empty(value: Int): Int {
+}

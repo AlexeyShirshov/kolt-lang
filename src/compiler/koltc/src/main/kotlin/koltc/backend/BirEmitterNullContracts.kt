@@ -127,7 +127,7 @@ internal fun BirEmitter.parameterNullCheck(parameterName: String, message: Strin
  * companion object (`fun String.Companion.format(...)`) lowers to a static method whose `__self` is a null singleton
  * (companion-object elision), so a receiver null-check there fires spuriously (the il-fmt regression). JVM asserts
  * the extension receiver, but that is a JVM-ism the CLR companion representation makes unsound — a deliberate Kolt
- * deviation (docs/kolt-semantics.md).
+ * deviation (docs/specs/legacy/kotlin-clr-semantics.md).
  */
 internal fun BirEmitter.preconditionChecks(fn: IrFunction): List<BirStatement> {
 	if (!isPublicSurface(fn) || !ownerIsNamed(fn) || fn.isInline) return emptyList()

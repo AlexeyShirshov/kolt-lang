@@ -13,7 +13,7 @@
 )
 
 // Step-1 CLR stub mirroring the JVM `actual`; bodies are `TODO` pending the `@Clr`/BCL
-// binding step (see docs/design-stdlib-compilation.md "THE CANONICAL ROADMAP").
+// binding step (see docs/specs/compiler/build/compilation.md "THE CANONICAL ROADMAP").
 
 package kotlin.text
 
@@ -387,7 +387,7 @@ public actual val String.Companion.CASE_INSENSITIVE_ORDER: Comparator<String>
 
 // `String.format` — CLR PLATFORM API (like Kotlin/JVM's own `format`, which is JVM-only platform API; Native/JS
 // have none). Bound to System.String.Format: the format string is the .NET COMPOSITE format ("{0} items",
-// "{0:D5}", "{0,-4}"), NOT Java printf ("%d") — host conventions win. See docs/kolt-semantics.md.
+// "{0:D5}", "{0,-4}"), NOT Java printf ("%d") — host conventions win. See docs/specs/legacy/kotlin-clr-semantics.md.
 @kotlin.clr.ClrIntrinsic("System.String.Format")
 private fun clrStringFormat(format: String, args: Array<out Any?>): String = TODO("@Clr System.String.Format(string, object[])")
 

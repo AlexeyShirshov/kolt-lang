@@ -7440,7 +7440,7 @@ internal sealed record SignatureDecoderSeeds(
     }
     // The Kotlin primitives, plus `kotlin.Unit`: Unit is physically a CLR class, but it is also the name ECMA `void`
     // decodes to, so it holds no NRT byte and takes no annotation. bir2cir's [NullableFlags] writer implements the
-    // same rule from the other side. This intentional Kolt deviation is recorded in docs/kolt-semantics.md § 9.
+    // same rule from the other side. This intentional Kolt deviation is recorded in docs/specs/legacy/kotlin-clr-semantics.md § 9.
     private static readonly string[] BuiltInNoNrtTypeNames =
     [
         "kotlin.Unit", "kotlin.Boolean", "kotlin.Char", "kotlin.Byte", "kotlin.UByte",

@@ -1,0 +1,9 @@
+opens [('shared', '5c934b338e50', '1', '8'), ('shared', '5c934b338e50', '2', '8'), ('mutable', '5c934b338e50', '3', '8'), ('mutable', '5c934b338e50', '4', '8'), ('shared', '5c934b338e50', '5', '8')]
+closes [('shared', '5c934b338e50', '1'), ('shared', '5c934b338e50', '2'), ('mutable', '5c934b338e50', '3'), ('mutable', '5c934b338e50', '4'), ('shared', '5c934b338e50', '5')]
+deny_w [('5c934b338e50', '2', 'shared-token'), ('5c934b338e50', '2', 'not-active-token'), ('5c934b338e50', '3', 'not-active-token')] [(2, 'shared-token'), (2, 'not-active-token'), (3, 'not-active-token')]
+deny_r [('5c934b338e50', '2', 'not-active-token')] [(2, 'not-active-token')]
+deny_a [('mutable', '5c934b338e50', '8', 'borrow-active'), ('shared', '5c934b338e50', '8', 'mutable-active'), ('mutable', '5c934b338e50', '8', 'borrow-active')] [('mutable', 'borrow-active'), ('shared', 'mutable-active'), ('mutable', 'borrow-active')]
+opens_ok [('shared', 1), ('shared', 2), ('mutable', 3), ('mutable', 4), ('shared', 5)]
+closes_ok [('shared', 1), ('shared', 2), ('mutable', 3), ('mutable', 4), ('shared', 5)]
+len_check True
+len_check_verifier True

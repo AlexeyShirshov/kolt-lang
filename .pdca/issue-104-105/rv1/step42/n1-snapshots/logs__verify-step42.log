@@ -1,0 +1,115 @@
+PASS git top-level
+PASS git branch
+PASS git HEAD step41-closed
+PASS plan42 sha256
+PASS step41 observation unchanged
+PASS immutable original present check-receipt-step1-ready.md
+PASS immutable original present scout-issue-104.md
+PASS immutable original present scout-issue-105.md
+PASS status Step42 open record
+PASS compat vs a35bd10 confined to .pdca/ (5069 paths)
+PASS working tree confined to .pdca/ (1 lines)
+PASS all driver/run logs exit=0 (checked 69 files; nonconforming: [])
+PASS 20 traced run dirs (20)
+PASS points.bin size r1-65536-control-managed
+PASS raw.nettrace nonempty r1-65536-control-managed
+PASS trace providers argv r1-65536-control-managed
+PASS points.bin size r1-65536-control-native
+PASS raw.nettrace nonempty r1-65536-control-native
+PASS trace providers argv r1-65536-control-native
+PASS points.bin size r1-65536-forced-managed
+PASS raw.nettrace nonempty r1-65536-forced-managed
+PASS trace providers argv r1-65536-forced-managed
+PASS points.bin size r1-65536-forced-native
+PASS raw.nettrace nonempty r1-65536-forced-native
+PASS trace providers argv r1-65536-forced-native
+PASS points.bin size r2-65536-control-managed
+PASS raw.nettrace nonempty r2-65536-control-managed
+PASS trace providers argv r2-65536-control-managed
+PASS points.bin size r2-65536-control-native
+PASS raw.nettrace nonempty r2-65536-control-native
+PASS trace providers argv r2-65536-control-native
+PASS points.bin size r2-65536-forced-managed
+PASS raw.nettrace nonempty r2-65536-forced-managed
+PASS trace providers argv r2-65536-forced-managed
+PASS points.bin size r2-65536-forced-native
+PASS raw.nettrace nonempty r2-65536-forced-native
+PASS trace providers argv r2-65536-forced-native
+PASS points.bin size r3-65536-control-managed
+PASS raw.nettrace nonempty r3-65536-control-managed
+PASS trace providers argv r3-65536-control-managed
+PASS points.bin size r3-65536-control-native
+PASS raw.nettrace nonempty r3-65536-control-native
+PASS trace providers argv r3-65536-control-native
+PASS points.bin size r3-65536-forced-managed
+PASS raw.nettrace nonempty r3-65536-forced-managed
+PASS trace providers argv r3-65536-forced-managed
+PASS points.bin size r3-65536-forced-native
+PASS raw.nettrace nonempty r3-65536-forced-native
+PASS trace providers argv r3-65536-forced-native
+PASS points.bin size r4-65536-control-managed
+PASS raw.nettrace nonempty r4-65536-control-managed
+PASS trace providers argv r4-65536-control-managed
+PASS points.bin size r4-65536-control-native
+PASS raw.nettrace nonempty r4-65536-control-native
+PASS trace providers argv r4-65536-control-native
+PASS points.bin size r4-65536-forced-managed
+PASS raw.nettrace nonempty r4-65536-forced-managed
+PASS trace providers argv r4-65536-forced-managed
+PASS points.bin size r4-65536-forced-native
+PASS raw.nettrace nonempty r4-65536-forced-native
+PASS trace providers argv r4-65536-forced-native
+PASS points.bin size r5-65536-control-managed
+PASS raw.nettrace nonempty r5-65536-control-managed
+PASS trace providers argv r5-65536-control-managed
+PASS points.bin size r5-65536-control-native
+PASS raw.nettrace nonempty r5-65536-control-native
+PASS trace providers argv r5-65536-control-native
+PASS points.bin size r5-65536-forced-managed
+PASS raw.nettrace nonempty r5-65536-forced-managed
+PASS trace providers argv r5-65536-forced-managed
+PASS points.bin size r5-65536-forced-native
+PASS raw.nettrace nonempty r5-65536-forced-native
+PASS trace providers argv r5-65536-forced-native
+PASS inspector NativeBatch PInvokeImpl bit
+PASS inspector suppress typeref count 0
+PASS inspector ManagedKernel is managed (rva!=0)
+PASS IL body ManagedKernel: recurrence constants + GetTimestamp marks
+PASS libgcprog.so built artifact present
+PASS pinned LLVM opt 14 recorded
+PASS dotnet SDK 10.0.401 recorded
+PASS verify equivalence vs Python model (9 rows, seen=9)
+PASS analysis42.json present
+PASS recomputed cell managed-control: windows/with_progress/probes = (0, 0, 0) expected (0, 0, 0)
+PASS analysis42.json matches recomputation managed-control
+PASS managed-control event-mapping width <=5us (max 1455 ns)
+PASS managed-control native-clock width <=200ns (max 40 ns)
+PASS managed-control main-thread allocated delta 0 in all runs
+PASS managed-control forced calls ==0 (no-forced-GC control)
+PASS recomputed cell managed-forced: windows/with_progress/probes = (449, 0, 0) expected (449, 0, 0)
+PASS analysis42.json matches recomputation managed-forced
+PASS managed-forced event-mapping width <=5us (max 1440 ns)
+PASS managed-forced native-clock width <=200ns (max 40 ns)
+PASS managed-forced main-thread allocated delta 0 in all runs
+PASS managed-forced forced GC calls >0 every run
+PASS recomputed cell native-control: windows/with_progress/probes = (0, 0, 0) expected (0, 0, 0)
+PASS analysis42.json matches recomputation native-control
+PASS native-control event-mapping width <=5us (max 1440 ns)
+PASS native-control native-clock width <=200ns (max 40 ns)
+PASS native-control main-thread allocated delta 0 in all runs
+PASS native-control forced calls ==0 (no-forced-GC control)
+PASS recomputed cell native-forced: windows/with_progress/probes = (444, 425, 51206) expected (444, 425, 51206)
+PASS analysis42.json matches recomputation native-forced
+PASS native-forced event-mapping width <=5us (max 1449 ns)
+PASS native-forced native-clock width <=200ns (max 40 ns)
+PASS native-forced main-thread allocated delta 0 in all runs
+PASS native-forced forced GC calls >0 every run
+PASS all 20 runs identical final x/buffer
+PASS D (median forced-native inner duration) == 493454 ns
+PASS comparable intervals native-control: recomputed probes/interval p50=1458 vs analysis 1458
+PASS comparable intervals managed-control: recomputed probes/interval p50=1446 vs analysis 1446
+PASS stampcost all rows identical final x/buffer after identical reset
+PASS stampcost medians recomputed managed: stamped=1.389882 unstamped=1.329002
+PASS stampcost medians recomputed native: stamped=1.369525 unstamped=1.302907
+SUMMARY pass=113 fail=0
+exit=0

@@ -1,0 +1,12 @@
+# step69 run summary recorded_utc=2026-12-28T06:13:58Z
+g1reuse-seed7 exit=0 ok=False detail=problems=['POSTCOMPLETE field ownershipActive=0 expected=1']
+g1reuse-seed1000 exit=0 ok=False detail=problems=['POSTCOMPLETE field ownershipActive=0 expected=1']
+after-seed7 exit=0 ok=True detail=RESULT=OK mode=after result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=0 continuationEnter=1 claim=1 origin=1 resume_count=1 ack_result=-2147483647 destroys=2 tokenRelease=1/0 retiredResume=-2147483648 retiredAck=-2147483648 retiredClaim=1 loopDispatched=3 allocRoots=1 releaseCount=1 aTid=1778197 beforeTid=1778197 afterTid=1778198 probeBeforeSeq=1 probeAfterSeq=1 aAliveAtAfter=1 aAliveAtContinuationEnter=1 faultKind=0 faultCode=0 faultExtracts=0 resultExtracts=1 faultType= faultMessage= bridgeIsCanceled=1 bridgeCancelCode=0 outcomeKind=0 outcomeCode=0 cancelFlag=0 cancelCode=0 cancelExtracts=0 raceSuccessRet=-1 raceCancelRet=-1 raceSuccessOsTid=-1 raceCancelOsTid=-1 gcCompleted=0 gcGen0Delta=0 gcGen1Delta=0 gcGen2Delta=0 gcGen2BeforeCollect=-1 gcGen2AfterCollect=-1 ownTeardownRet=-999 ownTeardownOsTid=-1 ownTeardownJoined=False ownershipStateAfterResume=3
+obtain exit=0 ok=True detail=RESULT=OK mode=obtain handle=1 invocations=1 bridgeRead=1 allocRoots=1 releaseCount=1
+librepeat69_sha256=b2311c2dcd8ac3ff3adb0d1f989776403dbdb7af6eb4dc01b8be8d3a3e6c7987
+bridge_sha256=b3cd3118effbd703507ced2f7828c17d5791eda85320e0a30521a1e64f2da383
+compiler_sha256=a1477e108e33c9d0de6dd80aa26a8ccb8efc2de8bff705c1e77225d78c5ae504
+host69_sha256=1afbeba84a27556d15a519ef6f8d8c0c999f65187fcdcc285d15ed0e14673ea8
+pre_ir_sha256=09c0e30a3bcab18914e0a069bf9e45b3272f8589698b878d43b9eac44b2284fd
+lowered_ir_sha256=23186ab1ef6bb8d78edc077dd4f1c45bebabe41449b2de353bcdc12650c93a2a
+RESULT=FAIL failures=['g1reuse-seed7', 'g1reuse-seed1000']

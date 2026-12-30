@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>S2Host</AssemblyName>
+    <RootNamespace>S2Host</RootNamespace>
+    <!-- Stage-0 semantic DLL location; override with -p:S2SemanticDll=... (stage0-build.sh passes the evidence path). -->
+    <S2SemanticDll Condition="'$(S2SemanticDll)' == ''">../stage0-out/S2Semantic.dll</S2SemanticDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- #49 generated ANTLR parser side: reuse the existing prototype project (parser + AST + stdlib identity fact extraction; its binder and BirEmitter are NOT invoked). -->
+    <ProjectReference Include="../../csharp-frontend/src/Kolt.Frontend.Prototype/Kolt.Frontend.Prototype.csproj" />
+    <!-- Stage-0 product: the Kolt-authored semantic component (built by stage0-build.sh via scripts/kolt.sh). -->
+    <Reference Include="S2Semantic">
+      <HintPath>$(S2SemanticDll)</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

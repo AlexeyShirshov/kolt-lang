@@ -7,7 +7,7 @@ using Kolt.Bir;
 using Kolt.Bir.Lowering;
 using Kolt.Cir;
 
-// .NET EVENT IMPLEMENT/RAISE binding (§4.2/§4.3 of design-clr-event-model.md) — the Kotlin↔CLR relation for a Kotlin
+// .NET EVENT IMPLEMENT/RAISE binding (§4.2/§4.3 of docs/specs/compiler/interop/events.md) — the Kotlin↔CLR relation for a Kotlin
 // class that IMPLEMENTS a CLR interface event (`class ViewModelBase : INotifyPropertyChanged { override val
 // PropertyChanged by clrEvent() }`) or DECLARES a new one (`val clicked: ClrEvent<D> by clrEvent()`). Sibling of the
 // CONSUME pass ClrEventSubscriptionBinding.

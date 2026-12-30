@@ -1,0 +1,7 @@
+PRIMARY ACTUAL-RUN INDEPENDENCE ATTESTATION — step 59 accepted on recheck (N=59/r=1/n=2/3, incl. corrective attempt and evidence round), live host DB re-read this session (`~/.local/share/opencode/opencode.db`, session_message type='assistant', read-only):
+
+- Executor ses_d454d272cffe5ZBglPmRfVZfKQ ("Overlap GC with callback teardown", dir /home/alex/sources/kolt-lang-worktrees/issue-104-105): 177 assistant records, ALL agent=pdca-executor providerID=opencode-go modelID=muse-ember-1.1 variant=max; 0 errors.
+- CHECK ses_d4546c03bffeGv8B8bQcI2nn0R ("Verify GC callback teardown overlap"): 21 assistant records (initial + corrective/evidence rechecks), ALL agent=pdca-check providerID=openai modelID=gpt-6.2-sol variant=high; 0 errors.
+- No alternate model/variant or failover records in either session.
+
+Conclusion: DO and CHECK producers for the accepted step-59 candidate (incl. corrective attempt) used different models on actual runs — independence satisfied on actuals. Scope preserved: accepted = forced GC inside callback/teardown overlap with corrected handle-release order (rooted handle released exactly once only after trampoline return AND teardown join; the same frozen predicate rejects the saved n=1 traces precisely for early root release; forced-GC overlap and single resume preserved; executor checks 327/327 on the corrected candidate); second ordering under forced GC, concurrent ABA, other cross-thread combinations, migration, static ownership and #105 overall remain open (later steps).

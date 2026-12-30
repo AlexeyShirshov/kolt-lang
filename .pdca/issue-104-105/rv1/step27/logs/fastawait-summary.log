@@ -1,0 +1,7 @@
+# canonical fastawait runs recorded_utc=2026-12-27T18:04:24Z
+run=seed7-run1 exit=0 RESULT=OK mode=fastawait result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 allocRoots=1 releaseCount=1 queries=1 extracts=1
+run=seed7-run2 exit=0 RESULT=OK mode=fastawait result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 allocRoots=1 releaseCount=1 queries=1 extracts=1
+run=seed7-run3 exit=0 RESULT=OK mode=fastawait result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 allocRoots=1 releaseCount=1 queries=1 extracts=1
+run=seed0 exit=0 RESULT=OK mode=fastawait result=35 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 allocRoots=1 releaseCount=1 queries=1 extracts=1
+run=seed10 exit=0 RESULT=OK mode=fastawait result=45 seed=10 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 allocRoots=1 releaseCount=1 queries=1 extracts=1
+run=obtain exit=0 RESULT=OK mode=obtain handle=1 invocations=1 bridgeRead=1 allocRoots=1 releaseCount=1

@@ -1,0 +1,94 @@
+cell control:
+  runs=5
+  total_calls=58648617
+  stored_pairs=72738
+  forced_calls_per_run=[0, 0, 0, 0, 0]
+  gen_deltas_per_run=[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]
+  suspend_pairs_total=0
+  confirmed_in_pause_stored=0
+  edge_uncertain_stored=0
+  distinct_pause_windows_with_confirmed_attempt=0
+  negative_delay_anomalies=0
+  event_offset_width_ns_max=1527
+  native_clock_width_ns_max=40
+  delay_interval_width_ns_max=40
+  delay_confirmed_in_pause_ns=None
+  delay_edge_uncertain_ns=None
+  delay_outside_stored_ns={'n': 72738, 'min': 19, 'p50': 148, 'p99': 16013842, 'max': 44041829, 'mean': 391638.227}
+  delay_baseline_sample_ns={'n': 58735, 'min': 19, 'p50': 128, 'p99': 449, 'max': 1662, 'mean': 142.012}
+  entry_minus_innerR_confirmed_ns=None
+  entry_minus_outerR_confirmed_ns=None
+cell forced:
+  runs=5
+  total_calls=47204592
+  stored_pairs=61425
+  forced_calls_per_run=[172, 183, 183, 176, 167]
+  gen_deltas_per_run=[[172, 172, 172], [183, 183, 183], [183, 183, 183], [176, 176, 176], [167, 167, 167]]
+  suspend_pairs_total=881
+  confirmed_in_pause_stored=229
+  edge_uncertain_stored=16
+  distinct_pause_windows_with_confirmed_attempt=153
+  negative_delay_anomalies=0
+  event_offset_width_ns_max=1577
+  native_clock_width_ns_max=40
+  delay_interval_width_ns_max=40
+  delay_confirmed_in_pause_ns={'n': 229, 'min': 198164, 'p50': 16847124, 'p99': 185009571, 'max': 250105515, 'mean': 34051749.079}
+  delay_edge_uncertain_ns={'n': 16, 'min': 3322496, 'p50': 8816089, 'p99': 99921318, 'max': 99921318, 'mean': 29069936.5}
+  delay_outside_stored_ns={'n': 61180, 'min': 19, 'p50': 141, 'p99': 20865057, 'max': 307959234, 'mean': 807146.133}
+  delay_baseline_sample_ns={'n': 47261, 'min': 19, 'p50': 120, 'p99': 430, 'max': 1978, 'mean': 128.763}
+  entry_minus_innerR_confirmed_ns={'n': 229, 'min': 166067, 'p50': 16214317, 'p99': 184287958, 'max': 249411551, 'mean': 33364913.397}
+  entry_minus_outerR_confirmed_ns={'n': 229, 'min': 164501, 'p50': 16212740, 'p99': 184286419, 'max': 249410012, 'mean': 33363383.052}
+per-run:
+  r1-control: total=12456809 stored=15339 forcedCalls=0 gen=[0, 0, 0] suspend=0 conf=0 edge=0 windows_with_attempt=0 eventW=1478 clockW=38 offs=event[388792180229983, 388792180231461] clock[-19, 19]
+    entry-R=None
+  r1-forced: total=9561600 stored=12546 forcedCalls=172 gen=[172, 172, 172] suspend=172 conf=32 edge=2 windows_with_attempt=22 eventW=1465 clockW=38 offs=event[388793787132480, 388793787133945] clock[-19, 19]
+    entry-R={'n': 32, 'min': 255336, 'p50': 12487594, 'p99': 136585378, 'max': 136585378, 'mean': 28337945.562}
+  r2-control: total=11637703 stored=14544 forcedCalls=0 gen=[0, 0, 0] suspend=0 conf=0 edge=0 windows_with_attempt=0 eventW=1505 clockW=38 offs=event[388795319343977, 388795319345482] clock[-19, 19]
+    entry-R=None
+  r2-forced: total=9748303 stored=12855 forcedCalls=183 gen=[183, 183, 183] suspend=183 conf=54 edge=5 windows_with_attempt=38 eventW=1480 clockW=38 offs=event[388796802021298, 388796802022778] clock[-19, 19]
+    entry-R={'n': 54, 'min': 228343, 'p50': 15305140, 'p99': 114642009, 'max': 114642009, 'mean': 28373153.796}
+  r3-control: total=11337249 stored=14414 forcedCalls=0 gen=[0, 0, 0] suspend=0 conf=0 edge=0 windows_with_attempt=0 eventW=1527 clockW=38 offs=event[388798347200987, 388798347202514] clock[-19, 19]
+    entry-R=None
+  r3-forced: total=9330518 stored=12493 forcedCalls=183 gen=[183, 183, 183] suspend=183 conf=27 edge=3 windows_with_attempt=22 eventW=1539 clockW=38 offs=event[388799939601408, 388799939602947] clock[-19, 19]
+    entry-R={'n': 27, 'min': 273308, 'p50': 27197229, 'p99': 249411551, 'max': 249411551, 'mean': 49428471.074}
+  r4-control: total=11502097 stored=14175 forcedCalls=0 gen=[0, 0, 0] suspend=0 conf=0 edge=0 windows_with_attempt=0 eventW=1526 clockW=40 offs=event[388801454453111, 388801454454637] clock[-20, 20]
+    entry-R=None
+  r4-forced: total=8956671 stored=11480 forcedCalls=176 gen=[176, 176, 176] suspend=176 conf=76 edge=3 windows_with_attempt=41 eventW=1566 clockW=40 offs=event[388802981957530, 388802981959096] clock[-20, 20]
+    entry-R={'n': 76, 'min': 166067, 'p50': 19751391, 'p99': 207313004, 'max': 207313004, 'mean': 35718809.447}
+  r5-control: total=11714759 stored=14266 forcedCalls=0 gen=[0, 0, 0] suspend=0 conf=0 edge=0 windows_with_attempt=0 eventW=1514 clockW=40 offs=event[388804535863976, 388804535865490] clock[-20, 20]
+    entry-R=None
+  r5-forced: total=9607500 stored=12051 forcedCalls=167 gen=[167, 167, 167] suspend=167 conf=40 edge=3 windows_with_attempt=30 eventW=1577 clockW=40 offs=event[388806091145050, 388806091146627] clock[-20, 20]
+    entry-R={'n': 40, 'min': 263314, 'p50': 14529430, 'p99': 172383379, 'max': 172383379, 'mean': 28810059.2}
+stampcost:
+  empty={'n_reps': 15, 'ns_per_op': {'n': 15, 'min': 0.238515, 'p50': 0.243712, 'p99': 0.549859, 'max': 0.549859, 'mean': 0.304}}
+  stamp={'n_reps': 15, 'ns_per_op': {'n': 15, 'min': 23.265462, 'p50': 23.646815, 'p99': 27.208644, 'max': 27.208644, 'mean': 23.928}}
+  stopwatch={'n_reps': 15, 'ns_per_op': {'n': 15, 'min': 22.90193, 'p50': 23.160129, 'p99': 24.872745, 'max': 24.872745, 'mean': 23.442}}
+hashes:
+  samples/mixedsync.kolt sha256=cff9a13d99b04bab3d82db5ff9335cb85da7e33d928af590d439b8d02b0b38fb size=202
+  compiler/kolt_callback_native.py sha256=e8e4bcaea129aa17fa8dc23ebcf9aede840c45ce0b485a70f69f83fc70e6fc20 size=38667
+  bridge/bridge.c sha256=ff26cd143b6647f7f02d6d678d5ec2d3521d654c600c3470de249889529fe526 size=2575
+  fixture/SyncProbe.cs sha256=afdbca875df0e1afd3b12cbf3c342cc14262efeba3b40262c6808a45ec817c13 size=994
+  fixture/InteropProbe.csproj sha256=652f986a8d2bc70d925fd6b11ba86c43dddc889849cdfcd7f301edcf67b4d8a1 size=427
+  host/Program.cs sha256=679631bb8f7dc8651cae1bf71bcd2de7f70ef38107bcc8b3c82f4317bec46d2c size=13561
+  host/CallbackHost.csproj sha256=18356ae5f910311b7d39cf3b98138f7fcd87f6b6d0639ca4687ea60f66a4d9ea size=900
+  inspector/Program.cs sha256=269729fa8b59cf3e7cd946fba9b4d8b1ee5a5093eaff81bb9bb474d516adc7d9 size=7375
+  inspector/Step43Inspector.csproj sha256=0493f3103fbfae92e1dada8c3810115f8243a9faa2b2edce112be82beebdd780 size=380
+  run_step43.py sha256=dcf4cea78f30d61fdad62c719f7cfc4ada752e679ddb3703835f449bd85a31d5 size=16557
+  analyze43.py sha256=4fbb291d95d7ccc2f85ef882aa3426fe24b05ae1ed81acb43157f760ab95fc32 size=12135
+  build/mixedsync.ll sha256=27383161967886ffe4d529793b93514ba58e542013354f7e08170eb41935abba size=3225
+  build/libcallbacksync.so sha256=ee3d4ebcf0180e9f034dec90fd837f506b149779619ae82fac7e51c735d57304 size=16752
+  build/generated/ManagedCaller.cs sha256=41cc99cd264d47812246f7221e748723a05eebadb3601cd8505789257d13c8ca size=1199
+  build/metadata-descriptor.json sha256=9e16c62b832699c1208cf9a678d5c25a8bff1b3de85369648dd8448dac0eb574 size=202
+  build/mixedsync-capability.json sha256=83046131951249361dc60d97d43c4b4deabd5bd66753b5f975f57d87827edd2e size=623
+  logs/analysis43.json sha256=10ee4682dcbc04cda4dd9c67855ec878eccd686c97283e876c31855d86695407 size=21290
+  logs/analysis43-summary.log sha256=48b1d9edc80b8c92103fb023ec1cd1e64e02a1994bf156235627b8a27a5ad1ce size=1949
+  logs/host-verify.log sha256=1013796736f519b53108465ca338b8652cab5d330b03e62f2580132e3921310a size=693
+  logs/il-inspector-generated.log sha256=53b03678cd420a93feb0e44084f8c8559778b6046f931f9fb163ba574d54cccc size=1458
+  logs/il-inspector-host.log sha256=6c4814fe4e597e1ebb7ce535d558c25bf8e10e209d77c8848c1d9fdb945ddcb5 size=49548
+  logs/metadata-inspector-generated.log sha256=97f45683c7b072a795d1ed7e6fb8046236898c4302723b3086ce65e8762a1fe8 size=1120
+  logs/metadata-inspector-host.log sha256=a16b629610ffc7501b0e1a85be3979650dd185ce18a0023e5047d63ff76842b9 size=7821
+  logs/metadata-inspector-fixture.log sha256=c3fe753e5b162733cc2150e1e3d1dd785d365a693f0b897e36881c8b92746da7 size=1084
+  logs/generated-managed-source.log sha256=d6602ea959055c45d766259a5c176c3d4a932fec80feadf65490a014da50bde2 size=1785
+  logs/unsupported-summary.log sha256=d30c0f9042dae80d7863593e5796674319481cc3b2be4c243d0a3c8057a1577b size=830
+  logs/opt-verify-mixedsync.log sha256=88c0a03c2b9360f407d9795f12ff82f9fb4026d16f48b03c4480902890a9bb0e size=530
+  logs/artifact-manifest.log sha256=d5db50fd1d84a5d5588d2b0b7526b8ba68533159a7f4d9d32d7cd18d18c04abc size=6191

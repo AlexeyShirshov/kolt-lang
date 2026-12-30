@@ -1,0 +1,9 @@
+# run compile-int-v1.log
+recorded_utc_start=2026-12-27T20:16:22Z
+recorded_utc_end=2026-12-27T20:16:22Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/compiler/kolt_late_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/samples/int-v1.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step34/build/int-v1.ll']
+exit=0
+--- stdout ---
+
+--- stderr ---

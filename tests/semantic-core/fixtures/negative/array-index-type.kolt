@@ -1,0 +1,5 @@
+fun badIndex(): Int {
+    val data = IntArray(2)
+    data[true] = 7
+    return data[0]
+}

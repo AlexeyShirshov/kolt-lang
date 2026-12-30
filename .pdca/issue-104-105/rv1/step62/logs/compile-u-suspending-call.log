@@ -1,0 +1,10 @@
+# run compile-u-suspending-call.log
+recorded_utc_start=2026-12-28T04:25:43Z
+recorded_utc_end=2026-12-28T04:25:43Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/compiler/kolt_fault_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/samples/u-suspending-call.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/build/u-suspending-call.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step62/build/metadata-descriptor.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported: suspension-capable call(s) ['readValue'] inside direct-await function 'caller' are outside the Step 31 subset (the await itself is the only suspend point in this function) (in u-suspending-call.kolt)

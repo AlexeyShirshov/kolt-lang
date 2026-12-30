@@ -1,0 +1,269 @@
+{
+  "sample": "lendoutcome.kolt",
+  "functions": [
+    {
+      "name": "acquireShared",
+      "region": "native",
+      "lend": null,
+      "params": [
+        {
+          "name": "buf",
+          "type": "Ptr"
+        },
+        {
+          "name": "len",
+          "type": "Int"
+        }
+      ]
+    },
+    {
+      "name": "acquireMutable",
+      "region": "native",
+      "lend": null,
+      "params": [
+        {
+          "name": "buf",
+          "type": "Ptr"
+        },
+        {
+          "name": "len",
+          "type": "Int"
+        }
+      ]
+    },
+    {
+      "name": "releaseLend",
+      "region": "native",
+      "lend": null,
+      "params": [
+        {
+          "name": "token",
+          "type": "Int"
+        }
+      ]
+    },
+    {
+      "name": "sharedRead",
+      "region": "native",
+      "lend": null,
+      "params": [
+        {
+          "name": "buf",
+          "type": "Ptr"
+        },
+        {
+          "name": "len",
+          "type": "Int"
+        },
+        {
+          "name": "token",
+          "type": "Int"
+        }
+      ]
+    },
+    {
+      "name": "mutableAdd",
+      "region": "native",
+      "lend": null,
+      "params": [
+        {
+          "name": "buf",
+          "type": "Ptr"
+        },
+        {
+          "name": "len",
+          "type": "Int"
+        },
+        {
+          "name": "token",
+          "type": "Int"
+        },
+        {
+          "name": "delta",
+          "type": "Int"
+        }
+      ]
+    },
+    {
+      "name": "sharedCaller",
+      "region": "managed",
+      "lend": "shared",
+      "params": [
+        {
+          "name": "buf",
+          "type": "Ptr"
+        },
+        {
+          "name": "len",
+          "type": "Int"
+        }
+      ]
+    },
+    {
+      "name": "mutableCaller",
+      "region": "managed",
+      "lend": "mutable",
+      "params": [
+        {
+          "name": "buf",
+          "type": "Ptr"
+        },
+        {
+          "name": "len",
+          "type": "Int"
+        },
+        {
+          "name": "delta",
+          "type": "Int"
+        }
+      ]
+    },
+    {
+      "name": "probeRead",
+      "region": "managed",
+      "lend": null,
+      "params": [
+        {
+          "name": "buf",
+          "type": "Ptr"
+        },
+        {
+          "name": "len",
+          "type": "Int"
+        },
+        {
+          "name": "token",
+          "type": "Int"
+        }
+      ]
+    },
+    {
+      "name": "probeWrite",
+      "region": "managed",
+      "lend": null,
+      "params": [
+        {
+          "name": "buf",
+          "type": "Ptr"
+        },
+        {
+          "name": "len",
+          "type": "Int"
+        },
+        {
+          "name": "token",
+          "type": "Int"
+        },
+        {
+          "name": "delta",
+          "type": "Int"
+        }
+      ]
+    },
+    {
+      "name": "probeAcquireShared",
+      "region": "managed",
+      "lend": null,
+      "params": [
+        {
+          "name": "buf",
+          "type": "Ptr"
+        },
+        {
+          "name": "len",
+          "type": "Int"
+        }
+      ]
+    },
+    {
+      "name": "probeAcquireMutable",
+      "region": "managed",
+      "lend": null,
+      "params": [
+        {
+          "name": "buf",
+          "type": "Ptr"
+        },
+        {
+          "name": "len",
+          "type": "Int"
+        }
+      ]
+    },
+    {
+      "name": "probeRelease",
+      "region": "managed",
+      "lend": null,
+      "params": [
+        {
+          "name": "token",
+          "type": "Int"
+        }
+      ]
+    }
+  ],
+  "managed": [
+    {
+      "name": "sharedCaller",
+      "lend": "shared",
+      "target": "sharedRead",
+      "token_idx": 2
+    },
+    {
+      "name": "mutableCaller",
+      "lend": "mutable",
+      "target": "mutableAdd",
+      "token_idx": 2
+    },
+    {
+      "name": "probeRead",
+      "lend": null,
+      "target": "sharedRead",
+      "token_idx": null
+    },
+    {
+      "name": "probeWrite",
+      "lend": null,
+      "target": "mutableAdd",
+      "token_idx": null
+    },
+    {
+      "name": "probeAcquireShared",
+      "lend": null,
+      "target": "acquireShared",
+      "token_idx": null
+    },
+    {
+      "name": "probeAcquireMutable",
+      "lend": null,
+      "target": "acquireMutable",
+      "token_idx": null
+    },
+    {
+      "name": "probeRelease",
+      "lend": null,
+      "target": "releaseLend",
+      "token_idx": null
+    }
+  ],
+  "guard_call_sites": {
+    "lend_acquire_shared": 1,
+    "lend_acquire_mutable": 1,
+    "lend_release": 1,
+    "lend_check_read": 3,
+    "lend_check_write": 1
+  },
+  "kernel_trace_call_sites": {
+    "lend_trace_kernel_mutable": 1,
+    "lend_trace_kernel_shared": 1
+  },
+  "deny_return_codes": {
+    "read": -11,
+    "write": -12
+  },
+  "lend_outcome_codes": {
+    "success": 0,
+    "acquire_denied": 1
+  },
+  "lend_outcome_contract": "generated @lend callers return payload Int and assign out outcome (0 success / 1 acquire-denied) on every path; branch basis token/outcome only, payload never compared; dummy payload 0 on acquire-denied is meaningless; no successful Int value excluded (former payload-sentinel encoding removed)"
+}

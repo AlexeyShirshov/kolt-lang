@@ -1,0 +1,9 @@
+# run compile-migrationawait.log
+recorded_utc_start=2026-12-28T05:39:00Z
+recorded_utc_end=2026-12-28T05:39:00Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step67/compiler/kolt_cancel_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step67/samples/migrationawait.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step67/build/migrationawait.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step67/build/metadata-descriptor.json', '--capability-report', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step67/build/cancelawait-capability.json']
+exit=0
+--- stdout ---
+
+--- stderr ---

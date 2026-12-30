@@ -1,0 +1,5 @@
+fun compute(a: Int, b: Int): Int {
+    val u = a + b * 2
+    val t = u - a
+    return t * 4
+}

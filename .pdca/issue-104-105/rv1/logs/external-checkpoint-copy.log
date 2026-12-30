@@ -1,0 +1,18 @@
+external checkpoint copy — evidence record (written separately; status NOT changed after final copy)
+
+source:      /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+destination: /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+mode: copy (not move)
+sha256 source:      a9e5d446e800fc1dde19f17624d4c6bf9467ccdc951e703f953b96e95280b9f6
+sha256 destination: a9e5d446e800fc1dde19f17624d4c6bf9467ccdc951e703f953b96e95280b9f6
+hashes equal at copy time: yes
+mkdir command: mkdir -p /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint
+mkdir exit: 0
+copy command: cp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+copy exit: 0
+UTC timestamp (observed immediately after copy in same shell call): 2026-12-27T08:56:06Z
+authorization: PRIMARY INPUT in driver dispatch (evidence round 1); exactly this external write, after b3-current-paths observation pinned and candidate frozen for recheck
+preconditions recorded in status before copy: planned point with pending attestation (§Checkpoint external paragraph + Progress log 2026-12-27T08:55:58Z)
+attestation: PENDING — primary to independently read both files and attest; B4 is NOT attested by this record
+ready recheck receipt: NOT sent before attestation (per dispatch); previously ready receipt .pdca/issue-104-105/rv1/check-receipt-step1-ready.md retained unchanged
+no other external writes performed in this dispatch

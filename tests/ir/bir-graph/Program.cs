@@ -488,7 +488,7 @@ static class LogicalBirValue
 {
     // The maintained model, not a heuristic that parses arbitrary strings,
     // identifies the few frozen type facts whose current wire form is text.
-    static readonly HashSet<string> FrozenTypeFields = JsonNode.Parse(File.ReadAllText("docs/bir-cir.schema.json"))!["$defs"]!
+    static readonly HashSet<string> FrozenTypeFields = JsonNode.Parse(File.ReadAllText("docs/specs/compiler/ir/bir-cir.schema.json"))!["$defs"]!
         .AsObject().SelectMany(definition => new[] {
             definition.Value?["properties"] as JsonObject,
             definition.Value?["x-kolt-model"]?["loweringProperties"] as JsonObject,

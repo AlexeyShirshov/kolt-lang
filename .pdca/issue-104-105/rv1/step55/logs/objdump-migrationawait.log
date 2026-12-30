@@ -1,0 +1,827 @@
+# run objdump-migrationawait.log
+recorded_utc_start=2026-12-28T02:27:58Z
+recorded_utc_end=2026-12-28T02:27:58Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/build/migrationawait.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step55/build/migrationawait.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <kolt_coro_done>:
+       0: 48 8b 07                     	movq	(%rdi), %rax
+       3: 48 85 c0                     	testq	%rax, %rax
+       6: 0f 94 c0                     	sete	%al
+       9: c3                           	retq
+       a: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+
+0000000000000010 <kolt_coro_is_done>:
+      10: 50                           	pushq	%rax
+      11: e8 00 00 00 00               	callq	0x16 <kolt_coro_is_done+0x6>
+      16: 24 01                        	andb	$1, %al
+      18: 0f b6 c0                     	movzbl	%al, %eax
+      1b: 59                           	popq	%rcx
+      1c: c3                           	retq
+      1d: 0f 1f 00                     	nopl	(%rax)
+
+0000000000000020 <kolt_coro_destroy>:
+      20: 50                           	pushq	%rax
+      21: 48 89 f8                     	movq	%rdi, %rax
+      24: 48 89 c7                     	movq	%rax, %rdi
+      27: ff 50 08                     	callq	*8(%rax)
+      2a: 58                           	popq	%rax
+      2b: c3                           	retq
+      2c: 0f 1f 40 00                  	nopl	(%rax)
+
+0000000000000030 <kolt_token_try_claim_resume>:
+      30: 48 83 ec 38                  	subq	$56, %rsp
+      34: 48 89 7c 24 18               	movq	%rdi, 24(%rsp)
+      39: 89 74 24 24                  	movl	%esi, 36(%rsp)
+      3d: 48 89 54 24 28               	movq	%rdx, 40(%rsp)
+      42: 48 89 4c 24 30               	movq	%rcx, 48(%rsp)
+      47: 8b 47 20                     	movl	32(%rdi), %eax
+      4a: 8b 4f 24                     	movl	36(%rdi), %ecx
+      4d: 85 c0                        	testl	%eax, %eax
+      4f: 0f 95 c0                     	setne	%al
+      52: 85 c9                        	testl	%ecx, %ecx
+      54: 0f 95 c1                     	setne	%cl
+      57: 20 c8                        	andb	%cl, %al
+      59: a8 01                        	testb	$1, %al
+      5b: 75 48                        	jne	0xa5 <kolt_token_try_claim_resume+0x75>
+      5d: 8b 44 24 24                  	movl	36(%rsp), %eax
+      61: 83 f8 01                     	cmpl	$1, %eax
+      64: 75 11                        	jne	0x77 <kolt_token_try_claim_resume+0x47>
+      66: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+      6b: bf 04 00 00 00               	movl	$4, %edi
+      70: e8 00 00 00 00               	callq	0x75 <kolt_token_try_claim_resume+0x45>
+      75: eb 16                        	jmp	0x8d <kolt_token_try_claim_resume+0x5d>
+      77: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+      7c: bf 05 00 00 00               	movl	$5, %edi
+      81: e8 00 00 00 00               	callq	0x86 <kolt_token_try_claim_resume+0x56>
+      86: eb 05                        	jmp	0x8d <kolt_token_try_claim_resume+0x5d>
+      88: 48 83 c4 38                  	addq	$56, %rsp
+      8c: c3                           	retq
+      8d: 48 8b 44 24 30               	movq	48(%rsp), %rax
+      92: 48 8b 4c 24 28               	movq	40(%rsp), %rcx
+      97: c7 01 00 00 00 00            	movl	$0, (%rcx)
+      9d: c7 00 01 00 00 00            	movl	$1, (%rax)
+      a3: eb e3                        	jmp	0x88 <kolt_token_try_claim_resume+0x58>
+      a5: 48 8b 4c 24 18               	movq	24(%rsp), %rcx
+      aa: 31 c0                        	xorl	%eax, %eax
+      ac: ba 01 00 00 00               	movl	$1, %edx
+      b1: f0                           	lock
+      b2: 0f b1 51 18                  	cmpxchgl	%edx, 24(%rcx)
+      b6: 0f 94 c1                     	sete	%cl
+      b9: 83 f8 00                     	cmpl	$0, %eax
+      bc: 74 14                        	je	0xd2 <kolt_token_try_claim_resume+0xa2>
+      be: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+      c3: bf 09 00 00 00               	movl	$9, %edi
+      c8: e8 00 00 00 00               	callq	0xcd <kolt_token_try_claim_resume+0x9d>
+      cd: e9 9f 00 00 00               	jmp	0x171 <kolt_token_try_claim_resume+0x141>
+      d2: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+      d7: 8b 44 24 24                  	movl	36(%rsp), %eax
+      db: 89 46 28                     	movl	%eax, 40(%rsi)
+      de: c7 46 2c 01 00 00 00         	movl	$1, 44(%rsi)
+      e5: bf 06 00 00 00               	movl	$6, %edi
+      ea: e8 00 00 00 00               	callq	0xef <kolt_token_try_claim_resume+0xbf>
+      ef: 48 8b 44 24 18               	movq	24(%rsp), %rax
+      f4: 48 8b 00                     	movq	(%rax), %rax
+      f7: 48 89 44 24 10               	movq	%rax, 16(%rsp)
+      fc: 48 83 38 00                  	cmpq	$0, (%rax)
+     100: 74 0a                        	je	0x10c <kolt_token_try_claim_resume+0xdc>
+     102: 48 8b 44 24 10               	movq	16(%rsp), %rax
+     107: 48 89 c7                     	movq	%rax, %rdi
+     10a: ff 10                        	callq	*(%rax)
+     10c: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+     111: 48 8b 44 24 10               	movq	16(%rsp), %rax
+     116: 48 83 38 00                  	cmpq	$0, (%rax)
+     11a: 0f 94 c0                     	sete	%al
+     11d: 24 01                        	andb	$1, %al
+     11f: 0f b6 c0                     	movzbl	%al, %eax
+     122: 89 46 1c                     	movl	%eax, 28(%rsi)
+     125: bf 02 00 00 00               	movl	$2, %edi
+     12a: e8 00 00 00 00               	callq	0x12f <kolt_token_try_claim_resume+0xff>
+     12f: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     134: 48 8b 40 08                  	movq	8(%rax), %rax
+     138: 48 89 44 24 08               	movq	%rax, 8(%rsp)
+     13d: 48 83 f8 00                  	cmpq	$0, %rax
+     141: 74 15                        	je	0x158 <kolt_token_try_claim_resume+0x128>
+     143: 48 8b 44 24 08               	movq	8(%rsp), %rax
+     148: 48 83 38 00                  	cmpq	$0, (%rax)
+     14c: 74 0a                        	je	0x158 <kolt_token_try_claim_resume+0x128>
+     14e: 48 8b 44 24 08               	movq	8(%rsp), %rax
+     153: 48 89 c7                     	movq	%rax, %rdi
+     156: ff 10                        	callq	*(%rax)
+     158: 48 8b 74 24 18               	movq	24(%rsp), %rsi
+     15d: bf 03 00 00 00               	movl	$3, %edi
+     162: e8 00 00 00 00               	callq	0x167 <kolt_token_try_claim_resume+0x137>
+     167: 48 8b 7c 24 18               	movq	24(%rsp), %rdi
+     16c: e8 00 00 00 00               	callq	0x171 <kolt_token_try_claim_resume+0x141>
+     171: 48 8b 44 24 30               	movq	48(%rsp), %rax
+     176: 48 8b 4c 24 28               	movq	40(%rsp), %rcx
+     17b: 48 8b 54 24 18               	movq	24(%rsp), %rdx
+     180: 8b 52 10                     	movl	16(%rdx), %edx
+     183: 89 11                        	movl	%edx, (%rcx)
+     185: c7 00 00 00 00 00            	movl	$0, (%rax)
+     18b: e9 f8 fe ff ff               	jmp	0x88 <kolt_token_try_claim_resume+0x58>
+
+0000000000000190 <kolt_resume_token>:
+     190: 48 83 ec 28                  	subq	$40, %rsp
+     194: 48 89 7c 24 08               	movq	%rdi, 8(%rsp)
+     199: 48 89 74 24 10               	movq	%rsi, 16(%rsp)
+     19e: 48 89 54 24 18               	movq	%rdx, 24(%rsp)
+     1a3: c7 06 00 00 00 00            	movl	$0, (%rsi)
+     1a9: c7 02 02 00 00 00            	movl	$2, (%rdx)
+     1af: e8 00 00 00 00               	callq	0x1b4 <kolt_resume_token+0x24>
+     1b4: 48 89 44 24 20               	movq	%rax, 32(%rsp)
+     1b9: 48 83 f8 00                  	cmpq	$0, %rax
+     1bd: 75 0f                        	jne	0x1ce <kolt_resume_token+0x3e>
+     1bf: 48 8b 7c 24 08               	movq	8(%rsp), %rdi
+     1c4: e8 00 00 00 00               	callq	0x1c9 <kolt_resume_token+0x39>
+     1c9: 48 83 c4 28                  	addq	$40, %rsp
+     1cd: c3                           	retq
+     1ce: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     1d3: e8 00 00 00 00               	callq	0x1d8 <kolt_resume_token+0x48>
+     1d8: 89 44 24 04                  	movl	%eax, 4(%rsp)
+     1dc: 83 f8 01                     	cmpl	$1, %eax
+     1df: 74 35                        	je	0x216 <kolt_resume_token+0x86>
+     1e1: 8b 44 24 04                  	movl	4(%rsp), %eax
+     1e5: 83 f8 02                     	cmpl	$2, %eax
+     1e8: 74 2c                        	je	0x216 <kolt_resume_token+0x86>
+     1ea: 8b 44 24 04                  	movl	4(%rsp), %eax
+     1ee: 83 f8 00                     	cmpl	$0, %eax
+     1f1: 75 0f                        	jne	0x202 <kolt_resume_token+0x72>
+     1f3: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     1f8: e8 00 00 00 00               	callq	0x1fd <kolt_resume_token+0x6d>
+     1fd: 48 83 c4 28                  	addq	$40, %rsp
+     201: c3                           	retq
+     202: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     207: be 01 00 00 00               	movl	$1, %esi
+     20c: e8 00 00 00 00               	callq	0x211 <kolt_resume_token+0x81>
+     211: 48 83 c4 28                  	addq	$40, %rsp
+     215: c3                           	retq
+     216: 48 8b 74 24 20               	movq	32(%rsp), %rsi
+     21b: bf 01 00 00 00               	movl	$1, %edi
+     220: 89 3c 24                     	movl	%edi, (%rsp)
+     223: e8 00 00 00 00               	callq	0x228 <kolt_resume_token+0x98>
+     228: 8b 04 24                     	movl	(%rsp), %eax
+     22b: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     230: 48 8b 54 24 10               	movq	16(%rsp), %rdx
+     235: 48 8b 4c 24 18               	movq	24(%rsp), %rcx
+     23a: 87 47 20                     	xchgl	%eax, 32(%rdi)
+     23d: 0f ae f0                     	mfence
+     240: be 01 00 00 00               	movl	$1, %esi
+     245: e8 e6 fd ff ff               	callq	0x30 <kolt_token_try_claim_resume>
+     24a: 48 83 c4 28                  	addq	$40, %rsp
+     24e: c3                           	retq
+     24f: 90                           	nop
+
+0000000000000250 <kolt_token_ack_yield>:
+     250: 48 83 ec 28                  	subq	$40, %rsp
+     254: 48 89 7c 24 08               	movq	%rdi, 8(%rsp)
+     259: 48 89 74 24 10               	movq	%rsi, 16(%rsp)
+     25e: 48 89 54 24 18               	movq	%rdx, 24(%rsp)
+     263: c7 06 00 00 00 00            	movl	$0, (%rsi)
+     269: c7 02 02 00 00 00            	movl	$2, (%rdx)
+     26f: e8 00 00 00 00               	callq	0x274 <kolt_token_ack_yield+0x24>
+     274: 48 89 44 24 20               	movq	%rax, 32(%rsp)
+     279: 48 83 f8 00                  	cmpq	$0, %rax
+     27d: 75 0f                        	jne	0x28e <kolt_token_ack_yield+0x3e>
+     27f: 48 8b 7c 24 08               	movq	8(%rsp), %rdi
+     284: e8 00 00 00 00               	callq	0x289 <kolt_token_ack_yield+0x39>
+     289: 48 83 c4 28                  	addq	$40, %rsp
+     28d: c3                           	retq
+     28e: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     293: e8 00 00 00 00               	callq	0x298 <kolt_token_ack_yield+0x48>
+     298: a8 01                        	testb	$1, %al
+     29a: 75 02                        	jne	0x29e <kolt_token_ack_yield+0x4e>
+     29c: eb 14                        	jmp	0x2b2 <kolt_token_ack_yield+0x62>
+     29e: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     2a3: be 02 00 00 00               	movl	$2, %esi
+     2a8: e8 00 00 00 00               	callq	0x2ad <kolt_token_ack_yield+0x5d>
+     2ad: 48 83 c4 28                  	addq	$40, %rsp
+     2b1: c3                           	retq
+     2b2: 48 8b 74 24 20               	movq	32(%rsp), %rsi
+     2b7: bf 0b 00 00 00               	movl	$11, %edi
+     2bc: e8 00 00 00 00               	callq	0x2c1 <kolt_token_ack_yield+0x71>
+     2c1: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     2c6: 48 8b 54 24 10               	movq	16(%rsp), %rdx
+     2cb: 48 8b 4c 24 18               	movq	24(%rsp), %rcx
+     2d0: b8 01 00 00 00               	movl	$1, %eax
+     2d5: 87 47 24                     	xchgl	%eax, 36(%rdi)
+     2d8: 0f ae f0                     	mfence
+     2db: be 02 00 00 00               	movl	$2, %esi
+     2e0: e8 4b fd ff ff               	callq	0x30 <kolt_token_try_claim_resume>
+     2e5: 48 83 c4 28                  	addq	$40, %rsp
+     2e9: c3                           	retq
+     2ea: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+
+00000000000002f0 <readValue.coro>:
+     2f0: 48 83 ec 48                  	subq	$72, %rsp
+     2f4: 89 7c 24 2c                  	movl	%edi, 44(%rsp)
+     2f8: 48 89 74 24 20               	movq	%rsi, 32(%rsp)
+     2fd: b8 28 00 00 00               	movl	$40, %eax
+     302: 89 c0                        	movl	%eax, %eax
+     304: 89 c7                        	movl	%eax, %edi
+     306: e8 00 00 00 00               	callq	0x30b <readValue.coro+0x1b>
+     30b: 48 8b 74 24 20               	movq	32(%rsp), %rsi
+     310: 8b 7c 24 2c                  	movl	44(%rsp), %edi
+     314: 48 89 c1                     	movq	%rax, %rcx
+     317: 48 89 4c 24 38               	movq	%rcx, 56(%rsp)
+     31c: 48 89 c8                     	movq	%rcx, %rax
+     31f: 48 89 44 24 30               	movq	%rax, 48(%rsp)
+     324: 48 b8 00 00 00 00 00 00 00 00	movabsq	$0, %rax
+     32e: 48 89 01                     	movq	%rax, (%rcx)
+     331: 41 b0 01                     	movb	$1, %r8b
+     334: 48 b8 00 00 00 00 00 00 00 00	movabsq	$0, %rax
+     33e: 48 ba 00 00 00 00 00 00 00 00	movabsq	$0, %rdx
+     348: 41 f6 c0 01                  	testb	$1, %r8b
+     34c: 48 0f 45 c2                  	cmovneq	%rdx, %rax
+     350: 48 89 41 08                  	movq	%rax, 8(%rcx)
+     354: 48 89 71 10                  	movq	%rsi, 16(%rcx)
+     358: 89 79 20                     	movl	%edi, 32(%rcx)
+     35b: c6 41 24 00                  	movb	$0, 36(%rcx)
+     35f: 48 8b 41 10                  	movq	16(%rcx), %rax
+     363: 48 89 08                     	movq	%rcx, (%rax)
+     366: e8 00 00 00 00               	callq	0x36b <readValue.coro+0x7b>
+     36b: 48 89 c7                     	movq	%rax, %rdi
+     36e: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     373: 48 89 7c 24 40               	movq	%rdi, 64(%rsp)
+     378: 48 89 78 18                  	movq	%rdi, 24(%rax)
+     37c: e8 00 00 00 00               	callq	0x381 <readValue.coro+0x91>
+     381: 83 f8 00                     	cmpl	$0, %eax
+     384: 74 4d                        	je	0x3d3 <readValue.coro+0xe3>
+     386: 48 8b 44 24 30               	movq	48(%rsp), %rax
+     38b: 48 8b 7c 24 40               	movq	64(%rsp), %rdi
+     390: 48 8b 48 10                  	movq	16(%rax), %rcx
+     394: 48 89 4c 24 18               	movq	%rcx, 24(%rsp)
+     399: 8b 40 20                     	movl	32(%rax), %eax
+     39c: 89 44 24 10                  	movl	%eax, 16(%rsp)
+     3a0: e8 00 00 00 00               	callq	0x3a5 <readValue.coro+0xb5>
+     3a5: 48 8b 7c 24 40               	movq	64(%rsp), %rdi
+     3aa: 89 44 24 14                  	movl	%eax, 20(%rsp)
+     3ae: e8 00 00 00 00               	callq	0x3b3 <readValue.coro+0xc3>
+     3b3: 8b 54 24 10                  	movl	16(%rsp), %edx
+     3b7: 8b 74 24 14                  	movl	20(%rsp), %esi
+     3bb: 48 8b 4c 24 18               	movq	24(%rsp), %rcx
+     3c0: 48 8b 44 24 30               	movq	48(%rsp), %rax
+     3c5: 01 f2                        	addl	%esi, %edx
+     3c7: 89 51 10                     	movl	%edx, 16(%rcx)
+     3ca: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     3d1: eb 22                        	jmp	0x3f5 <readValue.coro+0x105>
+     3d3: 48 8b 7c 24 40               	movq	64(%rsp), %rdi
+     3d8: 48 8b 44 24 30               	movq	48(%rsp), %rax
+     3dd: 48 8b 70 10                  	movq	16(%rax), %rsi
+     3e1: 48 89 74 24 08               	movq	%rsi, 8(%rsp)
+     3e6: e8 00 00 00 00               	callq	0x3eb <readValue.coro+0xfb>
+     3eb: 48 8b 7c 24 08               	movq	8(%rsp), %rdi
+     3f0: e8 00 00 00 00               	callq	0x3f5 <readValue.coro+0x105>
+     3f5: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     3fa: 48 83 c4 48                  	addq	$72, %rsp
+     3fe: c3                           	retq
+     3ff: 90                           	nop
+
+0000000000000400 <caller.coro>:
+     400: 48 83 ec 28                  	subq	$40, %rsp
+     404: 89 7c 24 14                  	movl	%edi, 20(%rsp)
+     408: 48 89 74 24 08               	movq	%rsi, 8(%rsp)
+     40d: b8 20 00 00 00               	movl	$32, %eax
+     412: 89 c0                        	movl	%eax, %eax
+     414: 89 c7                        	movl	%eax, %edi
+     416: e8 00 00 00 00               	callq	0x41b <caller.coro+0x1b>
+     41b: 48 8b 74 24 08               	movq	8(%rsp), %rsi
+     420: 8b 7c 24 14                  	movl	20(%rsp), %edi
+     424: 48 89 44 24 18               	movq	%rax, 24(%rsp)
+     429: 48 89 c1                     	movq	%rax, %rcx
+     42c: 48 89 4c 24 20               	movq	%rcx, 32(%rsp)
+     431: 48 b9 00 00 00 00 00 00 00 00	movabsq	$0, %rcx
+     43b: 48 89 08                     	movq	%rcx, (%rax)
+     43e: 41 b0 01                     	movb	$1, %r8b
+     441: 48 b9 00 00 00 00 00 00 00 00	movabsq	$0, %rcx
+     44b: 48 ba 00 00 00 00 00 00 00 00	movabsq	$0, %rdx
+     455: 41 f6 c0 01                  	testb	$1, %r8b
+     459: 48 0f 45 ca                  	cmovneq	%rdx, %rcx
+     45d: 48 89 48 08                  	movq	%rcx, 8(%rax)
+     461: 48 89 70 10                  	movq	%rsi, 16(%rax)
+     465: 89 78 18                     	movl	%edi, 24(%rax)
+     468: c6 40 1c 00                  	movb	$0, 28(%rax)
+     46c: 48 8b 70 10                  	movq	16(%rax), %rsi
+     470: 8b 78 18                     	movl	24(%rax), %edi
+     473: 48 89 46 08                  	movq	%rax, 8(%rsi)
+     477: e8 00 00 00 00               	callq	0x47c <caller.coro+0x7c>
+     47c: 48 83 38 00                  	cmpq	$0, (%rax)
+     480: 75 17                        	jne	0x499 <caller.coro+0x99>
+     482: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     487: 48 8b 48 10                  	movq	16(%rax), %rcx
+     48b: c7 41 14 01 00 00 00         	movl	$1, 20(%rcx)
+     492: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     499: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     49e: 48 83 c4 28                  	addq	$40, %rsp
+     4a2: c3                           	retq
+     4a3: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+     4ad: 0f 1f 00                     	nopl	(%rax)
+
+00000000000004b0 <caller>:
+     4b0: 50                           	pushq	%rax
+     4b1: 89 7c 24 04                  	movl	%edi, 4(%rsp)
+     4b5: e8 00 00 00 00               	callq	0x4ba <caller+0xa>
+     4ba: 8b 7c 24 04                  	movl	4(%rsp), %edi
+     4be: 48 89 c6                     	movq	%rax, %rsi
+     4c1: e8 00 00 00 00               	callq	0x4c6 <caller+0x16>
+     4c6: 59                           	popq	%rcx
+     4c7: c3                           	retq
+     4c8: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+00000000000004d0 <obtainTask>:
+     4d0: 50                           	pushq	%rax
+     4d1: e8 00 00 00 00               	callq	0x4d6 <obtainTask+0x6>
+     4d6: 59                           	popq	%rcx
+     4d7: c3                           	retq
+     4d8: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+     4e0: c3                           	retq
+     4e1: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+     4eb: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+00000000000004f0 <readValue.coro.resume>:
+     4f0: 48 83 ec 68                  	subq	$104, %rsp
+     4f4: 48 89 7c 24 58               	movq	%rdi, 88(%rsp)
+     4f9: 48 89 7c 24 60               	movq	%rdi, 96(%rsp)
+     4fe: e9 8b 01 00 00               	jmp	0x68e <readValue.coro.resume+0x19e>
+     503: eb 00                        	jmp	0x505 <readValue.coro.resume+0x15>
+     505: eb 00                        	jmp	0x507 <readValue.coro.resume+0x17>
+     507: b0 01                        	movb	$1, %al
+     509: 84 c0                        	testb	%al, %al
+     50b: 75 11                        	jne	0x51e <readValue.coro.resume+0x2e>
+     50d: eb 00                        	jmp	0x50f <readValue.coro.resume+0x1f>
+     50f: 31 c0                        	xorl	%eax, %eax
+     511: 84 c0                        	testb	%al, %al
+     513: 0f 85 59 01 00 00            	jne	0x672 <readValue.coro.resume+0x182>
+     519: e9 69 01 00 00               	jmp	0x687 <readValue.coro.resume+0x197>
+     51e: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     523: 48 8b 48 18                  	movq	24(%rax), %rcx
+     527: 48 89 4c 24 50               	movq	%rcx, 80(%rsp)
+     52c: 48 8b 78 10                  	movq	16(%rax), %rdi
+     530: e8 00 00 00 00               	callq	0x535 <readValue.coro.resume+0x45>
+     535: 48 8b 7c 24 50               	movq	80(%rsp), %rdi
+     53a: e8 00 00 00 00               	callq	0x53f <readValue.coro.resume+0x4f>
+     53f: 83 f8 00                     	cmpl	$0, %eax
+     542: 0f 85 bd 00 00 00            	jne	0x605 <readValue.coro.resume+0x115>
+     548: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     54d: 48 8b 78 18                  	movq	24(%rax), %rdi
+     551: e8 00 00 00 00               	callq	0x556 <readValue.coro.resume+0x66>
+     556: 83 f8 00                     	cmpl	$0, %eax
+     559: 75 5d                        	jne	0x5b8 <readValue.coro.resume+0xc8>
+     55b: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     560: 48 8b 78 18                  	movq	24(%rax), %rdi
+     564: 48 89 7c 24 38               	movq	%rdi, 56(%rsp)
+     569: 48 8b 48 10                  	movq	16(%rax), %rcx
+     56d: 48 89 4c 24 48               	movq	%rcx, 72(%rsp)
+     572: 8b 40 20                     	movl	32(%rax), %eax
+     575: 89 44 24 40                  	movl	%eax, 64(%rsp)
+     579: e8 00 00 00 00               	callq	0x57e <readValue.coro.resume+0x8e>
+     57e: 48 8b 7c 24 38               	movq	56(%rsp), %rdi
+     583: 89 44 24 44                  	movl	%eax, 68(%rsp)
+     587: e8 00 00 00 00               	callq	0x58c <readValue.coro.resume+0x9c>
+     58c: 8b 4c 24 40                  	movl	64(%rsp), %ecx
+     590: 8b 54 24 44                  	movl	68(%rsp), %edx
+     594: 48 8b 44 24 48               	movq	72(%rsp), %rax
+     599: 01 d1                        	addl	%edx, %ecx
+     59b: 89 48 10                     	movl	%ecx, 16(%rax)
+     59e: c7 40 48 00 00 00 00         	movl	$0, 72(%rax)
+     5a5: c7 40 4c 00 00 00 00         	movl	$0, 76(%rax)
+     5ac: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+     5b3: e9 98 00 00 00               	jmp	0x650 <readValue.coro.resume+0x160>
+     5b8: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     5bd: 48 8b 78 18                  	movq	24(%rax), %rdi
+     5c1: 48 89 7c 24 20               	movq	%rdi, 32(%rsp)
+     5c6: 48 8b 40 10                  	movq	16(%rax), %rax
+     5ca: 48 89 44 24 30               	movq	%rax, 48(%rsp)
+     5cf: e8 00 00 00 00               	callq	0x5d4 <readValue.coro.resume+0xe4>
+     5d4: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     5d9: 89 44 24 2c                  	movl	%eax, 44(%rsp)
+     5dd: e8 00 00 00 00               	callq	0x5e2 <readValue.coro.resume+0xf2>
+     5e2: 8b 4c 24 2c                  	movl	44(%rsp), %ecx
+     5e6: 48 8b 44 24 30               	movq	48(%rsp), %rax
+     5eb: c7 40 48 02 00 00 00         	movl	$2, 72(%rax)
+     5f2: 89 48 4c                     	movl	%ecx, 76(%rax)
+     5f5: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+     5fc: c7 40 10 4f 97 21 c5         	movl	$3307312975, 16(%rax)   # imm = 0xC521974F
+     603: eb 4b                        	jmp	0x650 <readValue.coro.resume+0x160>
+     605: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     60a: 48 8b 78 18                  	movq	24(%rax), %rdi
+     60e: 48 89 7c 24 08               	movq	%rdi, 8(%rsp)
+     613: 48 8b 40 10                  	movq	16(%rax), %rax
+     617: 48 89 44 24 18               	movq	%rax, 24(%rsp)
+     61c: e8 00 00 00 00               	callq	0x621 <readValue.coro.resume+0x131>
+     621: 48 8b 7c 24 08               	movq	8(%rsp), %rdi
+     626: 89 44 24 14                  	movl	%eax, 20(%rsp)
+     62a: e8 00 00 00 00               	callq	0x62f <readValue.coro.resume+0x13f>
+     62f: 8b 4c 24 14                  	movl	20(%rsp), %ecx
+     633: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     638: c7 40 48 03 00 00 00         	movl	$3, 72(%rax)
+     63f: 89 48 4c                     	movl	%ecx, 76(%rax)
+     642: c7 40 50 01 00 00 00         	movl	$1, 80(%rax)
+     649: c7 40 10 4e 97 21 c5         	movl	$3307312974, 16(%rax)   # imm = 0xC521974E
+     650: eb 00                        	jmp	0x652 <readValue.coro.resume+0x162>
+     652: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     657: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     65e: eb 00                        	jmp	0x660 <readValue.coro.resume+0x170>
+     660: eb 00                        	jmp	0x662 <readValue.coro.resume+0x172>
+     662: 31 c0                        	xorl	%eax, %eax
+     664: 84 c0                        	testb	%al, %al
+     666: 75 0a                        	jne	0x672 <readValue.coro.resume+0x182>
+     668: eb 00                        	jmp	0x66a <readValue.coro.resume+0x17a>
+     66a: 31 c0                        	xorl	%eax, %eax
+     66c: 84 c0                        	testb	%al, %al
+     66e: 75 02                        	jne	0x672 <readValue.coro.resume+0x182>
+     670: eb 15                        	jmp	0x687 <readValue.coro.resume+0x197>
+     672: 48 8b 44 24 60               	movq	96(%rsp), %rax
+     677: 48 83 f8 00                  	cmpq	$0, %rax
+     67b: 74 0a                        	je	0x687 <readValue.coro.resume+0x197>
+     67d: 48 8b 7c 24 60               	movq	96(%rsp), %rdi
+     682: e8 00 00 00 00               	callq	0x687 <readValue.coro.resume+0x197>
+     687: eb 00                        	jmp	0x689 <readValue.coro.resume+0x199>
+     689: 48 83 c4 68                  	addq	$104, %rsp
+     68d: c3                           	retq
+     68e: e9 70 fe ff ff               	jmp	0x503 <readValue.coro.resume+0x13>
+     693: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+     69d: 0f 1f 00                     	nopl	(%rax)
+
+00000000000006a0 <readValue.coro.destroy>:
+     6a0: 48 83 ec 68                  	subq	$104, %rsp
+     6a4: 48 89 7c 24 58               	movq	%rdi, 88(%rsp)
+     6a9: 48 89 7c 24 60               	movq	%rdi, 96(%rsp)
+     6ae: e9 a3 01 00 00               	jmp	0x856 <readValue.coro.destroy+0x1b6>
+     6b3: eb 00                        	jmp	0x6b5 <readValue.coro.destroy+0x15>
+     6b5: eb 00                        	jmp	0x6b7 <readValue.coro.destroy+0x17>
+     6b7: 31 c0                        	xorl	%eax, %eax
+     6b9: 84 c0                        	testb	%al, %al
+     6bb: 75 11                        	jne	0x6ce <readValue.coro.destroy+0x2e>
+     6bd: eb 00                        	jmp	0x6bf <readValue.coro.destroy+0x1f>
+     6bf: b0 01                        	movb	$1, %al
+     6c1: 84 c0                        	testb	%al, %al
+     6c3: 0f 85 71 01 00 00            	jne	0x83a <readValue.coro.destroy+0x19a>
+     6c9: e9 81 01 00 00               	jmp	0x84f <readValue.coro.destroy+0x1af>
+     6ce: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     6d3: 48 8b 48 18                  	movq	24(%rax), %rcx
+     6d7: 48 89 4c 24 50               	movq	%rcx, 80(%rsp)
+     6dc: 48 8b 78 10                  	movq	16(%rax), %rdi
+     6e0: e8 00 00 00 00               	callq	0x6e5 <readValue.coro.destroy+0x45>
+     6e5: 48 8b 7c 24 50               	movq	80(%rsp), %rdi
+     6ea: e8 00 00 00 00               	callq	0x6ef <readValue.coro.destroy+0x4f>
+     6ef: 83 f8 00                     	cmpl	$0, %eax
+     6f2: 0f 85 bd 00 00 00            	jne	0x7b5 <readValue.coro.destroy+0x115>
+     6f8: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     6fd: 48 8b 78 18                  	movq	24(%rax), %rdi
+     701: e8 00 00 00 00               	callq	0x706 <readValue.coro.destroy+0x66>
+     706: 83 f8 00                     	cmpl	$0, %eax
+     709: 75 5d                        	jne	0x768 <readValue.coro.destroy+0xc8>
+     70b: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     710: 48 8b 78 18                  	movq	24(%rax), %rdi
+     714: 48 89 7c 24 38               	movq	%rdi, 56(%rsp)
+     719: 48 8b 48 10                  	movq	16(%rax), %rcx
+     71d: 48 89 4c 24 48               	movq	%rcx, 72(%rsp)
+     722: 8b 40 20                     	movl	32(%rax), %eax
+     725: 89 44 24 40                  	movl	%eax, 64(%rsp)
+     729: e8 00 00 00 00               	callq	0x72e <readValue.coro.destroy+0x8e>
+     72e: 48 8b 7c 24 38               	movq	56(%rsp), %rdi
+     733: 89 44 24 44                  	movl	%eax, 68(%rsp)
+     737: e8 00 00 00 00               	callq	0x73c <readValue.coro.destroy+0x9c>
+     73c: 8b 4c 24 40                  	movl	64(%rsp), %ecx
+     740: 8b 54 24 44                  	movl	68(%rsp), %edx
+     744: 48 8b 44 24 48               	movq	72(%rsp), %rax
+     749: 01 d1                        	addl	%edx, %ecx
+     74b: 89 48 10                     	movl	%ecx, 16(%rax)
+     74e: c7 40 48 00 00 00 00         	movl	$0, 72(%rax)
+     755: c7 40 4c 00 00 00 00         	movl	$0, 76(%rax)
+     75c: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+     763: e9 98 00 00 00               	jmp	0x800 <readValue.coro.destroy+0x160>
+     768: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     76d: 48 8b 78 18                  	movq	24(%rax), %rdi
+     771: 48 89 7c 24 20               	movq	%rdi, 32(%rsp)
+     776: 48 8b 40 10                  	movq	16(%rax), %rax
+     77a: 48 89 44 24 30               	movq	%rax, 48(%rsp)
+     77f: e8 00 00 00 00               	callq	0x784 <readValue.coro.destroy+0xe4>
+     784: 48 8b 7c 24 20               	movq	32(%rsp), %rdi
+     789: 89 44 24 2c                  	movl	%eax, 44(%rsp)
+     78d: e8 00 00 00 00               	callq	0x792 <readValue.coro.destroy+0xf2>
+     792: 8b 4c 24 2c                  	movl	44(%rsp), %ecx
+     796: 48 8b 44 24 30               	movq	48(%rsp), %rax
+     79b: c7 40 48 02 00 00 00         	movl	$2, 72(%rax)
+     7a2: 89 48 4c                     	movl	%ecx, 76(%rax)
+     7a5: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+     7ac: c7 40 10 4f 97 21 c5         	movl	$3307312975, 16(%rax)   # imm = 0xC521974F
+     7b3: eb 4b                        	jmp	0x800 <readValue.coro.destroy+0x160>
+     7b5: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     7ba: 48 8b 78 18                  	movq	24(%rax), %rdi
+     7be: 48 89 7c 24 08               	movq	%rdi, 8(%rsp)
+     7c3: 48 8b 40 10                  	movq	16(%rax), %rax
+     7c7: 48 89 44 24 18               	movq	%rax, 24(%rsp)
+     7cc: e8 00 00 00 00               	callq	0x7d1 <readValue.coro.destroy+0x131>
+     7d1: 48 8b 7c 24 08               	movq	8(%rsp), %rdi
+     7d6: 89 44 24 14                  	movl	%eax, 20(%rsp)
+     7da: e8 00 00 00 00               	callq	0x7df <readValue.coro.destroy+0x13f>
+     7df: 8b 4c 24 14                  	movl	20(%rsp), %ecx
+     7e3: 48 8b 44 24 18               	movq	24(%rsp), %rax
+     7e8: c7 40 48 03 00 00 00         	movl	$3, 72(%rax)
+     7ef: 89 48 4c                     	movl	%ecx, 76(%rax)
+     7f2: c7 40 50 01 00 00 00         	movl	$1, 80(%rax)
+     7f9: c7 40 10 4e 97 21 c5         	movl	$3307312974, 16(%rax)   # imm = 0xC521974E
+     800: eb 00                        	jmp	0x802 <readValue.coro.destroy+0x162>
+     802: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     807: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     80e: b0 ff                        	movb	$-1, %al
+     810: 88 44 24 07                  	movb	%al, 7(%rsp)
+     814: eb 08                        	jmp	0x81e <readValue.coro.destroy+0x17e>
+     816: b0 01                        	movb	$1, %al
+     818: 88 44 24 07                  	movb	%al, 7(%rsp)
+     81c: eb 00                        	jmp	0x81e <readValue.coro.destroy+0x17e>
+     81e: 8a 44 24 07                  	movb	7(%rsp), %al
+     822: 88 44 24 06                  	movb	%al, 6(%rsp)
+     826: 8a 44 24 06                  	movb	6(%rsp), %al
+     82a: 84 c0                        	testb	%al, %al
+     82c: 74 0c                        	je	0x83a <readValue.coro.destroy+0x19a>
+     82e: eb 00                        	jmp	0x830 <readValue.coro.destroy+0x190>
+     830: 8a 44 24 06                  	movb	6(%rsp), %al
+     834: 2c 01                        	subb	$1, %al
+     836: 74 02                        	je	0x83a <readValue.coro.destroy+0x19a>
+     838: eb 15                        	jmp	0x84f <readValue.coro.destroy+0x1af>
+     83a: 48 8b 44 24 60               	movq	96(%rsp), %rax
+     83f: 48 83 f8 00                  	cmpq	$0, %rax
+     843: 74 0a                        	je	0x84f <readValue.coro.destroy+0x1af>
+     845: 48 8b 7c 24 60               	movq	96(%rsp), %rdi
+     84a: e8 00 00 00 00               	callq	0x84f <readValue.coro.destroy+0x1af>
+     84f: eb 00                        	jmp	0x851 <readValue.coro.destroy+0x1b1>
+     851: 48 83 c4 68                  	addq	$104, %rsp
+     855: c3                           	retq
+     856: 48 8b 44 24 58               	movq	88(%rsp), %rax
+     85b: 48 83 38 00                  	cmpq	$0, (%rax)
+     85f: 74 b5                        	je	0x816 <readValue.coro.destroy+0x176>
+     861: e9 4d fe ff ff               	jmp	0x6b3 <readValue.coro.destroy+0x13>
+     866: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+
+0000000000000870 <readValue.coro.cleanup>:
+     870: 48 83 ec 68                  	subq	$104, %rsp
+     874: 48 89 7c 24 60               	movq	%rdi, 96(%rsp)
+     879: e9 99 01 00 00               	jmp	0xa17 <readValue.coro.cleanup+0x1a7>
+     87e: eb 00                        	jmp	0x880 <readValue.coro.cleanup+0x10>
+     880: eb 00                        	jmp	0x882 <readValue.coro.cleanup+0x12>
+     882: 31 c0                        	xorl	%eax, %eax
+     884: 84 c0                        	testb	%al, %al
+     886: 75 11                        	jne	0x899 <readValue.coro.cleanup+0x29>
+     888: eb 00                        	jmp	0x88a <readValue.coro.cleanup+0x1a>
+     88a: b0 01                        	movb	$1, %al
+     88c: 84 c0                        	testb	%al, %al
+     88e: 0f 85 71 01 00 00            	jne	0xa05 <readValue.coro.cleanup+0x195>
+     894: e9 77 01 00 00               	jmp	0xa10 <readValue.coro.cleanup+0x1a0>
+     899: 48 8b 44 24 60               	movq	96(%rsp), %rax
+     89e: 48 8b 48 18                  	movq	24(%rax), %rcx
+     8a2: 48 89 4c 24 58               	movq	%rcx, 88(%rsp)
+     8a7: 48 8b 78 10                  	movq	16(%rax), %rdi
+     8ab: e8 00 00 00 00               	callq	0x8b0 <readValue.coro.cleanup+0x40>
+     8b0: 48 8b 7c 24 58               	movq	88(%rsp), %rdi
+     8b5: e8 00 00 00 00               	callq	0x8ba <readValue.coro.cleanup+0x4a>
+     8ba: 83 f8 00                     	cmpl	$0, %eax
+     8bd: 0f 85 bd 00 00 00            	jne	0x980 <readValue.coro.cleanup+0x110>
+     8c3: 48 8b 44 24 60               	movq	96(%rsp), %rax
+     8c8: 48 8b 78 18                  	movq	24(%rax), %rdi
+     8cc: e8 00 00 00 00               	callq	0x8d1 <readValue.coro.cleanup+0x61>
+     8d1: 83 f8 00                     	cmpl	$0, %eax
+     8d4: 75 5d                        	jne	0x933 <readValue.coro.cleanup+0xc3>
+     8d6: 48 8b 44 24 60               	movq	96(%rsp), %rax
+     8db: 48 8b 78 18                  	movq	24(%rax), %rdi
+     8df: 48 89 7c 24 40               	movq	%rdi, 64(%rsp)
+     8e4: 48 8b 48 10                  	movq	16(%rax), %rcx
+     8e8: 48 89 4c 24 50               	movq	%rcx, 80(%rsp)
+     8ed: 8b 40 20                     	movl	32(%rax), %eax
+     8f0: 89 44 24 48                  	movl	%eax, 72(%rsp)
+     8f4: e8 00 00 00 00               	callq	0x8f9 <readValue.coro.cleanup+0x89>
+     8f9: 48 8b 7c 24 40               	movq	64(%rsp), %rdi
+     8fe: 89 44 24 4c                  	movl	%eax, 76(%rsp)
+     902: e8 00 00 00 00               	callq	0x907 <readValue.coro.cleanup+0x97>
+     907: 8b 4c 24 48                  	movl	72(%rsp), %ecx
+     90b: 8b 54 24 4c                  	movl	76(%rsp), %edx
+     90f: 48 8b 44 24 50               	movq	80(%rsp), %rax
+     914: 01 d1                        	addl	%edx, %ecx
+     916: 89 48 10                     	movl	%ecx, 16(%rax)
+     919: c7 40 48 00 00 00 00         	movl	$0, 72(%rax)
+     920: c7 40 4c 00 00 00 00         	movl	$0, 76(%rax)
+     927: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+     92e: e9 98 00 00 00               	jmp	0x9cb <readValue.coro.cleanup+0x15b>
+     933: 48 8b 44 24 60               	movq	96(%rsp), %rax
+     938: 48 8b 78 18                  	movq	24(%rax), %rdi
+     93c: 48 89 7c 24 28               	movq	%rdi, 40(%rsp)
+     941: 48 8b 40 10                  	movq	16(%rax), %rax
+     945: 48 89 44 24 38               	movq	%rax, 56(%rsp)
+     94a: e8 00 00 00 00               	callq	0x94f <readValue.coro.cleanup+0xdf>
+     94f: 48 8b 7c 24 28               	movq	40(%rsp), %rdi
+     954: 89 44 24 34                  	movl	%eax, 52(%rsp)
+     958: e8 00 00 00 00               	callq	0x95d <readValue.coro.cleanup+0xed>
+     95d: 8b 4c 24 34                  	movl	52(%rsp), %ecx
+     961: 48 8b 44 24 38               	movq	56(%rsp), %rax
+     966: c7 40 48 02 00 00 00         	movl	$2, 72(%rax)
+     96d: 89 48 4c                     	movl	%ecx, 76(%rax)
+     970: c7 40 50 00 00 00 00         	movl	$0, 80(%rax)
+     977: c7 40 10 4f 97 21 c5         	movl	$3307312975, 16(%rax)   # imm = 0xC521974F
+     97e: eb 4b                        	jmp	0x9cb <readValue.coro.cleanup+0x15b>
+     980: 48 8b 44 24 60               	movq	96(%rsp), %rax
+     985: 48 8b 78 18                  	movq	24(%rax), %rdi
+     989: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+     98e: 48 8b 40 10                  	movq	16(%rax), %rax
+     992: 48 89 44 24 20               	movq	%rax, 32(%rsp)
+     997: e8 00 00 00 00               	callq	0x99c <readValue.coro.cleanup+0x12c>
+     99c: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+     9a1: 89 44 24 1c                  	movl	%eax, 28(%rsp)
+     9a5: e8 00 00 00 00               	callq	0x9aa <readValue.coro.cleanup+0x13a>
+     9aa: 8b 4c 24 1c                  	movl	28(%rsp), %ecx
+     9ae: 48 8b 44 24 20               	movq	32(%rsp), %rax
+     9b3: c7 40 48 03 00 00 00         	movl	$3, 72(%rax)
+     9ba: 89 48 4c                     	movl	%ecx, 76(%rax)
+     9bd: c7 40 50 01 00 00 00         	movl	$1, 80(%rax)
+     9c4: c7 40 10 4e 97 21 c5         	movl	$3307312974, 16(%rax)   # imm = 0xC521974E
+     9cb: eb 00                        	jmp	0x9cd <readValue.coro.cleanup+0x15d>
+     9cd: 48 8b 44 24 60               	movq	96(%rsp), %rax
+     9d2: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     9d9: b0 ff                        	movb	$-1, %al
+     9db: 88 44 24 0f                  	movb	%al, 15(%rsp)
+     9df: eb 08                        	jmp	0x9e9 <readValue.coro.cleanup+0x179>
+     9e1: b0 01                        	movb	$1, %al
+     9e3: 88 44 24 0f                  	movb	%al, 15(%rsp)
+     9e7: eb 00                        	jmp	0x9e9 <readValue.coro.cleanup+0x179>
+     9e9: 8a 44 24 0f                  	movb	15(%rsp), %al
+     9ed: 88 44 24 0e                  	movb	%al, 14(%rsp)
+     9f1: 8a 44 24 0e                  	movb	14(%rsp), %al
+     9f5: 84 c0                        	testb	%al, %al
+     9f7: 74 0c                        	je	0xa05 <readValue.coro.cleanup+0x195>
+     9f9: eb 00                        	jmp	0x9fb <readValue.coro.cleanup+0x18b>
+     9fb: 8a 44 24 0e                  	movb	14(%rsp), %al
+     9ff: 2c 01                        	subb	$1, %al
+     a01: 74 02                        	je	0xa05 <readValue.coro.cleanup+0x195>
+     a03: eb 0b                        	jmp	0xa10 <readValue.coro.cleanup+0x1a0>
+     a05: eb 09                        	jmp	0xa10 <readValue.coro.cleanup+0x1a0>
+     a07: 31 c0                        	xorl	%eax, %eax
+     a09: 89 c7                        	movl	%eax, %edi
+     a0b: e8 00 00 00 00               	callq	0xa10 <readValue.coro.cleanup+0x1a0>
+     a10: eb 00                        	jmp	0xa12 <readValue.coro.cleanup+0x1a2>
+     a12: 48 83 c4 68                  	addq	$104, %rsp
+     a16: c3                           	retq
+     a17: 48 8b 44 24 60               	movq	96(%rsp), %rax
+     a1c: 48 83 38 00                  	cmpq	$0, (%rax)
+     a20: 74 bf                        	je	0x9e1 <readValue.coro.cleanup+0x171>
+     a22: e9 57 fe ff ff               	jmp	0x87e <readValue.coro.cleanup+0xe>
+     a27: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+
+0000000000000a30 <caller.coro.resume>:
+     a30: 48 83 ec 18                  	subq	$24, %rsp
+     a34: 48 89 7c 24 08               	movq	%rdi, 8(%rsp)
+     a39: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+     a3e: eb 6f                        	jmp	0xaaf <caller.coro.resume+0x7f>
+     a40: eb 00                        	jmp	0xa42 <caller.coro.resume+0x12>
+     a42: eb 00                        	jmp	0xa44 <caller.coro.resume+0x14>
+     a44: b0 01                        	movb	$1, %al
+     a46: 84 c0                        	testb	%al, %al
+     a48: 75 0a                        	jne	0xa54 <caller.coro.resume+0x24>
+     a4a: eb 00                        	jmp	0xa4c <caller.coro.resume+0x1c>
+     a4c: 31 c0                        	xorl	%eax, %eax
+     a4e: 84 c0                        	testb	%al, %al
+     a50: 75 41                        	jne	0xa93 <caller.coro.resume+0x63>
+     a52: eb 54                        	jmp	0xaa8 <caller.coro.resume+0x78>
+     a54: 48 8b 44 24 08               	movq	8(%rsp), %rax
+     a59: 48 8b 40 10                  	movq	16(%rax), %rax
+     a5d: 8b 48 10                     	movl	16(%rax), %ecx
+     a60: 89 48 10                     	movl	%ecx, 16(%rax)
+     a63: 48 8b 44 24 08               	movq	8(%rsp), %rax
+     a68: 48 8b 40 10                  	movq	16(%rax), %rax
+     a6c: c7 40 14 01 00 00 00         	movl	$1, 20(%rax)
+     a73: 48 8b 44 24 08               	movq	8(%rsp), %rax
+     a78: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     a7f: eb 00                        	jmp	0xa81 <caller.coro.resume+0x51>
+     a81: eb 00                        	jmp	0xa83 <caller.coro.resume+0x53>
+     a83: 31 c0                        	xorl	%eax, %eax
+     a85: 84 c0                        	testb	%al, %al
+     a87: 75 0a                        	jne	0xa93 <caller.coro.resume+0x63>
+     a89: eb 00                        	jmp	0xa8b <caller.coro.resume+0x5b>
+     a8b: 31 c0                        	xorl	%eax, %eax
+     a8d: 84 c0                        	testb	%al, %al
+     a8f: 75 02                        	jne	0xa93 <caller.coro.resume+0x63>
+     a91: eb 15                        	jmp	0xaa8 <caller.coro.resume+0x78>
+     a93: 48 8b 44 24 10               	movq	16(%rsp), %rax
+     a98: 48 83 f8 00                  	cmpq	$0, %rax
+     a9c: 74 0a                        	je	0xaa8 <caller.coro.resume+0x78>
+     a9e: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+     aa3: e8 00 00 00 00               	callq	0xaa8 <caller.coro.resume+0x78>
+     aa8: eb 00                        	jmp	0xaaa <caller.coro.resume+0x7a>
+     aaa: 48 83 c4 18                  	addq	$24, %rsp
+     aae: c3                           	retq
+     aaf: eb 8f                        	jmp	0xa40 <caller.coro.resume+0x10>
+     ab1: 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+     abb: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+0000000000000ac0 <caller.coro.destroy>:
+     ac0: 48 83 ec 18                  	subq	$24, %rsp
+     ac4: 48 89 7c 24 08               	movq	%rdi, 8(%rsp)
+     ac9: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+     ace: e9 87 00 00 00               	jmp	0xb5a <caller.coro.destroy+0x9a>
+     ad3: eb 00                        	jmp	0xad5 <caller.coro.destroy+0x15>
+     ad5: eb 00                        	jmp	0xad7 <caller.coro.destroy+0x17>
+     ad7: 31 c0                        	xorl	%eax, %eax
+     ad9: 84 c0                        	testb	%al, %al
+     adb: 75 0a                        	jne	0xae7 <caller.coro.destroy+0x27>
+     add: eb 00                        	jmp	0xadf <caller.coro.destroy+0x1f>
+     adf: b0 01                        	movb	$1, %al
+     ae1: 84 c0                        	testb	%al, %al
+     ae3: 75 59                        	jne	0xb3e <caller.coro.destroy+0x7e>
+     ae5: eb 6c                        	jmp	0xb53 <caller.coro.destroy+0x93>
+     ae7: 48 8b 44 24 08               	movq	8(%rsp), %rax
+     aec: 48 8b 40 10                  	movq	16(%rax), %rax
+     af0: 8b 48 10                     	movl	16(%rax), %ecx
+     af3: 89 48 10                     	movl	%ecx, 16(%rax)
+     af6: 48 8b 44 24 08               	movq	8(%rsp), %rax
+     afb: 48 8b 40 10                  	movq	16(%rax), %rax
+     aff: c7 40 14 01 00 00 00         	movl	$1, 20(%rax)
+     b06: 48 8b 44 24 08               	movq	8(%rsp), %rax
+     b0b: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     b12: b0 ff                        	movb	$-1, %al
+     b14: 88 44 24 07                  	movb	%al, 7(%rsp)
+     b18: eb 08                        	jmp	0xb22 <caller.coro.destroy+0x62>
+     b1a: b0 01                        	movb	$1, %al
+     b1c: 88 44 24 07                  	movb	%al, 7(%rsp)
+     b20: eb 00                        	jmp	0xb22 <caller.coro.destroy+0x62>
+     b22: 8a 44 24 07                  	movb	7(%rsp), %al
+     b26: 88 44 24 06                  	movb	%al, 6(%rsp)
+     b2a: 8a 44 24 06                  	movb	6(%rsp), %al
+     b2e: 84 c0                        	testb	%al, %al
+     b30: 74 0c                        	je	0xb3e <caller.coro.destroy+0x7e>
+     b32: eb 00                        	jmp	0xb34 <caller.coro.destroy+0x74>
+     b34: 8a 44 24 06                  	movb	6(%rsp), %al
+     b38: 2c 01                        	subb	$1, %al
+     b3a: 74 02                        	je	0xb3e <caller.coro.destroy+0x7e>
+     b3c: eb 15                        	jmp	0xb53 <caller.coro.destroy+0x93>
+     b3e: 48 8b 44 24 10               	movq	16(%rsp), %rax
+     b43: 48 83 f8 00                  	cmpq	$0, %rax
+     b47: 74 0a                        	je	0xb53 <caller.coro.destroy+0x93>
+     b49: 48 8b 7c 24 10               	movq	16(%rsp), %rdi
+     b4e: e8 00 00 00 00               	callq	0xb53 <caller.coro.destroy+0x93>
+     b53: eb 00                        	jmp	0xb55 <caller.coro.destroy+0x95>
+     b55: 48 83 c4 18                  	addq	$24, %rsp
+     b59: c3                           	retq
+     b5a: 48 8b 44 24 08               	movq	8(%rsp), %rax
+     b5f: 48 83 38 00                  	cmpq	$0, (%rax)
+     b63: 74 b5                        	je	0xb1a <caller.coro.destroy+0x5a>
+     b65: e9 69 ff ff ff               	jmp	0xad3 <caller.coro.destroy+0x13>
+     b6a: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+
+0000000000000b70 <caller.coro.cleanup>:
+     b70: 48 83 ec 18                  	subq	$24, %rsp
+     b74: 48 89 7c 24 10               	movq	%rdi, 16(%rsp)
+     b79: eb 7d                        	jmp	0xbf8 <caller.coro.cleanup+0x88>
+     b7b: eb 00                        	jmp	0xb7d <caller.coro.cleanup+0xd>
+     b7d: eb 00                        	jmp	0xb7f <caller.coro.cleanup+0xf>
+     b7f: 31 c0                        	xorl	%eax, %eax
+     b81: 84 c0                        	testb	%al, %al
+     b83: 75 0a                        	jne	0xb8f <caller.coro.cleanup+0x1f>
+     b85: eb 00                        	jmp	0xb87 <caller.coro.cleanup+0x17>
+     b87: b0 01                        	movb	$1, %al
+     b89: 84 c0                        	testb	%al, %al
+     b8b: 75 59                        	jne	0xbe6 <caller.coro.cleanup+0x76>
+     b8d: eb 62                        	jmp	0xbf1 <caller.coro.cleanup+0x81>
+     b8f: 48 8b 44 24 10               	movq	16(%rsp), %rax
+     b94: 48 8b 40 10                  	movq	16(%rax), %rax
+     b98: 8b 48 10                     	movl	16(%rax), %ecx
+     b9b: 89 48 10                     	movl	%ecx, 16(%rax)
+     b9e: 48 8b 44 24 10               	movq	16(%rsp), %rax
+     ba3: 48 8b 40 10                  	movq	16(%rax), %rax
+     ba7: c7 40 14 01 00 00 00         	movl	$1, 20(%rax)
+     bae: 48 8b 44 24 10               	movq	16(%rsp), %rax
+     bb3: 48 c7 00 00 00 00 00         	movq	$0, (%rax)
+     bba: b0 ff                        	movb	$-1, %al
+     bbc: 88 44 24 0f                  	movb	%al, 15(%rsp)
+     bc0: eb 08                        	jmp	0xbca <caller.coro.cleanup+0x5a>
+     bc2: b0 01                        	movb	$1, %al
+     bc4: 88 44 24 0f                  	movb	%al, 15(%rsp)
+     bc8: eb 00                        	jmp	0xbca <caller.coro.cleanup+0x5a>
+     bca: 8a 44 24 0f                  	movb	15(%rsp), %al
+     bce: 88 44 24 0e                  	movb	%al, 14(%rsp)
+     bd2: 8a 44 24 0e                  	movb	14(%rsp), %al
+     bd6: 84 c0                        	testb	%al, %al
+     bd8: 74 0c                        	je	0xbe6 <caller.coro.cleanup+0x76>
+     bda: eb 00                        	jmp	0xbdc <caller.coro.cleanup+0x6c>
+     bdc: 8a 44 24 0e                  	movb	14(%rsp), %al
+     be0: 2c 01                        	subb	$1, %al
+     be2: 74 02                        	je	0xbe6 <caller.coro.cleanup+0x76>
+     be4: eb 0b                        	jmp	0xbf1 <caller.coro.cleanup+0x81>
+     be6: eb 09                        	jmp	0xbf1 <caller.coro.cleanup+0x81>
+     be8: 31 c0                        	xorl	%eax, %eax
+     bea: 89 c7                        	movl	%eax, %edi
+     bec: e8 00 00 00 00               	callq	0xbf1 <caller.coro.cleanup+0x81>
+     bf1: eb 00                        	jmp	0xbf3 <caller.coro.cleanup+0x83>
+     bf3: 48 83 c4 18                  	addq	$24, %rsp
+     bf7: c3                           	retq
+     bf8: 48 8b 44 24 10               	movq	16(%rsp), %rax
+     bfd: 48 83 38 00                  	cmpq	$0, (%rax)
+     c01: 74 bf                        	je	0xbc2 <caller.coro.cleanup+0x52>
+     c03: e9 73 ff ff ff               	jmp	0xb7b <caller.coro.cleanup+0xb>
+--- stderr ---

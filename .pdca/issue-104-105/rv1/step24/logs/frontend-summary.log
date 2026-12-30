@@ -1,0 +1,24 @@
+# frontend run summary recorded_utc=2026-12-27T16:36:00Z
+frontend_dll=/home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/bin/Release/net10.0/kolt-frontend.dll
+frontend_dll_sha256=906965ce6df28d8bf16a2b326b3a8066fee91180a4eeb5a5e1963f5c2fa022f2
+sample=a-obtain-task mode=parse exit=0 log=logs/run-frontend-parse-a-obtain-task.log
+sample=a-obtain-task mode=ast exit=0 log=logs/run-frontend-ast-a-obtain-task.log
+sample=a-obtain-task mode=check exit=0 log=logs/run-frontend-check-a-obtain-task.log
+sample=b-await-seed mode=parse exit=1 log=logs/run-frontend-parse-b-await-seed.log
+sample=b-await-seed mode=ast exit=1 log=logs/run-frontend-ast-b-await-seed.log
+sample=b-await-seed mode=check exit=1 log=logs/run-frontend-check-b-await-seed.log
+sample=b2-await-member mode=parse exit=0 log=logs/run-frontend-parse-b2-await-member.log
+sample=b2-await-member mode=ast exit=0 log=logs/run-frontend-ast-b2-await-member.log
+sample=b2-await-member mode=check exit=0 log=logs/run-frontend-check-b2-await-member.log
+sample=c-direct-caller mode=parse exit=1 log=logs/run-frontend-parse-c-direct-caller.log
+sample=c-direct-caller mode=ast exit=1 log=logs/run-frontend-ast-c-direct-caller.log
+sample=c-direct-caller mode=check exit=1 log=logs/run-frontend-check-c-direct-caller.log
+sample=d-generic-task-type mode=parse exit=1 log=logs/run-frontend-parse-d-generic-task-type.log
+sample=d-generic-task-type mode=ast exit=1 log=logs/run-frontend-ast-d-generic-task-type.log
+sample=d-generic-task-type mode=check exit=1 log=logs/run-frontend-check-d-generic-task-type.log
+sample=e-suspend-modifier mode=parse exit=1 log=logs/run-frontend-parse-e-suspend-modifier.log
+sample=e-suspend-modifier mode=ast exit=1 log=logs/run-frontend-ast-e-suspend-modifier.log
+sample=e-suspend-modifier mode=check exit=1 log=logs/run-frontend-check-e-suspend-modifier.log
+sample=p-proposed-syntax mode=parse exit=1 log=logs/run-frontend-parse-p-proposed-syntax.log
+sample=p-proposed-syntax mode=ast exit=1 log=logs/run-frontend-ast-p-proposed-syntax.log
+sample=p-proposed-syntax mode=check exit=1 log=logs/run-frontend-check-p-proposed-syntax.log

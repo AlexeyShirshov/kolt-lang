@@ -1,0 +1,15 @@
+package owned.borrow
+
+import move.owned.borrow
+
+fun owned(move: Int, borrow: Boolean): Int {
+    val owned = move + 1
+    var borrow = owned
+    borrow = borrow + 1
+    return borrow
+}
+
+fun main() {
+    val move = 1
+    println(owned(move, false))
+}

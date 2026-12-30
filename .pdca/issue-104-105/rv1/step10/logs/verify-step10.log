@@ -1,0 +1,63 @@
+# Step 10 candidate-bound verification
+ir_sha256=7f7fbbc179b8e4b2ed1fcbfe2965893dc917f89f340c77a5aa1992d4853c50df
+gen_sha256=8f0a96934b0c2b5696ad5205c7527e1026d47b50e9d1ace629dcb54cea95eca3
+object_sha256=c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9 object_size=3624
+elf_sections={'': (0, 0), '.strtab': (3, 401), '.text': (1, 1047), '.rela.text': (4, 552), '.data.rel.ro': (1, 24), '.rela.data.rel.ro': (4, 72), '.note.GNU-stack': (1, 0), '.eh_frame': (1879048193, 208), '.rela.eh_frame': (4, 168), '.symtab': (2, 432)}
+PASS input_ir_sha_accepted 7f7fbbc179b8e4b2ed1fcbfe2965893dc917f89f340c77a5aa1992d4853c50df
+PASS input_ir_triple 
+PASS input_ir_datalayout_x86_64 
+PASS original_generator_unchanged 8f0a96934b0c2b5696ad5205c7527e1026d47b50e9d1ace629dcb54cea95eca3
+PASS candidate_object_sha c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9
+PASS candidate_object_size 3624
+PASS run001_bytes_equal_candidate 
+PASS run002_bytes_equal_candidate 
+PASS elf_magic 
+PASS elf_class_64 2
+PASS elf_data_little 1
+PASS elf_type_relocatable 1
+PASS elf_machine_x86_64 62
+PASS elf_no_program_headers (0, 0)
+PASS elf_text_section_1047 (1, 1047)
+PASS elf_data_rel_ro_24_resumers (1, 24)
+PASS elf_rela_text_present 
+PASS elf_symtab_present 
+PASS run001_pass 
+PASS run001_input_bound 
+PASS run001_output_bound 
+PASS run001_versions_triple 
+PASS run002_pass 
+PASS run002_input_bound 
+PASS run002_output_bound 
+PASS run002_versions_triple 
+PASS run003_pass 
+PASS run003_input_bound 
+PASS run003_output_bound 
+PASS run003_versions_triple 
+PASS global_defined_exact ['adapter_coro_done', 'adapter_resume_or_destroy', 'suspend_read']
+PASS local_outlined_exact ['suspend_read.cleanup', 'suspend_read.destroy', 'suspend_read.resume']
+PASS undefined_exact ['adapter_cleanup_request_once', 'adapter_copied_first_byte', 'adapter_outcome_count', 'adapter_outcome_tag', 'adapter_publish_submit_rejected', 'adapter_store_result_valid', 'adapter_submit_read', 'free', 'malloc']
+PASS undefined_adapters_not_defined 
+PASS no_libuv_undefined ['adapter_cleanup_request_once', 'adapter_copied_first_byte', 'adapter_outcome_count', 'adapter_outcome_tag', 'adapter_publish_submit_rejected', 'adapter_store_result_valid', 'adapter_submit_read', 'free', 'malloc']
+PASS ir_global_defines_match_object ['adapter_coro_done', 'adapter_resume_or_destroy', 'suspend_read']
+PASS ir_internal_defines_match_object_locals ['suspend_read.cleanup', 'suspend_read.destroy', 'suspend_read.resume']
+PASS ir_decls_cover_undefined_adapters_malloc_free []
+PASS ir_frame40_and_resumers 
+PASS plt32_targets_equal_undefined ['adapter_cleanup_request_once', 'adapter_copied_first_byte', 'adapter_outcome_count', 'adapter_outcome_tag', 'adapter_publish_submit_rejected', 'adapter_store_result_valid', 'adapter_submit_read', 'free', 'malloc']
+PASS resumers_relocs_to_outlined [('0', '120'), ('8', '210'), ('10', '320')]
+PASS addr_suspend_read (0, 199)
+PASS addr_resume (288, 227)
+PASS addr_destroy (528, 262)
+PASS addr_cleanup (800, 247)
+PASS resumers_reloc_addrs_match_nm 
+PASS disasm_ramp_malloc40 
+PASS disasm_ramp_frame_slots slot stores 0/8/24/16/32/36
+PASS disasm_resume_reload_add41 
+PASS disasm_done_load_null 
+PASS disasm_resume_destroy_indirect 
+PASS disasm_all_functions_present 
+PASS probe_pre_distinguishes 
+PASS probe_pre_llc_failed 
+PASS log_compat-step10.log_pass 
+PASS log_task-start-compat-step10.log_pass 
+checks_passed=56/56
+VERIFY_RESULT=PASS

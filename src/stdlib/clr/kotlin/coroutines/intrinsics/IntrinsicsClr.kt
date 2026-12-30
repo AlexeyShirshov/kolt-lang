@@ -1,5 +1,5 @@
 // The CLR coroutine kickoff intrinsics (bundle-6 P1) over the cold-core SM protocol
-// (kotlin.coroutines.clr.internal — docs/design-coroutine-cold-core-task-bridge.md §11): a suspend
+// (kotlin.coroutines.clr.internal — docs/specs/legacy/coroutines.md §11): a suspend
 // function VALUE is (post-P3) a cold state-machine instance extending BaseContinuationImpl, so
 //   createCoroutineUnintercepted  = sm.create(completion)             [REAL body now]
 //   startCoroutineUninterceptedOrReturn = sm.create(...).invokeSuspend(Unit)  [REAL for all arities: 0/1

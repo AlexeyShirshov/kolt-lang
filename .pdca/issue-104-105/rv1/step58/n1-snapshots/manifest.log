@@ -1,0 +1,28 @@
+# step58 n=1 snapshots manifest (preserved before corrective n=2 edits/reruns)
+# snapshot file -> sha256 of snapshot copy (must equal n=1 source pin)
+6ffe67eaa77d5878001ed2c48add788d1cfcc25c21a8a42818fd99a8a308cfd9  .pdca/issue-104-105/rv1/step58/n1-snapshots/do-report-step58-n1.md
+b24e34d67c9b645c5a935ddb150544ee6f089fe12b1f1f39f3cbc8fab7170523  .pdca/issue-104-105/rv1/step58/n1-snapshots/check-packet-step58-pending-attestation-n1.md
+b38915eb3b07568d10705ab035dc2e4fb68163c7aebed2c9d36ba4cdcf97e169  .pdca/issue-104-105/rv1/step58/n1-snapshots/check-receipt-step58-ready-n1.md
+7346ebd28de42ae76bafaf252f4895eb3b2d385aa90e3b3104eefe2b679dd8a8  .pdca/issue-104-105/rv1/step58/n1-snapshots/check-receipt-step58-recheck-ready-n1.md
+0a1fec8c8dbf76bcbc5806cf16db77318769bfd4a503d9e37a2c69c65464434a  .pdca/issue-104-105/rv1/step58/n1-snapshots/observation-step58-n1.md
+bf76af19a88d9d20e88219395cb29ecde3d57789b3839f373c9008d0b41a458e  .pdca/issue-104-105/rv1/step58/n1-snapshots/kolt_unifiedfault_native-n1.py
+fa12f0af1bd77f6b4842e4a88bf9f117b26dbdd541a4d4693e9a5bbeff11084e  .pdca/issue-104-105/rv1/step58/n1-snapshots/ManagedCaller-n1.cs
+720b87ab602ea6898f0153b42c7496b0876d49f5da0fcda158a2dadb20b13a87  .pdca/issue-104-105/rv1/step58/n1-snapshots/verify-step58-n1.log
+819c353f098697177086803d738a0b5c10cb40b52fce1946b3e2be4e8152af8a  .pdca/issue-104-105/rv1/step58/n1-snapshots/unifiedfault-summary-n1.log
+0082adf0a64ed0f17362e4580af146fa0feef1ac79ae1bde64233eaed24b9a96  .pdca/issue-104-105/rv1/step58/n1-snapshots/run-diag-seed41-badmessage-negative-n1.log
+2c836e3fdc5168a6353fcc6532f601f41fdcb28dbd9c1586a17670f33026b558  .pdca/issue-104-105/rv1/step58/n1-snapshots/evidence-report-step58-round1-n1.md
+2a4f91dfcdd6bc1bdc47b3b0b65063377e305b84bcc0053881e4a627d8c0c35b  .pdca/issue-104-105/rv1/step58/n1-snapshots/diag-summary-round1-n1.log
+# n=1 candidate bindings (live files at snapshot time; corrective rerun may change compiler/generated/capability/dll)
+bf76af19a88d9d20e88219395cb29ecde3d57789b3839f373c9008d0b41a458e  .pdca/issue-104-105/rv1/step58/compiler/kolt_unifiedfault_native.py
+fa12f0af1bd77f6b4842e4a88bf9f117b26dbdd541a4d4693e9a5bbeff11084e  .pdca/issue-104-105/rv1/step58/build/generated/ManagedCaller.cs
+499d408d76a8a08c76788d3c0fafdd58ffc0e29ab883e75fc44bd0716009e5c0  .pdca/issue-104-105/rv1/step58/build/libunifiedfault.so
+19aa7d2bf27f00b6ef1916d2b744ed689bdc83546349c589dd81e25451a8e883  .pdca/issue-104-105/rv1/step58/build/generated-out/UnifiedFaultGenerated.dll
+65cf36689b6c398bc2a1f625d5befcc95133b159bb4d2414c616cf58912bfcb4  .pdca/issue-104-105/rv1/step58/build/unifiedfault.ll
+6ffe67eaa77d5878001ed2c48add788d1cfcc25c21a8a42818fd99a8a308cfd9  .pdca/issue-104-105/rv1/step58/do-report-step58.md
+b24e34d67c9b645c5a935ddb150544ee6f089fe12b1f1f39f3cbc8fab7170523  .pdca/issue-104-105/rv1/step58/check-packet-step58-pending-attestation.md
+b38915eb3b07568d10705ab035dc2e4fb68163c7aebed2c9d36ba4cdcf97e169  .pdca/issue-104-105/rv1/step58/check-receipt-step58-ready.md
+7346ebd28de42ae76bafaf252f4895eb3b2d385aa90e3b3104eefe2b679dd8a8  .pdca/issue-104-105/rv1/step58/check-receipt-step58-recheck-ready.md
+720b87ab602ea6898f0153b42c7496b0876d49f5da0fcda158a2dadb20b13a87  .pdca/issue-104-105/rv1/step58/logs/verify-step58.log
+0082adf0a64ed0f17362e4580af146fa0feef1ac79ae1bde64233eaed24b9a96  .pdca/issue-104-105/rv1/step58/evidence-round1/runs/run-diag-seed41-badmessage.log
+2c836e3fdc5168a6353fcc6532f601f41fdcb28dbd9c1586a17670f33026b558  .pdca/issue-104-105/rv1/step58/evidence-round1/evidence-report-step58-round1.md
+# negative diagnostic baseline: evidence-round1/runs/run-diag-seed41-badmessage.log sha256 0082adf0a64ed0f17362e4580af146fa0feef1ac79ae1bde64233eaed24b9a96 (SIGABRT exit=-6, conversion interrupted at Message read) preserved verbatim above and in place

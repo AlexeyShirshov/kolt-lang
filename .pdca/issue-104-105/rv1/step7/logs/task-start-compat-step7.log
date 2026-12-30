@@ -1,0 +1,25 @@
+# Step 7 task-start compatibility comparison (cumulative, in first packet)
+recorded_utc=2026-12-27T10:45:50Z
+mode=backward-compatible
+method=in-place git comparison in worktree (no copied diffs/products, no build/test rerun)
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+head=69e34047f8ea742ac5f383f864d3717742fce75a expected=69e34047f8ea742ac5f383f864d3717742fce75a match=True
+task_start=a35bd10c25993937e578e981adc92c2c908fc7a4 type='commit' (exit 0)
+cumulative_commits_count=6
+  commit 69e34047f8ea742ac5f383f864d3717742fce75a issue-104-105 Step 6: accepted documentary ownership model (ACT closed)
+  commit b856e31105eb7d0534d9c5784fbd6e87968d1a75 issue-104-105 Step 5: accepted real read cancellation via callback (ACT closed)
+  commit 97d8bbfc6600cf5a7680fa0e2b5dfe0d4125f73f issue-104-105 Step 4: accepted real async read error via callback (ACT closed)
+  commit 83dc1f64040ede00752b1e07b152854bc115a68f issue-104-105 Step 3: accepted immediate read submission rejection (ACT closed)
+  commit 69391ec38a5a18a268760e444e01104a537a5fc2 issue-104-105 Step 2: accepted isolated libuv host (ACT closed)
+  commit f9232616a2cf2a795f57e41c740aa4852e8f171a issue-104-105 Step 1: accepted baseline B1-B4 (ACT closed)
+candidate_sketch=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step7/ir-text-sketch-104.md sha256=62f3a71cf3ddc21f932263673ddf536786c9e7cff059918f5a2c8815b35a7cd3
+coverage:
+  committed_delta_task_start_to_head: 207 paths, violations=[]
+  worktree_vs_task_start_tracked: 207 paths, violations=[]
+  uncommitted_tracked_vs_head: 1 paths ['.pdca/status/issue-104-105.md'], violations=[]
+  status_porcelain_paths: 1 paths, violations=[]
+  untracked_nonignored: 0 paths []
+  ignored_step7_candidate_inputs: 5 paths (isolated .pdca surface)
+interpretation: every tracked delta is confined to .pdca/status + .pdca/issue-104-105/; Step 7 deliverable is an ignored documentary file under step7/ only; no existing test/product/build/public-contract input changed.
+COMPAT_RESULT=PASS
+note: existing tests not rerun (none changed; JDK/full gate not claimed)

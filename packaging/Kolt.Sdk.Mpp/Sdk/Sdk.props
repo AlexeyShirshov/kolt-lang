@@ -3,13 +3,13 @@
        It imports the base Kolt.Sdk (all the kt->BIR->CIL orchestration + implicit Toolchain/Stdlib refs
        live there) and layers exactly one thing on top: KoltMultiplatform=true, which turns on the
        common/ (expect) vs default-glob (actual) source-set split in the shared Kolt.Toolchain targets
-       (see docs/design-ktproj-mpp.md). Mirrors how Microsoft.NET.Sdk.Web composes over Microsoft.NET.Sdk. -->
+       (see docs/specs/legacy/multiplatform-sdk.md). Mirrors how Microsoft.NET.Sdk.Web composes over Microsoft.NET.Sdk. -->
 
   <!-- $(KoltVersion) versions the base's implicit Kolt.Toolchain/Kolt.Stdlib PackageReferences. The base
        Kolt.Sdk defaults it to an older value; we set it here (before importing the base) so the whole Kolt
        package set resolves at one version. A consumer may override it (<KoltVersion>x.y.z</KoltVersion>). -->
   <PropertyGroup>
-    <KoltVersion Condition="'$(KoltVersion)' == ''">0.1.0</KoltVersion>
+    <KoltVersion Condition="'$(KoltVersion)' == ''">0.2.0</KoltVersion>
   </PropertyGroup>
 
   <!-- Import the base SDK. This nested import is version-LESS on purpose: the NuGet MSBuild-SDK resolver reads

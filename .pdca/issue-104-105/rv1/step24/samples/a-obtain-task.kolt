@@ -1,0 +1,5 @@
+import InteropProbe.Reader.ReadAsync
+
+fun getTask(): Unit {
+    val task = ReadAsync()
+}

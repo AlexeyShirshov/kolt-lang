@@ -1,0 +1,10 @@
+# run regression-late-on-multi.log
+recorded_utc_start=2026-12-27T21:07:11Z
+recorded_utc_end=2026-12-27T21:07:11Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step37/multi_predicate37.py', 'late', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step37/logs/run-multi-seed7.log']
+race predicate mode=late trace=run-multi-seed7.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=late trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step37/logs/run-multi-seed7.log reasons=['RESULT mode=multi expected=late', 'step37 multi-operation markers present in a non-multi trace (mode confusion)']
+--- stderr ---

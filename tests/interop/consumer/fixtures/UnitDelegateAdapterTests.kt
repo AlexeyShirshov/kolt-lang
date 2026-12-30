@@ -129,7 +129,7 @@ class UnitDelegateAdapterTests {
 
     @TestAttribute
     fun literalLambdaStoredIntoADelegatePropertyAndField() {
-        // Boolean.toString() is the CLR-native "True"/"False" (docs/kolt-semantics.md), not Kotlin/JVM lowercase.
+        // Boolean.toString() is the CLR-native "True"/"False" (docs/specs/legacy/kotlin-clr-semantics.md), not Kotlin/JVM lowercase.
         assertEquals("sink|field|True|38v", storedDelegateSlots(StringBuilder()))
     }
 

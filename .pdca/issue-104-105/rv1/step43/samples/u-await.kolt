@@ -1,0 +1,7 @@
+import InteropProbe.SyncProbe
+
+@native
+fun kernel(seed: Int): Int {
+    val task = SyncProbe.Adjust(seed).await()
+    return task
+}

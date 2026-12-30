@@ -1,0 +1,359 @@
+# Step 5 ASan/UBSan probe record (auxiliary probe, not the deliverable build)
+recorded_utc=2026-12-27T10:11:33Z
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/src/host.cpp sha256=d354f915a0082ad2bbdd7eca887f8db9e3adf6d9577f6acc6528433adcbb3169
+env=ASAN_OPTIONS/UBSAN_OPTIONS default (host defaults); cancel case UV_THREADPOOL_SIZE=1
+checks_passed=33 checks_failed=0 overall_exit=0
+CHECK PASS build_exit_0 exit=0
+CHECK PASS success_exit_0 exit=0 timeout=False
+CHECK PASS success_expected_text seeking 'RESULT=OK'
+CHECK PASS success_no_sanitizer_finding sanitizer_hit=False
+CHECK PASS reject_exit_1 exit=1 timeout=False
+CHECK PASS reject_expected_text seeking 'RESULT=FAIL_SUBMIT_REJECTED'
+CHECK PASS reject_no_sanitizer_finding sanitizer_hit=False
+CHECK PASS async_exit_1 exit=1 timeout=False
+CHECK PASS async_expected_text seeking 'RESULT=FAIL_ASYNC_READ_ERROR'
+CHECK PASS async_no_sanitizer_finding sanitizer_hit=False
+CHECK PASS cancel_exit_1 exit=1 timeout=False
+CHECK PASS cancel_expected_text seeking 'RESULT=FAIL_READ_CANCELLED'
+CHECK PASS cancel_no_sanitizer_finding sanitizer_hit=False
+CHECK PASS bad_flag_exit_2 exit=2 timeout=False
+CHECK PASS bad_flag_expected_text seeking 'usage:'
+CHECK PASS bad_flag_no_sanitizer_finding sanitizer_hit=False
+CHECK PASS long_path_exit_2 exit=2 timeout=False
+CHECK PASS long_path_expected_text seeking 'usage:'
+CHECK PASS long_path_no_sanitizer_finding sanitizer_hit=False
+CHECK PASS no_args_exit_2 exit=2 timeout=False
+CHECK PASS no_args_expected_text seeking 'usage:'
+CHECK PASS no_args_no_sanitizer_finding sanitizer_hit=False
+CHECK PASS reject_callback_count_0 
+CHECK PASS reject_cleanup_count_1 
+CHECK PASS reject_libuv_not_called 
+CHECK PASS async_callback_count_1 
+CHECK PASS async_cleanup_count_1 
+CHECK PASS async_callback_error_eisdir 
+CHECK PASS cancel_callback_count_1 
+CHECK PASS cancel_cleanup_count_1 
+CHECK PASS cancel_accepted_and_ecanceled 
+CHECK PASS cancel_blocker_and_reuse_after_completion 
+CHECK PASS cancel_env_pool1_recorded 
+
+--- record ---
+{
+  "id": "probe-asan-build",
+  "argv": [
+    "g++",
+    "-std=c++20",
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/src/host.cpp",
+    "-o",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/host-asan",
+    "-luv"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "env": null,
+  "started_utc": "2026-12-27T10:11:30Z",
+  "finished_utc": "2026-12-27T10:11:32Z",
+  "exit": 0,
+  "timeout": false
+}
+stdout+stderr:
+
+
+--- record ---
+{
+  "id": "probe-asan-success",
+  "argv": [
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/host-asan",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/input.txt"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "env": null,
+  "started_utc": "2026-12-27T10:11:32Z",
+  "finished_utc": "2026-12-27T10:11:33Z",
+  "exit": 0,
+  "timeout": false
+}
+stdout+stderr:
+HOST_START loop_owner_tid=3400412 libuv_version=1.43.0 mode=success threadpool_env=unset
+EVENT seq=1 name=open_submit_returned tid=3400412 rc=0 req_ptr=0x51c000000098
+EVENT seq=2 name=before_uv_run tid=3400412
+EVENT seq=3 name=open_callback tid=3400412 status=0 result=9
+CLEANUP which=open count=1 req_ptr=0x51c000000098
+EVENT seq=4 name=read_submit_returned tid=3400412 rc=0 source=LIBUV op_id=1 req_ptr=0x51c000000250 file=9
+EVENT seq=5 name=read_callback tid=3400412 status=0 result=20 req_ptr=0x51c000000250
+READ_CALLBACK_VALIDATED nread=20
+EVENT seq=6 name=read_cleanup tid=3400412 count=1 req_ptr=0x51c000000250
+CLOSE_SUBMIT rc=0 file=9 req_ptr=0x51c000000408
+EVENT seq=7 name=close_callback tid=3400412 status=0 result=0
+CLEANUP which=close count=1 req_ptr=0x51c000000408
+UV_RUN_RC=0
+MODE=success
+CANCEL_ATTEMPTED=0
+CANCEL_RC=NOT_ATTEMPTED
+CANCEL_ACCEPTED=0
+BLOCKER_SUBMIT_RC=NOT_USED
+BLOCKER_AFTER_COUNT=0
+BLOCKER_AFTER_STATUS=0
+BUFFER_REUSABLE_AFTER_COMPLETION=0
+READ_SUBMIT_SOURCE=LIBUV
+READ_SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=0
+READ_LEN=20
+READ_HEX=6c696275762d686f73742d73746570322d6f6b0a
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=20
+READ_CALLBACK_ERROR=0
+READ_CLEANUP_COUNT=1
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+THREAD_MATCH=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=OK
+LOOP_CLOSE_RC=0
+
+
+--- record ---
+{
+  "id": "probe-asan-reject",
+  "argv": [
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/host-asan",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/input.txt",
+    "--inject-read-submit-failure"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "env": null,
+  "started_utc": "2026-12-27T10:11:33Z",
+  "finished_utc": "2026-12-27T10:11:33Z",
+  "exit": 1,
+  "timeout": false
+}
+stdout+stderr:
+HOST_START loop_owner_tid=3400432 libuv_version=1.43.0 mode=inject_read_submit_failure threadpool_env=unset
+EVENT seq=1 name=open_submit_returned tid=3400432 rc=0 req_ptr=0x51c000000098
+EVENT seq=2 name=before_uv_run tid=3400432
+EVENT seq=3 name=open_callback tid=3400432 status=0 result=9
+CLEANUP which=open count=1 req_ptr=0x51c000000098
+FAULT_INJECTION op_id=1 action=read_submit_rejected_without_libuv_call injected_rc=-22 req_ptr=0x51c000000250 file=9
+EVENT seq=4 name=read_submit_returned tid=3400432 rc=-22 source=INJECTED op_id=1 req_ptr=0x51c000000250 file=9
+EVENT seq=5 name=read_cleanup tid=3400432 count=1 req_ptr=0x51c000000250
+CLOSE_SUBMIT rc=0 file=9 req_ptr=0x51c000000408
+EVENT seq=6 name=close_callback tid=3400432 status=0 result=0
+CLEANUP which=close count=1 req_ptr=0x51c000000408
+UV_RUN_RC=0
+MODE=inject_read_submit_failure
+CANCEL_ATTEMPTED=0
+CANCEL_RC=NOT_ATTEMPTED
+CANCEL_ACCEPTED=0
+BLOCKER_SUBMIT_RC=NOT_USED
+BLOCKER_AFTER_COUNT=0
+BLOCKER_AFTER_STATUS=0
+BUFFER_REUSABLE_AFTER_COMPLETION=0
+READ_SUBMIT_SOURCE=INJECTED
+READ_SUBMIT_RC=-22
+INJECTED_RC=-22
+LIBUV_RC=NOT_CALLED
+READ_LEN=-1
+READ_HEX=
+READ_CALLBACK_COUNT=0
+READ_CALLBACK_RESULT=0
+READ_CALLBACK_ERROR=0
+READ_CLEANUP_COUNT=1
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+THREAD_MATCH=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=FAIL_SUBMIT_REJECTED failure=uv_fs_read submit rejected (no callback expected)
+LOOP_CLOSE_RC=0
+
+
+--- record ---
+{
+  "id": "probe-asan-async",
+  "argv": [
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/host-asan",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/inputdir",
+    "--async-read-error"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "env": null,
+  "started_utc": "2026-12-27T10:11:33Z",
+  "finished_utc": "2026-12-27T10:11:33Z",
+  "exit": 1,
+  "timeout": false
+}
+stdout+stderr:
+HOST_START loop_owner_tid=3400452 libuv_version=1.43.0 mode=async_read_error threadpool_env=unset
+EVENT seq=1 name=open_submit_returned tid=3400452 rc=0 req_ptr=0x51c000000098
+EVENT seq=2 name=before_uv_run tid=3400452
+EVENT seq=3 name=open_callback tid=3400452 status=0 result=9
+CLEANUP which=open count=1 req_ptr=0x51c000000098
+ASYNC_READ_SUBMIT op_id=1 real_libuv_call=1 req_ptr=0x51c000000250 file=9
+EVENT seq=4 name=read_submit_returned tid=3400452 rc=0 source=LIBUV op_id=1 req_ptr=0x51c000000250 file=9
+EVENT seq=5 name=read_callback tid=3400452 status=-21 result=-21 req_ptr=0x51c000000250
+READ_CALLBACK_ERROR_RESULT=-21
+EVENT seq=6 name=read_cleanup tid=3400452 count=1 req_ptr=0x51c000000250
+CLOSE_SUBMIT rc=0 file=9 req_ptr=0x51c000000408
+EVENT seq=7 name=close_callback tid=3400452 status=0 result=0
+CLEANUP which=close count=1 req_ptr=0x51c000000408
+UV_RUN_RC=0
+MODE=async_read_error
+CANCEL_ATTEMPTED=0
+CANCEL_RC=NOT_ATTEMPTED
+CANCEL_ACCEPTED=0
+BLOCKER_SUBMIT_RC=NOT_USED
+BLOCKER_AFTER_COUNT=0
+BLOCKER_AFTER_STATUS=0
+BUFFER_REUSABLE_AFTER_COMPLETION=0
+READ_SUBMIT_SOURCE=LIBUV
+READ_SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=0
+READ_LEN=-1
+READ_HEX=
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=-21
+READ_CALLBACK_ERROR=1
+READ_CLEANUP_COUNT=1
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+THREAD_MATCH=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=FAIL_ASYNC_READ_ERROR failure=uv_fs_read failed
+LOOP_CLOSE_RC=0
+
+
+--- record ---
+{
+  "id": "probe-asan-cancel",
+  "argv": [
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/host-asan",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/input.txt",
+    "--cancel-accepted-read"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "env": {
+    "UV_THREADPOOL_SIZE": "1"
+  },
+  "started_utc": "2026-12-27T10:11:33Z",
+  "finished_utc": "2026-12-27T10:11:33Z",
+  "exit": 1,
+  "timeout": false
+}
+stdout+stderr:
+HOST_START loop_owner_tid=3400459 libuv_version=1.43.0 mode=cancel_accepted_read threadpool_env=1
+EVENT seq=1 name=open_submit_returned tid=3400459 rc=0 req_ptr=0x51c000000098
+EVENT seq=2 name=before_uv_run tid=3400459
+EVENT seq=3 name=open_callback tid=3400459 status=0 result=9
+CLEANUP which=open count=1 req_ptr=0x51c000000098
+EVENT seq=4 name=blocker_submit_returned tid=3400459 rc=0 req_ptr=0x51c0000005c0 read_req_ptr=0x51c000000250
+EVENT seq=5 name=blocker_started_observed tid=3400459 req_ptr=0x51c0000005c0 read_req_ptr=0x51c000000250
+CANCEL_READ_SUBMIT op_id=1 real_libuv_call=1 blocker_started=1 req_ptr=0x51c000000250 file=9
+EVENT seq=6 name=read_submit_returned tid=3400459 rc=0 source=LIBUV op_id=1 req_ptr=0x51c000000250 file=9
+EVENT seq=7 name=cancel_requested tid=3400459 op_id=1 req_ptr=0x51c000000250
+EVENT seq=8 name=cancel_returned tid=3400459 rc=0 op_id=1 req_ptr=0x51c000000250
+EVENT seq=9 name=blocker_released tid=3400459 req_ptr=0x51c0000005c0
+EVENT seq=10 name=read_callback tid=3400459 status=-125 result=-125 req_ptr=0x51c000000250
+READ_CALLBACK_ERROR_RESULT=-125
+EVENT seq=11 name=read_cleanup tid=3400459 count=1 req_ptr=0x51c000000250
+EVENT seq=12 name=buffer_reusable_after_completion tid=3400459 req_ptr=0x51c000000250 buffer_ptr=0x51c000000645
+CLOSE_SUBMIT rc=0 file=9 req_ptr=0x51c000000408
+EVENT seq=13 name=blocker_after tid=3400459 status=0 req_ptr=0x51c0000005c0
+EVENT seq=14 name=close_callback tid=3400459 status=0 result=0
+CLEANUP which=close count=1 req_ptr=0x51c000000408
+UV_RUN_RC=0
+MODE=cancel_accepted_read
+CANCEL_ATTEMPTED=1
+CANCEL_RC=0
+CANCEL_ACCEPTED=1
+BLOCKER_SUBMIT_RC=0
+BLOCKER_AFTER_COUNT=1
+BLOCKER_AFTER_STATUS=0
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+READ_SUBMIT_SOURCE=LIBUV
+READ_SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=0
+READ_LEN=-1
+READ_HEX=
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=-125
+READ_CALLBACK_ERROR=1
+READ_CLEANUP_COUNT=1
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+THREAD_MATCH=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=FAIL_READ_CANCELLED failure=uv_fs_read cancelled
+LOOP_CLOSE_RC=0
+
+
+--- record ---
+{
+  "id": "probe-asan-bad_flag",
+  "argv": [
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/host-asan",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/input.txt",
+    "--bogus"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "env": null,
+  "started_utc": "2026-12-27T10:11:33Z",
+  "finished_utc": "2026-12-27T10:11:33Z",
+  "exit": 2,
+  "timeout": false
+}
+stdout+stderr:
+usage: host <known-input-path> [--inject-read-submit-failure|--async-read-error|--cancel-accepted-read]
+
+
+--- record ---
+{
+  "id": "probe-asan-long_path",
+  "argv": [
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/host-asan",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "env": null,
+  "started_utc": "2026-12-27T10:11:33Z",
+  "finished_utc": "2026-12-27T10:11:33Z",
+  "exit": 2,
+  "timeout": false
+}
+stdout+stderr:
+usage: host <known-input-path> [--inject-read-submit-failure|--async-read-error|--cancel-accepted-read]
+
+
+--- record ---
+{
+  "id": "probe-asan-no_args",
+  "argv": [
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step5/build/host-asan"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "env": null,
+  "started_utc": "2026-12-27T10:11:33Z",
+  "finished_utc": "2026-12-27T10:11:33Z",
+  "exit": 2,
+  "timeout": false
+}
+stdout+stderr:
+usage: host <known-input-path> [--inject-read-submit-failure|--async-read-error|--cancel-accepted-read]
+
+
+probe_binary_removed_after_run=true

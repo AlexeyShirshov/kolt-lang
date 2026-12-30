@@ -1,0 +1,5 @@
+fun mismatch(): Int {
+    var value = 1
+    value = true
+    return value
+}

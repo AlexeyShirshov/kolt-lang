@@ -6,7 +6,7 @@ import sys
 from xml.etree import ElementTree
 
 root = Path(__file__).resolve().parents[2]
-schema = json.loads((root / "docs/bir-cir.schema.json").read_text(encoding="utf-8"))
+schema = json.loads((root / "docs/specs/compiler/ir/bir-cir.schema.json").read_text(encoding="utf-8"))
 definitions = schema["$defs"]
 expected = {}
 for reference in definitions["type"]["oneOf"]:

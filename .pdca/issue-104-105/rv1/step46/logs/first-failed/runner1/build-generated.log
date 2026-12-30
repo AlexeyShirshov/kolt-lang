@@ -1,0 +1,26 @@
+argv=['dotnet', 'build', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj', '-c', 'Release', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated-out']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:22:56Z
+env_overrides={}
+---
+  Determining projects to restore...
+  Restored /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj (in 75 ms).
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.cs(11,60): error CS0246: The type or namespace name 'CallConvCdecl' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.cs(15,60): error CS0246: The type or namespace name 'CallConvCdecl' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.cs(19,60): error CS0246: The type or namespace name 'CallConvCdecl' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.cs(23,60): error CS0246: The type or namespace name 'CallConvCdecl' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.cs(27,60): error CS0246: The type or namespace name 'CallConvCdecl' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj]
+
+Build FAILED.
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.cs(11,60): error CS0246: The type or namespace name 'CallConvCdecl' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.cs(15,60): error CS0246: The type or namespace name 'CallConvCdecl' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.cs(19,60): error CS0246: The type or namespace name 'CallConvCdecl' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.cs(23,60): error CS0246: The type or namespace name 'CallConvCdecl' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj]
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.cs(27,60): error CS0246: The type or namespace name 'CallConvCdecl' could not be found (are you missing a using directive or an assembly reference?) [/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step46/build/generated/LendGenerated.csproj]
+    0 Warning(s)
+    5 Error(s)
+
+Time Elapsed 00:00:03.07
+---
+exit=1 utc_end=2026-12-28T00:23:00Z

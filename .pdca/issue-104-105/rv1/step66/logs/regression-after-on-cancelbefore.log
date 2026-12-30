@@ -1,0 +1,10 @@
+# run regression-after-on-cancelbefore.log
+recorded_utc_start=2026-12-28T05:23:52Z
+recorded_utc_end=2026-12-28T05:23:52Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/earlycancel_predicate66.py', 'after', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/logs/run-cancelbefore-001.log']
+predicate mode=after trace=run-cancelbefore-001.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=after trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/logs/run-cancelbefore-001.log reasons=['RESULT mode=cancelbefore expected=after', 'deferred traces: expected exactly one stage=5 (ack deferred) and no stage=4', 'RESULT origin=2 expected=1', 'HOST_ACK_RETURN does not prove ack-before-outcome (ack_result/acked/outcome/claim)', 'probe_after tid is not continuation osTid', 'loop progress while pending not observed exactly 3x with claim=0', 'result extraction not exactly once with 35', 'RESULT result=-987654322 expected seed+35=42', 'success RESULT fault fields/extraction counts inconsistent', 'success trace shows cancel outcome leakage', "after order violated indices=[6171, 8056, -1, 3858, 4074, 6488] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'HOST_COMPLETING_GATE ', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ']"]
+--- stderr ---

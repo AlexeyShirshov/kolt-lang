@@ -1,0 +1,10 @@
+# run regression-after-on-own-teardown.log
+recorded_utc_start=2026-12-27T20:47:16Z
+recorded_utc_end=2026-12-27T20:47:17Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/own_predicate36.py', 'after', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/logs/run-own-teardown-seed7.log']
+race predicate mode=after trace=run-own-teardown-seed7.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=after trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/logs/run-own-teardown-seed7.log reasons=['RESULT mode=own-teardown expected=after', 'step36 own-attempt host markers present in a non-own-resume trace (mode confusion)', 'probes before/after=1/0 expected=1/1', 'probe token mismatch', 'probe childframe mismatch', 'probe seqs not 1/1', 'A not alive at probe_after', 'RESULT probe tids inconsistent', 'RESULT probe seqs not 1/1', 'claimed stage6 count=0 expected=1', 'refused stage9 count=0 expected=1 (live reprobe)', 'retired stage10 count=0 expected=2 (resume+ack entries)', 'RESULT origin=0 expected=1', 'RESULT claim/resume_count not 1/1', 'RESULT retired fields inconsistent', 'bridge counts read/isCompleted/release/register/isCanceled not 1/1/1/1/1', 'claim/probe_after not strictly after HOST_YIELD_ACK', 'probe_after tid is not continuation osTid', 'result extraction not exactly once with 35', 'RESULT result=none_closed expected seed+35=42', 'success RESULT fault fields/extraction counts inconsistent', 'success trace shows cancel outcome leakage', "after order violated indices=[3449, 4011, -1, 7889, -1, -1] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'HOST_COMPLETING_GATE ', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ']"]
+--- stderr ---

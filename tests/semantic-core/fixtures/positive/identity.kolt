@@ -1,0 +1,3 @@
+fun identity(value: Int): Int {
+    return value
+}

@@ -1,0 +1,5 @@
+import TargetLib.MathOps.Add
+
+fun wrong(): Int {
+    return Add(1)
+}

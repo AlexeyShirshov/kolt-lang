@@ -1,0 +1,178 @@
+# Step 16 wrong-seed semantic probe (candidate run-001 executables)
+started_utc=2026-12-27T13:34:14Z
+ended_utc=2026-12-27T13:34:14Z
+fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step16/build/run-001/input.txt sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01
+checks:
+  PASS o0_exe_exists 043697d0c0abf1e77fb7bb626392338da152459febf0f997a758a5aa46081b38
+  PASS o0_exit1_expected_negative exit=1
+  PASS o0_result_fail FAIL_MEASURED_REPEATED_READS
+  PASS o0_no_successful_reads 
+  PASS o0_one_iteration_completed_failed 
+  PASS o0_generated_store_false 
+  PASS o0_read_bytes_still_real20 
+  PASS o0_frame_alloc_still_classified 
+  PASS o0_denominator_zero_per_read_undefined q6=-1 (sentinel -1 = undefined, not 0)
+  PASS o0_seed0_expected_byte_mismatch expected=41 fixture_first=108
+  PASS o2_exe_exists b82e7a517018c8cd0287b7c17d0d7ac065eb8a7853a3e0408442fc3e5b812e10
+  PASS o2_exit1_expected_negative exit=1
+  PASS o2_result_fail FAIL_MEASURED_REPEATED_READS
+  PASS o2_no_successful_reads 
+  PASS o2_one_iteration_completed_failed 
+  PASS o2_generated_store_false 
+  PASS o2_read_bytes_still_real20 
+  PASS o2_frame_alloc_still_classified 
+  PASS o2_denominator_zero_per_read_undefined q6=-1 (sentinel -1 = undefined, not 0)
+  PASS o2_seed0_expected_byte_mismatch expected=41 fixture_first=108
+checks_passed=20/20
+
+[o0 wrong-seed] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step16/build/run-001/host-o0', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step16/build/run-001/input.txt', '0', '1', '2'] -> exit 1
+stdout:
+HOST_START loop_owner_tid=3911762 libuv_version=1.43.0 seed=0 warmup=1 measured=2 buffer_ptr=0x7fffdee6acb5 read_req_ptr=0x7fffdee6a940 op_ptr=0x7fffdee6a750 suspend_read_ptr=0x603ef63ed590 adapter_coro_done_ptr=0x603ef63ed660 adapter_resume_or_destroy_ptr=0x603ef63ed670 direct_call=1 wrap=gnu_ld_malloc_free candidate=generated_coroutine_object
+EVENT seq=1 name=open_submit_returned tid=3911762 rc=0 req_ptr=0x7fffdee6a788 path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step16/build/run-001/input.txt
+EVENT seq=2 name=open_callback tid=3911762 result=9 req_ptr=0x7fffdee6a788
+EVENT seq=3 name=open_cleanup tid=3911762 count=1 req_ptr=0x7fffdee6a788
+EVENT seq=4 name=iteration_begin tid=3911762 iteration=0 phase=warmup seed=0 op_ptr=0x7fffdee6a750 buf_ptr=0x7fffdee6acb5 file=9
+EVENT seq=5 name=suspend_read_call_begin tid=3911762 iteration=0 seed=0 op_ptr=0x7fffdee6a750 buf_ptr=0x7fffdee6acb5 file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3911762 iteration=0 buf_ptr=0x7fffdee6acb5 buffer_ptr=0x7fffdee6acb5 buf_is_buffer=1 op_ptr=0x7fffdee6a750 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3911762 iteration=0 rc=0 source=LIBUV libuv_called=1 req_ptr=0x7fffdee6a940 op_ptr=0x7fffdee6a750 file=9 offset=0
+EVENT seq=8 name=suspend_read_returned tid=3911762 iteration=0 handle_ptr=0x603f1f01a520 done=0 op_ptr=0x7fffdee6a750 direct_call=1
+EVENT seq=9 name=frame_allocation_classified tid=3911762 iteration=0 phase=warmup matched=1 requested_size=40 handle_ptr=0x603f1f01a520 candidate_count=1 candidate_overflow=0 candidate_sizes=40 matched_caller=0x603ef63ed5b0 op_ptr=0x7fffdee6a750
+EVENT seq=10 name=yield_confirmed tid=3911762 iteration=0 handle_ptr=0x603f1f01a520 op_ptr=0x7fffdee6a750 read_req_ptr=0x7fffdee6a940
+EVENT seq=11 name=read_callback tid=3911762 iteration=0 result=20 req_ptr=0x7fffdee6a940 op_ptr=0x7fffdee6a750
+EVENT seq=12 name=read_bytes_copied tid=3911762 iteration=0 count=20 first_byte=108 buffer_ptr=0x7fffdee6acb5 req_ptr=0x7fffdee6a940
+EVENT seq=13 name=read_cleanup tid=3911762 count=1 req_ptr=0x7fffdee6a940 iteration=0
+EVENT seq=14 name=outcome_published tid=3911762 iteration=0 tag=1 count=20 first_byte=108 error_rc=0 op_ptr=0x7fffdee6a750
+EVENT seq=15 name=resume_begin tid=3911762 iteration=0 handle_ptr=0x603f1f01a520 op_ptr=0x7fffdee6a750
+EVENT seq=16 name=adapter_outcome_tag_call tid=3911762 iteration=0 value=1 call_count=1 op_ptr=0x7fffdee6a750
+EVENT seq=17 name=adapter_outcome_count_call tid=3911762 iteration=0 value=20 call_count=1 op_ptr=0x7fffdee6a750
+EVENT seq=18 name=adapter_copied_first_byte_call tid=3911762 iteration=0 value=108 call_count=1 op_ptr=0x7fffdee6a750
+EVENT seq=19 name=adapter_store_result_valid tid=3911762 iteration=0 value=0 call_count=1 op_ptr=0x7fffdee6a750
+EVENT seq=20 name=resume_end tid=3911762 iteration=0 handle_ptr=0x603f1f01a520 done=1 op_ptr=0x7fffdee6a750
+EVENT seq=21 name=buffer_reusable_after_completion tid=3911762 iteration=0 buffer_ptr=0x7fffdee6acb5 req_ptr=0x7fffdee6a940
+EVENT seq=22 name=destroy_begin tid=3911762 iteration=0 handle_ptr=0x603f1f01a520 done=1
+EVENT seq=23 name=destroy_end tid=3911762 iteration=0 handle_ptr=0x603f1f01a520
+EVENT seq=24 name=frame_free_classified tid=3911762 iteration=0 phase=warmup matched=1 handle_ptr=0x603f1f01a520 candidate_count=1 candidate_overflow=0 op_ptr=0x7fffdee6a750
+EVENT seq=25 name=iteration_complete tid=3911762 iteration=0 phase=warmup ok=0 successful=0 read_n=20 copied_count=20 result_valid=0 resume_count=1 destroy_count=1 read_cleanup_count=1 frame_alloc_matched=1 frame_alloc_size=40 frame_free_matched=1 tag_calls=1 count_calls=1 first_calls=1 store_calls=1 libuv_rc=0
+EVENT seq=26 name=close_submit_returned tid=3911762 rc=0 file=9 req_ptr=0x7fffdee6aaf8 iteration=1
+EVENT seq=27 name=close_callback tid=3911762 result=0 req_ptr=0x7fffdee6aaf8
+EVENT seq=28 name=close_cleanup tid=3911762 count=1 req_ptr=0x7fffdee6aaf8
+MODE=direct_generated_coroutine_repeated_reads
+RESULT=FAIL_MEASURED_REPEATED_READS
+FAILURE=iteration did not meet successful-read conditions (see events)
+LIBUV_VERSION=1.43.0
+SEED=0
+WARMUP_REQUESTED=1
+MEASURED_REQUESTED=2
+ITERATIONS_COMPLETED=1
+SUCCESSFUL_READS_TOTAL=0
+SUCCESSFUL_WARMUP_READS=0
+SUCCESSFUL_MEASURED_READS=0
+MEASUREMENT_SNAPSHOT_TAKEN=0
+FRAME_ALLOCATIONS_TOTAL_CLASSIFIED=1
+FRAME_ALLOCATED_BYTES_TOTAL_CLASSIFIED=40
+FRAME_FREE_MATCHED_TOTAL=1
+MEASURED_FRAME_ALLOCATIONS=-1
+MEASURED_FRAME_ALLOCATED_BYTES=-1
+MEASURED_FRAME_FREE_MATCHED=-1
+FRAME_ALLOC_PER_SUCCESSFUL_READ_NUM=-1
+FRAME_ALLOC_PER_SUCCESSFUL_READ_DEN=0
+FRAME_ALLOC_PER_SUCCESSFUL_READ_Q6=-1
+FRAME_BYTES_PER_SUCCESSFUL_READ_Q6=-1
+WRAP_MALLOC_CALLS_TOTAL=1
+WRAP_MALLOC_BYTES_TOTAL=40
+WRAP_FREE_CALLS_TOTAL=1
+MEASURED_WRAP_MALLOC_CALLS_DELTA=-1
+MEASURED_WRAP_MALLOC_BYTES_DELTA=-1
+MEASURED_WRAP_FREE_CALLS_DELTA=-1
+READ_CALLBACK_TOTAL=1
+RESUME_TOTAL=1
+DESTROY_TOTAL=1
+READ_CLEANUP_TOTAL=1
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+OPEN_CLEANUP_OK=1
+CLOSE_CLEANUP_OK=1
+UV_RUN_RC=0
+LOOP_ALIVE_AFTER_RUN=0
+LOOP_CLOSE_RC=0
+LOOP_OK=1
+READS_OK=0
+DENOMINATOR_DEFINITION=successful_measured_reads_iterations_ge_warmup_same_process
+FRAME_METRIC_DEFINITION=wrapped_malloc_in_ramp_window_ptr_equals_handle_requested_size
+
+[o2 wrong-seed] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step16/build/run-001/host-o2', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step16/build/run-001/input.txt', '0', '1', '2'] -> exit 1
+stdout:
+HOST_START loop_owner_tid=3911767 libuv_version=1.43.0 seed=0 warmup=1 measured=2 buffer_ptr=0x7ffc60c46ea5 read_req_ptr=0x7ffc60c46b30 op_ptr=0x7ffc60c46940 suspend_read_ptr=0x57b8d08c9590 adapter_coro_done_ptr=0x57b8d08c9620 adapter_resume_or_destroy_ptr=0x57b8d08c9630 direct_call=1 wrap=gnu_ld_malloc_free candidate=generated_coroutine_object
+EVENT seq=1 name=open_submit_returned tid=3911767 rc=0 req_ptr=0x7ffc60c46978 path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step16/build/run-001/input.txt
+EVENT seq=2 name=open_callback tid=3911767 result=9 req_ptr=0x7ffc60c46978
+EVENT seq=3 name=open_cleanup tid=3911767 count=1 req_ptr=0x7ffc60c46978
+EVENT seq=4 name=iteration_begin tid=3911767 iteration=0 phase=warmup seed=0 op_ptr=0x7ffc60c46940 buf_ptr=0x7ffc60c46ea5 file=9
+EVENT seq=5 name=suspend_read_call_begin tid=3911767 iteration=0 seed=0 op_ptr=0x7ffc60c46940 buf_ptr=0x7ffc60c46ea5 file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3911767 iteration=0 buf_ptr=0x7ffc60c46ea5 buffer_ptr=0x7ffc60c46ea5 buf_is_buffer=1 op_ptr=0x7ffc60c46940 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3911767 iteration=0 rc=0 source=LIBUV libuv_called=1 req_ptr=0x7ffc60c46b30 op_ptr=0x7ffc60c46940 file=9 offset=0
+EVENT seq=8 name=suspend_read_returned tid=3911767 iteration=0 handle_ptr=0x57b907689520 done=0 op_ptr=0x7ffc60c46940 direct_call=1
+EVENT seq=9 name=frame_allocation_classified tid=3911767 iteration=0 phase=warmup matched=1 requested_size=40 handle_ptr=0x57b907689520 candidate_count=1 candidate_overflow=0 candidate_sizes=40 matched_caller=0x57b8d08c95aa op_ptr=0x7ffc60c46940
+EVENT seq=10 name=yield_confirmed tid=3911767 iteration=0 handle_ptr=0x57b907689520 op_ptr=0x7ffc60c46940 read_req_ptr=0x7ffc60c46b30
+EVENT seq=11 name=read_callback tid=3911767 iteration=0 result=20 req_ptr=0x7ffc60c46b30 op_ptr=0x7ffc60c46940
+EVENT seq=12 name=read_bytes_copied tid=3911767 iteration=0 count=20 first_byte=108 buffer_ptr=0x7ffc60c46ea5 req_ptr=0x7ffc60c46b30
+EVENT seq=13 name=read_cleanup tid=3911767 count=1 req_ptr=0x7ffc60c46b30 iteration=0
+EVENT seq=14 name=outcome_published tid=3911767 iteration=0 tag=1 count=20 first_byte=108 error_rc=0 op_ptr=0x7ffc60c46940
+EVENT seq=15 name=resume_begin tid=3911767 iteration=0 handle_ptr=0x57b907689520 op_ptr=0x7ffc60c46940
+EVENT seq=16 name=adapter_outcome_tag_call tid=3911767 iteration=0 value=1 call_count=1 op_ptr=0x7ffc60c46940
+EVENT seq=17 name=adapter_outcome_count_call tid=3911767 iteration=0 value=20 call_count=1 op_ptr=0x7ffc60c46940
+EVENT seq=18 name=adapter_copied_first_byte_call tid=3911767 iteration=0 value=108 call_count=1 op_ptr=0x7ffc60c46940
+EVENT seq=19 name=adapter_store_result_valid tid=3911767 iteration=0 value=0 call_count=1 op_ptr=0x7ffc60c46940
+EVENT seq=20 name=resume_end tid=3911767 iteration=0 handle_ptr=0x57b907689520 done=1 op_ptr=0x7ffc60c46940
+EVENT seq=21 name=buffer_reusable_after_completion tid=3911767 iteration=0 buffer_ptr=0x7ffc60c46ea5 req_ptr=0x7ffc60c46b30
+EVENT seq=22 name=destroy_begin tid=3911767 iteration=0 handle_ptr=0x57b907689520 done=1
+EVENT seq=23 name=destroy_end tid=3911767 iteration=0 handle_ptr=0x57b907689520
+EVENT seq=24 name=frame_free_classified tid=3911767 iteration=0 phase=warmup matched=1 handle_ptr=0x57b907689520 candidate_count=1 candidate_overflow=0 op_ptr=0x7ffc60c46940
+EVENT seq=25 name=iteration_complete tid=3911767 iteration=0 phase=warmup ok=0 successful=0 read_n=20 copied_count=20 result_valid=0 resume_count=1 destroy_count=1 read_cleanup_count=1 frame_alloc_matched=1 frame_alloc_size=40 frame_free_matched=1 tag_calls=1 count_calls=1 first_calls=1 store_calls=1 libuv_rc=0
+EVENT seq=26 name=close_submit_returned tid=3911767 rc=0 file=9 req_ptr=0x7ffc60c46ce8 iteration=1
+EVENT seq=27 name=close_callback tid=3911767 result=0 req_ptr=0x7ffc60c46ce8
+EVENT seq=28 name=close_cleanup tid=3911767 count=1 req_ptr=0x7ffc60c46ce8
+MODE=direct_generated_coroutine_repeated_reads
+RESULT=FAIL_MEASURED_REPEATED_READS
+FAILURE=iteration did not meet successful-read conditions (see events)
+LIBUV_VERSION=1.43.0
+SEED=0
+WARMUP_REQUESTED=1
+MEASURED_REQUESTED=2
+ITERATIONS_COMPLETED=1
+SUCCESSFUL_READS_TOTAL=0
+SUCCESSFUL_WARMUP_READS=0
+SUCCESSFUL_MEASURED_READS=0
+MEASUREMENT_SNAPSHOT_TAKEN=0
+FRAME_ALLOCATIONS_TOTAL_CLASSIFIED=1
+FRAME_ALLOCATED_BYTES_TOTAL_CLASSIFIED=40
+FRAME_FREE_MATCHED_TOTAL=1
+MEASURED_FRAME_ALLOCATIONS=-1
+MEASURED_FRAME_ALLOCATED_BYTES=-1
+MEASURED_FRAME_FREE_MATCHED=-1
+FRAME_ALLOC_PER_SUCCESSFUL_READ_NUM=-1
+FRAME_ALLOC_PER_SUCCESSFUL_READ_DEN=0
+FRAME_ALLOC_PER_SUCCESSFUL_READ_Q6=-1
+FRAME_BYTES_PER_SUCCESSFUL_READ_Q6=-1
+WRAP_MALLOC_CALLS_TOTAL=1
+WRAP_MALLOC_BYTES_TOTAL=40
+WRAP_FREE_CALLS_TOTAL=1
+MEASURED_WRAP_MALLOC_CALLS_DELTA=-1
+MEASURED_WRAP_MALLOC_BYTES_DELTA=-1
+MEASURED_WRAP_FREE_CALLS_DELTA=-1
+READ_CALLBACK_TOTAL=1
+RESUME_TOTAL=1
+DESTROY_TOTAL=1
+READ_CLEANUP_TOTAL=1
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+OPEN_CLEANUP_OK=1
+CLOSE_CLEANUP_OK=1
+UV_RUN_RC=0
+LOOP_ALIVE_AFTER_RUN=0
+LOOP_CLOSE_RC=0
+LOOP_OK=1
+READS_OK=0
+DENOMINATOR_DEFINITION=successful_measured_reads_iterations_ge_warmup_same_process
+FRAME_METRIC_DEFINITION=wrapped_malloc_in_ramp_window_ptr_equals_handle_requested_size
+
+PROBE_RESULT=PASS

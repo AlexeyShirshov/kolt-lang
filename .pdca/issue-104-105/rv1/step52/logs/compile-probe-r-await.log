@@ -1,0 +1,10 @@
+# run compile-probe-r-await.log
+recorded_utc_start=2026-12-28T01:46:32Z
+recorded_utc_end=2026-12-28T01:46:32Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/compiler/kolt_outcome_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/samples/r-await.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/probe-r-await.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/metadata-descriptor.json', '--capability-report', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/probe-r-await-capability.json', '--managed-out', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/probe-managed-r-await']
+exit=1
+--- stdout ---
+
+--- stderr ---
+unsupported: unsupported construct: the 'suspend' modifier is outside the synchronous subset

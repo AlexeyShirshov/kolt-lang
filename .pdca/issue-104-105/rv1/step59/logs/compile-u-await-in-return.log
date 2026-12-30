@@ -1,0 +1,10 @@
+# run compile-u-await-in-return.log
+recorded_utc_start=2026-12-28T03:41:10Z
+recorded_utc_end=2026-12-28T03:41:10Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/compiler/kolt_own_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/samples/u-await-in-return.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/build/u-await-in-return.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step59/build/metadata-descriptor.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported construct: await is supported only as a whole val initializer ('val v = t.await()') in this subset (in u-await-in-return.kolt)

@@ -1,0 +1,50 @@
+# run nm-lib-sens-call.log
+recorded_utc_start=2026-12-27T18:37:55Z
+recorded_utc_end=2026-12-27T18:37:55Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-D', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/sensitivity/work/libpendingawait.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 w __cxa_finalize@GLIBC_2.2.5
+                 w __gmon_start__
+                 U __printf_chk@GLIBC_2.3.4
+0000000000001b70 T caller
+0000000000001ac0 T caller.coro
+                 U calloc@GLIBC_2.2.5
+                 U fflush@GLIBC_2.2.5
+                 U free@GLIBC_2.2.5
+0000000000001860 T kolt_clr_bridge_is_completed_calls
+0000000000001850 T kolt_clr_bridge_read_calls
+0000000000001890 T kolt_clr_bridge_register_calls
+0000000000001880 T kolt_clr_bridge_release_calls
+0000000000001870 T kolt_clr_bridge_result_calls
+00000000000018a0 T kolt_clr_bridge_token_create_calls
+00000000000018b0 T kolt_clr_bridge_token_release_calls
+0000000000001620 T kolt_clr_last_token
+00000000000011f0 T kolt_clr_reader_read_async
+0000000000001770 T kolt_clr_resume_trace
+00000000000017f0 T kolt_clr_set_callbacks
+00000000000012a0 T kolt_clr_task_is_completed
+00000000000014e0 T kolt_clr_task_register_continuation
+0000000000001420 T kolt_clr_task_release
+0000000000001360 T kolt_clr_task_result_i32
+0000000000001670 T kolt_clr_token_child
+0000000000001660 T kolt_clr_token_child_done
+0000000000001650 T kolt_clr_token_claim_count
+00000000000015c0 T kolt_clr_token_create
+0000000000001640 T kolt_clr_token_done
+0000000000001690 T kolt_clr_token_parent
+00000000000016b0 T kolt_clr_token_release
+0000000000001630 T kolt_clr_token_result
+00000000000018e0 T kolt_coro_destroy
+00000000000018c0 T kolt_coro_done
+00000000000018d0 T kolt_coro_is_done
+00000000000018f0 T kolt_resume_token
+                 U malloc@GLIBC_2.2.5
+0000000000001b90 T obtainTask
+00000000000019c0 T readValue.coro
+                 U stdout@GLIBC_2.2.5
+--- stderr ---

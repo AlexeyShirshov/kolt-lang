@@ -1,0 +1,131 @@
+# verify step25 recorded_utc=2026-12-27T17:19:51Z
+# independent evaluator: line-based .kolt evaluation in this file (no compiler import)
+PASS governing clause verbatim in observation 
+PASS observation mentions 105-SRC-NATIVE-1 
+PASS observation mentions 105-SRC-NATIVE-2 
+PASS observation mentions 105-SRC-NATIVE-3 
+PASS observation excludes Task/suspension/CLR from this step 
+PASS observation records LD_LIBRARY_PATH caveat 
+PASS observation records Context7 use with version caveat 
+PASS compiler contains no sample names (no fixture keying) 
+PASS compiler contains no hard-coded expected native results as literals 
+PASS sha256 in observation: samples/v1-compute.kolt c1d563afb233
+PASS sha256 in observation: samples/v2-compute.kolt 5561b818ffb8
+PASS sha256 in observation: samples/v3-compute.kolt d8abd178a85a
+PASS sha256 in observation: samples/u-suspend.kolt b978552471be
+PASS sha256 in observation: samples/u-task-return.kolt dd06477cae45
+PASS sha256 in observation: samples/u-await-member.kolt c3c1f94eab2c
+PASS sha256 in observation: samples/u-string.kolt 446e532aa676
+PASS sha256 in observation: samples/u-unknown-name.kolt c2d9db7ad3f9
+PASS sha256 in observation: compiler/kolt_native.py 55ad73d427ed
+PASS sha256 in observation: run_step25.py 5995cf6d3a94
+PASS plan sha in observation 
+PASS env-opt-version.log exit0 + version 14.0.0 
+PASS env-llc-version.log exit0 + version 14.0.0 
+PASS env-llvm-config-version.log exit0 + version 14.0.0 
+PASS env-gcc-version.log exit0 + version 11.4.0 
+PASS tool identity opt sha recomputed+in observation 2d30c96b490b
+PASS tool identity llc sha recomputed+in observation 925d11efc76c
+PASS tool identity llvm-config sha recomputed+in observation 545130e5c9ca
+PASS tool identity gcc sha recomputed+in observation 8523dc4c746a
+PASS tool identity compiler sha recomputed+in observation 55ad73d427ed
+PASS compile-v1.log exit0 exit=0
+PASS opt-verify-v1.log exit0 exit=0
+PASS llc-v1.log exit0 exit=0
+PASS nm-v1.log exit0 exit=0
+PASS objdump-v1.log exit0 exit=0
+PASS link-v1.log exit0 exit=0
+PASS v1 IR target triple 
+PASS v1 IR signature 
+PASS v1 nm shows T compute 
+PASS v1 objdump disassembles compute 
+PASS v1 IR sha in observation 
+PASS v1 host generated from IR signature 
+PASS compile-v2.log exit0 exit=0
+PASS opt-verify-v2.log exit0 exit=0
+PASS llc-v2.log exit0 exit=0
+PASS nm-v2.log exit0 exit=0
+PASS objdump-v2.log exit0 exit=0
+PASS link-v2.log exit0 exit=0
+PASS v2 IR target triple 
+PASS v2 IR signature 
+PASS v2 nm shows T compute 
+PASS v2 objdump disassembles compute 
+PASS v2 IR sha in observation 
+PASS v2 host generated from IR signature 
+PASS compile-v3.log exit0 exit=0
+PASS opt-verify-v3.log exit0 exit=0
+PASS llc-v3.log exit0 exit=0
+PASS nm-v3.log exit0 exit=0
+PASS objdump-v3.log exit0 exit=0
+PASS link-v3.log exit0 exit=0
+PASS v3 IR target triple 
+PASS v3 IR signature 
+PASS v3 nm shows T compute 
+PASS v3 objdump disassembles compute 
+PASS v3 IR sha in observation 
+PASS v3 host generated from IR signature 
+PASS v1 IR computation mul3/sub7 
+PASS v2 IR computation mul5/add11 
+PASS v3 IR two-local computation 
+PASS v1 IR != v2 IR (body edit changes generated computation) 
+PASS v1/v2 signatures identical textually 
+PASS v1/v2 source signature lines identical fun compute(a: Int, b: Int): Int {
+PASS v1/v2 source bodies differ 
+PASS native run-native-v1-01.log exit0 result==independent-eval args=(7, 5) got='19' want=19
+PASS native run-native-v1-01.log result in observation 
+PASS native run-native-v1-02.log exit0 result==independent-eval args=(0, 0) got='-7' want=-7
+PASS native run-native-v1-02.log result in observation 
+PASS native run-native-v1-03.log exit0 result==independent-eval args=(-3, 4) got='-12' want=-12
+PASS native run-native-v1-03.log result in observation 
+PASS native run-native-v1-04.log exit0 result==independent-eval args=(10, -2) got='21' want=21
+PASS native run-native-v1-04.log result in observation 
+PASS native run-native-v1-05.log exit0 result==independent-eval args=(123, 456) got='818' want=818
+PASS native run-native-v1-05.log result in observation 
+PASS native run-native-v2-01.log exit0 result==independent-eval args=(7, 5) got='51' want=51
+PASS native run-native-v2-01.log result in observation 
+PASS native run-native-v2-02.log exit0 result==independent-eval args=(0, 0) got='11' want=11
+PASS native run-native-v2-02.log result in observation 
+PASS native run-native-v2-03.log exit0 result==independent-eval args=(-3, 4) got='0' want=0
+PASS native run-native-v2-03.log result in observation 
+PASS native run-native-v2-04.log exit0 result==independent-eval args=(10, -2) got='59' want=59
+PASS native run-native-v2-04.log result in observation 
+PASS native run-native-v2-05.log exit0 result==independent-eval args=(123, 456) got='1082' want=1082
+PASS native run-native-v2-05.log result in observation 
+PASS native run-native-v3-01.log exit0 result==independent-eval args=(7, 5) got='40' want=40
+PASS native run-native-v3-01.log result in observation 
+PASS native run-native-v3-02.log exit0 result==independent-eval args=(-3, 4) got='32' want=32
+PASS native run-native-v3-02.log result in observation 
+PASS native run-native-v3-03.log exit0 result==independent-eval args=(10, -2) got='-16' want=-16
+PASS native run-native-v3-03.log result in observation 
+PASS controlled body edit changes result at args=(7, 5) v1=19 v2=51
+PASS controlled body edit changes result at args=(0, 0) v1=-7 v2=11
+PASS controlled body edit changes result at args=(-3, 4) v1=-12 v2=0
+PASS controlled body edit changes result at args=(10, -2) v1=21 v2=59
+PASS controlled body edit changes result at args=(123, 456) v1=818 v2=1082
+PASS v1 runtime args change result (5 distinct) ['19', '-7', '-12', '21', '818']
+PASS no-args probe recorded exit2 usage (expected-negative, not success) exit=2
+PASS 13 native runs selected and executed (non-vacuous) 
+PASS unsupported u-suspend: exit1 + unsupported diagnostic + no output exit=1
+PASS unsupported u-suspend in observation 
+PASS unsupported u-task-return: exit1 + unsupported diagnostic + no output exit=1
+PASS unsupported u-task-return in observation 
+PASS unsupported u-await-member: exit1 + unsupported diagnostic + no output exit=1
+PASS unsupported u-await-member in observation 
+PASS unsupported u-string: exit1 + unsupported diagnostic + no output exit=1
+PASS unsupported u-string in observation 
+PASS unsupported u-unknown-name: exit1 + unsupported diagnostic + no output exit=1
+PASS unsupported u-unknown-name in observation 
+PASS unsupported summary 5 rows 
+PASS manifest v1.ll sha 76fb9f136376
+PASS manifest v1.o sha fc6f966104c1
+PASS manifest v2.ll sha bf2f7bca83c9
+PASS manifest v2.o sha dd175f905066
+PASS manifest v3.ll sha 4703c9613e44
+PASS manifest v3.o sha 9cfa97d2e8b7
+PASS per-step tracked diff vs HEAD confined to .pdca/ count=1 ['.pdca/status/issue-104-105.md']
+PASS cumulative tracked delta since task-start confined to .pdca/ count=1076
+PASS no production/compiler/test tracked delta since task-start 
+PASS compat-step25.log RESULT=PASS 
+PASS task-start-compat-step25.log RESULT=PASS 
+TOTAL 128/128 PASS

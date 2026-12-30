@@ -1,0 +1,13 @@
+## issue 104 (scout supplied vs REST API body)
+supplied: chars=5515 trailing_newline=True sha256=182ede9ee9432b2bf9b7290b53b9975aa242489b67532122ae71cb2f142c7487
+api:      chars=5515 trailing_newline=True sha256=182ede9ee9432b2bf9b7290b53b9975aa242489b67532122ae71cb2f142c7487
+api freshness: state=open updated_at=2026-12-27T06:31:26Z comments=0
+raw_byte_identity=True
+normalized_text_identity(CRLF->LF, trailing-newline-insensitive)=True (norm sha256 supplied=0f20c5d387644a69d348e0da7c7cac59b35e95766ecefe44ff49b015462b4b7b api=0f20c5d387644a69d348e0da7c7cac59b35e95766ecefe44ff49b015462b4b7b)
+
+## issue 105 (scout supplied vs REST API body)
+supplied: chars=6981 trailing_newline=True sha256=9890006409fe5cf68b1be33c904597a004beec4c97fff3da2dc5bf57246c9c54
+api:      chars=6981 trailing_newline=True sha256=9890006409fe5cf68b1be33c904597a004beec4c97fff3da2dc5bf57246c9c54
+api freshness: state=open updated_at=2026-12-27T06:31:30Z comments=0
+raw_byte_identity=True
+normalized_text_identity(CRLF->LF, trailing-newline-insensitive)=True (norm sha256 supplied=fa8ba2b3a6155b21858d62f093beac16ffbdc5886a198fc1bbdbb30c1e835467 api=fa8ba2b3a6155b21858d62f093beac16ffbdc5886a198fc1bbdbb30c1e835467)

@@ -1,0 +1,8 @@
+argv=['nm', '-u', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step45/build/kernel_classify.o']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T00:03:18Z
+env_overrides={}
+---
+                 U stamp
+---
+exit=0 utc_end=2026-12-28T00:03:18Z

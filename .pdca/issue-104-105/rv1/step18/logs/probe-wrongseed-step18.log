@@ -1,0 +1,130 @@
+# Step 18 wrong-seed semantic probe (expected-negative)
+recorded_utc=2026-12-27T14:23:53Z
+rationale=seed=0 -> generated expected=(0+41)&0xff=41 != hook first byte 'h'=104, so generated store_result_valid=false; host must report FAIL with zero confirmed pairs (success not fabricated)
+exe host-o0 sha256=f654e9da2007e0fc8e9de0bfbdef1b8cdccff043dfe0fb94ab5833ebdb72d23f
+exe host-o2 sha256=f36ebd965a6e83378fc5cc1bd0cb9f2346a795901c5610922ea1c34eab1e9380
+checks:
+  PASS case_o0_direct_large_exit1_expected_negative exit=1
+  PASS case_o0_direct_large_result_fail_no_success {'RESULT': 'FAIL_HOOK_TIMING_PAIRS', 'SUCCESSFUL_WARMUP': '0', 'SUCCESSFUL_MEASURED': '0', 'CONFIRMED_PAIRS_MEASURED': '0'}
+  PASS case_o0_direct_large_one_timing_line_ok0 [{'iteration': '0', 'phase': 'warmup', 'entry_ns': '739', 'resume_ns': '278', 'pair_ns': '1017', 'gap_ns': '140', 'destroy_ns': '172', 'ok': '0', 'handle_ptr': '0x5810e4511eb0', 'selected_fn_ptr': '0x5810b33cecb0', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '8', 'live_checksum_calls': '1'}]
+  PASS case_o0_direct_large_generated_validate_false_resume_once {'iteration': '0', 'phase': 'warmup', 'entry_ns': '739', 'resume_ns': '278', 'pair_ns': '1017', 'gap_ns': '140', 'destroy_ns': '172', 'ok': '0', 'handle_ptr': '0x5810e4511eb0', 'selected_fn_ptr': '0x5810b33cecb0', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '8', 'live_checksum_calls': '1'}
+  PASS case_o0_direct_large_hook_no_libuv 
+  PASS case_o2_indirect_small_exit1_expected_negative exit=1
+  PASS case_o2_indirect_small_result_fail_no_success {'RESULT': 'FAIL_HOOK_TIMING_PAIRS', 'SUCCESSFUL_WARMUP': '0', 'SUCCESSFUL_MEASURED': '0', 'CONFIRMED_PAIRS_MEASURED': '0'}
+  PASS case_o2_indirect_small_one_timing_line_ok0 [{'iteration': '0', 'phase': 'warmup', 'entry_ns': '439', 'resume_ns': '86', 'pair_ns': '525', 'gap_ns': '43', 'destroy_ns': '75', 'ok': '0', 'handle_ptr': '0x5e96797f5eb0', 'selected_fn_ptr': '0x5e9661769be0', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '0', 'live_checksum_calls': '0'}]
+  PASS case_o2_indirect_small_generated_validate_false_resume_once {'iteration': '0', 'phase': 'warmup', 'entry_ns': '439', 'resume_ns': '86', 'pair_ns': '525', 'gap_ns': '43', 'destroy_ns': '75', 'ok': '0', 'handle_ptr': '0x5e96797f5eb0', 'selected_fn_ptr': '0x5e9661769be0', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '0', 'live_checksum_calls': '0'}
+  PASS case_o2_indirect_small_hook_no_libuv 
+  PASS case_o2_indirect_large_exit1_expected_negative exit=1
+  PASS case_o2_indirect_large_result_fail_no_success {'RESULT': 'FAIL_HOOK_TIMING_PAIRS', 'SUCCESSFUL_WARMUP': '0', 'SUCCESSFUL_MEASURED': '0', 'CONFIRMED_PAIRS_MEASURED': '0'}
+  PASS case_o2_indirect_large_one_timing_line_ok0 [{'iteration': '0', 'phase': 'warmup', 'entry_ns': '761', 'resume_ns': '161', 'pair_ns': '922', 'gap_ns': '43', 'destroy_ns': '107', 'ok': '0', 'handle_ptr': '0x58713f46aeb0', 'selected_fn_ptr': '0x587123be1c70', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '8', 'live_checksum_calls': '1'}]
+  PASS case_o2_indirect_large_generated_validate_false_resume_once {'iteration': '0', 'phase': 'warmup', 'entry_ns': '761', 'resume_ns': '161', 'pair_ns': '922', 'gap_ns': '43', 'destroy_ns': '107', 'ok': '0', 'handle_ptr': '0x58713f46aeb0', 'selected_fn_ptr': '0x587123be1c70', 'done_before': '0', 'done_after': '1', 'result_valid': '0', 'resume_count': '1', 'destroy_count': '1', 'submit_source': '3', 'live_word_calls': '8', 'live_checksum_calls': '1'}
+  PASS case_o2_indirect_large_hook_no_libuv 
+checks_passed=15/15
+--- command records ---
+
+[o0 direct large] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step18/build/run-001/host-o0', '0', '1', '1', 'direct', 'large'] -> exit 1
+stdout:
+CALIB n=10000 min_ns=21 median_ns=32 p90_ns=32 max_ns=7629 zero_count=0 tid=4004382
+HOST_START tid=4004382 seed=0 warmup=1 measured=1 buffer_ptr=0x7ffe6bfc0fa0 op_ptr=0x7ffe6bfc0f80 entry_mode=direct selected_target=large selected_fn_ptr=0x5810b33cecb0 target_ptr=0x5810b33cecb0 suspend_read_small_ptr=0x5810b33cebe0 suspend_read_large_ptr=0x5810b33cecb0 call_entry_direct_small_ptr=0x5810b33cee40 call_entry_direct_large_ptr=0x5810b33cee50 call_entry_indirect_ptr=0x5810b33cee60 adapter_coro_done_ptr=0x5810b33cee90 adapter_resume_or_destroy_ptr=0x5810b33ceea0 clock=steady_clock submit_path=HOOK_NO_LIBUV no_file=1
+TIMING iteration=0 phase=warmup entry_ns=739 resume_ns=278 pair_ns=1017 gap_ns=140 destroy_ns=172 ok=0 handle_ptr=0x5810e4511eb0 selected_fn_ptr=0x5810b33cecb0 done_before=0 done_after=1 result_valid=0 resume_count=1 destroy_count=1 submit_source=3 live_word_calls=8 live_checksum_calls=1
+MODE=timing_generated_coroutine_hook_pairs
+ENTRY_MODE=direct
+SELECTED_TARGET=large
+RESULT=FAIL_HOOK_TIMING_PAIRS
+FAILURE=iteration did not meet confirmed-pair conditions
+SEED=0
+WARMUP_REQUESTED=1
+MEASURED_REQUESTED=1
+ITERATIONS_COMPLETED=1
+SUCCESSFUL_WARMUP=0
+SUCCESSFUL_MEASURED=0
+CONFIRMED_PAIRS_MEASURED=0
+HOOK_SUBMIT_TOTAL=1
+HOOK_PUBLISH_TOTAL=1
+LIBUV_CALLED_TOTAL=0
+READ_CALLBACK_TOTAL=0
+RESUME_TOTAL=1
+DESTROY_TOTAL=1
+LIVE_WORD_TOTAL=8
+LIVE_CHECKSUM_TOTAL=1
+SUM_ENTRY_NS_MEASURED=0
+SUM_RESUME_NS_MEASURED=0
+SUM_PAIR_NS_MEASURED=0
+SUM_GAP_NS_MEASURED=0
+SUM_DESTROY_NS_MEASURED=0
+DENOMINATOR_DEFINITION=confirmed_measured_pairs_pending_yield_resumed_once_result_valid_same_frame
+ENTRY_INTERVAL=t0_before_entry_call_to_t1_immediately_after_entry_return
+RESUME_INTERVAL=t2_before_resume_call_to_t3_immediately_after_resume_return
+INTERVAL_EXCLUSIONS=resolve_and_reset_before_t0_ack_publish_done_checks_between_t1_t2_separate_destroy_after_t3_printf_between_iterations
+
+[o2 indirect small] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step18/build/run-001/host-o2', '0', '1', '1', 'indirect', 'small'] -> exit 1
+stdout:
+CALIB n=10000 min_ns=21 median_ns=22 p90_ns=32 max_ns=19353 zero_count=0 tid=4004383
+HOST_START tid=4004383 seed=0 warmup=1 measured=1 buffer_ptr=0x7fffd5f4da80 op_ptr=0x7fffd5f4da60 entry_mode=indirect selected_target=small selected_fn_ptr=0x5e9661769be0 target_ptr=0x5e9661769be0 suspend_read_small_ptr=0x5e9661769be0 suspend_read_large_ptr=0x5e9661769c70 call_entry_direct_small_ptr=0x5e9661769d70 call_entry_direct_large_ptr=0x5e9661769d80 call_entry_indirect_ptr=0x5e9661769d90 adapter_coro_done_ptr=0x5e9661769da0 adapter_resume_or_destroy_ptr=0x5e9661769db0 clock=steady_clock submit_path=HOOK_NO_LIBUV no_file=1
+TIMING iteration=0 phase=warmup entry_ns=439 resume_ns=86 pair_ns=525 gap_ns=43 destroy_ns=75 ok=0 handle_ptr=0x5e96797f5eb0 selected_fn_ptr=0x5e9661769be0 done_before=0 done_after=1 result_valid=0 resume_count=1 destroy_count=1 submit_source=3 live_word_calls=0 live_checksum_calls=0
+MODE=timing_generated_coroutine_hook_pairs
+ENTRY_MODE=indirect
+SELECTED_TARGET=small
+RESULT=FAIL_HOOK_TIMING_PAIRS
+FAILURE=iteration did not meet confirmed-pair conditions
+SEED=0
+WARMUP_REQUESTED=1
+MEASURED_REQUESTED=1
+ITERATIONS_COMPLETED=1
+SUCCESSFUL_WARMUP=0
+SUCCESSFUL_MEASURED=0
+CONFIRMED_PAIRS_MEASURED=0
+HOOK_SUBMIT_TOTAL=1
+HOOK_PUBLISH_TOTAL=1
+LIBUV_CALLED_TOTAL=0
+READ_CALLBACK_TOTAL=0
+RESUME_TOTAL=1
+DESTROY_TOTAL=1
+LIVE_WORD_TOTAL=0
+LIVE_CHECKSUM_TOTAL=0
+SUM_ENTRY_NS_MEASURED=0
+SUM_RESUME_NS_MEASURED=0
+SUM_PAIR_NS_MEASURED=0
+SUM_GAP_NS_MEASURED=0
+SUM_DESTROY_NS_MEASURED=0
+DENOMINATOR_DEFINITION=confirmed_measured_pairs_pending_yield_resumed_once_result_valid_same_frame
+ENTRY_INTERVAL=t0_before_entry_call_to_t1_immediately_after_entry_return
+RESUME_INTERVAL=t2_before_resume_call_to_t3_immediately_after_resume_return
+INTERVAL_EXCLUSIONS=resolve_and_reset_before_t0_ack_publish_done_checks_between_t1_t2_separate_destroy_after_t3_printf_between_iterations
+
+[o2 indirect large] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step18/build/run-001/host-o2', '0', '1', '1', 'indirect', 'large'] -> exit 1
+stdout:
+CALIB n=10000 min_ns=21 median_ns=32 p90_ns=32 max_ns=9301 zero_count=0 tid=4004384
+HOST_START tid=4004384 seed=0 warmup=1 measured=1 buffer_ptr=0x7ffcc4e0ba70 op_ptr=0x7ffcc4e0ba50 entry_mode=indirect selected_target=large selected_fn_ptr=0x587123be1c70 target_ptr=0x587123be1c70 suspend_read_small_ptr=0x587123be1be0 suspend_read_large_ptr=0x587123be1c70 call_entry_direct_small_ptr=0x587123be1d70 call_entry_direct_large_ptr=0x587123be1d80 call_entry_indirect_ptr=0x587123be1d90 adapter_coro_done_ptr=0x587123be1da0 adapter_resume_or_destroy_ptr=0x587123be1db0 clock=steady_clock submit_path=HOOK_NO_LIBUV no_file=1
+TIMING iteration=0 phase=warmup entry_ns=761 resume_ns=161 pair_ns=922 gap_ns=43 destroy_ns=107 ok=0 handle_ptr=0x58713f46aeb0 selected_fn_ptr=0x587123be1c70 done_before=0 done_after=1 result_valid=0 resume_count=1 destroy_count=1 submit_source=3 live_word_calls=8 live_checksum_calls=1
+MODE=timing_generated_coroutine_hook_pairs
+ENTRY_MODE=indirect
+SELECTED_TARGET=large
+RESULT=FAIL_HOOK_TIMING_PAIRS
+FAILURE=iteration did not meet confirmed-pair conditions
+SEED=0
+WARMUP_REQUESTED=1
+MEASURED_REQUESTED=1
+ITERATIONS_COMPLETED=1
+SUCCESSFUL_WARMUP=0
+SUCCESSFUL_MEASURED=0
+CONFIRMED_PAIRS_MEASURED=0
+HOOK_SUBMIT_TOTAL=1
+HOOK_PUBLISH_TOTAL=1
+LIBUV_CALLED_TOTAL=0
+READ_CALLBACK_TOTAL=0
+RESUME_TOTAL=1
+DESTROY_TOTAL=1
+LIVE_WORD_TOTAL=8
+LIVE_CHECKSUM_TOTAL=1
+SUM_ENTRY_NS_MEASURED=0
+SUM_RESUME_NS_MEASURED=0
+SUM_PAIR_NS_MEASURED=0
+SUM_GAP_NS_MEASURED=0
+SUM_DESTROY_NS_MEASURED=0
+DENOMINATOR_DEFINITION=confirmed_measured_pairs_pending_yield_resumed_once_result_valid_same_frame
+ENTRY_INTERVAL=t0_before_entry_call_to_t1_immediately_after_entry_return
+RESUME_INTERVAL=t2_before_resume_call_to_t3_immediately_after_resume_return
+INTERVAL_EXCLUSIONS=resolve_and_reset_before_t0_ack_publish_done_checks_between_t1_t2_separate_destroy_after_t3_printf_between_iterations
+
+RESULT=PASS

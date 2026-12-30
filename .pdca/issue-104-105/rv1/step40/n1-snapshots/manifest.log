@@ -1,0 +1,23 @@
+# step40 n=1 snapshots preserved before corrective n=2
+observation-step40.md -> n1-snapshots/observation-step40.md sha256=64aaeab3287065df6d4c8366c7211c2ec0da7d2d28e884504905a3c1de56b040 identical=True
+do-report-step40.md -> n1-snapshots/do-report-step40.md sha256=ae15c2ec5a030c705b58754654bdcb7fa8af91fb15034dc49e0c5763c330bcd3 identical=True
+native-region-boundary.md -> n1-snapshots/native-region-boundary.md sha256=fcf73f72f5c17722dfe11815e18dbea5092be533ff6b48ab56725f23794ad9e3 identical=True
+check-packet-step40-pending-attestation.md -> n1-snapshots/check-packet-step40-pending-attestation.md sha256=724a9887ebf2afe9bb57b48ccee1e9076f1ede6cc2eb905e9c43f0cba960f556 identical=True
+check-receipt-step40-ready.md -> n1-snapshots/check-receipt-step40-ready.md sha256=6b2660f33195033b594f26ba5ab4b5b999cd88e43c6516bd430070728a57abc8 identical=True
+compiler/kolt_mixed_native.py -> n1-snapshots/compiler__kolt_mixed_native.py sha256=82f54207abb5e00f09806e9088c2eff1ddb13e709c72b613842a3f8c1aaa6868 identical=True
+bridge/bridge.c -> n1-snapshots/bridge__bridge.c sha256=4580f1c26a462129db84bca7dbcbde01972d5492313e51616465a5ff37fdbcea identical=True
+fixture/SyncProbe.cs -> n1-snapshots/fixture__SyncProbe.cs sha256=8ab9ff16b2a6b3e49680bcc5e1d3be9cd1568743c8248e3c9da846eb720a76d5 identical=True
+host/Program.cs -> n1-snapshots/host__Program.cs sha256=81d9571312cc01411d24a883324f29f58b960a072b94bd38e70ea794c1ab5996 identical=True
+inspector-il/Program.cs -> n1-snapshots/inspector-il__Program.cs sha256=f2e6e580ec1f1ed952400bb71bacba9568f0939c79ef218a151ef421e08960c9 identical=True
+samples/mixedsync.kolt -> n1-snapshots/samples__mixedsync.kolt sha256=2928a6c093a2c87a084d3fdfb816d169cdfedb5987326184bc267b1f195a6374 identical=True
+run_step40.py -> n1-snapshots/run_step40.py sha256=5654aad55f40fb2c9b0acb7bd7b37b577009954f03affd89ff570eeb8791ea2d identical=True
+verify_step40.py -> n1-snapshots/verify_step40.py sha256=6cd92fd6e52273beca0f6b853ce960d35ccd674ec32a5a4e8be24b35605bfaa7 identical=True
+build/mixedsync.ll -> n1-snapshots/build__mixedsync.ll sha256=5001f963304feafd3181c5d035ed7d744b2e84c577f8876a58988d3499ff3950 identical=True
+build/libmixedsync.so -> n1-snapshots/build__libmixedsync.so sha256=ab9b351373d2d2f001cb6d857fe329c9691cabf1ada509e55137c1f3acbd10ee identical=True
+build/host-out/MixedHost.dll -> n1-snapshots/build__host-out__MixedHost.dll sha256=18dc86e26bfb3df994f2088f104d836ca0b6d2021a7e88c1cbab0072a033d081 identical=True
+build/fixture-out/InteropProbe.dll -> n1-snapshots/build__fixture-out__InteropProbe.dll sha256=c15036b34a44116781b0215e03f9d394485df79ef89daf5dd317b702dd7ee6d0 identical=True
+status -> n1-snapshots/status-n1-frozen.md sha256=10e278df2d58a7ca0ceb16f2da60e996d4f362c28b7918a530a0bbbdc2a2e643 identical=True
+logs/run-mixed-seed7.log -> n1-snapshots/logs__run-mixed-seed7.log sha256=421b9f03047d04e890d2cfc14d009391e40c46ab76ccc187974f1cc131c2d7c8 identical=True
+logs/run-mixed-seed1000.log -> n1-snapshots/logs__run-mixed-seed1000.log sha256=da22f49f926c4968ca0057ca2ef2d64d6f887b70365dc534b06291ad9582ada1 identical=True
+logs/il-inspector-host.log -> n1-snapshots/logs__il-inspector-host.log sha256=8234be901dc258531240d76adaf380016fad6161d654e3f574166f34fab11168 identical=True
+logs/mixed-summary.log -> n1-snapshots/logs__mixed-summary.log sha256=002c61a962ebc3f0e8d670cf2385b108c9fbf06492bfa11c44f717b297d787b7 identical=True

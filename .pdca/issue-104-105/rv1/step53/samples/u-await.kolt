@@ -1,0 +1,5 @@
+@native
+fun bad(buf: Ptr, len: Int, token: Int): Int {
+    await len
+    return len
+}

@@ -1,0 +1,70 @@
+# artifact manifest recorded_utc=2026-12-27T18:04:26Z
+fixture_completed_dll sha256=22f0e7b84e80fd82339d605b561a07acbc34414627b884e3e961afd9761cb1dd size=4608
+fixture_pending_dll sha256=4b191f3a3ef96b7f7ec4f0ceaacb406088d8e149bfa45b5066086109ab55bea7 size=5120
+descriptor sha256=222b103a3fb15f3520b59f7fc212b66411e8710aeb2da17fa851272f29c51308 size=361
+{
+  "assemblyName": "InteropProbe",
+  "genericParameterCount": 0,
+  "isStatic": true,
+  "method": "ReadAsync",
+  "returnCodedKind": 1,
+  "returnGenericArgElementType": "08",
+  "returnTypeRefName": "Task`1",
+  "returnTypeRefNamespace": "System.Threading.Tasks",
+  "returnTypeRefRow": 14,
+  "signatureBlobHex": "00001512390108",
+  "type": "InteropProbe.Reader"
+}
+--- capability report (canonical) ---
+{
+  "functions": {
+    "caller": {
+      "callees": [
+        "readValue"
+      ],
+      "canSuspend": true,
+      "directAwait": false,
+      "reason": "propagated: calls suspension-capable 'readValue'",
+      "returnType": "Int"
+    },
+    "obtainTask": {
+      "callees": [],
+      "canSuspend": false,
+      "directAwait": false,
+      "reason": "none: no await and no suspension-capable callee",
+      "returnType": "OpaqueTask"
+    },
+    "readValue": {
+      "callees": [],
+      "canSuspend": true,
+      "directAwait": true,
+      "reason": "direct: contains 'val v = t.await()' on a Reader.ReadAsync() task local",
+      "returnType": "Int"
+    }
+  },
+  "source": "fastawait.kolt"
+}
+build/fastawait-capability.json sha256=6c171a400364a2bab893b812050531ff7eeee7723be5c3df598a8d648d201ea1 size=693
+build/fastawait.ll sha256=0555f97927f2e48c4afc88ea5b535c1270b693cdca1614f06d25674f032af34e size=1637
+build/fastawait.o sha256=dbe77378a0f684491f63ae17517aee191c2fac919e59962e31c06a67a79db918 size=1528
+build/host-int-v1.c sha256=f16dc93870a67df5d7c1b0f704b594217d1458464a8d3b58c49eeafb6f250cce size=743
+build/host-int-v2.c sha256=f16dc93870a67df5d7c1b0f704b594217d1458464a8d3b58c49eeafb6f250cce size=743
+build/int-v1.ll sha256=0513884cd944e9e53740c109f5ea566cf6f5be3ba46913f95d13bd252cea7a26 size=533
+build/int-v1.o sha256=fa2e868fcce61b941cde39864d7a4607fddc586500d6b5709d9699e6e484453d size=776
+build/int-v2.ll sha256=961ad26d4c7b4f8f243dddedb8e85317372f87d156412f90b9078e211180a342 size=534
+build/int-v2.o sha256=1358c36bf47f412fd38adac630741c9ed579f1b1ac5a7cf6aea93020944c2beb size=776
+build/libfastawait.so sha256=79618df418466e03e198eff2419146b60f5d675562f79bf5491221a2661dd244 size=16640
+build/metadata-descriptor-TAMPERED.json sha256=5f45df06af8c72029eb0c27ba21cb0680365ba9d931ebc92130906e2b80d467d size=361
+build/metadata-descriptor.json sha256=222b103a3fb15f3520b59f7fc212b66411e8710aeb2da17fa851272f29c51308 size=361
+build/native-int-v1 sha256=83e828f3d33cb71d105fcf5b41b955727f2fbb3931b0dde326b3896043522631 size=16208
+build/native-int-v2 sha256=a7442432bb12b65fcd8c4e954fb0b23ec0370f9a7f7e1ba19bc4ff324b05d7b3 size=16208
+sensitivity/preserved/call/fast-capability.json sha256=f29ef651aa66711f98eac969c795a736316e3742b3b1ba01d928761dbb2d61c4 size=688
+sensitivity/preserved/call/fast.kolt sha256=40a925bad38644880a4e74613944fce133b6bfce0e7847baab9b48d351b110e4 size=292
+sensitivity/preserved/call/fast.ll sha256=e2e324a512ce19dc0c87ebb66b4cfbed198241776107cb0e3addea9f05302dd6 size=1627
+sensitivity/preserved/call/fast.o sha256=f41cee64dd224f1233c695aca71c395f304f4a685b98a56caa32fc7502ffb4a1 size=1528
+sensitivity/preserved/call/libfastawait.so sha256=d5a82cf170f16d7a44c7da38042d1170e7f103881e49932ffe0f1555de7682f8 size=16640
+sensitivity/preserved/nocall/fast-capability.json sha256=05a8ba557176978c94f5d4681e97805953ee37bfeb803b010c4b7947a5b46f2c size=666
+sensitivity/preserved/nocall/fast.kolt sha256=7e726be4f728df094e6ccb3ca80acb71b84e3ca0ec0cc692c947c4883253281a size=161
+sensitivity/preserved/nocall/fast.ll sha256=b902250ebd18db0de0a11ddc5235b8531d131f56ce897dcd71fffbe635ea0f88 size=911
+sensitivity/preserved/nocall/fast.o sha256=27ddea46c569e31755365d1c37c60d88383eb7d1c660418239a5935fa451dec8 size=1048
+sensitivity/preserved/nocall/libfastawait.so sha256=00ef27c143b7a5aa4c944188b4802461be2a0c29687552e3f88a408f24421797 size=16600

@@ -1,0 +1,111 @@
+# Step 20 semantic probes (worker positive control / wrong-seed expected-negative / no-preload unobservable)
+recorded_utc=2026-12-27T15:22:56Z
+host20=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-001/host20 sha256=38cf6490236554175e0bd553f1557209d61a71476418baa84c8758b41da9e7c1
+alloctrace_so_probe=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/probes/alloctrace.so sha256=bf11ee54c1af02acdd9a5796dd6f77de24ec510e698781d56feac51b4d08fdc4
+worker_probe=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/probes/worker_probe
+checks:
+  PASS inputs_exist host=38cf64902365 alloc_src=56683e64567f
+  PASS probe_so_build_exit0 exit=0 
+  PASS worker_probe_build_exit0 exit=0 
+  PASS worker_probe_exit0 exit=0
+  FAIL worker_probe_prints {'WORKER_TID': '4141275 P1_SET=1 P2_SET=1'}
+  FAIL worker_allocs_observed_offloop allocs=[(1234, 4141275), (77, 4141275)] worker=-1 mark_tids=[4141274]
+  PASS worker_allocs_inflight_iter0 [(2, 0), (2, 0)]
+  PASS wrongseed_host_exit1_expected_negative exit=1
+  PASS wrongseed_result_fail {'RESULT': 'FAIL_MEASURED_REPEATED_READS', 'SUCCESSFUL_READS_TOTAL': '0'}
+  PASS wrongseed_iteration_not_ok [(0, 23089744188672)]
+  PASS wrongseed_frame_alloc_still_observed frames=1 handle=646b595fa2a0
+  PASS noload_host_exit0_ok exit=0 result=OK
+  PASS noload_trace_absent_means_unobservable_not_zero trace_exists=False present=0
+checks_passed=11/13
+--- command records ---
+
+[build alloctrace.so (probe copy)] argv=['gcc', '-O2', '-g', '-fPIC', '-shared', '-fno-omit-frame-pointer', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/src/alloctrace.c', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/probes/alloctrace.so', '-ldl', '-lpthread'] -> exit 0
+stdout:
+(empty)
+
+[build worker_probe] argv=['g++', '-std=c++20', '-O2', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/probes/worker_probe.cpp', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/probes/worker_probe', '-lpthread'] -> exit 0
+stdout:
+(empty)
+
+[worker_probe run] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/probes/worker_probe'] -> exit 0
+stdout:
+WORKER_TID=4141275 P1_SET=1 P2_SET=1
+
+[wrongseed host20 seed=0] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-001/host20', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-001/input.txt', '0', '1', '1'] -> exit 1
+stdout:
+HOST_START loop_owner_tid=4141276 trace_loop_tid=4141276 trace_present=1 libuv_version=1.43.0 seed=0 warmup=1 measured=1 entry_mode=direct selected_target=small op_ptr=0x646b3bfdd020 read_req_offset=480 buffer_offset=1365 buf_offset=1432 open_req_offset=40 close_req_offset=920 op_sizeof=1704 uv_fs_t_sizeof=440 uv_buf_t_sizeof=16 buffer_capacity=64 read_nbufs=1
+MODE=generated_coroutine_separated_read_allocations
+RESULT=FAIL_MEASURED_REPEATED_READS
+FAILURE=iteration did not meet successful-read conditions
+LIBUV_VERSION=1.43.0
+SEED=0
+WARMUP_REQUESTED=1
+MEASURED_REQUESTED=1
+ITERATIONS_COMPLETED=1
+SUCCESSFUL_READS_TOTAL=0
+SUCCESSFUL_WARMUP_READS=0
+SUCCESSFUL_MEASURED_READS=0
+MEASUREMENT_SNAPSHOT_TAKEN=0
+READ_CALLBACK_TOTAL=1
+RESUME_TOTAL=1
+DESTROY_TOTAL=1
+READ_CLEANUP_TOTAL=1
+GENERATED_CLEANUP_TOTAL=0
+PUBLISH_REJECTED_TOTAL=0
+TAG_CALLS_TOTAL=1
+COUNT_CALLS_TOTAL=1
+FIRST_CALLS_TOTAL=1
+STORE_CALLS_TOTAL=1
+LIVE_WORD_CALLS_TOTAL=0
+LIVE_CHECKSUM_CALLS_TOTAL=0
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+UV_RUN_RC=0
+LOOP_ALIVE_AFTER_RUN=0
+LOOP_CLOSE_RC=0
+LOOP_OK=1
+READS_OK=0
+TRACE_DROPPED=10
+TRACE_PRESENT=1
+DENOMINATOR_DEFINITION=successful_measured_reads_iterations_ge_warmup_same_process
+
+[host20 without preload] argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-001/host20', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step20/build/run-001/input.txt', '67', '2', '3'] -> exit 0
+stdout:
+HOST_START loop_owner_tid=4141281 trace_loop_tid=-1 trace_present=0 libuv_version=1.43.0 seed=67 warmup=2 measured=3 entry_mode=direct selected_target=small op_ptr=0x5f8381631020 read_req_offset=480 buffer_offset=1365 buf_offset=1432 open_req_offset=40 close_req_offset=920 op_sizeof=1704 uv_fs_t_sizeof=440 uv_buf_t_sizeof=16 buffer_capacity=64 read_nbufs=1
+MODE=generated_coroutine_separated_read_allocations
+RESULT=OK
+FAILURE=
+LIBUV_VERSION=1.43.0
+SEED=67
+WARMUP_REQUESTED=2
+MEASURED_REQUESTED=3
+ITERATIONS_COMPLETED=5
+SUCCESSFUL_READS_TOTAL=5
+SUCCESSFUL_WARMUP_READS=2
+SUCCESSFUL_MEASURED_READS=3
+MEASUREMENT_SNAPSHOT_TAKEN=1
+READ_CALLBACK_TOTAL=5
+RESUME_TOTAL=5
+DESTROY_TOTAL=5
+READ_CLEANUP_TOTAL=5
+GENERATED_CLEANUP_TOTAL=0
+PUBLISH_REJECTED_TOTAL=0
+TAG_CALLS_TOTAL=5
+COUNT_CALLS_TOTAL=5
+FIRST_CALLS_TOTAL=5
+STORE_CALLS_TOTAL=5
+LIVE_WORD_CALLS_TOTAL=0
+LIVE_CHECKSUM_CALLS_TOTAL=0
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+UV_RUN_RC=0
+LOOP_ALIVE_AFTER_RUN=0
+LOOP_CLOSE_RC=0
+LOOP_OK=1
+READS_OK=1
+TRACE_DROPPED=18446744073709551615
+TRACE_PRESENT=0
+DENOMINATOR_DEFINITION=successful_measured_reads_iterations_ge_warmup_same_process
+
+RESULT=FAIL

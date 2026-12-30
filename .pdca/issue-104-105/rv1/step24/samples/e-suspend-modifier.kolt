@@ -1,0 +1,7 @@
+import InteropProbe.Reader.ReadAsync
+
+suspend fun readValue(seed: Int): Int {
+    val task = ReadAsync()
+    val value = task.await()
+    return seed + value
+}

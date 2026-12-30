@@ -1,0 +1,5 @@
+fun duplicate(): Int {
+    val value = 1
+    val value = 2
+    return value
+}

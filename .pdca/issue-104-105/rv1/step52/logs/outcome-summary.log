@@ -1,0 +1,23 @@
+# step52 outcome/registered/fault summary recorded_utc=2026-12-28T01:46:36Z
+registered-seed7 exit=0 ok=True result_line=RESULT=OK mode=registered callId=1 seed=7 outcome=0 payload=22 result=22 successResultWouldBe=22 expectedMid=22 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 missingObservations=0 faultObservations=0 traceCalls=5 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1242197 osTid=1242197
+registered-seed-2147483648-extreme exit=0 ok=True result_line=RESULT=OK mode=registered callId=1 seed=-2147483648 outcome=0 payload=-2147483647 result=-2147483647 successResultWouldBe=-2147483647 expectedMid=-2147483647 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 missingObservations=0 faultObservations=0 traceCalls=5 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1242205 osTid=1242205
+registered-seed-715827883-extreme exit=0 ok=True result_line=RESULT=OK mode=registered callId=1 seed=-715827883 outcome=0 payload=-2147483648 result=-2147483648 successResultWouldBe=-2147483648 expectedMid=-2147483648 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 missingObservations=0 faultObservations=0 traceCalls=5 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1242213 osTid=1242213
+registered-seed13-fault exit=0 ok=True result_line=RESULT=FAULT_CONTAINED mode=registered callId=1 seed=13 outcome=1 payload=0 result=0 successResultWouldBe=40 expectedMid=40 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 missingObservations=0 faultObservations=1 traceCalls=4 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1242221 osTid=1242221
+missing-seed7 exit=0 ok=True result_line=RESULT=MISSING_CALLBACK_REFUSED mode=missing callId=1 seed=7 outcome=2 payload=0 result=0 successResultWouldBe=22 expectedMid=22 adapterInvocations=0 fixtureAdjustInvocations=0 fixtureTripleInvocations=0 missingObservations=1 faultObservations=0 traceCalls=4 handleAcquired=0 handleReleased=0 callbackCleared=0 failures=0 pid=1242229 osTid=1242229
+missing-seed-715827883 exit=0 ok=True result_line=RESULT=MISSING_CALLBACK_REFUSED mode=missing callId=1 seed=-715827883 outcome=2 payload=0 result=0 successResultWouldBe=-2147483648 expectedMid=-2147483648 adapterInvocations=0 fixtureAdjustInvocations=0 fixtureTripleInvocations=0 missingObservations=1 faultObservations=0 traceCalls=4 handleAcquired=0 handleReleased=0 callbackCleared=0 failures=0 pid=1242237 osTid=1242237
+usage-no-args exit=2 ok=True result_line=exit=2 expected=2
+usage-no-seed exit=2 ok=True result_line=exit=2 expected=2
+usage-bad-mode exit=2 ok=True result_line=exit=2 expected=2
+usage-bad-seed exit=2 ok=True result_line=exit=2 expected=2
+liboutcome_sha256=6c0623828b2edfc672f87efea64d3a3ca54e284df499fdfe744c29e5cc4f7309
+outcome_o_sha256=5450f8956d96058b712230e98e907722ad93ee7949bd16c676f6ab44d86de197
+bridge_sha256=cbba04a6dfd2461533017bce4749379c2cfe9d6bef0ceca00f4f2ca85a05b3d2
+compiler_sha256=ba7fe5ae152517e82adbd8abb727b95e732ac0d9b65ca15ef126343886caba6d
+sample_sha256=8acf1741302d5d9438e9c0230d58942cb4634ee97dea977fecc42e697dea7d21
+host_sha256=c5999c43ad6a8927a74bad91f7aba4b954d08673890e06ec3237546f18307064
+host_dll_sha256=c430f3c340f79ecd2a3dda3fcfefe42f21669b2d8649d0c3ab1e3d2d1465e478
+generated_cs_sha256=0e204118db74f1fe06bbfaf5b818d5ffe16baf8dd68453a98dcccbb34da9573a
+generated_csproj_sha256=250186d29254dd244a2ca3e5b39f7e44617aa2226db42c38d217772b83ee1c25
+generated_dll_sha256=bc726d0d3de254166876941e4db4648d398b90b47e48469e5224751ec2167a4b
+fixture_sha256=013d68e838e89a0450a8feac8a7fa1ee39f8f85ca45370a6c4e56e65d546d8eb
+outcome_ll_sha256=4e3e4a643423ef4dbdd177c5d9be546eb739c7cfcfc49f38e965b305741fe8ed

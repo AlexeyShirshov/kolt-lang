@@ -1,0 +1,10 @@
+# run regression-inline-seed10.log
+recorded_utc_start=2026-12-27T19:12:26Z
+recorded_utc_end=2026-12-27T19:12:26Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/handoff_predicate30.py', 'inline', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/logs/run-inline-seed10.log']
+predicate mode=inline trace=run-inline-seed10.log expected_exit=0
+exit=0
+--- stdout ---
+PASS mode=inline trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step30/logs/run-inline-seed10.log
+--- stderr ---

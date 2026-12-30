@@ -1,0 +1,7 @@
+# compiler identity inventory recorded_utc=2026-12-27T16:35:48Z
+frontend_cli_dll=/home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/bin/Release/net10.0/kolt-frontend.dll
+frontend_cli_dll_exists=True size=18432 mtime_utc=2026-12-27T08:47:23.137954+00:00 sha256=906965ce6df28d8bf16a2b326b3a8066fee91180a4eeb5a5e1963f5c2fa022f2
+semantic_core_dll=/home/alex/sources/kolt-lang-worktrees/issue-104-105/build/semantic-core/Kolt.Semantic.dll
+semantic_core_dll_exists=False
+semantic_core_dll_test_s_exit=1
+sha256 .pdca/issue-104-105/rv1/plan-step24-boundary.md = d2c0bf2f7daee840bf91f91dc8b5502236a0e617d5e289e7167a34868e99d0b0

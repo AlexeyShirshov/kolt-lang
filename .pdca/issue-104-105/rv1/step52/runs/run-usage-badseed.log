@@ -1,0 +1,12 @@
+# run run-usage-badseed.log
+recorded_utc_start=2026-12-28T01:46:36Z
+recorded_utc_end=2026-12-28T01:46:36Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/host-out/OutcomeHost', 'missing', 'notanint']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/host-out:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/generated-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+expected-negative usage (bad-seed): declared exit=2
+exit=2
+--- stdout ---
+
+--- stderr ---
+usage: OutcomeHost <registered|missing> <seed:int>

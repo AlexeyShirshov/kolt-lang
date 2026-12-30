@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # NUnit gate driver for the Basic, Interop, Coroutines, and Roundtrip suites.
-# See docs/design-nunit-test-harness.md.
+# See docs/specs/compiler/testing.md.
 #
 # It drives the test projects against the LOCALLY-BUILT Kolt SDK (build/nuget-feed via tests/nuget.config,
 # design D4) and enforces the audit's machine-readable governance:
@@ -37,11 +37,11 @@ STDLIB_RT_DLL="$ROOT/build/clr-stdlib-rt/dll/Kolt.Stdlib.dll"
 #     count + ilverify (see TASK 2). ---------------------------------------------------------------------------
 PROJECTS=(
 	"tests/basic"
-	# Coroutine / suspend lane (docs/design-nunit-test-harness.md §4 "coroutine (+ the one shared harness)"): its
+	# Coroutine / suspend lane (docs/specs/compiler/testing.md §4 "coroutine (+ the one shared harness)"): its
 	# OWN suite project (subject-split: basic · interop · coroutines · roundtrip) for the cold-core state-machine
 	# family. tests/support/coroutines provides the shared kolt.support.blockOn drive imported by the fixtures.
 	"tests/coroutines"
-	# ProjectReference round-trip lane (docs/design-nunit-test-harness.md §3; playbook §3): a producer Kolt library
+	# ProjectReference round-trip lane (docs/specs/compiler/testing.md §3; playbook §3): a producer Kolt library
 	# is consumed via <ProjectReference> as its BUILT dll (dll2klib re-import, NOT source) by this NUnit consumer.
 	"tests/roundtrip/consumer"
 	# A local CharSequence implementation retains polymorphic receivers assembly-wide. Keep this independent
@@ -142,6 +142,9 @@ if [[ "$shard" != roundtrip ]]; then
 	python3 "$ROOT/tests/assert-uuid-entropy.py" \
 		"$STDLIB_RT_DLL" "$ROOT/build/clr-stdlib-rt/cir" \
 		"$ROOT/build/nunit-uuid-entropy-il.log"
+	python3 "$ROOT/tests/assert-rt-determinism.py" \
+		"$ROOT/build/clr-stdlib-rt/cir" \
+		"$ROOT/build/nunit-rt-determinism.log"
 fi
 
 # Build the tiny local package used by PackageReferenceTests. It deliberately reaches the Kotlin consumer as a
@@ -201,6 +204,30 @@ for proj in "${PROJECTS[@]}"; do
 	fi
 	if [[ "$proj" == "tests/basic" ]]; then
 		python3 "$ROOT/tests/basic/assert-numeric-operands-cir.py" "$dir/obj/$CONFIGURATION/net10.0/cir/MathTests.cir.json" || rc=1
+		if python3 "$ROOT/tests/basic/assert-primitive-number-conversions-cir.py" \
+			"$dir/obj/$CONFIGURATION/net10.0/cir/NumericRepresentationTests.cir.json" \
+			>"$ROOT/build/nunit-$name.primitive-number-conversions-cir.log" 2>&1; then
+			echo "  primitive number conversions lower to physical conv; Number receivers keep the adapter"
+		else
+			echo "  PRIMITIVE NUMBER CONVERSIONS CIR FAIL — see build/nunit-$name.primitive-number-conversions-cir.log"
+			tail -25 "$ROOT/build/nunit-$name.primitive-number-conversions-cir.log"; rc=1
+		fi
+		if python3 "$ROOT/tests/basic/assert-stringbuilder-int-append-cir.py" \
+			"$ROOT/build/clr-stdlib-rt/cir/StringBuilderClr.cir.json" \
+			>"$ROOT/build/nunit-$name.stringbuilder-int-append-cir.log" 2>&1; then
+			echo "  StringBuilder Int/Long append/insert use invariant Append(Char)/Insert(Char), no toString mediation"
+		else
+			echo "  STRINGBUILDER INT APPEND CIR FAIL — see build/nunit-$name.stringbuilder-int-append-cir.log"
+			tail -25 "$ROOT/build/nunit-$name.stringbuilder-int-append-cir.log"; rc=1
+		fi
+		if python3 "$ROOT/tests/basic/assert-stringbuilder-append-scratch-cir.py" \
+			"$ROOT/build/clr-stdlib-rt/cir/StringBuilderClr.cir.json" \
+			>"$ROOT/build/nunit-$name.stringbuilder-append-scratch-cir.log" 2>&1; then
+			echo "  StringBuilder Int/Long append use stack Char scratch, no per-call heap CharArray"
+		else
+			echo "  STRINGBUILDER APPEND SCRATCH CIR FAIL — see build/nunit-$name.stringbuilder-append-scratch-cir.log"
+			tail -25 "$ROOT/build/nunit-$name.stringbuilder-append-scratch-cir.log"; rc=1
+		fi
 		python3 "$ROOT/tests/basic/assert-data-class-array-content-cir.py" "$dir/obj/$CONFIGURATION/net10.0/cir/DataClassArrayContentTests.cir.json" || rc=1
 		python3 "$ROOT/tests/assert-protected-family-cir.py" basic "$dir/obj/$CONFIGURATION/net10.0/cir" || rc=1
 		if python3 "$ROOT/tests/basic/assert-inherited-mutable-iterator-cir.py" \

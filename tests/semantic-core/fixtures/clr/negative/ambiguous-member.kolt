@@ -1,0 +1,6 @@
+import TargetLib.MathOps.Choose
+import TargetLib.Other.Choose
+
+fun ambiguous(): Int {
+    return Choose(1)
+}

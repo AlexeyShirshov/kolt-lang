@@ -1,0 +1,18 @@
+# metadata blob compare recorded_utc=2026-12-28T04:53:49Z
+completed_fixture_blob=('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08')
+pending_fixture_blob=('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08')
+faultdiag_fixture_blob=('00001512450108', 1, 17, 'Task`1', 'System.Threading.Tasks', '08')
+faultinline_fixture_blob=('00001512450108', 1, 17, 'Task`1', 'System.Threading.Tasks', '08')
+step24_fixture_blob=('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08')
+note: identity is the RESOLVED TypeRef (kind/name/namespace/generic-arg); the raw coded index byte is assembly-local.
+resolved_completed=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_pending=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_faultdiag=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_faultinline=(1, 'Task`1', 'System.Threading.Tasks', '08')
+resolved_step24=(1, 'Task`1', 'System.Threading.Tasks', '08')
+all_resolved_equal=True
+completed_dll_sha256=5a439c4c6e65fae0c81ee3fdcc9715e159b0f346ed0c51a88c87a0b5540858de
+pending_dll_sha256=0464e88d9086932fd0a29dd17b6ab8b642f5014a3ebaef05b4a4a81954a309ad
+faultdiag_dll_sha256=c189af5b69aaacd87d103747f954ec890da88182ed68ab5189079fe8553f49e1
+faultinline_dll_sha256=b74daa1409558e9588c8172448e4338dcf957503ebab3538ace788f5bc517f61
+step24_dll_sha256=6dbcaf7a2b0357824750612957ec27c61b319bd36a9570e163cdeae485e5c7c4

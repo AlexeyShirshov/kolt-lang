@@ -1,0 +1,32 @@
+# DO report — Step 45 (candidate FROZEN pending primary attestation)
+
+Sole writer: ses_d460e5d8cffelGdlR1wV4Tp6fq, N=45/r=1/n=1/3, manual, overlay pdca-dotnet (inherits pdca-coder).
+Frozen PLAN: `.pdca/issue-104-105/rv1/plan-step45-boundary.md` sha256 `236480ab07b09e431c0857904a014f9f44811e673a183b7cf5df20179dfbc5c2`.
+Boundary pair opened against: `e4acb13e3fc56f011b1ced8b08dd7795055e7367b33b033e0c5d39fa68558bd2` (primary-attested, cmp exit 0, 2135462/2135462).
+Accepted basis: Step 44 closed N=44/r=1/n=1/3 @ `b0e56ada0a60f536feee31d1c1eaeedc534a9bf2`; Steps 26–44 artifacts preserved (verify45 pins step41/step42 kernel bodies + scout originals; compat vs task-start confined to `.pdca/`).
+
+## Candidate identity (exact)
+
+- `observation-step45.md` sha256 `6edeaffaf622c5c4247ed57b654665df7252539e9d341aa9b90f0ff3ac995302` — primary-bound crossover NOT established in either mode (batch0 resolved + only; all non-zero sizes inconclusive); forced large-size negative paired/bootstrap sensitivity recorded, not claimed.
+- `src/kernel.ll` sha256 `a2b3163c936971918fbce9a85384017bee9bdba9515d03511361eb5483c1f0ff` (non-comment body == accepted step41); `src/kernel-stamped.ll` sha256 `3243b801ebac3a10967d64c222db74727fd32fd41fa159532bfba06b3da5bdd8` (body == accepted step42); `src/stamp.c` sha256 `a2d4ed97df3691540e7cc89f05a60d5f94fe4d5c81a83008498ca479492e1061`.
+- `timing/Program.cs` sha256 `7443967ab2b72f8cdd225d46edb3d113001138d0787380d97a3ee150571a8fd3`; `timing/timing.csproj` sha256 `f5f4d548a8d3fdd201b377be05b258e3b8ea79abdcc3fd1b5173b265d5fb9d6c`.
+- `classify/Program.cs` sha256 `432a2dcbb36855da0bd976a3cbdf5af7a1283e961f0658db4e5efb255b489ed3`; `classify/classify.csproj` sha256 `79ec3368cda9ecb347baf22670dd745b16fa940db828ffd8de800bccdfc46eaf`.
+- `inspector/Program.cs` sha256 `9cc1c61ca71c8544a37c2e5ed42f2bafd4e05dfc99f1c2d0e4d606da185ef5e1`; `calibrator/Program.cs` sha256 `572759d2af70170d45bc2ef2df4782912a865716aacbbb4e71ffe3b82896e5b2`.
+- Drivers/verifier: `run_timing45.py` sha256 `c4311f08735a1acdb3d04a9654d2ca6da39fadd579b75c0cd3acaa5ae23022ba`; `run_classify45.py` sha256 `94a983f13ae1d2eef8bb196817e81e6d11276f139b9b1ca92132ad2dc2581d14`; `analyze45_timing.py` sha256 `d4827291bd7689ba8167db652d294e3d8aaa83b4c81a009c5ca0a55dd592ba58`; `analyze45_classify.py` sha256 `906c02ff657f3ea3d84a152a90e5bda55c6e9c359f9a9a0c56ed5a6de88dd304`; `bootstrap45.py` sha256 `fb080a25f937333c17692571e49a74269eafd81e4ea44d02d4a357f5cb8eb72e`; `verify45.py` sha256 `7ab50e71eb780986137ff00034d95d499f88182e7fcca453971a5095473b2476`; `collect_compat45.py` sha256 `31a2f8cc5c7ca777f77e3686093d0abb7c3b2b22bfb53a8502be1b5e3d2653c5`; `diag_classify45.py` sha256 `48da798b27c902aa9d5703291cfc6148a170e0ca5897d3bab394c8e5a5fa2fe9`; `open_status45.py` sha256 `454fad47f63dabaf519a88a8bba365da97c25c30ebde43d78dd4d392052b6a84`; `freeze_status45.py` sha256 `e69b0633b6397947d4009fa2ff84bfe929476d7d8d8c67bc0ea3e6fbeec2e14f`; `copy_checkpoint_freeze45.py` sha256 `3e6bf8459e1786d453950100a2ab3766e2ddf41d9de3a686ac95c23997c8a0c4`; `build_packet45.py` (this script, self-hash in packet list below may differ by one run — identity is the frozen file at attestation).
+- Build artifacts: `build/kernel.o` sha256 `fe02a819b9399fd50be497c885da5afaf7676bc45f5e46ce6dfc3a343533ca92`; `build/libsyncbase45.so` sha256 `d649a1a2a0ea6e2f14cfc50a77d0631d2f2f676ad47a1ff3eecd0aa085e26e3d`; `build/kernel_classify.o` sha256 `f67bc6e4604854e9af24d127e589064bd52febb6b1942b94499f859cebf7bbcc`; `build/libgcprog45.so` sha256 `fc8ecc105c618da672706f58eb906d5180025df4635b8d9c2202716c082d0ae6`; host binaries under `build/` (reproducible sources above).
+
+## Result in numbers (from `logs/analysis45-timing.json` sha256 `f5efdd0e28e46880ec10f409228be648d6e04c2887f71c685d67da05075725df`, `logs/analysis45-classify.json` sha256 `9a4b7adf79ba6a2d380b1c3cf1167e2b15e203f0fec3aef51c74daf3cfd9ee47`; summaries alongside)
+
+- Series A primary Delta (quartile-difference bound): control b0 **+6.197 [+6.053,+6.300] resolved**, b16 +0.163 [−0.268,+0.615], b256 +1.168 [−6.605,+9.740], b4096 +6.962 [−218.425,+207.932], b16384 +29.451 [−375.072,+385.787], b65536 +128.544 [−1245.898,+1281.760] — all non-zero inconclusive. Forced b0 **+8.010 [+7.698,+8.339] resolved**, b16 −0.343, b256 +0.757, b4096 −132.707, b16384 −513.258, b65536 −4680.120 [−10809.590,+455.412] — all non-zero inconclusive under primary bound. Completed batches/path (both modes): 122000000/30500000/4880000/244000/61000/15250; reps pool 122 (2×61).
+- Secondary sensitivity (not claimed): paired intervals resolve + at b0 both modes, + control b16/b256, − forced b65536 [−7875.372,−2437.036]; seeded bootstrap 95% resolves + control b0/b16 and − forced b4096/b16384/b65536 (`logs/bootstrap45.log` sha256 `3c6132aeb91604a18cb7be8eb108c26ff407b7c6f6f5b2a7d5ece6348ee66d6d`).
+- Series B classification: forced confirmed windows/cell 124..520; uncertain=0 in all 60 runs (direct scan `logs/diag-classify45.log`); native stamps strictly inside windows by size 0/0/2/708/11346/60783 (managed 0); overlap durations p50 0.52–0.60 ms; descriptive class Deltas all inconclusive. Stampcost stamped/unstamped ×1.85 (b16) to ×1.05 (≥4096).
+- Glue: calibration pair median 21 ns (n=200000), ≤0.168 ns/batch. GC observed: A control gen deltas 0/1464 rows, forced pairs 3298/3306 == forcedCalls; B control confirmed windows in measured spans 0 (2 pairs outside spans on small sizes).
+- Verification: `verify45.py` **35/35 PASS exit 0** (`logs/verify-step45.log` sha256 `f7080cac4a1e906fa61919692e0ccfca811561486c75d678b5c9a35a79baa444`); compat per-step + cumulative vs `a35bd10c…` PASS (only `.pdca/`). First-failed: timing build v1 (Clock base), dll naming v2, classify analyzer footer assert — `logs/first-failed/`, measurement data untouched.
+
+## Non-claims
+
+No established crossover or exact crossover point, no winning threshold, no redefinition of transition overhead/native progress/callback delay, no general causal GC effect, no full 105-S2, no lend/lend mutable, no eligibility, no failure-path exception containment, no concurrent ABA, no cleanup safety under GC. No-forced-GC not presented as no-GC. 105-S2 beyond this slice and #105 whole remain open.
+
+## Freeze state
+
+Candidate FROZEN pending independent primary attestation of the freeze checkpoint pair. This do-report is NOT a ready receipt; CHECK not run in this dispatch; no commit/push/PR/fetch/provisioning/publication.

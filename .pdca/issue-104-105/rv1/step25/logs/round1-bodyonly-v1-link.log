@@ -1,0 +1,10 @@
+# run round1-bodyonly-v1-link.log
+recorded_utc_start=2026-12-27T17:24:52Z
+recorded_utc_end=2026-12-27T17:24:52Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/usr/bin/gcc', '-O2', '-std=c11', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/round1/work/host.c', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/round1/work/compute.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/round1/work/native-compute']
+action=step25-body-only-same-path round=1 variant=v1 work_input=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/round1/work/compute.kolt work_output=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/round1/work/compute.ll
+exit=0
+--- stdout ---
+
+--- stderr ---

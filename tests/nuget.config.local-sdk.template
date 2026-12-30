@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TEMPLATE (design D4 in docs/design-nunit-test-harness.md): make the NUnit test projects consume the
+<!-- TEMPLATE (design D4 in docs/specs/compiler/testing.md): make the NUnit test projects consume the
      LOCALLY-BUILT Kolt SDK from `make pack` (build/nuget-feed) instead of a published nuget.
 
      To activate: copy to `nuget.config` at the tests/ root (or repo root), point paths at the repo's

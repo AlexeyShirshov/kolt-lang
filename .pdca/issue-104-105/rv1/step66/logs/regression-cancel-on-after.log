@@ -1,0 +1,10 @@
+# run regression-cancel-on-after.log
+recorded_utc_start=2026-12-28T05:23:51Z
+recorded_utc_end=2026-12-28T05:23:51Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/earlycancel_predicate66.py', 'cancel', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/logs/run-after-seed7.log']
+predicate mode=cancel trace=run-after-seed7.log expected_exit=1
+exit=1
+--- stdout ---
+FAIL mode=cancel trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step66/logs/run-after-seed7.log reasons=['RESULT mode=after expected=cancel', 'TASK_CANCEL_EXTRACT count=0 expected=1', 'TASK_CANCEL_EXTRACT does not bind terminal Canceled status to the cancel code', 'result extraction occurred on the cancel path (Task.Result must not be accessed)', 'RESULT result=42 expected=-987654322', 'RESULT outcomeKind/outcomeCode (faultKind/faultCode aliases) not 3/32031', 'RESULT cancelFlag/cancelCode not 1/32031', 'RESULT cancelExtracts/faultExtracts/resultExtracts not 1/0/0', 'RESULT bridgeResult/bridgeCancelCode/bridgeIsFaulted/bridgeFaultCode not 0/1/0/0', 'HOST_CANCEL_REQUEST_RETURNED does not prove same-task terminal Canceled after ack (Canceled, or Missing after the continuation already extracted+released)', 'HOST_CANCEL_REQUESTING does not prove pre-request retention (WaitingForActivation, bridgeReleaseBefore=0)', 'continuation antecedentStatus is not Canceled', "cancel order violated indices=[3468, 4033, 4325, -1, 6054, 6277, 6525, 6773, -1] markers=['HOST_YIELD_ACK ', 'HOST_ACK_RETURN ', 'LOOP_DISPATCH_EXECUTED item=1', 'HOST_CANCEL_REQUESTING ', 'CLR_CONTINUATION_ENTER', 'RESUME_TRACE stage=1 ', 'RESUME_TRACE stage=6 ', 'CORO_PROBE_AFTER token=', 'TASK_CANCEL_EXTRACT ']", 'cancel extraction not after CORO_PROBE_AFTER in the resumed segment', 'first handle release is not strictly after TASK_CANCEL_EXTRACT']
+--- stderr ---

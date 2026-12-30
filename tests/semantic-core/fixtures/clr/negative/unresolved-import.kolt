@@ -1,0 +1,5 @@
+import TargetLib.MathOps.Missing
+
+fun ok(): Unit {
+    return
+}

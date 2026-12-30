@@ -1,0 +1,172 @@
+# run run-frontend-ast-b2-await-member.log
+recorded_utc_start=2026-12-27T16:35:54Z
+recorded_utc_end=2026-12-27T16:35:54Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/bin/Release/net10.0/kolt-frontend.dll', 'parse', '--dump-ast', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/b2-await-member.kolt']
+exit=0
+--- stdout ---
+{
+  "kind": "file",
+  "span": {
+    "start": 0,
+    "length": 150
+  },
+  "package": null,
+  "packageSpan": null,
+  "imports": [
+    {
+      "kind": "import",
+      "path": "InteropProbe.Reader.ReadAsync",
+      "span": {
+        "start": 0,
+        "length": 38
+      }
+    }
+  ],
+  "functions": [
+    {
+      "kind": "function",
+      "name": "readValue",
+      "nameSpan": {
+        "start": 42,
+        "length": 9
+      },
+      "parameters": [
+        {
+          "kind": "parameter",
+          "name": "seed",
+          "nameSpan": {
+            "start": 52,
+            "length": 4
+          },
+          "type": {
+            "kind": "type",
+            "name": "Int",
+            "span": {
+              "start": 58,
+              "length": 3
+            }
+          },
+          "ownership": "none",
+          "ownershipSpan": null,
+          "span": {
+            "start": 52,
+            "length": 9
+          }
+        }
+      ],
+      "returnType": {
+        "kind": "type",
+        "name": "Int",
+        "span": {
+          "start": 64,
+          "length": 3
+        }
+      },
+      "body": [
+        {
+          "kind": "local",
+          "name": "task",
+          "nameSpan": {
+            "start": 78,
+            "length": 4
+          },
+          "declaredType": null,
+          "mutable": false,
+          "initializer": {
+            "kind": "call",
+            "callee": "ReadAsync",
+            "calleeSpan": {
+              "start": 85,
+              "length": 9
+            },
+            "arguments": [],
+            "span": {
+              "start": 85,
+              "length": 11
+            }
+          },
+          "ownership": "none",
+          "ownershipSpan": null,
+          "span": {
+            "start": 74,
+            "length": 22
+          }
+        },
+        {
+          "kind": "local",
+          "name": "value",
+          "nameSpan": {
+            "start": 105,
+            "length": 5
+          },
+          "declaredType": null,
+          "mutable": false,
+          "initializer": {
+            "kind": "member",
+            "receiver": {
+              "kind": "name",
+              "name": "task",
+              "span": {
+                "start": 113,
+                "length": 4
+              }
+            },
+            "member": "await",
+            "memberSpan": {
+              "start": 118,
+              "length": 5
+            },
+            "span": {
+              "start": 113,
+              "length": 10
+            }
+          },
+          "ownership": "none",
+          "ownershipSpan": null,
+          "span": {
+            "start": 101,
+            "length": 22
+          }
+        },
+        {
+          "kind": "return",
+          "value": {
+            "kind": "binary",
+            "operator": "\u002B",
+            "left": {
+              "kind": "name",
+              "name": "seed",
+              "span": {
+                "start": 135,
+                "length": 4
+              }
+            },
+            "right": {
+              "kind": "name",
+              "name": "value",
+              "span": {
+                "start": 142,
+                "length": 5
+              }
+            },
+            "span": {
+              "start": 135,
+              "length": 12
+            }
+          },
+          "span": {
+            "start": 128,
+            "length": 19
+          }
+        }
+      ],
+      "expressionBody": null,
+      "span": {
+        "start": 38,
+        "length": 111
+      }
+    }
+  ]
+}
+--- stderr ---

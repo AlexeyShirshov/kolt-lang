@@ -1,0 +1,8 @@
+PRIMARY ACTUAL-RUN INDEPENDENCE ATTESTATION — step 26 accepted on recheck (N=26/r=1/n=1/3, incl. evidence round), live host DB re-read this session (`~/.local/share/opencode/opencode.db`, session_message type='assistant', read-only):
+
+- Executor ses_d476c309cffehcgp4mmVAYy3T3 ("Execute Task-only Kolt interop", dir /home/alex/sources/kolt-lang-worktrees/issue-104-105): 89 assistant records, ALL agent=pdca-executor providerID=opencode-go modelID=muse-ember-1.1 variant=max; 1 record carries an error flag (recovered in-session; no alternate model/variant anywhere in the session).
+- CHECK ses_d4765c474ffeXUR43BqCyf2DrD ("Verify native Task without suspension"): 11 assistant records (initial + evidence recheck), ALL agent=pdca-check providerID=openai modelID=gpt-6.2-sol variant=high; 0 errors.
+- Scout ses_d47645c65ffeKOwZTCIKDBhJx8 ("Observe actual CLR handle lifecycle"): 15 assistant records, ALL agent=pdca-scout providerID=openai modelID=gpt-6-luna variant=default; 0 errors.
+- No failover to any other model/variant in any of the three sessions.
+
+Conclusion: DO and CHECK producers for the accepted step-26 candidate (incl. evidence round) used different models on actual runs — independence satisfied on actuals (the executor's single error-flagged record did not involve another model). Scope preserved: accepted = Kolt-generated native code called the real ReadAsync() and returned the same still-Pending Task without suspension, with the handle holding a strong CLR root released exactly once (first release Free()s, repeat does not); value 35 was read by a managed observer, NOT by native await; concurrent release and cross-thread migration remain unverified (later steps).

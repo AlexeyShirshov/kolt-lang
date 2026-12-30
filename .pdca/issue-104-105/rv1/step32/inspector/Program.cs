@@ -1,0 +1,79 @@
+using System;
+using System.IO;
+using System.Reflection;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
+
+// Step 27 metadata probe (not a compiler stage): reads
+// InteropProbe.Reader metadata with System.Reflection.Metadata. Same
+// pattern as the accepted Step 24/26 inspectors; reads metadata only,
+// loads and executes nothing.
+internal static class Program
+{
+    private static int Main(string[] args)
+    {
+        if (args.Length != 1)
+        {
+            Console.Error.WriteLine("usage: Step27Inspector <InteropProbe.dll>");
+            return 2;
+        }
+
+        using var stream = File.OpenRead(args[0]);
+        using var peReader = new PEReader(stream);
+        if (!peReader.HasMetadata)
+        {
+            Console.Error.WriteLine("no CLI metadata");
+            return 2;
+        }
+
+        MetadataReader reader = peReader.GetMetadataReader();
+        Console.WriteLine($"IsAssembly={reader.IsAssembly}");
+        AssemblyDefinition asm = reader.GetAssemblyDefinition();
+        Console.WriteLine($"AssemblyName={reader.GetString(asm.Name)}");
+        Console.WriteLine($"AssemblyVersion={asm.Version}");
+
+        bool foundType = false;
+        bool foundMethod = false;
+        foreach (TypeDefinitionHandle handle in reader.TypeDefinitions)
+        {
+            TypeDefinition type = reader.GetTypeDefinition(handle);
+            string ns = reader.GetString(type.Namespace);
+            string name = reader.GetString(type.Name);
+            if (ns != "InteropProbe" || name != "Reader")
+            {
+                continue;
+            }
+
+            foundType = true;
+            Console.WriteLine($"Type={ns}.{name}");
+            Console.WriteLine($"TypeAttributes={type.Attributes}");
+            foreach (MethodDefinitionHandle mh in type.GetMethods())
+            {
+                MethodDefinition method = reader.GetMethodDefinition(mh);
+                string mname = reader.GetString(method.Name);
+                if (mname != "ReadAsync")
+                {
+                    continue;
+                }
+
+                foundMethod = true;
+                Console.WriteLine($"Method={mname}");
+                Console.WriteLine($"MethodAttributes={method.Attributes}");
+                Console.WriteLine($"MethodIsStatic={((int)method.Attributes & 16) != 0}");
+                Console.WriteLine($"MethodGenericParameterCount={method.GetGenericParameters().Count}");
+                Console.WriteLine($"SignatureBlobHex={Convert.ToHexString(reader.GetBlobBytes(method.Signature))}");
+            }
+        }
+
+        int typeRefRow = 0;
+        foreach (TypeReferenceHandle trh in reader.TypeReferences)
+        {
+            typeRefRow++;
+            TypeReference tr = reader.GetTypeReference(trh);
+            Console.WriteLine($"TypeRefRow={typeRefRow} Name={reader.GetString(tr.Name)} Namespace={reader.GetString(tr.Namespace)}");
+        }
+        Console.WriteLine($"FoundType={foundType}");
+        Console.WriteLine($"FoundMethod={foundMethod}");
+        return foundType && foundMethod ? 0 : 2;
+    }
+}

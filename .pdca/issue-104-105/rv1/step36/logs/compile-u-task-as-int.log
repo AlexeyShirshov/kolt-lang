@@ -1,0 +1,10 @@
+# run compile-u-task-as-int.log
+recorded_utc_start=2026-12-27T20:47:18Z
+recorded_utc_end=2026-12-27T20:47:18Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/compiler/kolt_own_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/samples/u-task-as-int.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/build/u-task-as-int.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step36/build/metadata-descriptor.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported name 'task': an OpaqueTask local used as an Int is outside the subset (in u-task-as-int.kolt)

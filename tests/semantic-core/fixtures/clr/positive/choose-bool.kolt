@@ -1,0 +1,5 @@
+import TargetLib.MathOps.Choose
+
+fun byFlag(flag: Boolean): Int {
+    return Choose(flag)
+}

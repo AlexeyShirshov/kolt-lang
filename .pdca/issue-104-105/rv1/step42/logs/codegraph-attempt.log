@@ -1,0 +1,5 @@
+argv=tools.codegraph.semantic_code_search query="GC Collect forced blocking progress kernel timestamps Program.cs .pdca issue-62" compact=true limit=5
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+exit=0 (MCP call succeeded; embedding unavailable, FTS5-only)
+results: docs/kolt/experiments/issue-34-* symbols only (Collect, GCSettingsAreUnexpected, RunOwnerStock, RunOwnerExp, Main); no .pdca step42/#62 symbol in index (code under .pdca/ is not indexed in this project graph).
+fallback: direct read of .pdca/issue-62/rv1/gc/Program.cs + kernel.c (accepted methodology basis), compiler build, metadata inspector, ilspycmd IL dump of the measured host.dll, executed verify equivalence. CLI code-graph-mcp not found in PATH (exit 127 for health-check probe observed in driver shell, preserved here as note).

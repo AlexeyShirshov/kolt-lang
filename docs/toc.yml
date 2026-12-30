@@ -1,0 +1,16 @@
+- name: "Home"
+  href: index.md
+- name: "Getting started"
+  href: getting-started/
+- name: "Guide"
+  href: guide/
+- name: "Language specification"
+  href: language/
+- name: "Reference"
+  href: reference/
+- name: "Compiler engine"
+  href: engine/
+- name: "Project"
+  href: project/
+- name: "Русская документация"
+  href: ru/

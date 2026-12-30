@@ -1,0 +1,38 @@
+# run run-registered-seed13-fault.log
+recorded_utc_start=2026-12-28T01:08:57Z
+recorded_utc_end=2026-12-28T01:08:57Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/build/host-out/MissingHost', 'registered', '13']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/build:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/build/host-out:/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step49/build/generated-out:/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+step49 registered fault control (Step 47 preserved): seed=13 -> fixture throws controlled InvalidOperationException controlled-fault-step49 -> generated adapter catches, ABI sentinel -2147483647 stages 12/13 -> exactly one MixedFaultException after native return; distinguishes missing outcome from called-callback exception
+exit=0
+--- stdout ---
+HANDLE_ACQUIRED count=1 handle=0x723B119F13A0 pid=1173277 thread=1 osTid=1173277 role=rooted_delegate
+CALLBACK_REGISTERED cbPtr=0x723A92E42778 nonzero=True pid=1173277 osTid=1173277
+CHECK_PASS registered callback pointer nonzero
+BRIDGE_BEGIN_CALL callId=1 pid=1173277 osTid=1173277 beginCalls=1
+LOADER_ENTER generatedManagedCaller=MissingGenerated.ManagedCaller.managedCaller callId=1 mode=registered seed=13 pid=1173277 thread=1 osTid=1173277 role=loader_only
+LINK1_MANAGED_CALLER_ENTER callId=1 seed=13 pid=1173277 thread=1 osTid=1173277 path=ordinary_pinvoke_cdecl_no_suppress_callconv
+NATIVE_TRACE callId=1 stage=1 stageName=kernel-enter value=13 pid=1173277 osTid=1173277 traceSeq=1
+NATIVE_TRACE callId=1 stage=10 stageName=transition-enter value=13 pid=1173277 osTid=1173277 traceSeq=2
+CALLBACK_ADAPTER_ENTER invocation=1 arg=13 pid=1173277 thread=1 osTid=1173277
+FIXTURE_ADJUST_ENTER invocation=1 arg=13 thread=1 osTid=1173277
+FIXTURE_ADJUST_THROW invocation=1 arg=13 exceptionType=System.InvalidOperationException exceptionMessage=controlled-fault-step49 thread=1 osTid=1173277
+CALLBACK_ADAPTER_CATCH invocation=1 arg=13 exceptionType=System.InvalidOperationException exceptionMessage=controlled-fault-step49 abiError=-2147483647 pid=1173277 thread=1 osTid=1173277
+NATIVE_TRACE callId=1 stage=12 stageName=transition-fault-detected value=-2147483647 pid=1173277 osTid=1173277 traceSeq=3
+NATIVE_TRACE callId=1 stage=13 stageName=kernel-fault-return value=-2147483647 pid=1173277 osTid=1173277 traceSeq=4
+LINK5_MANAGED_CALLER_ERROR_RETURN callId=1 seed=13 abiCode=-2147483647 pid=1173277 thread=1 osTid=1173277 nativeReturned=true
+CALLER_FAILURE_OBSERVED count=1 callId=1 mode=registered seed=13 exceptionType=MissingGenerated.MixedFaultException code=-2147483647 exceptionMessage=mixed-native-callback-fault pid=1173277 osTid=1173277 afterNativeReturn=true
+LOADER_FAULT_RETURN callId=1 mode=registered seed=13 abiCode=-2147483647 successResultWouldBe=85 notDelivered=true pid=1173277 osTid=1173277 role=loader_only
+CHECK_PASS MixedFaultException observed only for registered fault seed
+CHECK_PASS fault code=-2147483647 expected=-2147483647
+CHECK_PASS faultObservations=1 expected=1
+CHECK_PASS traceCalls=4 expected=4 mode=registered seed=13
+CHECK_PASS generatedAdapterInvocations=1 expected=1
+CHECK_PASS fixtureAdjustInvocations=1 expected=1
+CHECK_PASS fixtureTripleInvocations=0 expected=0
+CALLBACK_CLEARED count=1 ptr=0x0 pid=1173277 osTid=1173277
+HANDLE_RELEASED releaseCount=1 pid=1173277 osTid=1173277 beforeExit=true
+BRIDGE_END_CALL callId=1 expectedCallId=1 pid=1173277 osTid=1173277 endCalls=1 traceCalls=4
+RESULT=FAULT_CONTAINED mode=registered callId=1 seed=13 result=-2147483647 successResultWouldBe=85 expectedMid=40 adapterInvocations=1 fixtureAdjustInvocations=1 fixtureTripleInvocations=0 missingObservations=0 faultObservations=1 traceCalls=4 handleAcquired=1 handleReleased=1 callbackCleared=1 failures=0 pid=1173277 osTid=1173277
+--- stderr ---

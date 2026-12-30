@@ -1,0 +1,10 @@
+@native
+fun kern(buf: Ptr, len: Int, token: Int): Int {
+    return len
+}
+
+@managed
+fun bad(buf: Ptr, len: Int): Int {
+    var y = len
+    return kern(buf, len, y)
+}

@@ -1,5 +1,5 @@
-// The INLINE call's evaluation plan, under suspension — where the semantic layer (docs/bir-cir-spec.md §2.7) meets
-// the physical one (docs/kolt-semantics.md §7.1). A plan binding is a request for a scoped local; whether the state
+// The INLINE call's evaluation plan, under suspension — where the semantic layer (docs/specs/compiler/ir/bir-cir-spec.md §2.7) meets
+// the physical one (docs/specs/legacy/kotlin-clr-semantics.md §7.1). A plan binding is a request for a scoped local; whether the state
 // machine can keep it in the frame or must promote it to an instance field is decided ~300 passes later from
 // liveness, and that decision needs a TYPE for every slot it mints.
 //

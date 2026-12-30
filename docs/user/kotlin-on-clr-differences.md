@@ -3,7 +3,7 @@
 Kolt runs real Kotlin, but it is a **.NET program**, not a JVM program wearing a mask. Where
 Kotlin's surface carries JVM-specific baggage, Kolt follows the .NET host instead — openly and
 by design. This page is the friendly tour; the canonical, exhaustive reference is
-[`docs/kolt-semantics.md`](../kolt-semantics.md).
+[`docs/specs/legacy/kotlin-clr-semantics.md`](../specs/legacy/kotlin-clr-semantics.md).
 
 ## Printing follows .NET conventions
 

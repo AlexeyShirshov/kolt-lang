@@ -1,4 +1,4 @@
-// Generated from docs/kotlin-typealias.schema.json; run scripts/generate-ir-model.py.
+// Generated from docs/specs/compiler/ir/kotlin-typealias.schema.json; run scripts/generate-ir-model.py.
 package koltc.bir
 
 data class SourceTypeAlias(

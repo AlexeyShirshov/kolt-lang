@@ -1,0 +1,22 @@
+# Step 26 boundary external checkpoint copy
+recorded_utc=2026-12-27T17:36:09Z
+head=84ab475fca4be204e7c899d75e1e1676336166f1 (exit 0)
+branch=experiment/104-105-native-async (exit 0)
+toplevel=/home/alex/sources/kolt-lang-worktrees/issue-104-105 (exit 0)
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+destination=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+source_sha256=95bbb1104db0e30226bd9fc29ce51cf5fde5d62a07c54521842d2f71367e2291 size=1007256 mtime_utc=2026-12-27T17:36:09.861282+00:00
+destination_sha256=95bbb1104db0e30226bd9fc29ce51cf5fde5d62a07c54521842d2f71367e2291 size=1007256 mtime_utc=2026-12-27T17:36:09.898894+00:00
+identical=True
+--- command records ---
+
+[cp] argv=['cp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] -> exit 0
+stdout:
+(empty)
+
+[cmp] argv=['cmp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] -> exit 0
+stdout:
+(empty)
+
+RESULT=PASS
+note: status unchanged after copy; attestation PENDING primary; Step 26 authorized NOT opened.

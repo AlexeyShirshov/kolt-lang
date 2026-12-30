@@ -4,7 +4,7 @@
 // stdout-golden becomes one @TestAttribute method preserving every value 1:1 (`// <expected>`).
 //
 // Coverage preserved (old case -> method):
-//   il-taskfam    -> taskfam_sameNameArityFamily         (docs/kolt-semantics.md §8d: Task`` / Task`1` coexist)
+//   il-taskfam    -> taskfam_sameNameArityFamily         (docs/specs/legacy/kotlin-clr-semantics.md §8d: Task`` / Task`1` coexist)
 //   il-valueawait -> valueawait_valueTaskAwaiterFastPath  (#10: ValueTaskAwaiter<T> sync fast path, no .AsTask())
 //
 // (il-extawait — the extension-GetAwaiter await case that ships a C# runtime.cs (MyLib.MyOp) — is NOT migrated

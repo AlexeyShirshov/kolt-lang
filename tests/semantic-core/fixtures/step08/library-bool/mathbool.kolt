@@ -1,0 +1,8 @@
+package math
+
+fun sumSquares(flag: Boolean): Int {
+    if (flag) {
+        return 1
+    }
+    return 2
+}

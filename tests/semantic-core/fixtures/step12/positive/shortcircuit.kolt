@@ -1,0 +1,13 @@
+fun safeDivide(n: Int): Int {
+    if (n != 0 && 100 / n > 1) {
+        return 1
+    }
+    return 2
+}
+
+fun divideOr(n: Int): Int {
+    if (n == 0 || 100 / n > 1) {
+        return 3
+    }
+    return 4
+}

@@ -1,0 +1,165 @@
+# verify step49 (independent, persisted artifacts only)
+PASS pin plan-step49-boundary.md 
+PASS pin check-receipt-step1-ready.md 
+PASS pin scout-issue-104.md 
+PASS pin scout-issue-105.md 
+PASS pin step40/samples/mixedsync.kolt 
+PASS pin step40/compiler/kolt_mixed_native2.py 
+PASS pin step47/observation-step47.md 
+PASS pin step47/compiler/kolt_fault_native.py 
+PASS pin step48/observation-step48.md 
+PASS pin step48/compiler/kolt_eligibility_native.py 
+PASS pin step48/eligibility-rule-105-S4.md 
+PASS step49 sample byte-identical to step40 
+PASS rule doc contains 105-S4 
+PASS rule doc contains R1 
+PASS rule doc contains R2 
+PASS rule doc contains R3 
+PASS rule doc contains R4 
+PASS rule doc contains ADAPTER_ROUTE 
+PASS rule doc contains no-applicable-adapter 
+PASS rule doc contains non-Int-type-not-native-eligible 
+PASS rule doc contains missing-or-unknown-region-marking 
+PASS rule doc contains MissingGenerated.CallbackAdapter 
+PASS rule doc contains InteropProbe.SyncProbe.Adjust(int): int 
+PASS rule doc contains 00010808 
+PASS compiler RULE_ID 
+PASS compiler eligibility pass 
+PASS compiler ELIGIBILITY_REJECT 
+PASS compiler missing sentinel const 
+PASS compiler fault sentinel const 
+PASS compiler generated missing exception 
+PASS compiler generated fault exception 
+PASS compiler self-name 
+PASS compiler orders eligibility before metadata binding 
+PASS compiler has no parser-time member rejection (variant reaches eligibility) 
+PASS fixture Adjust exists (*3+1, fault seed 13) 
+PASS fixture Adjust really throws controlled fault 
+PASS fixture Triple exists (*10+9, unbound) 
+PASS fixture metadata Adjust blob 
+PASS fixture metadata Triple declaration exists (same blob, unbound) 
+PASS descriptor exact Adjust binding 
+PASS capability ruleId 105-S4 
+PASS capability bound declaration 
+PASS kernel decision native-eligible 
+PASS kernel one ADAPTER_ROUTE to stub 
+PASS managedCaller not native decision 
+PASS managedCaller generated name MissingGenerated 
+PASS IR step49 kernel decision comment 
+PASS IR ADAPTER_ROUTE labelled not native 
+PASS IR defines kernel+transition+setter 
+PASS IR stub loads callback pointer and null-checks before call 
+PASS IR missing.cb traces stage14 and returns missing sentinel 
+PASS IR missing.cb does NOT call the callback pointer 
+PASS IR call.cb calls callback pointer 
+PASS IR call.cb compares fault sentinel 
+PASS IR kernel checks missing sentinel before fault/continuation 
+PASS IR kernel.missing traces stage15 and returns sentinel (no arithmetic) 
+PASS IR kernel.fault traces stage13 and returns sentinel 
+PASS IR kernel.ok traces stage2 continuation 
+PASS IR miss/fault blocks precede ok block in kernel 
+PASS opt verify exit0 
+PASS llc exit0 
+PASS nm kernel T 
+PASS nm transition+setter T 
+PASS nm undefined only bridge trace undef=['kolt_mixed_trace']
+PASS generated PInvoke EntryPoint kernel libmissing 
+PASS generated missing exception type + sentinel 
+PASS generated fault exception type + sentinel 
+PASS generated adapter ContainedAdjust catches InvalidOperationException 
+PASS generated adapter never returns missing sentinel as its result 
+PASS generated caller missing branch throws missing exception 
+PASS generated caller fault branch throws fault exception 
+PASS generated caller checks missing before fault 
+PASS generated metadata types/methods 
+PASS generated IL EntryPoint+Native+CallConvCdecl 
+PASS generated IL no suppress-GC callconv 
+PASS generated IL ContainedAdjust present 
+PASS host registers Adjust only (never Triple as Body) 
+PASS host source has no kernel PInvoke entrypoints 
+PASS host missing mode logs CALLBACK_NOT_REGISTERED 
+PASS host catches generated missing+fault exceptions (loader only) 
+PASS host has no catch around fixture body type 
+PASS host IL calls generated managedCaller 
+PASS host IL rooting calls 
+PASS host IL has no kernel PInvoke 
+PASS host IL observes both generated exception types 
+PASS bridge stage14/15 names 
+PASS success exit0 + stderr empty 
+PASS success core order 
+PASS success result 49 everywhere 
+PASS success no refusal events 
+PASS success RESULT fields 
+PASS success handle once 
+PASS fault exit0 + stderr empty 
+PASS fault order throw->catch->12->13->LINK5error->observed 
+PASS fault code -2147483647 distinct 
+PASS fault no missing/success events 
+PASS fault RESULT fields 
+PASS missing seed7 exit0 + stderr empty 
+PASS missing seed7 executed-refusal order (not host guard: LINK1/stage1/stage10 precede stage14) 
+PASS missing seed7 stage10->14 adjacency proves detection before any adapter/fixture event 
+PASS missing seed7 stage values seed/seed/missing 
+PASS missing seed7 no success/fault continuation stages 11/12/13/2/3 
+PASS missing seed7 exactly one missing observation, distinct type/code, after native return 
+PASS missing seed7 LINK5 missing nativeReturned + would-be 49 not delivered 
+PASS missing seed7 no handle acquired/released/cleared; HANDLE_NOT_ACQUIRED once before exit 
+PASS missing seed7 NOT_REGISTERED same call (callId/seed/handleAcquired=0/setterCalled=false) 
+PASS missing seed7 single pid/osTid across registration-check/native/refusal events pids={'1173285'} tids={'1173285'}
+PASS missing seed7 RESULT refused fields (adapter/fixture 0, traceCalls 4, handle 0/0) 
+PASS missing seed7 no CHECK_FAIL/Unhandled 
+PASS missing seed0 exit0 + stderr empty 
+PASS missing seed0 executed-refusal order (not host guard: LINK1/stage1/stage10 precede stage14) 
+PASS missing seed0 stage10->14 adjacency proves detection before any adapter/fixture event 
+PASS missing seed0 stage values seed/seed/missing 
+PASS missing seed0 no success/fault continuation stages 11/12/13/2/3 
+PASS missing seed0 exactly one missing observation, distinct type/code, after native return 
+PASS missing seed0 LINK5 missing nativeReturned + would-be 7 not delivered 
+PASS missing seed0 no handle acquired/released/cleared; HANDLE_NOT_ACQUIRED once before exit 
+PASS missing seed0 NOT_REGISTERED same call (callId/seed/handleAcquired=0/setterCalled=false) 
+PASS missing seed0 single pid/osTid across registration-check/native/refusal events pids={'1173293'} tids={'1173293'}
+PASS missing seed0 RESULT refused fields (adapter/fixture 0, traceCalls 4, handle 0/0) 
+PASS missing seed0 no CHECK_FAIL/Unhandled 
+PASS probe rejected-triple exit1 
+PASS probe rejected-triple markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Triple reason=no-applicable-adapter function=kernel boundDeclaration=InteropProbe.SyncProbe.Adjust(int):int
+PASS probe rejected-triple no outputs 
+PASS probe r-stringtype exit1 
+PASS probe r-stringtype markers err=unsupported: ELIGIBILITY_REJECT operation=String reason=non-Int-type-not-native-eligible function=kernel parameter=seed
+PASS probe r-stringtype no outputs 
+PASS probe r-unannotated exit1 
+PASS probe r-unannotated markers err=unsupported: ELIGIBILITY_REJECT operation=function-region reason=missing-or-unknown-region-marking function=kernel region=None
+PASS probe r-unannotated no outputs 
+PASS probe r-managed-adjust exit1 
+PASS probe r-managed-adjust markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Adjust reason=managed-region-adapter-call-forbidden function=managedCaller
+PASS probe r-managed-adjust no outputs 
+PASS probe r-adjust-nested exit1 
+PASS probe r-adjust-nested markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Adjust reason=adapter-route-shape-not-whole-val function=kernel
+PASS probe r-adjust-nested no outputs 
+PASS probe r-unknown-call exit1 
+PASS probe r-unknown-call markers err=unsupported: unsupported call: 'mysteryFn' is not a function defined in this program
+PASS probe r-unknown-call no outputs 
+PASS probe r-await exit1 
+PASS probe r-await markers err=unsupported: unsupported construct: the 'suspend' modifier is outside the synchronous subset
+PASS probe r-await no outputs 
+PASS probe tampered-descriptor exit1 
+PASS probe tampered-descriptor markers err=unsupported: unsupported: metadata descriptor mismatch for signatureBlobHex: expected '00010808', found '00010809'; the call binds only to the exact verified de
+PASS probe tampered-descriptor no outputs 
+PASS probe no-descriptor exit1 
+PASS probe no-descriptor markers err=unsupported: unsupported: SyncProbe.Adjust() call requires a verified CLR metadata descriptor (--metadata) for the exact declaration InteropProbe.SyncProbe.Adju
+PASS probe no-descriptor no outputs 
+PASS rejected-triple reached eligibility (not parser syntax failure) 
+PASS rejected-triple mentions boundDeclaration context 
+PASS usage run-usage-noargs exit2 
+PASS usage run-usage-noseed exit2 
+PASS usage run-usage-badmode exit2 
+PASS usage run-usage-badseed exit2 
+PASS env env-git-toplevel exit0 
+PASS env env-opt-version exit0 
+PASS env env-dotnet-version exit0 
+PASS env env-gcc-version exit0 
+PASS env env-llc-version exit0 
+PASS compat vs HEAD PASS 
+PASS task-start compat PASS 
+PASS git diff HEAD confined to .pdca/ n=1
+PASS cumulative diff confined to .pdca/ n=6456
+RESULT PASS 163/163

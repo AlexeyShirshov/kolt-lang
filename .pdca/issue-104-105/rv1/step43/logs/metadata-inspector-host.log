@@ -1,0 +1,56 @@
+# run metadata-inspector-host.log
+recorded_utc_start=2026-12-27T23:29:46Z
+recorded_utc_end=2026-12-27T23:29:46Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/inspector-out/Step43Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/host-out/CallbackHost.dll', 'metadata']
+exit=0
+--- stdout ---
+IsAssembly=True
+AssemblyName=CallbackHost
+AssemblyVersion=1.0.0.0
+TypeDef row=1 Type=.<Module> Attributes=NotPublic
+TypeDef row=2 Type=.Clock Attributes=Sealed, BeforeFieldInit
+MethodDef row=1 Type=.Clock Method=Anchor Attributes=Public, HideBySig ImplAttributes=IL RVA=8272 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=20010108
+MethodDef row=2 Type=.Clock Method=.ctor Attributes=Public, HideBySig, SpecialName, RTSpecialName ImplAttributes=IL RVA=8282 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=200001
+MethodDef row=3 Type=.Clock Method=.cctor Attributes=Private, Static, HideBySig, SpecialName, RTSpecialName ImplAttributes=IL RVA=8290 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000001
+TypeDef row=3 Type=.Program Attributes=Abstract, Sealed, BeforeFieldInit
+MethodDef row=4 Type=.Program Method=SetAdjustCallback Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010118
+MethodDef row=5 Type=.Program Method=BeginCall Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010108
+MethodDef row=6 Type=.Program Method=EndCall Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010108
+MethodDef row=7 Type=.Program Method=MySlot Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=8 Type=.Program Method=GetAttemptSlot Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010A08
+MethodDef row=9 Type=.Program Method=GetSeqSlot Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010A08
+MethodDef row=10 Type=.Program Method=TraceCount Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=00000A
+MethodDef row=11 Type=.Program Method=TraceStage Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=0001080A
+MethodDef row=12 Type=.Program Method=Stamp Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=00000A
+MethodDef row=13 Type=.Program Method=OnAdjustCallback Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8304 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010808
+MethodDef row=14 Type=.Program Method=RegisterCallback Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8359 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000001
+MethodDef row=15 Type=.Program Method=Main Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8388 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=0001081D0E
+MethodDef row=16 Type=.Program Method=Decode Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8540 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=0002080E0E
+MethodDef row=17 Type=.Program Method=Run Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=8696 ParamCount=3 GenericParameterCount=0 SignatureBlobHex=0003080E080E
+MethodDef row=18 Type=.Program Method=Verify Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=10240 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=19 Type=.Program Method=StampCost Attributes=Private, Static, HideBySig ImplAttributes=IL RVA=10756 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=20 Type=.Program Method=.cctor Attributes=Private, Static, HideBySig, SpecialName, RTSpecialName ImplAttributes=IL RVA=11263 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000001
+TypeDef row=4 Type=.<PrivateImplementationDetails> Attributes=Sealed
+TypeDef row=5 Type=.AdjustCallback Attributes=NestedPrivate, Sealed
+MethodDef row=21 Type=.AdjustCallback Method=.ctor Attributes=Public, HideBySig, SpecialName, RTSpecialName ImplAttributes=CodeTypeMask RVA=0 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=2002011C18
+MethodDef row=22 Type=.AdjustCallback Method=Invoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=20010808
+MethodDef row=23 Type=.AdjustCallback Method=BeginInvoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=3 GenericParameterCount=0 SignatureBlobHex=200312750812791C
+MethodDef row=24 Type=.AdjustCallback Method=EndInvoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=2001081275
+TypeDef row=6 Type=.WorkerState Attributes=NestedPrivate, Sealed, BeforeFieldInit
+MethodDef row=25 Type=.WorkerState Method=.ctor Attributes=Public, HideBySig, SpecialName, RTSpecialName ImplAttributes=IL RVA=11294 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=200001
+TypeDef row=7 Type=.<>c__DisplayClass22_0 Attributes=NestedPrivate, Sealed, BeforeFieldInit
+MethodDef row=26 Type=.<>c__DisplayClass22_0 Method=.ctor Attributes=Public, HideBySig, SpecialName, RTSpecialName ImplAttributes=IL RVA=11325 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=200001
+MethodDef row=27 Type=.<>c__DisplayClass22_0 Method=<Decode>b__0 Attributes=Assembly, HideBySig ImplAttributes=IL RVA=11336 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=200101128085
+MethodDef row=28 Type=.<>c__DisplayClass22_0 Method=<Decode>b__1 Attributes=Assembly, HideBySig ImplAttributes=IL RVA=11464 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=200101128085
+TypeDef row=8 Type=.<>c__DisplayClass23_0 Attributes=NestedPrivate, Sealed, BeforeFieldInit
+MethodDef row=29 Type=.<>c__DisplayClass23_0 Method=.ctor Attributes=Public, HideBySig, SpecialName, RTSpecialName ImplAttributes=IL RVA=11596 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=200001
+MethodDef row=30 Type=.<>c__DisplayClass23_0 Method=<Run>g__Anchor|0 Attributes=Assembly, HideBySig ImplAttributes=IL RVA=11604 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=20010108
+MethodDef row=31 Type=.<>c__DisplayClass23_0 Method=<Run>g__Calibrate|1 Attributes=Assembly, HideBySig ImplAttributes=IL RVA=11716 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=20010108
+MethodDef row=32 Type=.<>c__DisplayClass23_0 Method=<Run>b__2 Attributes=Assembly, HideBySig ImplAttributes=IL RVA=11856 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=200001
+TypeDef row=9 Type=.<>c__DisplayClass23_1 Attributes=NestedPrivate, Sealed, BeforeFieldInit
+MethodDef row=33 Type=.<>c__DisplayClass23_1 Method=.ctor Attributes=Public, HideBySig, SpecialName, RTSpecialName ImplAttributes=IL RVA=11978 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=200001
+MethodDef row=34 Type=.<>c__DisplayClass23_1 Method=<Run>b__3 Attributes=Assembly, HideBySig ImplAttributes=IL RVA=11988 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=200001
+TypeDef row=10 Type=.__StaticArrayInitTypeSize=40 Attributes=NestedAssembly, ExplicitLayout, Sealed
+--- stderr ---
+exit=0

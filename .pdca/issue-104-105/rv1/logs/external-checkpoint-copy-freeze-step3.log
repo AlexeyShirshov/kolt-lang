@@ -1,0 +1,17 @@
+# external checkpoint copy — Step 3 freeze (refresh of standing designated path)
+executor=ses_d492759e1ffeSeVm8iRgxTrSDr (fresh sole writer, Step 3 DO)
+recorded_utc=2026-12-27T09:36:43Z
+command=cp .pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+cp_exit=0
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+external=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+sha256_source=0555186ff5313382c588003c55f31663f18dd79c7aac73caef1673f34baefff7
+sha256_external=0555186ff5313382c588003c55f31663f18dd79c7aac73caef1673f34baefff7
+cmp_exit=0
+sizes_bytes=69777/69777
+mtimes=2026-12-27 14:36:42.283810243 +0500 / 2026-12-27 14:36:43.464309521 +0500
+head=69391ec38a5a18a268760e444e01104a537a5fc2
+branch=experiment/104-105-native-async
+status_changed_after_copy=false (standing rule: no status write after this copy pending fresh primary attestation)
+attestation=PENDING primary; no reliance on this pair until attested
+prior_attested_pair=ba2c2bcb5a13726bc322f99411ad7915a86a5f8a2013df9c23798b29041d0888 (step-3 boundary, superseded by this freeze pair once attested)

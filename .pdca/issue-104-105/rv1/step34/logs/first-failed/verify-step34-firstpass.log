@@ -1,0 +1,204 @@
+# verify step34 recorded checks=202 passed=201 failed=1
+PASS plan-sha
+PASS git-head 3a6f370982e2d331b41f43ca3a8f1aadb8b2fe0b
+PASS git-branch experiment/104-105-native-async
+PASS step33-pin-compiler/kolt_race_native.py
+PASS step33-pin-observation-step33.md
+PASS step33-pin-bridge/bridge.c
+PASS step33-pin-host/Program.cs
+PASS step33-pin-fixture-race/Reader.cs
+PASS step32-pin-compiler/kolt_cancel_native.py
+PASS step32-pin-observation-step32.md
+PASS step32-pin-bridge/bridge.c
+PASS step32-pin-host/Program.cs
+PASS step32-pin-fixture-cancel/Reader.cs
+PASS step31-pin-compiler/kolt_fault_native.py
+PASS step31-pin-observation-step31.md
+PASS step31-pin-bridge/bridge.c
+PASS step31-pin-host/Program.cs
+PASS step31-pin-fixture-fault/Reader.cs
+PASS step30-pin-compiler/kolt_handoff_native.py
+PASS step30-pin-observation-step30.md
+PASS step30-pin-bridge/bridge.c
+PASS step30-pin-host/Program.cs
+PASS step30-pin-fixture-completed/Reader.cs
+PASS step30-pin-fixture-pending/Reader.cs
+PASS step30-pin-fixture-inline/Reader.cs
+PASS step29-pin-compiler/kolt_migration_native.py
+PASS step29-pin-observation-step29.md
+PASS step28-pin-compiler/kolt_pending_native.py
+PASS step28-pin-observation-step28.md
+PASS step27-pin-compiler/kolt_fastawait_native.py
+PASS step27-pin-observation-step27.md
+PASS step26-pin-compiler/kolt_task_native.py
+PASS step26-pin-observation-step26.md
+PASS step25-pin-compiler/kolt_native.py
+PASS step25-pin-observation-step25.md
+PASS step24-pin-fixture/Reader.cs
+PASS step24-pin-fixture/out/InteropProbe.dll
+PASS env-identity-no-pin-mismatch
+PASS env-identity-plan-sha
+PASS metadata-completed-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-pending-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-fault-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-cancel-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-race-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-step24-resolved (1, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS kolt-source-sha
+PASS fixture-faultpending
+PASS fixture-readasync-decl
+PASS fixture-cancel-request
+PASS fixture-cancel-readasync-decl
+PASS fixture-cancel-no-result-access
+PASS fixture-race-readasync-decl
+PASS fixture-race-attempts
+PASS fixture-race-gates
+PASS fixture-race-no-result-access
+PASS host-fault-sentinel
+PASS host-cancel-sentinel
+PASS host-result-guard-before-result
+PASS host-result-cancel-guard-before-result
+PASS host-faultcode-never-result
+PASS host-cancelcode-never-result
+PASS host-no-inline-before-modes
+PASS host-cancel-mode-pending
+PASS host-race-modes
+PASS capability-direct-await
+PASS ir-declares-fault-ops
+PASS ir-declares-cancel-ops
+PASS ir-single-cmpxchg count=1
+PASS ir-success-branch-extracts
+PASS ir-fault-branch-no-result
+PASS ir-fault-outcome-stores
+PASS ir-cancel-branch-no-result
+PASS ir-cancel-outcome-stores
+PASS ir-fault-branch-before-final
+PASS ir-resume-queries-canceled-first
+PASS lowered-single-cmpxchg count=1
+PASS lowered-fault-ops-and-sentinel
+PASS lowered-cancel-ops-and-sentinel
+PASS run-faultreg-seed7.log-exit0 exit=0
+PASS run-faultreg-seed7.log-stderr-empty
+PASS run-faultreg-seed7.log-no-crash-text
+PASS run-faultreg-seed7.log-fault-result RESULT=OK mode=fault result=-987654321 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=1 resume
+PASS run-faultreg-seed7.log-fault-extract-binding
+PASS run-faultreg-seed7.log-ack-before-fault-same-task
+PASS run-faultreg-seed7.log-order indices=[3437, 3999, 4290, 5855, 6229, 6850, 7097, 7678, 8158, 9039, 11446, 11710, 13217, 13391, 13558, 14238, 15079]
+PASS run-faultreg-seed7.log-single-claim-resume
+PASS run-faultreg-seed0.log-exit0 exit=0
+PASS run-faultreg-seed0.log-stderr-empty
+PASS run-faultreg-seed0.log-no-crash-text
+PASS run-faultreg-seed0.log-fault-result RESULT=OK mode=fault result=-987654321 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=1 continuationEnter=1 claim=1 origin=1 resume
+PASS run-faultreg-seed0.log-fault-extract-binding
+PASS run-faultreg-seed0.log-ack-before-fault-same-task
+PASS run-faultreg-seed0.log-order indices=[3437, 3999, 4290, 5855, 6229, 6850, 7097, 7678, 8158, 9039, 11446, 11710, 13217, 13391, 13558, 14238, 15079]
+PASS run-faultreg-seed0.log-single-claim-resume
+PASS run-cancel-seed7.log-exit0 exit=0
+PASS run-cancel-seed7.log-stderr-empty
+PASS run-cancel-seed7.log-no-crash-text
+PASS run-cancel-seed7.log-cancel-result RESULT=OK mode=cancel result=-987654322 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=0 bridgeFaultCode=0 continuationEnter=1 claim=1 origin=1 resum
+PASS run-cancel-seed7.log-cancel-extract-binding
+PASS run-cancel-seed7.log-ack-before-cancel-same-task
+PASS run-cancel-seed7.log-loop-retention-before-request
+PASS run-cancel-seed7.log-release-only-after-cancel-extract
+PASS run-cancel-seed7.log-order indices=[3439, 4001, 4292, 5857, 6612, 7235, 7482, 7883, 8265, 9146, 11552, 11816, 13356, 13530, 13697, 14377, 15166]
+PASS run-cancel-seed7.log-single-claim-resume
+PASS run-cancel-seed0.log-exit0 exit=0
+PASS run-cancel-seed0.log-stderr-empty
+PASS run-cancel-seed0.log-no-crash-text
+PASS run-cancel-seed0.log-cancel-result RESULT=OK mode=cancel result=-987654322 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=0 bridgeFaultCode=0 continuationEnter=1 claim=1 origin=1 resum
+PASS run-cancel-seed0.log-cancel-extract-binding
+PASS run-cancel-seed0.log-ack-before-cancel-same-task
+PASS run-cancel-seed0.log-loop-retention-before-request
+PASS run-cancel-seed0.log-release-only-after-cancel-extract
+PASS run-cancel-seed0.log-order indices=[3439, 4001, 4292, 5857, 6612, 7235, 7482, 7883, 8265, 9146, 11552, 11816, 13356, 13530, 13697, 14377, 15166]
+PASS run-cancel-seed0.log-single-claim-resume
+PASS run-race-success-seed7.log-exit0 exit=0
+PASS run-race-success-seed7.log-stderr-empty
+PASS run-race-success-seed7.log-no-crash-text
+PASS run-race-success-seed7.log-success-win-result RESULT=OK mode=race-success result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=0 continuationEnter=1 claim=1 origin=1 resume_
+PASS run-race-success-seed7.log-race-overlap enterSeqs=1/2 winnerSeq=7 loserSeq=10 tids=560949/560950 aTid=560948
+PASS run-race-success-seed7.log-ack-before-race-same-task
+PASS run-race-success-seed7.log-cancel-callback-gate-evidence
+PASS run-race-success-seed7.log-result-extract-binding
+PASS run-race-success-seed7.log-release-only-after-result-extract
+PASS run-race-success-seed7.log-order indices=[3491, 4053, 4344, 5909, 9012, 9649, 9896, 10604, 11008, 11849, 13845, 14093, 15549, 15723, 15890, 16570, 17351]
+PASS run-race-success-seed7.log-single-claim-resume
+PASS run-race-success-seed0.log-exit0 exit=0
+PASS run-race-success-seed0.log-stderr-empty
+PASS run-race-success-seed0.log-no-crash-text
+PASS run-race-success-seed0.log-success-win-result RESULT=OK mode=race-success result=35 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=0 continuationEnter=1 claim=1 origin=1 resume_
+PASS run-race-success-seed0.log-race-overlap enterSeqs=1/2 winnerSeq=7 loserSeq=10 tids=560963/560964 aTid=560962
+PASS run-race-success-seed0.log-ack-before-race-same-task
+PASS run-race-success-seed0.log-cancel-callback-gate-evidence
+PASS run-race-success-seed0.log-result-extract-binding
+PASS run-race-success-seed0.log-release-only-after-result-extract
+PASS run-race-success-seed0.log-order indices=[3491, 4053, 4344, 5909, 9012, 9649, 9896, 10604, 11008, 11849, 13845, 14093, 15549, 15723, 15890, 16570, 17351]
+PASS run-race-success-seed0.log-single-claim-resume
+PASS run-race-cancel-seed7.log-exit0 exit=0
+PASS run-race-cancel-seed7.log-stderr-empty
+PASS run-race-cancel-seed7.log-no-crash-text
+PASS run-race-cancel-seed7.log-cancel-win-result RESULT=OK mode=race-cancel result=-987654322 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=0 bridgeFaultCode=0 continuationEnter=1 claim=1 origin=1
+PASS run-race-cancel-seed7.log-race-overlap enterSeqs=1/2 winnerSeq=5 loserSeq=10 tids=560978/560979 aTid=560977
+PASS run-race-cancel-seed7.log-ack-before-race-same-task
+PASS run-race-cancel-seed7.log-success-gate-evidence
+PASS run-race-cancel-seed7.log-cancel-extract-binding
+PASS run-race-cancel-seed7.log-release-only-after-cancel-extract
+PASS run-race-cancel-seed7.log-order indices=[3489, 4051, 4342, 5907, 8759, 9382, 9629, 10030, 10412, 11293, 13699, 13963, 15503, 15677, 15844, 16524, 17324]
+PASS run-race-cancel-seed7.log-single-claim-resume
+PASS run-race-cancel-seed10.log-exit0 exit=0
+PASS run-race-cancel-seed10.log-stderr-empty
+PASS run-race-cancel-seed10.log-no-crash-text
+PASS run-race-cancel-seed10.log-cancel-win-result RESULT=OK mode=race-cancel result=-987654322 seed=10 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=0 bridgeFaultCode=0 continuationEnter=1 claim=1 origin=1
+PASS run-race-cancel-seed10.log-race-overlap enterSeqs=2/1 winnerSeq=5 loserSeq=10 tids=560992/560993 aTid=560991
+PASS run-race-cancel-seed10.log-ack-before-race-same-task
+PASS run-race-cancel-seed10.log-success-gate-evidence
+PASS run-race-cancel-seed10.log-cancel-extract-binding
+PASS run-race-cancel-seed10.log-release-only-after-cancel-extract
+PASS run-race-cancel-seed10.log-order indices=[3492, 4054, 4345, 5910, 8762, 9385, 9632, 10033, 10415, 11296, 13702, 13966, 15506, 15680, 15847, 16527, 17328]
+PASS run-race-cancel-seed10.log-single-claim-resume
+PASS host-late-mode
+PASS host-late-teardown-order indices=59117/60758/61213/62498/63015/65184
+PASS host-late-no-destroy-or-deref-after-completion
+PASS fixture-cancel-completepending
+PASS bridge-retired-check-pointer-only
+PASS bridge-retired-claim-pointer-only
+PASS bridge-retired-trace-pointer-only
+PASS bridge-token-release-retire-before-free
+PASS ir-resume-retired-check-first
+PASS ir-resume-retired-branch-refuses
+PASS run-late-seed7.log-exit0 exit=0
+PASS run-late-seed7.log-stderr-empty
+PASS run-late-seed7.log-no-crash-text
+PASS run-late-seed7.log-late-result RESULT=OK mode=late result=none_retired seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=0 bridgeRegister=1 bridgeIsFaulted=0 bridgeFaultCode=0 bridgeIsCanceled=0 bridgeCancelCode=0 brid
+PASS run-late-seed7.log-identity-binding
+PASS run-late-seed7.log-teardown-before-completion
+PASS run-late-seed7.log-single-late-delivery-refusal
+PASS run-late-seed7.log-exactly-once-teardown
+PASS run-late-seed7.log-ack-and-loop-before-teardown
+PASS run-late-seed7.log-order indices=[3435, 3997, 4288, 5853, 6516, 6732, 7268, 7465, 7984, 8298, 8891, 9111, 9280, 9365, 9490, 9575, 10012, 12096, 12693]
+PASS run-late-seed0.log-exit0 exit=0
+PASS run-late-seed0.log-stderr-empty
+PASS run-late-seed0.log-no-crash-text
+PASS run-late-seed0.log-late-result RESULT=OK mode=late result=none_retired seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=0 bridgeRelease=0 bridgeRegister=1 bridgeIsFaulted=0 bridgeFaultCode=0 bridgeIsCanceled=0 bridgeCancelCode=0 brid
+PASS run-late-seed0.log-identity-binding
+PASS run-late-seed0.log-teardown-before-completion
+PASS run-late-seed0.log-single-late-delivery-refusal
+PASS run-late-seed0.log-exactly-once-teardown
+PASS run-late-seed0.log-ack-and-loop-before-teardown
+PASS run-late-seed0.log-order indices=[3435, 3997, 4288, 5853, 6516, 6732, 7268, 7465, 7984, 8298, 8891, 9111, 9280, 9365, 9490, 9575, 10012, 12096, 12693]
+PASS run-after-seed7.log-after-regression RESULT=OK mode=after result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=0 continuationEnter=1 claim=1 ori
+PASS run-after-seed0.log-after-regression RESULT=OK mode=after result=35 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=0 continuationEnter=1 claim=1 ori
+PASS fastcompleted-control
+PASS obtain-control
+PASS late-summary-runs
+PASS predicate-receipts
+PASS sensitivity-call-cancel
+PASS int-slice
+PASS unsupported-probes
+PASS compat-compat-step34.log
+PASS compat-task-start-compat-step34.log
+PASS compat-vs-head-only-pdca paths=['.pdca/status/issue-104-105.md']
+PASS artifact-manifest
+FAIL first-verifier-pass-preserved first verifier pass of this dispatch preserved verbatim under logs/first-failed/ (whatever its recorded outcome; final pass is the RESULT line of this log)
+RESULT=FAIL 201/202

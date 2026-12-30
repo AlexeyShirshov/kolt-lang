@@ -1,0 +1,13 @@
+# same-executable migration predicate case=fastcompleted-001
+recorded_utc_start=2026-12-27T18:56:20Z
+recorded_utc_end=2026-12-27T18:56:20Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/usr/bin/python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/migration_predicate29.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/logs/run-fastcompleted-001.log']
+predicate_sha256=d850d31b43c026e0f686254b99c5e30827102ee3307075f6ed16e3a229742ed6
+trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/logs/run-fastcompleted-001.log
+trace_sha256=c6d2ce36f3dfff9d4d0cebecd3a604d21320b7bb18f2aaaab4989f09f8d70f8a
+expected_exit=1
+exit=1
+--- stdout ---
+FAIL missing required in-coroutine probes: before=0 after=0 expected=1/1 trace=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step29/logs/run-fastcompleted-001.log
+--- stderr ---

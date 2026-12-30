@@ -1,0 +1,17 @@
+# Step 15 boundary external checkpoint copy
+started_utc=2026-12-27T13:09:59Z
+ended_utc=2026-12-27T13:09:59Z
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+size=530271
+sha256=9637815241f2261b84e3bbfcd9e0286d861eb34be7ad7ba59b24bb7687f97b34
+destination=/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+size=530271
+sha256=9637815241f2261b84e3bbfcd9e0286d861eb34be7ad7ba59b24bb7687f97b34
+cp_argv=['cp', '--', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] cp_exit=0
+cmp_argv=['cmp', '--', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md', '/home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md'] cmp_exit=0
+hashes_identical=True
+sizes_identical=True
+head=508c91a52389efb1ba2b86767f08878df860b7b4
+branch=experiment/104-105-native-async
+note: status unchanged after this copy pending fresh primary attestation of this boundary pair.
+COPY_RESULT=PASS

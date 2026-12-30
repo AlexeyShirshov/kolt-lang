@@ -1,0 +1,765 @@
+{
+  "runs": [
+    {
+      "run": "r1-control",
+      "mode": "control",
+      "workers": 16,
+      "phase_ms": 1000,
+      "total_calls": 5640475,
+      "stored_pairs": 204053,
+      "gen_deltas": [
+        1,
+        0,
+        0
+      ],
+      "forced_calls": 0,
+      "event_offset_ns": [
+        388715531046170,
+        388715531047658
+      ],
+      "event_offset_width_ns": 1488,
+      "native_clock_offset_ns": [
+        -20,
+        20
+      ],
+      "native_clock_width_ns": 40,
+      "suspend_pairs_total": 1,
+      "negative_delay_anomalies": 0,
+      "confirmed_in_pause": 0,
+      "edge_uncertain": 0,
+      "distinct_pause_windows_with_confirmed_attempt": 0,
+      "delay_stored_ns": {
+        "n": 204053,
+        "min": 252,
+        "p50": 2657,
+        "p99": 435024,
+        "max": 10105157,
+        "mean": 26067.804
+      },
+      "delay_confirmed_in_pause_ns": null,
+      "delay_edge_uncertain_ns": null,
+      "delay_outside_ns": {
+        "n": 204053,
+        "min": 252,
+        "p50": 2657,
+        "p99": 435024,
+        "max": 10105157,
+        "mean": 26067.804
+      },
+      "delay_baseline_sample_ns": {
+        "n": 5473,
+        "min": 252,
+        "p50": 324,
+        "p99": 1765,
+        "max": 1997,
+        "mean": 450.887
+      }
+    },
+    {
+      "run": "r1-forced",
+      "mode": "forced",
+      "workers": 16,
+      "phase_ms": 1000,
+      "total_calls": 3000218,
+      "stored_pairs": 75431,
+      "gen_deltas": [
+        232,
+        232,
+        232
+      ],
+      "forced_calls": 232,
+      "event_offset_ns": [
+        388717144392643,
+        388717144394041
+      ],
+      "event_offset_width_ns": 1398,
+      "native_clock_offset_ns": [
+        -20,
+        20
+      ],
+      "native_clock_width_ns": 40,
+      "suspend_pairs_total": 232,
+      "negative_delay_anomalies": 0,
+      "confirmed_in_pause": 0,
+      "edge_uncertain": 0,
+      "distinct_pause_windows_with_confirmed_attempt": 0,
+      "delay_stored_ns": {
+        "n": 75431,
+        "min": 243,
+        "p50": 2657,
+        "p99": 2162476,
+        "max": 58941652,
+        "mean": 82652.018
+      },
+      "delay_confirmed_in_pause_ns": null,
+      "delay_edge_uncertain_ns": null,
+      "delay_outside_ns": {
+        "n": 75431,
+        "min": 243,
+        "p50": 2657,
+        "p99": 2162476,
+        "max": 58941652,
+        "mean": 82652.018
+      },
+      "delay_baseline_sample_ns": {
+        "n": 2929,
+        "min": 243,
+        "p50": 314,
+        "p99": 1717,
+        "max": 1981,
+        "mean": 432.352
+      }
+    },
+    {
+      "run": "r2-control",
+      "mode": "control",
+      "workers": 16,
+      "phase_ms": 1000,
+      "total_calls": 5578747,
+      "stored_pairs": 144998,
+      "gen_deltas": [
+        1,
+        0,
+        0
+      ],
+      "forced_calls": 0,
+      "event_offset_ns": [
+        388718766047441,
+        388718766048869
+      ],
+      "event_offset_width_ns": 1428,
+      "native_clock_offset_ns": [
+        -20,
+        20
+      ],
+      "native_clock_width_ns": 40,
+      "suspend_pairs_total": 1,
+      "negative_delay_anomalies": 0,
+      "confirmed_in_pause": 0,
+      "edge_uncertain": 0,
+      "distinct_pause_windows_with_confirmed_attempt": 0,
+      "delay_stored_ns": {
+        "n": 144998,
+        "min": 242,
+        "p50": 2618,
+        "p99": 602698,
+        "max": 12542722,
+        "mean": 38047.442
+      },
+      "delay_confirmed_in_pause_ns": null,
+      "delay_edge_uncertain_ns": null,
+      "delay_outside_ns": {
+        "n": 144998,
+        "min": 242,
+        "p50": 2618,
+        "p99": 602698,
+        "max": 12542722,
+        "mean": 38047.442
+      },
+      "delay_baseline_sample_ns": {
+        "n": 5458,
+        "min": 242,
+        "p50": 323,
+        "p99": 1657,
+        "max": 1971,
+        "mean": 426.174
+      }
+    },
+    {
+      "run": "r2-forced",
+      "mode": "forced",
+      "workers": 16,
+      "phase_ms": 1000,
+      "total_calls": 3121380,
+      "stored_pairs": 80524,
+      "gen_deltas": [
+        231,
+        231,
+        231
+      ],
+      "forced_calls": 231,
+      "event_offset_ns": [
+        388720411658093,
+        388720411659532
+      ],
+      "event_offset_width_ns": 1439,
+      "native_clock_offset_ns": [
+        -20,
+        20
+      ],
+      "native_clock_width_ns": 40,
+      "suspend_pairs_total": 231,
+      "negative_delay_anomalies": 0,
+      "confirmed_in_pause": 1,
+      "edge_uncertain": 1,
+      "distinct_pause_windows_with_confirmed_attempt": 1,
+      "delay_stored_ns": {
+        "n": 80524,
+        "min": 252,
+        "p50": 2639,
+        "p99": 2341045,
+        "max": 20631621,
+        "mean": 78707.244
+      },
+      "delay_confirmed_in_pause_ns": {
+        "n": 1,
+        "min": 1415487,
+        "p50": 1415487,
+        "p99": 1415487,
+        "max": 1415487,
+        "mean": 1415487.0
+      },
+      "delay_edge_uncertain_ns": {
+        "n": 1,
+        "min": 7525325,
+        "p50": 7525325,
+        "p99": 7525325,
+        "max": 7525325,
+        "mean": 7525325.0
+      },
+      "delay_outside_ns": {
+        "n": 80522,
+        "min": 252,
+        "p50": 2639,
+        "p99": 2339051,
+        "max": 20631621,
+        "mean": 78598.163
+      },
+      "delay_baseline_sample_ns": {
+        "n": 3051,
+        "min": 252,
+        "p50": 333,
+        "p99": 1738,
+        "max": 1991,
+        "mean": 426.046
+      }
+    },
+    {
+      "run": "r3-control",
+      "mode": "control",
+      "workers": 16,
+      "phase_ms": 1000,
+      "total_calls": 5516909,
+      "stored_pairs": 257065,
+      "gen_deltas": [
+        1,
+        0,
+        0
+      ],
+      "forced_calls": 0,
+      "event_offset_ns": [
+        388722052905884,
+        388722052907293
+      ],
+      "event_offset_width_ns": 1409,
+      "native_clock_offset_ns": [
+        -20,
+        20
+      ],
+      "native_clock_width_ns": 40,
+      "suspend_pairs_total": 1,
+      "negative_delay_anomalies": 0,
+      "confirmed_in_pause": 0,
+      "edge_uncertain": 0,
+      "distinct_pause_windows_with_confirmed_attempt": 0,
+      "delay_stored_ns": {
+        "n": 257065,
+        "min": 243,
+        "p50": 2679,
+        "p99": 311527,
+        "max": 6911524,
+        "mean": 20577.742
+      },
+      "delay_confirmed_in_pause_ns": null,
+      "delay_edge_uncertain_ns": null,
+      "delay_outside_ns": {
+        "n": 257065,
+        "min": 243,
+        "p50": 2679,
+        "p99": 311527,
+        "max": 6911524,
+        "mean": 20577.742
+      },
+      "delay_baseline_sample_ns": {
+        "n": 5283,
+        "min": 243,
+        "p50": 334,
+        "p99": 1820,
+        "max": 1992,
+        "mean": 463.553
+      }
+    },
+    {
+      "run": "r3-forced",
+      "mode": "forced",
+      "workers": 16,
+      "phase_ms": 1000,
+      "total_calls": 2738152,
+      "stored_pairs": 137577,
+      "gen_deltas": [
+        222,
+        222,
+        222
+      ],
+      "forced_calls": 222,
+      "event_offset_ns": [
+        388723730003124,
+        388723730004523
+      ],
+      "event_offset_width_ns": 1399,
+      "native_clock_offset_ns": [
+        -19,
+        19
+      ],
+      "native_clock_width_ns": 38,
+      "suspend_pairs_total": 223,
+      "negative_delay_anomalies": 0,
+      "confirmed_in_pause": 0,
+      "edge_uncertain": 0,
+      "distinct_pause_windows_with_confirmed_attempt": 0,
+      "delay_stored_ns": {
+        "n": 137577,
+        "min": 231,
+        "p50": 2719,
+        "p99": 1684908,
+        "max": 6216176,
+        "mean": 48332.67
+      },
+      "delay_confirmed_in_pause_ns": null,
+      "delay_edge_uncertain_ns": null,
+      "delay_outside_ns": {
+        "n": 137577,
+        "min": 231,
+        "p50": 2719,
+        "p99": 1684908,
+        "max": 6216176,
+        "mean": 48332.67
+      },
+      "delay_baseline_sample_ns": {
+        "n": 2596,
+        "min": 231,
+        "p50": 327,
+        "p99": 1831,
+        "max": 1998,
+        "mean": 467.83
+      }
+    },
+    {
+      "run": "r4-control",
+      "mode": "control",
+      "workers": 16,
+      "phase_ms": 1000,
+      "total_calls": 5724175,
+      "stored_pairs": 214795,
+      "gen_deltas": [
+        1,
+        0,
+        0
+      ],
+      "forced_calls": 0,
+      "event_offset_ns": [
+        388725328398778,
+        388725328400145
+      ],
+      "event_offset_width_ns": 1367,
+      "native_clock_offset_ns": [
+        -19,
+        19
+      ],
+      "native_clock_width_ns": 38,
+      "suspend_pairs_total": 1,
+      "negative_delay_anomalies": 0,
+      "confirmed_in_pause": 0,
+      "edge_uncertain": 0,
+      "distinct_pause_windows_with_confirmed_attempt": 0,
+      "delay_stored_ns": {
+        "n": 214795,
+        "min": 222,
+        "p50": 2705,
+        "p99": 390158,
+        "max": 15713763,
+        "mean": 24882.626
+      },
+      "delay_confirmed_in_pause_ns": null,
+      "delay_edge_uncertain_ns": null,
+      "delay_outside_ns": {
+        "n": 214795,
+        "min": 222,
+        "p50": 2705,
+        "p99": 390158,
+        "max": 15713763,
+        "mean": 24882.626
+      },
+      "delay_baseline_sample_ns": {
+        "n": 5527,
+        "min": 222,
+        "p50": 319,
+        "p99": 1816,
+        "max": 1990,
+        "mean": 450.039
+      }
+    },
+    {
+      "run": "r4-forced",
+      "mode": "forced",
+      "workers": 16,
+      "phase_ms": 1000,
+      "total_calls": 2747030,
+      "stored_pairs": 132734,
+      "gen_deltas": [
+        222,
+        222,
+        222
+      ],
+      "forced_calls": 222,
+      "event_offset_ns": [
+        388727009287148,
+        388727009288497
+      ],
+      "event_offset_width_ns": 1349,
+      "native_clock_offset_ns": [
+        -19,
+        19
+      ],
+      "native_clock_width_ns": 38,
+      "suspend_pairs_total": 223,
+      "negative_delay_anomalies": 0,
+      "confirmed_in_pause": 0,
+      "edge_uncertain": 0,
+      "distinct_pause_windows_with_confirmed_attempt": 0,
+      "delay_stored_ns": {
+        "n": 132734,
+        "min": 234,
+        "p50": 2720,
+        "p99": 1674160,
+        "max": 9758009,
+        "mean": 50721.528
+      },
+      "delay_confirmed_in_pause_ns": null,
+      "delay_edge_uncertain_ns": null,
+      "delay_outside_ns": {
+        "n": 132734,
+        "min": 234,
+        "p50": 2720,
+        "p99": 1674160,
+        "max": 9758009,
+        "mean": 50721.528
+      },
+      "delay_baseline_sample_ns": {
+        "n": 2606,
+        "min": 234,
+        "p50": 331,
+        "p99": 1814,
+        "max": 1999,
+        "mean": 459.696
+      }
+    },
+    {
+      "run": "r5-control",
+      "mode": "control",
+      "workers": 16,
+      "phase_ms": 1000,
+      "total_calls": 5623330,
+      "stored_pairs": 236560,
+      "gen_deltas": [
+        1,
+        0,
+        0
+      ],
+      "forced_calls": 0,
+      "event_offset_ns": [
+        388728659689268,
+        388728659690651
+      ],
+      "event_offset_width_ns": 1383,
+      "native_clock_offset_ns": [
+        -19,
+        19
+      ],
+      "native_clock_width_ns": 38,
+      "suspend_pairs_total": 1,
+      "negative_delay_anomalies": 0,
+      "confirmed_in_pause": 0,
+      "edge_uncertain": 0,
+      "distinct_pause_windows_with_confirmed_attempt": 0,
+      "delay_stored_ns": {
+        "n": 236560,
+        "min": 235,
+        "p50": 2690,
+        "p99": 336363,
+        "max": 13799753,
+        "mean": 22499.084
+      },
+      "delay_confirmed_in_pause_ns": null,
+      "delay_edge_uncertain_ns": null,
+      "delay_outside_ns": {
+        "n": 236560,
+        "min": 235,
+        "p50": 2690,
+        "p99": 336363,
+        "max": 13799753,
+        "mean": 22499.084
+      },
+      "delay_baseline_sample_ns": {
+        "n": 5375,
+        "min": 235,
+        "p50": 334,
+        "p99": 1845,
+        "max": 1992,
+        "mean": 463.894
+      }
+    },
+    {
+      "run": "r5-forced",
+      "mode": "forced",
+      "workers": 16,
+      "phase_ms": 1000,
+      "total_calls": 2685096,
+      "stored_pairs": 139791,
+      "gen_deltas": [
+        225,
+        225,
+        225
+      ],
+      "forced_calls": 225,
+      "event_offset_ns": [
+        388730382771133,
+        388730382772534
+      ],
+      "event_offset_width_ns": 1401,
+      "native_clock_offset_ns": [
+        -19,
+        19
+      ],
+      "native_clock_width_ns": 38,
+      "suspend_pairs_total": 226,
+      "negative_delay_anomalies": 0,
+      "confirmed_in_pause": 0,
+      "edge_uncertain": 0,
+      "distinct_pause_windows_with_confirmed_attempt": 0,
+      "delay_stored_ns": {
+        "n": 139791,
+        "min": 246,
+        "p50": 2716,
+        "p99": 1573752,
+        "max": 8944281,
+        "mean": 47247.248
+      },
+      "delay_confirmed_in_pause_ns": null,
+      "delay_edge_uncertain_ns": null,
+      "delay_outside_ns": {
+        "n": 139791,
+        "min": 246,
+        "p50": 2716,
+        "p99": 1573752,
+        "max": 8944281,
+        "mean": 47247.248
+      },
+      "delay_baseline_sample_ns": {
+        "n": 2540,
+        "min": 246,
+        "p50": 326,
+        "p99": 1860,
+        "max": 1998,
+        "mean": 466.659
+      }
+    }
+  ],
+  "cells": {
+    "control": {
+      "runs": 5,
+      "total_calls": 28083636,
+      "stored_pairs": 1057471,
+      "gen_deltas_per_run": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "forced_calls_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "event_offset_width_ns_max": 1488,
+      "native_clock_width_ns_max": 40,
+      "suspend_pairs_total": 5,
+      "confirmed_in_pause_stored": 0,
+      "edge_uncertain_stored": 0,
+      "distinct_pause_windows_with_confirmed_attempt": 0,
+      "negative_delay_anomalies": 0,
+      "delay_confirmed_in_pause_ns": null,
+      "delay_edge_uncertain_ns": null,
+      "delay_outside_stored_ns": {
+        "n": 1057471,
+        "min": 222,
+        "p50": 2673,
+        "p99": 393944,
+        "max": 15713763,
+        "mean": 25336.752
+      },
+      "delay_baseline_sample_ns": {
+        "n": 27116,
+        "min": 222,
+        "p50": 328,
+        "p99": 1810,
+        "max": 1997,
+        "mean": 450.786
+      },
+      "delay_stored_ns": {
+        "n": 1057471,
+        "min": 222,
+        "p50": 2673,
+        "p99": 393944,
+        "max": 15713763,
+        "mean": 25336.752
+      }
+    },
+    "forced": {
+      "runs": 5,
+      "total_calls": 14291876,
+      "stored_pairs": 566057,
+      "gen_deltas_per_run": [
+        [
+          232,
+          232,
+          232
+        ],
+        [
+          231,
+          231,
+          231
+        ],
+        [
+          222,
+          222,
+          222
+        ],
+        [
+          222,
+          222,
+          222
+        ],
+        [
+          225,
+          225,
+          225
+        ]
+      ],
+      "forced_calls_per_run": [
+        232,
+        231,
+        222,
+        222,
+        225
+      ],
+      "event_offset_width_ns_max": 1439,
+      "native_clock_width_ns_max": 40,
+      "suspend_pairs_total": 1135,
+      "confirmed_in_pause_stored": 1,
+      "edge_uncertain_stored": 1,
+      "distinct_pause_windows_with_confirmed_attempt": 1,
+      "negative_delay_anomalies": 0,
+      "delay_confirmed_in_pause_ns": {
+        "n": 1,
+        "min": 1415487,
+        "p50": 1415487,
+        "p99": 1415487,
+        "max": 1415487,
+        "mean": 1415487.0
+      },
+      "delay_edge_uncertain_ns": {
+        "n": 1,
+        "min": 7525325,
+        "p50": 7525325,
+        "p99": 7525325,
+        "max": 7525325,
+        "mean": 7525325.0
+      },
+      "delay_outside_stored_ns": {
+        "n": 566055,
+        "min": 231,
+        "p50": 2700,
+        "p99": 1877517,
+        "max": 58941652,
+        "mean": 57503.389
+      },
+      "delay_baseline_sample_ns": {
+        "n": 13722,
+        "min": 231,
+        "p50": 325,
+        "p99": 1801,
+        "max": 1999,
+        "mean": 449.205
+      },
+      "delay_stored_ns": {
+        "n": 566057,
+        "min": 231,
+        "p50": 2700,
+        "p99": 1877539,
+        "max": 58941652,
+        "mean": 57518.981
+      }
+    }
+  },
+  "stampcost": {
+    "empty": {
+      "n_reps": 15,
+      "ns_per_op": {
+        "n": 15,
+        "min": 0.252302,
+        "p50": 0.260326,
+        "p99": 0.620174,
+        "max": 0.620174,
+        "mean": 0.354
+      }
+    },
+    "stamp": {
+      "n_reps": 15,
+      "ns_per_op": {
+        "n": 15,
+        "min": 24.525181,
+        "p50": 25.175715,
+        "p99": 26.169113,
+        "max": 26.169113,
+        "mean": 25.217
+      }
+    },
+    "stopwatch": {
+      "n_reps": 15,
+      "ns_per_op": {
+        "n": 15,
+        "min": 24.153526,
+        "p50": 24.912319,
+        "p99": 27.300746,
+        "max": 27.300746,
+        "mean": 25.048
+      }
+    }
+  },
+  "storage_rule": "pair stored iff worker-local entry-attempt > 2000ns or systematic 1-in-997; totalCalls denominator asserted via fixtureDelta",
+  "verify_log_note": "host-verify.log checked by runner (seed7=49, seed1000=6007, stages 1,10,11,2,3 x2)"
+}

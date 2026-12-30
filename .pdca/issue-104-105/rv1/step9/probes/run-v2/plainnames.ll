@@ -1,0 +1,125 @@
+; ModuleID = 'suspend_read_104'
+source_filename = "suspend_read_104"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-pc-linux-gnu"
+
+; Function Attrs: argmemonly nounwind readonly
+declare token @llvm.coro.id(i32, i8* readnone, i8* nocapture readonly, i8*) #0
+
+; Function Attrs: nounwind readnone
+declare i32 @llvm.coro.size.i32() #1
+
+; Function Attrs: nounwind
+declare i1 @llvm.coro.alloc(token) #2
+
+declare i8* @llvm.coro.begin(token, i8*)
+
+; Function Attrs: nounwind
+declare token @llvm.coro.save(i8*) #2
+
+; Function Attrs: nounwind
+declare i8 @llvm.coro.suspend(token, i1) #2
+
+; Function Attrs: argmemonly nounwind
+declare i1 @llvm.coro.done(i8* nocapture readonly) #3
+
+declare void @llvm.coro.resume(i8*)
+
+declare void @llvm.coro.destroy(i8*)
+
+declare i8* @llvm.coro.free(token, i8*)
+
+; Function Attrs: nounwind
+declare i1 @llvm.coro.end(i8*, i1) #2
+
+declare i8* @malloc(i64)
+
+declare void @free(i8*)
+
+declare i32 @adapter_submit_read(i8*, i8*)
+
+declare void @adapter_cleanup_request_once(i8*)
+
+declare void @adapter_publish_submit_rejected(i8*, i32)
+
+declare i32 @adapter_outcome_tag(i8*)
+
+declare i32 @adapter_outcome_count(i8*)
+
+declare i8 @adapter_copied_first_byte(i8*)
+
+declare void @adapter_store_result_valid(i8*, i1)
+
+define i8* @suspend_read(i32 %0, i8* %1, i8* %2) #4 {
+entry:
+  %id = call token @llvm.coro.id(i32 0, i8* null, i8* null, i8* null)
+  %need.alloc = call i1 @llvm.coro.alloc(token %id)
+  br i1 %need.alloc, label %alloc, label %begin
+
+alloc:                                            ; preds = %entry
+  %size = call i32 @llvm.coro.size.i32()
+  %size.ext = zext i32 %size to i64
+  %mem = call i8* @malloc(i64 %size.ext)
+  br label %begin
+
+begin:                                            ; preds = %alloc, %entry
+  %mem.phi = phi i8* [ null, %entry ], [ %mem, %alloc ]
+  %hdl = call i8* @llvm.coro.begin(token %id, i8* %mem.phi)
+  %expected = add i32 %0, 41
+  %rc = call i32 @adapter_submit_read(i8* %1, i8* %2)
+  %save = call token @llvm.coro.save(i8* %hdl)
+  %s = call i8 @llvm.coro.suspend(token %save, i1 false)
+  switch i8 %s, label %suspend.exit [
+    i8 0, label %resume.after_suspend
+    i8 1, label %cleanup
+  ]
+
+resume.after_suspend:                             ; preds = %begin
+  %tag = call i32 @adapter_outcome_tag(i8* %1)
+  %is.success = icmp eq i32 %tag, 1
+  br i1 %is.success, label %validate.success, label %validate.failure
+
+validate.failure:                                 ; preds = %resume.after_suspend
+  call void @adapter_store_result_valid(i8* %1, i1 false)
+  br label %final_suspend
+
+validate.success:                                 ; preds = %resume.after_suspend
+  %count = call i32 @adapter_outcome_count(i8* %1)
+  %first = call i8 @adapter_copied_first_byte(i8* %1)
+  %expected.byte = trunc i32 %expected to i8
+  %bytes.ok = icmp eq i8 %first, %expected.byte
+  %count.ok = icmp ne i32 %count, 0
+  %valid = and i1 %bytes.ok, %count.ok
+  call void @adapter_store_result_valid(i8* %1, i1 %valid)
+  br label %final_suspend
+
+final_suspend:                                    ; preds = %validate.success, %validate.failure
+  %sf = call i8 @llvm.coro.suspend(token none, i1 true)
+  switch i8 %sf, label %suspend.exit [
+    i8 0, label %final.trap
+    i8 1, label %cleanup
+  ]
+
+final.trap:                                       ; preds = %final_suspend
+  unreachable
+
+cleanup:                                          ; preds = %final_suspend, %begin
+  %mem.free = call i8* @llvm.coro.free(token %id, i8* %hdl)
+  %need.free = icmp ne i8* %mem.free, null
+  br i1 %need.free, label %dyn.free, label %suspend.exit
+
+dyn.free:                                         ; preds = %cleanup
+  call void @free(i8* %mem.free)
+  br label %suspend.exit
+
+suspend.exit:                                     ; preds = %dyn.free, %cleanup, %final_suspend, %begin
+  %3 = call i1 @llvm.coro.end(i8* %hdl, i1 false)
+  ret i8* %hdl
+}
+
+
+attributes #0 = { argmemonly nounwind readonly }
+attributes #1 = { nounwind readnone }
+attributes #2 = { nounwind }
+attributes #3 = { argmemonly nounwind }
+attributes #4 = { "coroutine.presplit" }

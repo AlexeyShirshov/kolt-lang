@@ -1,0 +1,135 @@
+# run record step3-run-002-reject (Step 3 scenario=reject)
+run_id=step3-run-002-reject
+scenario=reject
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp sha256=dbb8b3d97c3f0a32d3e8ac0413585440005e9e81fdfe842b59b3f4819e73baac
+fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/build/input.txt len=20 sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01
+gxx=g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+libuv=1.43.0
+target=Linux x86_64 (Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35)
+selection=1 binary run (expected), build=1
+checks_passed=23 checks_failed=0 overall_exit=0
+host_exit=1 host_timeout=False
+host_outcome_identity=expected-negative (FAIL_SUBMIT_REJECTED, host exit 1)
+CHECK PASS build_exit_0 exit=0 timeout=False
+CHECK PASS binary_exists 
+CHECK PASS host_no_timeout timeout=False
+CHECK PASS source_anchors_present all ownership/bounds anchors found in source
+CHECK PASS host_exit_1_expected_negative exit=1 (expected-negative identity)
+CHECK PASS mode_inject MODE=inject_read_submit_failure
+CHECK PASS reject1_submit_source_injected source=INJECTED
+CHECK PASS reject1_injected_rc_is_uv_einvalid INJECTED_RC=-22 expected=-22 READ_SUBMIT_RC=-22
+CHECK PASS reject1_injected_distinguished_from_libuv LIBUV_RC=NOT_CALLED fault_injection_line_present=True
+CHECK PASS reject1_no_success_result RESULT=FAIL_SUBMIT_REJECTED failure=uv_fs_read submit rejected (no callback expected) READ_LEN=-1 READ_HEX=''
+CHECK PASS reject2_read_callback_count_0 count=0
+CHECK PASS reject2_no_read_callback_event events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'read_cleanup': 5, 'close_callback': 6}
+CHECK PASS reject2_cleanup_after_submit events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'read_cleanup': 5, 'close_callback': 6}
+CHECK PASS reject2_close_callback_after_cleanup events={'open_submit_returned': 1, 'before_uv_run': 2, 'open_callback': 3, 'read_submit_returned': 4, 'read_cleanup': 5, 'close_callback': 6}
+CHECK PASS reject2_loop_alive_after_run_0 value=0
+CHECK PASS reject2_loop_close_rc_0 value=0
+CHECK PASS reject2_thread_match THREAD_MATCH=1 (close callback on loop-owner tid; read callback count 0)
+CHECK PASS reject3_read_cleanup_count_eq_1 READ_CLEANUP_COUNT=1
+CHECK PASS reject3_open_cleanup_count_eq_1 OPEN_CLEANUP_COUNT=1
+CHECK PASS reject3_close_cleanup_count_eq_1 CLOSE_CLEANUP_COUNT=1
+CHECK PASS reject3_close_callback_once count=1
+CHECK PASS reject3_no_double_cleanup read_cleanup_events=1
+CHECK PASS order_ok_flag ORDER_OK=1
+
+--- source-linked observations (travels with this receipt) ---
+# source=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp sha256=dbb8b3d97c3f0a32d3e8ac0413585440005e9e81fdfe842b59b3f4819e73baac
+# ownership (reported behaviour on the tested scenarios, not a static proof):
+#   heap Op owns open/read/close uv_fs_t storage, the file handle and the
+#   64-byte buffer; Op::buf is a view into that buffer. Op is deleted by
+#   main only after uv_run drained and uv_loop_close ran (anchor below).
+# defensive bounds in this candidate: exactly one nonempty path arg
+#   (<=4096 chars, O_RDONLY) plus at most the exact injection flag; one
+#   64-byte buffer at offset 0; runner subprocess timeout 60s per command;
+#   host emits only fixed-format lines (read hex is at most the 64-byte
+#   buffer). The runner captures combined stdout/stderr without a byte
+#   cap; with this fixed-format host that capture stays small, and a
+#   timeout is recorded as a failed run, not hidden.
+SOURCE_OBS op_owns_request_storage=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:59 needle='uv_fs_t open_req{};' text='uv_fs_t open_req{};'
+SOURCE_OBS buffer_storage_64_bytes=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:66 needle='static constexpr std::size_t kBufSize = 64;' text='static constexpr std::size_t kBufSize = 64;'
+SOURCE_OBS buf_view_init_before_submit=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:209 needle='uv_buf_init(op->buffer' text='op->buf = uv_buf_init(op->buffer, static_cast<unsigned int>(sizeof(op->buffer)));'
+SOURCE_OBS success_last_buffer_byte_read=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:194 needle='op->read_bytes.assign(op->buffer' text='op->read_bytes.assign(op->buffer, static_cast<std::size_t>(req->result));'
+SOURCE_OBS read_cleanup_call_success_path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:200 needle='cleanup_read_req_once(op);' text='cleanup_read_req_once(op);'
+SOURCE_OBS read_cleanup_call_reject_path=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:265 needle='cleanup_read_req_once(op);' text='cleanup_read_req_once(op);'
+SOURCE_OBS injection_branch_no_libuv_call=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:211 needle='if (op->inject_read_submit_failure) {' text='if (op->inject_read_submit_failure) {'
+SOURCE_OBS injected_immediate_return=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:217 needle='return op->injected_rc;' text='return op->injected_rc;'
+SOURCE_OBS real_libuv_read_call=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:219 needle='uv_fs_read(op->loop' text='const int rc = uv_fs_read(op->loop, &op->read_req, op->file, &op->buf, 1, 0, on_read);'
+SOURCE_OBS close_submit_after_reject_cleanup=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:266 needle='submit_close(op);' text='submit_close(op);'
+SOURCE_OBS argv_path_bound_le_4096=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:275 needle='std::strlen(argv[1]) > 4096' text="if (!((argc == 2) || inject) || argv[1][0] == '\\0' || std::strlen(argv[1]) > 4096) {"
+SOURCE_OBS open_readonly=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:300 needle='O_RDONLY' text='const int rc = uv_fs_open(&loop, &op->open_req, path, O_RDONLY, 0, on_open);'
+SOURCE_OBS op_deleted_after_loop_close=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp:401 needle='delete op;' text='delete op;'
+
+--- record ---
+{
+  "id": "step3-run-002-reject-build",
+  "argv": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/src/host.cpp",
+    "-o",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/build/host",
+    "-luv"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "started_utc": "2026-12-27T09:35:23Z",
+  "finished_utc": "2026-12-27T09:35:23Z",
+  "exit": 0,
+  "timeout": false
+}
+stdout+stderr:
+
+
+--- record ---
+{
+  "id": "step3-run-002-reject",
+  "argv": [
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/build/host",
+    "/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step3/build/input.txt",
+    "--inject-read-submit-failure"
+  ],
+  "cwd": "/home/alex/sources/kolt-lang-worktrees/issue-104-105",
+  "started_utc": "2026-12-27T09:35:23Z",
+  "finished_utc": "2026-12-27T09:35:23Z",
+  "exit": 1,
+  "timeout": false
+}
+stdout+stderr:
+HOST_START loop_owner_tid=3308009 libuv_version=1.43.0 mode=inject_read_submit_failure
+EVENT seq=1 name=open_submit_returned tid=3308009 rc=0 req_ptr=0x5d9d3f82cfa8
+EVENT seq=2 name=before_uv_run tid=3308009
+EVENT seq=3 name=open_callback tid=3308009 status=0 result=9
+CLEANUP which=open count=1 req_ptr=0x5d9d3f82cfa8
+FAULT_INJECTION op_id=1 action=read_submit_rejected_without_libuv_call injected_rc=-22 req_ptr=0x5d9d3f82d160 file=9
+EVENT seq=4 name=read_submit_returned tid=3308009 rc=-22 source=INJECTED op_id=1 req_ptr=0x5d9d3f82d160 file=9
+EVENT seq=5 name=read_cleanup tid=3308009 count=1 req_ptr=0x5d9d3f82d160
+CLOSE_SUBMIT rc=0 file=9 req_ptr=0x5d9d3f82d318
+EVENT seq=6 name=close_callback tid=3308009 status=0 result=0
+CLEANUP which=close count=1 req_ptr=0x5d9d3f82d318
+UV_RUN_RC=0
+MODE=inject_read_submit_failure
+READ_SUBMIT_SOURCE=INJECTED
+READ_SUBMIT_RC=-22
+INJECTED_RC=-22
+LIBUV_RC=NOT_CALLED
+READ_LEN=-1
+READ_HEX=
+READ_CALLBACK_COUNT=0
+READ_CLEANUP_COUNT=1
+OPEN_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+THREAD_MATCH=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=FAIL_SUBMIT_REJECTED failure=uv_fs_read submit rejected (no callback expected)
+LOOP_CLOSE_RC=0
+
+
+binary_removed_after_run=true (rebuilt fresh per scenario by this runner)

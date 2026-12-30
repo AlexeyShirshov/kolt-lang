@@ -1,0 +1,241 @@
+PASS plan-sha 
+PASS git-head 23821e10b73408c46caf888862addb9f81aade60
+PASS step26-pin-compiler/kolt_task_native.py 
+PASS step26-pin-observation-step26.md 
+PASS step26-pin-fixture-pending/Reader.cs 
+PASS step26-pin-host/Program.cs 
+PASS step26-pin-bridge/bridge.c 
+PASS step25-pin-compiler/kolt_native.py 
+PASS step25-pin-observation-step25.md 
+PASS step25-pin-samples/v1-compute.kolt 
+PASS step27-pin-compiler/kolt_fastawait_native.py 
+PASS step27-pin-observation-step27.md 
+PASS step27-pin-fixture-completed/Reader.cs 
+PASS step27-pin-fixture-pending/Reader.cs 
+PASS step27-pin-host/Program.cs 
+PASS step27-pin-bridge/bridge.c 
+PASS step24-pin-fixture/Reader.cs 
+PASS step24-pin-fixture/out/InteropProbe.dll 
+PASS step28-pin-compiler/kolt_pending_native.py 
+PASS step28-pin-observation-step28.md 
+PASS step28-pin-fixture-completed/Reader.cs 
+PASS step28-pin-fixture-pending/Reader.cs 
+PASS step28-pin-host/Program.cs 
+PASS step28-pin-bridge/bridge.c 
+PASS step28-pin-build/libpendingawait.so 
+PASS step29-pin-compiler/kolt_migration_native.py 
+PASS step29-pin-observation-step29.md 
+PASS step29-pin-fixture-completed/Reader.cs 
+PASS step29-pin-fixture-pending/Reader.cs 
+PASS step29-pin-host/Program.cs 
+PASS step29-pin-bridge/bridge.c 
+PASS step29-pin-build/libmigrationawait.so 
+PASS metadata-completed-resolved ('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-pending-resolved ('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-inline-resolved ('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-step24-resolved ('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-resolved-identity-equal 
+PASS descriptor-fields 
+PASS kolt-readvalue-await 
+PASS kolt-caller-direct-unmarked 
+PASS capability-readvalue-direct 
+PASS capability-caller-propagated 
+PASS capability-obtain-none 
+PASS ir-capability-comments 
+PASS ir-has-coro-intrinsics 
+PASS ir-no-pending-trap 
+PASS ir-readvalue-register-suspend-order indices=[506, 670, 717, 1170, 1389] resume_result_after_suspend_idx=1716
+PASS ir-readvalue-two-segments 
+PASS ir-step30-probes-inside-coroutine 
+PASS ir-caller-ramp 
+PASS ir-caller-wrapper-token 
+PASS ir-single-cmpxchg-instruction count=1
+FAIL ir-claim-function-shape 
+PASS ir-completion-entry 
+PASS ir-ack-entry 
+PASS lowered-probes-survive 
+PASS lowered-claim-protocol-survives 
+PASS lowered-frames 
+PASS ir-obtain-task-only 
+PASS ir-obtain-no-probes 
+PASS nocall-capability-all-false caller propagates from readValue in both variants; only readValue await differs
+PASS nm-object 
+PASS nm-lib-exports 
+PASS objdump-calls 
+PASS chain-compile-migrationawait.log-exit0 
+PASS chain-opt-verify-migrationawait-pre.log-exit0 
+PASS chain-opt-lower-migrationawait.log-exit0 
+PASS chain-opt-verify-migrationawait-lowered.log-exit0 
+PASS chain-llc-migrationawait.log-exit0 
+PASS chain-link-migrationawait.log-exit0 
+PASS run-after-001-exit0 
+PASS run-after-001-no-fail 
+PASS run-after-001-result RESULT=OK mode=after result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=1 resume_count=1 ack_result=-2147483647 destroys=2 tokenRelease=1/0 reti
+PASS run-after-001-exactly-once 
+PASS run-after-001-probes-same-frame 
+PASS run-after-001-bridges-single-query 
+PASS run-after-001-claim-after-ack 
+PASS run-after-001-retired-tail 
+PASS run-after-001-order indices=[0, 194, 851, 1030, 1472, 1644, 1735, 1947, 2052, 2120, 3432, 3499, 3677, 3854, 4119, 5444, 5517, 5593, 5813, 5990, 6167, 6875, 7053, 7592, 9253, 9431, 10718, 10892, 11059, 11739, 12206]
+PASS run-after-001-origin1-deferred-ack 
+PASS run-after-001-loop-progress-while-pending 
+PASS run-after-001-loop-dispatch-executed disp=['LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=31752 checksum=1430057 handle=1 taskState=Pending thread=4 osTid=415111', 'LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=31663 lines=62 handle=1 taskState=Pending thread=4 osTid=415111', 'LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34554 handle=1 taskState=Pending thread=4 osTid=415111']
+PASS run-after-001-completion-claim-thread 
+PASS run-after-002-exit0 
+PASS run-after-002-no-fail 
+PASS run-after-002-result RESULT=OK mode=after result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=1 resume_count=1 ack_result=-2147483647 destroys=2 tokenRelease=1/0 reti
+PASS run-after-002-exactly-once 
+PASS run-after-002-probes-same-frame 
+PASS run-after-002-bridges-single-query 
+PASS run-after-002-claim-after-ack 
+PASS run-after-002-retired-tail 
+PASS run-after-002-order indices=[0, 194, 851, 1030, 1472, 1644, 1735, 1947, 2052, 2120, 3432, 3499, 3677, 3854, 4119, 5444, 5517, 5593, 5813, 5990, 6167, 6875, 7053, 7592, 9253, 9431, 10718, 10892, 11059, 11739, 12206]
+PASS run-after-002-origin1-deferred-ack 
+PASS run-after-002-loop-progress-while-pending 
+PASS run-after-002-loop-dispatch-executed disp=['LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=31752 checksum=1430057 handle=1 taskState=Pending thread=4 osTid=415123', 'LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=31663 lines=62 handle=1 taskState=Pending thread=4 osTid=415123', 'LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34554 handle=1 taskState=Pending thread=4 osTid=415123']
+PASS run-after-002-completion-claim-thread 
+PASS run-after-003-exit0 
+PASS run-after-003-no-fail 
+PASS run-after-003-result RESULT=OK mode=after result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=1 resume_count=1 ack_result=-2147483647 destroys=2 tokenRelease=1/0 reti
+PASS run-after-003-exactly-once 
+PASS run-after-003-probes-same-frame 
+PASS run-after-003-bridges-single-query 
+PASS run-after-003-claim-after-ack 
+PASS run-after-003-retired-tail 
+PASS run-after-003-order indices=[0, 194, 851, 1030, 1472, 1644, 1735, 1947, 2052, 2120, 3432, 3499, 3677, 3854, 4119, 5444, 5517, 5593, 5813, 5990, 6167, 6875, 7053, 7592, 9253, 9431, 10718, 10892, 11059, 11739, 12206]
+PASS run-after-003-origin1-deferred-ack 
+PASS run-after-003-loop-progress-while-pending 
+PASS run-after-003-loop-dispatch-executed disp=['LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=31752 checksum=1430057 handle=1 taskState=Pending thread=4 osTid=415135', 'LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=31663 lines=62 handle=1 taskState=Pending thread=4 osTid=415135', 'LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34554 handle=1 taskState=Pending thread=4 osTid=415135']
+PASS run-after-003-completion-claim-thread 
+PASS run-after-seed0-exit0 
+PASS run-after-seed0-no-fail 
+PASS run-after-seed0-result RESULT=OK mode=after result=35 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=1 resume_count=1 ack_result=-2147483647 destroys=2 tokenRelease=1/0 reti
+PASS run-after-seed0-exactly-once 
+PASS run-after-seed0-probes-same-frame 
+PASS run-after-seed0-bridges-single-query 
+PASS run-after-seed0-claim-after-ack 
+PASS run-after-seed0-retired-tail 
+PASS run-after-seed0-order indices=[0, 194, 851, 1030, 1472, 1644, 1735, 1947, 2052, 2120, 3432, 3499, 3677, 3854, 4119, 5444, 5517, 5593, 5813, 5990, 6167, 6875, 7053, 7592, 9253, 9431, 10718, 10892, 11059, 11739, 12206]
+PASS run-after-seed0-origin1-deferred-ack 
+PASS run-after-seed0-loop-progress-while-pending 
+PASS run-after-seed0-loop-dispatch-executed disp=['LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=31752 checksum=1430057 handle=1 taskState=Pending thread=4 osTid=415147', 'LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=31663 lines=62 handle=1 taskState=Pending thread=4 osTid=415147', 'LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34554 handle=1 taskState=Pending thread=4 osTid=415147']
+PASS run-after-seed0-completion-claim-thread 
+PASS run-after-seed10-exit0 
+PASS run-after-seed10-no-fail 
+PASS run-after-seed10-result RESULT=OK mode=after result=45 seed=10 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=1 resume_count=1 ack_result=-2147483647 destroys=2 tokenRelease=1/0 ret
+PASS run-after-seed10-exactly-once 
+PASS run-after-seed10-probes-same-frame 
+PASS run-after-seed10-bridges-single-query 
+PASS run-after-seed10-claim-after-ack 
+PASS run-after-seed10-retired-tail 
+PASS run-after-seed10-order indices=[0, 195, 853, 1032, 1475, 1647, 1738, 1950, 2055, 2123, 3435, 3502, 3680, 3857, 4122, 5447, 5520, 5596, 5816, 5993, 6170, 6878, 7056, 7595, 9256, 9434, 10721, 10895, 11062, 11742, 12210]
+PASS run-after-seed10-origin1-deferred-ack 
+PASS run-after-seed10-loop-progress-while-pending 
+PASS run-after-seed10-loop-dispatch-executed disp=['LOOP_DISPATCH_EXECUTED item=1 label=lib-bytes length=31752 checksum=1430057 handle=1 taskState=Pending thread=4 osTid=415159', 'LOOP_DISPATCH_EXECUTED item=2 label=lib-text chars=31663 lines=62 handle=1 taskState=Pending thread=4 osTid=415159', 'LOOP_DISPATCH_EXECUTED item=3 label=payload-checksum length=26 weighted=34554 handle=1 taskState=Pending thread=4 osTid=415159']
+PASS run-after-seed10-completion-claim-thread 
+PASS run-before-001-exit0 
+PASS run-before-001-no-fail 
+PASS run-before-001-result RESULT=OK mode=before result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=2 resume_count=1 ack_result=42 destroys=2 tokenRelease=1/0 retiredResum
+PASS run-before-001-exactly-once 
+PASS run-before-001-probes-same-frame 
+PASS run-before-001-bridges-single-query 
+PASS run-before-001-claim-after-ack 
+PASS run-before-001-retired-tail 
+PASS run-before-001-order indices=[0, 195, 853, 1032, 1474, 1646, 1737, 1949, 2054, 2122, 3368, 3452, 3585, 3805, 3982, 4284, 4401, 4941, 5160, 5227, 5405, 5582, 6290, 6468, 6883, 8563, 8741, 10028, 10202, 10369, 11049, 11508]
+PASS run-before-001-origin2-deferred-completion 
+PASS run-before-002-exit0 
+PASS run-before-002-no-fail 
+PASS run-before-002-result RESULT=OK mode=before result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=2 resume_count=1 ack_result=42 destroys=2 tokenRelease=1/0 retiredResum
+PASS run-before-002-exactly-once 
+PASS run-before-002-probes-same-frame 
+PASS run-before-002-bridges-single-query 
+PASS run-before-002-claim-after-ack 
+PASS run-before-002-retired-tail 
+PASS run-before-002-order indices=[0, 195, 853, 1032, 1474, 1646, 1737, 1949, 2054, 2122, 3368, 3452, 3585, 3805, 3982, 4284, 4401, 4941, 5160, 5227, 5405, 5582, 6290, 6468, 6883, 8563, 8741, 10028, 10202, 10369, 11049, 11508]
+PASS run-before-002-origin2-deferred-completion 
+PASS run-before-seed0-exit0 
+PASS run-before-seed0-no-fail 
+PASS run-before-seed0-result RESULT=OK mode=before result=35 seed=0 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=2 resume_count=1 ack_result=35 destroys=2 tokenRelease=1/0 retiredResum
+PASS run-before-seed0-exactly-once 
+PASS run-before-seed0-probes-same-frame 
+PASS run-before-seed0-bridges-single-query 
+PASS run-before-seed0-claim-after-ack 
+PASS run-before-seed0-retired-tail 
+PASS run-before-seed0-order indices=[0, 195, 853, 1032, 1474, 1646, 1737, 1949, 2054, 2122, 3368, 3452, 3585, 3805, 3982, 4284, 4401, 4941, 5160, 5227, 5405, 5582, 6290, 6468, 6883, 8563, 8741, 10028, 10202, 10369, 11049, 11508]
+PASS run-before-seed0-origin2-deferred-completion 
+PASS run-inline-001-exit0 
+PASS run-inline-001-no-fail 
+PASS run-inline-001-result RESULT=OK mode=inline result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=2 resume_count=1 ack_result=42 destroys=2 tokenRelease=1/0 retiredResum
+PASS run-inline-001-exactly-once 
+PASS run-inline-001-probes-same-frame 
+PASS run-inline-001-bridges-single-query 
+PASS run-inline-001-claim-after-ack 
+PASS run-inline-001-retired-tail 
+PASS run-inline-001-order indices=[0, 195, 853, 1032, 1474, 1646, 1737, 1856, 1981, 2201, 2378, 2680, 2797, 2948, 3008, 3113, 3181, 4486, 4958, 5025, 5203, 5380, 6088, 6266, 6681, 8361, 8539, 9826, 10000, 10167, 10847, 11306]
+PASS run-inline-001-inline-distinguished continuation entered inline on the registration thread during the unreturned registration call
+PASS run-inline-002-exit0 
+PASS run-inline-002-no-fail 
+PASS run-inline-002-result RESULT=OK mode=inline result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=2 resume_count=1 ack_result=42 destroys=2 tokenRelease=1/0 retiredResum
+PASS run-inline-002-exactly-once 
+PASS run-inline-002-probes-same-frame 
+PASS run-inline-002-bridges-single-query 
+PASS run-inline-002-claim-after-ack 
+PASS run-inline-002-retired-tail 
+PASS run-inline-002-order indices=[0, 195, 853, 1032, 1474, 1646, 1737, 1856, 1981, 2201, 2378, 2680, 2797, 2948, 3008, 3113, 3181, 4486, 4958, 5025, 5203, 5380, 6088, 6266, 6681, 8361, 8539, 9826, 10000, 10167, 10847, 11306]
+PASS run-inline-002-inline-distinguished continuation entered inline on the registration thread during the unreturned registration call
+PASS run-inline-seed10-exit0 
+PASS run-inline-seed10-no-fail 
+PASS run-inline-seed10-result RESULT=OK mode=inline result=45 seed=10 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 continuationEnter=1 claim=1 origin=2 resume_count=1 ack_result=45 destroys=2 tokenRelease=1/0 retiredResu
+PASS run-inline-seed10-exactly-once 
+PASS run-inline-seed10-probes-same-frame 
+PASS run-inline-seed10-bridges-single-query 
+PASS run-inline-seed10-claim-after-ack 
+PASS run-inline-seed10-retired-tail 
+PASS run-inline-seed10-order indices=[0, 196, 855, 1034, 1477, 1649, 1740, 1859, 1984, 2204, 2381, 2683, 2800, 2951, 3011, 3116, 3184, 4489, 4961, 5028, 5206, 5383, 6091, 6269, 6684, 8364, 8542, 9829, 10003, 10170, 10850, 11310]
+PASS run-inline-seed10-inline-distinguished continuation entered inline on the registration thread during the unreturned registration call
+PASS predicate-receipt-after-001-exit0 
+PASS predicate-receipt-after-seed0-exit0 
+PASS predicate-receipt-before-001-exit0 
+PASS predicate-receipt-before-seed0-exit0 
+PASS predicate-receipt-inline-001-exit0 
+PASS predicate-receipt-inline-seed10-exit0 
+PASS predicate-receipt-fastcompleted-001-exit1 
+PASS predicate-receipt-obtain-001-exit1 
+PASS predicate-receipt-summary 
+PASS predicate-rejects-fastcompleted-result42 completed fast path yields 42 with no probes/claim: predicate fails on structure, not result
+PASS run-obtain-exit0 
+PASS run-obtain-order indices=[482, 642, 833, 924, 1261, 1440, 1565, 1697, 1832, 1999]
+PASS run-obtain-no-await-ops 
+PASS fastcompleted-exit0 
+PASS fastcompleted-order indices=[694, 925, 1246, 1650, 1722, 1823, 1860, 2344, 2572, 2718, 2885, 2974, 3260]
+PASS fastcompleted-no-registration-no-claim 
+PASS single-managed-call-site 
+PASS bridge-no-clr-call 
+PASS loop-dispatch-queue-pump-in-host-source 
+PASS one-continuewith-registration 
+PASS direct-trampoline-call 
+PASS no-wait-poll-tokens []
+PASS result-read-once-after-completed-check 
+PASS root-is-strong-gchandle-normal 
+PASS bridge-token-and-trace-ops 
+PASS bridge-retired-trace-never-dereferences 
+PASS no-libuv-or-scheduler-in-step30-glue 
+PASS sens-compile-argv-identical 
+PASS sens-call-run 
+PASS sens-nocall-run 
+PASS sens-summary-counts 
+PASS sens-ir 
+PASS int-result='19' expect 
+PASS int-result='-7' expect 
+PASS int-result='51' expect 
+PASS int-result='11' expect 
+PASS unsupported-count rows=10
+PASS unsupported-all-rejected 
+PASS preserved-failure-build-host-completed.log 
+PASS preserved-failure-handoff-summary.log 
+PASS preserved-failure-regression-inline-001.log 
+PASS preserved-failure-run-after-001.log 
+PASS preserved-failure-run-inline-001.log 
+PASS compat-compat-step30.log 
+PASS compat-task-start-compat-step30.log 
+verify 239/240 PASS

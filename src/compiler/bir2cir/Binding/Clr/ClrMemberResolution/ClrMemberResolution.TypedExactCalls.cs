@@ -106,6 +106,19 @@ static partial class ClrMemberResolution
         return call;
     }
 
+    // Closed physical parameter types of the exact native call, for callers
+    // that capture operands before the branch selects direct vs fallback:
+    // the capture can then use these concrete types and boxing is deferred
+    // to the fallback conversion instead of happening at capture time.
+    // Null when the method cannot be an exact instance call (the caller
+    // keeps the boxed capture then).
+    internal static TypeNode[] ExactParameterTypes(ReferenceMetadataIndex refs, MethodInfo method, TypeNode.Fqn declaringOwner)
+    {
+        if (method == null || method.IsStatic || method.IsGenericMethod) return null;
+        return PlanExactDispatch(null, refs, method, declaringOwner, isStatic: false).Arguments
+            .Select(BirGraphValue.CopyType).ToArray();
+    }
+
     internal static BirCallInstance ExactInstanceCall(IReadOnlySet<string> bindingLocalTypes, ReferenceMetadataIndex refs, MethodInfo method,
         TypeNode.Fqn declaringOwner, IBirExpression receiver, IReadOnlyList<IBirExpression> arguments,
         OperandBinding operands = OperandBinding.ExactNative)

@@ -1,0 +1,17 @@
+external checkpoint copy n=3 — evidence record (written separately; status NOT changed after this copy)
+
+source:      /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md
+destination: /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+mode: copy (not move)
+sha256 source:      f28b0761e21ab31bb46fb6eacddcc082f997e6f3a8d50b1ad9533e888b60beb9
+sha256 destination: f28b0761e21ab31bb46fb6eacddcc082f997e6f3a8d50b1ad9533e888b60beb9
+hashes equal at copy time: yes (cmp exit 0; sizes both 23599 bytes)
+copy command: cp /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/status/issue-104-105.md /home/alex/sources/kolt-lang-worktrees/issue-104-105-checkpoint/issue-104-105.md
+copy exit: 0
+UTC timestamp (observed immediately after copy in same shell call): 2026-12-27T09:02:25Z
+authorization: driver dispatch (corrective DO n=3 freeze) — same primary-authorized destination, prior procedure; no other outside writes
+superseded attestations: n=1 pair a9e5d446… and n=2 pair f4d376f383c174d744e99560ccb7cb3e13b20666ebde0c5561f933143d5d1730 are NOT assumed applicable to this n=3 pair
+attestation: PENDING fresh primary verification of this pair before recheck relies on B4
+candidates preserved: baseline-b1-b4.md c0e07f4b69033f7f0a9c28149f35e10228e7fb82293137939b28462ff3bc35f1; baseline-b1-b4-corrected.md 0e621cff38dd6917f84e4348032f0090ca71ce8b20f940dcc893cef7df10532d
+corrected candidate (distinct file): baseline-b1-b4-corrected-n3.md f1a702364a8327fc9516c4a189b4b4e2234b7bec52ca7d5bcb75d1656e1f85b3
+counters at freeze: N=1, r=1, n=3/3, rv1

@@ -1,0 +1,77 @@
+# run cost-obtain-completed-199.log
+recorded_utc_start=2026-12-27T21:23:03Z
+recorded_utc_end=2026-12-27T21:23:03Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step38/build/host-cost-completed-out/CostCompletedHost', 'obtain-completed', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step38/build/libcostawait.so', '7']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+cost single-op process 199 mode=obtain-completed seed=7 expected RESULT=OK confirmed=1 (obtain-only baseline, completed fixture: generated obtainTask + host-internal release; comparable obtaining segment)
+exit=0
+--- stdout ---
+BRIDGE_CALLBACKS_REGISTERED
+BRIDGE_SET_A_TID a_tid=714306 caller_osTid=714306
+BRIDGE_ENTER op=read_async calls=1 read_set=1
+BRIDGE_EXIT op=read_async handle=1 calls=1
+BRIDGE_ENTER op=read_async calls=2 read_set=1
+BRIDGE_EXIT op=read_async handle=2 calls=2
+BRIDGE_ENTER op=read_async calls=3 read_set=1
+BRIDGE_EXIT op=read_async handle=3 calls=3
+BRIDGE_ENTER op=read_async calls=4 read_set=1
+BRIDGE_EXIT op=read_async handle=4 calls=4
+BRIDGE_ENTER op=read_async calls=5 read_set=1
+BRIDGE_EXIT op=read_async handle=5 calls=5
+BRIDGE_ENTER op=read_async calls=6 read_set=1
+BRIDGE_EXIT op=read_async handle=6 calls=6
+BRIDGE_ENTER op=read_async calls=7 read_set=1
+BRIDGE_EXIT op=read_async handle=7 calls=7
+BRIDGE_ENTER op=read_async calls=8 read_set=1
+BRIDGE_EXIT op=read_async handle=8 calls=8
+BRIDGE_ENTER op=read_async calls=9 read_set=1
+BRIDGE_EXIT op=read_async handle=9 calls=9
+BRIDGE_ENTER op=read_async calls=10 read_set=1
+BRIDGE_EXIT op=read_async handle=10 calls=10
+BRIDGE_ENTER op=read_async calls=11 read_set=1
+BRIDGE_EXIT op=read_async handle=11 calls=11
+BRIDGE_ENTER op=read_async calls=12 read_set=1
+BRIDGE_EXIT op=read_async handle=12 calls=12
+BRIDGE_ENTER op=read_async calls=13 read_set=1
+BRIDGE_EXIT op=read_async handle=13 calls=13
+BRIDGE_ENTER op=read_async calls=14 read_set=1
+BRIDGE_EXIT op=read_async handle=14 calls=14
+BRIDGE_ENTER op=read_async calls=15 read_set=1
+BRIDGE_EXIT op=read_async handle=15 calls=15
+BRIDGE_ENTER op=read_async calls=16 read_set=1
+BRIDGE_EXIT op=read_async handle=16 calls=16
+BRIDGE_ENTER op=read_async calls=17 read_set=1
+BRIDGE_EXIT op=read_async handle=17 calls=17
+BRIDGE_ENTER op=read_async calls=18 read_set=1
+BRIDGE_EXIT op=read_async handle=18 calls=18
+BRIDGE_ENTER op=read_async calls=19 read_set=1
+BRIDGE_EXIT op=read_async handle=19 calls=19
+BRIDGE_ENTER op=read_async calls=20 read_set=1
+BRIDGE_EXIT op=read_async handle=20 calls=20
+BRIDGE_ENTER op=read_async calls=21 read_set=1
+BRIDGE_EXIT op=read_async handle=21 calls=21
+BRIDGE_ENTER op=read_async calls=22 read_set=1
+BRIDGE_EXIT op=read_async handle=22 calls=22
+BRIDGE_ENTER op=read_async calls=23 read_set=1
+BRIDGE_EXIT op=read_async handle=23 calls=23
+BRIDGE_ENTER op=read_async calls=24 read_set=1
+BRIDGE_EXIT op=read_async handle=24 calls=24
+BRIDGE_ENTER op=read_async calls=25 read_set=1
+BRIDGE_EXIT op=read_async handle=25 calls=25
+BRIDGE_ENTER op=read_async calls=26 read_set=1
+BRIDGE_EXIT op=read_async handle=26 calls=26
+BRIDGE_ENTER op=read_async calls=27 read_set=1
+BRIDGE_EXIT op=read_async handle=27 calls=27
+BRIDGE_ENTER op=read_async calls=28 read_set=1
+BRIDGE_EXIT op=read_async handle=28 calls=28
+BRIDGE_ENTER op=read_async calls=29 read_set=1
+BRIDGE_EXIT op=read_async handle=29 calls=29
+BRIDGE_ENTER op=read_async calls=30 read_set=1
+BRIDGE_EXIT op=read_async handle=30 calls=30
+BRIDGE_ENTER op=read_async calls=31 read_set=1
+BRIDGE_EXIT op=read_async handle=31 calls=31
+SERIES mode=obtain-completed seed=7 warmupObtains=30 warmupConfirmed=30 confirmed=1 gcDeltaBytes=120 idleSnapshotDeltaBytes=0 peakLiveRoots=1 liveRootsEnd=0 cbOnLoopThreadDelta=1 cbOnPoolThreadDelta=0 continuationDistinctTids=0 continuationEnterDelta=0 continuationAfterDelta=0 loopOsTid=714306
+BATCH i=0 confirmed=1 gcDeltaBytes=120 bridgeReadDelta=1 bridgeIsCompletedDelta=0 bridgeResultDelta=0 bridgeReleaseDelta=0 bridgeRegisterDelta=0 bridgeIsFaultedDelta=0 bridgeIsCanceledDelta=0 bridgeTokenCreateDelta=0 bridgeTokenReleaseDelta=0 allocRootsDelta=1 releaseCountDelta=1 registersDelta=0 genManagedToNativeDelta=1 protoManagedToNativeDelta=0
+RESULT=OK mode=obtain-completed seed=7 totalGcDeltaBytes=120 confirmedTotal=1 lastContinuationResult=0
+--- stderr ---

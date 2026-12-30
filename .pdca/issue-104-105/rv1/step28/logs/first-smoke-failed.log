@@ -1,0 +1,23 @@
+# first smoke failure (preserved; recorded from the smoke28.py tool output of this dispatch)
+run=smoke28 first pass
+build fixture-pending exit=0
+build fixture-completed exit=0
+build inspector exit=0
+inspector completed exit=0 SignatureBlobHex=00001512390108 resolved Task`1 System.Threading.Tasks I4
+compile canonical exit=0
+lower (opt legacy coro) exit=0
+llc exit=0
+link exit=0 (ld warning DT_TEXTREL in shared object, resumers table; recorded, exit 0)
+build host-pending exit=1
+build host-completed exit=1
+errors:
+  host/Program.cs(421): error CS0136 local 'tokenParent' cannot be declared in this scope (shadows delegate variable tokenParent)
+  host/Program.cs(421): error CS0149 Method name expected
+  host/Program.cs(421): error CS0165 Use of unassigned local variable 'tokenParent'
+  host/Program.cs(458, completed host only): error CS0117 'Reader' does not contain 'CompletePending' (completed fixture has no gate method)
+fixes (host only, candidate generated IR unchanged):
+  renamed local tokenParent -> tokenParentHdl
+  Reader.CompletePending call guarded by #if PENDING_FIXTURE (pending csproj defines PENDING_FIXTURE, completed defines COMPLETED_FIXTURE)
+  fastcompleted RESULT line captured claim before token release (no use-after-free read)
+second smoke pass: fixture/inspector/compile/lower/llc/link/host builds exit 0; RUN pending seed7 exit 0 RESULT=OK result=42; RUN fastcompleted exit 0; RUN obtain exit 0
+note: smoke28.py is a development probe; the formal evidence is run_step28.py logs. This file preserves the first failure instead of overwriting it.

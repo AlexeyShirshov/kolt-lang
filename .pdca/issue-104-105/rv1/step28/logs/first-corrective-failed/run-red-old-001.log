@@ -1,0 +1,12 @@
+# run run-red-old-001.log
+recorded_utc_start=2026-12-27T18:37:22Z
+recorded_utc_end=2026-12-27T18:37:22Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/sensitivity/preserved/red-old-host/PendingPendingHost', 'pending', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/libpendingawait.so', '7']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+comparable RED: preserved original-candidate host binary (sha256 e11ac5a7e7eb2e1cd69cc3228a42191995a7e0ac4df8880c774adc2fa2193dc2) against the same generated library /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/build/libpendingawait.so; expected exit 0 RESULT=OK but NO loop dispatch (defect step28-pending-loop-dispatch-absent)
+exit=154
+--- stdout ---
+
+--- stderr ---
+The application to execute does not exist: '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step28/sensitivity/preserved/red-old-host/PendingPendingHost.dll'.

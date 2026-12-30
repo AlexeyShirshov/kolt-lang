@@ -1,0 +1,10 @@
+# run gcc-link-mixedsync.log
+recorded_utc_start=2026-12-27T23:29:42Z
+recorded_utc_end=2026-12-27T23:29:42Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/usr/bin/gcc', '-O2', '-std=c11', '-Wall', '-Wextra', '-Werror', '-shared', '-fPIC', '-pthread', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/bridge/bridge.c', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/mixedsync.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/libcallbacksync.so']
+exit=0
+--- stdout ---
+
+--- stderr ---
+exit=0

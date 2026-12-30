@@ -29,7 +29,7 @@ Never skip Phase 0 or Phase 6. Never report a behavioral claim without Phase-3 e
 
 ## The mental model (what "correct" means here)
 
-The authoritative layer table and invariants are `docs/architecture.md`. The review-relevant core:
+The authoritative layer table and invariants are `docs/specs/compiler/architecture.md`. The review-relevant core:
 
 | Layer | Reads | Owns | Must NOT contain |
 |---|---|---|---|
@@ -99,7 +99,7 @@ Compile and RUN minimal `.kt` samples via `./scripts/kolt.sh --run` (options: `-
 `--no-stdlib`, `--retarget`, `--ref <dll>`). The oracle is **real Kotlin/JVM semantics** — run
 `kotlinc` if available, otherwise cite documented Kotlin semantics — never Kolt's own output.
 
-- **Check `docs/kolt-semantics.md` and `docs/user/` first**: a documented, intentional deviation
+- **Check `docs/specs/legacy/kotlin-clr-semantics.md` and `docs/user/` first**: a documented, intentional deviation
   is NOT a bug (but a doc that contradicts observed behavior is).
 - **Sweep the known-fragile families first** (where past miscompiles clustered): nullable
   primitives + smart-cast unwrap; boxed primitives through generic `T`/`V` (Map get/getOrPut,
@@ -183,7 +183,7 @@ must include:
   design; grade it Low/contextual, not as a hard violation.
 - **A green gate is weak evidence of correctness** (self-scored fixed strings — see Phase 4); a
   red gate under concurrent builds is weak evidence of breakage (see Phase 0.4).
-- **Documented deviations** in `docs/kolt-semantics.md` are design, not bugs.
+- **Documented deviations** in `docs/specs/legacy/kotlin-clr-semantics.md` are design, not bugs.
 - **An open GitHub issue** is known-open, not a new finding.
 
 ## Report format (fixed — write in Japanese)

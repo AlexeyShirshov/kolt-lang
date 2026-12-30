@@ -10,7 +10,7 @@
 //
 //   Q1  RE-READABLE   — may this value be READ more than once, with other evaluation in between?
 //                       koltc `isStableValue` over Kotlin IR, recorded on every binding koltc emits (`stable`,
-//                       docs/bir-cir-spec.md §2.7); `IsReReadable` below for the bindings bir2cir itself fills.
+//                       docs/specs/compiler/ir/bir-cir-spec.md §2.7); `IsReReadable` below for the bindings bir2cir itself fills.
 //   Q1ᴬ  stable ADDRESS — is the LOCATION, rather than the value, stable? koltc `isStableLocation`; IR-only.
 //   Q2  DROPPABLE     — is EVALUATING it unobservable, so a value nothing will read may be skipped?
 //                       `IsDroppable` below. Asked wherever a lowering is about to make a value UNREAD — by
@@ -97,7 +97,7 @@ public static class ValueStability
     /// local or binding read, a filled default, a class token.
     /// </summary>
     /// <remarks>
-    /// NARROW ON PURPOSE, and narrower than "looks like a pure load" (docs/kolt-semantics.md §7a). A FIELD read
+    /// NARROW ON PURPOSE, and narrower than "looks like a pure load" (docs/specs/legacy/kotlin-clr-semantics.md §7a). A FIELD read
     /// dereferences, so it throws on a null receiver — and a null receiver is reachable, a platform type carrying no
     /// null assertion (§9a). A STATIC FIELD read, and an ENUM VALUE read with it, runs the declaring type's
     /// initializer — which on this backend is where a Kotlin top-level property initializer and an `object`'s body

@@ -1,0 +1,5 @@
+fun badValue(): Int {
+    val data = IntArray(2)
+    data[0] = false
+    return data[0]
+}

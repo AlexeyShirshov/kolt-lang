@@ -1,0 +1,1770 @@
+
+===== STEP 24 observation-step24.md =====
+# Шаг 24 (#105): отчёт о границе текущего компилятора на фактических Kolt-образцах `Reader.ReadAsync(): Task<int>`
+
+Статус документа: диагностический кандидат шага 24 для независимого CHECK
+(`105-BASE-1..3`, первый пункт `105-P1` — *“Identify missing compiler support
+first”*). Это **не** доказательство native-исполнения и не end-to-end Kolt →
+native путь: ни один образец не скомпилирован в native код и не исполнен как
+Kolt-корутина. CLR-only демонстраций и C++-замен здесь нет; тело fixture
+метода компилятором не вызывалось (inspector читает только метаданные через
+`PEReader`/`MetadataReader`, сборку не загружает и не исполняет).
+
+Действует дословно: “Do not introduce a second production ownership implementation in FIR or require arbitrary Kotlin compatibility for newly specified Kolt semantics.”
+
+Основа: HEAD `65a4c180e8251d6e7321ae925b1e27329a9c28de`, ветка
+`experiment/104-105-native-async`, принятый шаг 23 (`N=23/r=1/n=2/3`, отдельный
+полный gate #104 accepted) не изменён. Критерии шага — `105-BASE-1..3` в
+`.pdca/issue-104-105/rv1/plan-step24-boundary.md`
+(sha256 `d2c0bf2f7daee840bf91f91dc8b5502236a0e617d5e289e7167a34868e99d0b0`).
+Все остальные требования `105-T/P/M/E/D/S` (реальный Kolt → native, direct CLR
+completion, принудительный resume той же корутины на другом живом OS-потоке с
+`7 + 35 = 42`, fast path, гонки, смешанный синхронный прототип по #62)
+сохраняются и этим шагом не закрываются и не сужаются.
+---
+## 3. Образцы и наблюдаемые границы (`105-BASE-1`, `105-BASE-2`)
+
+Все образцы — реальные файлы `.kolt` под `step24/samples/`. Отличия от
+предложенного в #105 синтаксиса явны и перечислены в конце раздела; смысл
+сравнения (получить Task / дождаться с сохранённым `seed` / вызвать ожидающую
+функцию напрямую) сохранён.
+
+| Образец (sha256) | Форма | parse exit | check exit | Наблюдаемая диагностика | Последний подтверждённый этап | Первая наблюдаемая граница |
+|---|---|---|---|---|---|---|
+| `a-obtain-task.kolt` `70a5a511b1178975f0f9579696df1f03567d2ddf796ed33e13b8b301236ce290` | `import InteropProbe.Reader.ReadAsync`; `val task = ReadAsync()` без await; возврат `Unit` | 0 | 0 | нет; AST: simple-name `CallExpr(ReadAsync, [])`, локал без объявленного типа (`logs/run-frontend-ast-a-obtain-task.log`) | frontend syntax + executable admission | binding не достигнут (binder executable отсутствует — среда); по исходникам предсказан отказ сигнатуры (см. §4) |
+| `b-await-seed.kolt` `722d633ea20cd3a63ee1b3191748f38606a8fdf94d897fa9228f1c71bca5d83c` | получение + `val value = task.await()`; `return seed + value` | 1 | 1 | `KFE0002` (5,27) “call on a non-name expression is not supported by the .NET frontend syntax subset” | parse/import и вызов `ReadAsync()` как simple-name допустимы; файл отклонён целиком на await-вызове | **syntax**: member-call форма `task.await()` вне подмножества frontend'а |
+| `b2-await-member.kolt` `5c9e66a55304acfca8ebb39f9a54d51967dbd4ed7bb67f9123dd029e10b26053` | как b, но `task.await` без вызова | 0 | 0 | нет; AST: `MemberAccessExpr(task.await)` (`logs/run-frontend-ast-b2-await-member.log`) | frontend syntax + admission (member access как синтаксис есть) | binding/inference не достигнуты (binder отсутствует); по исходникам предсказан `KSE0017` (см. §4) |
+| `c-direct-caller.kolt` `e6b68741f3a40d14d67660d6e979bce2c80e384b795a004fca5889bd8081a3d4` | `readValue` как в b + `caller(seed)` напрямую вызывает `readValue(seed)` | 1 | 1 | только тот же `KFE0002` (5,27) на await-вызове внутри `readValue`; вызов `readValue(seed)` сам синтаксически обычен | прямой вызов как синтаксис подтверждён; файл отклонён из-за callee | **syntax в callee**; вывод suspension для прямого вызывающего не достигнут и не существует в этом срезе (см. §4) |
+| `d-generic-task-type.kolt` `841772d529ec781c2cfff6ea0a5a4c3945bb9002f3af12b7f7a61c2bd4a0c6f0` | `fun getTask(): Task<Int> { return ReadAsync() }` | 1 | 1 | `KFE0002` (3,20) “generic type arguments is not supported…” | вызов `ReadAsync()` допустим; тип возврата отклонён | **syntax**: generic-тип `Task<Int>` вне `TypeRef` подмножества |
+| `e-suspend-modifier.kolt` `b09c0b1f361c631076f82d0fd44fd88fbd03f12919f7184aa871aebbda10e979` | `suspend fun readValue…` + форма b | 1 | 1 | `KFE0002` (3,1) “function modifier or annotation is not supported…” и `KFE0002` (5,27) на await-вызове | ничего сверх разбора модификатора | **syntax**: объявление suspend-функции не принимается frontend'ом |
+| `p-proposed-syntax.kolt` `543f77c007b83d5b3acb8326bdf7a80f0a9682785165dd78c7a54348074479f9` | дословная предложенная форма #105: `import InteropProbe.Reader`, `Reader.ReadAsync()`, `task.await()` | 1 | 1 | два `KFE0002` “call on a non-name expression”: (4,32) и (5,27) | import как синтаксис разобран | **syntax**: квалифицированный вызов `Reader.ReadAsync()` и member-вызов `task.await()` оба вне подмножества simple-name вызовов |
+
+Каждый прогон (7 образцов × `parse` / `parse --dump-ast` / `check` = 21)
+записан отдельным логом `step24/logs/run-frontend-*.log` с argv, cwd, exit,
+stdout/stderr и UTC-окном; сводка — `logs/frontend-summary.log`.
+Ожидаемые отказы exit 1 — диагностический результат, не сбои runner'а:
+нулевых/пустых выборок нет (7/7 образцов, 21/21 прогонов выполнены).
+
+Отличия от предложенного синтаксиса #105 (явно, смысл не изменён):
+1. вместо `import InteropProbe.Reader` + `Reader.ReadAsync()` используется
+   member-import `import InteropProbe.Reader.ReadAsync` + simple-name вызов
+   `ReadAsync()` — единственная форма CLR-вызова в существующем срезе
+   (паттерн фикстур `clr/positive/add.kolt`);
+2. `task.await()` заменён в b2 на member access `task.await` (без вызова),
+   чтобы отделить синтаксис member'а от синтаксиса вызова; в b сохранён
+   именно вызов;
+3. тип `Task<Int>` пишется только в образце d как диагностическая проба;
+   в остальных локал `task` не аннотирован (inference из инициализатора);
+4. `seed` сохранён как параметр `readValue(seed: Int)` и возвращается
+   `seed + value` — проверка 
+---
+
+===== STEP 25 observation-step25.md =====
+## Limits and non-claims
+- This is an isolated prototype route, **not** the production parser/binder or stage-0 `koltc`, and not
+  a production frontend/backend/stdlib change (the plan expressly allows DO to choose the route).
+- Only the synchronous integer subset above is supported; Task/suspension/await, CLR interop, generics,
+  member access, calls, control flow and the real `Reader.ReadAsync()` sample remain open requirements of
+  #105 (all original `105-T/P/M/E/D/S` preserved, including direct CLR completion, fast/pending paths,
+  both handoff orders, same-coroutine cross-thread resume `7 + 35 = 42`, races and the mixed synchronous
+  prototype). This step does not accept or credit any of them.
+- Arithmetic is i32 wrapping; argument sets used here stay far from overflow, and nodes wrap independently
+  in the independent verifier's recomputation.
+- The C host is generated from the emitted IR signature (symbol/arity) per variant; it performs no
+  computation itself beyond argument parsing and printing the native call's result.
+- No commit is made before independent CHECK acceptance; no push/PR/fetch/tracking/publication.
+---
+
+===== STEP 26 observation-step26.md =====
+# Observation — Step 26: получить CLR Task из нативного Kolt без приостановки (#105, Task-only срез)
+
+Статус документа: DO-свидетельство шага 26 для независимого CHECK
+(`105-TASK-ONLY-1..3`); вердикт не выносится. Это изолированный прототипный
+путь по плану шага; production parser/binder и stage-0 `koltc` не используются
+(план прямо разрешает DO выбрать изолированный путь связывания и границу).
+
+Критерии — `.pdca/issue-104-105/rv1/plan-step26-boundary.md`
+(sha256 `9a8c5eb17c04d44b385f30709684544b8c2386eeda1926f29cef87c2e28b08ee`):
+`105-TASK-ONLY-1` (фактический `.kolt` → сгенерированные LLVM IR и native-код;
+вызов связан с точной декларацией `Reader.ReadAsync(): Task<int>` и при
+исполнении действительно вызывает её тело), `105-TASK-ONLY-2` (при удерживаемом
+completion Kolt-функция возвращается обычным вызовом, пока Task ещё pending;
+без suspension, синхронного ожидания, polling или await continuation),
+`105-TASK-ONLY-3` (opaque handle удерживает тот же managed Task корнем, пока
+вызывающий вправе им пользоваться; после последнего использования освобождается
+однократно; воспроизводимость по фактическим командам/версиям/target/exit).
+
+Governing clause дословно: “Do not introduce a second production ownership implementation in FIR or require arbitrary Kotlin compatibility for newly specified Kolt semantics.”
+
+Основа: HEAD `84ab475fca4be204e7c899d75e1e1676336166f1`, ветка
+`experiment/104-105-native-async`; шаг 25 принят и закрыт
+(`N=25/r=1/n=1/3`, только синхронный целочисленный срез) и не переоткрывается;
+шаг 24 (диагностика границы, сигнатура fixture доказана метаданными, тело не
+вызывалось) не переоткрывается. Все остальные требования #105 (`105-T/P/M/E/D/S`
+целиком: await, suspension inference, оба порядка handoff, миграция той же
+корутины A→B с `7 + 35 = 42`, гонки, direct CLR completion, смешанный синхронный
+прототип) этим шагом не засчитываются и не сужаются.
+---
+## 8. Пределы и не-заявки
+
+- Это изолированный прототипный маршрут (generated IR + native мост + managed
+  адаптер), не production compiler/frontend/backend/stdlib; формы
+  `import InteropProbe.Reader` / `OpaqueTask` / `return 0` — документированный
+  экспериментальный поднабор шага, а не языковая норма.
+- Handle — последовательный id в таблице адаптера, корневится сильным
+  `GCHandle` + записью; наблюдался ровно один цикл выдачи/использования/release
+  на процесс. Массовых churn/GC-стрессов, конкурентных release и утечек под
+  нагрузкой не проверялось — claim только по наблюдённому exactly-once в
+  трассе (§5).
+- Pending в трассе удерживается gate’ом fixture; наблюдение результата 35 —
+  managed-observer чтение после completion, не native await. Никакая
+  continuation, suspension inference, миграция между потоками, fast-path
+  completed task, failure/cancellation пути и гонки не проверялись и не
+  засчитываются; все требования #105 за пределами Task-only среза сохранены.
+- Первые неудачи сохранены, а не скрыты: привязка по сырому blob
+  (`logs/first-runner-failed/`), misparse sensitivity-сводки и два дефекта
+  verifier’а при первом проходе 47/49 (`logs/verify-step26-first-failed.log`;
+  кандидат при исправлении verifier’а не менялся).
+- Коммит только после независимого CHECK; внешнего refresh до аттестации
+  freeze-пары нет.
+---
+
+===== STEP 27 observation-step27.md =====
+## 3. Фактический .kolt, вывод suspension capability и сгенерированный IR (105-FAST-AWAIT-1)
+
+Источник `samples/fastawait.kolt` (sha256
+`40a925bad38644880a4e74613944fce133b6bfce0e7847baab9b48d351b110e4`, 292 байта) — дословно
+целевая форма #105 плюс прямой вызывающий и Task-only форма в той же программе:
+
+```kolt
+import InteropProbe.Reader
+
+fun readValue(seed: Int): Int {
+    val task = Reader.ReadAsync()
+    val value = task.await()
+    return seed + value
+}
+
+fun caller(seed: Int): Int {
+    return readValue(seed)
+}
+
+fun obtainTask(): OpaqueTask {
+    val task = Reader.ReadAsync()
+    return task
+}
+```
+
+Компилятор `compiler/kolt_fastawait_native.py` (sha256
+`b9c73f7735be6a0478af42b86a192ab2efeb908f842e310b4c5215985f43a8d1`) — общий parser/emitter
+документированного поднабора (docstring в файле): несколько `fun` в одной программе;
+`val t = Reader.ReadAsync()` — task-локал; `val v = t.await()` — единственный допустимый
+синтаксис await (целым инициализатором); вызовы только определённых в программе Int-функций
+(ациклический граф); прежние целочисленные формы шагов 25/26 компилируются тем же файлом
+без изменения семантики. Прежние компиляторы шагов 25/26 не тронуты (hash-checked).
+
+**Вывод capability — из исходника, не разметка.** `directAwait[f]` = функция содержит
+`val v = t.await()`; `canSuspend[f]` = directAwait или canSuspend кого-то из прямых callee,
+пропагируется до неподвижной точки по графу вызовов. Ключевое слово `suspend` в поднаборе
+вообще отклоняется (`u-suspend` проба §7: capability выводится из await, а не пишется рукой).
+В каноническом источнике `suspend` отсутствует везде, и тем не менее:
+
+| функция | directAwait | callees | canSuspend | свидетельство |
+|---|---|---|---|---|
+| `readValue` | true | — | **true** | `build/fastawait-capability.json` sha256 `6c171a4003…201ea1`; строка capability в IR |
+| `caller` | false | readValue | **true** (propagated) | тот же JSON; IR: `call i32 @readValue(i32 %seed)`, свой переезд в код читателя отсутствует |
+| `obtainTask` | false | — | **false** | тот же JSON; IR ниже |
+
+Same-path контраст (§6): в nocall-варианте тот же `caller` с тем же callee `readValue` получает
+`canSuspend=false` во всех трёх функциях — меняется только тело `readValue`
+(`samples/sensitivity/preserved/nocall/fast-capability.json`). Capability — функция
+исходного текста и графа вызовов, а не константа фикстуры: одна и та же форма вызывающего
+наследует suspension ровно тогда, когда его callee содержит await.
+
+Сгенерированный IR `build/fastawait.ll` (sha256
+`0555f97927f2e48c4afc88ea5b535c1270b693cdca1614f06d25674f032af34e`, 1637 байт):
+
+```llvm
+define i32 @readValue(i32 %seed) {
+entry:
+  %v1 = call i64 @kolt_clr_reader_read_async()
+  %v2 = call i32 @kolt_clr_task_is_completed(i64 %v1)
+  %v4 = icmp eq i32 %v2, 0
+  br i1 %v4, label %await1.Pending, label %await1.Completed
+await1.Completed:
+  %v3 = call i32 @kolt_clr_task_result_i32(i64 %v1)
+  %v5 = call i32 @kolt_clr_task_release(i64 %v1)
+  br label %await1.Done
+await1.Pending:
+  call void @kolt_clr_pending_unsupported(i64 %v1)
+  unreachable
+await1.Done:
+  %v6 = add i32 %seed, %v3
+  ret i32 %v6
+}
+
+define i32 @caller(i32 %seed) {
+entry:
+  %v1 = call i32 @readValue(i32 %seed)
+  ret i32 %v1
+}
+```
+
+(`obtainTask` — только `call …read_async; ret i64 %v1`, как в шаге 26.) Цепочка каждой стадии —
+отдельный лог с argv/exit (`logs/compile-fastawait.log`, `opt-verify-fastawait.log`,
+`llc-fastawait.log`, `nm-fastawait.log`, `objdump-fastawait.log`, `link-fastawait.log`,
+`nm-lib-fastawait.log`, все exit 0): `opt -passes=verify` → `llc -O0 -mtriple=x86_64-pc-linux-gnu`
+→ `llvm-nm`: `T readValue/caller/obtainTask`, `U` по всем пяти bridge-операциям → линковка
+моста в `build/libfastawait.so` (sha256 `79618df418466e03e198eff2419146b60f5d675562f79bf5491221a2661dd244`),
+экспорты `T caller/readValue/obtainTask` и всех bridge-символов подтверждены `llvm-nm -D`.
+В IR нет ни одного coroutine intrinsic (`llvm.coro.*` отсутствует — verifier проверяет):
+**статическая capability не превращается в фактическую приостановку**; await скомпилирован
+в обычную ветвь completed/pending над обычными функциями.
+---
+## 4. Исполнение fast path: та же задача, завершена до await, без приостановки (105-FAST-AWAIT-2/3)
+
+Пять свежих host-процессов completed-fixture дают идентичную по порядку трассу
+(`logs/run-fastawait-001..003.log` seed=7 ×3, `logs/run-fastawait-seed0.log`,
+`logs/run-fastawait-seed10.log`; сводка `logs/fastawait-summary.log`; порядок событий
+machine-проверен verifier’ом на каждом прогоне):
+
+```
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0 thread=1
+HOST_CALLBACKS_REGISTERED invocations_after_register=0
+HOST_CALLING_GENERATED caller seed=7 thread=1
+BRIDGE_ENTER op=read_async calls=1 read_set=1
+CALLBACK_ENTER invocations_before=0 thread=1
+CALLBACK_AFTER_READER invocations=1 handle=1 taskId=1 completed=True status=RanToCompletion sameAsLast=True liveRoots=1 thread=1
+BRIDGE_EXIT op=read_async handle=1 calls=1
+BRIDGE_ENTER op=is_completed handle=1 calls=1
+TASK_QUERY_COMPLETED handle=1 taskId=1 completed=True status=RanToCompletion queries=1 thread=1
+BRIDGE_EXIT op=is_completed handle=1 completed=1 calls=1
+BRIDGE_ENTER op=result_i32 handle=1 calls=1
+TASK_RESULT_ENTER handle=1 taskId=1 completed_before_extract=True status=RanToCompletion thread=1
+TASK_RESULT_EXTRACT handle=1 taskId=1 completed_before_extract=True result=35 path=direct_completed_extraction extraction_count=1
+BRIDGE_EXIT op=result_i32 handle=1 value=35 calls=1
+BRIDGE_ENTER op=release handle=1 calls=1
+TASK_RELEASE_CALLBACK handle=1 ret=1 bridge_release_callbacks=1 liveRoots=0 releaseCount=1
+BRIDGE_EXIT op=release handle=1 ret=1 calls=1
+HOST_AFTER_GENERATED_RETURN result=42 thread=1
+HOST_RELEASE_PROBE handle=1 second_ret=0 liveRoots=0 releaseCount=1 state_after_release=Missing
+RESULT=OK mode=fastawait result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 allocRoots=1 releaseCount=1 queries=1 extracts=1
+```
+
+- **Тот же реальный Task, завершён до входа в await.** Задача создана внутри generated-вызова
+  (`invocations 0→1`), и уже в строке создания зафиксировано `completed=True
+  status=RanToCompletion sameAsLast=True` (`ReferenceEquals` с `Reader.LastTask`), т.е. к моменту,
+  когда generated-код получает handle, задача **уже** успешно завершена — это не managed-наблюдатель
+  после возврата (как в шаге 26), а состояние задачи на входе извлечения. Единственный запрос
+  completed-статуса (`queries=1`) и единственное извлечение (`extraction_count=1`) идут по тому же
+  handle=1/taskId=1; адаптер перепроверяет `IsCompleted` непосредственно перед чтением `Result`
+  (`TASK_RESULT_ENTER completed_before_extract=True`) — чтение результата завершённой задачи не блокирует
+  (Context7 `/dotnet/docs`: `Task.Result` блокирует только до завершения; здесь завершение предшествует чтению).
+- **Прямое извлечение без ожидания.** Порядок операций моста строго `read_async →
+  is_completed(1) → result_i32(35) → release(1)`, каждый по одному разу
+  (`bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgePending=0`):
+  ни регистрации continuation (в host/bridge нет `ContinueWith`/`GetAwaiter`/`OnCompleted` — verifier
+  сканирует исходники), ни suspension/resume (IR без coro intrinsics, функции обычные `define…ret`),
+  ни синхронного ожидания (`GetResult(`/`.Wait(`/`Thread.Sleep`/`Task.Delay` отсутствуют;
+  единственное чтение `.Result` в адаптере стоит после проверки completed на той же задаче),
+  ни polling (ровно один запрос статуса), ни принудительного переключения потока
+  (managed thread id = 1 в точках вызова, всех callback’ах и после возврата — verifier сравнивает).
+  Статическая `canSuspend=true` у `readValue`/`caller` (§3) при этом нигде не проявляется как
+  приостановка: возврат — обычный `ret` в том же вызове.
+- **Данные: seed из runtime, 35 из того же Task, сумма в native.** `seed` — аргумент host-процесса:
+  seed=7 → 42 (×3), seed=0 → 35, seed=10 → 45. Если бы 42 было зашито в host/мост, seed-пробы бы не
+  различались; если бы 35 не доходило до native, сумма не собиралась бы. В IR сумма — `add i32 %seed, %v3`,
+  где `%v3` — возврат bridge-извлечения из задачи handle=1. Один напечатанный 42 без этой связи не заявляется:
+  связь держат строки `TASK_RESULT_EXTRACT result=35` (тот же handle/taskId) → `add` в IR →
+  `HOST_AFTER_GENERATED_RETURN result=42`.
+---
+## 10. Пределы и не-заявки
+
+- Это изолированный прототипный маршрут (generated IR + native мост + managed адаптер), не
+  production compiler/frontend/backend/stdlib; формы `task.await()`, `OpaqueTask`, capability-JSON —
+  документированный экспериментальный поднабор шага, а не языковая норма. Capability — статический
+  вывод прототипного компилятора по его поднабору; он не выдаётся за production inference.
+- Fast path доказан только для уже завершённой успешной задачи одним циклом handle на процесс;
+  pending-await lowering отсутствует и явно ловится (§6): нет регистрации continuation, нет
+  сохранения frame, нет миграции той же корутины на другой OS-поток, нет проверки обоих порядков
+  handoff, гонок completion/cancel, failure/cancellation путей — всё это не проверялось и не
+  засчитывается; все требования #105 за пределами fast-path среза сохранены.
+- Извлечение результата идёт через managed-адаптер по запросу generated-кода после completed-гейта
+  в native; это не «native читает CLR-объект напрямую» и не общий await-механизм. Thread-неизменность
+  наблюдалась на одном процессе ordinary P/Invoke; конкурентные release/GC-стрессы не проверялись —
+  claim только по наблюдённому exactly-once в трассах (§5).
+- Первые неудачи сохранены (§7). Коммита до CHECK нет; внешнего refresh до аттестации
+  freeze-пары нет.
+---
+
+===== STEP 28 observation-step28.md =====
+## 10. Пределы и не-заявки
+
+- Изолированный прототипный маршрут (generated LLVM coro IR + native мост + managed
+  адаптер), не production compiler/frontend/backend/stdlib; формы `task.await()`,
+  `OpaqueTask`, token-разметка и capability-JSON — документированный
+  экспериментальный поднабор шага, а не языковая норма. Поднабор допускает один
+  await и один propagated tail-call parent; прочие suspension-формы отклоняются.
+- Один контролируемый порядок: completion удерживается fixture gate до регистрации,
+  suspend и подтверждения yield. Раннее/inline completion (в т.ч. завершение между
+  is_completed-проверкой и регистрацией или между регистрацией и suspend) НЕ
+  проверялось и не заявляется: в этой гонке continuation мог бы войти до suspend —
+  именно поэтому план выносит её за пределы шага.
+- Обязательная миграция A→B НЕ засчитана: continuation в прогонах исполнился на
+  CLR worker (thread=4, отдельный OS TID) — это записанное наблюдение, а не
+  доказательство требуемого свойства (вход в ту же корутину на B при живом A).
+- Failure/cancellation пути, гонки completion/cancel/release/destroy, GC-поведение
+  под нагрузкой, конкурентный destroy и измерения не проверялись и не заявляются;
+  token/bridge реестр рассчитан на один цикл token/handle на процесс в хосте.
+- Trampoline reprobe в host — диагностическая проба claim-guard после done, не
+  механизм доставки; живой resume доставляет единственный continuation.
+- Первые неудачи сохранены (§7). Коммита до CHECK нет; внешнего refresh до аттестации
+  freeze-пары нет.
+---
+
+===== STEP 29 observation-step29.md =====
+## 7. Границы (не заявляется)
+
+Проверен ровно один сценарий принудительной миграции: completion удерживается
+gate’ом до подтверждённого yield, continuation асинхронна по построению TCS.
+Раннее/inline completion (регистрация на уже завершённой или завершающейся
+задаче), гонки completion/cancellation/release/destroy, отмена/ошибки задачи,
+GC-поведение во время suspend, повторное использование фреймов после миграции,
+потоковая безопасность вне этого сценария и любые измерения не проверялись и
+не заявляются. Утверждение «B отличен от A» опирается на наблюдаемые OS TID в
+пробах и на свойство `RunContinuationsAsynchronously` + не-pool потоки A;
+произвольный планировщик CLR вне этого сценария не доказывается. Полный #105
+остаётся открытым.
+---
+
+===== STEP 30 observation-step30.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(протокол в логах runner; caveat из плана сохранён), dotnet SDK 10.0.401,
+gcc 11.4.0, python3; точные argv/cwd/exit/UTC — в каждом логе `logs/`.
+Context7 (`/dotnet/docs`: `RunContinuationsAsynchronously` не запускает
+continuations на завершающем потоке; overload `ContinueWith` с явным
+`TaskScheduler.Default`) консультировался до interop-кода; поведение
+`ExecuteSynchronously` на уже завершённой задаче (inline во время
+`ContinueWith`) подтверждено эмпирически трассами §2, а не одной
+документацией. Codegraph консультировался первым по существующим
+C#-символам (production frontend не тронут и не является маршрутом;
+прототипный код под `.pdca/` в индекс не входит — факты сверены чтением и
+компилятором). Compatibility: `logs/compat-step30.log` + 
+`logs/task-start-compat-step30.log` PASS (backward-compatible; cumulative
+delta от task-start `a35bd10c…` не выходит за `.pdca/`). Артефакты шагов
+24–29 hash-checked неизменны (runner pins + verifier §1). Новых внешних
+зависимостей, provisioning, sudo, загрузок нет; production/
+normal-build/existing-tests не изменялись.
+
+**Не заявляется:** общая атомарность claim-протокола вне трёх управляемых
+порядков; гонки completion/cancellation/release/destroy при конкурентном
+release; отмена/ошибки задачи; GC-поведение во время suspend; ABA при
+переиспользовании адреса token вне описанного предела реестра; миграция
+корутины на раннем/inline пути (before/inline resume на потоке ack —
+сравнение TID там не является миграционным доказательством, и шаг его
+не заявляет); произвольный планировщик CLR вне сценария after;
+измерения. Полный #105 остаётся открытым.
+---
+
+===== STEP 31 observation-step31.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(протокол в логах runner; caveat из плана сохранён), dotnet SDK 10.0.401,
+gcc 11.4.0, python3; точные argv/cwd/exit/UTC — в каждом логе `logs/`.
+Context7 (`/websites/learn_microsoft_en-us_dotnet`: `TrySetException`
+переводит Task в Faulted; `.Result` на faulted бросает AggregateException)
+консультировался до interop-кода; fault-сегмент поэтому не обращается к
+`.Result`, а managed-колбэки fault-пути не бросают вообще. Codegraph
+консультировался первым по существующим C#-символам (production frontend не
+тронут и не является маршрутом; прототипный код под `.pdca/` в индекс не
+входит — факты сверены чтением и компилятором). Compatibility:
+`logs/compat-step31.log` + `logs/task-start-compat-step31.log` PASS
+(backward-compatible; cumulative delta от task-start `a35bd10c…` не выходит
+за `.pdca/`). Артефакты шагов 24–30 hash-checked неизменны (runner pins +
+verifier §1). Новых внешних зависимостей, provisioning, sudo, загрузок нет;
+production/normal-build/existing-tests не изменялись.
+
+**Не заявляется:** fault при порядках до ack или inline; отмена (fault_kind
+для отмены не определён и не проверяется); миграция корутины на fault-пути
+(continuation-поток B — наблюдаемое следствие claim-протокола шага 30, а не
+миграционное доказательство шага 31); гонки completion/cancellation/release/
+destroy при конкурентном release; ABA при переиспользовании адреса token вне
+описанного предела реестра; GC-поведение во время suspend; произвольный
+планировщик CLR вне сценария ack→fault; измерения; смешанный прототип.
+Полный #105 остаётся открытым.
+---
+
+===== STEP 32 observation-step32.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(протокол в логах runner; caveat из плана сохранён), dotnet SDK 10.0.401,
+gcc 11.4.0, python3; точные argv/cwd/exit/UTC — в каждом логе `logs/`.
+Context7 (`/websites/learn_microsoft_en-us_dotnet`: `TrySetCanceled(token)`
+переводит Task в Canceled; callback'и CancellationToken выполняются
+синхронно — `Cancel()` не возвращается, пока callback не завершился;
+`IsCanceled`/`Status` отражают терминальное canceled-состояние)
+консультировался до interop-кода; cancel-сегмент поэтому не обращается к
+`.Result`, а managed-колбэки cancel-пути не бросают вообще. Codegraph
+консультировался первым по существующим C#-символам (production frontend не
+тронут и не является маршрутом; прототипный код под `.pdca/` в индекс не
+входит — факты сверены чтением и компилятором). Compatibility:
+`logs/compat-step32.log` + `logs/task-start-compat-step32.log` PASS
+(backward-compatible; cumulative delta от task-start `a35bd10c…` не выходит
+за `.pdca/`). Артефакты шагов 24–31 hash-checked неизменны (runner pins +
+verifier §1). Новых внешних зависимостей, provisioning, sudo, загрузок нет;
+production/normal-build/existing-tests не изменялись.
+
+**Не заявляется:** миграция корутины при отмене (continuation-поток B —
+наблюдаемое следствие claim-протокола шага 30, а не миграционное
+доказательство шага 32); cancel до ack или inline; гонки completion/
+cancellation/release/destroy при конкурентном release; поздние callback при
+teardown; ABA при переиспользовании адреса token вне описанного предела
+реестра; GC-поведение во время suspend (root только `GCHandle` Normal, как
+в шагах 28–31); произвольный планировщик CLR вне сценария ack→cancel;
+измерения; смешанный прототип. Полный #105 остаётся открытым.
+---
+
+===== STEP 33 observation-step33.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(протокол в логах runner; caveat из плана сохранён), dotnet SDK 10.0.401,
+gcc 11.4.0, python3; точные argv/cwd/exit/UTC — в каждом логе `logs/`.
+Context7 (`/websites/learn_microsoft_en-us_dotnet`: `TrySetResult`/
+`TrySetCanceled` возвращают false, если Task уже в финальном состоянии
+— первый completion выигрывает без исключений; `Cancel()` не
+возвращается, пока callback не завершился, и callbackи выполняются
+синхронно на вызывающем потоке) консультировался до interop-кода;
+гонка поэтому строится на TrySet*-возвратах, а cancel-сторона —
+на синхронности `Cancel()`-callback'а. Codegraph консультировался
+первым по существующим C#-символам (production frontend не тронут и не
+является маршрутом; прототипный код под `.pdca/` в индекс не входит —
+факты сверены чтением и компилятором). Compatibility:
+`logs/compat-step33.log` + `logs/task-start-compat-step33.log` PASS
+(backward-compatible; cumulative delta от task-start `a35bd10c…` не
+выходит за `.pdca/`). Артефакты шагов 24–32 hash-checked неизменны
+(runner pins + verifier §1). Новых внешних зависимостей, provisioning,
+sudo, загрузок нет; production/normal-build/existing-tests не изменялись.
+
+**Не заявляется:** одновременное исполнение обеих CAS-инструкций внутри
+TCS (перекрываются интервалы попыток, §1); гонки callback с
+release/destroy и конкурентный teardown; поздние callback при
+teardown; ABA при переиспользовании адреса token; GC-поведение во время
+suspend (root только `GCHandle` Normal, как в шагах 28–32); общая
+безопасность реестров при конкурентном доступе; миграция корутины по
+факту разных TIDs участников; произвольный планировщик CLR вне
+проверенных сценариев; измерения; смешанный прототип. Полный #105
+остаётся открытым.
+---
+
+===== STEP 34 observation-step34.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(точные argv/cwd/exit/UTC — в каждом логе `logs/`; caveat плана
+сохранён, DT_TEXTREL non-blocking как в шагах 26–33), dotnet
+10.0.401, gcc 11.4.0, python3; target `x86_64-pc-linux-gnu`.
+Context7 (`/websites/learn_microsoft_en-us_dotnet`: continuation на
+pending Task не планируется до завершения antecedent; с
+`RunContinuationsAsynchronously` continuation ставится в очередь
+асинхронно — в трассах фактически pool-поток) консультировался до
+interop-кода. Codegraph консультировался первым по существующим
+C#-символам (production frontend не тронут и не является маршрутом;
+прототипный код под `.pdca/` в индекс не входит — факты сверены
+чтением и компилятором). Compatibility: `logs/compat-step34.log`
+(sha256 `b742d304…8312`) + `logs/task-start-compat-step34.log`
+(sha256 `93e6eb02…6d14`) PASS (backward-compatible; cumulative delta
+от task-start `a35bd10c…` не выходит за `.pdca/`). Артефакты шагов
+24–33 hash-checked неизменны (runner pins + verifier §1). Новых
+внешних зависимостей, provisioning, sudo, загрузок нет;
+production/normal-build/existing-tests не изменялись.
+
+**Не заявляется:** одновременность teardown и callback (только
+упорядоченная последовательность teardown → completion → late
+callback); гонки с release/destroy; ABA при переиспользовании адреса
+token; GC-поведение во время suspend (root только `GCHandle` Normal
+до teardown, как в шагах 28–33); общая безопасность реестров при
+конкурентном доступе; произвольный планировщик CLR вне проверенных
+сценариев; измерения; смешанный прототип. Полный #105 остаётся
+открытым.
+---
+
+===== STEP 35 observation-step35.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(точные argv/cwd/exit/UTC — в каждом логе `logs/`; caveat плана
+сохранён, DT_TEXTREL non-blocking как в шагах 26–34), dotnet
+10.0.401, gcc 11.4.0, python3; target `x86_64-pc-linux-gnu`.
+Context7 (`/websites/learn_microsoft_en-us_dotnet`: `GC.CollectionCount`
+возвращает число сборок поколения с начала процесса и документирован
+для определения, произошла ли сборка с предыдущего вызова; Forced
+blocking `Collect` возвращается, когда сборка завершена, gen2 —
+после запуска/завершения блокирующей gen2-сборки) консультировался
+до нового GC-кода. Codegraph консультировался первым по существующим
+C#-символам (production frontend не тронут и не является маршрутом;
+прототипный код под `.pdca/` в индекс не входит — факты сверены
+чтением и компилятором). Compatibility: `logs/compat-step35.log`
+(sha256 `3bc3f589fdf33354dd07c5ecec2a1ea29dc0b3076d415d025c13df1ebb1d7b9b`)
++ `logs/task-start-compat-step35.log` (sha256
+`40ee090f932c0c1f4847e4ea4f80de944e9bb59d223871c2114091e09f4b475e`) PASS
+(backward-compatible; cumulative delta от task-start `a35bd10c…` не
+выходит за `.pdca/`). Артефакты шагов 24–34 hash-checked неизменны
+(runner pins + verifier §1). Новых внешних зависимостей, provisioning,
+sudo, загрузок нет; production/normal-build/existing-tests не
+изменялись.
+
+**Не заявляется:** безопасность при перекрытии callback, release и
+destroy; ABA при переиспользовании идентичности; миграция;
+concurrent completions; общая GC-нагрузка/стресс и поведение при
+произвольных сборках вне проверенного интервала; немедленная сборка
+объекта Task; измерения; смешанный прототип. GC во время suspension
+не доказывает безопасность при перекрытии callback/release/destroy.
+Полный #105 остаётся открытым.
+---
+
+===== STEP 36 observation-step36.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(точные argv/cwd/exit/UTC — в каждом логе `logs/`; caveat плана
+сохранён, DT_TEXTREL non-blocking как в шагах 26–35), dotnet
+10.0.401, gcc 11.4.0, python3; target `x86_64-pc-linux-gnu`.
+Bridge linked штатной gcc-командой runner без `-pthread` (pthread
+символы разрешились системной libc наблюдаемого хоста; переносимость
+за пределы этой среды не заявляется). Новых .NET API вне уже
+использованных принятым host-кодом (Thread/ManualResetEventSlim/
+Interlocked) не вводилось, поэтому отдельный Context7-запрос не
+требовался; codegraph консультировался первым по production
+C#-символам (production frontend не тронут и не является маршрутом;
+прототипный код под `.pdca/` в индекс не входит — факты сверены
+чтением и компилятором). Compatibility: `logs/compat-step36.log`
+(sha256 `c9078928410691f685943d7e0165f67646d397dc5522a23228873506307a0265`)
++ `logs/task-start-compat-step36.log` (sha256
+`34596506a80a312503fd701f8afa364875b91aac09b2bb1592d47e589d35f843`)
+PASS (backward-compatible; cumulative delta от task-start
+`a35bd10c…` не выходит за `.pdca/`). Артефакты шагов 24–35
+hash-checked неизменны (runner pins + verifier §1). Новых внешних
+зависимостей, provisioning, sudo, загрузок нет;
+production/normal-build/existing-tests не изменялись.
+
+**Не заявляется:** общая потокобезопасность bridge-реестров вне
+проверенных callback/teardown путей (прочие счётчики/getters не
+синхронизированы как ownership gate); ABA при переиспользовании
+адреса token (создание нового token с тем же адресом сбрасывает
+retired/control записи — в сценариях после release новые token не
+создаются); перекрытие при forced GC; миграция по факту разных TIDs;
+concurrent completions независимых операций; одновременное
+исполнение внутренних CAS (решения сериализует mutex); гонка
+ack-entry с teardown; произвольный планировщик CLR и произвольные
+сценарии teardown вне двух детерминированных случаев; измерения;
+смешанный синхронный прототип. Полный #105 остаётся открытым.
+---
+
+===== STEP 37 observation-step37.md =====
+## 6. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(точные argv/cwd/exit/UTC — в каждом логе `logs/`; caveat плана
+сохранён, DT_TEXTREL non-blocking как в шагах 26–36), dotnet
+10.0.401, gcc 11.4.0; target `x86_64-pc-linux-gnu`. Новых .NET API
+вне уже использованных принятым host-кодом (Thread/
+ManualResetEventSlim/Interlocked/Dictionary) не вводилось, поэтому
+отдельный Context7-запрос не требовался; codegraph консультировался
+первым по production C#-символам (production frontend не тронут и
+не является маршрутом; прототипный код под `.pdca/` в индекс не
+входит — факты сверены чтением и компилятором). Compatibility:
+`logs/compat-step37.log` (sha256
+`e56d98936ce03d7489a6725733df5460e457d24dda7e507efe6357c21fade08c`)
++ `logs/task-start-compat-step37.log` (sha256
+`109141a3ba91158939d74e6a4ec765155f36dcf9091ac0d2baeaf208ed6ece51`)
+PASS (backward-compatible; cumulative delta от task-start
+`a35bd10c…` не выходит за `.pdca/`). Артефакты шагов 24–36
+hash-checked неизменны (runner pins + verifier §1). Новых внешних
+зависимостей, provisioning, sudo, загрузок нет;
+production/normal-build/existing-tests не изменялись.
+
+**Не заявляется:** одновременное исполнение внутренних CAS за
+Task-источники (решения о владении сериализует bridge mutex;
+перекрываются интервалы попыток, включая одновременное нахождение
+обеих continuation внутри защищённого участка); общая
+потокобезопасность bridge-реестров вне проверенных путей (прочие
+счётчики/getters не синхронизированы как ownership gate); ABA при
+переиспользовании адреса token; перекрытие при forced GC;
+миграция по факту разных TIDs продолжений; измерения и смешанный
+синхронный прототип; произвольный планировщик CLR и произвольные
+сценарии нескольких операций вне двух проверенных успешных
+завершений. Полный #105 остаётся открытым.
+---
+
+===== STEP 38 observation-step38.md =====
+## 2. Граница операции и измерительная конструкция
+
+**Граница операции** — от входа в generated-вызов
+(`caller`/`obtainTask`) до завершения cleanup этой операции:
+для await-режимов — destroy child+parent frame ровно один раз
+каждым и `token_release` ровно один раз с результатом 1, таблица
+rooted handles пуста; для obtain — внутренний release хоста
+ровно один раз с результатом 1. Знаменатель — только подтверждённые
+успешно завершённые операции (все проверки внутри операции
+пройдены); неподтверждённые операции в знаменатель не входят и
+фиксируются как failures процесса.
+
+**Тихий cost-хост** (`costhost/Program.cs` sha256
+`5889fd4a49f8e722c22de65e47de177e21c0131e0a41e6bbcc98dff302998fb9`)
+исполняет тот же сгенерированный путь и тот же мост, но callback’и
+только обновляют счётчики: ни одного `Console.*` в callback’ах и
+в цикле операций (проверено verifier’ом по исходнику); весь вывод —
+после снимков. Мост (принятый бинарь) по-прежнему печатает
+`BRIDGE_ENTER/EXIT` с `fflush` на каждый вход/выход в callback —
+это native-инструментация, её временная стоимость здесь не
+измеряется (критерии шага — аллокации/handles/пересечения, не
+время), managed-аллокаций она не создаёт; stdio-буфер выделяется
+при первых warmup-вызовах, т.е. до снимка, и в дельту не попадает.
+Аллокации печатающего канонического хоста (строковая
+интерполяция на каждый callback) в эти числа намеренно не входят:
+это разница измерительной обвязки, см. §5.
+
+**Почему одна операция на свежий процесс.** Первая конструкция —
+повторные операции в одном процессе (200 warmup + 5×1000) —
+сохранена как dev-неудача (`logs/first-failed-loop/`): принятый
+мост рассчитан на один цикл token/handle на процесс (предел,
+записанный уже в шаге 28). Наблюдаемо: completed-серия ровно
+500/1000 успешных `token_release` на батч (переиспользование
+адреса токена упирается в одиночный `g_released_token` guard —
+токен не освобождается), pending-серия после исчерпания
+128-записного ownership-реестра получает
+`OWNERSHIP_RESUME_UNKNOWN note=no_control_record` и отказы resume
+(4950 неподтверждённых операций, рост живых handles). Это пределы
+принятой прототипной обвязки, а не свойства измеряемого пути;
+поэтому финальный замер: **ровно одна измеренная операция на
+свежий процесс**, 200 процессов на серию. Прогрев внутри процесса
+не потребляет token-цикл: 30 obtain-операций (generated
+`obtainTask` + внутренний release) + прямые вызовы managed
+callback’ов с handle 0 + dummy `ContinueWith` на хостовой задаче +
+null-token проба trampoline (ownership gate отказывает по значению
+указателя до дереференции — канонический retired-путь). Снимок
+`GC.GetTotalAllocatedBytes(true)` (процессный точный счётчик;
+Context7 `/dotnet/runtime` консультировался до кода) берётся после
+прогрева, операция исполняется, снимок повторяется; idle-дельта
+двух подряд снимков на пустом месте — 0 байт в 778 из 800
+процессов и 80..4200 байт в остальных 22 (поле
+`idleSnapshotDeltaBytes` в каждой серии; фоновые аллокации
+рантайма между снимками — тот же фон, что объясняет единичные
+выбросы серий в §5). Компиляция,
+startup, прогрев и шестчёрка snapshot-getter’ов моста между
+батчами исключены из знаменателя и из дельты.
+---
+## 8. Пределы и не-заявки
+
+- Измерен только принятый прототипный маршрут (generated LLVM
+  coro IR + native мост + managed адаптер) на одной машине и
+  одном рантайме; числа не обобщаются за пределы стенда и не
+  являются оценкой production-compiler или штатного await.
+- По одной операции на процесс — следствие принятого предела
+  моста (один token-цикл на процесс); конкурентные операции,
+  ABA при переиспользовании адреса токена и поведение при
+  перекрытии с forced GC этим шагом не проверяются и не
+  заявляются (шаги 35–37 их пределы сохраняют).
+- Время операций не измерялось; выводов о скорости/экономии
+  времени нет. Вклад pending (248) относится к одной
+  последовательной операции с подтверждённым yield и gate на
+  loop-owner’е; иные порядки completion (раннее/inline) не
+  измерялись. Миграция A→B как свойство здесь не заявляется:
+  pool-поток продолжения — покрытие, а не миграционное
+  доказательство. Mixed-синхронный прототип не измерялся.
+  Полный #105 остаётся открытым.
+---
+## 9. Вывод об осуществимости и оставшаяся compiler/runtime-работа (105-E3; corrective n=2)
+
+Этот раздел — обязательный вывод сравнительного отчёта по `105-E3`
+(`plan-step38-boundary.md:17`, `plan-r1.md:70`), добавленный
+коррекцией n=2 после CHECK `not accepted` по ключу
+`step38-e3-feasibility-and-remaining-work`
+(`check-report-step38-r1.md`); замеры §§1–5 при этом не менялись
+и не пере запускались, а пределы формулировок CHECK сохранены
+дословно по смыслу: **+248 Б — разница процессных медиан, а не
+отдельный замер continuation или resume-callback’ов; медианная
+разница 0 Б на completed не доказывает нулевые аллокации
+отдельных callback’ов на pending**.
+
+**Вывод об осуществимости (на этом стенде).** Оба пути
+осуществимы на принятом прототипном маршруте с малыми
+добавленными затратами относительно получения того же Task без
+await: completed fast path не добавляет наблюдаемых managed
+аллокаций поверх obtain (медианы 120 против 120 Б; по средним
+−3.480 Б — шум единичных выбросов obtain-серии), а его native
+цена — token+frame’ы coro-обёртки, 160 запрошенных байт на
+операцию; pending direct-resume путь добавляет медианно +248 Б
+managed (392 против 144 Б; по средним 246.840 Б) при тех же 160
+native запрошенных байтах, 7 native→managed входах против 4 у
+completed и одном дополнительном managed→native входе
+(continuation→trampoline) на generated-пути. Иными словами,
+прямой механизм (без suspension при уже завершённом Task и с
+одной приостановкой/resume при pending) не требует ни
+блокирующего ожидания, ни polling, ни выделенного потока, а
+его аллокационная цена на этом стенде — сотня-другая байт
+managed и 160 байт native на операцию, что не является
+препятствием осуществимости; препятствием для многократного
+использования в одном процессе является не цена, а жизненный
+цикл токена (см. работу 1 ниже).
+
+**Что именно измерено и что из этого не следует.** Медиана 0 Б
+на completed — это разница процессных медиан двух серий, а не
+доказательство того, что каждый из callback’ов
+is_completed/result/release в отдельности аллокационно нулевой
+на pending (отдельного сегментарного замера callback’ов нет;
+те же callback’и в pending входят в состав непокрытых разложением
+248 Б). Равно +248 Б не атрибутируется здесь изолированно
+continuation-лямбде: между снимками лежат регистрация
+(`ContinueWith` + closure + continuation-Task), работа pool-
+потока и resume-callback’и; процессный точный счётчик видит
+сумму, а не части. Native 160 Б — запрошенные байты
+malloc/calloc по дизассемблированию, без округления аллокатора.
+
+**Оставшаяся compiler/runtime-работа** (в порядке наблюдаемых
+ограничений этого стенда, а не новых измерений):
+
+1. **Жизненный цикл токена при повторных операциях** —
+   блокирующая для многократного использования работа:
+   однопроцессные циклы упираются в `g_released_token` (адресное
+   переиспользование) и 128-записные реестры моста
+   (`logs/first-failed-loop/`). Нужны ABA-безопасная идентичность
+   токена и реестры с удалением/ротацией записей; без этого
+   маршрут остаётся «один token-цикл на процесс».
+2. **Completed-специализация без token/frame’ов** — compiler
+   работа: ветвь completed сейчас платит token calloc 88 +
+   две frame-аллокации (72) и 7 протокольных managed→native
+   входов хоста (getters/destroy/token_release) только затем,
+   что вход оформлен как coro-ramp. Лёгкая non-coro форма
+   извлечения (как plain-caller шага 27) устранила бы до
+   160 native запрошенных байт/операцию и большую часть
+   протокольных пересечений на completed-пути; решение о двух
+   формах входа — compiler/runtime дизайн, здесь не принятое.
+3. **Дешёвая регистрация продолжения** — runtime работа:
+   непокрытый разложением вклад pending (+248 Б медиана) нельзя
+   сократить адресно, пока не измерены сегменты; следующий
+   измерительный шаг (не этот) — поточные/сегментные счётчики
+   вокруг registration и resume, затем кандидаты: переиспользуемое
+   continuation-состояние, меньше closure/Task-аллокаций.
+4. **Сокращение resume-запросов** — compiler работа: pending
+   resume делает is_canceled + is_faulted + result (3 входа)
+   до извлечения; один статусный запрос с enum-исходом снял бы
+   до 2 native→managed пересечений на операцию.
+5. **Протокольные пересечения хоста** (completed 7, pending 9
+   managed→native на операцию) — стоимость прототипной
+   наблюдаемости (token getters, is_done, destroys), а не
+   семантики await; production runtime не должна нуждаться в
+   этой форме на каждую операцию.
+6. **Обобщение за пределы стенда** остаётся 
+---
+
+===== STEP 39 observation-step39.md =====
+## 8. Пределы и не-заявки
+
+- Измерена только принятая прототипная цепочка (generated LLVM
+  coro IR того же компилятора + мост шага 39 + managed адаптер)
+  на одной машине и одном рантайме; числа не обобщаются.
+- Серии строго последовательны: одна живая операция за раз.
+  Конкурентное переиспользование токена, конкурентная ABA при
+  совпадении адреса, перекрытие callback с forced GC, миграция
+  как свойство, раннее/inline completion этим шагом не
+  проверяются и не заявляются (пределы шагов 35–37 сохранены на
+  их собственных библиотеках).
+- Повторные циклы completed fast path не засчитываются: canonical
+  completed — одиночный контроль на новой библиотеке.
+- Время операций не измерялось (порога скорости нет); смешанный
+  синхронный прототип не измерялся. Создание токена при всех 8
+  живых слотах возвращает NULL — вне последовательного объёма
+  шага. Полный #105 остаётся открытым.
+---
+## 9. Corrective n=2: generation-aware граница (ключ `105-repeat3-stale-token-alias-on-natural-reuse`)
+
+Recheck CHECK `not accepted` при n=1
+(`check-report-step39-r2.md` sha256
+`c1761eff7c4b0fe2811fd1cb5b8ef1b0b30087db467bae14252ffeaca605cc02`):
+`105-REPEAT-1`/`105-REPEAT-2` met, `105-REPEAT-3` unmet —
+подтверждённый дефект `105-repeat3-stale-token-alias-on-natural-reuse`
+(первое подтверждение при n=1, исправлений ранее не было;
+evidence round 1 попытку не потратил). Снимки n=1 сохранены до
+правок (`n1-snapshots/manifest.log`); сохранённые n=1 трассы
+round 1 в `logs/round1/` — сопоставимая регрессия вмешательства
+на старом кандидате (библиотека `e6e04e0b…5cd3`).
+
+Исправление (только изолированный прототип шага 39; патчи
+`patch_bridge39_n2.py`/`fix_bridge_n2_include39.py`/
+`patch_compiler39_n2.py`): host-предъявляемая opaque-идентичность
+становится **generation-aware handle** `(generation<<3)|slot`
+вместо сырого pool-pointer. `token_create` по-прежнему возвращает
+struct-pointer для внутреннего generated-протокола;
+`last_token` и register-forwarding предъявляют managed-коду
+encoded handle. Сгенерированные `@kolt_resume_token`/
+`@kolt_token_ack_yield` первым действием разрешают handle через
+`kolt_clr_token_resolve_handle`: struct-pointer возвращается
+только при exact совпадении поколения с живой записью; иначе —
+`RESUME_TRACE stage=13` через `kolt_clr_token_stale_trace` и
+INT_MIN **до** ownership/доступа к frame/полям токена.
+Мостовые host-записи (все token-getters, `token_release`,
+retired-claim/is_retired, ownership close/wait/state и
+try/release-resume при handle-форме) валидируют предъявленное
+поколение против записи слота до разыменования или изменения
+состояния; generated-internal pointer-form после успешного
+resolve работает как прежде. Новые идентичности: компилятор
+`a1477e108e33c9d0de6dd80aa26a8ccb8efc2de8bff705c1e77225d78c5ae504`,
+мост `f5a600811a0bb4bd960fcfe52781ae97880fe2eb57dc4894b5929fec65ace510`,
+библиотека `7c117c0663f675d7eedd4192d8cf3d1cc052500d46be255e14ba459cd35f7666`,
+pre-IR `09c0e30a…2284fd` отличается от шага 38 ровно на 20 строк
+двух entry-прологов (verifier: confinement diff).
+
+Post-fix targeted natural-reuse пробы
+(`logs/round1-n2/`, runner `run_round1_probe39_n2.py` exit 0;
+probe-хост обновлён `fix_probe_postfix39.py`, выполняется на
+исправленной библиотеке): сохранённый handle цикла 1 (`0x8`,
+gen 1, slot 0) на живом цикле 9 (`0x48`, gen 9, slot 0 —
+natural reuse без форсирования) отказывается везде без
+изменения состояния: resume/ack = INT_MIN stage=13
+(outcome/acked/claim остались 0), release = 0 (liveTokens=1),
+close = -1 (ownership OPEN), query generation=9≠1; во всех
+шести процессах цикл 9 затем завершается штатно результатом
+50 (seed1000-query: 1043), origin=1, `TASK_RESULT_WHILE_PENDING`
+отсутствует. Основные серии перепроверены на исправленном
+кандидате: canonical fastcompleted/after/obtain exit 0,
+sequential 200 (seed 7) + 140 (seed 1000) exit 0 с прежним
+per-cycle cleanup; predecessor/cleanup retired-refusal теперь
+stage=13 (resolve) с тем же INT_MIN исходом. Пределы §8
+сохраняются: вывод только о последовательной natural-reuse
+последовательности, не о конкурентном ABA; генеральный
+pointer-form внутренний протокол после resolve не заявляется
+как внешняя граница.
+---
+## 10. Corrective fix 2 (n=3): read/query граница того же ключа
+
+Recheck CHECK при n=2 (`check-report-step39-r3.md` sha256
+`6a4abefda133bc22f8cc4e5eb373c5b07af925a39ed7c660be81028ea9c1d343`):
+`105-REPEAT-1`/`105-REPEAT-2` met, `105-REPEAT-3` unmet
+рекурренсом ключа `105-repeat3-stale-token-alias-on-natural-reuse` —
+fix 1 закрыл state-changing вмешательство, но generation-query
+по stale handle `0x8` возвращал поколение **9** новой живой
+операции вместо отказа (read disclosure). Снимки n=2 сохранены
+до правок (`n2-snapshots/manifest.log`).
+
+Fix 2 (только мост; патч `patch_bridge39_n3.py`): generation
+query для handle-формы возвращает поколение только при exact
+совпадении с записью слота (live/retired/ownership), иначе -1;
+`token_is_retired` handle-формы при несовпадении поколений
+возвращает -1; stale-refusal трейсы ownership больше не печатают
+record generation. Все остальные записи fix 1 неизменны;
+компилятор/хосты неизменны. Новая библиотека
+`b2311c2dcd8ac3ff3adb0d1f989776403dbdb7af6eb4dc01b8be8d3a3e6c7987`,
+мост `b3cd3118effbd703507ced2f7828c17d5791eda85320e0a30521a1e64f2da383`.
+
+Comparable read-регрессия: сохранённые n=2 query-трейсы
+(`logs/round1-n2/`: `savedGenObserved=9`, `isRetired=0` для
+stale `0x8` при живом цикле 9) против post-fix targeted проб
+(`logs/round1-n3/`, runner `run_round1_probe39_n3.py` exit 0):
+stale handle gen1/slot0 (`0x8`) на живом gen9/slot0 (`0x48`)
+теперь получает generation=-1, isRetired=-1, retiredClaim=-1,
+ownershipState=-1 — ни текущего поколения, ни иного состояния
+новой операции; resume/ack/release/close по-прежнему
+отказываются без мутаций (INT_MIN stage13 / 0 / -1); все шесть
+процессов завершают цикл 9 штатно (50; seed1000-query 1043).
+Основные серии перепроверены на fix-2 библиотеке: canonical
+контроли и sequential 200+140 exit 0, cleanup per-cycle и
+stage=13 predecessor/cleanup отказы сохранены. Пределы §8/§9
+сохраняются: только последовательная natural-reuse
+последовательность, без конкурентного ABA.
+---
+
+===== STEP 40 observation-step40.md =====
+## 4. Граница региона: исправленное описание точно по артефакту
+
+`native-region-boundary.md` (sha256
+`073d384ec2c5c67dc565b511cd4eaecc0a7a0fb8c3ba8613f39e06524fca4e4b`)
+переписан: переход managed→native описан дословным сгенерированным
+объявлением из §2; прямо сказано, что у `DllImportAttribute` нет
+такого именованного аргумента и он не заявляется; применён только
+`CallConvCdecl`, что подтверждено IL-атрибутами (§2). Регионы:
+`@native` — `Int`-арифметика, вызовы `@native`, явный
+`SyncProbe.Adjust` через generated stub; `@managed` — ровно
+whole-return форвард в `@native`. Вне регионов (только через
+явный metadata-bound adapter): await/Task, managed-объекты,
+аллокации, строки/IO, исключения, потоки управления,
+lend/lend mutable, прочие managed-члены. Это граница образца, не
+автоматический partitioner. Verifier дополнительно требует
+отсутствие ложной формулировки аргумента в boundary-документе,
+generated C# и хосте.
+---
+## 8. Пределы и не-заявки
+
+Доказана только выбранная граница образца на одной машине и
+одном рантайме: один синхронный вызов, один OS-поток, два seed,
+generated managed caller из Kolt `@managed`. Не заявляются и не
+измеряются: #62 timing с/без forced blocking GC, lend/lend
+mutable, полная eligibility, exception containment на отказных
+путях (ветка missing-callback в stub существует, не упражнялась),
+конкурентный ABA, cleanup под forced GC, миграция потоков,
+автоматический partitioner. Принятые async-результаты шагов
+26–39 сохраняют свои границы; #105 целиком открыт.
+---
+
+===== STEP 41 observation-step41.md =====
+## Что не заявляется
+
+Сопоставимая серия с forced blocking GC, native progress при паузе, callback/re-entry delay,
+batch crossover, `lend`/`lend mutable`, failure-path exception containment, остальные
+eligibility-проверки, конкурентная ABA, cleanup при перекрытии с forced GC — не измерялись и не
+закрываются. Отсутствие forced GC не есть доказательство отсутствия обычной GC вне измеряемых
+интервалов. **`105-S2` этим шагом не закрыт; #105 не завершён.** Порога ускорения нет; скорость
+сама по себе приёмкой не является — приёмка шага есть сопоставимость контроля и честность границ.
+---
+
+===== STEP 42 observation-step42.md =====
+## Контроль без forced GC и сопоставимые интервалы (105-GC-PROGRESS-3)
+
+Контроль: тот же второй managed-поток с тем же heap и пейсингом, без вызова
+`GC.Collect` (`forcedCalls=0` во всех 10 контрольных процессах). Наблюдаемые естественные
+сборки: в контрольных трассах **0 пар** SuspendEEStop→RestartEEStart, дельты счётчиков
+Gen0/Gen1/Gen2 за измеряемый цикл **0 во всех 10 контрольных прогонах** — в записанных
+трассах/измеряемых спанах collection не наблюдалась. Это НЕ утверждение «GC не было»:
+вне измеряемого цикла (startup/warmup) сборок могло быть сколько угодно, а
+не-останавливающие события данным методом не видны; формулировка везде — «нет forced GC»
+и «естественных сборок в измеряемом спанане не наблюдалось».
+
+Сопоставимые интервалы работы: измеряемый спан каждого контрольного прогона разрезан
+на последовательные непересекающиеся интервалы длиной **D = 493454 нс** (медиана inner
+длительности forced-native окон) с той же обвязкой marks; прогресс внутри — по тем же
+marks на той же шкале:
+
+| ячейка | интервалов D | marks/интервал (min/p50/p99/max) | масштаб итераций/интервал (marks×256, оценка) |
+|---|---:|---|---|
+| native control | 1813 | 1086 / **1458** / 1513 / 1513 | ~373 000 |
+| managed control | 1850 | 1070 / **1446** / 1502 / 1512 | ~370 000 |
+| native forced (та же разбивка, контекст) | 2481 | 0 / 1275 / 1523 / 1533 | ~326 000 |
+
+Наблюдение (без причинной атрибуции): в произвольных интервалах той же длины native
+kernel в контроле выполняет на порядок больше marks (~1458), чем гарантированно внутри
+медианного окна паузы (среднее 115 marks/окно, строгая нижняя граница p50 27392 итерации) —
+то есть в наблюдаемом forced-исполнении темп native-прогресса внутри подтверждённой
+паузы ниже, чем в сопоставимых интервалах без паузы; механизм (конкуренция GC-потоков
+за CPU/память и т.п.) данным замером не разделяется и не заявляется. Общий throughput
+по спанам: native control p50 744 902 301 ит/с, native forced p50 555 069 168 ит/с,
+managed control 744 400 346, managed forced 558 070 796 — контекст, порога нет.
+---
+## Что не заявляется
+
+Отдельная оценка transition overhead, callback/re-entry delay, batch crossover,
+`lend`/`lend mutable`, отказные пути (исключения через границу), остальные критерии #105,
+безопасность конкурентного teardown под GC и ABA — не измерялись и не закрываются.
+Результаты ограничены одним размером batch (65536), одним хостом/рантаймом и stamped-
+ядрами (~5% instrumentation impact). Отсутствие forced GC в контроле не есть
+доказательство отсутствия обычной GC вне измеряемых спанов. **`105-S2` этим шагом
+полностью не закрыт; #105 не завершён.** Порога ускорения нет.
+---
+
+===== STEP 43 observation-step43.md =====
+## 9. Что НЕ заявляется
+
+Отдельная цена CLR-перехода (transition overhead) не выделяется: интервал включает остаток паузы, возобновление потоков и планировочные эффекты под нагрузкой. Не заявляются: batch crossover, `lend`/`lend mutable`, eligibility-проверки, containment исключений на отказных путях, безопасность конкурентного cleanup под GC, ABA. Отсутствие forced GC в контроле не выдаётся за отсутствие обычной GC. 105-S2 за пределами этой серии и #105 целиком остаются открыты. Вердикт принадлежит CHECK.
+---
+
+===== STEP 44 observation-step44.md =====
+## Итоговая оценка (headline, batch 0)
+
+**+8.181 нс на один завершённый round-trip вызов через границу и обратно** —
+консервативный квартильный интервал **[+6.250, +10.938] нс/вызов**, предел различимости
+(полуширина интервала) 2.344 нс/вызов; интервал не накрывает нуль (resolved).
+Это оценка на пустом ядре (batch 0, ядро выполняет 0 итераций) при плотном цикле вызовов
+на этом хосте/сборке. На batch 16 та же алгебра даёт малую точечную оценку (см. таблицу),
+на batch 256 результат честно **неубедителен** (границы, а не ноль). Универсальная аддитивная
+константа перехода для ядер с работой не заявляется: в плотном цикле добавка при наличии
+работы ядра в пределах точности не разрешается (гипотеза перекрытия/конвейеризации не
+установлена отдельно и здесь не утверждается).
+---
+## Что не заявляется
+
+Batch crossover и полная сравнительная приёмка `105-S2`, включая применимые условия forced GC;
+`lend`/`lend mutable`, eligibility, containment исключений на отказных путях, concurrent ABA,
+cleanup под forced GC — не измерялись и не закрываются. Отсутствие forced GC не есть отсутствие
+обычной GC вне наблюдаемых интервалов. **`105-S2` этим шагом не закрыт; #105 не завершён.**
+Порога ускорения нет; отмеченная оценка характеризует проверенную ABI-границу на этом
+хосте/сборке в плотном цикле вызовов, а не универсальную стоимость внутренней операции CLR.
+---
+
+===== STEP 45 observation-step45.md =====
+## 5. Сводный вывод по критериям (DO-формулировка; вердикт принадлежит CHECK)
+
+- `105-CROSSOVER-1`: эквивалентные allocation-free IL/native kernels над предвыделенным storage
+  с одинаковыми входами/работой/проверенными результатами на диапазоне `0..65536`; native —
+  ordinary P/Invoke без `SuppressGCTransition` по исполненным метаданным обоих хостов;
+  отличия от #62 указаны в §1. Размеры связаны с каждой парой артефактами и verify-равенством.
+- `105-CROSSOVER-2`: сопоставимые серии с forced blocking GC и без неё есть для обоих путей
+  (серия A — один процесс, только Collect включён/выключен; серия B — те же пары путь×режим);
+  фактические паузы подтверждены парами SuspendEEStop→RestartEEStart, счётчиками gen2 и
+  forcedCalls (серия A forced: 3298/3306 пар = forcedCalls; серия B: таблица §3), метки
+  batch/прогресса различают overlap/no-overlap/uncertain (uncertain наблюдаемо 0 при заявленных
+  ширинах), GC вне batch не засчитывается, «без forced GC» не выдаётся за отсутствие обычной GC.
+- `105-CROSSOVER-3`: Δ на завершённый проверенный batch с сырыми длительностями, знаменателями,
+  повторами и границами — таблица §2 и `logs/analysis45-timing.json`. **По первичной
+  консервативной границе crossover не обнаружен ни в одном режиме**: разрешён только «+» на
+  контрольном batch 0; все ненулевые размеры в обоих режимах неубедительны (интервалы накрывают
+  0 — это границы, не ноль). Точная точка не интерполируется, монотонность не предполагается,
+  серии A и B не смешиваются. Вторичная чувствительность (paired/bootstrap) в forced-режиме
+  отрицательна на ≥4096 — зафиксирована в §2 для CHECK, как crossover DO не заявляется.
+
+Порога выигрыша нет. Этот шаг не переопределяет оценки transition overhead (шаг 44),
+native progress (шаг 42) и callback delay (шаг 43) и не устанавливает общий причинный эффект GC.
+---
+## 6. Что не заявляется
+
+Полная приёмка `105-S2` целиком; `lend`/`lend mutable`; eligibility; containment исключений на
+отказных путях; concurrent ABA; cleanup safety под GC; какая-либо точная точка crossover или
+порог выигрыша; причинный общий эффект forced GC вне этой пары серий на этом хосте/сборке;
+стоимость перехода как изолированная величина шага 44; результаты штампованных ядер серии B как
+заменитель headline Δ серии A. **`105-S2` этим шагом не закрыт; #105 не завершён.**
+---
+
+===== STEP 46 observation-step46.md =====
+## 8. Пределы и не-заявки
+
+Доказан только выбранный экспериментальный контракт на одной машине,
+одном рантайме, одном буфере, одном потоке, двух идентичных прогонах.
+Не заявляются и не засчитываются: static ownership, полная
+eligibility-приёмка, containment исключений на отказных ABI-путях,
+concurrent ABA, cleanup под forced GC, production-синтаксис владения,
+movable CLR storage, GC-безопасность/необходимость (#34), crossover
+и полная 105-S2. Принятые результаты шагов 26–45 сохраняют свои
+границы; #105 целиком открыт.
+---
+
+===== STEP 47 observation-step47.md =====
+# Observation — Step 47: containment исключения reverse callback внутри CLR-границы (#105, срез 105-SYNC-FAULT)
+
+Статус документа: DO-свидетельство кандидата шага 47 при `N=47/r=1/n=1/3`
+для независимого CHECK (`105-SYNC-FAULT-1..3`); вердикт не выносится.
+
+Критерии — `.pdca/issue-104-105/rv1/plan-step47-boundary.md`
+(sha256 `8fe82f79160588d1ee53143101939c9eb082ac0cdebe20e47a12836d4bbd2fa4`):
+`105-SYNC-FAULT-1` (фактический Kolt-образец проходит через generated
+managed caller и native-регион к зарегистрированному managed callback
+через reverse P/Invoke; тело callback действительно выбрасывает
+исключение; отсутствующий callback, отказ acquire или подставленный в
+хосте код ошибки не засчитываются), `105-SYNC-FAULT-2` (исключение
+перехвачено на managed-стороне; native получает ABI-представление
+ошибки, не выполняет успешную ветвь, исходный managed caller получает
+ровно один различимый отказ после возврата из native; без unwinding
+через C ABI и без crash), `105-SYNC-FAULT-3` (ресурсы вызова
+действительны до последнего использования и освобождаются однократно;
+при scoped lend/opaque rooted handle отказ не оставляет живое
+заимствование/неосвобождённый handle, наблюдаемо до выхода).
+
+Governing clause дословно: “Do not introduce a second production ownership implementation in FIR or require arbitrary Kotlin compatibility for newly specified Kolt semantics.”
+
+Основа: HEAD `00642baf0b5dedd0f98350fd99bdc1575273cd77`; шаги 26–46 и
+принятый успешный путь шага 40 сохранены; полный #105 остаётся открытым.
+---
+## 8. Пределы и не-заявки
+
+Доказан только выбранный сценарий: одно контролируемое исключение
+(`InvalidOperationException` из fixture на seed 13) в одном
+синхронном вызове на одном OS-потоке, одна машина/рантайм.
+Не заявляются и не засчитываются: containment для всех исключений
+(узкий catch только этого типа), missing-callback и acquire-denied
+пути (сентинель missing существует в stub, не упражнялся), полная
+eligibility-приёмка, статическое владение/borrow-checker,
+concurrent ABA, cleanup под forced GC, production-синтаксис
+владения, movable CLR storage / GC #34, crossover и полная 105-S2.
+Принятые результаты шагов 26–46 сохраняют свои границы; #105
+целиком открыт.
+---
+
+===== STEP 48 observation-step48.md =====
+## 7. Пределы и не-заявки
+
+Доказано только подмножество правила 105-S4 на упражнённых входах:
+один привязанный adapter (`Adjust`), целые `val`-форма, синхронный
+один поток/процесс, одна машина/рантайм. Не заявляются и не
+засчитываются: общий автоматический partitioner, containment шага 47
+для других исключений, бесколлизионность ABI-сентинеля на всём `Int`,
+исполнение missing-callback/acquire-denied, static ownership,
+concurrent ABA, cleanup под forced GC, production-синтаксис владения.
+Принятые результаты шагов 26–47 сохраняют свои границы; #105 целиком
+открыт.
+---
+
+===== STEP 49 observation-step49.md =====
+## 8. Пределы и не-заявки
+
+Доказан только выбранный сценарий: один eligible образец, один bound
+adapter (`Adjust`), целые `val`-форма, синхронно, один поток/процесс,
+одна машина/рантайм, seeds 7/0 в missing и 13 в fault-контроле.
+Не заявляются и не засчитываются: ordinary-caller acquire-denied,
+бесколлизионность сентинелей на всём диапазоне `Int` (различимость
+показана только для упражнённых исходов 49/7, `-2147483647`,
+`-2147483648` на этих семенах), containment других исключений (узкий
+catch только controlled `InvalidOperationException`),
+concurrent ABA, cleanup под forced GC, общий автоматический
+partitioner, production-синтаксис владения. Принятые результаты
+шагов 26–48 сохраняют свои границы; #105 целиком открыт.
+---
+
+===== STEP 50 observation-step50.md =====
+## 5. Доказано выполнением vs не заявляется
+
+Доказано на упражнённом сценарии: путь ordinary call → entry-traces →
+guard acquire (ABI) → отказ по borrow-active → ветвь отказа самого
+caller (`-21`) без kernel-запуска и без изменения буфера; действующий
+shared borrow переживает попытку (чтение тем же токеном) и закрывается
+штатно; тот же ordinary mutable caller после закрытия открывает токен,
+запускает kernel один раз и обновляет буфер на месте; release —
+exactly-once для выданных токенов и отсутствует для невыданного.
+
+Не заявляются и не засчитываются (по PLAN шага 50): обратное направление
+конфликта через обычный caller (shared caller под mutable borrow),
+бесколлизионность sentinel `-21` для всего диапазона `Int` (различимость
+установлена только против упражнённого успеха `8` и deny-кодов
+`-11/-12`), статическое владение/borrow-checker (токен — значение
+guard-таблицы), containment других исключений, concurrent ABA,
+cleanup под forced GC. ABI несёт только i64-адрес и i32 token/len/delta:
+managed-ссылок через границу нет; память стабильная unmanaged
+(`AllocHGlobal`), pinning не нужен и не заявляется.
+---
+## 8. Пределы и не-заявки
+
+Доказан только выбранный экспериментальный контракт на одной машине,
+одном рантайме, одном буфере, одном потоке, двух идентичных прогонах.
+Не заявляются и не засчитываются: обратное направление конфликта через
+обычный caller, бесколлизионность sentinel для всего `Int`, статическое
+владение, containment других исключений, concurrent ABA, cleanup под
+forced GC, production-синтаксис владения, movable CLR storage/GC (#34).
+Принятые результаты шагов 26–49 сохраняют свои границы; #105 целиком
+открыт.
+---
+
+===== STEP 51 observation-step51.md =====
+## 5. Доказано выполнением vs не заявляется
+
+Доказано на упражнённом сценарии: путь ordinary call → entry-traces →
+guard acquire (ABI) → отказ по mutable-active → ветвь отказа самого
+caller (`-21`) без запуска `sharedRead` и без чтения/изменения буфера
+отклонённым caller; действующий mutable borrow переживает попытку
+(zero-delta mutable write тем же токеном) и закрывается штатно; тот же
+ordinary `sharedCaller` после закрытия открывает токен, запускает kernel
+один раз и читает ожидаемые данные с того же адреса; release —
+exactly-once для выданных токенов и отсутствует для невыданного.
+
+Не заявляются и не засчитываются (по PLAN шага 51): уникальность `-21`
+во всём диапазоне `Int` (различимость установлена только против
+упражнённого успеха `360` и deny-кодов `-11/-12`), общее containment
+исключений, статическое владение/borrow-checker (токен — значение
+guard-таблицы), concurrent ABA, cleanup под forced GC, межпоточная
+гонка (сценарий однопоточный; проверяются перекрывающиеся сроки жизни
+заимствований). ABI несёт только i64-адрес и i32 token/len/delta:
+managed-ссылок через границу нет; память стабильная unmanaged
+(`AllocHGlobal`), pinning не нужен и не заявляется.
+---
+## 8. Пределы и не-заявки
+
+Доказан только выбранный экспериментальный контракт на одной машине,
+одном рантайме, одном буфере, одном потоке, двух идентичных прогонах.
+Не заявляются и не засчитываются: уникальность `-21` во всём диапазоне
+`Int`, общее containment исключений, статическое владение, concurrent
+ABA, cleanup под forced GC, production-синтаксис владения, movable CLR
+storage/GC (#34). Принятые результаты шагов 26–50 сохраняют свои
+границы; #105 целиком открыт.
+---
+
+===== STEP 52 observation-step52.md =====
+# Observation — Step 52: однозначная граница исходов синхронного ABI-вызова, отдельная от значения `Int` (#105, срез 105-ABI-OUTCOME)
+
+Статус документа: DO-свидетельство кандидата шага 52 при `N=52/r=1/n=1/3`
+для независимого CHECK (`105-ABI-OUTCOME-1..3`); вердикт не выносится.
+
+Критерии — `.pdca/issue-104-105/rv1/plan-step52-boundary.md`
+(sha256 `0ffdf0ef01c6a4faff21138e5d80516fd3d37dea02169d7855b79305063d7a16`):
+`105-ABI-OUTCOME-1` (на обеих проверяемых границах success, callback-fault
+и missing-callback различаются независимо от численного значения
+успешного `Int`; прежние sentinel нельзя исключать из допустимых успешных
+результатов), `105-ABI-OUTCOME-2` (успешные `-2147483647` и `-2147483648`
+проходят как данные и при возврате из managed callback в native, и при
+итоговой доставке из native в managed caller), `105-ABI-OUTCOME-3` (на том
+же протоколе контролируемый `InvalidOperationException` и отсутствие
+callback дают два соответствующих отказа, не успешный `Int`, без managed
+unwinding через C ABI, фактически приобретённые ресурсы освобождаются
+однократно).
+
+Governing clause дословно: “Do not introduce a second production ownership implementation in FIR or require arbitrary Kotlin compatibility for newly specified Kolt semantics.”
+
+Основа: HEAD `6cadaabeaa2047fdda4be02d4378d018bb59565a`; шаг 51 закрыт и
+не переоткрывается; принят только отказ обычного `sharedCaller` при
+активном mutable borrow (`-21`, без запуска sharedRead). Шаги 47/49
+исполнили callback-fault и missing-callback sentinel-значениями в канале
+payload, но не доказали, что эти числа не совпадут с успешным `Int`.
+Полный #105 остаётся открытым.
+---
+### Успех с экстремальными payload на обеих границах (105-ABI-OUTCOME-2)
+
+Один процесс/поток/вызов на прогон; цепочка для seed `-2147483648`
+(`runs/run-registered-seed-2147483648-extreme.log`, exit 0):
+`FIXTURE_ADJUST_RETURN result=-2147483647` →
+`CALLBACK_ADAPTER_RETURN outcome=0 payload=-2147483647` → stage 11
+`transition-return-ok value=-2147483647` → stage 2 → stage 3
+`kernel-result value=-2147483647` → `LINK5_MANAGED_CALLER_RETURN
+outcome=0 payload=-2147483647` → `LOADER_RETURN outcome=0
+payload=-2147483647` → `RESULT=OK ... outcome=0 payload=-2147483647
+traceCalls=5 handleAcquired=1 handleReleased=1`. Прежнее fault-sentinel
+значение `-2147483647` здесь — успешная полезная нагрузка: граница
+callback→native приняла его в success-ветви stub (stage 11 достижим
+только при `code==0`), а граница native→caller доставила его получателю
+с `outcome=0`. Для seed `-715827883` (`runs/run-registered-seed-715827883-extreme.log`)
+та же цепочка с payload `-2147483648` (прежнее missing-sentinel значение).
+Обычный контроль seed 7 → payload 22 на обеих границах. Все receivers
+связаны одним pid/osTid и invocation=1; значение не подставлено хостом —
+оно вычислено телом fixture и прослежено через генерированные adapter,
+stub, kernel и caller. Прежние seeds доказательством не считались: все
+прогоны свежие, в этом кандидате.
+---
+## 8. Пределы и не-заявки
+
+Доказан только выбранный сценарий: один eligible образец (identity
+kernel), один bound adapter (`Adjust`), целые `val`-форма, синхронно,
+один поток/процесс, одна машина/рантайм. Не заявляются и не
+засчитываются: различение `-21` в lend ABI (вне среза; шаг 51 его не
+доказывал), containment других типов исключений (узкий catch только
+controlled `InvalidOperationException`), async retired-token paths,
+concurrent ABA, cleanup под forced GC, статическое владение,
+исчерпывающий перебор всех `Int` (свойство разделения следует из
+представления в контракте/IR/IL; запуски упражняют прежние конфликтные
+значения и обычные). Принятые результаты шагов 26–51 сохраняют свои
+границы; #105 целиком открыт.
+---
+
+===== STEP 53 observation-step53.md =====
+## 5. Доказано выполнением vs не заявляется
+
+Доказано на упражнённом сценарии: ordinary call → entry-traces → guard
+acquire (ABI) → при несовместимом borrow ветвь отказа самого caller
+(`outcome=1`, dummy payload `0`) без kernel-запуска, без выдачи токена,
+без изменения буфера и без освобождения чужого borrow; при действительном
+borrow тот же ordinary caller запускает kernel ровно один раз и
+доставляет вычисленный `-21` как успех (`outcome=0`) на обоих caller в
+этом шаге (shared — сумма B; mutable — элемент 0 после delta `−31`),
+shared при этом не пишет, mutable обновляет исходный буфер на месте;
+release — exactly-once для выданных токенов и отсутствует для невыданных.
+Независимость решения от payload опирается на представление (generated
+сорс/IL: ветвь только по токену, присваивания outcome на обоих путях,
+ни одного сравнения payload и ни одного `-21` sentinel в generated/IR)
+плюс упражнённые payloads `360`/`15`/`10`/`-21` на успехе при `outcome=0`
+и dummy `0` при `outcome=1`; перебор всего диапазона `Int` не выполнялся и
+не нужен для этого вывода — различение по построению.
+
+Не заявляются и не засчитываются (по PLAN шага 53): различимость других
+кодов отказа lend guard (`-11`/`-12` — kernel-internal deny после входа;
+outcome-контракт их не меняет, разделяющая способность acquire-outcome к
+ним не переносится), async outcome / retired-token discrimination,
+containment других исключений, статическое владение/borrow-checker (токен
+— значение guard-таблицы), concurrent ABA, cleanup под forced GC.
+Сценарий однопоточный; проверяются перекрывающиеся сроки жизни
+заимствований, не гонка. ABI несёт только i64-адрес и i32
+token/len/delta: managed-ссылок через границу нет; память стабильная
+unmanaged (`AllocHGlobal`), pinning не нужен и не заявляется.
+---
+
+===== STEP 54 observation-step54.md =====
+# Observation — Step 54: отказы read/write guard после успешного acquire доставляются обычными generated callers, а успешные `-11`/`-12` остаются данными (#105, срез 105-S3)
+
+Статус документа: DO-свидетельство кандидата шага 54 при `N=54/r=1/n=1/3`
+для независимого CHECK (`105-LEND-GUARD-1..3`); вердикт не выносится.
+
+Критерии — `.pdca/issue-104-105/rv1/plan-step54-boundary.md`
+(sha256 `d6762c2f5fb4944a4eb49dc01d38b5fb2fff08bbaed95cb661bb1c400f48a50e`):
+`105-LEND-GUARD-1` (отдельно исполнены отказ read guard и отказ write guard
+после успешного acquire через обычные generated callers; guard реально
+отклоняет запрошенный доступ до чтения или записи; вызывающий получает
+соответствующий отказ; прямой guard probe, acquire-denied или
+подставленный итоговый статус не засчитываются),
+`105-LEND-GUARD-2` (на проверяемой границе success, read-denied,
+write-denied и acquire-denied различаются независимо от численного
+значения успешного `Int`; в реальных успешных вызовах сгенерированный
+kernel выдаёт `-11` и `-12`, вызывающий получает их как данные),
+`105-LEND-GUARD-3` (отклонённый доступ не выполняется; в проверенных путях
+заимствование и приобретённые ресурсы освобождаются однократно после
+последнего использования; сохраняются принятые shared/mutable и
+acquire-denied пути).
+
+Governing clause дословно: “Do not introduce a second production ownership implementation in FIR or require arbitrary Kotlin compatibility for newly specified Kolt semantics.”
+
+Основа: HEAD `458fbaa457fb2257262860fae98ac72449fd0be1`; шаг 53 закрыт и
+не переоткрывается; принято разделение success и acquire-denied на
+generated lend-границе (outcome отдельным каналом от Int payload,
+успешный `-21` как данные на обоих ordinary callers) — это отказ **до
+входа в kernel**. Пробы шага 46 показывали отказы read/write guard
+(`-11`/`-12` внутри kernel после входа), но не их доставку через обычных
+сгенерированных callers: в шаге 53 kernel-internal `-11`/`-12` по-прежнему
+возвращались payload'ом и caller засчитал бы их успехом. Шаг 54 продлевает
+разделение каналов на kernel-границу, чтобы тот же числовой код внутри
+kernel не определял исход у получателя. Полный #105 остаётся открытым.
+---
+## 5. Доказано выполнением vs не заявляется
+
+Доказано на упражнённом сценарии: ordinary call → entry-traces → guard
+acquire (ABI) → при несовместимом borrow ветвь acquire-отказа caller
+(`outcome=1`, dummy payload `0`) без kernel-запуска; при действительном
+borrow тот же ordinary caller запускает kernel ровно один раз и
+доставляет вычисленный payload как успех (`outcome=0`), включая прежние
+конфликтные `-11` (shared-сумма) и `-12` (mutable элемент 0) в этом шаге;
+read-guard и write-guard отказы **после** успешного acquire и входа в
+kernel доставляются хосту теми же ordinary callers как `outcome=2`/`3`
+через отдельный kernel-outcome канал, при этом guard отклоняет доступ до
+чтения/записи (IR-порядок check раньше вычисления адреса; снимки обоих
+буферов неизменны), а приобретённый токен освобождается ровно один раз
+после последнего использования. Независимость всех четырёх исходов от
+payload опирается на представление (generated сорс/IL: ветви только по
+токену и по `kernelOutcome`, ни одного сравнения payload и ни одного
+sentinel-литерала в generated/IR) плюс упражнённые payloads
+`360`/`15`/`-21`/`-11`/`-12` при `outcome=0` и dummy `0` при `outcome`
+`1`/`2`/`3`; перебор всего диапазона `Int` не выполнялся и не нужен для
+этого вывода — различение по построению.
+
+Не заявляются и не засчитываются (по PLAN шага 54): async retired-token
+discrimination, containment других исключений, статическое
+владение/borrow-checker (токен — значение guard-таблицы), concurrent
+ABA, cleanup под forced GC, обращение к освобождённой памяти (проверяется
+guard до запрещённого доступа, буферы живы на всём протяжении). Сценарий
+однопоточный; проверяются перекрывающиеся сроки жизни заимствований и
+нарушения границ внутри scope, не гонка. ABI несёт только i64-адреса и
+i32 token/len/delta: managed-ссылок через границу нет; память стабильная
+unmanaged (`AllocHGlobal`), pinning не нужен и не заявляется.
+---
+
+===== STEP 55 observation-step55.md =====
+## 8. Пределы и не-заявки
+
+- Проверены только exercised порядки: ack-после-yield → gate →
+  continuation (after/fault/cancel), fast completed, obtain; два
+  payload-значения `-2147483647`/`-2147483648` успешны только в этих
+  запусках (seed/gate пары выше); другие порядки с этими payload,
+  миграция в новых сценариях, конкурентный ABA, cleanup под forced GC,
+  containment других исключений не заявляются и не проверялись.
+- Retired-контроль последователен: одна завершённая операция, затем
+  пробы её же идентичности; адрес не принуждался, конкурентное
+  переиспользование слота пула не проверялось (пределы шага 39
+  сохранены). Прежние входы с одним скалярным возвратом сукцессором не
+  сохраняются — проверяемый ABI шага 55 именно двухканальный.
+- Время операций не измерялось. Полный #105 остаётся открытым.
+---
+
+===== STEP 56 observation-step56.md =====
+## 3. Сохранённое состояние, Task-данные и нативная граница
+
+- Seed передаётся один раз в `caller(seed)` и живёт в сгенерированной
+  frame (`readValue(seed)`: `seed + task.await()`); resume-сегмент после
+  suspension перезагружает seed из frame и прибавляет извлечённый
+  результат того же Task. Связка видна в трассах: extract равен именно
+  gate (`-7`/`0`), stage=2 равен именно `seed+gate`, probe_after — та же
+  child frame, что probe_before (`tokenChildNow` равен child).
+- Нативная граница результата: успешная публикация — `stage=stage2
+  result=<payload>` + возвраты trampoline-входов с раздельными каналами:
+  ack-вход `ack_outcome=0 ack_payload=<payload>` (native caller получает
+  payload как данные с исходом success), `HOST_RESUME_OBSERVED
+  tokenResult=<payload>`, `RESULT cont… ack_payload=<payload>`.
+  Ранний continuation-trampoline до ack возвращает `trampoline_outcome=1`
+  с dummy payload 0 — значение не классифицируется и не доставляется
+  раньше времени ни в одном из четырёх запусков.
+- Отсутствие `stage=5` во всех четырёх запусках (deferred-ack ветка не
+  задействована: единственный claim — origin=2 на ack после
+  подтверждённого yield).
+---
+## 8. Пределы и не-заявки
+
+- Проверены только четыре сочетания `before`/`inline` ×
+  `-2147483647`/`-2147483648` (seed/gate пары §1) на библиотеке,
+  байт-в-байт принятой шага 55, плюс контроли `after`/fast/obtain.
+  Приёмка миграции A→B на `before`/`inline` не переносится и этим
+  шагом не заявляется; concurrent ABA, cleanup под forced GC и
+  containment других исключений не проверялись и не заявляются.
+- Retired-контроль последователен: одна завершённая операция, затем
+  пробы её же идентичности; адрес не принуждался (пределы шага 39/55
+  сохранены). Время операций не измерялось. Полный #105 остаётся открытым.
+---
+
+===== STEP 57 observation-step57.md =====
+## 8. Пределы и не-заявки
+
+Доказан только выбранный сценарий: один eligible образец (identity
+kernel шага 52), один bound adapter (`Adjust`), одно исключение
+(`System.FormatException` из fixture на seed 29), узкий catch только
+этого типа, синхронно, один поток/процесс, одна машина/рантайм.
+Не заявляются и не засчитываются: containment всех исключений CLR
+(узкий catch только `FormatException`; прочие типы вне области и не
+упражнялись), async отказные пути, missing-callback как целевой путь
+(только контроль outcome=2), concurrent ABA, cleanup под forced GC,
+статическое владение/borrow-checker, исчерпывающий перебор всех `Int`
+(свойство разделения следует из представления в контракте/IR/IL).
+Принятые результаты шагов 26–56 сохраняют свои границы; #105 целиком
+открыт.
+---
+
+===== STEP 58 observation-step58.md =====
+### 4b. Исправленная диагностика seed 41 (тот же сценарий, что негативный n=1)
+`evidence-round2/runs/run-diag-seed41-badmessage.log` (sha256 `25e1b536…`) —
+evidence-only тело (байт-в-байт то же, что в раунде 1: fixture sha256
+`4d537f03…`, host `f7bb2721…`) на неизменной кроме фикса сборке
+(diag-host ссылается на кандидатный DLL напрямую; bindings до/после равны,
+`evidence-round2/logs/diag-summary.log` sha256 `105ca558…`):
+
+`HANDLE_ACQUIRED` → LINK1 → stages 1/10 (seed 41) →
+`CALLBACK_ADAPTER_ENTER invocation=1 arg=41` →
+`DIAG_FIXTURE_THROW exceptionType=DiagProbe.BadMessageException` →
+`DIAG_MESSAGE_GETTER_ATTEMPT` (getter бросил второе
+`InvalidOperationException`) → **`CALLBACK_ADAPTER_CATCH
+exceptionType=DiagProbe.BadMessageException
+exceptionMessage=<message-getter-threw> outcome=1 payload=0`** →
+stage 12/13 dummy 0 (success-стадий нет) → `LINK5… outcome=1
+nativeReturned=true` → ровно один `DIAG_CALLER_FAULT_OBSERVED
+UnifiedFaultGenerated.MixedFaultException afterNativeReturn=true` →
+`CALLBACK_CLEARED count=1` → `HANDLE_RELEASED releaseCount=1
+beforeExit=true` → `RESULT=DIAG_COMPLETED seed=41 outcome=1 payload=0
+successResultWouldBe=124 observed=fault … handleAcquired=1
+handleReleased=1 callbackCleared=1`, **exit 0, stderr пуст**, один
+pid/osTid на throw/getter/catch/native/caller.
+
+Сравнение с базой n=1 (та же трасса до getter'а): на n=1 после
+`DIAG_MESSAGE_GETTER_ATTEMPT` процесс падал SIGABRT (exit=-6, unhandled
+стек в ContainedAdjust), маркеров catch/native/caller/cleanup не было.
+На n=2 тот же сценарий завершается штатно именно защищённым чтением.
+---
+## 8. Пределы и не-заявки
+
+Доказан исправленный сценарий: один образец (identity kernel), один bound
+adapter, общий handler с защищённым чтением `Message`, два fixture-типа
+(seed 29/30) + один диагностический тип с бросающим getter'ом (seed 41)
+на одной исправленной сборке, синхронно, один поток/процесс. Не
+заявляются: прочие бросающие diagnostic-аксессоры (`StackTrace`/`ToString`),
+фатальные отказы процесса, другие ABI-пути, общий CLR lowering, async-пути,
+конкурентное освобождение/ABA, forced-GC cleanup, статическое владение,
+исчерпывающий перебор типов исключений (общность следует из представления
+handler'а: один catch на `System.Exception` без type-name matching +
+защищённое чтение единственной диагностической операции на пути
+конверсии). Дефект n=1 закрыт этим фиксом только в границах-traces выше;
+вердикт принадлежит recheck CHECK. #105 целиком открыт.
+---
+
+===== STEP 59 observation-step59.md =====
+## 6. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(точные argv/cwd/exit/UTC/target в каждом логе `logs/`; caveat плана
+сохранён), dotnet 10.0.401, gcc 11.4.0, python3; target
+`x86_64-pc-linux-gnu`, host CPU znver3 (записано в env-логах).
+Bridge linked штатной gcc-командой runner без `-pthread`, как в
+шагах 26–36; переносимость за пределы этой среды не заявляется.
+Новых .NET API не вводилось (см. §1), Context7/MS Learn консультировался
+до изменения GC-кода по уже использованным API; codegraph — первым по
+production C#-символам (production не тронут и не является маршрутом;
+прототипный код под `.pdca/` вне индекса — факты сверены чтением и
+компилятором). Compatibility: `logs/compat-step59.log` (sha256
+`59ac49171fd51be8401807f07d3bf91ba10d945bf8baf604ac25046b2e277377`) +
+`logs/task-start-compat-step59.log` (sha256
+`3385a69ef2ee9231ff48b1c79036df01ed5572f1ba7e1efcb412fde03a911378`)
+PASS (backward-compatible; cumulative delta от task-start
+`a35bd10c…` — 58 коммитов, все пути под `.pdca/`). Артефакты шагов
+24–36 hash-checked неизменны (runner pins + verifier §1). Новых
+внешних зависимостей, provisioning, загрузок и sudo нет;
+production/normal-build/existing-tests не изменялись.
+
+**Не заявляется:** второй порядок (teardown wins) под forced GC;
+конкурентный ABA/переиспользование token; другие межпоточные
+комбинации; одновременное исполнение resume и destroy (только
+перекрытие интервалов попыток при сериализующем mutex); общая
+GC-нагрузка/стресс и немедленная сборка объекта Task; миграция по
+факту разных TIDs; concurrent completions независимых операций;
+общая потокобезопасность bridge-реестров вне проверенных путей;
+измерения; смешанный синхронный прототип. Полный #105 остаётся
+открытым.
+---
+
+===== STEP 60 observation-step60.md =====
+## 6. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(точные argv/cwd/exit/UTC/target в каждом логе `logs/`; caveat плана
+сохранён), dotnet 10.0.401, gcc 11.4.0, python3; target
+`x86_64-pc-linux-gnu`, host CPU znver3 (записано в env-логах).
+Bridge linked штатной gcc-командой runner без `-pthread`, как в
+шагах 26–36/59; переносимость за пределы этой среды не заявляется.
+Новых .NET API не вводилось (см. §1), Context7 консультировался до
+изменения GC-кода по уже использованным API; codegraph — первым по
+production C#-символам (production не тронут и не является маршрутом;
+прототипный код под `.pdca/` вне индекса — факты сверены чтением и
+компилятором). Compatibility: `logs/compat-step60.log` (sha256
+`f26f3576ffa7b5b46391181d834c9312fe90832267e803d483d031397698e320`) +
+`logs/task-start-compat-step60.log` (sha256
+`672bd97372d77434123384cc286f6e360a2ff73f1b05da396c61833dcf92ef25`)
+PASS (backward-compatible; cumulative delta от task-start
+`a35bd10c…` — все пути под `.pdca/`). Артефакты шагов 24–36/59
+hash-checked неизменны (runner pins + verifier §1). Новых внешних
+зависимостей, provisioning, загрузок и sudo нет;
+production/normal-build/existing-tests не изменялись.
+
+**Не заявляется:** конкурентный ABA/переиспользование token; общая
+потокобезопасность bridge-реестров вне проверенных путей; произвольные
+GC-порядки (проверен только порядок «close-win → forced GC → destroys →
+callback refusal»); одновременное исполнение resume и destroy (только
+перекрытие интервалов попыток при сериализующем mutex); размещение GC
+до close-win в этом срезе; общая GC-нагрузка/стресс и немедленная
+сборка объекта Task; миграция по факту разных TIDs; concurrent
+completions независимых операций; измерения; смешанный синхронный
+прототип. Полный #105 остаётся открытым.
+---
+
+===== STEP 61 observation-step61.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(точные argv/cwd/exit/UTC/target в каждом логе `logs/`; caveat плана
+сохранён), dotnet 10.0.401, gcc 11.4.0, python3; target
+`x86_64-pc-linux-gnu`. Context7 (`/websites/learn_microsoft_en-us_dotnet`:
+`TrySetException` пытается перевести underlying `Task<TResult>` в
+`Faulted` и привязать исключение; `Exception.Message` виртуально и
+переопределяется производными классами) консультировался до изменения
+fixture/host; codegraph консультировался первым по существующим C#-символам
+(production frontend не тронут и не является маршрутом; прототипный
+код под `.pdca/` в индекс production не входит — факты сверены
+чтением и компилятором). Compatibility:
+`logs/compat-step61.log` (sha256 `67176ad6…662522`) +
+`logs/task-start-compat-step61.log` (sha256 `c5942225…72ba0d53`) PASS
+(backward-compatible; cumulative delta от task-start `a35bd10c…` —
+все 8114 путей под `.pdca/`). Артефакты шагов 24–31 и 59–60
+hash-checked неизменны (runner pins + verifier §1). Новых внешних
+зависимостей, provisioning, загрузок и sudo нет;
+production/normal-build/existing-tests не изменялись.
+
+**Не заявляется:** fault при порядках до ack или inline; миграция
+корутины на fault-пути (continuation-поток B — наблюдаемое следствие
+claim-протокола шага 31, не миграционное доказательство шага 61);
+отмена на этом пути; прочие бросающие diagnostic-аксессоры
+(`StackTrace`, `ToString`, InnerException и т. п. — защищено только
+чтение `Message`); гонки completion/cancellation/release/destroy;
+ABA при переиспользовании адреса token; общая безопасность cleanup
+при forced GC; произвольный планировщик CLR вне сценария
+ack→faultdiag; измерения; смешанный прототип. Полный #105 остаётся
+открытым.
+---
+
+===== STEP 62 observation-step62.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(точные argv/cwd/exit/UTC/target в каждом логе `logs/`; caveat плана
+сохранён), dotnet 10.0.401, gcc 11.4.0, python3; target
+`x86_64-pc-linux-gnu`. Context7 (`/dotnet/runtime`:
+`RunContinuationsAsynchronously` — continuation никогда не исполняется
+inline на завершающем потоке, а планируется асинхронно;
+`TrySetException` переводит underlying Task в Faulted) консультировался
+до изменения async/Task harness; codegraph консультировался первым по
+существующим C#-символам (production frontend не тронут и не является
+маршрутом; прототипный код под `.pdca/` в индекс production не входит —
+факты сверены чтением и компилятором). Compatibility:
+`logs/compat-step62.log` (sha256
+`3a77cfe4ef3239416e3ff5ffe483f335ea9623dab13775cf4d34ca87d97b5e3a`) +
+`logs/task-start-compat-step62.log` (sha256
+`1e288c584a748deee69b7686aa226c7b775e98f84e0adacfcec747deabb627e9`) PASS
+(backward-compatible; cumulative delta от task-start `a35bd10c…` —
+все пути под `.pdca/`). Артефакты шагов 24–31 и 61 hash-checked
+неизменны (runner pins + verifier §1). Новых внешних зависимостей,
+provisioning, загрузок и sudo нет; production/normal-build/existing-tests
+не изменялись.
+
+**Не заявляется:** inline-fault delivery; миграция корутины на
+fault-пути (резюме на потоке A при ack-claim — наблюдаемое следствие
+claim-протокола, не миграционное доказательство шага 62); отмена на
+этом пути; прочие бросающие diagnostic-аксессоры (`StackTrace`,
+`ToString`, InnerException и т. п. — защищено только чтение `Message`);
+гонки completion/cancellation/release/destroy; ABA при
+переиспользовании адреса token; новые гарантии cleanup при forced GC;
+измерения; смешанный прототип. Полный #105 остаётся открытым.
+---
+
+===== STEP 63 observation-step63.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(точные argv/cwd/exit/UTC/target в каждом логе `logs/`; caveat плана
+сохранён), dotnet 10.0.401, gcc 11.4.0, python3; target
+`x86_64-pc-linux-gnu`. Context7 (`/dotnet/runtime`, консультировался до
+изменения async/registration harness): `ContinueWithCore` — если
+antecedent уже завершён, continuation не ставится в очередь, а
+`Run(canInlineContinuationTask: true)` вызывается немедленно, и при
+`ExecuteSynchronously` может выполниться до возврата из регистрации;
+`RunContinuations` вычисляет `canInlineContinuations` как false при
+`RunContinuationsAsynchronously` (continuation никогда не inline на
+завершающем потоке) и true без неё — отсюда выбор TCS без RCA в
+faultinline-фикстуре и с RCA в faultdiag-фикстуре; codegraph
+консультировался первым по существующим C#-символам (production
+frontend не тронут и не является маршрутом; прототипный код под
+`.pdca/` в индекс production не входит — факты сверены чтением и
+компилятором). Compatibility: `logs/compat-step63.log` (sha256
+`0055cf837d237736705ba5025d18819c7239416ec51ab90b75c1d9fed8e4f410`) +
+`logs/task-start-compat-step63.log` (sha256
+`ab6dcc744600cf0a88cb43dbad214044a8e02a690e83b3801ec74f99adee2e4d`)
+PASS (backward-compatible; cumulative delta от task-start `a35bd10c…` —
+все пути под `.pdca/`). Артефакты шагов 24–31, 56, 61 и 62 hash-checked
+неизменны (runner pins + verifier §1). Новых внешних зависимостей,
+provisioning, загрузок и sudo нет; production/normal-build/existing-tests
+не изменялись.
+
+**Не заявляется:** миграция корутины на fault-пути (resume на потоке A
+при ack-claim и inline-публикация на A — наблюдаемые следствия
+claim-протокола/порядки, не миграционное доказательство шага 63);
+приёмка A→B остаётся за сценарием шага 29 после подтверждённого yield,
+inline её не расширяет; отмена на этом пути; прочие бросающие
+diagnostic-аксессоры (`StackTrace`, `ToString`, `InnerException` и т. п.
+— защищено только чтение `Message`); гонки completion/cancellation/
+release/destroy; concurrent ABA при переиспользовании адреса token;
+новые гарантии cleanup при forced GC; измерения; смешанный прототип.
+Полный #105 остаётся открытым.
+---
+
+===== STEP 64 observation-step64.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями
+ (`$HOME/.local/llvm-14/usr/lib/llvm-14/bin/{opt,llc,llvm-config}`)
+с записанным `LD_LIBRARY_PATH=$L/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(где L выше) для извлечённых инструментов, rpath-caveat плана;
+dotnet 10.0.401 (`$HOME/.dotnet/dotnet`), gcc 11.4.0; target
+`x86_64-pc-linux-gnu`. Context7 (`/dotnet/runtime`:
+TCS с RunContinuationsAsynchronously — continuations никогда
+не выполняются inline на completing-потоке,
+`canInlineContinuations=false`, планируются асинхронно;
+ContinueWithCore + TaskScheduler.Default → thread pool)
+консультировался до изменения; codegraph первым по
+production C# (production не тронут и не маршрут; `.pdca`-
+прототип вне production-индекса, факты проверены чтением и
+компилятором). Provisioning/downloads/sudo не выполнялись.
+Compat: vs HEAD и cumulative vs task-start
+`a35bd10c25993937e578e981adc92c2c908fc7a4` PASS
+(backward-compatible; tracked-дельта только `.pdca/`).
+Артефакты шагов 24–31/56/61/62/63 hash-checked неизменны
+(runner pins + verifier §1). Не заявляется: миграция в
+before/inline (same-thread трассы шагами 62/63 приняты только
+как свои порядки), отмена на B и её различение, другие
+диагностические accessor, конкурентный ABA, cleanup под
+forced GC, измерения, миграция при каждом await. Полный #105
+остаётся открытым.
+---
+
+===== STEP 65 observation-step65.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями
+(`$HOME/.local/llvm-14/usr/lib/llvm-14/bin/{opt,llc,llvm-config}`)
+с записанным `LD_LIBRARY_PATH=$L/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(где L выше) для извлечённых инструментов, rpath-caveat плана;
+dotnet 10.0.401 (`$HOME/.dotnet/dotnet`), gcc 11.4.0; target
+`x86_64-pc-linux-gnu`. Context7 (`/dotnet/runtime`:
+TCS с RunContinuationsAsynchronously — continuations никогда
+не выполняются inline на completing-потоке,
+`canInlineContinuations=false`, планируются асинхронно;
+`TrySetCanceled(token)` переводит Task в Canceled)
+консультировался до изменения; codegraph первым по
+production C# (production не тронут и не маршрут; `.pdca`-
+прототип вне production-индекса, факты проверены чтением и
+компилятором). Provisioning/downloads/sudo не выполнялись.
+Compat: vs HEAD и cumulative vs task-start
+`a35bd10c25993937e578e981adc92c2c908fc7a4` PASS
+(backward-compatible; tracked-дельта только `.pdca/`).
+Артефакты шагов 24–32/64 hash-checked неизменны
+(runner pins + verifier §1). Не заявляется: миграция в
+before/inline, гонка отмены с completion, concurrent ABA,
+cleanup под forced GC, новые гарантии containment, миграция
+при каждом await. Полный #105 остаётся открытым.
+---
+
+===== STEP 66 observation-step66.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(точные argv/cwd/exit/UTC/target в каждом логе `logs/`; caveat плана
+сохранён), dotnet 10.0.401, gcc 11.4.0, python3; target
+`x86_64-pc-linux-gnu`. Context7 (`/dotnet/runtime`:
+`RunContinuationsAsynchronously` — continuation никогда не исполняется
+inline на завершающем потоке, а планируется асинхронно; `TrySetCanceled`
+переводит underlying Task в Canceled) консультировался до изменения
+async/cancellation harness; codegraph консультировался первым по
+существующим C#-символам (production frontend не тронут и не является
+маршрутом; прототипный код под `.pdca/` в индекс production не входит —
+факты сверены чтением и компилятором). Compatibility:
+`logs/compat-step66.log` (sha256
+`2fa98cd5a0cae3c6790f09d46350aa965eef0769b9f9c45ca59611be27dfe205`) +
+`logs/task-start-compat-step66.log` (sha256
+`807ee6f2f4d973f3a86fef7de2d54cc50cff33f9ffdcc10f27be79a66da2cddf`) PASS
+(backward-compatible; cumulative delta от task-start `a35bd10c…` —
+все пути под `.pdca/`). Артефакты шагов 24–32/64/65 hash-checked
+неизменны (runner pins + verifier §1). Новых внешних зависимостей,
+provisioning, загрузок и sudo нет; production/normal-build/existing-tests
+не изменялись.
+
+**Не заявляется:** inline cancellation; миграция корутины в
+`before`/`inline` (resume на потоке A при ack-claim — наблюдаемое
+следствие claim-протокола, не миграционное доказательство шага 66;
+A→B остаётся за отдельно проверенными сценариями `after`); новая гонка
+completion/cancellation; concurrent ABA; cleanup под forced GC;
+измерения; смешанный прототип. Полный #105 остаётся открытым.
+---
+
+===== STEP 67 observation-step67.md =====
+## 7. Среда, совместимость, границы
+
+Pinned user-local LLVM 14.0.0 абсолютными путями с
+`LD_LIBRARY_PATH=$HOME/.local/llvm-14/usr/lib/llvm-14/lib:$HOME/.local/llvm-14/usr/lib/x86_64-linux-gnu`
+(точные argv/cwd/exit/UTC/target в каждом логе `logs/`; caveat плана
+сохранён), dotnet 10.0.401, gcc 11.4.0, python3; target
+`x86_64-pc-linux-gnu`. Context7 (`/dotnet/runtime`, консультировался до
+изменения async/registration harness): `ContinueWith` с
+`ExecuteSynchronously` может выполнить continuation до возврата из
+`ContinueWith`, если antecedent уже завершён (`ContinueWithCore` →
+`Run(canInlineContinuationTask: true)`); TCS без
+`RunContinuationsAsynchronously` допускает inline continuations, а с ней
+`canInlineContinuations=false` и continuation никогда не исполняется
+inline на завершающем потоке — отсюда выбор TCS без RCA в
+cancelinline-фикстуре и с RCA в cancel-фикстуре; codegraph
+консультировался первым по существующим C#-символам (production
+frontend не тронут и не является маршрутом; прототипный код под
+`.pdca/` в индекс production не входит — факты сверены чтением и
+компилятором). Compatibility: `logs/compat-step67.log` (sha256
+`bc8bc1a2918cee796ce23a3832b2f8b506f64ef0bff63facf011f01ed7ef3f72`) +
+`logs/task-start-compat-step67.log` (sha256
+`cddf5f21d00f2ce7a32d7aea219fcb322f25a012025434e51f7f66577087f17b`)
+PASS (backward-compatible; cumulative delta от task-start `a35bd10c…` —
+все пути под `.pdca/`). Артефакты шагов 24–32/64/65/66 hash-checked
+неизменны (runner pins + verifier §1). Новых внешних зависимостей,
+provisioning, загрузок и sudo нет; production/normal-build/existing-tests
+не изменялись.
+
+**Не заявляется:** миграция корутины в `before`/`inline` (resume на
+потоке A при ack-claim и inline-публикация на A — наблюдаемые следствия
+claim-протокола/порядки, не миграционное доказательство шага 67; inline
+TID доказывает порядок регистрации, не перенос корутины); прогресс loop
+в `before`; новая гонка completion/cancellation; concurrent ABA;
+cleanup под forced GC; измерения; смешанный прототип. Полный #105
+остаётся открытым.
+---

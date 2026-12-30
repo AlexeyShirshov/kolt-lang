@@ -1,0 +1,91 @@
+PASS plan-sha 
+PASS git-head f61ca1d8cb7c9216861c04741368175669532bd6
+PASS step26-pin-compiler/kolt_task_native.py 
+PASS step26-pin-observation-step26.md 
+PASS step26-pin-fixture-pending/Reader.cs 
+PASS step26-pin-host/Program.cs 
+PASS step26-pin-bridge/bridge.c 
+PASS step25-pin-compiler/kolt_native.py 
+PASS step25-pin-observation-step25.md 
+PASS step25-pin-samples/v1-compute.kolt 
+PASS step24-pin-fixture/Reader.cs 
+PASS step24-pin-fixture/out/InteropProbe.dll 
+PASS metadata-completed-resolved ('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-pending-resolved ('000015123d0108', 1, 15, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-step24-resolved ('00001512390108', 1, 14, 'Task`1', 'System.Threading.Tasks', '08', True, True)
+PASS metadata-resolved-identity-equal 
+PASS descriptor-fields 
+PASS kolt-readvalue-await 
+PASS kolt-caller-direct-unmarked 
+PASS capability-readvalue-direct 
+PASS capability-caller-propagated 
+PASS capability-obtain-none 
+PASS ir-capability-comments 
+PASS ir-no-coro-intrinsics 
+PASS ir-readvalue-fastpath-order indices=[50, 97, 151, 256, 308, 475, 496]
+PASS ir-readvalue-pending-trap 
+PASS ir-readvalue-seed-plus-value 
+PASS ir-caller-calls-readvalue 
+PASS ir-obtain-task-only 
+PASS nocall-capability-all-false caller propagates from readValue in both variants; only readValue await differs
+PASS nm-object 
+PASS nm-lib-exports 
+PASS objdump-calls 
+PASS run-fastawait-001-exit0 
+PASS run-fastawait-001-order indices=[267, 352, 480, 572, 617, 835, 1032, 1130, 1353, 1490, 2599, 2667, 2914]
+PASS run-fastawait-001-no-fail-no-pending 
+PASS run-fastawait-001-counts 
+PASS run-fastawait-001-single-thread threads=['1', '1', '1', '1', '1']
+PASS run-fastawait-001-exactly-once 
+PASS run-fastawait-002-exit0 
+PASS run-fastawait-002-order indices=[267, 352, 480, 572, 617, 835, 1032, 1130, 1353, 1490, 2599, 2667, 2914]
+PASS run-fastawait-002-no-fail-no-pending 
+PASS run-fastawait-002-counts 
+PASS run-fastawait-002-single-thread threads=['1', '1', '1', '1', '1']
+PASS run-fastawait-002-exactly-once 
+PASS run-fastawait-003-exit0 
+PASS run-fastawait-003-order indices=[267, 352, 480, 572, 617, 835, 1032, 1130, 1353, 1490, 2599, 2667, 2914]
+PASS run-fastawait-003-no-fail-no-pending 
+PASS run-fastawait-003-counts 
+PASS run-fastawait-003-single-thread threads=['1', '1', '1', '1', '1']
+PASS run-fastawait-003-exactly-once 
+PASS run-fastawait-seed0-exit0 
+PASS run-fastawait-seed0-order indices=[267, 352, 480, 572, 617, 835, 1032, 1130, 1353, 1490, 2599, 2667, 2914]
+PASS run-fastawait-seed0-no-fail-no-pending 
+PASS run-fastawait-seed0-counts 
+PASS run-fastawait-seed0-single-thread threads=['1', '1', '1', '1', '1']
+PASS run-fastawait-seed0-exactly-once 
+PASS run-fastawait-seed10-exit0 
+PASS run-fastawait-seed10-order indices=[268, 353, 481, 574, 619, 837, 1034, 1132, 1355, 1492, 2601, 2669, 2916]
+PASS run-fastawait-seed10-no-fail-no-pending 
+PASS run-fastawait-seed10-counts 
+PASS run-fastawait-seed10-single-thread threads=['1', '1', '1', '1', '1']
+PASS run-fastawait-seed10-exactly-once 
+PASS run-obtain-exit0 
+PASS run-obtain-order indices=[477, 611, 783, 861, 1178, 1353, 1480, 1612, 1747, 1914]
+PASS run-obtain-no-await-ops 
+PASS pending-control-exit87 
+PASS pending-control-order indices=[615, 839, 998]
+PASS pending-control-no-extraction-no-return 
+PASS single-managed-call-site 
+PASS bridge-no-clr-call 
+PASS no-registration-wait-poll-tokens []
+PASS result-read-once-after-completed-check 
+PASS root-is-strong-gchandle-normal 
+PASS bridge-pending-trap-exit87 
+PASS sens-compile-argv-identical 
+PASS sens-call-run 
+PASS sens-nocall-run 
+PASS sens-summary-counts 
+PASS sens-ir 
+PASS int-result='19' expect 
+PASS int-result='-7' expect 
+PASS int-result='51' expect 
+PASS int-result='11' expect 
+PASS unsupported-count rows=8
+PASS unsupported-all-rejected 
+PASS first-opt-failure-preserved 
+PASS first-obtain-usage-failure-preserved 
+PASS compat-compat-step27.log 
+PASS compat-task-start-compat-step27.log 
+verify 90/90 PASS

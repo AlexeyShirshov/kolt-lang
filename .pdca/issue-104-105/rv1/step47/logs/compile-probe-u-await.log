@@ -1,0 +1,10 @@
+# run compile-probe-u-await.log
+recorded_utc_start=2026-12-28T00:39:29Z
+recorded_utc_end=2026-12-28T00:39:29Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/compiler/kolt_fault_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/samples/u-await.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/probe-u-await.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/metadata-descriptor.json', '--managed-out', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step47/build/probe-managed-u-await']
+exit=1
+--- stdout ---
+
+--- stderr ---
+unsupported: unsupported construct: the 'suspend' modifier is outside the synchronous subset

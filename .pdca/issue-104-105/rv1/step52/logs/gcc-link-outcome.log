@@ -1,0 +1,9 @@
+# run gcc-link-outcome.log
+recorded_utc_start=2026-12-28T01:46:32Z
+recorded_utc_end=2026-12-28T01:46:32Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/usr/bin/gcc', '-O2', '-std=c11', '-Wall', '-Wextra', '-Werror', '-shared', '-fPIC', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/bridge/bridge.c', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/outcome.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/liboutcome.so']
+exit=0
+--- stdout ---
+
+--- stderr ---

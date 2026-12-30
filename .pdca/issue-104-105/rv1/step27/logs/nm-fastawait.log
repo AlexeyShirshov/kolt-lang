@@ -1,0 +1,17 @@
+# run nm-fastawait.log
+recorded_utc_start=2026-12-27T18:04:23Z
+recorded_utc_end=2026-12-27T18:04:23Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/fastawait.o']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=0
+--- stdout ---
+0000000000000060 T caller
+                 U kolt_clr_pending_unsupported
+                 U kolt_clr_reader_read_async
+                 U kolt_clr_task_is_completed
+                 U kolt_clr_task_release
+                 U kolt_clr_task_result_i32
+0000000000000070 T obtainTask
+0000000000000000 T readValue
+--- stderr ---

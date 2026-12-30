@@ -1,0 +1,14 @@
+# step38 canonical + cost summary recorded_utc=2026-12-27T21:23:12Z
+processesPerMode=200 warmupObtainsPerProcess=30 (excluded by snapshot)
+fastcompleted-seed7 exit=0 ok=True result_line=RESULT=OK mode=fastcompleted result=42 seed=7 invocations=1 bridgeRead=1 bridgeRegister=0 claim=0 destroys=2 tokenRelease=1/0 retiredResume=-2147483648 retiredAck=-2147483648 retiredClaim=0
+after-seed7 exit=0 ok=True result_line=RESULT=OK mode=after result=42 seed=7 invocations=1 bridgeRead=1 bridgeIsCompleted=1 bridgeResult=1 bridgeRelease=1 bridgeRegister=1 bridgeIsFaulted=1 bridgeFaultCode=0 continuationEnter=1 claim=1 origin=1 resume_count=1 ack_result=-2147483647 destroys=2 tokenRelease=1/0 retiredResume=-2147483648 retiredAck=-2147483648 retiredClaim=1 loopDispatched=3 allocRoots=1 releaseCount=1 aTid=706847 beforeTid=706847 afterTid=706848 probeBeforeSeq=1 probeAfterSeq=1 aAliveAtAfter=1 aAliveAtContinuationEnter=1 faultKind=0 faultCode=0 faultExtracts=0 resultExtracts=1 faultType= faultMessage= bridgeIsCanceled=1 bridgeCancelCode=0 outcomeKind=0 outcomeCode=0 cancelFlag=0 cancelCode=0 cancelExtracts=0 raceSuccessRet=-1 raceCancelRet=-1 raceSuccessOsTid=-1 raceCancelOsTid=-1 gcCompleted=0 gcGen0Delta=0 gcGen1Delta=0 gcGen2Delta=0 gcGen2BeforeCollect=-1 gcGen2AfterCollect=-1 ownTeardownRet=-999 ownTeardownOsTid=-1 ownTeardownJoined=False ownershipStateAfterResume=3
+obtain exit=0 ok=True result_line=RESULT=OK mode=obtain handle=1 invocations=1 bridgeRead=1 allocRoots=1 releaseCount=1
+cost-await-completed exit=0 ok=True result_line=confirmed=200/200 gcMin=120 gcMedian=120 gcMax=120
+cost-await-pending exit=0 ok=True result_line=confirmed=200/200 gcMin=368 gcMedian=392 gcMax=608
+cost-obtain-completed exit=0 ok=True result_line=confirmed=200/200 gcMin=120 gcMedian=120 gcMax=472
+cost-obtain-pending exit=0 ok=True result_line=confirmed=200/200 gcMin=144 gcMedian=144 gcMax=560
+note: per-process logs under logs/cost-runs/; denominators are confirmed successful single operations after warmup; startup/compile excluded by in-process snapshot
+costvals mode=await-completed n=200 min=120 median=120 max=120 mean=120.000 distinct=1
+costvals mode=await-pending n=200 min=368 median=392 max=608 mean=392.920 distinct=4
+costvals mode=obtain-completed n=200 min=120 median=120 max=472 mean=123.480 distinct=4
+costvals mode=obtain-pending n=200 min=144 median=144 max=560 mean=146.080 distinct=2

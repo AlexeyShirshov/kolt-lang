@@ -1,0 +1,10 @@
+# run compile-u-await.log
+recorded_utc_start=2026-12-27T17:41:19Z
+recorded_utc_end=2026-12-27T17:41:19Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/compiler/kolt_task_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/samples/u-await.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/build/u-await.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/build/metadata-descriptor.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported construct: member access after 'task' (e.g. await) is outside the subset: obtaining a Task must not await it (in u-await.kolt)

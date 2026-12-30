@@ -1,0 +1,27 @@
+# step58 corrective diagnostic summary (round 2) recorded_utc=2026-12-28T03:20:19Z
+action=step58-callback-fault-diagnostic corrective-round2 (same seed-41 scenario; n=1 negative preserved)
+diag_run_exit=0 (factual; negative means terminated by signal, -6=SIGABRT -11=SIGSEGV)
+diag_run_stderr_empty=True diag_run_stderr_chars=0
+candidate_bindings_unchanged=True
+diag_generated_dll_copy_matches_candidate=True
+candidate_generated_dll_sha256=02a4da020abb0d18dd01be39b58e8daa3615eb352176b32d38e055832c993015
+candidate_libunifiedfault_sha256=499d408d76a8a08c76788d3c0fafdd58ffc0e29ab883e75fc44bd0716009e5c0
+candidate_managedcaller_cs_sha256=e010b64ede8296ab808ce8d11cdcdbce9b7636d2949ec8acf8b69d8a2ced864b
+diag_fixture_cs_sha256=4d537f03257489bef0fafcb3f366eec827edf3193e25a309f8eb89357867a629
+diag_host_cs_sha256=f7bb27211082bf01011c8cf60684cfef628087adabbce2342602dc892c9d6832
+marker_counts (factual presence in diag stdout; no verdict here):
+count[DIAG_FIXTURE_ENTER]=1
+count[DIAG_FIXTURE_THROW]=1
+count[CALLBACK_ADAPTER_ENTER]=1
+count[CALLBACK_ADAPTER_CATCH]=1
+count[DIAG_MESSAGE_GETTER_ATTEMPT]=1
+count[NATIVE_TRACE callId=1 stage=12]=1
+count[NATIVE_TRACE callId=1 stage=13]=1
+count[LINK5_MANAGED_CALLER_ERROR_RETURN]=1
+count[DIAG_CALLER_FAULT_OBSERVED]=1
+count[DIAG_CALLER_UNEXPECTED_OBSERVED]=0
+count[LOADER_RETURN]=0
+count[RESULT=DIAG_COMPLETED]=1
+count[CALLBACK_CLEARED]=1
+count[HANDLE_RELEASED]=1
+note: already-proven Format/InvalidOperation candidate runs were NOT repeated; exactly one diagnostic run (seed 41) was executed in this round

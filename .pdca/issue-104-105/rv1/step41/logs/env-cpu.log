@@ -1,0 +1,8 @@
+argv=['bash', '-c', "grep -m1 'model name' /proc/cpuinfo; nproc; uname -a"]
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-27T22:41:27Z
+env_overrides={'LD_LIBRARY_PATH': '/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu'}
+---
+model name	: AMD Ryzen 7 5800HS with Radeon Graphics
+8
+Linux alex-asus 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux

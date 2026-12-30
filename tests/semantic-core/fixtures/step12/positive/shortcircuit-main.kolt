@@ -1,0 +1,25 @@
+fun mark(): Boolean {
+    println(7)
+    return true
+}
+
+fun probe(): Int {
+    var score = 0
+    if (false && mark()) {
+        score = score + 100
+    }
+    if (true || mark()) {
+        score = score + 10
+    }
+    if (true && mark()) {
+        score = score + 1
+    }
+    if (false || mark()) {
+        score = score + 1000
+    }
+    return score
+}
+
+fun main(): Unit {
+    println(probe())
+}

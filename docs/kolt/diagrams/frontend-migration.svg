@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="697" viewBox="0 0 800 697" role="img" aria-labelledby="title desc">
+  <title id="title">Frontend migration</title>
+  <desc id="desc">Legacy Kotlin/JVM and opt-in .NET paths share BIR/CIR/CIL. Reference metadata feeds each frontend; no silent fallback.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#728398"/></marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#218775"/></marker>
+  </defs>
+  <rect width="800" height="697" rx="14" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="30" y="36" text-anchor="start" font-size="22" font-weight="700" fill="#17283b">Frontend migration</text>
+    <text x="30" y="58" text-anchor="start" font-size="13" font-weight="400" fill="#4e6074">0.2.0: explicit frontend choice and shared backend</text>
+    <rect x="45" y="82" width="710" height="62" rx="9" fill="#eef8f6" stroke="#218775" stroke-width="1.5"/>
+    <text x="400" y="107" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">Kolt SDK / driver</text>
+    <text x="400" y="127" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Resolved compile references · matching stdlib · explicit choice</text>
+    <path d="M220 144 V163" fill="none" stroke="#728398" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M580 144 V163" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#teal)"/>
+    <rect x="45" y="169" width="350" height="62" rx="9" fill="#f1f5fa" stroke="#95a6b9" stroke-width="1.5"/>
+    <text x="220" y="194" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">KLIB metadata view</text>
+    <text x="220" y="214" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">dll2klib + frontend stdlib KLIB</text>
+    <rect x="405" y="169" width="350" height="62" rx="9" fill="#eef8f6" stroke="#218775" stroke-width="1.5"/>
+    <text x="580" y="194" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">Direct declaration metadata</text>
+    <text x="580" y="214" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Exact CLR refs + versioned source facts</text>
+    <path d="M220 231 V250" fill="none" stroke="#728398" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M580 231 V250" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#teal)"/>
+    <rect x="45" y="256" width="350" height="68" rx="9" fill="#f1f5fa" stroke="#95a6b9" stroke-width="1.5"/>
+    <text x="220" y="281" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">Legacy Kotlin / JVM</text>
+    <text x="220" y="301" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Kotlin (default) · source + KLIB</text>
+    <rect x="405" y="256" width="350" height="68" rx="9" fill="#eef8f6" stroke="#218775" stroke-width="1.5"/>
+    <text x="580" y="281" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">New C# / .NET frontend</text>
+    <text x="580" y="301" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">DotNet (opt-in) · source + metadata</text>
+    <path d="M220 324 V347 H335 V364" fill="none" stroke="#728398" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M580 324 V347 H465 V364" fill="none" stroke="#218775" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#teal)"/>
+    <rect x="135" y="370" width="530" height="62" rx="9" fill="#f1f5fa" stroke="#95a6b9" stroke-width="1.5"/>
+    <text x="400" y="395" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">BIR → bir2cir → CIR → ilemit</text>
+    <text x="400" y="415" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Same selected target references; shared optimized backend</text>
+    <path d="M400 432 V451" fill="none" stroke="#728398" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="135" y="457" width="530" height="62" rx="9" fill="#f1f5fa" stroke="#95a6b9" stroke-width="1.5"/>
+    <text x="400" y="482" text-anchor="middle" font-size="17" font-weight="600" fill="#17283b">.NET assembly</text>
+    <text x="400" y="502" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Runtime stdlib and copy-local dependencies</text>
+    <rect x="45" y="545" width="710" height="100" rx="8" fill="#f7fcfb" stroke="#218775" stroke-dasharray="6 5"/>
+    <text x="400" y="570" text-anchor="middle" font-size="16" font-weight="600" fill="#17283b">No silent fallback between frontends</text>
+    <text x="400" y="592" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">The opt-in path does not invoke koltc, Gradle, Java or KLIB projection.</text>
+    <text x="400" y="615" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Remaining JVM: legacy compiler, stdlib source bootstrap, ANTLR regeneration.</text>
+    <text x="400" y="670" text-anchor="middle" font-size="12" font-weight="400" fill="#4e6074">Default cutover requires feature, metadata, bootstrap and performance gates.</text>
+  </g>
+</svg>

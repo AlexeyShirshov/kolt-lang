@@ -1,0 +1,352 @@
+# Step 13 run 003: accepted object + successor adapter/host; REAL libuv async callback error inside generated coroutine + same-binary success and injected-reject controls
+run_id=step13-run-003
+started_utc=2026-12-27T12:43:20Z
+ended_utc=2026-12-27T12:43:21Z
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105 (git rev-parse --show-toplevel exit 0: /home/alex/sources/kolt-lang-worktrees/issue-104-105)
+head=e06c06e0ef79569ed3dea6467b2d25c168ad498a (exit 0) branch=experiment/104-105-native-async (exit 0)
+gpp_version='g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0' (exit 0)
+uname_m='x86_64' (exit 0)
+llvm_config_version='14.0.0' (exit 0) llvm_bin=/home/alex/.local/llvm-14/usr/lib/llvm-14/bin LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+input_sha256:
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o sha256=c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step9/src/gen.cpp sha256=8f0a96934b0c2b5696ad5205c7527e1026d47b50e9d1ace629dcb54cea95eca3
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step9/ir/post-lowering.ll sha256=7f7fbbc179b8e4b2ed1fcbfe2965893dc917f89f340c77a5aa1992d4853c50df
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step12/src/host.cpp sha256=2dd57d25f45949904f69cab59f3c36befa8ce1336f34b676ef50463476da0e0c
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/src/host.cpp sha256=7c0433e1dcea4624db1e98f5c5c6f5cb9b37880a395ac45f2d63cdcc6ee0aab7
+  /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/plan-step13-boundary.md sha256=d06d890c334bc93a8c542fdeebb78d4cc0259c180e4e372ffb371cb2ce401648
+fixture=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/build/run-003/input.txt len=20 sha256=97f0dbc821cffe0e2ed58b77f208094bc0591a0d9d2a92e2388edae3b83c1a01 hex=6c696275762d686f73742d73746570322d6f6b0a seed=67 expected_byte=108
+inputdir=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/build/run-003/inputdir is_directory=True eisdir_rc=-21
+BUILD argv=['g++', '-std=c++20', '-O2', '-Wall', '-Wextra', '-Werror', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/src/host.cpp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/build/run-003/host', '-luv'] exit=0 timeout=False
+stdout:
+(empty)
+stderr:
+(empty)
+exe=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/build/run-003/host size=34840 sha256=4fdb7c94227696871c5bad93f0ab7072c755866cdc145881f1b631aba3e066ba
+HOST_ASYNC argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/build/run-003/host', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/build/run-003/inputdir', '67', '--async-read-error'] exit=1 timeout=False kind=expected-negative-real-async-error
+stdout:
+HOST_START loop_owner_tid=3785582 libuv_version=1.43.0 seed=67 op_ptr=0x5a6452dd5f90 buffer_ptr=0x5a6452dd64dd read_req_ptr=0x5a6452dd6168 inject_submit_failure=0 async_read_error=1
+EVENT seq=1 name=open_submit_returned tid=3785582 rc=0 req_ptr=0x5a6452dd5fb0
+EVENT seq=2 name=before_uv_run tid=3785582
+EVENT seq=3 name=open_callback tid=3785582 result=9 req_ptr=0x5a6452dd5fb0
+EVENT seq=4 name=open_cleanup tid=3785582 count=1 req_ptr=0x5a6452dd5fb0
+EVENT seq=5 name=suspend_read_call_begin tid=3785582 seed=67 op_ptr=0x5a6452dd5f90 buf_ptr=0x5a6452dd64dd file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3785582 buf_ptr=0x5a6452dd64dd buffer_ptr=0x5a6452dd64dd buf_is_buffer=1 op_ptr=0x5a6452dd5f90 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3785582 rc=0 source=LIBUV libuv_called=1 req_ptr=0x5a6452dd6168 op_ptr=0x5a6452dd5f90 file=9
+EVENT seq=8 name=suspend_read_returned tid=3785582 handle_ptr=0x5a6452dd7c90 done=0 op_ptr=0x5a6452dd5f90
+EVENT seq=9 name=yield_confirmed tid=3785582 handle_ptr=0x5a6452dd7c90 op_ptr=0x5a6452dd5f90 read_req_ptr=0x5a6452dd6168
+EVENT seq=10 name=read_callback tid=3785582 result=-21 req_ptr=0x5a6452dd6168 op_ptr=0x5a6452dd5f90
+EVENT seq=11 name=read_cleanup tid=3785582 count=1 req_ptr=0x5a6452dd6168
+EVENT seq=12 name=outcome_published tid=3785582 tag=2 count=0 first_byte=0 error_rc=-21 op_ptr=0x5a6452dd5f90
+EVENT seq=13 name=resume_begin tid=3785582 handle_ptr=0x5a6452dd7c90 op_ptr=0x5a6452dd5f90
+EVENT seq=14 name=adapter_outcome_tag_call tid=3785582 value=2 call_count=1 op_ptr=0x5a6452dd5f90
+EVENT seq=15 name=adapter_store_result_valid tid=3785582 value=0 call_count=1 op_ptr=0x5a6452dd5f90
+EVENT seq=16 name=resume_end tid=3785582 handle_ptr=0x5a6452dd7c90 done=1 op_ptr=0x5a6452dd5f90
+EVENT seq=17 name=buffer_reusable_after_completion tid=3785582 buffer_ptr=0x5a6452dd64dd req_ptr=0x5a6452dd6168
+EVENT seq=18 name=destroy_begin tid=3785582 handle_ptr=0x5a6452dd7c90 done=1
+EVENT seq=19 name=destroy_end tid=3785582 handle_ptr=0x5a6452dd7c90
+EVENT seq=20 name=close_submit_returned tid=3785582 rc=0 file=9 req_ptr=0x5a6452dd6320
+EVENT seq=21 name=close_callback tid=3785582 result=0 req_ptr=0x5a6452dd6320
+EVENT seq=22 name=close_cleanup tid=3785582 count=1 req_ptr=0x5a6452dd6320
+UV_RUN_RC=0
+MODE=native_async_error_generated_coroutine
+SEED=67
+HANDLE_PTR=0x5a6452dd7c90
+FRAME_DONE_BEFORE_RESUME=0
+FRAME_DONE_AT_RAMP_RETURN=0
+FRAME_DONE_AFTER_RESUME=1
+YIELD_CONFIRMED=1
+TERMINAL_REJECT_DETECTED=0
+SUBMIT_SOURCE=LIBUV
+SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=0
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=-21
+READ_N=-1
+READ_HEX=
+COPIED_COUNT=0
+OUTCOME_TAG=2
+OUTCOME_ERROR_RC=-21
+READ_CALLBACK_ERROR=1
+ASYNC_ERROR_NAME=EISDIR
+ASYNC_READ_ERROR_MODE=1
+OUTCOME_COUNT=0
+COPIED_FIRST_BYTE=0
+RESUME_COUNT=1
+DESTROY_COUNT=1
+GENERATED_CLEANUP_CALLS=0
+PUBLISH_REJECTED_CALLS=0
+PUBLISH_REJECTED_RC=0
+TAG_GETTER_CALLS=1
+COUNT_GETTER_CALLS=0
+FIRST_GETTER_CALLS=0
+STORE_VALID_COUNT=1
+RESULT_VALID_STORED=0
+OPEN_CLEANUP_COUNT=1
+READ_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=FAIL_ASYNC_READ_ERROR_FROM_GENERATED failure=real libuv async read error in callback; generated continuation handles it after the single resume
+LOOP_CLOSE_RC=0
+
+stderr:
+(empty)
+HOST_SUCCESS argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/build/run-003/host', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/build/run-003/input.txt', '67'] exit=0 timeout=False kind=success-control-same-binary
+stdout:
+HOST_START loop_owner_tid=3785587 libuv_version=1.43.0 seed=67 op_ptr=0x62e3c6897f90 buffer_ptr=0x62e3c68984dd read_req_ptr=0x62e3c6898168 inject_submit_failure=0 async_read_error=0
+EVENT seq=1 name=open_submit_returned tid=3785587 rc=0 req_ptr=0x62e3c6897fb0
+EVENT seq=2 name=before_uv_run tid=3785587
+EVENT seq=3 name=open_callback tid=3785587 result=9 req_ptr=0x62e3c6897fb0
+EVENT seq=4 name=open_cleanup tid=3785587 count=1 req_ptr=0x62e3c6897fb0
+EVENT seq=5 name=suspend_read_call_begin tid=3785587 seed=67 op_ptr=0x62e3c6897f90 buf_ptr=0x62e3c68984dd file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3785587 buf_ptr=0x62e3c68984dd buffer_ptr=0x62e3c68984dd buf_is_buffer=1 op_ptr=0x62e3c6897f90 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3785587 rc=0 source=LIBUV libuv_called=1 req_ptr=0x62e3c6898168 op_ptr=0x62e3c6897f90 file=9
+EVENT seq=8 name=suspend_read_returned tid=3785587 handle_ptr=0x62e3c6899c90 done=0 op_ptr=0x62e3c6897f90
+EVENT seq=9 name=yield_confirmed tid=3785587 handle_ptr=0x62e3c6899c90 op_ptr=0x62e3c6897f90 read_req_ptr=0x62e3c6898168
+EVENT seq=10 name=read_callback tid=3785587 result=20 req_ptr=0x62e3c6898168 op_ptr=0x62e3c6897f90
+EVENT seq=11 name=read_bytes_copied tid=3785587 count=20 first_byte=108 buffer_ptr=0x62e3c68984dd req_ptr=0x62e3c6898168
+EVENT seq=12 name=read_cleanup tid=3785587 count=1 req_ptr=0x62e3c6898168
+EVENT seq=13 name=outcome_published tid=3785587 tag=1 count=20 first_byte=108 error_rc=0 op_ptr=0x62e3c6897f90
+EVENT seq=14 name=resume_begin tid=3785587 handle_ptr=0x62e3c6899c90 op_ptr=0x62e3c6897f90
+EVENT seq=15 name=adapter_outcome_tag_call tid=3785587 value=1 call_count=1 op_ptr=0x62e3c6897f90
+EVENT seq=16 name=adapter_outcome_count_call tid=3785587 value=20 call_count=1 op_ptr=0x62e3c6897f90
+EVENT seq=17 name=adapter_copied_first_byte_call tid=3785587 value=108 call_count=1 op_ptr=0x62e3c6897f90
+EVENT seq=18 name=adapter_store_result_valid tid=3785587 value=1 call_count=1 op_ptr=0x62e3c6897f90
+EVENT seq=19 name=resume_end tid=3785587 handle_ptr=0x62e3c6899c90 done=1 op_ptr=0x62e3c6897f90
+EVENT seq=20 name=buffer_reusable_after_completion tid=3785587 buffer_ptr=0x62e3c68984dd req_ptr=0x62e3c6898168
+EVENT seq=21 name=destroy_begin tid=3785587 handle_ptr=0x62e3c6899c90 done=1
+EVENT seq=22 name=destroy_end tid=3785587 handle_ptr=0x62e3c6899c90
+EVENT seq=23 name=close_submit_returned tid=3785587 rc=0 file=9 req_ptr=0x62e3c6898320
+EVENT seq=24 name=close_callback tid=3785587 result=0 req_ptr=0x62e3c6898320
+EVENT seq=25 name=close_cleanup tid=3785587 count=1 req_ptr=0x62e3c6898320
+UV_RUN_RC=0
+MODE=native_run_generated_coroutine
+SEED=67
+HANDLE_PTR=0x62e3c6899c90
+FRAME_DONE_BEFORE_RESUME=0
+FRAME_DONE_AT_RAMP_RETURN=0
+FRAME_DONE_AFTER_RESUME=1
+YIELD_CONFIRMED=1
+TERMINAL_REJECT_DETECTED=0
+SUBMIT_SOURCE=LIBUV
+SUBMIT_RC=0
+INJECTED_RC=NOT_INJECTED
+LIBUV_RC=0
+READ_CALLBACK_COUNT=1
+READ_CALLBACK_RESULT=20
+READ_N=20
+READ_HEX=6c696275762d686f73742d73746570322d6f6b0a
+COPIED_COUNT=20
+OUTCOME_TAG=1
+OUTCOME_ERROR_RC=0
+READ_CALLBACK_ERROR=0
+ASYNC_ERROR_NAME=NONE
+ASYNC_READ_ERROR_MODE=0
+OUTCOME_COUNT=20
+COPIED_FIRST_BYTE=108
+RESUME_COUNT=1
+DESTROY_COUNT=1
+GENERATED_CLEANUP_CALLS=0
+PUBLISH_REJECTED_CALLS=0
+PUBLISH_REJECTED_RC=0
+TAG_GETTER_CALLS=1
+COUNT_GETTER_CALLS=1
+FIRST_GETTER_CALLS=1
+STORE_VALID_COUNT=1
+RESULT_VALID_STORED=1
+OPEN_CLEANUP_COUNT=1
+READ_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=OK
+LOOP_CLOSE_RC=0
+
+stderr:
+(empty)
+HOST_REJECT argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/build/run-003/host', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/build/run-003/input.txt', '67', '--inject-read-submit-failure'] exit=1 timeout=False kind=expected-negative-injected-reject-control
+stdout:
+HOST_START loop_owner_tid=3785592 libuv_version=1.43.0 seed=67 op_ptr=0x5a9aa11d8f90 buffer_ptr=0x5a9aa11d94dd read_req_ptr=0x5a9aa11d9168 inject_submit_failure=1 async_read_error=0
+EVENT seq=1 name=open_submit_returned tid=3785592 rc=0 req_ptr=0x5a9aa11d8fb0
+EVENT seq=2 name=before_uv_run tid=3785592
+EVENT seq=3 name=open_callback tid=3785592 result=9 req_ptr=0x5a9aa11d8fb0
+EVENT seq=4 name=open_cleanup tid=3785592 count=1 req_ptr=0x5a9aa11d8fb0
+EVENT seq=5 name=suspend_read_call_begin tid=3785592 seed=67 op_ptr=0x5a9aa11d8f90 buf_ptr=0x5a9aa11d94dd file=9
+EVENT seq=6 name=adapter_submit_read_begin tid=3785592 buf_ptr=0x5a9aa11d94dd buffer_ptr=0x5a9aa11d94dd buf_is_buffer=1 op_ptr=0x5a9aa11d8f90 file=9
+EVENT seq=7 name=adapter_submit_read_returned tid=3785592 rc=-22 source=INJECTED libuv_called=0 req_ptr=0x5a9aa11d9168 op_ptr=0x5a9aa11d8f90 file=9
+EVENT seq=8 name=adapter_cleanup_request_once_from_generated tid=3785592 call_count=1 op_ptr=0x5a9aa11d8f90
+EVENT seq=9 name=read_cleanup tid=3785592 count=1 req_ptr=0x5a9aa11d9168
+EVENT seq=10 name=adapter_publish_submit_rejected_from_generated tid=3785592 rc=-22 call_count=1 op_ptr=0x5a9aa11d8f90
+EVENT seq=11 name=adapter_store_result_valid tid=3785592 value=0 call_count=1 op_ptr=0x5a9aa11d8f90
+EVENT seq=12 name=suspend_read_returned tid=3785592 handle_ptr=0x5a9aa11dac90 done=1 op_ptr=0x5a9aa11d8f90
+EVENT seq=13 name=terminal_submit_rejected_detected tid=3785592 handle_ptr=0x5a9aa11dac90 done=1 yield_confirmed=0 resume_count=0 read_callback_count=0 submit_source=INJECTED injected_rc=-22 op_ptr=0x5a9aa11d8f90
+EVENT seq=14 name=destroy_begin tid=3785592 handle_ptr=0x5a9aa11dac90 done=1
+EVENT seq=15 name=destroy_end tid=3785592 handle_ptr=0x5a9aa11dac90
+EVENT seq=16 name=buffer_reusable_after_completion tid=3785592 buffer_ptr=0x5a9aa11d94dd req_ptr=0x5a9aa11d9168
+EVENT seq=17 name=close_submit_returned tid=3785592 rc=0 file=9 req_ptr=0x5a9aa11d9320
+EVENT seq=18 name=close_callback tid=3785592 result=0 req_ptr=0x5a9aa11d9320
+EVENT seq=19 name=close_cleanup tid=3785592 count=1 req_ptr=0x5a9aa11d9320
+UV_RUN_RC=0
+MODE=native_reject_generated_coroutine_injected_submit
+SEED=67
+HANDLE_PTR=0x5a9aa11dac90
+FRAME_DONE_BEFORE_RESUME=1
+FRAME_DONE_AT_RAMP_RETURN=1
+FRAME_DONE_AFTER_RESUME=0
+YIELD_CONFIRMED=0
+TERMINAL_REJECT_DETECTED=1
+SUBMIT_SOURCE=INJECTED
+SUBMIT_RC=-22
+INJECTED_RC=-22
+LIBUV_RC=NOT_CALLED
+READ_CALLBACK_COUNT=0
+READ_CALLBACK_RESULT=0
+READ_N=-1
+READ_HEX=
+COPIED_COUNT=0
+OUTCOME_TAG=0
+OUTCOME_ERROR_RC=0
+READ_CALLBACK_ERROR=0
+ASYNC_ERROR_NAME=NONE
+ASYNC_READ_ERROR_MODE=0
+OUTCOME_COUNT=0
+COPIED_FIRST_BYTE=0
+RESUME_COUNT=0
+DESTROY_COUNT=1
+GENERATED_CLEANUP_CALLS=1
+PUBLISH_REJECTED_CALLS=1
+PUBLISH_REJECTED_RC=-22
+TAG_GETTER_CALLS=0
+COUNT_GETTER_CALLS=0
+FIRST_GETTER_CALLS=0
+STORE_VALID_COUNT=1
+RESULT_VALID_STORED=0
+OPEN_CLEANUP_COUNT=1
+READ_CLEANUP_COUNT=1
+CLOSE_CLEANUP_COUNT=1
+CLOSE_CALLBACK_COUNT=1
+BUFFER_REUSABLE_AFTER_COMPLETION=1
+ORDER_OK=1
+LOOP_ALIVE_AFTER_RUN=0
+RESULT=FAIL_SUBMIT_REJECTED_FROM_GENERATED failure=generated coroutine handled injected submit rejection; no read callback/resume expected
+LOOP_CLOSE_RC=0
+
+stderr:
+(empty)
+INSPECT llvm-nm -g --defined-only exit=0 timeout=False
+stdout:
+0000000000005000 R _IO_stdin_used
+00000000000040b0 W _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv
+00000000000040e0 W _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm
+0000000000008010 D __TMC_END__
+0000000000008010 B __bss_start
+0000000000008000 D __data_start
+0000000000008008 D __dso_handle
+0000000000008010 D _edata
+0000000000008050 B _end
+00000000000046a8 T _fini
+0000000000001000 T _init
+0000000000002790 T _start
+00000000000030a0 T adapter_cleanup_request_once
+0000000000002bc0 T adapter_copied_first_byte
+0000000000004360 T adapter_coro_done
+0000000000002b40 T adapter_outcome_count
+0000000000002ac0 T adapter_outcome_tag
+0000000000002a40 T adapter_publish_submit_rejected
+0000000000004370 T adapter_resume_or_destroy
+0000000000002c40 T adapter_store_result_valid
+0000000000002880 T adapter_submit_read
+0000000000008000 W data_start
+00000000000011e0 T main
+0000000000008040 B stderr@GLIBC_2.2.5
+0000000000008020 B stdout@GLIBC_2.2.5
+0000000000004290 T suspend_read
+
+stderr:
+(empty)
+INSPECT llvm-nm -u exit=0
+stdout:
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 U _ZSt17__throw_bad_allocv@GLIBCXX_3.4
+                 U _ZSt20__throw_length_errorPKc@GLIBCXX_3.4
+                 U _ZdlPvm@CXXABI_1.3.9
+                 U _Znwm@GLIBCXX_3.4
+                 w __cxa_finalize@GLIBC_2.2.5
+                 U __fprintf_chk@GLIBC_2.3.4
+                 w __gmon_start__
+                 U __libc_start_main@GLIBC_2.34
+                 U __printf_chk@GLIBC_2.3.4
+                 U __stack_chk_fail@GLIBC_2.4
+                 U free@GLIBC_2.2.5
+                 U malloc@GLIBC_2.2.5
+                 U memcpy@GLIBC_2.14
+                 U memmove@GLIBC_2.2.5
+                 U setvbuf@GLIBC_2.2.5
+                 U strcmp@GLIBC_2.2.5
+                 U strlen@GLIBC_2.2.5
+                 U strtol@GLIBC_2.2.5
+                 U syscall@GLIBC_2.2.5
+                 U uv_buf_init
+                 U uv_err_name
+                 U uv_fs_close
+                 U uv_fs_open
+                 U uv_fs_read
+                 U uv_fs_req_cleanup
+                 U uv_loop_alive
+                 U uv_loop_close
+                 U uv_loop_init
+                 U uv_run
+
+stderr:
+(empty)
+checks:
+  PASS accepted_object_sha256 c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9
+  PASS fixture_bytes len=20 first=108 seed=67
+  PASS seed_matches_generated_expected seed=67
+  PASS inputdir_is_directory /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step13/build/run-003/inputdir
+  PASS eisdir_rc_is_minus_21 EISDIR=21 rc=-21
+  PASS build_exit_0 exit=0 timeout=False
+  PASS exe_exists size=34840 sha256=4fdb7c94227696871c5bad93f0ab7072c755866cdc145881f1b631aba3e066ba
+  PASS asy_host_exit_1_expected_negative exit=1 timeout=False
+  PASS asy_result_async_from_generated FAIL_ASYNC_READ_ERROR_FROM_GENERATED failure=real libuv async read error in callback; generated continuation handles it after the single resume
+  PASS asy_libuv_version_1_43_0 
+  PASS asy_mode_flags_async_not_inject native_async_error_generated_coroutine
+  PASS asy_submit_accepted_real_libuv_rc0 
+  PASS asy_return_to_host_before_callback_pending_yield 
+  PASS asy_real_callback_error_uv_eisdir_same_request 
+  PASS asy_asy_event_chain_once_strict {}
+  PASS asy_cleanup_once_before_publish_binds_error_code 
+  PASS asy_exactly_one_resume_same_frame_loop_thread 0x5a6452dd7c90
+  PASS asy_generated_validate_failure_observed_after_resume 
+  PASS asy_no_success_bytes_exactly_one_terminal_failure 
+  PASS asy_destroy_once_after_resume_and_buffer_reuse_point 
+  PASS asy_cleanups_and_loop_clean_close_drains 
+  PASS asy_all_key_events_on_loop_owner_tid owner=3785582
+  PASS asy_submit_buf_is_host_buffer_and_req_identity {'buffer_ptr': '0x5a6452dd64dd', 'read_req_ptr': '0x5a6452dd6168'}
+  PASS suc_host_exit_0 exit=0 timeout=False
+  PASS suc_result_ok OK
+  PASS suc_submit_is_real_libuv_rc0 
+  PASS suc_yield_then_single_resume_same_frame 
+  PASS suc_order_and_loop_clean 
+  PASS rej_host_exit_1_expected_negative exit=1 timeout=False
+  PASS rej_result_rejected_from_generated FAIL_SUBMIT_REJECTED_FROM_GENERATED failure=generated coroutine handled injected submit rejection; no read callback/resume expected
+  PASS rej_injected_status_precise_not_libuv 
+  PASS rej_rej_events_present_once_strict {'open_submit_returned': 1, 'open_callback': 3, 'open_cleanup': 4, 'suspend_read_call_begin': 5, 'adapter_submit_read_begin': 6, 'adapter_submit_read_returned': 7, 'adapter_cleanup_request_once_from_generated': 8, 'read_cleanup': 9, 'adapter_publish_submit_rejected_from_generated': 10, 'adapter_store_result_valid': 11, 'suspend_read_returned': 12, 'terminal_submit_rejected_detected': 13, 'destroy_begin': 14, 'destroy_end': 15, 'buffer_reusable_after_completion': 16, 'close_submit_returned': 17, 'close_callback': 18, 'close_cleanup': 19}
+  PASS rej_generated_branch_inside_ramp_no_callback_no_resume 
+  PASS exe_inspection_nm_exit_0 exit=0
+  PASS exe_defines_suspend_read 
+  PASS exe_defines_adapter_coro_done 
+  PASS exe_defines_adapter_resume_or_destroy 
+  PASS exe_defines_adapter_submit_read 
+  PASS exe_undefined_uv_fs_read_resolved_at_link exit=0
+  PASS inputs_unchanged_after_run 
+  PASS environment_exits gpp=0 uname=0 head=0 branch=0 top=0 llvmconfig=0
+  PASS worktree_and_head_binding 
+checks_passed=42/42 checks_failed=0
+RESULT=PASS

@@ -1,0 +1,11 @@
+fun nestedMissing(a: Boolean, b: Boolean): Int {
+    val value: Int
+    if (a) {
+        if (b) {
+            value = 10
+        }
+    } else {
+        value = 30
+    }
+    return value
+}

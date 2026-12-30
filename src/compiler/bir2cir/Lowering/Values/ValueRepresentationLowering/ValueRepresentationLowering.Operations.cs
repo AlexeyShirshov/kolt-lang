@@ -114,6 +114,19 @@ sealed partial class ValueRepresentationLowering
                 if (!call.Super.OrDefault() && SelectedAdapter(call.DeclarationId.OrDefault(),
                         call.Overrides.OrEmpty().Select(marker => marker.DeclarationId.OrDefault())) is string target)
                 {
+                    // A receiver whose static type is exactly the @ClrConv-declaring
+                    // owner converts physically (conv to the callee's own return type);
+                    // routing it through the Any adapter would box a known primitive.
+                    // MemberCallSubstitution cannot see this call: it carries no
+                    // selection id of its own and this binding runs first. Every
+                    // other receiver (Number supertype, generic, nullable, custom
+                    // subclass) keeps the adapter dispatch below unchanged.
+                    if (TryPrimitiveConversion(call, out var convTo))
+                    {
+                        var conversionReceiver = call.Recv.OrDefault();
+                        return new BirConvert { To = BirGraphValue.CopyType(convTo),
+                            E = Value(preserveOwnership ? conversionReceiver : CloneValue(conversionReceiver)) };
+                    }
                     var args = new[] { call.Recv.OrDefault() }.Concat(call.Args.OrEmpty()).ToArray();
                     var signature = new TypeNode[] { new TypeNode.Fqn("kotlin.Any") }.Concat(call.Sig.OrEmpty()).ToArray();
                     var ret = call.DynRet.OrDefault() ?? call.Ret.OrDefault() ?? call.Sty.OrDefault()

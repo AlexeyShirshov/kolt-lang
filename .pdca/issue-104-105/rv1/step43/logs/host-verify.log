@@ -1,0 +1,14 @@
+# run host-verify.log
+recorded_utc_start=2026-12-27T23:29:46Z
+recorded_utc_end=2026-12-27T23:29:46Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build/host-out/CallbackHost.dll', 'verify']
+env_LD_LIBRARY_PATH=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step43/build
+exit=0
+--- stdout ---
+verify seed=7 result=49 expected=49 attempt=388790353330067 seq=1
+verify seed=1000 result=6007 expected=6007 attempt=388790364631424 seq=2
+verify traceCount=10 stages=1,10,11,2,3,1,10,11,2,3
+verify fixtureInvocations=2 callbackEntries=2
+--- stderr ---
+exit=0

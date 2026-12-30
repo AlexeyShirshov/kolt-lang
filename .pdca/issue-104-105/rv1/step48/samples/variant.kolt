@@ -1,0 +1,17 @@
+import InteropProbe.SyncProbe
+
+@native
+fun scaleHelper(x: Int): Int {
+    return x * 4 + 1
+}
+
+@native
+fun variantKernel(seed: Int): Int {
+    val mid = SyncProbe.Adjust(seed + 2)
+    return scaleHelper(mid) - 7
+}
+
+@managed
+fun managedCaller(seed: Int): Int {
+    return variantKernel(seed)
+}

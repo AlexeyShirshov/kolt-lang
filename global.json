@@ -5,7 +5,7 @@
     "allowPrerelease": false
   },
   "msbuild-sdks": {
-    "Kolt.Sdk": "0.1.0",
-    "Kolt.Sdk.Mpp": "0.1.0"
+    "Kolt.Sdk": "0.2.0",
+    "Kolt.Sdk.Mpp": "0.2.0"
   }
 }

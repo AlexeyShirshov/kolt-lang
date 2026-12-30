@@ -1,0 +1,6 @@
+import InteropProbe.Reader
+
+fun getTaskAsInt(seed: Int): Int {
+    val task = Reader.ReadAsync()
+    return task
+}

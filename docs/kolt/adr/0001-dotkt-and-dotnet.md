@@ -1,6 +1,6 @@
 # ADR 0001: Build on DotKt and target .NET
 
-Status: Accepted (project foundation, not an implementation guarantee).
+Status: Accepted (project foundation, not an implementation guarantee). The long-term frontend strategy is amended by [ADR 0002](0002-dotnet-frontend.md); this record preserves the original foundation decision.
 Related issues: [#1](https://github.com/AlexeyShirshov/kolt-lang/issues/1), [#4](https://github.com/AlexeyShirshov/kolt-lang/issues/4).
 
 ## Context

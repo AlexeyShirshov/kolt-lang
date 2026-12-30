@@ -11,6 +11,7 @@ pins in a given build.
 | Component | Used by | License | Project |
 |---|---|---|---|
 | Kotlin compiler (`kotlin-compiler-embeddable`) and the bundled Kotlin runtime/stdlib/reflection it carries | `kotc` (the Kotlin frontend) | Apache-2.0 | https://github.com/JetBrains/kotlin |
+| Kotlin compiler K2/FIR source (adapted portions in `src/compiler/semantic-core`; upstream v2.4.21, commit `9180ce6a7a7d3627f88b424717583f28ddca052d`) | `Kolt.Semantic` core | Apache-2.0 | https://github.com/JetBrains/kotlin |
 | Kotlin standard library (`kotlin-stdlib`, vendored jar) | `kotc` | Apache-2.0 | https://github.com/JetBrains/kotlin |
 | kotlinx.coroutines (bundled transitively with the Kotlin compiler) | `kotc` | Apache-2.0 | https://github.com/Kotlin/kotlinx.coroutines |
 | JetBrains Java annotations (`org.jetbrains:annotations`, bundled with the Kotlin compiler) | `kotc` | Apache-2.0 | https://github.com/JetBrains/java-annotations |
@@ -19,6 +20,8 @@ pins in a given build.
 | Microsoft.NET.StringTools (MessagePack dependency) | `bir2cir`, `dll2klib` | MIT (.NET Foundation) | https://github.com/dotnet/msbuild |
 | System.Reflection.MetadataLoadContext | `bir2cir`, `ilemit` | MIT (.NET Foundation) | https://github.com/dotnet/runtime |
 | AsmResolver, AsmResolver.PE.File and AsmResolver.PE | `ilemit` native resource directory serialization | MIT | https://github.com/Washi1337/AsmResolver |
+| ANTLR 4 C# runtime (`Antlr4.Runtime.Standard`) | `Kolt.Frontend` lexer/parser | BSD-3-Clause | https://github.com/antlr/antlr4 |
+| Kotlin ANTLR grammar (`grammars-v4`, pinned revision) | `Kolt.Frontend` grammar and committed generated parser | MIT (per upstream repository metadata; see `src/compiler/frontend/Grammar/ATTRIBUTION.md`) | https://github.com/antlr/grammars-v4 |
 
 The full text of the Apache License 2.0 governing DotKt itself is in `LICENSE`. The Apache-2.0 and
 MIT licenses of the redistributed components are available from their respective project pages above.

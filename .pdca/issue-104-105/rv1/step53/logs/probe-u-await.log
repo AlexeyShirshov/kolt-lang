@@ -1,0 +1,8 @@
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step53/compiler/kolt_lend_outcome.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step53/samples/u-await.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step53/build/probe-u-await']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T01:58:53Z
+env_overrides={}
+---
+unsupported[await]: await/suspend/Task are outside this synchronous subset
+---
+exit=1 utc_end=2026-12-28T01:58:53Z

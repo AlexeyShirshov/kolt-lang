@@ -1,0 +1,10 @@
+# run run-native-v3-03.log
+recorded_utc_start=2026-12-27T17:18:56Z
+recorded_utc_end=2026-12-27T17:18:56Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/build/native-v3', '10', '-2']
+variant=v3 args=[10, -2]
+exit=0
+--- stdout ---
+-16
+--- stderr ---

@@ -3,7 +3,7 @@ import json
 
 
 def outputs(root, named, definitions, variants, parameters, cs_type, cs_name, kt_type):
-    header = "// Generated from docs/kotlin-typealias.schema.json; run scripts/generate-ir-model.py."
+    header = "// Generated from docs/specs/compiler/ir/kotlin-typealias.schema.json; run scripts/generate-ir-model.py."
     cs = [header, "#nullable enable", "using System;", "using System.Collections.Generic;", "using MessagePack;",
           "namespace Kolt.Bir;", "", "public static class SourceMetadataMessagePack", "{",
           "    public static SourceTypeAlias Read(ref MessagePackReader reader) => ReadSourceTypeAlias(ref reader);",

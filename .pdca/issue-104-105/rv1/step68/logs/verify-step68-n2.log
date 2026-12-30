@@ -1,0 +1,121 @@
+verify68_n2 UTC=2026-12-28T06:01:46Z argv=python3 .pdca/issue-104-105/rv1/step68/verify68_n2.py (cwd worktree root)
+HEAD=42e6dfb823d7b10c56e3f0501f19f20b8ed96eaf rc=0
+branch=experiment/104-105-native-async rc=0
+PASS: pin sha256 plan-step68-boundary.md = 0dbf84a1c91d… (expected 0dbf84a1c91d…)
+PASS: pin sha256 step23/final-report-104.md = d3b0bb45c81a… (expected d3b0bb45c81a…)
+PASS: pin sha256 step23/check-report-step23-accepted.md = 8e9958e3e499… (expected 8e9958e3e499…)
+PASS: exists plan-r1.md size=27018 sha=b948a92ad955
+PASS: exists scout-issue-104.md size=5518 sha=182ede9ee943
+PASS: exists scout-issue-105.md size=6993 sha=9890006409fe
+PASS: exists check-receipt-step1-ready.md size=43253 sha=e2c97bee054c
+PASS: exists baseline-b1-b4-corrected-n3.md size=8574 sha=f1a702364a83
+PASS: exists check-report-step1-accepted.md size=3019 sha=2b50b988c99b
+step2: accepted=['check-report-step2-accepted.md'] obs=[]
+step3: accepted=['check-report-step3-accepted.md'] obs=[]
+step4: accepted=['check-report-step4-accepted.md'] obs=[]
+step5: accepted=['check-report-step5-accepted.md'] obs=[]
+step6: accepted=['check-report-step6-accepted.md'] obs=[]
+step7: accepted=['check-report-step7-accepted.md'] obs=[]
+step8: accepted=['check-report-step8-accepted.md'] obs=[]
+step9: accepted=['check-report-step9-accepted.md'] obs=['observation-step9.md']
+step10: accepted=['check-report-step10-accepted.md'] obs=['observation-step10.md']
+step11: accepted=['check-report-step11-accepted.md'] obs=['observation-step11.md']
+step12: accepted=['check-report-step12-accepted.md'] obs=['observation-step12.md']
+step13: accepted=['check-report-step13-accepted.md'] obs=['observation-step13.md']
+step14: accepted=['check-report-step14-accepted.md'] obs=['observation-step14.md']
+step15: accepted=['check-report-step15-accepted.md'] obs=['observation-step15.md']
+step16: accepted=['check-report-step16-accepted.md'] obs=['observation-step16-n1-superseded.md', 'observation-step16.md']
+step17: accepted=['check-report-step17-accepted.md'] obs=['observation-step17-n1-superseded.md', 'observation-step17.md']
+step18: accepted=['check-report-step18-accepted.md'] obs=['observation-step18-n1-superseded.md', 'observation-step18-n2-superseded.md']
+step19: accepted=['check-report-step19-accepted.md'] obs=['observation-step19.md']
+step20: accepted=['check-report-step20-accepted.md'] obs=['observation-step20.md']
+step21: accepted=['check-report-step21-accepted.md'] obs=['observation-step21.md']
+step22: accepted=['check-report-step22-accepted.md'] obs=['observation-step22.md']
+step23: accepted=['final-report-104.md', 'check-report-step23-accepted.md'] obs=[]
+step24: accepted=['check-report-step24-accepted.md'] obs=['observation-step24.md']
+step25: accepted=['check-report-step25-accepted.md'] obs=['observation-step25.md']
+step26: accepted=['check-report-step26-accepted.md'] obs=['observation-step26.md']
+step27: accepted=['check-report-step27-accepted.md'] obs=['observation-step27.md']
+step28: accepted=['check-report-step28-accepted.md'] obs=['observation-step28-r1.md', 'observation-step28.md']
+step29: accepted=['check-report-step29-accepted.md'] obs=['observation-step29.md']
+step30: accepted=['check-report-step30-accepted.md'] obs=['observation-step30.md']
+step31: accepted=['check-report-step31-accepted.md'] obs=['observation-step31.md']
+step32: accepted=['check-report-step32-accepted.md'] obs=['observation-step32.md']
+step33: accepted=['check-report-step33-accepted.md'] obs=['observation-step33.md']
+step34: accepted=['check-report-step34-accepted.md'] obs=['observation-step34.md']
+step35: accepted=['check-report-step35-accepted.md'] obs=['observation-step35.md']
+step36: accepted=['check-report-step36-accepted.md'] obs=['observation-step36.md']
+step37: accepted=['check-report-step37-accepted.md'] obs=['observation-step37.md']
+step38: accepted=['check-report-step38-accepted.md'] obs=['observation-step38-n1.md', 'observation-step38-n2.md']
+step39: accepted=['check-report-step39-accepted.md'] obs=['observation-step39.md']
+step40: accepted=['check-report-step40-accepted.md'] obs=['observation-step40.md']
+step41: accepted=['check-report-step41-accepted.md'] obs=['observation-step41.md']
+step42: accepted=['check-report-step42-accepted.md'] obs=['observation-step42.md']
+step43: accepted=['check-report-step43-accepted.md'] obs=['observation-step43.md']
+step44: accepted=['check-report-step44-accepted.md'] obs=['observation-step44.md']
+step45: accepted=['check-report-step45-accepted.md'] obs=['observation-step45.md']
+step46: accepted=['check-report-step46-accepted.md'] obs=['observation-step46.md']
+step47: accepted=['check-report-step47-accepted.md'] obs=['observation-step47.md']
+step48: accepted=['check-report-step48-accepted.md'] obs=['observation-step48.md']
+step49: accepted=['check-report-step49-accepted.md'] obs=['observation-step49.md']
+step50: accepted=['check-report-step50-accepted.md'] obs=['observation-step50.md']
+step51: accepted=['check-report-step51-accepted.md'] obs=['observation-step51.md']
+step52: accepted=['check-report-step52-accepted.md'] obs=['observation-step52.md']
+step53: accepted=['check-report-step53-accepted.md'] obs=['observation-step53.md']
+step54: accepted=['check-report-step54-accepted.md'] obs=['observation-step54.md']
+step55: accepted=['check-report-step55-accepted.md'] obs=['observation-step55.md']
+step56: accepted=['check-report-step56-accepted.md'] obs=['observation-step56.md']
+step57: accepted=['check-report-step57-accepted.md'] obs=['observation-step57.md']
+step58: accepted=['check-report-step58-accepted.md'] obs=['observation-step58.md']
+step59: accepted=['check-report-step59-accepted.md'] obs=['observation-step59-n2.md', 'observation-step59.md']
+step60: accepted=['check-report-step60-accepted.md'] obs=['observation-step60.md']
+step61: accepted=['check-report-step61-accepted.md'] obs=['observation-step61.md']
+step62: accepted=['check-report-step62-accepted.md'] obs=['observation-step62.md']
+step63: accepted=['check-report-step63-accepted.md'] obs=['observation-step63.md']
+step64: accepted=['check-report-step64-accepted.md'] obs=['observation-step64.md']
+step65: accepted=['check-report-step65-accepted.md'] obs=['observation-step65.md']
+step66: accepted=['check-report-step66-accepted.md'] obs=['observation-step66.md']
+step67: accepted=['check-report-step67-accepted.md'] obs=['observation-step67.md']
+PASS: per-step accepted+observation present 2..67 missing=[]
+PASS: anchor step38/observation-step38.md contains '248 байт'
+PASS: anchor step38/observation-step38.md contains '160 байт'
+PASS: anchor step44/observation-step44.md contains '+8.181'
+PASS: anchor step44/observation-step44.md contains 'INCONCLUSIVE'
+PASS: anchor step42/observation-step42.md contains '27392'
+PASS: anchor step42/observation-step42.md contains '30208'
+PASS: anchor step43/observation-step43.md contains '16 847 124'
+PASS: anchor step43/observation-step43.md contains 'edge-uncertain'
+PASS: anchor step45/observation-step45.md contains '+6.197'
+PASS: anchor step45/observation-step45.md contains '+8.010'
+PASS: anchor step45/observation-step45.md contains 'crossover не установлен'
+PASS: anchor step40/observation-step40.md contains '6007'
+PASS: anchor step29/observation-step29.md contains '105-MIGRATION'
+PASS: anchor step46/observation-step46.md contains '0xDEADBEEF'
+PASS: anchor step39/observation-step39.md contains 'generation-aware'
+PASS: anchor step55/observation-step55.md contains 'HOST_RETIRED_PROBE'
+PASS: anchor step23/final-report-104.md contains 'NO-GO'
+PASS: final-report contains '105-FINAL-RESULT'
+PASS: final-report contains '+8.181'
+PASS: final-report contains '16\u202f847\u202f124'
+PASS: final-report contains 'INCONCLUSIVE'
+PASS: final-report contains 'G1'
+PASS: final-report contains '105-M1'
+PASS: final-report contains '105-S2'
+PASS: final-report contains '39–76'
+PASS: final-report absent forbidden claim 'общая потокобезопасность доказана'
+PASS: final-report absent forbidden claim 'конкурентная ABA-безопасность доказана'
+PASS: final-report absent forbidden claim 'production backend готов'
+PASS: final-report absent forbidden claim 'production-ready backend утверждён'
+PASS: final-report corrected contains '425/444 окон со строго засчитанными метками'
+PASS: final-report corrected contains 'по всем 444 окнам'
+PASS: final-report corrected contains 'по подмножеству из 425 окон со строго засчитанными метками'
+PASS: final-report corrected absent '**425/444 окон с прогрессом**'
+PASS: final-report corrected absent 'по окнам с прогрессом'
+PASS: final-report corrected absent 'verify68-summary.log'
+PASS: n1 snapshot report preserved a7624e25…
+PASS: wg104 round1 compared=1001 divergences=0
+PASS: CHECK r1 pinned with defect key
+PASS: compat cumulative a35..HEAD: 9613 paths, outside_pdca=[] rc=0
+PASS: compat working vs HEAD: 1 paths, outside_pdca=[] rc=0
+PASS: compat untracked: 0 paths, outside_pdca=[]
+RESULT PASS checks_failed=0 []

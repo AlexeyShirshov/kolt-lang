@@ -1,0 +1,22 @@
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step51/build/inspector-out/inspector.dll', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step51/build/host-out/ReverseDeniedHost.dll']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T01:33:09Z
+env_overrides={}
+---
+assembly=ReverseDeniedHost.dll
+typerefs-containing-Suppress:
+suppress-typeref-count=0
+type=.Program method=Check rva=8272 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=.Program method=Snapshot rva=8328 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=.Program method=Eq rva=8508 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=.Program method=Main rva=8556 attrs=[] implattrs=0x91 pinvokeImplBit2000=False
+type=.Program method=.cctor rva=9692 attrs=[] implattrs=0x1891 pinvokeImplBit2000=False
+reflection-type=<PrivateImplementationDetails>
+reflection-type=<PrivateImplementationDetails>+__StaticArrayInitTypeSize=32
+reflection-type=Program
+refl type=Program method=Check attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl type=Program method=Snapshot attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl type=Program method=Eq attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+refl type=Program method=Main attrs=0x91 pinvokeImplBit2000=False implflags=0x0 customattrs=[]
+---
+exit=0 utc_end=2026-12-28T01:33:09Z

@@ -1,0 +1,13 @@
+# run opt-verify-outcome.log
+recorded_utc_start=2026-12-28T01:46:14Z
+recorded_utc_end=2026-12-28T01:46:14Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-disable-output', '-passes=verify', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/outcome.ll']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+exit=1
+--- stdout ---
+
+--- stderr ---
+/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt: /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step52/build/outcome.ll:39:48: error: '@kolt_mixed_adjust_cb' defined with type 'i32 (i32, i32*)**' but expected 'i32 (i32, i32*)*'
+  store i32 (i32, i32*)* %cb, i32 (i32, i32*)* @kolt_mixed_adjust_cb, align 8
+                                               ^

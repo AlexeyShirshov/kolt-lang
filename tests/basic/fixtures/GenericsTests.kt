@@ -13,7 +13,7 @@
 //   g5 generic indexer (operator get/set)      (was il-generic5)
 //   g6 declaration-site variance (out/in)      (was il-generic6)
 import NUnit.Framework.TestAttribute
-// Standard assertion imports (the convention for every battery — see docs/design-nunit-test-harness.md).
+// Standard assertion imports (the convention for every battery — see docs/specs/compiler/testing.md).
 // NUnit's static asserts remain direct KLIB static declarations; `import ... as` aliases the member as a callable
 // so tests read idiomatically.
 import NUnit.Framework.Legacy.ClassicAssert.AreEqual as assertEquals

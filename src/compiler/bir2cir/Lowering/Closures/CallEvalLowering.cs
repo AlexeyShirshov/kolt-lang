@@ -7,7 +7,7 @@ using Kolt.Bir.Lowering;
 
 // CALL-EVALUATION PLAN LOWERING (BIR `callEval`/`bindRef`/`delegationBindings` -> today's vocabulary).
 //
-// koltc emits an ORDERED PLAN at every call site whose values can acquire a second reader (docs/bir-cir-spec.md §2.7):
+// koltc emits an ORDERED PLAN at every call site whose values can acquire a second reader (docs/specs/compiler/ir/bir-cir-spec.md §2.7):
 // the receiver, the supplied arguments and the filled defaults, in Kotlin evaluation order, each a BINDING; every
 // reader — the call's own slot or a spliced default — is a `bindRef`, a pure READ.
 //
@@ -21,7 +21,7 @@ using Kolt.Bir.Lowering;
 //   * a binding with SEVERAL readers becomes a `var`, so the value is evaluated once and every reader loads it;
 //   * a binding NOTHING reads is evaluated as a `var` anyway, because Kotlin evaluates every value the call supplies —
 //     unless evaluating it is unobservable (ValueStability.IsDroppable), in which case it is dropped
-//     (docs/kolt-semantics.md §7a);
+//     (docs/specs/legacy/kotlin-clr-semantics.md §7a);
 //   * ORDER is never traded: if any binding becomes a `var`, every earlier non-stable binding becomes one too, or its
 //     evaluation would slide behind it. That rule is what the three failed attempts in PR #270 each gave up one of.
 //
@@ -89,7 +89,7 @@ static partial class CallEvalLowering
             var expr = (bindings[i] as JsonObject)["expr"];
             var count = reads[ids[i]];
             // NOTHING READS IT: the emitted call shape has no slot for this value. Q2 alone decides what happens then
-            // (docs/kolt-semantics.md §7a) — drop it if evaluating it cannot be observed, otherwise evaluate it into
+            // (docs/specs/legacy/kotlin-clr-semantics.md §7a) — drop it if evaluating it cannot be observed, otherwise evaluate it into
             // a local nobody reads, because Kotlin evaluated it. `stable` has no say here: it answers whether a value
             // may be read TWICE, which is not a licence to read it ZERO times.
             drop[i] = count == 0 && ValueStability.IsDroppable(expr);

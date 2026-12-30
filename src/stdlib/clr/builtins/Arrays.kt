@@ -15,7 +15,7 @@
 )
 
 // Step-1 CLR stub mirroring the JVM `actual` declarations.
-// Bodies are TODO pending the @Clr/BCL binding step (see docs/design-stdlib-compilation.md "THE CANONICAL ROADMAP").
+// Bodies are TODO pending the @Clr/BCL binding step (see docs/specs/compiler/build/compilation.md "THE CANONICAL ROADMAP").
 
 package kotlin
 

@@ -1,0 +1,27 @@
+# run run-sens-nocall.log
+recorded_utc_start=2026-12-27T17:41:18Z
+recorded_utc_end=2026-12-27T17:41:18Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/build/host-out/TaskOnlyHost', 'nocall', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/sensitivity/work/libtask.so']
+env_LD_LIBRARY_PATH=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu
+sensitivity variant=nocall same_paths_as_other_variant=True
+exit=0
+--- stdout ---
+HOST_START mode=nocall lib=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step26/sensitivity/work/libtask.so
+HOST_LIB_LOADED obtainTask_resolved=True
+CHECK_PASS before_generated invocations=0 expected=0
+HOST_BEFORE_GENERATED invocations=0 liveRoots=0
+BRIDGE_CALLBACK_REGISTERED
+HOST_CALLBACK_REGISTERED invocations_after_register=0
+CHECK_PASS after_register invocations=0 expected=0 (no pre-created Task)
+HOST_CALLING_GENERATED obtainTask
+HOST_AFTER_GENERATED_RETURN handle=0
+HOST_AFTER_RETURN invocations=0 bridgeCalls=0
+CHECK_PASS nocall handle_zero handle=0
+CHECK_PASS nocall invocations=0 expected=0
+CHECK_PASS nocall bridgeCalls=0 expected=0
+HOST_NOCALL state_handle0=Missing release_zero_ret=0 liveRoots=0 releaseCount=0
+CHECK_PASS nocall state_handle0=Missing expected=Missing
+CHECK_PASS nocall after_release_zero ret=0 releaseCount=0 liveRoots=0 expected=0/0/0
+RESULT=OK_NO_CALL mode=nocall handle=0 invocations=0 bridgeCalls=0 allocRoots=0 releaseCount=0
+--- stderr ---

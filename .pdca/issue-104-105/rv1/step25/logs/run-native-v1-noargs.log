@@ -1,0 +1,11 @@
+# run run-native-v1-noargs.log
+recorded_utc_start=2026-12-27T17:18:55Z
+recorded_utc_end=2026-12-27T17:18:55Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/build/native-v1']
+variant=v1 args=[] expected-negative usage
+exit=2
+--- stdout ---
+
+--- stderr ---
+usage: /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step25/build/native-v1 <int32> <int32>

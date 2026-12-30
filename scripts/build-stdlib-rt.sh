@@ -6,7 +6,7 @@
 # bir2cir reads the REFERENCE assembly (build-stdlib-ref.sh — must exist first) for the @ClrTypeAlias/
 # @ClrIntrinsic call-substitution labels. Inputs: src/stdlib sources + koltc + bir2cir/ilemit dlls +
 # the ref dll. Outputs: build/clr-stdlib-rt/{bir,cir,dll} + *.err logs.
-# See docs/architecture.md.
+# See docs/specs/compiler/architecture.md.
 source "$(dirname "$0")/lib.sh"
 
 usage() {
@@ -56,7 +56,10 @@ if (( do_emit )); then
 	run_stdlib_stage "$OUT/bir2cir.err" dotnet "$BIR2CIR_DLL" "$CIR" --compile-refs "$compile_refs" --build-stdlib=runtime --configuration "$(stdlib_build_configuration)" \
 		"$BIR"/*.bir.json | tail -1
 	info "ilemit (substitute) -> Kolt.Stdlib.dll"
-	run_stdlib_stage "$OUT/ilemit.err" dotnet "$ILEMIT_DLL" "$DLL" Kolt.Stdlib --compile-refs "$FRAMEWORK_COMPILE_REFS" --runtime-refs "" --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" --build-stdlib=runtime "$CIR"/*.cir.json | tail -2
+	# --deterministic true: the shipped runtime assembly is re-emitted by several lanes (pack vs
+	# lowering/verify) and byte-compared against packed copies, so its PE timestamp/MVID must be
+	# content-derived, never wall-clock/random (issue-46 Step 16 provenance).
+	run_stdlib_stage "$OUT/ilemit.err" dotnet "$ILEMIT_DLL" "$DLL" Kolt.Stdlib --compile-refs "$FRAMEWORK_COMPILE_REFS" --runtime-refs "" --target-framework-moniker "$KOLT_TARGET_FRAMEWORK_MONIKER" --build-stdlib=runtime --deterministic true "$CIR"/*.cir.json | tail -2
 	# Diagnostic filtering is informational; process status above determines stage success.
 	grep -vE '^\s+at ' "$OUT/ilemit.err" | grep -iE 'exception|error|unresolved|no matching|not found|cannot' | head -3 || true
 	[[ -f "$DLL/Kolt.Stdlib.dll" ]] || die "Kolt.Stdlib.dll was not emitted (see $OUT/ilemit.err)"

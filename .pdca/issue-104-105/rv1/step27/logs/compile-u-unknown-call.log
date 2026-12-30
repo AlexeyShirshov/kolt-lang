@@ -1,0 +1,10 @@
+# run compile-u-unknown-call.log
+recorded_utc_start=2026-12-27T18:04:26Z
+recorded_utc_end=2026-12-27T18:04:26Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/compiler/kolt_fastawait_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/samples/u-unknown-call.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/u-unknown-call.ll', '--metadata', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step27/build/metadata-descriptor.json']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported call: 'missing' is not a function defined in this program (in u-unknown-call.kolt)

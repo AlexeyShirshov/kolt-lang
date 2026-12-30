@@ -1,0 +1,30 @@
+argv=['nm', '-D', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step54/build/liblendbuf.so']
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+utc_start=2026-12-28T02:12:07Z
+env_overrides={}
+---
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 w __cxa_finalize@GLIBC_2.2.5
+                 U __fprintf_chk@GLIBC_2.3.4
+                 w __gmon_start__
+00000000000011c0 T acquireMutable
+00000000000011b0 T acquireShared
+                 U fflush@GLIBC_2.2.5
+00000000000015d0 T lend_acquire_mutable
+00000000000015c0 T lend_acquire_shared
+0000000000001690 T lend_check_read
+0000000000001710 T lend_check_write
+00000000000015e0 T lend_release
+00000000000017b0 T lend_trace_kernel_mutable
+0000000000001870 T lend_trace_kernel_read_wrong
+00000000000017f0 T lend_trace_kernel_shared
+0000000000001830 T lend_trace_kernel_shared_write
+0000000000001270 T mutableAdd
+00000000000013d0 T readWrongBuf
+00000000000011d0 T releaseLend
+00000000000011e0 T sharedRead
+0000000000001320 T sharedWriteAttempt
+                 U stderr@GLIBC_2.2.5
+---
+exit=0 utc_end=2026-12-28T02:12:07Z

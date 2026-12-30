@@ -1,0 +1,9 @@
+# run env-git-branch.log
+recorded_utc_start=2026-12-28T02:59:56Z
+recorded_utc_end=2026-12-28T02:59:56Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['git', 'branch', '--show-current']
+exit=0
+--- stdout ---
+experiment/104-105-native-async
+--- stderr ---

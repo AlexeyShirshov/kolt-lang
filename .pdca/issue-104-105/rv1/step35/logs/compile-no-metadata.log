@@ -1,0 +1,10 @@
+# run compile-no-metadata.log
+recorded_utc_start=2026-12-27T20:29:27Z
+recorded_utc_end=2026-12-27T20:29:27Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['python3', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step35/compiler/kolt_gc_native.py', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step35/samples/migrationawait.kolt', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step35/build/migrationawait-nometadata.ll']
+exit=1
+--- stdout ---
+
+--- stderr ---
+error: unsupported: Reader.ReadAsync() call requires a verified CLR metadata descriptor (--metadata) for the exact declaration InteropProbe.Reader.ReadAsync(): Task<int> (in migrationawait.kolt)

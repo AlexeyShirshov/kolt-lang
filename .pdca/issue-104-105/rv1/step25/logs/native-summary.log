@@ -1,0 +1,15 @@
+# native run summary recorded_utc=2026-12-27T17:18:56Z
+variant=v1 args=(7, 5) exit=0 result='19' log=run-native-v1-01.log
+variant=v1 args=(0, 0) exit=0 result='-7' log=run-native-v1-02.log
+variant=v1 args=(-3, 4) exit=0 result='-12' log=run-native-v1-03.log
+variant=v1 args=(10, -2) exit=0 result='21' log=run-native-v1-04.log
+variant=v1 args=(123, 456) exit=0 result='818' log=run-native-v1-05.log
+variant=v1 args=[] exit=2 result='' log=run-native-v1-noargs.log
+variant=v2 args=(7, 5) exit=0 result='51' log=run-native-v2-01.log
+variant=v2 args=(0, 0) exit=0 result='11' log=run-native-v2-02.log
+variant=v2 args=(-3, 4) exit=0 result='0' log=run-native-v2-03.log
+variant=v2 args=(10, -2) exit=0 result='59' log=run-native-v2-04.log
+variant=v2 args=(123, 456) exit=0 result='1082' log=run-native-v2-05.log
+variant=v3 args=(7, 5) exit=0 result='40' log=run-native-v3-01.log
+variant=v3 args=(-3, 4) exit=0 result='32' log=run-native-v3-02.log
+variant=v3 args=(10, -2) exit=0 result='-16' log=run-native-v3-03.log

@@ -1,0 +1,478 @@
+manifest_count=235 excluded_count=3
+  EXCLUDED .pdca/issue-104-105/rv1/step39/build/librepeat.so
+  EXCLUDED .pdca/issue-104-105/rv1/step39/n1-snapshots/build__librepeat.so
+  EXCLUDED .pdca/issue-104-105/rv1/step39/n2-snapshots/build__librepeat.so
+  .pdca/issue-104-105/rv1/logs/external-checkpoint-copy-boundary-step39.log sha256=8ec10c4c8ae2ba948f536531cd33dfbfe8d9385f552fac3ebbe5163c774f3050
+  .pdca/issue-104-105/rv1/plan-step39-boundary.md sha256=88f7baaeebbcb723f485c7a5bd228a7f0dc6779886f54784f52925bf59841254
+  .pdca/issue-104-105/rv1/step39/bridge/bridge.c sha256=b3cd3118effbd703507ced2f7828c17d5791eda85320e0a30521a1e64f2da383
+  .pdca/issue-104-105/rv1/step39/build/metadata-descriptor-TAMPERED.json sha256=5f45df06af8c72029eb0c27ba21cb0680365ba9d931ebc92130906e2b80d467d
+  .pdca/issue-104-105/rv1/step39/build/metadata-descriptor.json sha256=222b103a3fb15f3520b59f7fc212b66411e8710aeb2da17fa851272f29c51308
+  .pdca/issue-104-105/rv1/step39/build/migrationawait-lowered.ll sha256=8288f97fc690681ac428b370d2edba57cf81b5b035a8ba06773035f3f8a6fbf5
+  .pdca/issue-104-105/rv1/step39/build/migrationawait.ll sha256=09c0e30a3bcab18914e0a069bf9e45b3272f8589698b878d43b9eac44b2284fd
+  .pdca/issue-104-105/rv1/step39/build/migrationawait.o sha256=cf0c5b912cb1b397675f5a9ab7958eb107c7b60a364a8ef916aef2f8a6f7af0c
+  .pdca/issue-104-105/rv1/step39/build/repeat-capability.json sha256=e5a30c9a503dbc57710727e0db690ed2ceabe5616e2c78f94645faf294e1e28b
+  .pdca/issue-104-105/rv1/step39/build_packet39.py sha256=3024cef9c4478a29a37b1d7d45b9fcb1f1804659eeb2c9c0a9bec6db4c062eef
+  .pdca/issue-104-105/rv1/step39/build_packet39_n2.py sha256=f7aca4855c595f403201161c34659be03e799078d71ec3b009a99ebd11e7e3f0
+  .pdca/issue-104-105/rv1/step39/build_retro_packet39.py sha256=baad0bf30dabce6cfb9bd9e6d939698909e5bee9c9ebcdd05cd12c6b89935f4c
+  .pdca/issue-104-105/rv1/step39/check-independence-actual-runs-step39.md sha256=003118ae38a6cad8a8ba2b12236713612705233f1c212f21282f3533e1196577
+  .pdca/issue-104-105/rv1/step39/check-packet-step39-pending-attestation-n2.md sha256=0195840cae10d77a2c0e810454ebd65e9b008a98c2b6a6c69ed7819477b9866d
+  .pdca/issue-104-105/rv1/step39/check-packet-step39-pending-attestation.md sha256=f3c537e092dee98062f10b65d6ff0b064e1f8c29d9206957c0703018be2c522d
+  .pdca/issue-104-105/rv1/step39/check-receipt-step39-final-recheck-ready.md sha256=8dd07176194e8e529b2eeedd2f5e5a2731c4539c8e3230ce071c3a40bd7cff4c
+  .pdca/issue-104-105/rv1/step39/check-receipt-step39-ready.md sha256=35bed14fa9962b91323ffe8e2ced3db7c8356aea1af322119ab9bbdf7cecc176
+  .pdca/issue-104-105/rv1/step39/check-receipt-step39-recheck-n2-ready.md sha256=2a4f26ed09f251d48eaa3d5b3e4d42b8b3e0b85702fafa2e4f7372c75562b5ae
+  .pdca/issue-104-105/rv1/step39/check-receipt-step39-recheck-ready.md sha256=1d578e8657b641006ef7e22af265e7b730e043a982554195fd0b46dcc972683a
+  .pdca/issue-104-105/rv1/step39/check-report-step39-accepted.md sha256=8f9d6d454384467c6e4181a76f7b4ddfbefa4488a8c9b15a45c47dacf0e15124
+  .pdca/issue-104-105/rv1/step39/check-report-step39-r1.md sha256=bd4b1eae34f8f5fd08ff4b58b4468acded8877c2258b34a4c4ffa1db5a1e516b
+  .pdca/issue-104-105/rv1/step39/check-report-step39-r2.md sha256=c1761eff7c4b0fe2811fd1cb5b8ef1b0b30087db467bae14252ffeaca605cc02
+  .pdca/issue-104-105/rv1/step39/check-report-step39-r3.md sha256=6a4abefda133bc22f8cc4e5eb373c5b07af925a39ed7c660be81028ea9c1d343
+  .pdca/issue-104-105/rv1/step39/close_act_status39.py sha256=1e5cfd43ce4e33f504f3297a5b3fbc3bfa9086dd13d16ae4fe974e3574c5b8fe
+  .pdca/issue-104-105/rv1/step39/collect_compat39.py sha256=69ff0834fa86e96d3f6f7345d224439a070e031653c5b4911b37183c8ce885e9
+  .pdca/issue-104-105/rv1/step39/commit39-stdout.log sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  .pdca/issue-104-105/rv1/step39/commit_local39.py sha256=b6d380b1a27206d0b99ebfbfbf150dbe5eb7bb9221422e87c7311217be790156
+  .pdca/issue-104-105/rv1/step39/compiler/kolt_repeat_native.py sha256=a1477e108e33c9d0de6dd80aa26a8ccb8efc2de8bff705c1e77225d78c5ae504
+  .pdca/issue-104-105/rv1/step39/copy_checkpoint_freeze39.py sha256=3fb1280a51af299beed46618435afb9da3262c30a316d6e87eea24c4a242e80d
+  .pdca/issue-104-105/rv1/step39/copy_checkpoint_freeze39_n2.py sha256=6e8b16fedc9e76906f4795653458b73cb804a6cce90f84afa80ea52fb4d25f7d
+  .pdca/issue-104-105/rv1/step39/copy_checkpoint_freeze39_n3.py sha256=4f483f31b5eec1d846da84fb9a22698b1f96873ac8dc93811293aabaa7318f3f
+  .pdca/issue-104-105/rv1/step39/copy_checkpoint_round1_39.py sha256=a22d4631d6b54570ff0caf408ab7eee7c6a1418ab250d756af44c558cfd26ef0
+  .pdca/issue-104-105/rv1/step39/corrective_open2_39.py sha256=ac161e4c2a6d190835cf3e3d7660591be5bbc94df5e702877462fc108e7dad82
+  .pdca/issue-104-105/rv1/step39/corrective_open39.py sha256=854a7809771238fb997af3ddc656398f471c9a58fbb03032f2f99acd75b75b8c
+  .pdca/issue-104-105/rv1/step39/debug_diff39.py sha256=4c4cfe93b6bad83ef1207116c0635ebc809db888189a0260ab376d2eddef7d71
+  .pdca/issue-104-105/rv1/step39/do-report-step39.md sha256=54700ea36039a7d9397a8134ff31924365d341c89d7e052ecdb94cb167efee0e
+  .pdca/issue-104-105/rv1/step39/fix_bridge_delta39.py sha256=e2bff254c74f62457812558ce39ada70dec45d26786956beef209b0e36141e5a
+  .pdca/issue-104-105/rv1/step39/fix_bridge_n2_include39.py sha256=a0940c85df1a148e12793bb3039b340512405ca5371be398b666a798ef27ee32
+  .pdca/issue-104-105/rv1/step39/fix_first_attempt39.py sha256=d9c4f68447adc95a1811e9f7707f05e91c6a68e6df131e2c7f20884556b1f745
+  .pdca/issue-104-105/rv1/step39/fix_probe_postfix39.py sha256=a77d7b9ffbb0858060b781f3ef8191b9d8ef1d352f903088d8b1f22e760cdbe6
+  .pdca/issue-104-105/rv1/step39/fix_probe_resume39.py sha256=1aa9ab25e2325049dbedb8288203a72bffcb50d45ed140589ea29fdc4a59e81e
+  .pdca/issue-104-105/rv1/step39/fix_round1n2_runner39.py sha256=f015351223b839747b3ee87e508d6b2b7e7e44574c65caac229572705396a4bd
+  .pdca/issue-104-105/rv1/step39/fix_verify39_n2_confined.py sha256=7cb58ab92e589b047eb5a96353c8286d9fb28584b1535811986dc41aade91734
+  .pdca/issue-104-105/rv1/step39/fix_verify39_n2_confined2.py sha256=eb9c07cca86939545221953f3b4e70dd8f37afb0327bebc8cacee2be08f93ac3
+  .pdca/issue-104-105/rv1/step39/fixture-cancel/InteropProbe.csproj sha256=652f986a8d2bc70d925fd6b11ba86c43dddc889849cdfcd7f301edcf67b4d8a1
+  .pdca/issue-104-105/rv1/step39/fixture-cancel/Reader.cs sha256=c8514fb588efe8801c4eaa3641896ae9793ace711a3b6fcc87eadfd48b19deb5
+  .pdca/issue-104-105/rv1/step39/fixture-completed/InteropProbe.csproj sha256=652f986a8d2bc70d925fd6b11ba86c43dddc889849cdfcd7f301edcf67b4d8a1
+  .pdca/issue-104-105/rv1/step39/fixture-completed/Reader.cs sha256=7220b2e27c4fb1db1f57acc421c296483bf0e1085f6f70473b834939709e90c3
+  .pdca/issue-104-105/rv1/step39/fixture-pending/InteropProbe.csproj sha256=652f986a8d2bc70d925fd6b11ba86c43dddc889849cdfcd7f301edcf67b4d8a1
+  .pdca/issue-104-105/rv1/step39/fixture-pending/Reader.cs sha256=534d95e8d75fb8803d78e16d62e77a9b771bec3118149d8b09d3ae2eb27feb91
+  .pdca/issue-104-105/rv1/step39/freeze_round1_39.py sha256=0baf8ebf209afbe0de0f1c4745b0f143fd631e4fb62083e7c56352be94e44ce2
+  .pdca/issue-104-105/rv1/step39/freeze_status39.py sha256=40403e81bbe30b7fe8f2b53a5ad871dca284ae6331f28a9e417761c742663b08
+  .pdca/issue-104-105/rv1/step39/freeze_status39_n2.py sha256=34dfc7ca5fcb726843474ee3d5976df2cde5492dab05bf9fffacb13c497983be
+  .pdca/issue-104-105/rv1/step39/freeze_status39_n3.py sha256=41ea3c71a525e3178931c52d3f39110853a7793b0416a22fd169a81e682a2ef7
+  .pdca/issue-104-105/rv1/step39/host-cancel/CancelHost.csproj sha256=37962d2aa021d3be0980cfa60add851d82b9283a1c3977ad0c992131db4de009
+  .pdca/issue-104-105/rv1/step39/host-completed/MigrationCompletedHost.csproj sha256=c667efea670abb7630473b1168306a83687c924a8973bfd69f89c825d0e6bc94
+  .pdca/issue-104-105/rv1/step39/host-sequential/Program.cs sha256=2fcd6e2bfaefa0e4560d71f761f96107a9789bf5b81e1229c3ce574e18618e23
+  .pdca/issue-104-105/rv1/step39/host-sequential/SequentialHost.csproj sha256=430823a4e7b5e85c93f9f35dc3da49346fc9ccaa273df7ff2a58629448575a1c
+  .pdca/issue-104-105/rv1/step39/host/Program.cs sha256=00eb8e60710873ebbd747bd0939c90445b962b02e89c4bd7d6f4ae8f40072ea0
+  .pdca/issue-104-105/rv1/step39/inspector/Program.cs sha256=8016d9ffa69fb0a54edf223ea277ef0cfa7c17206e7e6decaff746f2ad3a54eb
+  .pdca/issue-104-105/rv1/step39/inspector/Step39Inspector.csproj sha256=96e1f7e25e89d89aa6d671c49658eb6b8f6dc6558758637d0f94525f536c465c
+  .pdca/issue-104-105/rv1/step39/logs/artifact-manifest.log sha256=7a98cc8213b8c1452653686b7660be998bb359c64f7c3da76b14d6d1b9d72d55
+  .pdca/issue-104-105/rv1/step39/logs/build-fixture-cancel.log sha256=353b2a632aa9bc37b9e0e040b6fff3173a43a454897aba7e31f8dc4faa2344e8
+  .pdca/issue-104-105/rv1/step39/logs/build-fixture-completed.log sha256=f8903c60ddc2d9ee0054cc37d992b3018c0d706c85b4dc036dbc9996b03accbf
+  .pdca/issue-104-105/rv1/step39/logs/build-fixture-pending.log sha256=a37a0dc6785e9a51f71669e4b57e0dc4fa0c930d24e56e1aff9f88decfe7fec0
+  .pdca/issue-104-105/rv1/step39/logs/build-host-cancel.log sha256=5da064e6e97239d680ca854d354022d642dc5351513885aafc5719e81e677d8d
+  .pdca/issue-104-105/rv1/step39/logs/build-host-completed.log sha256=6389340809d467b0693de72f2b992fa92fb824a1608551dac0ea125ab4c19e9f
+  .pdca/issue-104-105/rv1/step39/logs/build-host-sequential.log sha256=de7be9acb3815589651938df60738379a51d3851d124770219ec37b4e619483a
+  .pdca/issue-104-105/rv1/step39/logs/build-inspector.log sha256=1999a45799417c989dec291afdd4cd6f7350550bd91635064a2d41df7822ac46
+  .pdca/issue-104-105/rv1/step39/logs/compat-step39.log sha256=2b8f79f4b83caa6466ac49d0516c8f038b62e65824220f279a5fb304883615ad
+  .pdca/issue-104-105/rv1/step39/logs/compile-migrationawait.log sha256=a268252652f10879cb6725e6ad6bf5ed19ea33caf092ec4385ea17e28095886a
+  .pdca/issue-104-105/rv1/step39/logs/compile-no-metadata.log sha256=0252f8e6bd5e98d9b581a00b72d20c5e32ade1a27041d1fc589ce47df1d7b85c
+  .pdca/issue-104-105/rv1/step39/logs/compile-tampered-metadata.log sha256=18fd8e502cf09c8e3faa78aeaeb51a3c536bbd40cc1e21824475b15637f5fb62
+  .pdca/issue-104-105/rv1/step39/logs/env-dotnet-version.log sha256=939f556eddcd0b4eec4add4bd2d9921b5d35803a7acaadc8a890b49e31cdbc8f
+  .pdca/issue-104-105/rv1/step39/logs/env-gcc-version.log sha256=6778c9e9b90bea11c4954046445389e6d2dadd464119a5c523bcbba56078b32d
+  .pdca/issue-104-105/rv1/step39/logs/env-git-branch.log sha256=4a4fabb59533a9784f4c6916989eded9b11c1a449a10487b2239e5395c498354
+  .pdca/issue-104-105/rv1/step39/logs/env-git-head.log sha256=e8e067a0dbd31a97d2cefaac1b0514bd60ecaabfde992f44759123a5ca055a09
+  .pdca/issue-104-105/rv1/step39/logs/env-git-status.log sha256=f5d28f89f3f6b0db8cf11e7ce943ab1485ce7bb40e2c76489c0d00822707385f
+  .pdca/issue-104-105/rv1/step39/logs/env-git-toplevel.log sha256=6077e834ca092f4a7a1fa9a7503c8175a1e47108d50aa9970dda5fc86638e83b
+  .pdca/issue-104-105/rv1/step39/logs/env-llc-version.log sha256=ba0e94dffe882cf4f6da89e57ce605db47176fbc9e6df2a7d4efe1156bfd367b
+  .pdca/issue-104-105/rv1/step39/logs/env-llvm-config-version.log sha256=a4539e95070679d100202fdb15d519b82e2bae8afcf1e7ccb6e175e041d42d71
+  .pdca/issue-104-105/rv1/step39/logs/env-opt-version.log sha256=00a554b73fc7592d24c2024dd074fd5c1313740ab4e6cb72a87dda7648177a71
+  .pdca/issue-104-105/rv1/step39/logs/env-python-version.log sha256=aace282f83e722df66057a5f5261b25744940ca0aea1718f9d49099c4a72b7b4
+  .pdca/issue-104-105/rv1/step39/logs/env-tool-identity.log sha256=926ea3e1c35b3e7e64e01a14baa486eb9d3eff6c36072968c7beb3cbab27d9aa
+  .pdca/issue-104-105/rv1/step39/logs/external-checkpoint-copy-freeze-step39-n2.log sha256=904c77630759f23fd88011435fd544bcbfe728c3dfec18f1cab8161de6c21151
+  .pdca/issue-104-105/rv1/step39/logs/external-checkpoint-copy-freeze-step39-n3.log sha256=a90ce50b212925b8aeec9a5bcc405feb2a3f0a0a0034d4451b84fe382a710127
+  .pdca/issue-104-105/rv1/step39/logs/external-checkpoint-copy-freeze-step39.log sha256=725d3043021ad63cf60319b1580897781ce0ddc672d76c6e1ac9c60b15eacc34
+  .pdca/issue-104-105/rv1/step39/logs/external-checkpoint-copy-round1-step39.log sha256=800a1eb827a7f9221dd2f1d3566387fa75bdf0610bd1243b283e7c1a40ffe0b9
+  .pdca/issue-104-105/rv1/step39/logs/first-failed-round1-n2/round1-n2-summary.log sha256=b8385fdfb53ab2714375b74def7364581db7c8bd4979722059b5342d07c871ee
+  .pdca/issue-104-105/rv1/step39/logs/first-failed-round1-n2/run-stale-query-seed7.log sha256=60cc48106adda3a764eb93e195c2440f40347ad1e13b1f0fa110545d932099f9
+  .pdca/issue-104-105/rv1/step39/logs/first-failed-round1/round1-summary.log sha256=eae9d099e8220043137c80a76f859af45710b6163a3a1f4bf11571cbf5e76f90
+  .pdca/issue-104-105/rv1/step39/logs/first-failed-round1/run-stale-resume-seed7.log sha256=92945825866cfb8a3748dfb264f36f75ec36f713b0156c47ac4016bd840e0656
+  .pdca/issue-104-105/rv1/step39/logs/first-failed-seq/run-sequential-140-seed1000.log sha256=1dc28a2c2af040442b95a27213c04bff27d97c2f01d85933de176ba883206062
+  .pdca/issue-104-105/rv1/step39/logs/first-failed-seq/run-sequential-200-seed7.log sha256=6615fe47da119a1a97044bde8d92d576bbb578d96b9cd6b128cc1e2d26ac2f62
+  .pdca/issue-104-105/rv1/step39/logs/first-failed-seq/seq-summary.log sha256=1de262d32602967f569242ee1c431fa2cee8f17e86665cc0016e8f1728abbd63
+  .pdca/issue-104-105/rv1/step39/logs/first-failed/build-host-sequential.log sha256=1023c9779b52691e01af84cf62b732e2a48776762167f5322711006c1e44361f
+  .pdca/issue-104-105/rv1/step39/logs/first-failed/run-nocall-001.log sha256=f110ba13a7cc367ecc9620fe9b695325b4ba6e67fc3fb93a09a4c2db746faa8d
+  .pdca/issue-104-105/rv1/step39/logs/first-failed/run-sequential-140-seed1000.log sha256=26b762c038fea66b9fc994402089319dd5453268aa4fffdcfd8fe2f7aaf23d63
+  .pdca/issue-104-105/rv1/step39/logs/first-failed/run-sequential-200-seed7.log sha256=fdb65dcd72e88bf63194a3f251a6dba416a199c13967d8892e77b62f791a9d04
+  .pdca/issue-104-105/rv1/step39/logs/first-failed/seq-summary.log sha256=47f9d623599617be4f960a595039fb3d8ecd33b7d3cdfd1b478d7ebc1e3a82ab
+  .pdca/issue-104-105/rv1/step39/logs/first-failed/verify-step39-firstpass.log sha256=ae9c0dd85a5e5ede631d49a59e8bd932ee332f02c6cd678ea68531aa0e42428d
+  .pdca/issue-104-105/rv1/step39/logs/first-failed/verify-step39-n2-firstpass.log sha256=1421801e91f109908f78d1662a1aeb83381297d61e6ca6e072a877ab8e62e8d7
+  .pdca/issue-104-105/rv1/step39/logs/first-failed/verify-step39-n2-secondpass.log sha256=1421801e91f109908f78d1662a1aeb83381297d61e6ca6e072a877ab8e62e8d7
+  .pdca/issue-104-105/rv1/step39/logs/link-migrationawait.log sha256=982fd8b973df3c25fe9ab97b0d43c067b0a9aa6d2c47fb9290baa636db63fe98
+  .pdca/issue-104-105/rv1/step39/logs/llc-migrationawait.log sha256=b2938143aacbbeeda3e6513a86b4de6b0b4b63a0d924f8dc9f866d4d71c7e82e
+  .pdca/issue-104-105/rv1/step39/logs/metadata-blob-compare.log sha256=48d2b8626153299b2e1d97eaeb8b7b8cc11c6ace7ef93190be3805fe4b981e01
+  .pdca/issue-104-105/rv1/step39/logs/metadata-inspector-cancel.log sha256=328c8551999cec9827a3aa1c24c87257e574321447c4b02af90c0645424da8c2
+  .pdca/issue-104-105/rv1/step39/logs/metadata-inspector-completed.log sha256=f4df962e914194c1223e6692261dd764aaae0d51a8066b62d5ed40a24fb799c7
+  .pdca/issue-104-105/rv1/step39/logs/metadata-inspector-pending.log sha256=8dafa40fe54ba6b70cfc7337b3f2405f49af2c3e996072c06afbd344c2ee59c6
+  .pdca/issue-104-105/rv1/step39/logs/metadata-inspector-step24.log sha256=8cd82261332bdd52ad06df662e0bc5a2b33ae1a3207d37c5fd722ab7363536ad
+  .pdca/issue-104-105/rv1/step39/logs/nm-lib-migrationawait.log sha256=5a0dbffd03840225f7128d32e746f9af60d051adfec4b657a9be3004f8f5f54e
+  .pdca/issue-104-105/rv1/step39/logs/nm-migrationawait.log sha256=e27ccb28e83501cef124af09e883b56b221982c53e4e367882279b961bb47d14
+  .pdca/issue-104-105/rv1/step39/logs/objdump-lib-migrationawait.log sha256=12b16a0a7ad7f6f187a626046e40eb3990702207cc3a368228ea856cebc23b6b
+  .pdca/issue-104-105/rv1/step39/logs/objdump-migrationawait.log sha256=ee551e383e83a1bba81029f22c58832a63b192ef2f856c00eb2f7d6dcadb7976
+  .pdca/issue-104-105/rv1/step39/logs/opt-lower-migrationawait.log sha256=f4625953087ccef7256ade9887c9200b7932a5e42642e0349fb1026772f5f44e
+  .pdca/issue-104-105/rv1/step39/logs/opt-verify-migrationawait-lowered.log sha256=1b57f11342d8133ffedfd687acd47574ab3cf20339437d5add5c9766e2399333
+  .pdca/issue-104-105/rv1/step39/logs/opt-verify-migrationawait-pre.log sha256=7506a4ada0ddbbf12efd105c187e87067c1baadab1be12f18472b41df5d2deb2
+  .pdca/issue-104-105/rv1/step39/logs/round1-n2/build-probehost.log sha256=1628c68e60ca5f54a8889fef71d2e24ec8f6c700841f536cf75ea90cca324acc
+  .pdca/issue-104-105/rv1/step39/logs/round1-n2/identity.log sha256=d1d2ba905d1af1f4fff2061bc34727465d71d6ed5964609c6bd55494e37b825e
+  .pdca/issue-104-105/rv1/step39/logs/round1-n2/round1-n2-summary.log sha256=894e12c0b699cb9f105b96244196641ca26b9be39c629dddd4256c50106106b3
+  .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-ack-seed7.log sha256=0c5740a26c15db0aeac9ca5397decbff2c9c0f8c72a081eea10de6e67d0c87b7
+  .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-close-seed7.log sha256=7e37d035bea8c1c67894d1cc8f809ae76babaf592215dcad53386496043a8499
+  .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-query-seed1000.log sha256=1de2c5804a2dc622d53232befca8b194e0e3d83d5d29a29dd1370cd82ec84e33
+  .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-query-seed7.log sha256=2e9ca0ea545b63255bb210f194a8b0b67a6cf3ea09c48e1a085a72c9e1d4aa18
+  .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-release-seed7.log sha256=f4878471a4de5b8b8ae9d7762250b38c630eac3ed6cb4b88f30280e91ee4c966
+  .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-resume-seed7.log sha256=2797a7f00a7f8d152e3efc0beb8e1692edfed7c61649ac379b67c3e07f3594ad
+  .pdca/issue-104-105/rv1/step39/logs/round1-n3/build-probehost.log sha256=12d2e25bb1eb7a85d1b1f6913a645a5d2d10e50422c0b4683e85ccd2d4944cfc
+  .pdca/issue-104-105/rv1/step39/logs/round1-n3/identity.log sha256=6b34479477c0fb8eb78f0768f3951af22b31a94047ca7d31ad5c421116faba19
+  .pdca/issue-104-105/rv1/step39/logs/round1-n3/round1-n3-summary.log sha256=3f1799d14c43dc50f6bf1bb01876e425281cca63624cb7f6357c4f4446689fc7
+  .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-ack-seed7.log sha256=620298c05aa64756ed182de0d2c77a5ac18dd9a54908f76bfdad895e74504cac
+  .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-close-seed7.log sha256=5b6ced970aa5cff7dd144bdc9b423b7fab3b7ed14ca53b7235e57fcabbaaadb8
+  .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-query-seed1000.log sha256=54e5cee7bebde31dbc92945d569e12d5dc3008d75c8591679db368425468937e
+  .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-query-seed7.log sha256=b434a76da91bfe50466f62801845a3c9b44e970ba0f1af598d67d9ab7e28c4e7
+  .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-release-seed7.log sha256=f6c58d9a31e355f5ef111e453af6a19b59352e71c3efd2e41864f5fd8caac874
+  .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-resume-seed7.log sha256=02be4e164e255a4fcb25dfee61076091077aa5a2f1a22e9358268194162886fe
+  .pdca/issue-104-105/rv1/step39/logs/round1/build-probehost.log sha256=9791bc5afc11050ced7026ada20e2cc8675f69ba957444dc209c75b616cd7f21
+  .pdca/issue-104-105/rv1/step39/logs/round1/identity.log sha256=01abad78ee8932af902cd68c765e7caf99de9723baf997658f2b14c97e72b925
+  .pdca/issue-104-105/rv1/step39/logs/round1/round1-summary.log sha256=f48efebd87337c2152fee6aade854376a9eb3adec5768809e221a48d6e801dac
+  .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-ack-seed7.log sha256=1caf87002a0834b72e4125ecb179cb58c027a6cd3dd61eb5bebb9b06b14791f5
+  .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-close-seed7.log sha256=7587ff597a3b8c788f098103026be3b26b6437ad1827cebb7f7d7f0605208a1f
+  .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-query-seed1000.log sha256=92eb16eaa9d98b3f29e0632bf59469562dc8d7663894048efdb40bac1ec767c8
+  .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-query-seed7.log sha256=63bd5e75969295941c3f2587ae83bb3a1241a7de7bbadeea0f9b920820a94999
+  .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-release-seed7.log sha256=c9c4e6ca58fc337412ef9dd6e4896dfe68da19e7cd05993d79420e0a636b42b5
+  .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-resume-seed7.log sha256=629de84baeec453a0d2a9b8691ed7d646127209033ef64d656ea1b2795319051
+  .pdca/issue-104-105/rv1/step39/logs/run-after-seed7.log sha256=04865e591b853337d493d052c2ea0157add2f0ff5e859306126602e28dc64114
+  .pdca/issue-104-105/rv1/step39/logs/run-fastcompleted-001.log sha256=4776a11d334446eac2044d22e3635cef4f8ef7aba1649d02b57a1d70e46b1293
+  .pdca/issue-104-105/rv1/step39/logs/run-nocall-001.log sha256=f110ba13a7cc367ecc9620fe9b695325b4ba6e67fc3fb93a09a4c2db746faa8d
+  .pdca/issue-104-105/rv1/step39/logs/run-obtain-001.log sha256=61455cfae26aded2abc6ecbf50ba177d322b1b982d6ed0cc1e1c84250ed13667
+  .pdca/issue-104-105/rv1/step39/logs/run-sequential-140-seed1000.log sha256=39c83096d4cbd74b9ce99772e14228e1566d9216a1264f2ccee1a8aa2e92b833
+  .pdca/issue-104-105/rv1/step39/logs/run-sequential-200-seed7.log sha256=2408d3e1ce2a373d6231e68d8ea090c8083d42dda294652e9ebb540fef7f1455
+  .pdca/issue-104-105/rv1/step39/logs/seq-summary.log sha256=8ee94bcb476cb956d74d1c3f192a14d08e22d0b592aa0b70d29a87789b40f8f2
+  .pdca/issue-104-105/rv1/step39/logs/step38-pins.log sha256=4a02d70e0c8301626a03f86ebd31744bc791a3c16f6466f6dec0d6de997ff023
+  .pdca/issue-104-105/rv1/step39/logs/task-start-compat-step39.log sha256=7cf5c5dbc6bf0d754582430243c61b1079dfc772864b76c99ef26a7a653d793f
+  .pdca/issue-104-105/rv1/step39/logs/unsupported-summary.log sha256=b0bf6bf992f492cb3832bb49407432f5b5fea55dfaaa56404a4ae90f017c0353
+  .pdca/issue-104-105/rv1/step39/logs/verify-step39-stdout.log sha256=0ea265eecbb124669df731002585edb35e0dfb5b9e693ac1ea08839bb5935917
+  .pdca/issue-104-105/rv1/step39/logs/verify-step39.log sha256=0a7f17799cabbca495e0ad6654f89067816e67f186fafa21649c7e598c27abfc
+  .pdca/issue-104-105/rv1/step39/make_ready39.py sha256=c8bd42554005beae596e8a1bb932cdb26864af5f5690e0e56409b5561e3a4e1c
+  .pdca/issue-104-105/rv1/step39/make_ready_final39.py sha256=2a0ab3084accf4ffd604d879efda248af8418a6090b35f2e3fa3706f849fc0fa
+  .pdca/issue-104-105/rv1/step39/make_ready_recheck39.py sha256=be65e049456415ebeef36277f5dbbf853d709ed9dea76f4231ae9cae93d84e85
+  .pdca/issue-104-105/rv1/step39/make_ready_recheck39_n2.py sha256=0b511c6dd7dfc56b8b0fa2e5f59be4cd5ddbd352202e919565a04098a05b83f0
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/bridge__bridge.c sha256=12ddfa9a4eaf5d3ba577aa967007d4a39f44518757be8c3b62b5f0d33db6950a
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/build__migrationawait-lowered.ll sha256=0ae05f3c3f57c6ccc46fe15b9b7fb181002bfdbbf592de61d687b54968af8733
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/build__migrationawait.ll sha256=541373ca68081fa77e2a4985bbb9e5cba7c49c675a1b7f68357c6311e5f5e31b
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/check-packet-step39-pending-attestation.md sha256=f3c537e092dee98062f10b65d6ff0b064e1f8c29d9206957c0703018be2c522d
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/check-receipt-step39-ready.md sha256=35bed14fa9962b91323ffe8e2ced3db7c8356aea1af322119ab9bbdf7cecc176
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/check-receipt-step39-recheck-ready.md sha256=1d578e8657b641006ef7e22af265e7b730e043a982554195fd0b46dcc972683a
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/check-report-step39-r1.md sha256=bd4b1eae34f8f5fd08ff4b58b4468acded8877c2258b34a4c4ffa1db5a1e516b
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/check-report-step39-r2.md sha256=c1761eff7c4b0fe2811fd1cb5b8ef1b0b30087db467bae14252ffeaca605cc02
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/compiler__kolt_repeat_native.py sha256=7212801888aeded13c917347ef67ed6465800fbbde65ff7b78b9d039db626c1d
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/do-report-step39.md sha256=f5d3dbe3ff0c6325465d5ec706bbf4a2f00617bdfd535fca46e8b4cefff78b3c
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/host-sequential__Program.cs sha256=2fcd6e2bfaefa0e4560d71f761f96107a9789bf5b81e1229c3ce574e18618e23
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/host__Program.cs sha256=00eb8e60710873ebbd747bd0939c90445b962b02e89c4bd7d6f4ae8f40072ea0
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/manifest.log sha256=c51a5644f5a6842682315bc469532efd00bb9cd0d70f1d29b15e3cf11d7a710f
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/observation-step39.md sha256=0a2ce4643a002dd4af5b815e3e432331cf5f8d16a18b696cde7c810c8d212d37
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/repeat-stale-token-natural-reuse-round1.md sha256=7dccab7417aa3e7c27b85182516811749944156f52d7ea1b39385afdaa339437
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/scout-step39-repeat-stale-token.md sha256=802f291f43e738d858e7e7c4c7cc1763585411adbed69b480c12ed5f8146ca5d
+  .pdca/issue-104-105/rv1/step39/n1-snapshots/status-n1-frozen.md sha256=af3fb6a3c3cd8c3101fa02075bd681de8b777403dc56e443829fc7c658ffce78
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/bridge__bridge.c sha256=f5a600811a0bb4bd960fcfe52781ae97880fe2eb57dc4894b5929fec65ace510
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/build__migrationawait-lowered.ll sha256=8288f97fc690681ac428b370d2edba57cf81b5b035a8ba06773035f3f8a6fbf5
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/build__migrationawait.ll sha256=09c0e30a3bcab18914e0a069bf9e45b3272f8589698b878d43b9eac44b2284fd
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/check-packet-step39-pending-attestation-n2.md sha256=0195840cae10d77a2c0e810454ebd65e9b008a98c2b6a6c69ed7819477b9866d
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/check-receipt-step39-recheck-n2-ready.md sha256=2a4f26ed09f251d48eaa3d5b3e4d42b8b3e0b85702fafa2e4f7372c75562b5ae
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/check-report-step39-r1.md sha256=bd4b1eae34f8f5fd08ff4b58b4468acded8877c2258b34a4c4ffa1db5a1e516b
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/check-report-step39-r2.md sha256=c1761eff7c4b0fe2811fd1cb5b8ef1b0b30087db467bae14252ffeaca605cc02
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/check-report-step39-r3.md sha256=6a4abefda133bc22f8cc4e5eb373c5b07af925a39ed7c660be81028ea9c1d343
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/compiler__kolt_repeat_native.py sha256=a1477e108e33c9d0de6dd80aa26a8ccb8efc2de8bff705c1e77225d78c5ae504
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/do-report-step39.md sha256=e4f5554d724591268b873a9c45af89fb6b92deb3f7ec35e86910d9b6b17ede16
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/host-sequential__Program.cs sha256=2fcd6e2bfaefa0e4560d71f761f96107a9789bf5b81e1229c3ce574e18618e23
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/host__Program.cs sha256=00eb8e60710873ebbd747bd0939c90445b962b02e89c4bd7d6f4ae8f40072ea0
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/logs__round1-n2__round1-n2-summary.log sha256=894e12c0b699cb9f105b96244196641ca26b9be39c629dddd4256c50106106b3
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/logs__round1-n2__run-stale-query-seed7.log sha256=2e9ca0ea545b63255bb210f194a8b0b67a6cf3ea09c48e1a085a72c9e1d4aa18
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/manifest.log sha256=b4077a40113b39eb9ac07b97e25a492effc6292b1632ea60c1edbdae80d04d63
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/observation-step39.md sha256=04f10dff75a3ed839bbd71de8c5a168bcda15fc32f93a17079a1808a7816522e
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/repeat-stale-token-natural-reuse-round1.md sha256=7dccab7417aa3e7c27b85182516811749944156f52d7ea1b39385afdaa339437
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/round1-probehost__Program.cs sha256=f1374a60eeaaaad92bfa7fd5571974ac429549b57fd4255143569eb3e8e83eea
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/scout-step39-repeat-stale-token.md sha256=802f291f43e738d858e7e7c4c7cc1763585411adbed69b480c12ed5f8146ca5d
+  .pdca/issue-104-105/rv1/step39/n2-snapshots/status-n2-frozen.md sha256=a9bff48b0f8a409470ff722d7c664b26f892da9d66e6f14fda05e92eba1514b7
+  .pdca/issue-104-105/rv1/step39/observation-step39.md sha256=e6356ebc40ab2c14504cceccd3f8a4ef8f9da263a3a954578f02f97d6155cbe0
+  .pdca/issue-104-105/rv1/step39/open_act_status39.py sha256=547ebf47e0c5b955ba3bd278d1eb46e3239bf591b7c2a1cacb4f899b1bc6c561
+  .pdca/issue-104-105/rv1/step39/open_status39.py sha256=5b4cfe592888b47a5a187d09f03bc4fd455efa79c51f5d0633c7c2079c4951bd
+  .pdca/issue-104-105/rv1/step39/patch_bridge39.py sha256=ba2781ff5f7cdce5db9cbd0573fe4d4206baed2c4663bb6f2078054ea1b31fe1
+  .pdca/issue-104-105/rv1/step39/patch_bridge39_n2.py sha256=bd358dd75e32f0e2826761ce89490a66448ca9f1481f8ece6ed99563bfe599f0
+  .pdca/issue-104-105/rv1/step39/patch_bridge39_n3.py sha256=51d44e190ac423cdc0517a01929cf0fb6063e7c6aba3507e805a684fa57729aa
+  .pdca/issue-104-105/rv1/step39/patch_compiler39_n2.py sha256=4947f9e7501805f3c94ae1330feca3810d1d109fff8f6bc76b44bb942293ae56
+  .pdca/issue-104-105/rv1/step39/patch_host39.py sha256=ed9d5e51fabd2e66df326d4e7d297a448192b44ce01eb0cf3319e4ceaeddffcc
+  .pdca/issue-104-105/rv1/step39/patch_probehost39.py sha256=ffa4639f11112d644e843697d5e93ad9e73382817d207957411849b0d5c49024
+  .pdca/issue-104-105/rv1/step39/patch_runner39_n2.py sha256=1d33d8f8754aac4a319c72fe6878eb6174b97cd1269f90aaa5466610fd906416
+  .pdca/issue-104-105/rv1/step39/patch_verify39_n2.py sha256=eac482330d7f4377b2383d07f35e2f2fef3b2eeb0da0df0e1fcd6ede44c5a688
+  .pdca/issue-104-105/rv1/step39/patch_verify39_n3.py sha256=c433a0fdf5af3c1cf94b60c169d4572d71ca9b54ddae38fd65bcd99e4c1b05ca
+  .pdca/issue-104-105/rv1/step39/preserve_n1_39.py sha256=44c5754a8886f646237079e4bb4c22432501f9e979d566716968a76d6b2b4c54
+  .pdca/issue-104-105/rv1/step39/preserve_n2_39.py sha256=e771d0a39d9c94263105828dd074c044f6d8c8e2ec440068660897e489df13c4
+  .pdca/issue-104-105/rv1/step39/repeat-stale-token-natural-reuse-round1.md sha256=7dccab7417aa3e7c27b85182516811749944156f52d7ea1b39385afdaa339437
+  .pdca/issue-104-105/rv1/step39/retrospective-step39-ready.md sha256=802810b376be216c424ae081e0aeb2c89c24d72aaa57c2c95a199b00d35e4ba8
+  .pdca/issue-104-105/rv1/step39/retrospective-step39.md sha256=1d15509951d4f268f7ae465805e4684391df068188127648eda8a74a56467b15
+  .pdca/issue-104-105/rv1/step39/round1-probehost/ProbeHost.csproj sha256=229b3efd66d4b9b93ab2e3ea90a27effdf3619379777eac3b1d8429fe6a9db58
+  .pdca/issue-104-105/rv1/step39/round1-probehost/Program.cs sha256=f1374a60eeaaaad92bfa7fd5571974ac429549b57fd4255143569eb3e8e83eea
+  .pdca/issue-104-105/rv1/step39/run_round1_probe39.py sha256=4fe26882e176e6e587bd8553e10c386f9f839bb704ce592230ef0b200249b8c7
+  .pdca/issue-104-105/rv1/step39/run_round1_probe39_n2.py sha256=2f0f3068c42e9639a800da5f73dd2320f92a9959de669f3fe39b2a177d5805de
+  .pdca/issue-104-105/rv1/step39/run_round1_probe39_n3.py sha256=103c2dca0ecd545d51c948e376c54a3b4bf2e4d8b1e00965900eb9a51f5bdcdb
+  .pdca/issue-104-105/rv1/step39/run_step39.py sha256=0de13bb76a2bb3d0bb3cc8e66f00de08bf6b1468dad130a8e668370f1c482813
+  .pdca/issue-104-105/rv1/step39/samples/int-v1.kolt sha256=c1d563afb23305e40ef1b4f0c2c57f48676a2f00913da3461cfd8ef2ff223626
+  .pdca/issue-104-105/rv1/step39/samples/int-v2.kolt sha256=5561b818ffb87ce740485d2361aed4a30c4d3ec23664279ffde0461a637d8a95
+  .pdca/issue-104-105/rv1/step39/samples/migrationawait.kolt sha256=40a925bad38644880a4e74613944fce133b6bfce0e7847baab9b48d351b110e4
+  .pdca/issue-104-105/rv1/step39/samples/u-await-in-return.kolt sha256=80f9b410f1c4aec15a70e071ee98b52247448eefda038c5da0b6e18309aa7944
+  .pdca/issue-104-105/rv1/step39/samples/u-await-non-task.kolt sha256=2c2646b36caab9879b719957557bccaf23470a5f19bf783e52bc366b00424141
+  .pdca/issue-104-105/rv1/step39/samples/u-other-member.kolt sha256=0a2237857d0c267fa78e0549a1b4ed2805bda37d1fd4e740d835dd41770476b2
+  .pdca/issue-104-105/rv1/step39/samples/u-suspend.kolt sha256=ce2c8aa6a559d854d679c2356f15a059d392501bd18b186c9b3bc26854e1956e
+  .pdca/issue-104-105/rv1/step39/samples/u-suspending-call.kolt sha256=8c920e85af22e298764a2a0933b21bee91d4a066b4537ad0271850c3b35e5ab0
+  .pdca/issue-104-105/rv1/step39/samples/u-task-as-int.kolt sha256=b82c7985c7881d963d2e3cdf55ec59fd390ae1bb688472592786b60ef698af37
+  .pdca/issue-104-105/rv1/step39/samples/u-two-awaits.kolt sha256=386b46f5ad8c6d10285ab8911518891709cea5869cfb1a51cec49cc2b43e2fc0
+  .pdca/issue-104-105/rv1/step39/samples/u-unknown-call.kolt sha256=d069f67b79e70331d05a535f132436519095ca142d5787a836a7f4ef5cc3330a
+  .pdca/issue-104-105/rv1/step39/scaffold39.py sha256=1432c6da3c2069be0c0585e170add4ac5df04e58055919968fcfb401d47b2c2d
+  .pdca/issue-104-105/rv1/step39/scout-step39-repeat-stale-token.md sha256=802f291f43e738d858e7e7c4c7cc1763585411adbed69b480c12ed5f8146ca5d
+  .pdca/issue-104-105/rv1/step39/verify_step39.py sha256=4f2767ad9cfad5e632153d7c46e957c6b27b58694479efcd8d24a38303e59184
+  .pdca/status/issue-104-105.md sha256=fd4f9aef161b25848e6444217a19970b7ce86b67a7ab4843302219b73c741356
+staged_blobs_verified=all
+commit_exit=0
+[experiment/104-105-native-async 0f609caef] issue-104-105 Step 39: accepted repeated pending cycles (ACT closed)
+ 235 files changed, 118235 insertions(+), 5 deletions(-)
+ create mode 100644 .pdca/issue-104-105/rv1/logs/external-checkpoint-copy-boundary-step39.log
+ create mode 100644 .pdca/issue-104-105/rv1/plan-step39-boundary.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/bridge/bridge.c
+ create mode 100644 .pdca/issue-104-105/rv1/step39/build/metadata-descriptor-TAMPERED.json
+ create mode 100644 .pdca/issue-104-105/rv1/step39/build/metadata-descriptor.json
+ create mode 100644 .pdca/issue-104-105/rv1/step39/build/migrationawait-lowered.ll
+ create mode 100644 .pdca/issue-104-105/rv1/step39/build/migrationawait.ll
+ create mode 100644 .pdca/issue-104-105/rv1/step39/build/migrationawait.o
+ create mode 100644 .pdca/issue-104-105/rv1/step39/build/repeat-capability.json
+ create mode 100644 .pdca/issue-104-105/rv1/step39/build_packet39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/build_packet39_n2.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/build_retro_packet39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/check-independence-actual-runs-step39.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/check-packet-step39-pending-attestation-n2.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/check-packet-step39-pending-attestation.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/check-receipt-step39-final-recheck-ready.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/check-receipt-step39-ready.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/check-receipt-step39-recheck-n2-ready.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/check-receipt-step39-recheck-ready.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/check-report-step39-accepted.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/check-report-step39-r1.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/check-report-step39-r2.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/check-report-step39-r3.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/close_act_status39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/collect_compat39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/commit39-stdout.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/commit_local39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/compiler/kolt_repeat_native.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/copy_checkpoint_freeze39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/copy_checkpoint_freeze39_n2.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/copy_checkpoint_freeze39_n3.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/copy_checkpoint_round1_39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/corrective_open2_39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/corrective_open39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/debug_diff39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/do-report-step39.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fix_bridge_delta39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fix_bridge_n2_include39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fix_first_attempt39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fix_probe_postfix39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fix_probe_resume39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fix_round1n2_runner39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fix_verify39_n2_confined.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fix_verify39_n2_confined2.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fixture-cancel/InteropProbe.csproj
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fixture-cancel/Reader.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fixture-completed/InteropProbe.csproj
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fixture-completed/Reader.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fixture-pending/InteropProbe.csproj
+ create mode 100644 .pdca/issue-104-105/rv1/step39/fixture-pending/Reader.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/freeze_round1_39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/freeze_status39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/freeze_status39_n2.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/freeze_status39_n3.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/host-cancel/CancelHost.csproj
+ create mode 100644 .pdca/issue-104-105/rv1/step39/host-completed/MigrationCompletedHost.csproj
+ create mode 100644 .pdca/issue-104-105/rv1/step39/host-sequential/Program.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/host-sequential/SequentialHost.csproj
+ create mode 100644 .pdca/issue-104-105/rv1/step39/host/Program.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/inspector/Program.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/inspector/Step39Inspector.csproj
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/artifact-manifest.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/build-fixture-cancel.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/build-fixture-completed.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/build-fixture-pending.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/build-host-cancel.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/build-host-completed.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/build-host-sequential.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/build-inspector.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/compat-step39.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/compile-migrationawait.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/compile-no-metadata.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/compile-tampered-metadata.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/env-dotnet-version.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/env-gcc-version.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/env-git-branch.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/env-git-head.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/env-git-status.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/env-git-toplevel.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/env-llc-version.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/env-llvm-config-version.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/env-opt-version.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/env-python-version.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/env-tool-identity.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/external-checkpoint-copy-freeze-step39-n2.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/external-checkpoint-copy-freeze-step39-n3.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/external-checkpoint-copy-freeze-step39.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/external-checkpoint-copy-round1-step39.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed-round1-n2/round1-n2-summary.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed-round1-n2/run-stale-query-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed-round1/round1-summary.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed-round1/run-stale-resume-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed-seq/run-sequential-140-seed1000.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed-seq/run-sequential-200-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed-seq/seq-summary.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed/build-host-sequential.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed/run-nocall-001.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed/run-sequential-140-seed1000.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed/run-sequential-200-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed/seq-summary.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed/verify-step39-firstpass.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed/verify-step39-n2-firstpass.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/first-failed/verify-step39-n2-secondpass.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/link-migrationawait.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/llc-migrationawait.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/metadata-blob-compare.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/metadata-inspector-cancel.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/metadata-inspector-completed.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/metadata-inspector-pending.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/metadata-inspector-step24.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/nm-lib-migrationawait.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/nm-migrationawait.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/objdump-lib-migrationawait.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/objdump-migrationawait.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/opt-lower-migrationawait.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/opt-verify-migrationawait-lowered.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/opt-verify-migrationawait-pre.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n2/build-probehost.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n2/identity.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n2/round1-n2-summary.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-ack-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-close-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-query-seed1000.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-query-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-release-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n2/run-stale-resume-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n3/build-probehost.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n3/identity.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n3/round1-n3-summary.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-ack-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-close-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-query-seed1000.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-query-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-release-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1-n3/run-stale-resume-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1/build-probehost.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1/identity.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1/round1-summary.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-ack-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-close-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-query-seed1000.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-query-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-release-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/round1/run-stale-resume-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/run-after-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/run-fastcompleted-001.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/run-nocall-001.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/run-obtain-001.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/run-sequential-140-seed1000.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/run-sequential-200-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/seq-summary.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/step38-pins.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/task-start-compat-step39.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/unsupported-summary.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/verify-step39-stdout.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/logs/verify-step39.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/make_ready39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/make_ready_final39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/make_ready_recheck39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/make_ready_recheck39_n2.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/bridge__bridge.c
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/build__migrationawait-lowered.ll
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/build__migrationawait.ll
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/check-packet-step39-pending-attestation.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/check-receipt-step39-ready.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/check-receipt-step39-recheck-ready.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/check-report-step39-r1.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/check-report-step39-r2.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/compiler__kolt_repeat_native.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/do-report-step39.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/host-sequential__Program.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/host__Program.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/manifest.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/observation-step39.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/repeat-stale-token-natural-reuse-round1.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/scout-step39-repeat-stale-token.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n1-snapshots/status-n1-frozen.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/bridge__bridge.c
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/build__migrationawait-lowered.ll
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/build__migrationawait.ll
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/check-packet-step39-pending-attestation-n2.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/check-receipt-step39-recheck-n2-ready.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/check-report-step39-r1.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/check-report-step39-r2.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/check-report-step39-r3.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/compiler__kolt_repeat_native.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/do-report-step39.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/host-sequential__Program.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/host__Program.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/logs__round1-n2__round1-n2-summary.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/logs__round1-n2__run-stale-query-seed7.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/manifest.log
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/observation-step39.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/repeat-stale-token-natural-reuse-round1.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/round1-probehost__Program.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/scout-step39-repeat-stale-token.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/n2-snapshots/status-n2-frozen.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/observation-step39.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/open_act_status39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/open_status39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/patch_bridge39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/patch_bridge39_n2.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/patch_bridge39_n3.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/patch_compiler39_n2.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/patch_host39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/patch_probehost39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/patch_runner39_n2.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/patch_verify39_n2.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/patch_verify39_n3.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/preserve_n1_39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/preserve_n2_39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/repeat-stale-token-natural-reuse-round1.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/retrospective-step39-ready.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/retrospective-step39.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/round1-probehost/ProbeHost.csproj
+ create mode 100644 .pdca/issue-104-105/rv1/step39/round1-probehost/Program.cs
+ create mode 100644 .pdca/issue-104-105/rv1/step39/run_round1_probe39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/run_round1_probe39_n2.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/run_round1_probe39_n3.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/run_step39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/samples/int-v1.kolt
+ create mode 100644 .pdca/issue-104-105/rv1/step39/samples/int-v2.kolt
+ create mode 100644 .pdca/issue-104-105/rv1/step39/samples/migrationawait.kolt
+ create mode 100644 .pdca/issue-104-105/rv1/step39/samples/u-await-in-return.kolt
+ create mode 100644 .pdca/issue-104-105/rv1/step39/samples/u-await-non-task.kolt
+ create mode 100644 .pdca/issue-104-105/rv1/step39/samples/u-other-member.kolt
+ create mode 100644 .pdca/issue-104-105/rv1/step39/samples/u-suspend.kolt
+ create mode 100644 .pdca/issue-104-105/rv1/step39/samples/u-suspending-call.kolt
+ create mode 100644 .pdca/issue-104-105/rv1/step39/samples/u-task-as-int.kolt
+ create mode 100644 .pdca/issue-104-105/rv1/step39/samples/u-two-awaits.kolt
+ create mode 100644 .pdca/issue-104-105/rv1/step39/samples/u-unknown-call.kolt
+ create mode 100644 .pdca/issue-104-105/rv1/step39/scaffold39.py
+ create mode 100644 .pdca/issue-104-105/rv1/step39/scout-step39-repeat-stale-token.md
+ create mode 100644 .pdca/issue-104-105/rv1/step39/verify_step39.py
+HOLD: committed blob != accepted working .pdca/issue-104-105/rv1/step39/commit39-stdout.log sha=d7b7fed8ce629d34e02cbea479a4c899a990286ad3ef3113807a6f8835c66fc4

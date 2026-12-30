@@ -11,7 +11,7 @@
          GUARD (#131 durable): scripts/pack-nuget.sh dies if this default != the release version CORE
          (KoltVersionPrefix, plus -KoltVersionSuffix when pre-release — e.g. 0.9.6-rc7; both in
          packaging/Kolt.Versions.props), so a stale value can never silently ship — bump both together. -->
-    <KoltVersion Condition="'$(KoltVersion)' == ''">0.1.0</KoltVersion>
+    <KoltVersion Condition="'$(KoltVersion)' == ''">0.2.0</KoltVersion>
     <!-- Target capabilities use the framework identifier and version, independently of the platform suffix
          and the runtime that hosts the compiler tools. -->
     <KoltSupportedTargetFrameworkIdentifier Condition="'$(KoltSupportedTargetFrameworkIdentifier)' == ''">.NETCoreApp</KoltSupportedTargetFrameworkIdentifier>

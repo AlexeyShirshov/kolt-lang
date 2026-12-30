@@ -1,0 +1,55 @@
+# Step 9 candidate-bound verification
+gen_sha256=8f0a96934b0c2b5696ad5205c7527e1026d47b50e9d1ace629dcb54cea95eca3
+pre_sha256=9981efbd43798b5a5d0e2ff35f37c20dde65b3de3b289cc117e6356c803ea18e
+post_sha256=7f7fbbc179b8e4b2ed1fcbfe2965893dc917f89f340c77a5aa1992d4853c50df
+PASS IRBuilder_used 
+PASS no_cpp_coroutine_keywords 
+PASS verifyModule_twice 2
+PASS coro_passes_legacy 
+PASS plain_begin_free_names 
+PASS no_libuv_in_gen_code 
+PASS adapter_decls_in_gen 
+PASS pre_has_@llvm.coro.id 
+PASS pre_has_@llvm.coro.alloc 
+PASS pre_has_@llvm.coro.begin 
+PASS pre_has_@llvm.coro.save 
+PASS pre_has_@llvm.coro.suspend 
+PASS pre_has_@llvm.coro.resume 
+PASS pre_has_@llvm.coro.destroy 
+PASS pre_has_@llvm.coro.done 
+PASS pre_has_@llvm.coro.free 
+PASS pre_has_@llvm.coro.end 
+PASS pre_has_@llvm.coro.size.i32 
+PASS pre_presplit_attr 
+PASS pre_expected_before_save_submit_suspend 1928,1957,2010,2492
+PASS pre_trunc_expected_after_resume_block 
+PASS pre_two_suspends 2
+PASS pre_submit_rejected_branch 
+PASS post_frame_type 
+PASS post_resumers_const 
+PASS post_def_@suspend_read.resume( 
+PASS post_def_@suspend_read.destroy( 
+PASS post_def_@suspend_read.cleanup( 
+PASS post_no_presplit_on_ramp 
+PASS post_ramp_malloc40 
+PASS post_seed_spill_slot4 
+PASS post_resume_reload_rematerialize 3
+PASS post_resume_trunc_expected5 
+PASS post_dynfree_calls 2
+PASS post_done_lowered_load_null 
+PASS post_resume_destroy_indirect 
+PASS pre_post_differ 
+PASS run006_ir_identical 
+PASS run005_pass_markers 
+PASS run005_ir_hashes_bound 
+PASS run006_pass_markers 
+PASS run006_ir_hashes_bound 
+PASS log_probe-optverify-pre.log_pass 
+PASS log_probe-optverify-post.log_pass 
+PASS log_compat-step9.log_pass 
+PASS log_task-start-compat-step9.log_pass 
+PASS run004_nosplit_probe_preserved 
+PASS run004_post_still_presplit 
+PASS probe_v1plain_pass 
+checks_passed=49/49
+VERIFY_RESULT=PASS

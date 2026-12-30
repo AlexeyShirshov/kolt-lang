@@ -1,0 +1,6 @@
+fun triangular(n: Int): Int {
+    if (n < 1) {
+        return 0
+    }
+    return n + triangular(n - 1)
+}

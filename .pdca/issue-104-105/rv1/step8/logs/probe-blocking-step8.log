@@ -1,0 +1,4 @@
+PROBE fifo_ordwr_pread64 outcome=ERROR errno=29 elapsed=0.000 error=[Errno 29] Illegal seek
+PROBE pty_slave_pread64 outcome=ERROR errno=29 elapsed=0.000 error=[Errno 29] Illegal seek
+PROBE regular_file_pread64 outcome=RETURNED len=20 elapsed=0.000
+PROBE_DONE

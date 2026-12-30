@@ -1,0 +1,15 @@
+# step57 eligibility/binding probes recorded_utc=2026-12-28T03:00:00Z
+rejected-triple exit=1 ok=True output_exists_after=False capability_exists_after=False managed_exists_after=False
+r-stringtype exit=1 ok=True output_exists_after=False capability_exists_after=False managed_exists_after=False
+r-unannotated exit=1 ok=True output_exists_after=False capability_exists_after=False managed_exists_after=False
+r-managed-adjust exit=1 ok=True output_exists_after=False capability_exists_after=False managed_exists_after=False
+r-adjust-nested exit=1 ok=True output_exists_after=False capability_exists_after=False managed_exists_after=False
+r-unknown-call exit=1 ok=True output_exists_after=False capability_exists_after=False managed_exists_after=False
+r-await exit=1 ok=True output_exists_after=False capability_exists_after=False managed_exists_after=False
+tampered-descriptor exit=1 ok=True output_exists_after=False capability_exists_after=False managed_exists_after=False
+no-descriptor exit=1 ok=True output_exists_after=False capability_exists_after=False managed_exists_after=False
+note: rejected-triple is the main eligibility variant: same @native shape as the
+accepted sample but SyncProbe.Triple has no authorized adapter; it must reach
+ELIGIBILITY_REJECT (not parser failure) and leave no IR/capability/generated output.
+Other probes are expected-negative exit1. Eligibility (compile-time) is distinct
+from the executed missing-callback refusal (runtime), which the runs below prove.

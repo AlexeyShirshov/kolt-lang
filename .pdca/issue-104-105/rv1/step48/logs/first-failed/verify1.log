@@ -1,0 +1,184 @@
+# verify step48 (independent, persisted artifacts only)
+PASS pin plan-step48-boundary.md 
+PASS pin check-receipt-step1-ready.md 
+PASS pin scout-issue-104.md 
+PASS pin scout-issue-105.md 
+PASS pin step40/samples/mixedsync.kolt 
+PASS pin step47/observation-step47.md 
+PASS original sample byte-identical to step40 
+PASS variant sample differs from original 
+PASS rule doc contains 105-S4 
+PASS rule doc contains R1 
+PASS rule doc contains R2 
+PASS rule doc contains R3 
+PASS rule doc contains R4 
+PASS rule doc contains ADAPTER_ROUTE 
+PASS rule doc contains no-applicable-adapter 
+PASS rule doc contains non-Int-type-not-native-eligible 
+PASS rule doc contains missing-or-unknown-region-marking 
+PASS rule doc contains managed-region-adapter-call-forbidden 
+PASS rule doc contains adapter-route-shape-not-whole-val 
+PASS rule doc contains InteropProbe.SyncProbe.Adjust(int): int 
+PASS rule doc contains 00010808 
+FAIL rule doc contains not a general automatic partitioner 
+PASS compiler RULE_ID 
+PASS compiler eligibility pass 
+PASS compiler ELIGIBILITY_REJECT 
+PASS compiler no-applicable-adapter 
+PASS compiler bound adapter name 
+PASS compiler has no parser-time member rejection (variant reaches eligibility) 
+PASS compiler does not reuse Step47 fault sentinel/containment 
+PASS compiler orders eligibility before metadata binding 
+PASS variant.kolt semantic element fun variantKernel 
+PASS variant.kolt semantic element fun scaleHelper 
+PASS variant.kolt semantic element SyncProbe.Adjust(seed + 2) 
+PASS variant.kolt semantic element x * 4 + 1 
+PASS variant.kolt semantic element scaleHelper(mid) - 7 
+PASS rejected variant is @native with Triple whole-val 
+PASS fixture Adjust exists (*3+1) 
+PASS fixture Triple exists (*10+9) 
+PASS fixture metadata Adjust blob 
+PASS fixture metadata Triple declaration exists (same blob, unbound) 
+PASS descriptor exact Adjust binding 
+PASS original capability ruleId 
+PASS original capability bound declaration 
+PASS original kernel decision native-eligible 
+PASS original kernel one ADAPTER_ROUTE to stub 
+PASS original managedCaller not native decision 
+PASS original IR decision comment 
+PASS original IR ADAPTER_ROUTE labelled not native 
+PASS original IR defines kernel+transition+setter 
+PASS original IR no Step47 fault stages 
+PASS original opt verify exit0 
+PASS original llc exit0 
+PASS original nm kernel T 
+PASS original nm transition+setter T 
+PASS original nm undefined only bridge trace undef=['kolt_mixed_trace']
+PASS original generated PInvoke EntryPoint kernel 
+PASS original generated adapter AdjustRoute calls Body 
+PASS original generated has no fault exception/catch 
+PASS original generated IL EntryPoint+Native+CallConvCdecl 
+PASS original generated IL no suppress-GC callconv 
+PASS original host IL calls generated managedCaller 
+PASS original host IL rooting calls 
+PASS original host IL has no kernel PInvoke 
+PASS variant capability ruleId 
+PASS variant capability bound declaration 
+PASS variant kernel decision native-eligible 
+PASS variant kernel one ADAPTER_ROUTE to stub 
+PASS variant managedCaller not native decision 
+PASS variant IR decision comment 
+PASS variant IR ADAPTER_ROUTE labelled not native 
+PASS variant IR defines kernel+transition+setter 
+PASS variant IR no Step47 fault stages 
+PASS variant opt verify exit0 
+PASS variant llc exit0 
+PASS variant nm kernel T 
+PASS variant nm transition+setter T 
+PASS variant nm undefined only bridge trace undef=['kolt_mixed_trace']
+PASS variant generated PInvoke EntryPoint kernel 
+PASS variant generated adapter AdjustRoute calls Body 
+PASS variant generated has no fault exception/catch 
+PASS variant generated IL EntryPoint+Native+CallConvCdecl 
+PASS variant generated IL no suppress-GC callconv 
+PASS variant host IL calls generated managedCaller 
+PASS variant host IL rooting calls 
+PASS variant host IL has no kernel PInvoke 
+PASS variant IR adapter arg is seed+2 expression (add 2 before transition) 
+PASS variant IR helper arithmetic mul4/add1, kernel sub7 
+PASS original IR arithmetic mul2/add5, no helper 
+PASS host registers Adjust only (never Triple as Body) 
+PASS host source has no kernel PInvoke entrypoints 
+PASS run original seed7 exit0 
+PASS run original seed7 stderr empty 
+PASS run original seed7 core adapter order LINK1->stub->adapter->fixture->continuation 
+PASS run original seed7 adapter arg is generated arg expr value 
+PASS run original seed7 fixture result=mid into native continuation 
+PASS run original seed7 stage1/3 single kernel values 
+PASS run original seed7 traceCalls=5 
+PASS run original seed7 LINK5/loader result 
+PASS run original seed7 RESULT fields 
+PASS run original seed7 Triple never executed 
+PASS run original seed7 handle lifecycle once before exit 
+PASS run original seed7 no CHECK_FAIL/stderr failures 
+PASS run original seed0 exit0 
+PASS run original seed0 stderr empty 
+PASS run original seed0 core adapter order LINK1->stub->adapter->fixture->continuation 
+PASS run original seed0 adapter arg is generated arg expr value 
+PASS run original seed0 fixture result=mid into native continuation 
+PASS run original seed0 stage1/3 single kernel values 
+PASS run original seed0 traceCalls=5 
+PASS run original seed0 LINK5/loader result 
+PASS run original seed0 RESULT fields 
+PASS run original seed0 Triple never executed 
+PASS run original seed0 handle lifecycle once before exit 
+PASS run original seed0 no CHECK_FAIL/stderr failures 
+PASS run variant seed5 exit0 
+PASS run variant seed5 stderr empty 
+PASS run variant seed5 core adapter order LINK1->stub->adapter->fixture->continuation 
+PASS run variant seed5 adapter arg is generated arg expr value 
+PASS run variant seed5 fixture result=mid into native continuation 
+PASS run variant seed5 stage1 kernel+helper values 
+PASS run variant seed5 stage3 helper+kernel values 
+PASS run variant seed5 traceCalls=7 
+PASS run variant seed5 LINK5/loader result 
+PASS run variant seed5 RESULT fields 
+PASS run variant seed5 Triple never executed 
+PASS run variant seed5 handle lifecycle once before exit 
+PASS run variant seed5 no CHECK_FAIL/stderr failures 
+PASS run variant seed10 exit0 
+PASS run variant seed10 stderr empty 
+PASS run variant seed10 core adapter order LINK1->stub->adapter->fixture->continuation 
+PASS run variant seed10 adapter arg is generated arg expr value 
+PASS run variant seed10 fixture result=mid into native continuation 
+PASS run variant seed10 stage1 kernel+helper values 
+PASS run variant seed10 stage3 helper+kernel values 
+PASS run variant seed10 traceCalls=7 
+PASS run variant seed10 LINK5/loader result 
+PASS run variant seed10 RESULT fields 
+PASS run variant seed10 Triple never executed 
+PASS run variant seed10 handle lifecycle once before exit 
+PASS run variant seed10 no CHECK_FAIL/stderr failures 
+PASS probe rejected-triple exit1 
+PASS probe rejected-triple markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Triple reason=no-applicable-adapter function=kernel boundDeclaration=InteropProbe.SyncProbe.Adjust(int):int
+PASS probe rejected-triple no outputs 
+PASS probe r-stringtype exit1 
+PASS probe r-stringtype markers err=unsupported: ELIGIBILITY_REJECT operation=String reason=non-Int-type-not-native-eligible function=kernel parameter=seed
+PASS probe r-stringtype no outputs 
+PASS probe r-unannotated exit1 
+PASS probe r-unannotated markers err=unsupported: ELIGIBILITY_REJECT operation=function-region reason=missing-or-unknown-region-marking function=kernel region=None
+PASS probe r-unannotated no outputs 
+PASS probe r-managed-adjust exit1 
+PASS probe r-managed-adjust markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Adjust reason=managed-region-adapter-call-forbidden function=managedCaller
+PASS probe r-managed-adjust no outputs 
+PASS probe r-adjust-nested exit1 
+PASS probe r-adjust-nested markers err=unsupported: ELIGIBILITY_REJECT operation=SyncProbe.Adjust reason=adapter-route-shape-not-whole-val function=kernel
+PASS probe r-adjust-nested no outputs 
+PASS probe r-unknown-call exit1 
+PASS probe r-unknown-call markers err=unsupported: unsupported call: 'mysteryFn' is not a function defined in this program
+PASS probe r-unknown-call no outputs 
+PASS probe r-await exit1 
+PASS probe r-await markers err=unsupported: unsupported construct: the 'suspend' modifier is outside the synchronous subset
+PASS probe r-await no outputs 
+PASS probe tampered-descriptor exit1 
+PASS probe tampered-descriptor markers err=unsupported: unsupported: metadata descriptor mismatch for signatureBlobHex: expected '00010808', found '00010809'; the call binds only to the exact verified de
+PASS probe tampered-descriptor no outputs 
+PASS probe no-descriptor exit1 
+PASS probe no-descriptor markers err=unsupported: unsupported: SyncProbe.Adjust() call requires a verified CLR metadata descriptor (--metadata) for the exact declaration InteropProbe.SyncProbe.Adju
+PASS probe no-descriptor no outputs 
+PASS rejected-triple reached eligibility (not parser syntax failure) 
+PASS rejected-triple mentions @native boundDeclaration context 
+PASS usage run-usage-noargs exit2 
+PASS usage run-usage-noseed exit2 
+PASS usage run-usage-badmode exit2 
+PASS usage run-usage-badseed exit2 
+PASS first-failed runner1 preserved (variant traceCalls/helper expectation) 
+PASS env env-git-toplevel exit0 
+PASS env env-opt-version exit0 
+PASS env env-dotnet-version exit0 
+PASS env env-gcc-version exit0 
+PASS compat vs HEAD PASS 
+PASS task-start compat PASS 
+PASS git diff HEAD confined to .pdca/ n=1
+PASS cumulative diff confined to .pdca/ n=6327
+RESULT FAIL 181/182

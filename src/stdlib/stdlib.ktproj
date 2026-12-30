@@ -9,7 +9,7 @@
          -Xallow-kotlin-package : authors in the reserved `kotlin` package
          -opt-in=...            : the internal opt-in APIs the stdlib uses on itself (contracts, multiplatform)
          -Xcontext-parameters   : context parameters used by some stdlib declarations
-         See docs/design-stdlib-compilation.md. -->
+         See docs/specs/compiler/build/compilation.md. -->
     <KoltKotcOptions>-Xallow-kotlin-package -opt-in=kotlin.contracts.ExperimentalContracts -opt-in=kotlin.ExperimentalMultiplatform -Xcontext-parameters</KoltKotcOptions>
 
     <!-- The stdlib is MORE fundamental than Kolt.Runtime — it must not reference it. -->

@@ -1,0 +1,26 @@
+# run metadata-inspector-generated-variant.log
+recorded_utc_start=2026-12-28T00:55:07Z
+recorded_utc_end=2026-12-28T00:55:07Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/inspector-out/Step48Inspector', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step48/build/generated-out/EligibilityGenerated.dll', 'metadata']
+exit=0
+--- stdout ---
+IsAssembly=True
+AssemblyName=EligibilityGenerated
+AssemblyVersion=1.0.0.0
+TypeDef row=1 Type=.<Module> Attributes=NotPublic
+TypeDef row=2 Type=EligibilityGenerated.AdjustCallback Attributes=Public, Sealed
+MethodDef row=1 Type=EligibilityGenerated.AdjustCallback Method=.ctor Attributes=Public, HideBySig, SpecialName, RTSpecialName ImplAttributes=CodeTypeMask RVA=0 ParamCount=2 GenericParameterCount=0 SignatureBlobHex=2002011C18
+MethodDef row=2 Type=EligibilityGenerated.AdjustCallback Method=Invoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=20010808
+MethodDef row=3 Type=EligibilityGenerated.AdjustCallback Method=BeginInvoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=3 GenericParameterCount=0 SignatureBlobHex=200312450812491C
+MethodDef row=4 Type=EligibilityGenerated.AdjustCallback Method=EndInvoke Attributes=Public, Virtual, HideBySig, VtableLayoutMask ImplAttributes=CodeTypeMask RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=2001081245
+TypeDef row=3 Type=EligibilityGenerated.CallbackAdapter Attributes=Public, Abstract, Sealed, BeforeFieldInit
+MethodDef row=5 Type=EligibilityGenerated.CallbackAdapter Method=gettid Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=6 Type=EligibilityGenerated.CallbackAdapter Method=get_InvocationCount Attributes=Public, Static, HideBySig, SpecialName ImplAttributes=IL RVA=8272 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=7 Type=EligibilityGenerated.CallbackAdapter Method=AdjustRoute Attributes=Public, Static, HideBySig ImplAttributes=IL RVA=8284 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010808
+TypeDef row=4 Type=EligibilityGenerated.ManagedCaller Attributes=Public, Abstract, Sealed, BeforeFieldInit
+MethodDef row=8 Type=EligibilityGenerated.ManagedCaller Method=Native_variantKernel Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010808
+MethodDef row=9 Type=EligibilityGenerated.ManagedCaller Method=BridgeCallId Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=10 Type=EligibilityGenerated.ManagedCaller Method=gettid Attributes=Private, Static, HideBySig, PinvokeImpl ImplAttributes=PreserveSig RVA=0 ParamCount=0 GenericParameterCount=0 SignatureBlobHex=000008
+MethodDef row=11 Type=EligibilityGenerated.ManagedCaller Method=managedCaller Attributes=Public, Static, HideBySig ImplAttributes=IL RVA=8652 ParamCount=1 GenericParameterCount=0 SignatureBlobHex=00010808
+--- stderr ---

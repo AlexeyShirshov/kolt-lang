@@ -1,0 +1,33 @@
+{
+  "boundAdapterDeclaration": "InteropProbe.SyncProbe.Adjust(int):int",
+  "functions": {
+    "kernel": {
+      "adapterCalls": 1,
+      "adapterRoutes": [
+        {
+          "boundDeclaration": "InteropProbe.SyncProbe.Adjust(int):int",
+          "operation": "SyncProbe.Adjust",
+          "route": "ADAPTER_ROUTE",
+          "setter": "@kolt_mixed_set_adjust_callback",
+          "stub": "@kolt_mixed_adjust_transition"
+        }
+      ],
+      "callees": [],
+      "decision": "native-eligible",
+      "reason": "native Int arithmetic / same-program calls execute natively; the managed Adjust call is NOT native-eligible and runs only through the labelled ADAPTER_ROUTE to the bound declaration",
+      "region": "native"
+    },
+    "managedCaller": {
+      "adapterCalls": 0,
+      "adapterRoutes": [],
+      "callsNative": [
+        "kernel"
+      ],
+      "decision": "managed-caller-entry-not-native",
+      "generatedManaged": "MissingGenerated.ManagedCaller.managedCaller",
+      "reason": "managed caller generated from this @managed function; invokes the native kernel through ordinary P/Invoke (ADAPTER_ROUTE is the native->managed direction only)",
+      "region": "managed"
+    }
+  },
+  "ruleId": "105-S4"
+}

@@ -1,0 +1,422 @@
+# Step 22 build/run master log
+started_utc=2026-12-27T15:52:57Z
+worktree=/home/alex/sources/kolt-lang-worktrees/issue-104-105 LD_LIBRARY_PATH_for_extracted=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu L=/home/alex/.local/llvm-14/usr/lib/llvm-14
+[llvm-config --version] started=2026-12-27T15:52:57Z ended=2026-12-27T15:52:57Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--version'] use_ld=True exit=0 timeout=False
+  stdout:
+14.0.0
+[llvm-config --includedir] started=2026-12-27T15:52:57Z ended=2026-12-27T15:52:57Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--includedir'] use_ld=True exit=0 timeout=False
+  stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/include
+[llvm-config --libdir] started=2026-12-27T15:52:57Z ended=2026-12-27T15:52:57Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--libdir'] use_ld=True exit=0 timeout=False
+  stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/lib
+[llvm-config --bindir] started=2026-12-27T15:52:57Z ended=2026-12-27T15:52:57Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--bindir'] use_ld=True exit=0 timeout=False
+  stdout:
+/home/alex/.local/llvm-14/usr/lib/llvm-14/bin
+[llvm-config --cxxflags] started=2026-12-27T15:52:57Z ended=2026-12-27T15:52:57Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--cxxflags'] use_ld=True exit=0 timeout=False
+  stdout:
+-I/home/alex/.local/llvm-14/usr/lib/llvm-14/include -std=c++14   -fno-exceptions -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS
+[llvm-config --ldflags] started=2026-12-27T15:52:57Z ended=2026-12-27T15:52:57Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--ldflags'] use_ld=True exit=0 timeout=False
+  stdout:
+-L/home/alex/.local/llvm-14/usr/lib/llvm-14/lib 
+[llvm-config --libs core support] started=2026-12-27T15:52:57Z ended=2026-12-27T15:52:57Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--libs', 'core', 'support'] use_ld=True exit=0 timeout=False
+  stdout:
+-lLLVM-14
+[llvm-config --system-libs] started=2026-12-27T15:52:57Z ended=2026-12-27T15:52:57Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-config', '--system-libs'] use_ld=True exit=0 timeout=False
+  stdout:
+
+[opt --version] started=2026-12-27T15:52:57Z ended=2026-12-27T15:52:58Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '--version'] use_ld=True exit=0 timeout=False
+  stdout:
+Ubuntu LLVM version 14.0.0
+  
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver3
+[llc --version] started=2026-12-27T15:52:58Z ended=2026-12-27T15:52:58Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc', '--version'] use_ld=True exit=0 timeout=False
+  stdout:
+Ubuntu LLVM version 14.0.0
+  
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver3
+
+  Registered Targets:
+    aarch64    - AArch64 (little endian)
+    aarch64_32 - AArch64 (little endian ILP32)
+    aarch64_be - AArch64 (big endian)
+    amdgcn     - AMD GCN GPUs
+    arm        - ARM
+    arm64      - ARM64 (little endian)
+    arm64_32   - ARM64 (little endian ILP32)
+    armeb      - ARM (big endian)
+    avr        - Atmel AVR Microcontroller
+    bpf        - BPF (host endian)
+    bpfeb      - BPF (big endian)
+    bpfel      - BPF (little endian)
+    hexagon    - Hexagon
+    lanai      - Lanai
+    m68k       - Motorola 68000 family
+    mips       - MIPS (32-bit big endian)
+    mips64     - MIPS (64-bit big endian)
+    mips64el   - MIPS (64-bit little endian)
+    mipsel     - MIPS (32-bit little endian)
+    msp430     - MSP430 [experimental]
+    nvptx      - NVIDIA PTX 32-bit
+    nvptx64    - NVIDIA PTX 64-bit
+    ppc32      - PowerPC 32
+    ppc32le    - PowerPC 32 LE
+    ppc64      - PowerPC 64
+    ppc64le    - PowerPC 64 LE
+    r600       - AMD GPUs HD2XXX-HD6XXX
+    riscv32    - 32-bit RISC-V
+    riscv64    - 64-bit RISC-V
+    sparc      - Sparc
+    sparcel    - Sparc LE
+    sparcv9    - Sparc V9
+    systemz    - SystemZ
+    thumb      - Thumb
+    thumbeb    - Thumb (big endian)
+    ve         - VE
+    wasm32     - WebAssembly 32-bit
+    wasm64     - WebAssembly 64-bit
+    x86        - 32-bit X86: Pentium-Pro and above
+    x86-64     - 64-bit X86: EM64T and AMD64
+    xcore      - XCore
+[llvm-nm --version] started=2026-12-27T15:52:58Z ended=2026-12-27T15:52:58Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '--version'] use_ld=True exit=0 timeout=False
+  stdout:
+llvm-nm, compatible with GNU nm
+Ubuntu LLVM version 14.0.0
+  
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver3
+[llvm-objdump --version] started=2026-12-27T15:52:58Z ended=2026-12-27T15:52:58Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '--version'] use_ld=True exit=0 timeout=False
+  stdout:
+Ubuntu LLVM version 14.0.0
+  
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver3
+
+  Registered Targets:
+    aarch64    - AArch64 (little endian)
+    aarch64_32 - AArch64 (little endian ILP32)
+    aarch64_be - AArch64 (big endian)
+    amdgcn     - AMD GCN GPUs
+    arm        - ARM
+    arm64      - ARM64 (little endian)
+    arm64_32   - ARM64 (little endian ILP32)
+    armeb      - ARM (big endian)
+    avr        - Atmel AVR Microcontroller
+    bpf        - BPF (host endian)
+    bpfeb      - BPF (big endian)
+    bpfel      - BPF (little endian)
+    hexagon    - Hexagon
+    lanai      - Lanai
+    m68k       - Motorola 68000 family
+    mips       - MIPS (32-bit big endian)
+    mips64     - MIPS (64-bit big endian)
+    mips64el   - MIPS (64-bit little endian)
+    mipsel     - MIPS (32-bit little endian)
+    msp430     - MSP430 [experimental]
+    nvptx      - NVIDIA PTX 32-bit
+    nvptx64    - NVIDIA PTX 64-bit
+    ppc32      - PowerPC 32
+    ppc32le    - PowerPC 32 LE
+    ppc64      - PowerPC 64
+    ppc64le    - PowerPC 64 LE
+    r600       - AMD GPUs HD2XXX-HD6XXX
+    riscv32    - 32-bit RISC-V
+    riscv64    - 64-bit RISC-V
+    sparc      - Sparc
+    sparcel    - Sparc LE
+    sparcv9    - Sparc V9
+    systemz    - SystemZ
+    thumb      - Thumb
+    thumbeb    - Thumb (big endian)
+    ve         - VE
+    wasm32     - WebAssembly 32-bit
+    wasm64     - WebAssembly 64-bit
+    x86        - 32-bit X86: Pentium-Pro and above
+    x86-64     - 64-bit X86: EM64T and AMD64
+    xcore      - XCore
+[llvm-readobj --version] started=2026-12-27T15:52:58Z ended=2026-12-27T15:52:58Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-readobj', '--version'] use_ld=True exit=0 timeout=False
+  stdout:
+Ubuntu LLVM version 14.0.0
+  
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver3
+[g++ --version] started=2026-12-27T15:52:58Z ended=2026-12-27T15:52:58Z argv=['/usr/bin/g++', '--version'] use_ld=False exit=0 timeout=False
+  stdout:
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+[gcc --version] started=2026-12-27T15:52:58Z ended=2026-12-27T15:52:58Z argv=['/usr/bin/gcc', '--version'] use_ld=False exit=0 timeout=False
+  stdout:
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+gen_src=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/src/gen22.cpp sha256=2c05f3bdfbce2e4f4cb380a08de19c9f00409d640bc06a319937e262c06d06c6 size=7040
+[build gen22] started=2026-12-27T15:52:58Z ended=2026-12-27T15:53:02Z argv=['/usr/bin/g++', '-O0', '-g0', '-I/home/alex/.local/llvm-14/usr/lib/llvm-14/include', '-fno-exceptions', '-D_GNU_SOURCE', '-D__STDC_CONSTANT_MACROS', '-D__STDC_FORMAT_MACROS', '-D__STDC_LIMIT_MACROS', '-std=c++20', '-I', '/home/alex/.local/llvm-14/usr/lib/llvm-14/include', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/src/gen22.cpp', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/ir/gen22', '-L/home/alex/.local/llvm-14/usr/lib/llvm-14/lib', '-lLLVM-14', '-Wl,-rpath,/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu'] use_ld=False exit=0 timeout=False
+  stdout:
+gen_bin=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/ir/gen22 sha256=ce34ff6e75202e589f49401d54c1482c99e15ef63d9463a55849f5f4555feff2 size=139496 rpath_baked=/home/alex/.local/llvm-14/usr/lib/llvm-14/lib:/home/alex/.local/llvm-14/usr/lib/x86_64-linux-gnu (run LD unset)
+[run gen22 (LD unset, rpath)] started=2026-12-27T15:53:02Z ended=2026-12-27T15:53:03Z argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/ir/gen22', '.pdca/issue-104-105/rv1/step22/ir/sync_kernel.ll'] use_ld=False exit=0 timeout=False
+  stdout:
+VERIFY_OK
+GEN_DONE target=x86_64-pc-linux-gnu fn=sync_kernel_batch sig=i32(i32*,i32,i32,i64*)
+  stderr:
+STAGE module_built
+ir=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/ir/sync_kernel.ll sha256=552105a9c88af6183a96dbe24fad9fbb5453d2eb69f468d6a3fc271943e5a3b0 size=1768
+ref_src=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-62/rv1/gc/kernel.c sha256=66c775cc5b606c44f7e0f7371b8b213f208e6ae5ff9cdccedafe03607f43e224 size=471
+[build kernel_ref.c] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/usr/bin/gcc', '-O2', '-c', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-62/rv1/gc/kernel.c', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/kernel_ref.o'] use_ld=False exit=0 timeout=False
+  stdout:
+ref_obj=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/kernel_ref.o sha256=9d909fdfbcb60e657bf6b0d451af7c697d1329e6fc771e6053b1bdcefae75200 size=1960
+[opt o0] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-passes=default<O0>', '-S', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/ir/sync_kernel.ll', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.ll'] use_ld=True exit=0 timeout=False
+  stdout:
+[opt verify o0] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-passes=verify', '-S', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.ll', '-o', '/dev/null'] use_ld=True exit=0 timeout=False
+  stdout:
+[llc o0] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', '-relocation-model=pic', '-O0', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.ll', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.o'] use_ld=True exit=0 timeout=False
+  stdout:
+[llvm-nm -S o0] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-S', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.o'] use_ld=True exit=0 timeout=False
+  stdout:
+                                  U stamp
+0000000000000000 00000000000000ec T sync_kernel_batch
+[llvm-nm -u o0] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-u', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.o'] use_ld=True exit=0 timeout=False
+  stdout:
+                 U stamp
+[llvm-objdump -d o0] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.o'] use_ld=True exit=0 timeout=False
+  stdout:
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <sync_kernel_batch>:
+       0: 48 83 ec 58                  	subq	$88, %rsp
+       4: 48 89 7c 24 38               	movq	%rdi, 56(%rsp)
+       9: 89 54 24 44                  	movl	%edx, 68(%rsp)
+       d: 31 c0                        	xorl	%eax, %eax
+       f: 89 44 24 48                  	movl	%eax, 72(%rsp)
+      13: 89 74 24 4c                  	movl	%esi, 76(%rsp)
+      17: 48 89 4c 24 50               	movq	%rcx, 80(%rsp)
+      1c: eb 00                        	jmp	0x1e <sync_kernel_batch+0x1e>
+      1e: 8b 54 24 44                  	movl	68(%rsp), %edx
+      22: 8b 4c 24 48                  	movl	72(%rsp), %ecx
+      26: 8b 74 24 4c                  	movl	76(%rsp), %esi
+      2a: 48 8b 44 24 50               	movq	80(%rsp), %rax
+      2f: 48 89 44 24 20               	movq	%rax, 32(%rsp)
+      34: 89 74 24 28                  	movl	%esi, 40(%rsp)
+      38: 89 4c 24 2c                  	movl	%ecx, 44(%rsp)
+      3c: 39 d1                        	cmpl	%edx, %ecx
+      3e: 48 89 44 24 30               	movq	%rax, 48(%rsp)
+      43: 0f 8d 80 00 00 00            	jge	0xc9 <sync_kernel_batch+0xc9>
+      49: 48 8b 44 24 20               	movq	32(%rsp), %rax
+      4e: 8b 4c 24 2c                  	movl	44(%rsp), %ecx
+      52: 48 8b 54 24 38               	movq	56(%rsp), %rdx
+      57: 8b 7c 24 28                  	movl	40(%rsp), %edi
+      5b: 89 ce                        	movl	%ecx, %esi
+      5d: 81 e6 ff 0f 00 00            	andl	$4095, %esi             # imm = 0xFFF
+      63: 89 f6                        	movl	%esi, %esi
+      65: 33 3c b2                     	xorl	(%rdx,%rsi,4), %edi
+      68: 69 ff 0d 66 19 00            	imull	$1664525, %edi, %edi    # imm = 0x19660D
+      6e: 81 c7 5f f3 6e 3c            	addl	$1013904223, %edi       # imm = 0x3C6EF35F
+      74: 89 7c 24 14                  	movl	%edi, 20(%rsp)
+      78: 89 3c b2                     	movl	%edi, (%rdx,%rsi,4)
+      7b: 81 e1 ff 00 00 00            	andl	$255, %ecx
+      81: 81 f9 ff 00 00 00            	cmpl	$255, %ecx
+      87: 48 89 44 24 18               	movq	%rax, 24(%rsp)
+      8c: 75 19                        	jne	0xa7 <sync_kernel_batch+0xa7>
+      8e: e8 00 00 00 00               	callq	0x93 <sync_kernel_batch+0x93>
+      93: 48 89 c1                     	movq	%rax, %rcx
+      96: 48 8b 44 24 20               	movq	32(%rsp), %rax
+      9b: 48 89 08                     	movq	%rcx, (%rax)
+      9e: 48 83 c0 08                  	addq	$8, %rax
+      a2: 48 89 44 24 18               	movq	%rax, 24(%rsp)
+      a7: 8b 4c 24 14                  	movl	20(%rsp), %ecx
+      ab: 8b 54 24 2c                  	movl	44(%rsp), %edx
+      af: 48 8b 44 24 18               	movq	24(%rsp), %rax
+      b4: 83 c2 01                     	addl	$1, %edx
+      b7: 89 54 24 48                  	movl	%edx, 72(%rsp)
+      bb: 89 4c 24 4c                  	movl	%ecx, 76(%rsp)
+      bf: 48 89 44 24 50               	movq	%rax, 80(%rsp)
+      c4: e9 55 ff ff ff               	jmp	0x1e <sync_kernel_batch+0x1e>
+      c9: 48 8b 44 24 30               	movq	48(%rsp), %rax
+      ce: 48 89 44 24 08               	movq	%rax, 8(%rsp)
+      d3: e8 00 00 00 00               	callq	0xd8 <sync_kernel_batch+0xd8>
+      d8: 48 8b 4c 24 08               	movq	8(%rsp), %rcx
+      dd: 48 89 c2                     	movq	%rax, %rdx
+      e0: 8b 44 24 28                  	movl	40(%rsp), %eax
+      e4: 48 89 11                     	movq	%rdx, (%rcx)
+      e7: 48 83 c4 58                  	addq	$88, %rsp
+      eb: c3                           	retq
+[llvm-readobj --file-headers o0] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-readobj', '--file-headers', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.o'] use_ld=True exit=0 timeout=False
+  stdout:
+
+File: /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.o
+Format: elf64-x86-64
+Arch: x86_64
+AddressSize: 64bit
+LoadName: <Not found>
+ElfHeader {
+  Ident {
+    Magic: (7F 45 4C 46)
+    Class: 64-bit (0x2)
+    DataEncoding: LittleEndian (0x1)
+    FileVersion: 1
+    OS/ABI: SystemV (0x0)
+    ABIVersion: 0
+    Unused: (00 00 00 00 00 00 00)
+  }
+  Type: Relocatable (0x1)
+  Machine: EM_X86_64 (0x3E)
+  Version: 1
+  Entry: 0x0
+  ProgramHeaderOffset: 0x0
+  SectionHeaderOffset: 0x290
+  Flags [ (0x0)
+  ]
+  HeaderSize: 64
+  ProgramHeaderEntrySize: 0
+  ProgramHeaderCount: 0
+  SectionHeaderEntrySize: 64
+  SectionHeaderCount: 8
+  StringTableSectionIndex: 1
+}
+variant o0: ir=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.ll sha256=938e866055bfed80ac210467da34bfda730f0f28d14ce46f28bcd0f60d565ef0 size=1847 obj=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.o sha256=b1b7defae9af339ac75a188e043a1dcfd70ad310000d9689e16b42dc299de644 size=1168 llc_level=-O0 passes=default<O0>
+[opt o2] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-passes=default<O2>', '-S', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/ir/sync_kernel.ll', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.ll'] use_ld=True exit=0 timeout=False
+  stdout:
+[opt verify o2] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/opt', '-passes=verify', '-S', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.ll', '-o', '/dev/null'] use_ld=True exit=0 timeout=False
+  stdout:
+[llc o2] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', '-relocation-model=pic', '-O2', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.ll', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.o'] use_ld=True exit=0 timeout=False
+  stdout:
+[llvm-nm -S o2] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-S', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.o'] use_ld=True exit=0 timeout=False
+  stdout:
+                                  U stamp
+0000000000000000 0000000000000068 T sync_kernel_batch
+[llvm-nm -u o2] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-nm', '-u', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.o'] use_ld=True exit=0 timeout=False
+  stdout:
+                 U stamp
+[llvm-objdump -d o2] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-objdump', '-d', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.o'] use_ld=True exit=0 timeout=False
+  stdout:
+
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <sync_kernel_batch>:
+       0: 55                           	pushq	%rbp
+       1: 41 57                        	pushq	%r15
+       3: 41 56                        	pushq	%r14
+       5: 41 54                        	pushq	%r12
+       7: 53                           	pushq	%rbx
+       8: 49 89 cf                     	movq	%rcx, %r15
+       b: 89 f5                        	movl	%esi, %ebp
+       d: 85 d2                        	testl	%edx, %edx
+       f: 7e 44                        	jle	0x55 <sync_kernel_batch+0x55>
+      11: 41 89 d6                     	movl	%edx, %r14d
+      14: 49 89 fc                     	movq	%rdi, %r12
+      17: 31 db                        	xorl	%ebx, %ebx
+      19: eb 0c                        	jmp	0x27 <sync_kernel_batch+0x27>
+      1b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+      20: ff c3                        	incl	%ebx
+      22: 41 39 de                     	cmpl	%ebx, %r14d
+      25: 74 2e                        	je	0x55 <sync_kernel_batch+0x55>
+      27: 89 d8                        	movl	%ebx, %eax
+      29: 25 ff 0f 00 00               	andl	$4095, %eax             # imm = 0xFFF
+      2e: 41 33 2c 84                  	xorl	(%r12,%rax,4), %ebp
+      32: 69 ed 0d 66 19 00            	imull	$1664525, %ebp, %ebp    # imm = 0x19660D
+      38: 81 c5 5f f3 6e 3c            	addl	$1013904223, %ebp       # imm = 0x3C6EF35F
+      3e: 41 89 2c 84                  	movl	%ebp, (%r12,%rax,4)
+      42: 80 fb ff                     	cmpb	$-1, %bl
+      45: 75 d9                        	jne	0x20 <sync_kernel_batch+0x20>
+      47: e8 00 00 00 00               	callq	0x4c <sync_kernel_batch+0x4c>
+      4c: 49 89 07                     	movq	%rax, (%r15)
+      4f: 49 83 c7 08                  	addq	$8, %r15
+      53: eb cb                        	jmp	0x20 <sync_kernel_batch+0x20>
+      55: e8 00 00 00 00               	callq	0x5a <sync_kernel_batch+0x5a>
+      5a: 49 89 07                     	movq	%rax, (%r15)
+      5d: 89 e8                        	movl	%ebp, %eax
+      5f: 5b                           	popq	%rbx
+      60: 41 5c                        	popq	%r12
+      62: 41 5e                        	popq	%r14
+      64: 41 5f                        	popq	%r15
+      66: 5d                           	popq	%rbp
+      67: c3                           	retq
+[llvm-readobj --file-headers o2] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:03Z argv=['/home/alex/.local/llvm-14/usr/lib/llvm-14/bin/llvm-readobj', '--file-headers', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.o'] use_ld=True exit=0 timeout=False
+  stdout:
+
+File: /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.o
+Format: elf64-x86-64
+Arch: x86_64
+AddressSize: 64bit
+LoadName: <Not found>
+ElfHeader {
+  Ident {
+    Magic: (7F 45 4C 46)
+    Class: 64-bit (0x2)
+    DataEncoding: LittleEndian (0x1)
+    FileVersion: 1
+    OS/ABI: SystemV (0x0)
+    ABIVersion: 0
+    Unused: (00 00 00 00 00 00 00)
+  }
+  Type: Relocatable (0x1)
+  Machine: EM_X86_64 (0x3E)
+  Version: 1
+  Entry: 0x0
+  ProgramHeaderOffset: 0x0
+  SectionHeaderOffset: 0x230
+  Flags [ (0x0)
+  ]
+  HeaderSize: 64
+  ProgramHeaderEntrySize: 0
+  ProgramHeaderCount: 0
+  SectionHeaderEntrySize: 64
+  SectionHeaderCount: 8
+  StringTableSectionIndex: 1
+}
+variant o2: ir=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.ll sha256=7276def7b3aba31220341322e66a918d92f8a5aa715ee36b05817e92bd8066c6 size=2049 obj=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.o sha256=66debef684559f11ad8ad32516543a23d4019b68019debeeaaf00fabef41bfdc size=1072 llc_level=-O2 passes=default<O2>
+host_src=/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/src/host22.cpp sha256=e9ff596edb5a4f541951b05524c7338941941f1f5f65dabadf89c492e65aa7ca size=8220
+[build host_verify o0] started=2026-12-27T15:53:03Z ended=2026-12-27T15:53:04Z argv=['/usr/bin/g++', '-O2', '-g0', '-std=c++20', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/src/host22.cpp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/kernel_ref.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/host_verify_o0'] use_ld=False exit=0 timeout=False
+  stdout:
+[build host_timing o0] started=2026-12-27T15:53:04Z ended=2026-12-27T15:53:04Z argv=['/usr/bin/g++', '-O2', '-g0', '-std=c++20', '-DSTEP22_PROVIDE_STAMP', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/src/host22.cpp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o0.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/host_timing_o0'] use_ld=False exit=1 timeout=False
+  stdout:
+  stderr:
+/usr/bin/ld: /tmp/cc98nc50.o: in function `do_verify()':
+host22.cpp:(.text+0x55f): undefined reference to `batch'
+/usr/bin/ld: host22.cpp:(.text+0xdc0): undefined reference to `batch'
+/usr/bin/ld: /tmp/cc98nc50.o: in function `main':
+host22.cpp:(.text.startup+0x4c3): undefined reference to `batch'
+collect2: error: ld returned 1 exit status
+host_verify_o0 sha256=175a7558280163d3333151b8227fad726346d9ce98ee05693ba03d6106b03ff5 size=26824 host_timing_o0 sha256=missing size=-1
+[build host_verify o2] started=2026-12-27T15:53:04Z ended=2026-12-27T15:53:05Z argv=['/usr/bin/g++', '-O2', '-g0', '-std=c++20', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/src/host22.cpp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/kernel_ref.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/host_verify_o2'] use_ld=False exit=0 timeout=False
+  stdout:
+[build host_timing o2] started=2026-12-27T15:53:05Z ended=2026-12-27T15:53:06Z argv=['/usr/bin/g++', '-O2', '-g0', '-std=c++20', '-DSTEP22_PROVIDE_STAMP', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/src/host22.cpp', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/o2.o', '-o', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/host_timing_o2'] use_ld=False exit=1 timeout=False
+  stdout:
+  stderr:
+/usr/bin/ld: /tmp/ccS6K1Qw.o: in function `do_verify()':
+host22.cpp:(.text+0x55f): undefined reference to `batch'
+/usr/bin/ld: host22.cpp:(.text+0xdc0): undefined reference to `batch'
+/usr/bin/ld: /tmp/ccS6K1Qw.o: in function `main':
+host22.cpp:(.text.startup+0x4c3): undefined reference to `batch'
+collect2: error: ld returned 1 exit status
+host_verify_o2 sha256=6ade0180a071a75a49b2b4afa623a394850fc8abf7542de825c58850c7792aff size=26824 host_timing_o2 sha256=missing size=-1
+[run verify o0] started=2026-12-27T15:53:06Z ended=2026-12-27T15:53:06Z argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/host_verify_o0', 'verify'] use_ld=False exit=0 timeout=False
+  stdout-> /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/logs/verify-o0.log bytes=3679 lines=17
+[run verify o2] started=2026-12-27T15:53:06Z ended=2026-12-27T15:53:06Z argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/host_verify_o2', 'verify'] use_ld=False exit=0 timeout=False
+  stdout-> /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/logs/verify-o2.log bytes=3679 lines=17
+[run refchain n=0 batches=20000] started=2026-12-27T15:53:06Z ended=2026-12-27T15:53:06Z argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/host_verify_o0', 'refchain', '0', '20000'] use_ld=False exit=0 timeout=False
+  stdout-> /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/logs/refchain-n0.log bytes=93 lines=1
+[run refchain n=256 batches=10000] started=2026-12-27T15:53:06Z ended=2026-12-27T15:53:06Z argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/host_verify_o0', 'refchain', '256', '10000'] use_ld=False exit=0 timeout=False
+  stdout-> /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/logs/refchain-n256.log bytes=105 lines=1
+[run refchain n=4096 batches=2000] started=2026-12-27T15:53:06Z ended=2026-12-27T15:53:06Z argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/host_verify_o0', 'refchain', '4096', '2000'] use_ld=False exit=0 timeout=False
+  stdout-> /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/logs/refchain-n4096.log bytes=105 lines=1
+[run refchain n=65536 batches=300] started=2026-12-27T15:53:06Z ended=2026-12-27T15:53:06Z argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/host_verify_o0', 'refchain', '65536', '300'] use_ld=False exit=0 timeout=False
+  stdout-> /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/logs/refchain-n65536.log bytes=106 lines=1
+[run refchain n=1048576 batches=60] started=2026-12-27T15:53:06Z ended=2026-12-27T15:53:06Z argv=['/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/build/host_verify_o0', 'refchain', '1048576', '60'] use_ld=False exit=0 timeout=False
+  stdout-> /home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step22/logs/refchain-n1048576.log bytes=109 lines=1

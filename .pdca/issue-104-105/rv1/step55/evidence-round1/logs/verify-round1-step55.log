@@ -1,0 +1,56 @@
+# verify step55 evidence round1 recorded checks=54
+PASS pin-candidate-lib sha256=c424b4a9cd1a99d3… expected=c424b4a9cd1a99d3…
+PASS pin-candidate-compiler sha256=4ba95a387d036d56… expected=4ba95a387d036d56…
+PASS pin-candidate-host sha256=fce6d23cd07a1dff… expected=fce6d23cd07a1dff…
+PASS pin-candidate-observation sha256=5a40eea03cbc9b39… expected=5a40eea03cbc9b39…
+PASS pin-check-r1 sha256=9ad69f435a631b86… expected=9ad69f435a631b86…
+PASS pin-n1-status-snapshot sha256=87b9dc9d277ea3e8… expected=87b9dc9d277ea3e8…
+PASS pin-n1-do-report-snapshot sha256=b4ce1fd36a57b5bf… expected=b4ce1fd36a57b5bf…
+PASS pin-harness-host sha256=bd6249c48fc800cf… expected=bd6249c48fc800cf…
+PASS pin-harness-transform sha256=e175831dd5170965… expected=e175831dd5170965…
+PASS pin-round1-runner sha256=7200011876763b14… expected=7200011876763b14…
+PASS pin-fixture-inline sha256=f1e54802585a1379… expected=f1e54802585a1379…
+PASS pin-fixture-pending sha256=534d95e8d75fb880… expected=534d95e8d75fb880…
+PASS harness-no-sentinel-names
+PASS candidate-binding-match
+PASS first-failed-preserved
+PASS before-result-ok-42
+PASS before-ack-outcome0-payload42
+PASS before-cont-deferred-outcome1-dummy0
+PASS before-claim-resume-once-origin2
+PASS before-cleanup-once
+PASS before-retired-outcome2
+PASS before-stage4-deferred-present
+PASS before-stage2-result42
+PASS before-stage13-retired-x2 2
+PASS before-extract-once-35
+PASS before-continuation-once
+PASS before-trampoline-deferred
+PASS before-stage6-before-extract 6718/7613
+PASS before-stage4-no-resume
+PASS before-probe-after-seq1
+PASS before-no-check-fail
+PASS before-yield-pending
+PASS before-gate-before-ack 4475/8639
+PASS before-deferred-observed
+PASS before-after-on-A
+PASS inline-result-ok-42
+PASS inline-ack-outcome0-payload42
+PASS inline-cont-deferred-outcome1-dummy0
+PASS inline-claim-resume-once-origin2
+PASS inline-cleanup-once
+PASS inline-retired-outcome2
+PASS inline-stage4-deferred-present
+PASS inline-stage2-result42
+PASS inline-stage13-retired-x2 2
+PASS inline-extract-once-35
+PASS inline-continuation-once
+PASS inline-trampoline-deferred
+PASS inline-stage6-before-extract 6596/7491
+PASS inline-stage4-no-resume
+PASS inline-probe-after-seq1
+PASS inline-no-check-fail
+PASS inline-yield-completed-outcome1
+PASS inline-gate-inside-registration 2893/3117/4178
+PASS inline-deferred-already
+RESULT PASS 54/54

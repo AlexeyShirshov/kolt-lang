@@ -175,7 +175,7 @@ sealed partial class Emitter
 
     // Define an IL Label for every CFG `label` node anywhere in the body (forward refs from goto/brIf), so the
     // single emit pass can branch to not-yet-emitted blocks. Recursive: labels can sit inside nested structured
-    // bodies (a CFG-lowered `while` spliced into a still-structured `if`). See docs/bir-cir-spec.md.
+    // bodies (a CFG-lowered `while` spliced into a still-structured `if`). See docs/specs/compiler/ir/bir-cir-spec.md.
     void PrescanCfgLabels(IEnumerable<ICirNode> nodes)
     {
         _cfgLabels = new Dictionary<int, Label>();

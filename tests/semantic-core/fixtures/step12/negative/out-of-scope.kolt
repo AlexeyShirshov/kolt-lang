@@ -1,0 +1,7 @@
+fun escape(flag: Boolean): Int {
+    if (flag) {
+        val inner = 10
+        return inner
+    }
+    return inner
+}

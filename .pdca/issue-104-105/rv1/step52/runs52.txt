@@ -1,0 +1,85 @@
+summary = []
+if os.path.isfile(HOST_EXE) and os.path.isfile(LIB):
+    # ordinary success control: seed 7 -> fixture 22 -> identity kernel -> 22
+    rc, out, err = run([HOST_EXE, "registered", "7"], "run-registered-seed7.log",
+                       timeout=60, env=ENV_HOST, subsir=RUNS,
+                       extra="step52 registered ordinary success control: one synchronous call seed=7 -> fixture Adjust=22 (outcome 0, payload 22) -> identity kernel returns 22 -> generated caller outcome 0 payload 22; rooted callback handle acquired before and released once after")
+    problems = check_success_run(out, 7)
+    result_line = next((ln for ln in (out or "").splitlines() if ln.startswith("RESULT=")), "")
+    ok = (rc == 0 and result_line.startswith("RESULT=OK ") and err == "" and not problems)
+    summary.append(("registered-seed7", rc, result_line, ok))
+    if not ok:
+        failures.append("run-run-registered-seed7.log")
+        for p in problems[:10]:
+            print(f"  success problem: {p}")
+
+    # extreme payload -2147483647 (former fault sentinel) as successful data:
+    # seed -2147483648 -> fixture wraps to -2147483647 -> both boundaries deliver it with outcome 0
+    rc, out, err = run([HOST_EXE, "registered", "-2147483648"], "run-registered-seed-2147483648-extreme.log",
+                       timeout=60, env=ENV_HOST, subsir=RUNS,
+                       extra="step52 extreme payload -2147483647 at BOTH boundaries: seed=-2147483648 -> fixture Adjust wraps (seed*3+1 mod 2^32) to payload=-2147483647 -> CALLBACK_ADAPTER_RETURN outcome=0 payload=-2147483647 -> stub stage11 value=-2147483647 -> kernel stage2/3 -> LINK5 outcome=0 payload=-2147483647 -> LOADER_RETURN payload=-2147483647; the former fault sentinel value passes as ordinary successful data, proving no payload-value comparison")
+    problems = check_success_run(out, -2147483648)
+    result_line = next((ln for ln in (out or "").splitlines() if ln.startswith("RESULT=")), "")
+    ok = (rc == 0 and result_line.startswith("RESULT=OK ") and err == "" and not problems)
+    summary.append(("registered-seed-2147483648-extreme", rc, result_line, ok))
+    if not ok:
+        failures.append("run-run-registered-seed-2147483648-extreme.log")
+        for p in problems[:10]:
+            print(f"  extreme-2147483647 problem: {p}")
+
+    # extreme payload -2147483648 (former missing sentinel) as successful data:
+    # seed -715827883 -> fixture = -2147483648 exactly -> both boundaries deliver it with outcome 0
+    rc, out, err = run([HOST_EXE, "registered", "-715827883"], "run-registered-seed-715827883-extreme.log",
+                       timeout=60, env=ENV_HOST, subsir=RUNS,
+                       extra="step52 extreme payload -2147483648 at BOTH boundaries: seed=-715827883 -> fixture Adjust=-2147483648 -> CALLBACK_ADAPTER_RETURN outcome=0 payload=-2147483648 -> stub stage11 value=-2147483648 -> kernel stage2/3 -> LINK5 outcome=0 payload=-2147483648 -> LOADER_RETURN payload=-2147483648; the former missing sentinel value passes as ordinary successful data, proving no payload-value comparison")
+    problems = check_success_run(out, -715827883)
+    result_line = next((ln for ln in (out or "").splitlines() if ln.startswith("RESULT=")), "")
+    ok = (rc == 0 and result_line.startswith("RESULT=OK ") and err == "" and not problems)
+    summary.append(("registered-seed-715827883-extreme", rc, result_line, ok))
+    if not ok:
+        failures.append("run-run-registered-seed-715827883-extreme.log")
+        for p in problems[:10]:
+            print(f"  extreme-2147483648 problem: {p}")
+
+    rc, out, err = run([HOST_EXE, "registered", "13"], "run-registered-seed13-fault.log",
+                       timeout=60, env=ENV_HOST, subsir=RUNS,
+                       extra="step52 registered fault control on same outcome protocol: seed=13 -> fixture throws controlled InvalidOperationException controlled-fault-step52 -> generated adapter catches (managed side only) and returns outcome=1 payload dummy 0 -> stub stage12/kernel stage13 propagate code 1 without success continuation -> exactly one OutcomeGenerated.MixedFaultException after native return; would-be 40 not delivered; no unwinding through C ABI (exception never leaves managed adapter)")
+    problems = check_fault_run(out)
+    result_line = next((ln for ln in (out or "").splitlines() if ln.startswith("RESULT=")), "")
+    ok = (rc == 0 and result_line.startswith("RESULT=FAULT_CONTAINED ") and err == "" and not problems)
+    summary.append(("registered-seed13-fault", rc, result_line, ok))
+    if not ok:
+        failures.append("run-run-registered-seed13-fault.log")
+        for p in problems[:12]:
+            print(f"  fault problem: {p}")
+
+    for seed, logname, note in [
+        (7, "run-missing-seed7.log", "would-be success 22 not delivered"),
+        (-715827883, "run-missing-seed-715827883.log", "would-be success -2147483648 (former missing sentinel value) NOT delivered: outcome 2 on separate channel refuses even though the would-be payload equals the old sentinel; discrimination is by code, not value"),
+    ]:
+        would_be = wrap32(seed * 3 + 1)
+        rc, out, err = run([HOST_EXE, "missing", str(seed)], logname,
+                           timeout=60, env=ENV_HOST, subsir=RUNS,
+                           extra=f"step52 missing-callback control on same outcome protocol: NO delegate/GCHandle/setter in host (fresh process, stub global null); generated caller still invoked -> LINK1/stage1/stage10 -> generated stub detects null BEFORE any call (stage14) and returns outcome=2 payload dummy 0 -> kernel stage15 stores code 2 -> generated caller LINK5 missing (outcome=2) + exactly one OutcomeGenerated.MixedMissingCallbackException -> host observes once; no adapter/fixture body execution, no handle acquired or released; {note}")
+        problems = check_missing_run(out, seed)
+        result_line = next((ln for ln in (out or "").splitlines() if ln.startswith("RESULT=")), "")
+        ok = (rc == 0 and result_line.startswith("RESULT=MISSING_CALLBACK_REFUSED ") and err == "" and not problems)
+        summary.append((f"missing-seed{seed}", rc, result_line, ok))
+        if not ok:
+            failures.append(f"run-{logname}")
+            for p in problems[:12]:
+                print(f"  missing problem seed{seed}: {p}")
+
+    for argv, logname, label in [
+        ([HOST_EXE], "run-usage-noargs.log", "no-args"),
+        ([HOST_EXE, "registered"], "run-usage-noseed.log", "no-seed"),
+        ([HOST_EXE, "bogusmode", "5"], "run-usage-badmode.log", "bad-mode"),
+        ([HOST_EXE, "missing", "notanint"], "run-usage-badseed.log", "bad-seed"),
+    ]:
+        rc, out, err = run(argv, logname, timeout=60, env=ENV_HOST, subsir=RUNS,
+                           extra=f"expected-negative usage ({label}): declared exit=2")
+        okk = (rc == 2 and "usage:" in err)
+        summary.append((f"usage-{label}", rc, f"exit={rc} expected=2", okk))
+        if not okk:
+            failures.append(f"run-{logname}")
+

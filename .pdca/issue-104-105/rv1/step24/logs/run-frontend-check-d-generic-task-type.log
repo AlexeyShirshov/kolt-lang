@@ -1,0 +1,10 @@
+# run run-frontend-check-d-generic-task-type.log
+recorded_utc_start=2026-12-27T16:35:57Z
+recorded_utc_end=2026-12-27T16:35:58Z
+cwd=/home/alex/sources/kolt-lang-worktrees/issue-104-105
+argv=['dotnet', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/src/compiler/frontend-cli/bin/Release/net10.0/kolt-frontend.dll', 'check', '/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/d-generic-task-type.kolt']
+exit=1
+--- stdout ---
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/d-generic-task-type.kolt: rejected for the executable path
+--- stderr ---
+/home/alex/sources/kolt-lang-worktrees/issue-104-105/.pdca/issue-104-105/rv1/step24/samples/d-generic-task-type.kolt(3,20): error KFE0002: generic type arguments is not supported by the .NET frontend syntax subset

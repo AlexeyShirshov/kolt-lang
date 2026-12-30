@@ -1,0 +1,9 @@
+{
+  "assemblyName": "InteropProbe",
+  "genericParameterCount": 0,
+  "isStatic": true,
+  "method": "Adjust",
+  "parameterCount": 1,
+  "signatureBlobHex": "00010808",
+  "type": "InteropProbe.SyncProbe"
+}

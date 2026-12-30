@@ -5,7 +5,7 @@ import json
 def outputs(root, definitions):
     selected = [shape for shape in definitions.values() if isinstance(shape, dict)
                 and shape.get("x-kolt-model", {}).get("domain") in {"birCore", "birCoreValues"}]
-    lines = ["// Generated from docs/bir-cir.schema.json; run scripts/generate-ir-model.py.",
+    lines = ["// Generated from docs/specs/compiler/ir/bir-cir.schema.json; run scripts/generate-ir-model.py.",
              "package koltc.bir", ""]
 
     def nullable(field):

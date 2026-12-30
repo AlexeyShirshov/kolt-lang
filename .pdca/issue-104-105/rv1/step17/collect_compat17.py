@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Step 17 existing-test compatibility (backward-compatible).
+Baseline vs HEAD 708961da5 (accepted Step 16) and cumulative vs
+task-start a35bd10c. Compares in place; no copies/diffs of products.
+Writes logs/compat-step17.log and logs/task-start-compat-step17.log."""
+import datetime, hashlib, json, subprocess, sys
+WT="/home/alex/sources/kolt-lang-worktrees/issue-104-105"
+STEP=WT+"/.pdca/issue-104-105/rv1/step17"
+HEAD="708961da585d796a4e87c955e0f006bb785ff450"
+START="a35bd10c25993937e578e981adc92c2c908fc7a4"
+ALLOWED=(".pdca/status/issue-104-105.md",".pdca/issue-104-105/rv1/step17/")
+def git(a):
+    p=subprocess.run(["git"]+a,cwd=WT,capture_output=True,text=True); return p.returncode,p.stdout,p.stderr
+def sha(p): return hashlib.sha256(open(p,"rb").read()).hexdigest()
+def names(out): return [x.strip() for x in out.splitlines() if x.strip()]
+def main():
+    now=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    recs=[]
+    def run(label,args):
+        rc,out,err=git(args); recs.append((label,args,rc,out,err)); return rc,out,err
+    rc_head,head,_=run("head",["rev-parse","HEAD"]); head=head.strip()
+    rc_status,status,_=run("status",["status","--porcelain=v1","-uall"])
+    rc_diff,diff_names,_=run("diff_head",["diff","--name-only","HEAD"])
+    paths=[ln[3:].strip().strip('"') for ln in status.splitlines() if len(ln)>3]
+    violations=[p for p in paths if not p.startswith(ALLOWED)]
+    rc_type,type_out,_=run("task_start_type",["cat-file","-t",START])
+    rc_log,log_out,_=run("cumulative_commits",["log","--format=%H %s",f"{START}..HEAD"])
+    rc_c,committed_out,_=run("committed_delta",["diff","--name-only",f"{START}..HEAD"])
+    rc_w,worktree_out,_=run("worktree_vs_start",["diff","--name-only",START])
+    rc_ig,ignored_out,_=run("ignored_step17",["ls-files","--others","--ignored","--exclude-standard","--",".pdca/issue-104-105/rv1/step17/"])
+    committed,worktree,commits,ignored=names(committed_out),names(worktree_out),names(log_out),names(ignored_out)
+    cum_viol=[p for p in committed+worktree if not p.startswith((".pdca/status/issue-104-105.md",".pdca/issue-104-105/"))]
+    accepted={
+      ".pdca/issue-104-105/rv1/step16/src/host.cpp":"f545ec6473bbc397fa2909042d99c837a621cbfbf30143e5dbbbfdcf0bec781f",
+      ".pdca/issue-104-105/rv1/step9/src/gen.cpp":"8f0a96934b0c2b5696ad5205c7527e1026d47b50e9d1ace629dcb54cea95eca3",
+      ".pdca/issue-104-105/rv1/step9/ir/post-lowering.ll":"7f7fbbc179b8e4b2ed1fcbfe2965893dc917f89f340c77a5aa1992d4853c50df",
+      ".pdca/issue-104-105/rv1/step10/obj/suspend_read_104.o":"c1f72e3d0c0107203a9a43b0f8ef15a94ab04b900ec1be110d69931ca6ea39d9",
+    }
+    acc_ok=all(sha(WT+"/"+p)==h for p,h in accepted.items())
+    sens=[p for p in paths if ("test" in p.lower() or p.startswith("src/")) and not p.startswith(".pdca/issue-104-105/rv1/step17/")]
+    ok1=(rc_head==0 and head==HEAD and rc_status==0 and rc_diff==0 and not violations and not sens and acc_ok)
+    with open(STEP+"/logs/compat-step17.log","w") as fh:
+        fh.write("# Step 17 existing-test compatibility vs HEAD (backward-compatible)\n")
+        fh.write(f"recorded_utc={now}\nmode=backward-compatible\nhead={head} expected={HEAD} match={head==HEAD}\n")
+        fh.write("baseline=tree at HEAD 708961da585d796a4e87c955e0f006bb785ff450 (accepted Step 16); no existing test edited/deleted/skipped/weakened; accepted Steps 1-16 artifacts unaltered (hash-checked step16 host, step9 gen/IR, step10 object)\n")
+        fh.write(f"git_status_exit={rc_status} git_diff_exit={rc_diff}\ntouched_paths={json.dumps(paths,indent=2)}\ndiff_name_only_HEAD={diff_names!r}\nallowed_surface_violations={violations!r}\nexisting_test_or_src_touches={sens!r}\naccepted_products_hash_ok={acc_ok}\n")
+        for p,h in accepted.items(): fh.write(f"  {p} sha256={sha(WT+'/'+p)} expected={h}\n")
+        fh.write("existing_tests_run=not applicable: no existing test file changed; isolated matrix exercised by step17 runner only (no JDK/full gate claimed)\n")
+        fh.write(f"COMPAT_RESULT={'PASS' if ok1 else 'FAIL'}\n")
+    ok2=(ok1 and type_out.strip()=="commit" and rc_log==0 and rc_c==0 and rc_w==0 and not cum_viol)
+    with open(STEP+"/logs/task-start-compat-step17.log","w") as fh:
+        fh.write("# Step 17 cumulative task-start compatibility (backward-compatible)\n")
+        fh.write(f"recorded_utc={now}\nmode=backward-compatible\nmethod=in-place git comparison (no copies/diffs, no rerun)\n")
+        fh.write(f"head={head} match={head==HEAD}\ntask_start={START} type={type_out.strip()!r}\ncumulative_commits_count={len(commits)}\n")
+        for c in commits: fh.write(f"  commit {c}\n")
+        fh.write(f"committed_delta_task_start_to_head: {len(committed)} paths, violations={cum_viol!r}\n")
+        fh.write(f"worktree_vs_task_start_tracked: {len(worktree)} paths, violations={cum_viol!r}\n")
+        fh.write(f"ignored_step17_candidate_inputs: {len(ignored)} paths\n")
+        for p,h in accepted.items(): fh.write(f"  accepted {p} sha256={sha(WT+'/'+p)}\n")
+        fh.write("interpretation: every tracked delta confined to .pdca/status + .pdca/issue-104-105/; Step 17 inputs ignored under step17/ only.\n")
+        fh.write("--- command records ---\n")
+        for label,args,rc,out,err in recs:
+            fh.write(f"\n[{label}] git {' '.join(args)} -> exit {rc}\nstdout:\n"+(out if out else "(empty)\n"))
+            if err: fh.write("stderr:\n"+err)
+        fh.write(f"\nCOMPAT_RESULT={'PASS' if ok2 else 'FAIL'}\n")
+        fh.write("note: existing tests not rerun (none changed; JDK/full gate not claimed).\n")
+    print(f"compat_vs_head={'PASS' if ok1 else 'FAIL'} task_start={'PASS' if ok2 else 'FAIL'} commits={len(commits)} committed_paths={len(committed)} ignored_step17={len(ignored)} violations={violations} sens={sens}")
+    return 0 if (ok1 and ok2) else 1
+if __name__=="__main__": sys.exit(main())

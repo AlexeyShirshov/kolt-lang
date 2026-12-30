@@ -1,0 +1,80 @@
+# artifact manifest recorded_utc=2026-12-28T05:07:43Z
+fixture_completed_dll sha256=9e9b761bea7d651cdd709203c0e413603d064bf51a6b5756773d4dcc186d6df2 size=4608
+fixture_pending_dll sha256=34967ef0c1ea680d8d81f231ed3444e80fe4d4bb0b9852596352e62b9a00f92e size=5120
+fixture_fault_dll sha256=fc5d6a5f4aa4ecca80975cafa5e29847f8429d4793fbc819482afd64452314b8 size=5120
+fixture_cancel_dll sha256=f3e34799e64699472c16ad917802f45265829441ebf6ceec27bfaf9481458bc7 size=5632
+descriptor sha256=222b103a3fb15f3520b59f7fc212b66411e8710aeb2da17fa851272f29c51308 size=361
+{
+  "assemblyName": "InteropProbe",
+  "genericParameterCount": 0,
+  "isStatic": true,
+  "method": "ReadAsync",
+  "returnCodedKind": 1,
+  "returnGenericArgElementType": "08",
+  "returnTypeRefName": "Task`1",
+  "returnTypeRefNamespace": "System.Threading.Tasks",
+  "returnTypeRefRow": 14,
+  "signatureBlobHex": "00001512390108",
+  "type": "InteropProbe.Reader"
+}
+--- capability report (canonical) ---
+{
+  "functions": {
+    "caller": {
+      "callees": [
+        "readValue"
+      ],
+      "canSuspend": true,
+      "directAwait": false,
+      "reason": "propagated: calls suspension-capable 'readValue'",
+      "returnType": "Int"
+    },
+    "obtainTask": {
+      "callees": [],
+      "canSuspend": false,
+      "directAwait": false,
+      "reason": "none: no await and no suspension-capable callee",
+      "returnType": "OpaqueTask"
+    },
+    "readValue": {
+      "callees": [],
+      "canSuspend": true,
+      "directAwait": true,
+      "reason": "direct: contains 'val v = t.await()' on a Reader.ReadAsync() task local",
+      "returnType": "Int"
+    }
+  },
+  "source": "migrationawait.kolt"
+}
+build/cancelawait-capability.json sha256=e5a30c9a503dbc57710727e0db690ed2ceabe5616e2c78f94645faf294e1e28b size=698
+build/host-int-v1.c sha256=f16dc93870a67df5d7c1b0f704b594217d1458464a8d3b58c49eeafb6f250cce size=743
+build/host-int-v2.c sha256=f16dc93870a67df5d7c1b0f704b594217d1458464a8d3b58c49eeafb6f250cce size=743
+build/int-v1-lowered.ll sha256=9bcfa1160f8033beddbf2fcd2f26f4f28df564a2d0ddba6648026b1d68fe6a60 size=409
+build/int-v1.ll sha256=6dbda058c30dd010e39e2f83bb29db9be91e38efdbda8bbf8abb14c60ff2e0c4 size=535
+build/int-v1.o sha256=fa2e868fcce61b941cde39864d7a4607fddc586500d6b5709d9699e6e484453d size=776
+build/int-v2-lowered.ll sha256=5ffe9430025a4c48d0ac0ce73d0a6e9f3bf4c156a9e2f59f2a45cbd668aa63f4 size=410
+build/int-v2.ll sha256=551d01341ddbb7a8ec6811b172984bbb35fac9cac9cfc0b0faad0f9e53ced4ab size=536
+build/int-v2.o sha256=1358c36bf47f412fd38adac630741c9ed579f1b1ac5a7cf6aea93020944c2beb size=776
+build/libcancelawait.so sha256=75976784184481183540fd3d309df7cfd3012be6985b3b3e6c4e88bd348fc0de size=32856
+build/metadata-descriptor-TAMPERED.json sha256=5f45df06af8c72029eb0c27ba21cb0680365ba9d931ebc92130906e2b80d467d size=361
+build/metadata-descriptor.json sha256=222b103a3fb15f3520b59f7fc212b66411e8710aeb2da17fa851272f29c51308 size=361
+build/migrationawait-lowered.ll sha256=df39177fd64d9f8531d4d95083136388e132c763c519d374d0f5f735db2ce55e size=46641
+build/migrationawait.ll sha256=555425a1e9c29b7e973647aba3b75b58c9340ea452fc8ad49a3c9f7b48dbb48b size=14355
+build/migrationawait.o sha256=9db43977dfaf8ebd5134e101e966b760d2fed792491f322ac87b33b85bc3b3fc size=7872
+build/native-int-v1 sha256=83e828f3d33cb71d105fcf5b41b955727f2fbb3931b0dde326b3896043522631 size=16208
+build/native-int-v2 sha256=a7442432bb12b65fcd8c4e954fb0b23ec0370f9a7f7e1ba19bc4ff324b05d7b3 size=16208
+build/fixture-cancel-out/InteropProbe.deps.json sha256=759cfffcd8e897e11695d8729a775ac8c01e8f9d252365b4084b04ac0a17d665 size=408
+build/fixture-cancel-out/InteropProbe.dll sha256=f3e34799e64699472c16ad917802f45265829441ebf6ceec27bfaf9481458bc7 size=5632
+build/fixture-cancel-out/InteropProbe.pdb sha256=49c9ad423b5e30c45d01b08ee183f6b4fa84ebb77a9ecbe135f6a8b0edcb44f3 size=13380
+sensitivity/preserved/call/fast-capability.json sha256=f29ef651aa66711f98eac969c795a736316e3742b3b1ba01d928761dbb2d61c4 size=688
+sensitivity/preserved/call/fast-lowered.ll sha256=3d69b5cee76123a01a2f41fa3249d793a6af6729ea32f4b18107d5e7a28fd522 size=46632
+sensitivity/preserved/call/fast.kolt sha256=40a925bad38644880a4e74613944fce133b6bfce0e7847baab9b48d351b110e4 size=292
+sensitivity/preserved/call/fast.ll sha256=87e1e94b6bef37c392663d9f9b49d06bf6d8b510b11f4ed1ac2447d594c37c00 size=14335
+sensitivity/preserved/call/fast.o sha256=253b86b9358988cbf4f1f150fbe1bd0cdbd42096d426aeaba1ea0b40aae89a82 size=7856
+sensitivity/preserved/call/libcancelawait.so sha256=d4606764ce6bf9f07fd6975bbfc414d18d5776365c6cfb8173d844d9be726054 size=32848
+sensitivity/preserved/nocall/fast-capability.json sha256=05a8ba557176978c94f5d4681e97805953ee37bfeb803b010c4b7947a5b46f2c size=666
+sensitivity/preserved/nocall/fast-lowered.ll sha256=de2eca8102f368fcb7a3a4d072683de4cf4bc85e6b8e55f4ec398746dbef36cf size=514
+sensitivity/preserved/nocall/fast.kolt sha256=7e726be4f728df094e6ccb3ca80acb71b84e3ca0ec0cc692c947c4883253281a size=161
+sensitivity/preserved/nocall/fast.ll sha256=82b6081df3d3fe5cad4bb7e94fa95585cd29cb1d84fd032c550920b507f76a52 size=913
+sensitivity/preserved/nocall/fast.o sha256=27ddea46c569e31755365d1c37c60d88383eb7d1c660418239a5935fa451dec8 size=1048
+sensitivity/preserved/nocall/libcancelawait.so sha256=d42dff4ea69c00c3cd8bc41c9214f44542384a071c2e9c873306d8e94964457c size=32080
